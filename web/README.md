@@ -8,7 +8,8 @@ I built this page around the two curves in my 2022 talk. The [38-slide presentat
 
 | Panel | Where the values come from |
 | --- | --- |
-| [Equations 1–14](https://tihulu.github.io/400-Project-METU/#equations) | Compare $H_5=sK$ and $H_{11}=H_{12}=2sK$ at three radii. Here $s=(1+M/(2r))^{1/4}/2$ and $K$ is the four-qubit kinetic matrix. Expand the metric, Fourier matrix, Pauli terms and variational bound in place. |
+| [Which calculation?](https://tihulu.github.io/400-Project-METU/#simulation-map) · [Slide 9](https://tihulu.github.io/400-Project-METU/#presentation-equations) | Eq. 5 defines the particle energy. Eq. 12 measures the matrix in 11. Compare one fit of $K$ with 39 fits of $s_i K$ and the archived loop. [Bilingual source](source/simulation-map.in) |
+| [Equations 1–16](https://tihulu.github.io/400-Project-METU/#equations) | Compare $H_5=sK$ and $H_{11}=H_{12}=2sK$ at three radii. Here $s=(1+M/(2r))^{1/4}/2$ and $K$ is the four-qubit kinetic matrix. Expand the metric, Fourier matrix, Pauli terms and variational bound in place. |
 | [Hamiltonian from the action](https://tihulu.github.io/400-Project-METU/#hamiltonian) | [100 radii](../further/hamiltonian.csv) compare $sK$ and $2sK$ with $K/(m\psi^4)$. Expand the radial example to inspect [seven pairs of grid calculations](../further/shell.csv). The signed static chart is restricted to the selected exterior for the energy at infinity. |
 | [Model](https://tihulu.github.io/400-Project-METU/#model) | The browser multiplies the exact $K_q$ minima from the [width study](../notebooks/variable-width.ipynb) by the radial scale. The CSV spans 0.1 to 6.0 in steps of 0.05. |
 | [Paper and code](https://tihulu.github.io/400-Project-METU/#paper) | Use the four sign buttons to test which terms contribute to the energy. Compare two masses at a fixed radius or fixed radius-to-mass ratio. |
@@ -29,7 +30,7 @@ The public site is served from the root of [`gh-pages`](https://github.com/Tihul
 
 ```text
 index.html  tr.html  lab.js  lab-data.js  lab.css  math.css  type.css
-schwarzschild.webp  orbit.svg  licenses.txt  vqe_example.py
+schwarzschild.webp  orbit.svg  licenses.txt  vqe_example.py  PHYS400-Rapor.html
 ```
 
 ## Local copy
@@ -66,6 +67,10 @@ python web/source/verify.py
 - [render_hero.py](source/render_hero.py) integrates Schwarzschild null geodesics for the header illustration. Disk emission, colors, glow and stars are stylized. The image is independent of the VQE output. To render a new copy with about 1 GiB of RAM, run `python web/source/render_hero.py my-render.webp`.
 
 ## Türkçe kullanım
+
+[Hangi hesap hangi enerjiyi veriyor?](https://tihulu.github.io/400-Project-METU/tr.html#simulation-map) · [9. slayt](https://tihulu.github.io/400-Project-METU/tr.html#presentation-equations)
+
+5. denklem parçacık enerjisini tanımlar. 12. denklem 11’deki matrisin Pauli açılımıdır. Mavi eğri $s_i k_0$, yeşil $2s_i k_0$. Mor ve turuncuda $s_i$ yerini o ana kadarki çarpıma bırakır. Bu dört çizginin hepsi operatörlerin kesin minimumlarını gösterir. Arşivdeki kırmızı noktalar ise VQE tahminleridir.
 
 [Hawking deneylerinde](https://tihulu.github.io/400-Project-METU/tr.html#hawking-lab) önce frekansı değiştir. İdeal sıcaklığı sonlu sayımla karşılaştır, dört optimizasyon yöntemini dene ve dalga paketinin ne kadarının geçtiğine bak. [Sunumun bu kısmı](https://tihulu.github.io/400-Project-METU/tr.html#presentation-hawking) 33. slayttan başlıyor. [Verileri üretmek için](../further/README.tr.md#hawking-studies) altı tabloyu oluşturan komutları ekledim.
 

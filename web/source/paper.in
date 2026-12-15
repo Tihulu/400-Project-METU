@@ -2,6 +2,7 @@
 <div class="eyebrow">«Reading the paper with my code open|Makaleyi kodumla karşılaştırırken»</div>
 <h2>«Whose energy did I calculate?|Neyin enerjisini hesapladım?»</h2>
 <p class="intro">«The circuit stores sixteen amplitudes for a test particle in a simplified kinetic model. M describes the black hole and r is a number I choose before each run. I estimated the lowest energy of that register. The 2022 experiment had no outgoing field modes to count. I added a <a href="#hawking">separate Hawking spectrum</a> later.|Devredeki on altı genlik, basitleştirilmiş bir kinetik enerji modelindeki deneme parçacığına ait. M kara deliğin kütlesi, r ise her çalıştırmadan önce seçtiğim bir sayı. Hesapladığım nicelik bu yazmacın en düşük enerjisi. 2022 deneyinde dışarı yayılan parçacıkları sayabileceğim alan modları yoktu. <a href="#hawking">Hawking spektrumunu</a> daha sonra ayrı bir hesap olarak ekledim.»</p>
+SIMULATION_MAP
 <aside class="caution" role="note">
 <p><strong>«Before you run the 2022 scripts|2022 betiklerini çalıştırmadan önce»</strong></p>
 <p>«In hawkingrad.py I started with twice the kinetic matrix K and kept multiplying by the scale at each radius. I now build s(r)K from scratch every time. In the oscillator script runhamiltonian.py I used the raw Pauli traces. Dividing by 16 recovers the expected minimum of ½.|hawkingrad.py içinde kinetik enerji matrisi K’nın iki katıyla başlayıp önceki yarıçapın çarpanını bir sonraki adıma taşıdım. Şimdi her yarıçapta s(r)K matrisini baştan kuruyorum. Osilatör için runhamiltonian.py içinde Pauli izlerini doğrudan kullanmıştım. 16’ya bölünce beklenen ½ değerini elde ediyorum.»</p>
@@ -31,6 +32,8 @@ H_5^{(d)}&=s_iK,\quad K=\tfrac12\sum_a P_a^2\\
 H_{11}=H_{12}&=2s_iK
 \end{aligned}]]</div>
 <p>«The same momentum matrix and qubit pairs give the same minimizing state, but all 16 energies double. My blue curve used (5). My circuit started with the coefficients in (12). A change of basis preserves the trace. Here the trace doubles.|Aynı momentum matrisi ve kübit çiftleriyle temel durum aynı kalıyor ama 16 enerjinin hepsi iki katına çıkıyor. Mavi eğride (5)’i kullandım. Devrede (12)’nin katsayılarıyla başladım. Baz değişiminde iz korunur. Burada iz ikiye katlanıyor.»</p>
+<h4>«What should happen on the first step?|İlk adımda ne beklemeliyim?»</h4>
+<p>«In the formulas, i counts steps in the chosen direction. k₀ = π/16 is the lowest eigenvalue of K. At step one the orange point sits on green and purple sits on blue. At step two the loop carries an extra s₁. The slider picks a point on the scan.|Formüllerde i, seçilen yöndeki adım sayısı. k₀ = π/16, K’nın en küçük özdeğeri. İlk adımda turuncu nokta yeşille, mor nokta maviyle çakışıyor. İkinci adımda döngü fazladan bir s₁ çarpanı taşıyor. Sürgü taramadaki bir noktayı seçiyor.»</p>
 <h4>«A test with no black hole|Kara deliği kaldırırsam»</h4>
 <p>«My loop also reused the preceding matrix. Set M to zero. Each fresh estimate stays constant, yet the orange curve halves at every step. Reverse the order and watch which end of the plot changes. No optimizer runs here.|Döngümde ayrıca bir önceki matrisi yeniden kullandım. M’yi sıfırla. Baştan kurulan iki matrisin de minimumu sabitken turuncu eğri her adımda yarıya iniyor. Taramayı tersine çevirip grafiğin hangi ucunun değiştiğine bak. Bu deneyde optimizasyon yok.»</p>
 <div class="eq">[[tex:\begin{aligned}
@@ -40,13 +43,21 @@ M=0:\ E_i^{\mathrm{loop}}&=2^{1-i}\tfrac{\pi}{16}
 <a href="ROOT_URLnotebooks/hamiltonian-check.SUFFIXipynb">«Check all eight coefficients in Jupyter|Sekiz katsayıyı Jupyter’da kontrol et» →</a>
 </div>
 <div class="bench">
-<div class="flex spread"><h4>«Four qubits · Exact minima|Dört kübit · Kesin minimumlar»</h4><button id="checkreset">«Poster · r = 1|Poster · r = 1»</button></div>
+<div class="flex spread"><h4>«Four qubits · Exact minima|Dört kübit · Kesin minimumlar»</h4><button id="checkreset">«Poster · M = 5, r = 1|Poster · M = 5, r = 1»</button></div>
 <div class="checkopts"><label for="nomass"><input id="nomass" type="checkbox" checked>«Zero mass · M = 0|Kütleyi sıfırla · M = 0»</label><label for="backscan"><input id="backscan" type="checkbox">«Reverse scan|Tersine tara»</label></div>
 <div class="flex spread"><label for="checkr">«Radius|Yarıçap» · r</label><output id="checkrv"></output></div>
 <input type="range" min="1" max="39" step="1" value="3" id="checkr">
 <svg id="checkplot" class="studyplot" viewBox="0 0 480 233" role="img"></svg>
-<dl id="checkvals" aria-live="polite"></dl>
+<p class="caption" id="checkscale"></p>
+<dl id="checkvals" aria-live="polite">
+<div><dt>«Eq. 5 · Reference|Denklem 5 · Referans»<span>[[tex:E_5=k_0s_i]]</span></dt><dd id="energy-five"></dd></div>
+<div><dt>«Eq. 12 · One step|Denklem 12 · Tek adım»<span>[[tex:E_{12}=2k_0s_i]]</span></dt><dd id="energy-twelve"></dd></div>
+<div><dt>«Halve only · Keep history|Yalnızca /2 · Birikimli»<span>[[tex:E_i^{\rm half}=k_0\prod_{j=1}^i s_j]]</span></dt><dd id="energy-half"></dd></div>
+<div><dt>«2022 loop · Minimum|2022 döngüsü · Minimum»<span>[[tex:E_i^{\rm loop}=2k_0\prod_{j=1}^i s_j]]</span></dt><dd id="energy-loop"></dd></div>
+</dl>
+<p class="caption" id="checkwhy"></p>
 <p class="caption" id="checkpath"></p>
+<p class="caption"><a href="#runs">«Compare with the archived VQE points|Arşivdeki VQE noktalarıyla karşılaştır» →</a></p>
 </div>
 </div>
 <div class="labpair" id="normalization">
@@ -72,7 +83,8 @@ M=0:\ E_i^{\mathrm{loop}}&=2^{1-i}\tfrac{\pi}{16}
 <tr><th scope="row">«Halved|Yarısı» · K</th><td id="norm-half"></td><td id="norm-fixed"></td></tr></tbody>
 </table>
 <p class="caption">«The left column multiplies all scales from 0.1 through r. The right uses only s(r). I reconstructed these minima from the operators. <a href="#runs">The original measurements</a> are in the archive.|Sol sütunda 0,1’den r’ye kadar tüm çarpanlar, sağda yalnızca s(r) var. Bu minimumları operatörlerden yeniden hesapladım. <a href="#runs">Eski çalıştırmalar</a> arşivde.»</p>
-<h4>«Check the corrected energy|Düzeltilmiş enerjiyi kontrol et»</h4>
+<h4>«Eq. 5 · VQE and diagonalization|Denklem 5 · VQE ve köşegenleştirme»</h4>
+<div class="eq">[[tex:\min_\theta s_i\langle K\rangle_\theta\ \ge\ s_i k_0]]</div>
 <dl id="norm-vqe" aria-live="polite"></dl>
 <p class="caption">«I ran SLSQP independently at 39 radii with the same initial angles and a noiseless Qiskit statevector. Across 25,761 energy evaluations the largest final absolute error was <strong>4.59 × 10⁻¹³</strong>.|Aynı başlangıç açılarıyla 39 yarıçapta SLSQP’yi ayrı ayrı çalıştırdım. Gürültüsüz Qiskit durum vektörüyle toplam 25.761 enerji hesabı yaptım. 39 sonucun en büyük mutlak hatası <strong>4,59 × 10⁻¹³</strong> oldu.»</p>
 </div>

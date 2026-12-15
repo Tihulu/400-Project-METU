@@ -6,6 +6,14 @@ I now [derive both particle Hamiltonians](../further/hamiltonian.md) and [test t
 
 In the abstract on slide 3 and the poster, I asked how the lowest energy estimated by VQE changes with radius. Questions about reversibility and information loss motivated that experiment. My actual observable was the expectation value of a finite Hamiltonian at each chosen radius. The checks below are retrospective. Page numbers count PDF pages from one.
 
+I follow the energy from Eq. 5 to the matrix in 11 and the measurement weights in 12. A Pauli expansion preserves its input matrix. The discrepancy is already present in 11.
+
+$$
+H_5^{(d)}=sK,\qquad H_{11}=H_{12}=2sK
+$$
+
+[Equations and experiments](https://tihulu.github.io/400-Project-METU/#simulation-map) · [Open the slides](https://tihulu.github.io/400-Project-METU/#presentation-equations) · [Methods and outputs](../docs/model.md#simulation-map)
+
 ## Which Hamiltonian did I evaluate?
 
 The last equation in the poster's left column follows Dhaulakhandi and Behera [1], [p. 2, Eq. (5)](https://arxiv.org/pdf/2112.15508#page=2). Slide 12 uses their Fourier construction on [pp. 2–3, Eqs. (6)–(10)](https://arxiv.org/pdf/2112.15508#page=3). I use the same symbols for both calculations.
@@ -148,7 +156,7 @@ $$
 E_0(r)=\frac{\pi}{32}\left(1+\frac{5}{2r}\right)^{1/4}.
 $$
 
-This function is smooth for every $r>0$. Positive rescaling preserves the ground state. There is no threshold at one. I fitted the form $E=a(b+c/r)^{1/4}$ from [1], [p. 4, §V](https://arxiv.org/pdf/2112.15508#page=4). Raising both sides to the fourth power gives $E^4=a^4b+a^4c/r$, so the data can determine only the products $a^4b$ and $a^4c$. I use model units because the script supplies no conversion from the five solar masses mentioned on slide 15.
+This function is smooth for every $r>0$. Positive rescaling preserves the ground state. There is no threshold at one. I fitted the form $E=a(b+c/r)^{1/4}$ from [1], [p. 4, `V](https://arxiv.org/pdf/2112.15508#page=4). Raising both sides to the fourth power gives $E^4=a^4b+a^4c/r$, so the data can determine only the products $a^4b$ and $a^4c$. I use model units because the script supplies no conversion from the five solar masses mentioned on slide 15.
 
 ## Geometry and the information question
 

@@ -6,6 +6,14 @@ Düz bir kutunun ilk sinüs modu, eğri uzaydaki kabuğun temel durumuna zaten �
 
 Nedeni örgü üzerinde görmek kolay. Örneklemede kaçırdığım her noktada deneme dalga fonksiyonunu sıfıra zorluyorum. Ortadaki tek bir eksik nokta bile kutuyu ikiye bölebiliyor. Oysa birkaç sinüs modu en başından kutunun tamamına yayılıyor.
 
+**Karşılaştırdığım nicelikler** 16 konumlu radyal kabuğun en küçük özdeğerini yaklaşık olarak buluyorum. İkinci türevi öz uzaklığa göre alıyorum. Sinüs modlarına izdüşümü ölçümle konum seçimiyle karşılaştırıyorum. Buradaki dört kübit konumları kodluyor. 12. denklemde aynı sayıda kübit örtüşen üç momentum bloğunu taşıyordu.
+
+$$
+H_{\rm shell}u=\frac{-u^{\prime\prime}+(M/R^3)u}{2m}
+$$
+
+[Denklemler ve deneyler](https://tihulu.github.io/400-Project-METU/tr.html#simulation-map) · [Sunumda aç](https://tihulu.github.io/400-Project-METU/tr.html#presentation-equations) · [Yöntemler ve çıktılar](../docs/model.tr.md#simulation-map)
+
 ## Tek Hamiltonyen, iki baz
 
 Sabit bir uzay kesitinde spinsiz bir test parçacığı ele alıyorum. $G=c=\hbar=1$ birimlerinde parçacığın kütlesi $m=1$, kaynağın kütlesi $M=5$. Radyal dalga fonksiyonu $R/M=2.5$ ve $6$ konumlarındaki duvarlarda sıfır. Açısal momentum $\ell=0$ için radyal kısmı $u(s)/R(s)$ olarak yazıyorum. Burada $s$ iç duvardan itibaren ölçülen öz uzaklık.

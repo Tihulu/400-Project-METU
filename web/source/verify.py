@@ -58,13 +58,21 @@ blocks = [s.strip() for s in re.split(r"^# %% [^\n]+\n", example, flags=re.M)[1:
 assert len(blocks) == 7 and "RUN_ON_QPU = False" in blocks[-1]
 for page in ["index.html", "tr.html"]:
     parser = Reader()
-    parser.feed((web / page).read_text(encoding="utf-8"))
+    html = (web / page).read_text(encoding="utf-8")
+    parser.feed(html)
     parser.close()
     assert {"check", "nomass", "backscan", "equations", "eq-five", "eq-twelve", "eq-scale"} <= parser.ids
     assert {"normalization", "norm-r", "norm-vqe", "presentation-normalization"} <= parser.ids
     assert parser.slides == 38 and parser.radii == [0.2, 1.0, 5.0]
     assert {'sampling','thermal-vqe','pairfreq','sqtable','pairrun'} <= parser.ids
     assert {'hawking-lab','presentation-hawking','hl-ray','hl-fit','hl-pair','hl-wave'} <= parser.ids
+    assert {'simulation-map','presentation-equations','eq-matched','eq-gates',
+            'energy-five','energy-twelve','energy-half','energy-loop','checkwhy'} <= parser.ids
+    assert html.count('class="slide-role"') == parser.slides - 1
+    legend = html.split('id="checkvals"',1)[1].split('</dl>',1)[0]
+    assert legend.count('<math ') == 4 and legend.count('<dd ') == 4
+    assert html.count('class="operation"') == 7 + 8 + 4
+    assert 'SIMULATION_MAP' not in html
     assert parser.listings[:7] == blocks
     for target in parser.links:
         if target.startswith("#"):
@@ -238,3 +246,12 @@ for d, thermal in zip(study['flux'], study['thermal'], strict=True):
 assert_allclose(np.trapezoid([d['power'] for d in study['flux']],
                              x=[d['w'] for d in study['flux']]), 7.396671576e-5, rtol=1e-9, atol=0)
 print('Hawking lab verified across six tables, including the 30-frequency band power.')
+
+# The portable report embeds the same notebook, program and results as the website.
+portable = (web / 'PHYS400-Rapor.html').read_text(encoding='utf-8')
+downloads = dict(re.findall(r'download="([^"]+)" href="data:[^"]+?;base64,([^"]+)"', portable))
+for filename, path in [('PHYS400-Normalizasyon.ipynb','notebooks/normalization.tr.ipynb'),
+                       ('hawkingrad_fixed.py','further/hawkingrad_fixed.py'),
+                       ('PHYS400-39-radius.csv','further/PHYS400-39-radius.csv')]:
+    assert base64.b64decode(downloads[filename]) == (repo / path).read_bytes()
+print('Equation labels, slide roles and offline downloads OK.')

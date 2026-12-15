@@ -11,6 +11,7 @@ _STEPS = (
         "«Oscillator|Osilatör»",
         "«My first check was the oscillator|İlk olarak osilatörü sınadım»",
         r"""
+<div class="operation">«Calibration · known spectrum|Kalibrasyon · bilinen spektrum»</div>
 <p>«In units where ℏ = m = ω = 1, the harmonic oscillator has energies n + ½. Use its first 16 levels to check the matrix calculation. The lowering operator a takes level n to level n − 1 with amplitude √n. That places its entries just above the diagonal.|ℏ = m = ω = 1 birimlerinde harmonik osilatörün enerjileri n + ½ biçimindedir. Matris hesabını ilk 16 düzeyle sınayalım. Alçaltma operatörü a, n düzeyini √n genliğiyle n − 1 düzeyine taşır. Bu nedenle elemanları ana köşegenin hemen üstünde yer alır.»</p>
 <div class="eq">[[tex:Q=\frac{a+a^\dagger}{\sqrt{2}},\qquad P=\frac{a-a^\dagger}{i\sqrt{2}}]]</div>
 <p>«The dagger takes the complex conjugate and transposes the matrix. Here a is real, so <code>a.T</code> suffices. Use matrix multiplication <code>@</code> to square the position and momentum operators.|Hançer işareti matrisin karmaşık eşleniğinin devriğini gösterir. Burada a gerçel olduğu için <code>a.T</code> yeterli. Konum ve momentum operatörlerinin karesini matris çarpımıyla <code>@</code> alıyoruz.»</p>
@@ -24,6 +25,7 @@ _STEPS = (
         "«Fourier transform|Fourier dönüşümü»",
         "«One state, two bases|Bir durum, iki baz»",
         r"""
+<div class="operation">«Eqs. 6–10 · build the momentum block|Denklem 6–10 · momentum bloğunu kur»</div>
 <p>«For the radial model, switch to four grid points indexed by j = 0, 1, 2, 3. The Fourier matrix F converts position amplitudes into momentum amplitudes. Its columns have unit norm and are mutually orthogonal, so its inverse is its adjoint.|Yarıçapa bağlı model için j = 0, 1, 2, 3 ile numaralanan dört ızgara noktasına geçelim. Fourier matrisi F, konum genliklerini momentum genliklerine dönüştürür. Sütunları birim uzunlukta ve birbirine dik olduğundan tersi eşleniğinin devriğidir.»</p>
 <div class="eq">[[tex:F_{jk}=\tfrac12 e^{2\pi i jk/4},\qquad F^\dagger F=I_4]]</div>
 <p>«Let D list the four momentum values on its diagonal. To apply momentum to a position vector, transform with F, multiply by D, then transform back. Read the matrix product from right to left.|D matrisinin köşegenine dört momentum değerini yazalım. Konum bazındaki bir vektöre momentum operatörünü uygulamak için önce F ile baz değiştirir, sonra D ile çarpar ve başlangıç bazına döneriz. Matris çarpımını sağdan sola oku.»</p>
@@ -37,6 +39,7 @@ _STEPS = (
         "«Hamiltonian|Hamiltonyen»",
         "«Why I used four qubits|Neden dört kübit kullandım?»",
         r"""
+<div class="operation">«Eq. 5 on the grid · exact minimum|Izgarada denklem 5 · kesin minimum»</div>
 <p>«Momentum squared gives B = P<sub>d</sub>². Its four rows correspond to two qubits. Place it on the left, middle and right pairs of a four-qubit register. Each identity leaves the remaining qubits alone. The tensor product <code>np.kron</code> combines the factors.|Momentumun karesini alarak B = P<sub>d</sub>² matrisini buluruz. Dört satırı iki kübite karşılık gelir. B’yi dört kübitin soldaki, ortadaki ve sağdaki çiftlerine sırayla yerleştirelim. Birim matrisler diğer kübitleri olduğu gibi bırakır. Çarpanları <code>np.kron</code> ile tensör çarpımında birleştiririz.»</p>
 <div class="eq">[[tex:\begin{aligned}2K={}&B\otimes I_2\otimes I_2\\&+I_2\otimes B\otimes I_2\\&+I_2\otimes I_2\otimes B\end{aligned}]]</div>
 <p>«I used the two middle qubits more than once. With three independent axes I would need six qubits, and all three momenta could be zero at once. I checked this in the <a href="ROOT_URLnotebooks/radius-study.ipynb">new calculation</a>. The positive floor π/16 depends on this encoding.|Ortadaki iki kübiti birden fazla kez kullandım. Üç bağımsız eksen için altı kübit gerekirdi. O durumda üç momentum da aynı anda sıfır olabiliyor. Bunu <a href="ROOT_URLnotebooks/radius-study.tr.ipynb">yeni hesapta</a> sınadım. π/16 alt sınırı seçtiğim kodlamaya bağlı.»</p>
@@ -52,6 +55,7 @@ _STEPS = (
         "«Pauli terms|Pauli terimleri»",
         "«Four signs determine the energy|Enerjiyi belirleyen dört işaret»",
         r"""
+<div class="operation">«Eqs. 11–12 · compare the coefficients with K|Denklem 11–12 · katsayıları K ile karşılaştır»</div>
 <p>«Choose I, X, Y or Z at each qubit. The 256 possible products form an orthogonal basis for four-qubit operators. Multiplying K by a product S and taking the trace isolates its coefficient. Divide by the dimension because the trace of S² is 16.|Her kübit için I, X, Y veya Z seç. Olası 256 çarpım dört kübitli operatörler için dik bir baz oluşturur. K’yi bir S çarpımıyla çarpıp izini aldığımızda o terimin katsayısını ayırırız. S² matrisinin izi 16 olduğu için sonucu bu boyuta böleriz.»</p>
 <div class="eq">[[tex:K=\sum_S c_S S,\qquad c_S=\frac{\operatorname{Tr}(SK)}{16}]]</div>
 <p>«In this four-qubit example only I and X appear. Give each X its eigenvalue +1 or −1. Label the signs x₁ through x₄ from left to right, in Qiskit order q₃ q₂ q₁ q₀. For instance, IXXI contributes the product x₂x₃ times its coefficient.|Dört kübitli bu örnekte yalnızca I ve X kalıyor. Her X için +1 veya −1 özdeğerini seç. Qiskit’in q₃ q₂ q₁ q₀ sırasını izleyerek işaretleri soldan sağa x₁’den x₄’e numaralandır. Örneğin IXXI teriminin katkısı, katsayısı ile x₂x₃ çarpımıdır.»</p>
@@ -72,6 +76,7 @@ BITLAB
         "«Variational circuit|Varyasyonel devre»",
         "«Can a circuit find the same minimum?|Devre aynı minimumu bulabilir mi?»",
         r"""
+<div class="operation">«Eqs. 13–14 · ideal VQE on K|Denklem 13–14 · K üzerinde ideal VQE»</div>
 <p>«Expand a normalized trial state in the eigenstates of K. Each squared amplitude is a probability. The mean energy is a weighted average, so it cannot fall below the smallest eigenvalue of K.|Normu bir olan deneme durumunu K’nin özdurumları cinsinden açalım. Her genliğin mutlak değerinin karesi bir olasılıktır. Enerjinin beklenen değeri bir ağırlıklı ortalama olduğundan K’nin en küçük özdeğerinin altına inemez.»</p>
 <div class="eq">[[tex:\begin{aligned}\lvert\psi(\theta)\rangle&=\sum_n a_n(\theta)\lvert E_n\rangle\\\langle K\rangle_\theta&=\sum_n \lvert a_n(\theta)\rvert^2 E_n\ge E_0(K)\end{aligned}]]</div>
 <p>«The variational quantum eigensolver (VQE) prepares the trial state using four layers of Y rotations. Between layers, controlled Z gates connect every qubit pair. There are 16 adjustable angles. The seed fixes their starting values.|Varyasyonel kuantum özdeğer çözücüsü (VQE) deneme durumunu dört katman Y dönüşüyle hazırlar. Katmanların arasında kontrollü Z kapıları her kübit çiftini birbirine bağlar. Ayarlanabilir 16 açı vardır. Rastgele sayı tohumu bu açıların başlangıç değerlerini belirler.»</p>
@@ -84,6 +89,7 @@ BITLAB
         "«Measurement|Ölçüm»",
         "«Turn measured bits into an energy|Ölçülen bitlerden enerjiye geçelim»",
         r"""
+<div class="operation">«Simulated shots · estimate s⟨K⟩|Benzetimde ölçüm · s⟨K⟩ tahmini»</div>
 <p>«A Hadamard gate on each qubit maps the X eigenstates + and − to the bits 0 and 1. Read the four bits from left to right in the same order as the Pauli terms. For IXXI, only the middle two bits count. Matching bits give +1 and different bits give −1.|Her kübite uygulanan Hadamard kapısı + ve − ile gösterilen X özdurumlarını sırasıyla 0 ve 1 bitlerine dönüştürür. Dört biti soldan sağa, Pauli terimleriyle aynı sırada oku. IXXI için yalnızca ortadaki iki bit önemlidir. Aynı değerdeki bitler +1, farklı bitler −1 verir.»</p>
 <div class="eq">[[tex:\chi_S(b)=(-1)^{\sum_{j:\,S_j=X} b_j}]]</div>
 <p>«For bit string b, let N<sub>b</sub> be its count in N shots. Average the sign for each term using the observed frequencies, then multiply by the coefficients and the scale. All eight terms can use the same shots here.|N ölçümde b bit dizisini N<sub>b</sub> kez gözlemlediğimizi düşünelim. Her terimin işaretini gözlenen sıklıklarla ağırlıklandırıp ortalamasını al. Ardından katsayılarla ve ölçek çarpanıyla çarp. Bu örnekte sekiz terim için aynı ölçümleri kullanabiliriz.»</p>
@@ -96,6 +102,7 @@ BITLAB
         "«Quantum hardware|Kuantum donanımı»",
         "«How would a hardware run differ?|Gerçek donanımda ne değişir?»",
         r"""
+<div class="operation">«Optional hardware · same observable|İsteğe bağlı donanım · aynı gözlenebilir»</div>
 <p>«The circuit still has four logical qubits even if the device has many more physical qubits. The transpiler maps logical wires to physical sites and adapts gates to the available connections. Check the printed final layout. The measurement instructions retain the logical order of the classical bits.|Aygıtta çok daha fazla fiziksel kübit bulunsa bile devre dört mantıksal kübit kullanır. Derleyici, devre hatlarını fiziksel kübitlere eşler ve kapıları mevcut bağlantılara uyarlar. Yazdırılan son eşlemeyi kontrol et. Ölçüm komutları klasik bitlerin mantıksal sırasını korur.»</p>
 <p>«Keep the angles and readout rule fixed when comparing local and hardware samples. Compare the energy estimated from hardware counts with the exact reference. Finite sampling, gate errors and readout errors can all affect this difference.|Yerel benzetim ve donanım sonuçlarını karşılaştırırken açıları ve ölçüm kuralını sabit tut. Donanımdan gelen sayımlarla kestirilen enerjiyi kesin referansla karşılaştır. Sınırlı ölçüm sayısı, kapı hataları ve okuma hataları bu farkı etkileyebilir.»</p>
 <div class="eq">[[tex:\Delta E=\widehat E_{\mathrm{QPU}}-s\,\frac{\pi}{16}]]</div>

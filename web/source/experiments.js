@@ -97,7 +97,7 @@
       running*=s;
       history[index]=running;
     }
-    const names=[t('Eq. 5','Denklem 5'),t('Eq. 12, applied once','Denklem 12, tek adım'),t('Halve only','Yalnızca /2'),t('My 2022 loop','2022 döngüm')];
+    const names=Array.from($('checkvals').querySelectorAll('dt'),dt=>dt.firstChild.textContent);
     const colors=['#90c4fc','#87d9cd','#d8b2ff','#ffbf7e'], data=[exact,twice,history.map(e=>e/2),history];
     const format=v=>v<1e-5?scientific(v):number(v,8);
     const top=m===0 ? .20 : .50, x=k=>47+408*k/38, y=z=>197-170*z/top;
@@ -118,8 +118,16 @@
     $('checkplot').setAttribute('aria-label',t('Energy against radius. ','Yarıçapa göre enerji. ')+names.map((a,j)=>a+' '+format(data[j][i])).join(', '));
     $('checkrv').textContent=number(r,1);
     $('checkr').setAttribute('aria-valuetext',number(r,1));
-    stats('checkvals',names.map((name,j)=>[name,format(data[j][i])]));
-    $('checkpath').textContent='M = '+m+' · '+t('Step ','Adım ')+step+'/39 · '+number(reverse?3.9:.1,1)+' → '+number(r,1)+' · '+t('Model units. Each orange point includes every factor up to that step.','Model birimleri. Her turuncu nokta o adıma kadarki tüm çarpanları içeriyor.');
+    const current=.5*(1+m/(2*r))**.25;
+    const product=history[i]/(Math.PI/8);
+    $('checkscale').textContent='k₀ = π/16  ·  sᵢ = '+number(current,6)+'  ·  ∏ sⱼ = '+format(product);
+    ['five','twelve','half','loop'].forEach((key,j)=>{
+      $('energy-'+key).textContent=format(data[j][i]);
+    });
+    $('checkwhy').textContent=m===0
+      ? t('M = 0 makes s = ½ at every radius. Blue and green stay flat. Each extra step halves purple and orange.','M = 0 iken her yarıçapta s = ½. Mavi ve yeşil sabit. Mor ve turuncu her adımda yarıya iner.')
+      : t('M = 5. Blue and green depend only on this radius. Purple and orange also depend on the scan order.','M = 5. Mavi ve yeşil yalnızca seçilen yarıçapa bağlı. Mor ve turuncu ayrıca tarama sırasına bağlı.');
+    $('checkpath').textContent=t('Step ','Adım ')+step+'/39 · '+number(reverse?3.9:.1,1)+' → '+number(r,1)+' · '+t('Exact minima in model units.','Model birimlerinde kesin minimumlar.');
   }
   $('checkr').oninput=$('nomass').onchange=$('backscan').onchange=checkScan;
   $('checkreset').onclick=()=>{

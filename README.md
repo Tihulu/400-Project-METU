@@ -1,7 +1,7 @@
 # Variational Quantum Estimation of the Ground-State Energy of a Test Particle in a Schwarzschild-Inspired Geometry
 
 **Project website · [https://tihulu.github.io/400-Project-METU/](https://tihulu.github.io/400-Project-METU/)**  
-[Türkçe](README.tr.md) · [38-slide presentation](https://tihulu.github.io/400-Project-METU/#presentation) · [Equations](https://tihulu.github.io/400-Project-METU/#equations) · [39-radius check](https://tihulu.github.io/400-Project-METU/#normalization) · [2022 results](https://tihulu.github.io/400-Project-METU/#runs) · [Hawking lab](https://tihulu.github.io/400-Project-METU/#hawking-lab) · [Reproduce the results](#reproduce-the-results) · [Archive](#the-2022-archive)
+[Türkçe](README.tr.md) · [38-slide presentation](https://tihulu.github.io/400-Project-METU/#presentation) · [Equations](https://tihulu.github.io/400-Project-METU/#equations) · [Which simulation?](#simulation-map) · [39-radius check](https://tihulu.github.io/400-Project-METU/#normalization) · [2022 results](https://tihulu.github.io/400-Project-METU/#runs) · [Hawking lab](https://tihulu.github.io/400-Project-METU/#hawking-lab) · [Reproduce the results](#reproduce-the-results) · [Archive](#the-2022-archive)
 
 **Çağıl Benibol** · Department of Physics, Middle East Technical University · PHYS 400 · 2022  
 Project advisor · Dr. Osman Barış Malcıoğlu
@@ -37,6 +37,30 @@ M&=\frac{(E/a)^4-b}{c}, & T_H&=\frac{1}{8\pi M},\quad P\propto M^{-2}.
 $$
 
 A quick check explains why I keep the radiation calculation separate. Change $(M,r)$ from $(5,5)$ to $(10,10)$. Both give the **same matrix** and the same minimum, 0.108648, because the scale depends on $M/r$. The Hawking temperature at infinity, $T_H=1/(8\pi M)$ in natural units, halves. I need additional physics to predict a spectrum. [Equations, assumptions and sources](further/sources.md)
+
+<a id="simulation-map"></a>
+
+## Which equation does each calculation use?
+
+I use the equation numbers from [Dhaulakhandi and Behera](https://arxiv.org/pdf/2112.15508#page=2). Eq. 5 specifies the kinetic energy of the model. Eq. 12 tells me which Pauli measurements reproduce **the matrix printed in Eq. 11**. I can use either diagonalization or VQE on either matrix. A comparison of solvers only makes sense at the same normalization.
+
+| Equation | Purpose | What I use in the calculation |
+|---|---|---|
+| 1–4 | Specify the geometry and relate the two radii | $R=\rho(1+M/(2\rho))^2$ relates areal and isotropic radii. I use $G=c=1$. |
+| 5 | Choose a kinetic energy at a fixed input radius | $H_5=s\sum_a P_a^2/2$, $s=\tfrac12(1+M/(2r))^{1/4}$ |
+| 6–10 | Build the finite position and momentum matrices | $Q_{jj}=\sqrt{\pi/(2N)}(j-N/2)$, $P=F^\dagger QF$, $B=P^2$ |
+| 11 | Place three copies of B on neighboring pairs | $H_{11}=s(B_x+B_y+B_z)=2sK$ |
+| 12 | Write that matrix as measurable Pauli strings | $H_{12}=\sum_W c_W W=H_{11}$, $c_W=\mathrm{Tr}(W H_{11})/16$ |
+| 13–14 | Bound the exact mean energy of a normalized trial state | $\langle H\rangle_\theta=\sum_n p_n E_n\ge E_0(H)$, $\sum_n p_n=1$ |
+| 15–16 | Prepare the paper’s trial states | The paper gives $U_3$ and CNOT. My archived radius notebook uses $R_y$ and CZ. |
+
+The paper’s inner factors of ½ disappear between 5 and 11. The Pauli expansion in 12 preserves the spectrum of 11. With my four-qubit grid, $K=(B_x+B_y+B_z)/2$ and $k_0=\lambda_{\min}(K)=\pi/16$. For the poster I use $H_5^{(d)}=H_{12}/2=sK$.
+
+[Try the four curves](https://tihulu.github.io/400-Project-METU/#check) · [Open slide 9](https://tihulu.github.io/400-Project-METU/#presentation-equations) · [Full equations, including the gates](https://tihulu.github.io/400-Project-METU/#equations)
+
+For the 2022 plots, blue is the matrix reference $s_i k_0$. The red VQE points came from a loop whose operator minimum was $2k_0\prod_{j=1}^i s_j$. In my [poster notebook](notebooks/VQE.ipynb) I fit $K$ once per optimizer and scale the result. In the [independent check](notebooks/normalization.ipynb) I restart VQE at each radius. The thermal experiments measure mode occupation and flux separately.
+
+[Simulation guide with code and outputs](docs/model.md#simulation-map)
 
 ## Did I give both calculations the same Hamiltonian?
 

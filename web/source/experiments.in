@@ -14,7 +14,8 @@
 <button data-lab="thermal-vqe" aria-pressed="false">«Thermal VQE|Isıl VQE»</button>
 </div>
 <article id="hamiltonian" class="labpair">
-<div><h3>«Where did the fourth root come from?|Dördüncü dereceden kök nereden geldi?»</h3>
+<div><div class="operation">«Three models · hold the radius fixed|Üç model · yarıçap sabit»</div>
+<h3>«Where did the fourth root come from?|Dördüncü dereceden kök nereden geldi?»</h3>
 <p>«In my poster I used the fourth root from Eq. 5. This time I started with a free particle of mass m = 1 on a spatial slice. I measured its speed with the spatial metric. Solving for velocity in terms of momentum gives the inverse metric, with exponent −4.|Posterde 5. denklemdeki dördüncü dereceden kökü kullandım. Bu kez uzaysal kesitte kütlesi m = 1 olan serbest bir parçacıkla başladım. Hızını uzaysal metrikle ölçtüm. Hızı momentum cinsinden yazınca ters metrik geliyor ve üs −4 çıkıyor.»</p>
 <div class="eq">[[tex:\psi=1+\frac{M}{2\rho},\quad L_\Sigma=\frac{m}{2}\psi^4\dot{\mathbf x}^2]]
 [[tex:\mathbf p=m\psi^4\dot{\mathbf x},\quad H_\Sigma=\frac{\mathbf p^2}{2m\psi^4}]]</div>
@@ -47,7 +48,8 @@ T_0&=\tfrac{\pi}{16}\psi^{-4}
 <a href="ROOT_URLfurther/hamiltonian.csv">«View 100 radii · CSV|100 yarıçapı incele · CSV»</a></div>
 </article>
 <article id="optimizers" class="labpair" hidden>
-<div><h3>«Which optimizer can I trust with 1,024 shots?|1.024 ölçümle hangi yöntem daha iyi çalışıyor?»</h3>
+<div><div class="operation">«Minimize K · compare to π/16|K’yı en aza indir · π/16 ile karşılaştır»</div>
+<h3>«Which optimizer can I trust with 1,024 shots?|1.024 ölçümle hangi yöntem daha iyi çalışıyor?»</h3>
 <p>«I kept the same four layers of Y rotations and three layers of CZ gates. I gave each method the same ten starting points and at most 768 energy calls per fit. Each row shows ten fits. Each dot is the absolute error in the energy of K for one fit.|Dört Y dönme katmanını ve aralarındaki üç CZ katmanını korudum. Altı yönteme de aynı on başlangıç noktasını verdim. Her denemede en fazla 768 enerji hesabına izin verdim. Her satırda on deneme var. Her nokta bir denemede K için bulduğum enerjinin mutlak hatasını gösteriyor.»</p>
 <div class="eq">[[tex:\varepsilon=\left|E_{\rm final}(K)-\pi/16\right|]]</div>
 <p id="winner"></p>
@@ -62,7 +64,8 @@ T_0&=\tfrac{\pi}{16}\psi^{-4}
 <a href="ROOT_URLfurther/optimizers.csv">«All 120 fits and the exact product state|120 deneme ve kesin çarpım durumu»</a></div>
 </article>
 <article id="lanczos" class="labpair" hidden>
-<div><h3>«When I can skip the circuit|Devreye ne zaman gerek kalmıyor?»</h3>
+<div><div class="operation">«Larger K · classical eigensolver|Daha büyük K · klasik özdeğer hesabı»</div>
+<h3>«When I can skip the circuit|Devreye ne zaman gerek kalmıyor?»</h3>
 <p>«With four qubits, all eight terms commute and contain only X and I. I can try the 16 sign patterns by hand. The lowest energy belongs to 0101 in the X basis. At five qubits the terms are more complicated, so I tried a different classical calculation.|Dört kübit için sekiz terim de birbiriyle değişmeli. Yalnızca X ve I içeriyorlar. 16 işaret dizilimini elle deneyebilirim. X bazında en düşük enerjiyi 0101 veriyor. Beş kübitten itibaren terimler karmaşıklaşıyor. Bu kez farklı bir klasik hesap denedim.»</p>
 <div class="eq">[[tex:Bv=F^\dagger[D^2(Fv)],\quad \varepsilon=\|K_qv-\lambda v\|_2]]</div>
 <p>«Lanczos uses the action of the matrix on a vector. Two fast Fourier transforms per block let me apply it without storing the dense matrix. A second calculation using the entries of the circulant blocks checks the residual.|Lanczos için matrisin bir vektöre nasıl etki ettiğini hesaplamak yeterli. Her blokta iki hızlı Fourier dönüşümü kullanınca yoğun matrisi belleğe almam gerekmiyor. Kalan hatayı dolaşımlı blokların elemanlarıyla ayrıca denetledim.»</p></div>
@@ -72,7 +75,8 @@ T_0&=\tfrac{\pi}{16}\psi^{-4}
 <p class="caption">«Saved CPU results. Changing the width changes the operator. The storage comparison counts real 64-bit entries in one dense matrix or one vector. The solver uses several vectors.|Klasik bilgisayarda aldığım sonuçlar. Kübit sayısıyla birlikte operatör de değişiyor. Bellek hesabında tek bir yoğun matris ve tek bir vektör için 64 bitlik gerçel sayılar kullandım. Çözücü birden çok vektör tutuyor.»</p>
 <a href="ROOT_URLfurther/lanczos.py">«Matrix-free solver|Matrisi oluşturmadan çözüm»</a></div></article>
 <article id="purity" class="labpair" hidden>
-<div><h3>«Can I get the initial state back?|Başlangıç durumuna dönebilir miyim?»</h3>
+<div><div class="operation">«Time evolution with K · two-qubit purity|K ile zaman evrimi · iki kübitin saflığı»</div>
+<h3>«Can I get the initial state back?|Başlangıç durumuna dönebilir miyim?»</h3>
 <p>«I started four qubits at 0000, let K evolve them and looked at only the left two. At τ = 4 their purity drops to one half. I can still reverse all four qubits together and recover the state I started with.|Dört kübiti 0000 durumunda hazırladım. K ile evrim uygulayıp yalnızca soldaki iki kübite baktım. τ = 4 anında bu iki kübitin saflığı yarıya iniyor. Yine de dört kübitin evrimini birlikte tersine çevirip başlangıca dönebiliyorum.»</p>
 <div class="eq">[[tex:U=e^{-i\tau K},\quad \rho_A=\mathrm{Tr}_B(U|0000\rangle\langle0000|U^\dagger)]]</div>
 <p>«The missing information about the pair can reside in correlations. This partition has no assigned interior or exterior. An evaporating black hole would require a model of the radiation and its correlations with the remaining system.|İki kübite tek başına baktığımda göremediğim bilgi korelasyonlarda bulunabiliyor. Burada kübitlere ufkun içi ve dışı gibi bir anlam yüklemedim. Buharlaşan bir kara delik için ışınımı ve geride kalan sistemle korelasyonlarını da modellemek gerekir.»</p>
@@ -83,7 +87,8 @@ T_0&=\tfrac{\pi}{16}\psi^{-4}
 <dl id="pureread"></dl>
 <p class="caption">«Only the central XX interaction crosses this cut. The gold curve is 1 − ½ sin²(πτ/8). The dashed blue line is the full-state purity.|Bu ayrımın iki tarafına da etki eden tek terim ortadaki XX etkileşimi. Altın rengi eğri 1 − ½ sin²(πτ/8) değerini, kesikli mavi çizgi tüm sistemin saflığını gösteriyor.»</p></div></article>
 <article id="waves" class="labpair" hidden>
-<div><h3>«How much of a wave reaches the horizon?|Dalganın ne kadarı ufka ulaşıyor?»</h3>
+<div><div class="operation">«Classical scattering · transmitted flux fraction|Klasik saçılma · geçen akının oranı»</div>
+<h3>«How much of a wave reaches the horizon?|Dalganın ne kadarı ufka ulaşıyor?»</h3>
 <p>«For this question I replaced the static matrix with the wave equation for a massless scalar field outside a Schwarzschild black hole. I send a mode of frequency ω and angular momentum ℓ toward the black hole. Part of the incoming flux is reflected by the curvature potential.|Bu soruda statik matrisin yerine Schwarzschild kara deliğinin dışındaki kütlesiz skaler alanın dalga denklemini aldım. Kara deliğe doğru ω frekansında, açısal momentum sayısı ℓ olan bir dalga gönderiyorum. Eğrilikten kaynaklanan potansiyel, gelen akının bir bölümünü geri yansıtıyor.»</p>
 <div class="eq">[[tex:\frac{d^2u}{dx^2}+(w^2-U_\ell)u=0,\qquad w=M\omega]]</div>
 <div class="eq">[[tex:U_\ell=\left(1-\frac2y\right)\left(\frac{\ell(\ell+1)}{y^2}+\frac2{y^3}\right)]]</div>
@@ -97,7 +102,8 @@ T_0&=\tfrac{\pi}{16}\psi^{-4}
 <p class="caption">«The origin is the zero-frequency limit. I integrated the wave equation at the other points. I checked the flux balance, the effect of moving the boundaries and the analytic lower bound for all 90 cases.|Başlangıç noktası sıfır frekans limitini gösteriyor. Diğer noktalarda dalga denklemini sayısal olarak çözdüm. 90 durumun tamamında akı dengesini, sınırları kaydırmanın etkisini ve analitik alt sınırı denetledim.»</p></div>
 </article>
 <article id="hawking" class="labpair" hidden>
-<div><h3>«Which frequencies reach infinity?|Sonsuza hangi frekanslar ulaşıyor?»</h3>
+<div><div class="operation">«Thermal occupation × transmission · spectral flux|Isıl doluluk × geçiş olasılığı · spektral akı»</div>
+<h3>«Which frequencies reach infinity?|Sonsuza hangi frekanslar ulaşıyor?»</h3>
 <p>«In my poster I asked for the lowest energy. For radiation I need a different observable. How many quanta of frequency ω reach a distant observer per unit time and frequency? I take one real massless scalar field around a fixed Schwarzschild black hole with no incoming thermal bath.|Posterde en düşük enerjiyi aramıştım. Işımayı incelemek için başka bir nicelik seçtim. Uzak bir gözlemciye birim zamanda, birim frekans aralığında kaç kuanta ulaşıyor? Sabit Schwarzschild geometrisinde gerçel, kütlesiz tek bir skaler alan alıyorum. Sonsuzdan gelen bir ısıl banyo yok.»</p>
 <p>«From the scattering calculation I get the probability Γℓ that a mode passes through the curvature barrier. I supply the thermal occupation from Hawking’s result. At infinity, in natural units, w = Mω and|Saçılma hesabından bir modun eğrilik engelini geçme olasılığını (Γℓ) buldum. Isıl doluluk sayısını Hawking’in sonucundan alıyorum. Doğal birimlerde w = Mω olmak üzere sonsuzdaki sayı spektrumu»</p>
 <div class="eq">[[tex:F_N=\frac{d^2N}{dt\,d\omega}\simeq\frac{\sum_{\ell=0}^2(2\ell+1)\Gamma_\ell}{2\pi(e^{8\pi w}-1)}]]</div>
@@ -117,6 +123,7 @@ T_0&=\tfrac{\pi}{16}\psi^{-4}
 </article>
 <article id="thermal-vqe" class="labpair" hidden>
 <div>
+<div class="operation">«Minimize a preparation cost · measure occupation|Hazırlama maliyetini en aza indir · doluluğu ölç»</div>
 <h3>«How many quanta fit in three bits?|Üç bite kaç kuanta sığar?»</h3>
 <p>«In 2022 I minimized the energy of a test particle. Here I use the same steps to prepare a thermal state of one scalar field mode. I supply Hawking’s temperature and use the transmission probabilities from|2022’de bir deneme parçacığının enerjisini en aza indirmiştim. Şimdi aynı adımlarla skaler alanın tek bir modunun ısıl durumunu hazırlıyorum. Hawking sıcaklığını girdi olarak alıyorum. Dalganın geçiş olasılıkları için» <a href="#waves">«the scattering experiment|saçılma hesabını»</a>«.| kullanıyorum.»</p>
 <div class="eq">[[tex:T_H=\frac{1}{8\pi M},\quad w=M\omega,\quad q=e^{-8\pi w}]]
@@ -146,6 +153,7 @@ T_0&=\tfrac{\pi}{16}\psi^{-4}
 </div></article>
 <article id="sampling" class="labpair" hidden>
 <div>
+<div class="operation">«Shell Hamiltonian · error in the lowest energy|Kabuk Hamiltonyeni · en düşük enerjideki hata»</div>
 <h3>«What do a few missing sites cost?|Birkaç konum eksik kalırsa ne olur?»</h3>
 <p>«I took the|Bu deneyde» <a href="#hamiltonian">«same 16 radial sites|aynı 16 radyal noktayı»</a>« between two walls outside the horizon. I prepared the first sine mode on four simulated qubits and recorded the positions I actually saw. Sample-based quantum diagonalization (SQD) solves the smaller matrix on those sites S.| kullandım. Ufkun dışındaki iki duvar arasında ilk sinüs modunu dört kübitlik bir benzetimde hazırladım. Örneklemeye dayalı kuantum köşegenleştirme (SQD), matrisi yalnızca ölçümde gördüğüm konumların oluşturduğu S kümesinde çözüyor.»</p>
 <div class="eq">[[tex:H_{SS}u_S=Eu_S,\qquad r=Hu-Eu]]</div>

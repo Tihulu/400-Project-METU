@@ -548,6 +548,37 @@ header nav{gap:clamp(14px,1.75vw,30px)}
 #slides .norm-grid caption{padding-top:0}
 @media(max-width:600px){#slides .norm-grid{font-size:clamp(12px,3.55vw,16px)}}
 
+/* Keep the observable beside its value on both wide and narrow screens. */
+#simulation-map{border-block:1px solid var(--line);margin:38px 0;padding:30px 0}
+#simulation-map h3{font:480 clamp(31px,3vw,45px)/1.13 var(--serif);margin:12px 0 16px}
+#simulation-map>p{max-width:85ch}
+.map-formula{background:#101923;border-radius:12px;color:#ffcf99;padding:6px 12px}
+.map-links{padding:0;margin:20px 0;list-style:none}
+.map-links li{display:grid;grid-template-columns:30% 1fr;gap:4%;padding:17px 0;border-top:1px solid #2e3948}
+.map-links li p{margin:0;font-size:16px;line-height:1.55}
+.map-links a{font-weight:550}
+.map-links small{display:block;color:var(--muted);font-size:14px}
+.map-links b{font-weight:600;color:#9bebd9;font-variant-numeric:tabular-nums}
+#simulation-map .more{margin-top:22px}
+#checkscale{font-variant-numeric:tabular-nums}
+#checkvals>div{align-items:center}
+#checkvals dt>span{display:block;color:#e3eaf3;line-height:1.2}
+#checkvals .katex-display{margin:4px 0 0;padding:4px 0 5px;text-align:left;overflow:visible}
+#checkvals .katex-display>.katex{text-align:left;font-size:1.08em}
+#checkwhy{color:#c6d9e7}
+.operation,.slide-role{color:#8edaca;font:550 14px/1.45 var(--sans);margin-bottom:13px;letter-spacing:.015em}
+.slide-role{font-size:clamp(14px,1.3vw,21px)}
+@media(max-width:680px){
+ .map-links li{grid-template-columns:1fr;gap:7px}
+ #simulation-map .eq,#normalization .bench .eq{font-size:clamp(11px,3.35vw,16px)}
+ #checkvals>div{gap:5px}
+ #checkvals dt{font-size:13px}
+ #checkvals .katex-display>.katex{font-size:1em}
+ #checkvals dd{font-size:clamp(12px,3.65vw,15px)}
+ #checkscale{font-size:13px}
+ .slide-role{margin-bottom:9px}
+}
+
 /* SPDX-License-Identifier: AGPL-3.0-only */
 #hawking-lab{padding-block:clamp(48px,7vw,100px);border-bottom:1px solid var(--line)}
 #hawking-lab .more{border-top:1px solid var(--line);margin-top:42px;padding-top:24px}

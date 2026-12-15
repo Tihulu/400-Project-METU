@@ -76,7 +76,7 @@ r'[[tex:K=\tfrac12(B\otimes I_4+I_2\otimes B\otimes I_2+I_4\otimes B)]][[tex:H(r
 '«Project K onto 256 Pauli strings. In the poster example the surviving strings contain only I and X, so one measurement setting suffices.|K operatörünü 256 Pauli dizgesine izdüşürelim. Posterdeki örnekte kalan terimlerde yalnızca I ve X var. Bu yüzden tek bir ölçüm bazı yeterlidir.»',
 r'[[tex:c_P=\tfrac1{16}\mathrm{Tr}(PK),\quad K=\sum_P c_P P]][[tex:\left|\psi_0\right\rangle=|{+}{-}{+}{-}\rangle,\quad E_0(K)=\pi/16]]'),
 ('«Measure the energy|Enerjiyi ölçelim»',
-'«VQE tunes rotation angles to minimize the expectation value. Hadamard gates map the X eigenstates to measurable bits. The ideal simulator returned 0101 in all 4,096 shots in our example.|VQE, beklenen değeri en aza indirmek için dönme açılarını ayarlar. Hadamard kapıları X özdurumlarını ölçülebilir bitlere dönüştürür. Örneğimizde ideal simülatör 4.096 ölçümün hepsinde 0101 verdi.»',
+'«SLSQP or SPSA updates the angles. The statevector gives the exact mean for those angles. With shots, I estimate it from repeated X measurements. I compare the final estimate to the lowest eigenvalue of sK.|Açıları SLSQP veya SPSA güncelliyor. Durum vektöründen o açılardaki kesin ortalamayı hesaplıyorum. Örneklemede aynı ortalamayı tekrarlı X ölçümlerinden tahmin ediyorum. Sonucu sK’nın en küçük özdeğeriyle karşılaştırıyorum.»',
 r'[[tex:E(\theta)=s\langle \psi(\theta)|K|\psi(\theta)\rangle\ge s\,\pi/16]][[tex:E_0(1)\simeq 0.134282\quad (M=5)]]'),
 ('«Why do two scans disagree?|İki tarama neden farklı?»',
 '«The original loop doubles K and keeps multiplying the previous matrix. At r = 1, starting from 0.1 predicts 0.04464. Starting at 1 predicts 0.26856. Resetting K gives 0.13428 either way.|Eski döngü K’nın iki katıyla başlayıp bir önceki matrisi çarpmayı sürdürüyor. r = 1 için taramaya 0,1’den başlarsak 0,04464, 1’den başlarsak 0,26856 buluyoruz. Her adımda K’ya dönersek iki durumda da 0,13428 elde ediyoruz.»',
@@ -103,9 +103,9 @@ r'[[tex:U=e^{-i\tau K},\quad\mathrm{Tr}(\rho_A^2)=1-\tfrac12\sin^2(\pi\tau/8)]]'
 r'[[tex:\frac{d^2u}{dx^2}+(w^2-U_\ell)u=0,\quad w=M\omega]][[tex:U_\ell=\left(1-\frac2y\right)\left(\frac{\ell(\ell+1)}{y^2}+\frac2{y^3}\right)]][[tex:y=R/M,\quad x=y+2\ln(y/2-1)]]')
 ])
 deck.insert(5,(
-'«Whose energy?|Neyin enerjisi?»',
-'«M is a parameter. I varied a state of sixteen amplitudes. Two momentum terms can vanish together, but the pair between them still costs π/8. This is how my encoding gives a positive minimum.|M bir parametre. Devrede on altı genlikli bir durumu değiştirdim. İki momentum karesi aynı anda sıfıra inse de aralarındaki çift π/8 katkı veriyor. En düşük enerjinin pozitif çıkmasında kodlamamın payı var.»',
-r'[[tex:(\langle B_{32}\rangle,\langle B_{21}\rangle,\langle B_{10}\rangle)=(0,\pi/8,0)]][[tex:\min\langle K\rangle=\pi/16]]'))
+'«One energy, two calculations|Bir enerji, iki hesap»',
+'«Equation 5 tells me which particle energy to minimize. Equation 12 tells me which Pauli averages to measure for Eq. 11. I can check the circuit by diagonalizing the very same operator. Here the two routes agree after I halve the coefficients in 12.|5. denklem parçacığın hangi enerjisini en aza indireceğimi söylüyor. 12. denklem, 11’deki matris için hangi Pauli ortalamalarını ölçeceğimi gösteriyor. Devreyi aynı matrisi köşegenleştirerek sınayabilirim. Burada iki yol, 12’deki katsayıları yarıya indirince uyuşuyor.»',
+r'[[tex:H_5^{(d)}=sK=H_{12}/2]][[tex:\lambda_{\min}(sK)\leq \min_\theta s\langle K\rangle_\theta]][[tex:M=5,\quad r=1:\quad E_0\simeq 0.13428172]]','presentation-equations'))
 deck.insert(6,(
 '«Where did the halves go?|Paydadaki 2’ler nereye gitti?»',
 '«Call the three squared momenta B<sub>x</sub>, B<sub>y</sub> and B<sub>z</sub>. The poster divides each one by two. With the same momenta and the same radial factor, Eq. 11 doubles every energy.|Üç momentum karesine B<sub>x</sub>, B<sub>y</sub> ve B<sub>z</sub> diyelim. Posterde her birini ikiye bölüyorum. Aynı momentumlar ve aynı yarıçap çarpanıyla 11. denklem tüm enerjileri ikiye katlıyor.»',
@@ -133,7 +133,7 @@ deck.insert(9,(
 r'[[tex:\alpha=\frac{1-M/(2\rho)}{1+M/(2\rho)}]][[tex:E_\infty=-p_t=\alpha\sqrt{m^2+2mH_\Sigma}]]<p class="cite">Bacchini et al. · «Eq. 12, zero shift, mass restored|Denklem 12, sıfır kayma ve açık kütle çarpanı» · arXiv:1801.02378</p>'))
 deck.insert(7,(
 '«What Eq. 12 sends to the circuit|12. denklemde devreye ne veriliyor?»',
-'«X flips a bit, I leaves it unchanged. Each string acts on four qubits from left to right. Collecting repeats leaves eight terms. I put these coefficients from Eq. 11 into my circuit.|X biti tersine çevirir, I aynı bırakır. Her dizge soldan sağa dört kübite etki eder. Tekrarları toplayınca sekiz terim kalıyor. Devreye 11. denklemin bu Pauli katsayılarını verdim.»',
+'«The same eight strings let me estimate both energies. For XXII I average the product of two X outcomes. Its weight is sπ/8 in Eq. 12 and sπ/16 for the poster. This expansion preserves the spectrum of Eq. 11.|Aynı sekiz dizgeyle iki enerjiyi de hesaplayabilirim. XXII için iki X ölçümünün çarpımını ortalıyorum. Katsayısı 12. denklemde sπ/8, posterde sπ/16. Bu açılım 11. denklemin spektrumunu koruyor.»',
 r'[[tex:\begin{aligned}H_{12}=\frac{s\pi}{16}\big[&9\,\mathrm{IIII}+\mathrm{XIII}\\&+3\,\mathrm{IXII}+3\,\mathrm{IIXI}\\&+2\,\mathrm{IIIX}+2\,\mathrm{XXII}\\&+2\,\mathrm{IXXI}+2\,\mathrm{IIXX}\big]\end{aligned}]][[tex:H_{12}=H_{11}=2H_5]]<p class="cite">Dhaulakhandi &amp; Behera · «Eq. 12, grouped terms|Denklem 12, tekrarlar toplandı»</p>'))
 deck.insert(4,(
 '«The four-by-four momentum matrix|Dört satırlık momentum matrisi»',
@@ -180,7 +180,7 @@ deck[18:18]=[
 r'[[tex:B=P^2,\quad K=\frac{B_x+B_y+B_z}{2}]][[tex:H_p^{\rm old}=2K,\quad H_p^{\rm fixed}=\frac{H_p^{\rm old}}{2}=K]][[tex:H_i=s_i K,\quad s_i=\frac12\left(1+\frac{5}{2r_i}\right)^{1/4}]]',
 'presentation-normalization'),
 ('«One radius, four answers|Bir yarıçap, dört sonuç»',
-'«I started at 0.1 and reached r = 1 in ten steps. Halving the coefficients fixed the first point. At later steps I also had to rebuild the operator or the earlier factors stayed in the product.|0,1’den başlayıp onuncu adımda r = 1’e geldim. Katsayıları yarıya indirmek ilk noktayı düzeltti. Sonraki adımlarda önceki çarpanları taşımamak için operatörü her seferinde baştan kurmam gerekti.»',
+'«The table shows four exact minima at step ten, starting at 0.1. I ran VQE separately at each radius for the bottom right cell. In my poster notebook I fit K once per optimizer and scale the result by s at every radius.|Tabloda 0,1’den başlayan taramanın onuncu adımındaki dört kesin minimum var. Sağ alttaki durum için VQE’yi her yarıçapta ayrı çalıştırdım. Poster defterinde ise her yöntemle K’yı bir kez çözüp sonucu her yarıçapta s ile çarptım.»',
 r'<table class="norm-grid"><caption>«Exact minima at r = 1 · M = 5|r = 1 için kesin minimumlar · M = 5»</caption><thead><tr><th scope="col">«Pauli sum|Pauli toplamı»</th><th scope="col">«Carry over|Biriktir»</th><th scope="col">«Start fresh|Baştan kur»</th></tr></thead><tbody><tr><th scope="row">«Original|Eski» · 2K</th><td>«0.04463915|0,04463915»</td><td>«0.26856345|0,26856345»</td></tr><tr><th scope="row">«Halved|Yarısı» · K</th><td>«0.02231957|0,02231957»</td><td class="norm-answer">«0.13428172|0,13428172»</td></tr></tbody></table>[[tex:E_{\rm VQE}\simeq E_0=s_{10}\frac{\pi}{16}\simeq 0.13428172]]<p class="cite">«39 independent statevector runs · SLSQP · Maximum absolute error 4.59 × 10⁻¹³|39 bağımsız durum vektörü hesabı · SLSQP · En büyük mutlak hata 4,59 × 10⁻¹³»</p>')]
 deck.extend([
 ('«Where did the temperature enter?|Sıcaklık hesaba nerede girdi?»',
@@ -203,12 +203,54 @@ r'[[tex:U=e^{r(a^\dagger b^\dagger-ab)},\quad \tanh r=e^{-4\pi w}]][[tex:\langle
 '«I checked a six-qubit split step in Qiskit and ran the full propagation with the classical FFT. At w = 0.12 and ℓ = 0, 48.1135% crosses the barrier. A stationary calculation weighted by the same packet predicts 48.1138%.|Altı kübitli bir adımı Qiskit ile sınayıp tüm yayılımı klasik FFT ile hesapladım. w = 0,12 ve ℓ = 0 için paketin %48,1135’i engeli geçti. Aynı paketin ağırlıklarıyla alınan durağan ortalama %48,1138 verdi.»',
 r'[[tex:y=R/M,\quad x=y+2\ln(y/2-1)]][[tex:U_\ell=(1-2/y)\left[\ell(\ell+1)/y^2+2/y^3\right\rbrack]][[tex:\langle\Gamma_\ell\rangle=\int |A(k)|^2\Gamma_\ell(k)\,dk]]<p class="cite">σ = 40 · Δτ = 0.25 · <a href="https://arxiv.org/abs/0806.2209">«Scalar barrier|Skaler engel»</a></p>')
 ])
+# The short label identifies what the number on each slide represents.
+roles = {
+ 2:'«Eqs. 1–4 · Coordinates|Denklem 1–4 · Koordinatlar»',
+ 3:'«Oscillator · Trace check|Osilatör · İz kontrolü»',
+ 4:'«Eqs. 3–4 · Spatial geometry|Denklem 3–4 · Uzay geometrisi»',
+ 5:'«Oscillator · Known spectrum|Osilatör · Bilinen spektrum»',
+ 6:'«Eqs. 6–8 · Fourier basis|Denklem 6–8 · Fourier bazı»',
+ 7:'«Eqs. 9–10 · Four grid points|Denklem 9–10 · Dört ızgara noktası»',
+ 8:'«Eq. 5 on the grid · K|Izgarada denklem 5 · K»',
+ 9:'«Eq. 5 and Eq. 12 · Test particle|Denklem 5 ve 12 · Deneme parçacığı»',
+ 10:'«From 5 to 11 · Normalization|5’ten 11’e · Normalizasyon»',
+ 11:'«From 11 to 12 · Pauli measurements|11’den 12’ye · Pauli ölçümleri»',
+ 12:'«Spatial slice · Kinetic energy|Uzay kesiti · Kinetik enerji»',
+ 13:'«Radial shell · Lowest level|Radyal kabuk · En düşük düzey»',
+ 14:'«Static exterior · Energy at infinity|Durağan dış bölge · Sonsuzdaki enerji»',
+ 15:'«Eq. 5 · Pauli coefficients of K|Denklem 5 · K’nın Pauli katsayıları»',
+ 16:'«Eqs. 13–14 · Variational bound|Denklem 13–14 · Varyasyonel alt sınır»',
+ 17:'«Eq. 12 at step one · Reconstructed minima|İlk adımda denklem 12 · Hesaplanan minimumlar»',
+ 18:'«Control · Zero mass|Kontrol · Sıfır kütle»',
+ 19:'«Corrected circuit · Eq. 12 divided by two|Düzeltilmiş devre · Denklem 12’nin yarısı»',
+ 20:'«Exact minima and independent VQE|Kesin minimumlar ve bağımsız VQE»',
+ 21:'«Larger grid · Spectrum of Kq|Geniş ızgara · Kq spektrumu»',
+ 22:'«Archive · Sampled VQE versus loop minimum|Arşiv · Örneklemeli VQE ve döngü minimumu»',
+ 23:'«Optimizer benchmark · Error on K|Yöntem karşılaştırması · K üzerindeki hata»',
+ 24:'«Unitary evolution · Purity|Üniter evrim · Saflık»',
+ 25:'«Scalar wave · Transmission|Skaler dalga · Geçiş olasılığı»',
+ 26:'«Shell · Projected energy|Kabuk · İzdüşümle enerji»',
+ 27:'«Shell · Sampled subspace|Kabuk · Örneklenen alt uzay»',
+ 28:'«Paper · Energy fit|Makale · Enerjiye eğri uydurma»',
+ 29:'«Scale test · Energy and temperature|Ölçek kontrolü · Enerji ve sıcaklık»',
+ 30:'«Semiclassical spectrum · Flux|Yarı klasik spektrum · Akı»',
+ 31:'«Thermal VQE · Occupation|Isıl VQE · Doluluk»',
+ 32:'«Finite register · Truncation error|Sonlu yazmaç · Kesme hatası»',
+ 33:'«Horizon model · Input phase|Ufuk modeli · Giriş fazı»',
+ 34:'«Inverse QFT · Thermal ratio|Ters QFT · Isıl oran»',
+ 35:'«Occupation and transmission · Power|Doluluk ve geçiş · Güç»',
+ 36:'«Thermal circuit · Sampling error|Isıl devre · Örnekleme hatası»',
+ 37:'«Pair creation · Cutoff|Çift üretimi · Kesme düzeyi»',
+ 38:'«Wave packet · Transmission|Dalga paketi · Geçiş olasılığı»',
+}
+assert set(roles)==set(range(2,len(deck)+1))
 slides=''
 for i,(title,story,formula,*anchor) in enumerate(deck):
  slide_id=f' id="{anchor[0]}"' if anchor else ''
- slides+='<article'+slide_id+(' hidden' if i else ' class="first"')+'><h2>'+title+'</h2><p>'+story+'</p><div class="slideformula">'+formula+'</div></article>'
+ role='<div class="slide-role">'+roles[i+1]+'</div>' if i else ''
+ slides+='<article'+slide_id+(' hidden' if i else ' class="first"')+'>'+role+'<h2>'+title+'</h2><p>'+story+'</p><div class="slideformula">'+formula+'</div></article>'
 s=src.joinpath('page.template').read_text()
-for key,value in dict(PAPER_SECTION=src.joinpath('paper.in').read_text(),EQUATION_WALK=src.joinpath('equations.in').read_text(),SLIDECOUNT=str(len(deck)),HAWKING_LAB=src.joinpath('hawking.in').read_text(),EXPERIMENTS=src.joinpath('experiments.in').read_text(),ARCHIVE=src.joinpath('archive.in').read_text(),WIDTHS=widths,TOPICS=topics,LESSONS=lessons,RESOURCES=resources,SETUP=setup(False),IBMSET=setup(True),SLIDES=slides,ROOT_URL=repo+'/blob/main/',REPO_URL=repo).items():s=s.replace(key,value)
+for key,value in dict(PAPER_SECTION=src.joinpath('paper.in').read_text(),SIMULATION_MAP=src.joinpath('simulation-map.in').read_text(),EQUATION_WALK=src.joinpath('equations.in').read_text(),SLIDECOUNT=str(len(deck)),HAWKING_LAB=src.joinpath('hawking.in').read_text(),EXPERIMENTS=src.joinpath('experiments.in').read_text(),ARCHIVE=src.joinpath('archive.in').read_text(),WIDTHS=widths,TOPICS=topics,LESSONS=lessons,RESOURCES=resources,SETUP=setup(False),IBMSET=setup(True),SLIDES=slides,ROOT_URL=repo+'/blob/main/',REPO_URL=repo).items():s=s.replace(key,value)
 s=re.sub(r'ICON\((\w+)\)',icon,s)
 for i,(slug,lang,suff) in enumerate([('index','en',''),('tr','tr','tr.')]):
  t=re.sub('«([^«»|]*)\\|([^«»]*)»',lambda m:m[i+1],s).replace('LANG',lang).replace('SUFFIX',suff)

@@ -164,6 +164,7 @@
     put('eq-scale',num(s,8));
     put('eq-five',num(s*Math.PI/16,8));
     put('eq-twelve',num(s*Math.PI/8,8));
+    put('eq-matched',num((s*Math.PI/8)/2,8));
     for (const button of all('[data-eqr]'))
       button.setAttribute('aria-pressed',String(+button.dataset.eqr===radius));
   }
@@ -189,7 +190,10 @@
   $('#close').onclick=()=>dialog.close();
   dialog.onclose=()=>{
     document.body.classList.remove('presenting');
-    if(location.hash==='#presentation-hawking'){
+    if(location.hash==='#presentation-equations'){
+      history.replaceState(null,'',location.pathname+location.search+'#simulation-map');
+      $('#simulation-map').scrollIntoView();
+    }else if(location.hash==='#presentation-hawking'){
       history.replaceState(null,'',location.pathname+location.search+'#hawking-lab');
       $('#hawking-lab').scrollIntoView();
     }else if(location.hash==='#presentation-normalization'){
@@ -220,11 +224,12 @@
   function route(){
     const m=location.hash.match(/^#step-([1-7])$/);
     if(m)showStep(+m[1]-1,true);
-    if(['#presentation-normalization','#presentation-hawking'].includes(location.hash)){
+    if(['#presentation-equations','#presentation-normalization','#presentation-hawking'].includes(location.hash)){
       openDeck(slides.findIndex(s=>s.id===location.hash.slice(1)));
     }else if(location.hash==='#presentation')openDeck();
     else if(dialog.open)dialog.close();
     if(location.hash==='#hardware')$('#hardware').open=true;
+    if(location.hash==='#ar-oscillator')$('#ar-oscillator').open=true;
     shareState();
   }
   window.addEventListener('hashchange',route);

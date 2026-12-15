@@ -10,6 +10,83 @@ I also need to correct a sentence on slide 3. [Kohli](https://arxiv.org/abs/1110
 
 [Examine the six scans](https://tihulu.github.io/400-Project-METU/#runs) · [Run my follow-up notebook](../notebooks/radius-study.ipynb) · [Results and methods](../further/README.md)
 
+<a id="simulation-map"></a>
+
+## Which equation does each calculation use?
+
+I use the equation numbers from [Dhaulakhandi and Behera](https://arxiv.org/pdf/2112.15508#page=2). Eq. 5 specifies the kinetic energy of the model. Eq. 12 tells me which Pauli measurements reproduce **the matrix printed in Eq. 11**. I can use either diagonalization or VQE on either matrix. A comparison of solvers only makes sense at the same normalization.
+
+| Equation | Purpose | What I use in the calculation |
+|---|---|---|
+| 1–4 | Specify the geometry and relate the two radii | $R=\rho(1+M/(2\rho))^2$ relates areal and isotropic radii. I use $G=c=1$. |
+| 5 | Choose a kinetic energy at a fixed input radius | $H_5=s\sum_a P_a^2/2$, $s=\tfrac12(1+M/(2r))^{1/4}$ |
+| 6–10 | Build the finite position and momentum matrices | $Q_{jj}=\sqrt{\pi/(2N)}(j-N/2)$, $P=F^\dagger QF$, $B=P^2$ |
+| 11 | Place three copies of B on neighboring pairs | $H_{11}=s(B_x+B_y+B_z)=2sK$ |
+| 12 | Write that matrix as measurable Pauli strings | $H_{12}=\sum_W c_W W=H_{11}$, $c_W=\mathrm{Tr}(W H_{11})/16$ |
+| 13–14 | Bound the exact mean energy of a normalized trial state | $\langle H\rangle_\theta=\sum_n p_n E_n\ge E_0(H)$, $\sum_n p_n=1$ |
+| 15–16 | Prepare the paper’s trial states | The paper gives $U_3$ and CNOT. My archived radius notebook uses $R_y$ and CZ. |
+
+The paper’s inner factors of ½ disappear between 5 and 11. The Pauli expansion in 12 preserves the spectrum of 11. With my four-qubit grid, $K=(B_x+B_y+B_z)/2$ and $k_0=\lambda_{\min}(K)=\pi/16$. For the poster I use $H_5^{(d)}=H_{12}/2=sK$.
+
+[Try the four curves](https://tihulu.github.io/400-Project-METU/#check) · [Open slide 9](https://tihulu.github.io/400-Project-METU/#presentation-equations) · [Full equations, including the gates](https://tihulu.github.io/400-Project-METU/#equations)
+
+
+### How to read the plots
+
+| Calculation | Operator or output | How I get the number |
+|---|---|---|
+| [Poster curve](https://tihulu.github.io/400-Project-METU/#model) | $E_i=s_i k_0$ | Lowest eigenvalue on the selected grid. At four qubits I can also try all 16 X sign patterns. |
+| [Eq. 12 once](https://tihulu.github.io/400-Project-METU/#check) | $2s_i k_0$ | Minimum with the original eight coefficients at just this radius. |
+| [2022 loop](https://tihulu.github.io/400-Project-METU/#runs) | $2k_0\prod_{j=1}^i s_j$ | Exact minimum of the accumulated matrix. The red points estimate its energy and were read from saved plots. |
+| [Halve the coefficients only](https://tihulu.github.io/400-Project-METU/#check) | $k_0\prod_{j=1}^i s_j$ | This control keeps the scan history. At zero mass, every extra step still halves the energy. |
+| [Fit K once](../notebooks/VQE.ipynb) | $s_i\langle K\rangle_{\theta_*}$ | Each optimizer fits K once. The 39 points reuse that fit because all scales are positive. |
+| [39 independent VQE runs](../notebooks/normalization.ipynb) | $\langle s_i K\rangle_{\theta_i^*}$ | I reset the matrix and restart SLSQP from the same angles at every radius. I compare each estimate with $s_i k_0$. |
+
+**What do the run labels mean?** SLSQP and SPSA choose circuit angles. In my saved notebook plots, Aer labels the sampled stage. The statevector stage starts at the fitted angles and optimizes again using ideal expectations. Both stages simulate the circuit. The exact minimum of the loop is calculated independently of either stage.
+
+
+### One measurement, two normalizations
+
+Let $x_3,x_2$ be outcomes of the X measurement on the first two qubits, each equal to $+1$ or $-1$. I average their product over $L$ shots. The data are the same in both reconstructions. The contribution changes with the coefficient.
+
+$$
+\widehat{\langle XXII\rangle}=\frac1L\sum_{b=1}^{L}x_3^{(b)}x_2^{(b)},\qquad
+c_{XXII}^{(12)}=\frac{s\pi}{8},\quad c_{XXII}^{(5)}=\frac{s\pi}{16}.
+$$
+
+All eight strings use only I and X. One measurement basis gives all of them. The exact variational mean obeys Eq. 14. A finite sample can fall below the lowest eigenvalue. The [worked example](../web/vqe_example.py) fits K with a statevector before measuring simulated counts. Its optional IBM branch is disabled by default.
+
+**Which circuit did I use?** The [paper](https://arxiv.org/pdf/2112.15508#page=4) defines $U_3$ and CNOT. In the [saved notebook](../hawkingradipytsim.ipynb) I used $R_y$ and CZ for both stages. The standalone [2022 Python script](../hawkingrad.py#L125-L153) uses $R_x,R_y,R_z$ with CZ in the first stage and CX in the second. Its parameterization differs from the saved runs. The new normalization check follows the notebook’s gate pattern.
+
+$$
+U_3(\theta,\phi,\lambda)=
+\begin{pmatrix}
+\cos(\theta/2)&-e^{i\lambda}\sin(\theta/2)\\
+e^{i\phi}\sin(\theta/2)&e^{i(\phi+\lambda)}\cos(\theta/2)
+\end{pmatrix},\qquad
+{\rm CNOT}\lvert a,b\rangle=\lvert a,b\oplus a\rangle.
+$$
+
+$$
+R_y(\theta)=U_3(\theta,0,0),\qquad
+{\rm CZ}\lvert a,b\rangle=(-1)^{ab}\lvert a,b\rangle.
+$$
+
+
+### Which runs use another observable?
+
+| Calculation | Quantity | What I compare |
+|---|---|---|
+| [Oscillator](../examples/phys400/runhamiltonian.py) | $H=(P^2+Q^2)/2$ | I check the trace normalization with the known value $E_0=1/2$. |
+| [Optimizers](../further/optimizers.py) | $\lvert\langle K\rangle-\pi/16\rvert$ | Six methods use exact or sampled means. I score the fitted state before applying $s$. |
+| [Width](../notebooks/variable-width.ipynb) · [Lanczos](../further/lanczos.py) | $\lambda_{\min}(K_q)$ | VQE and dense solutions for 4–8 qubits. Classical matrix-free Lanczos extends the grid to 16 qubits. |
+| [Reversibility](https://tihulu.github.io/400-Project-METU/#purity) | $\mathrm{Tr}(\rho_A^2)$ | Purity of two qubits under $e^{-i\tau K}$. The split is a choice of subsystem. |
+| [Particle action](../further/hamiltonian.py) · [Modes](../further/modern.py) | $T_\Sigma=K/(m\psi^4)$, $H_{\rm shell}u=(-u''+Mu/R^3)/(2m)$ | Fixed-radius kinetic energy versus a wavefunction spanning the shell. Projected and sampled subspaces approximate the latter. |
+| [Waves](../further/scattering.py) · [Packet](../further/wave_packet.py) | $\Gamma_\ell(\omega)$ | Stationary flux transmission and a packet’s transmitted probability averaged over its bandwidth. |
+| [Thermal VQE](../further/pair_vqe.py) · [Training](../further/thermal_optimizers.py) | $\langle H_{\rm prep}\rangle$, $\bar n=\langle N_A\rangle$ | I supply $T_H=1/(8\pi M)$, minimize the preparation cost and measure occupation independently. |
+| [Horizon](../further/horizon_qft.py) · [Pairs](../further/squeezing.py) | $q=P(-\nu)/P(+\nu)$ at large frequency, $\tanh z=e^{-\omega/(2T_H)}$ | I infer a thermal ratio from a ray model by inverse QFT. In a separate experiment I supply the temperature and create pairs by squeezing. |
+| [Spectrum](../further/hawking.py) | $\frac{d^2N}{dt\,d\omega}=\frac{\bar n}{2\pi}\sum_{\ell=0}^2(2\ell+1)\Gamma_\ell$ | I combine occupation and transmission for a scalar field over a finite band. The poster energy does not enter the flux. |
+
 ## 1. Start with a known spectrum
 
 In [the oscillator notebook](../workingcopyofharmonicosc.ipynb), the lowering operator has entries $a_{n-1,n}=\sqrt n$ for $n=1,\ldots,15$. In oscillator units,

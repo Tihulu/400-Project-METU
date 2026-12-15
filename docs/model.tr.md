@@ -10,6 +10,83 @@ Artık [iki parçacık Hamiltonyenini de türetiyorum](../further/hamiltonian.tr
 
 [Altı taramayı karşılaştır](https://tihulu.github.io/400-Project-METU/tr.html#runs) · [Yeni hesabı çalıştır](../notebooks/radius-study.tr.ipynb) · [Sonuçlar ve yöntemler](../further/README.tr.md)
 
+<a id="simulation-map"></a>
+
+## Hangi hesap hangi denklemi kullanıyor?
+
+Denklem numaralarını [Dhaulakhandi ve Behera’dan](https://arxiv.org/pdf/2112.15508#page=2) aldım. 5. denklem modelin kinetik enerjisini tanımlıyor. 12. denklem, **11’de yazılan matrisi** hangi Pauli ölçümleriyle elde edebileceğimi gösteriyor. Her iki matrisi de köşegenleştirebilir veya VQE ile çözebilirim. Çözücüleri karşılaştırırken normalizasyonu aynı tutuyorum.
+
+| Denklem | Görevi | Hesapta kullandığım ifade |
+|---|---|---|
+| 1–4 | Geometriyi tanımla, iki yarıçapı ilişkilendir | $R=\rho(1+M/(2\rho))^2$ alan yarıçapını izotropik yarıçapa bağlar. $G=c=1$ aldım. |
+| 5 | Seçilen yarıçapta kinetik enerjiyi tanımla | $H_5=s\sum_a P_a^2/2$, $s=\tfrac12(1+M/(2r))^{1/4}$ |
+| 6–10 | Sonlu konum ve momentum matrislerini kur | $Q_{jj}=\sqrt{\pi/(2N)}(j-N/2)$, $P=F^\dagger QF$, $B=P^2$ |
+| 11 | B’yi üç komşu kübit çiftine yerleştir | $H_{11}=s(B_x+B_y+B_z)=2sK$ |
+| 12 | Bu matrisi ölçülebilir Pauli dizgelerine aç | $H_{12}=\sum_W c_W W=H_{11}$, $c_W=\mathrm{Tr}(W H_{11})/16$ |
+| 13–14 | Normalize edilmiş deneme durumunun kesin ortalama enerjisine alt sınır koy | $\langle H\rangle_\theta=\sum_n p_n E_n\ge E_0(H)$, $\sum_n p_n=1$ |
+| 15–16 | Makaledeki deneme durumlarını hazırla | Makalede $U_3$ ve CNOT tanımlanıyor. Arşivdeki yarıçap defterimde $R_y$ ve CZ kullandım. |
+
+İçteki ½ çarpanları 5’ten 11’e geçerken kayboluyor. 12’deki Pauli açılımı 11’in spektrumunu koruyor. Dört kübitli ızgaramda $K=(B_x+B_y+B_z)/2$ ve $k_0=\lambda_{\min}(K)=\pi/16$. Poster için $H_5^{(d)}=H_{12}/2=sK$ kullanıyorum.
+
+[Dört eğriyi dene](https://tihulu.github.io/400-Project-METU/tr.html#check) · [9. slaytı aç](https://tihulu.github.io/400-Project-METU/tr.html#presentation-equations) · [Kapılar dahil tüm denklemler](https://tihulu.github.io/400-Project-METU/tr.html#equations)
+
+
+### Grafikler nasıl okunur?
+
+| Hesap | Operatör veya çıktı | Sayıyı nasıl buluyorum? |
+|---|---|---|
+| [Poster eğrisi](https://tihulu.github.io/400-Project-METU/tr.html#model) | $E_i=s_i k_0$ | Seçilen ızgaranın en küçük özdeğeri. Dört kübitte 16 X işaret düzenini tek tek de deneyebilirim. |
+| [Denklem 12, tek adım](https://tihulu.github.io/400-Project-METU/tr.html#check) | $2s_i k_0$ | Özgün sekiz katsayıyla yalnızca o yarıçap için hesaplanan minimum. |
+| [2022 döngüsü](https://tihulu.github.io/400-Project-METU/tr.html#runs) | $2k_0\prod_{j=1}^i s_j$ | Birikimli matrisin kesin minimumu. Kırmızı noktalar kayıtlı grafiklerden okuduğum VQE tahminleri. |
+| [Yalnızca katsayıları yarıya indir](https://tihulu.github.io/400-Project-METU/tr.html#check) | $k_0\prod_{j=1}^i s_j$ | Bu kontrolde geçmiş çarpanları korudum. Kütle sıfırken bile her yeni adım enerjiyi yarıya indiriyor. |
+| [K’yı bir kez çöz](../notebooks/VQE.tr.ipynb) | $s_i\langle K\rangle_{\theta_*}$ | Her yöntem K’yı bir kez en aza indiriyor. Tüm çarpanlar pozitif olduğu için 39 noktada aynı sonucu ölçekliyorum. |
+| [39 bağımsız VQE hesabı](../notebooks/normalization.tr.ipynb) | $\langle s_i K\rangle_{\theta_i^*}$ | Her yarıçapta matrisi yeniden kurup SLSQP’yi aynı açılardan başlatıyorum. Her tahmini $s_i k_0$ ile karşılaştırıyorum. |
+
+**Çalıştırma adları ne anlama geliyor?** Devre açılarını SLSQP ve SPSA seçiyor. Defterimdeki grafiklerde Aer, örneklemeli aşamanın etiketi. İkinci aşamada bulunan açılardan başlayıp ideal durum vektörünün beklenti değerleriyle yeniden optimizasyon yapıyorum. Her iki aşama da benzetim. Döngünün kesin minimumunu bunlardan bağımsız hesaplıyorum.
+
+
+### Bir ölçüm, iki normalizasyon
+
+İlk iki kübitin X ölçüm sonuçlarına $x_3,x_2$ diyorum. Her sonuç $+1$ veya $-1$. Çarpımlarının $L$ ölçümdeki ortalamasını alıyorum. Aynı ölçüm verisini kullanıyorum. Enerjiye katkı, seçtiğim katsayıya göre değişiyor.
+
+$$
+\widehat{\langle XXII\rangle}=\frac1L\sum_{b=1}^{L}x_3^{(b)}x_2^{(b)},\qquad
+c_{XXII}^{(12)}=\frac{s\pi}{8},\quad c_{XXII}^{(5)}=\frac{s\pi}{16}.
+$$
+
+Sekiz dizgede yalnızca I ve X var. Tek ölçüm bazı hepsi için yeterli. Kesin varyasyonel ortalama 14. denklemi sağlar. Sonlu örneklerden gelen tahmin en küçük özdeğerin altına düşebilir. [Çalışan örnekte](../web/vqe_example.py) önce durum vektörüyle K’yı en aza indiriyor, sonra benzetimde ölçüm yapıyorum. İsteğe bağlı IBM adımı varsayılan olarak kapalı.
+
+**Hangi devreyi kullandım?** [Makale](https://arxiv.org/pdf/2112.15508#page=4) $U_3$ ve CNOT kapılarını tanımlıyor. [Kayıtlı defterde](../hawkingradipytsim.ipynb) iki aşamada da $R_y$ ve CZ kullandım. Ayrı duran [2022 Python betiğinde](../hawkingrad.py#L125-L153) ise $R_x,R_y,R_z$ dönüşümlerini ilk aşamada CZ, ikinci aşamada CX ile birleştirmişim. Yeni normalizasyon deneyinde kayıtlı defterdeki kapı düzenini kullandım.
+
+$$
+U_3(\theta,\phi,\lambda)=
+\begin{pmatrix}
+\cos(\theta/2)&-e^{i\lambda}\sin(\theta/2)\\
+e^{i\phi}\sin(\theta/2)&e^{i(\phi+\lambda)}\cos(\theta/2)
+\end{pmatrix},\qquad
+{\rm CNOT}\lvert a,b\rangle=\lvert a,b\oplus a\rangle.
+$$
+
+$$
+R_y(\theta)=U_3(\theta,0,0),\qquad
+{\rm CZ}\lvert a,b\rangle=(-1)^{ab}\lvert a,b\rangle.
+$$
+
+
+### Hangi deneylerde ölçülen nicelik değişiyor?
+
+| Hesap | Nicelik | Neyi karşılaştırıyorum? |
+|---|---|---|
+| [Osilatör](../examples/phys400/runhamiltonian.py) | $H=(P^2+Q^2)/2$ | Bilinen $E_0=1/2$ değeriyle iz normalizasyonunu sınıyorum. |
+| [Optimizasyon](../further/optimizers.py) | $\lvert\langle K\rangle-\pi/16\rvert$ | Altı yöntem kesin veya örneklemeli ortalama kullanıyor. Bulunan durumu $s$ ile çarpmadan değerlendiriyorum. |
+| [Kübit sayısı](../notebooks/variable-width.tr.ipynb) · [Lanczos](../further/lanczos.py) | $\lambda_{\min}(K_q)$ | 4–8 kübit için VQE ve matris çözümü. Klasik Lanczos ile matrisi saklamadan 16 kübitlik ızgaraya çıkıyorum. |
+| [Tersinirlik](https://tihulu.github.io/400-Project-METU/tr.html#purity) | $\mathrm{Tr}(\rho_A^2)$ | $e^{-i\tau K}$ evriminde iki kübitin saflığı. Hangi kübitleri izleyeceğimi ben seçiyorum. |
+| [Parçacık eylemi](../further/hamiltonian.py) · [Modlar](../further/modern.py) | $T_\Sigma=K/(m\psi^4)$, $H_{\rm shell}u=(-u''+Mu/R^3)/(2m)$ | Önce yarıçapı sabit tutuyorum. Kabukta dalga fonksiyonu tüm aralığa yayılıyor. Modlarla ve örneklenen alt uzaylarla kabuğun en düşük enerjisini bulmaya çalışıyorum. |
+| [Dalgalar](../further/scattering.py) · [Paket](../further/wave_packet.py) | $\Gamma_\ell(\omega)$ | Tek frekansta geçen akı oranı ve paketin frekans dağılımına göre ortalanmış geçiş olasılığı. |
+| [Isıl VQE](../further/pair_vqe.py) · [Eğitim](../further/thermal_optimizers.py) | $\langle H_{\rm prep}\rangle$, $\bar n=\langle N_A\rangle$ | $T_H=1/(8\pi M)$ sıcaklığını veriyorum. Hazırlama maliyetini en aza indirip doluluğu ayrıca ölçüyorum. |
+| [Ufuk](../further/horizon_qft.py) · [Çiftler](../further/squeezing.py) | $q=P(-\nu)/P(+\nu)$ yüksek frekansta, $\tanh z=e^{-\omega/(2T_H)}$ | Işın modelinde ters QFT ile ısıl oranı kestiriyorum. Ayrı bir deneyde sıcaklığı girdi olarak verip sıkıştırmayla çiftler üretiyorum. |
+| [Spektrum](../further/hawking.py) | $\frac{d^2N}{dt\,d\omega}=\frac{\bar n}{2\pi}\sum_{\ell=0}^2(2\ell+1)\Gamma_\ell$ | Skaler alan için sonlu bir bantta doluluk ve geçiş olasılığını birleştiriyorum. Poster enerjisi akı hesabına girmiyor. |
+
 ## 1. Bilinen bir spektrumla başlamak
 
 [Osilatör defterinde](../workingcopyofharmonicosc.ipynb) alçaltma operatörünün sıfırdan farklı elemanları $n=1,\ldots,15$ için $a_{n-1,n}=\sqrt n$ biçiminde tanımlanıyor. Osilatör birimlerinde konum, momentum ve enerji operatörleri şöyle yazılıyor.

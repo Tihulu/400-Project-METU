@@ -3,6 +3,7 @@
 <h2>«The peak at r = 0.2|r = 0,2’deki tepe»</h2>
 <p class="intro">«On slide 15 I flagged the points below r = 1. I went back to the six plots saved in the notebook and read off the markers. In the first Aer scan, SLSQP reaches about 1.84 at r = 0.2. The blue curve gives 0.188. I needed two checks to account for the difference.|15. slaytta r = 1’in altındaki sapmaya dikkat çekmiştim. Defterde kalan altı grafiğe dönüp noktaları tek tek okudum. İlk Aer taramasında SLSQP, r = 0,2’de yaklaşık 1,84 veriyor. Mavi eğride aynı noktada 0,188 var. Farkı anlamak için iki ayrı hesabı kontrol ettim.»</p>
 
+<p class="caption">«SLSQP and SPSA choose circuit angles. In these saved plots “Aer” labels the sampled stage and “statevector” the ideal refinement. The second stage starts at the angles found in the first. Both use the loop operator. I read the red points from the images and calculate the three comparison values independently.|Devre açılarını SLSQP veya SPSA seçiyor. Bu grafiklerde “Aer” örneklemeli aşamayı, “durum vektörü” ideal beklenti değeriyle yapılan ikinci optimizasyonu gösteriyor. İlk aşamada bulunan açılarla ikinciye başlıyorum. İkisinde de döngüdeki operatör kullanılıyor. Kırmızı noktaları görüntüden okuyup üç karşılaştırma değerini ayrıca hesaplıyorum.»</p>
 <div class="ar-presets" role="group" aria-label="«Jump to an observation|Örnek bir gözleme git»">
 <button type="button" data-archive="4" aria-pressed="true">«Aer peak · 0.2|Aer tepesi · 0,2»</button>
 <button type="button" data-archive="3" aria-pressed="false">«Start at 0.1|0,1’den başla»</button>
@@ -32,9 +33,9 @@
 <input type="range" min="0.1" max="3.9" step="0.1" value="0.2" id="ar-radius">
 <dl aria-live="polite" aria-atomic="true">
 <div class="ar-red"><dt>«Red · From the image|Kırmızı · Grafikten okunan»</dt><dd id="ar-red">«≈ 1.84|≈ 1,84»</dd></div>
-<div class="ar-blue"><dt>«Blue · Recalculated reference|Mavi · Yeniden hesaplanan referans»</dt><dd id="ar-blue">«0.188184|0,188184»</dd></div>
-<div><dt>«Doubled coefficients only|Yalnızca katsayılar iki katına çıkarsa»</dt><dd id="ar-double">«0.376369|0,376369»</dd></div>
-<div class="ar-gold"><dt>«Exact minimum of the loop|Döngüdeki kesin minimum»</dt><dd id="ar-loop">«0.424939|0,424939»</dd></div>
+<div class="ar-blue"><dt>«Blue · Eq. 5|Mavi · Denklem 5» · sᵢπ/16</dt><dd id="ar-blue">«0.188184|0,188184»</dd></div>
+<div><dt>«Eq. 12 · One step|Denklem 12 · Tek adım» · sᵢπ/8</dt><dd id="ar-double">«0.376369|0,376369»</dd></div>
+<div class="ar-gold"><dt>«Loop minimum|Döngü minimumu» · (π/8) ∏ sⱼ</dt><dd id="ar-loop">«0.424939|0,424939»</dd></div>
 <div><dt>«Red / loop minimum|Kırmızı / döngü minimumu»</dt><dd id="ar-ratio"></dd></div></dl>
 <p class="caption">«Four qubits · M = 5 · The archive uses simulator runs with fixed settings.|Dört kübit · M = 5 · Arşivdeki benzetimlerin ayarları sabit.»</p>
 </div>

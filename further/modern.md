@@ -6,6 +6,14 @@ I started with a puzzle. The first sine mode of a flat box is already a good app
 
 The reason is easiest to see on the grid. A missed point forces a zero in the trial wavefunction. Missing a point in the middle can split the box in two. A few smooth sine waves cover the whole box from the start.
 
+**What I compare.** I approximate the lowest eigenvalue of a 16-site radial shell. The second derivative uses proper distance. I compare projection onto sine modes with selection of sites from samples. Here four qubits label positions. In Eq. 12 the same number of qubits carried three overlapping momentum blocks.
+
+$$
+H_{\rm shell}u=\frac{-u^{\prime\prime}+(M/R^3)u}{2m}
+$$
+
+[Equations and experiments](https://tihulu.github.io/400-Project-METU/#simulation-map) · [Open the slides](https://tihulu.github.io/400-Project-METU/#presentation-equations) · [Methods and outputs](../docs/model.md#simulation-map)
+
 ## One Hamiltonian, two bases
 
 I use a spinless test particle on a fixed spatial slice, in units $G=c=\hbar=1$. The particle mass is $m=1$, the source mass is $M=5$, and the radial wavefunction vanishes at the two walls $R/M=2.5$ and $6$. For angular momentum $\ell=0$ I write the radial part as $u(s)/R(s)$, where $s$ measures proper distance from the inner wall.

@@ -6,6 +6,14 @@
 
 $G=c=\hbar=1$ alıyorum. Kaynağın kütlesi model biriminde $M=5$. Spini sıfır olan deneme parçacığının kütlesini $m=1$ seçtim, geometriye geri etkisini ihmal ettim. Metrik imzam $(-,+,+,+)$. Önce posterde “3+0” dediğim uzaysal kesitin geometrisini ele aldım. Ardından uzaktaki gözlemcinin enerji dediği niceliği türettim. İki sorunun cevabı farklı.
 
+**Karşılaştırdığım nicelikler** Aynı momentum ızgarasıyla poster modelini sabit yarıçaptaki uzaysal kinetik enerjiyle karşılaştırıyorum. 12. denklem poster enerjisinin iki katını veriyor. Ters metrikte $\psi$’nin üssü değişiyor. Kabukta tek bir dalga fonksiyonu birçok yarıçapa yayılıyor ve yeni bir özdeğer problemi çözüyorum.
+
+$$
+\psi=1+M/(2\rho),\quad H_5^{(d)}=\tfrac12\psi^{1/4}K,\quad T_\Sigma=\psi^{-4}K/m
+$$
+
+[Denklemler ve deneyler](https://tihulu.github.io/400-Project-METU/tr.html#simulation-map) · [Sunumda aç](https://tihulu.github.io/400-Project-METU/tr.html#presentation-equations) · [Yöntemler ve çıktılar](../docs/model.tr.md#simulation-map)
+
 ## 1 · Hangi yarıçap?
 
 **1–4. denklemlerdeki yarıçaplar.** Kürenin alanından bulduğum yarıçapa $R$, izotropik yarıçapa $\rho$ diyorum. $\theta,\varphi$ açıları yönü belirliyor. Birim kürede $d\Omega^2=d\theta^2+\sin^2\theta\,d\varphi^2$.

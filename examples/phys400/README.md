@@ -62,6 +62,10 @@ The 2022 script used the numerator alone. The identity coefficient changes from 
 
 ### Test particle
 
+**The two routes to the same energy.** The `exact` column diagonalizes Eq. 5 on the grid. For `vqe` I measure the Pauli strings from Eq. 12 with halved weights and reuse one fitted state. The `doubled` column applies Eq. 12 unchanged at each radius. The `legacy_min` column keeps the accumulated multipliers. Both control columns give exact minima of the corresponding operators.
+
+[See all four cases](https://tihulu.github.io/400-Project-METU/#check) · [Compare with 39 independent fits](../../notebooks/normalization.ipynb) · [Circuit and solver guide](../../docs/model.md#simulation-map)
+
 In the [paper that got me started](https://arxiv.org/pdf/2112.15508#page=2), the kinetic term changes between Eqs. 5 and 11. Here $M$ is the source mass, $r$ the scan parameter and $G=1$. Each $B_i$ is the same four-point squared momentum acting on a different pair of qubits. The pairs overlap. With the same grid in both expressions,
 
 $$

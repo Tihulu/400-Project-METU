@@ -6,6 +6,14 @@ Artık [iki parçacık Hamiltonyenini de türetiyorum](../further/hamiltonian.tr
 
 Sunumun üçüncü slaytında ve posterin özetinde, varyasyonel kuantum özdeğer çözücüsüyle (VQE) tahmin ettiğim temel durum enerjisinin yarıçapla nasıl değiştiğini sordum. Beni bu deneye yönelten, kuantum mekaniğinde tersinirlik ve bilgi kaybı üzerine sorulardı. Deneyde her yarıçap için sonlu boyutlu bir Hamiltonyenin beklenen değerini hesapladım. Aşağıdaki kontrolleri projeyi yeniden incelerken yaptım. Sayfa numaralarını verirken her PDF’in ilk sayfasını 1 olarak aldım.
 
+5. denklemdeki enerjiyi 11’deki matrise ve 12’deki ölçüm katsayılarına kadar izliyorum. Pauli açılımı kendisine verilen matrisi koruyor. Fark 11. denklemde zaten var.
+
+$$
+H_5^{(d)}=sK,\qquad H_{11}=H_{12}=2sK
+$$
+
+[Denklemler ve deneyler](https://tihulu.github.io/400-Project-METU/tr.html#simulation-map) · [Sunumda aç](https://tihulu.github.io/400-Project-METU/tr.html#presentation-equations) · [Yöntemler ve çıktılar](../docs/model.tr.md#simulation-map)
+
 ## Hangi Hamiltonyenle hesap yaptım?
 
 Posterin sol sütunundaki son denklem, Dhaulakhandi ve Behera’nın [1] çalışmasındaki [5. denklemle (s. 2)](https://arxiv.org/pdf/2112.15508#page=2) aynı. Sunumun 12. slaytında aynı çalışmanın [2. ve 3. sayfalarında, (6)–(10) numaralı denklemlerde](https://arxiv.org/pdf/2112.15508#page=3) verilen Fourier dönüşümünü kullandım. Katsayıları karşılaştırmak için şu gösterimi seçtim.

@@ -9,7 +9,8 @@
 <button data-study="wave" aria-controls="hl-wave" aria-pressed="false">04 &nbsp; «Transmission|Geçiş»</button>
 </div>
 <article id="hl-ray" class="labpair">
-<div><h3>«A temperature from two Fourier components|İki Fourier bileşeninden sıcaklığa»</h3>
+<div><div class="operation">«Inverse QFT · infer the thermal ratio from a phase|Ters QFT · fazdan ısıl oranı bul»</div>
+<h3>«A temperature from two Fourier components|İki Fourier bileşeninden sıcaklığa»</h3>
 <p>«In units with G = c = ℏ = kᵦ = 1, the surface gravity is κ = 1/(4M). The last escaping ray has advanced time v approaching vₕ. Late retarded time u grows logarithmically as the gap shrinks.|G = c = ℏ = kᵦ = 1 birimlerinde yüzey çekimi κ = 1/(4M). Kaçabilen ışınların ileri zaman koordinatı v, sınır değer vₕ’ye yaklaşırken gecikmeli zaman u logaritmik olarak büyüyor.»</p>
 <div class="eq">[[tex:x=\kappa(v_H-v),\quad u\simeq u_0-\frac{\ln x}{\kappa}]][[tex:e^{-i\omega u}\propto x^{4iw},\qquad w=M\omega]]</div>
 <p>«I load the phase with an exponential window on 0 &lt; x &lt; 20. An inverse quantum Fourier transform separates positive and negative frequencies. From 53 pairs of bins I extrapolate the log ratio to large incoming frequency ν. Detailed balance gives the temperature.|0 &lt; x &lt; 20 aralığında faza üstel bir pencere uyguluyorum. Ters kuantum Fourier dönüşümü pozitif ve negatif frekansları ayırıyor. 53 frekans çiftinden logaritmik oranın yüksek gelen frekans sınırını kestiriyorum. Ayrıntılı denge sıcaklığı veriyor.»</p>
@@ -27,7 +28,8 @@
 <p class="hl-note">«Finite counts need a different fit. I use the sign of each detected frequency with the expected window shape. The interval spans percentiles 10–90 among successful runs. When few succeed, even the median is unreliable.|Sonlu sayımda farklı bir kestirim kullanıyorum. Her frekansın işaretini ve pencerenin beklenen biçimini hesaba katıyorum. Aralık, sonuç alınan denemelerin 10. ve 90. yüzdelikleri arasında. Az sayıda deneme sonuç verirse ortancaya da güvenemeyiz.»</p>
 </div></article>
 <article id="hl-fit" class="labpair" hidden>
-<div><h3>«How much does training buy me?|Optimizasyon bana ne kazandırıyor?»</h3>
+<div><div class="operation">«Thermal VQE · error in the occupation|Isıl VQE · doluluk hatası»</div>
+<h3>«How much does training buy me?|Optimizasyon bana ne kazandırıyor?»</h3>
 <p>«I fix the thermal ratio here so I can isolate training error. Each of three independent qubit pairs stores one binary digit of n and its copy. A projector penalizes the part of each pair outside its target state.|Eğitim hatasını ayırmak için burada ısıl oranı sabitliyorum. Üç bağımsız kübit çiftinin her biri n sayısının bir bitini ve kopyasını tutuyor. Her çiftin hedef durum dışında kalan bileşenini bir izdüşümle ölçüyorum.»</p>
 <div class="eq">[[tex:q=e^{-8\pi w},\quad t_j=q^{2^j/2}]][[tex:|\phi_j\rangle=\frac{|00\rangle+t_j|11\rangle}{\sqrt{1+t_j^2}}]][[tex:H_{\rm prep}=\sum_{j=0}^2(I-|\phi_j\rangle\langle\phi_j|)]]</div>
 <p>«The cost for each pair is a single sinusoid. I can fit all three in parallel from the same three angle settings. That explains why parallel Rotosolve works so well here. If I know the angles, I can also skip training entirely.|Her çiftin maliyeti tek bir sinüs eğrisi. Aynı üç açı ayarıyla üç eğriyi birden belirleyebiliyorum. Paralel Rotosolve’un burada iyi çalışmasının nedeni bu. Açıları biliyorsam eğitimi tümüyle atlayabilirim.»</p>
@@ -41,7 +43,8 @@
 <p class="hl-note">«64 repeats per method. I split the training shots across X, Y and Z measurements and reserve another 8,192 shots for readout. The direct preparation uses zero training shots. Only sampling noise is simulated.|Her yöntemi 64 kez denedim. Eğitim ölçümlerini X, Y ve Z bazlarına dağıttım. Son okuma için ayrıca 8.192 ölçüm yaptım. Doğrudan hazırlamada eğitim ölçümü yok. Benzetime yalnızca örnekleme gürültüsünü kattım.»</p>
 </div></article>
 <article id="hl-pair" class="labpair" hidden>
-<div><h3>«What gets lost at the last level?|Son düzeyde ne kayboluyor?»</h3>
+<div><div class="operation">«Pair evolution · occupation and coherence|Çiftlerin evrimi · doluluk ve eşevrelilik»</div>
+<h3>«What gets lost at the last level?|Son düzeyde ne kayboluyor?»</h3>
 <p>«I start both modes in vacuum and create pairs by two-mode squeezing. The ratio is an input again. With no cutoff the partners have the same number n, and either mode alone has a thermal distribution.|İki modu vakumda başlatıp iki modlu sıkıştırmayla çiftler üretiyorum. Oran yine girdi. Düzey sınırı yokken iki eşin kuanta sayısı aynı ve her mod tek başına ısıl dağılıma sahip.»</p>
 <div class="eq">[[tex:U(r)=e^{r(a^\dagger b^\dagger-ab)},\quad \tanh r=e^{-4\pi w}]][[tex:U(r)|0,0\rangle=\frac{1}{\cosh r}\sum_{n=0}^\infty \tanh^n r\,|n,n\rangle]]</div>
 <p>«What if I cut the generator off at D levels before evolving? Compare it with cutting and renormalizing the final distribution, as in VQE. Pick w = 0.02 and eight levels. More time steps close only the gap between the circuit and the finite generator.|Üreteci evrimden önce D düzeyle sınırlarsam ne olur? Bunu VQE’deki gibi son dağılımı kesip yeniden normalize etmekle karşılaştır. w = 0,02 ve sekiz düzey seç. Adımları artırınca yalnızca devreyle sonlu üreteç arasındaki fark kapanıyor.»</p>
@@ -53,7 +56,8 @@
 <p class="hl-note">«Mean quanta in one mode. Entropy is for one partner after tracing out the other. The CX count is for the compiled circuit before mapping to a device.|Bir moddaki ortalama kuanta sayısı gösteriliyor. Entropi diğer modun izi alındıktan sonra kalan eşe ait. CX sayısını işlemciye yerleştirmeden önce derlenen devreden aldım.»</p>
 </div></article>
 <article id="hl-wave" class="labpair" hidden>
-<div><h3>«Which quanta get through?|Hangi kuantalar geçiyor?»</h3>
+<div><div class="operation">«Wave packet · probability of transmission|Dalga paketi · geçiş olasılığı»</div>
+<h3>«Which quanta get through?|Hangi kuantalar geçiyor?»</h3>
 <p>«Curvature scatters the outgoing wave. By reciprocity I can send a Gaussian packet towards the hole and measure how much crosses the same barrier. With areal radius y = R/M I use the tortoise coordinate x = r*/M.|Eğrilik dışarı giden dalgayı saçıyor. Geçiş iki yönde de aynı olduğu için kara deliğe doğru bir Gauss paketi gönderip engeli aşan kısmını ölçebilirim. Alansal yarıçap y = R/M için x = r*/M koordinatını kullanıyorum.»</p>
 <div class="eq">[[tex:x=y+2\ln(y/2-1)]][[tex:U_\ell=\left(1-\frac2y\right)\left(\frac{\ell(\ell+1)}{y^2}+\frac2{y^3}\right)]][[tex:(-\partial_x^2+U_\ell)\psi=w^2\psi]]</div>
 <p>«I alternate potential phases in position space and kinetic phases in Fourier space. This auxiliary evolution reproduces stationary scattering. I checked one six-qubit step with Qiskit. The long runs use the equivalent classical FFT. Compare each packet with the same weighted average of stationary solutions.|Konum uzayında potansiyelin, Fourier uzayında kinetik terimin fazını sırayla uyguluyorum. Bu yardımcı evrim durağan saçılmayı veriyor. Altı kübitlik bir adımı Qiskit ile sınadım. Uzun hesaplarda eşdeğer klasik FFT’yi kullandım. Paketi aynı frekans ağırlıklarıyla ortalaması alınan durağan çözümlerle karşılaştır.»</p>

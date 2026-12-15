@@ -17,7 +17,7 @@
 | **[İkiye bölmek yeterli mi?](normalization.tr.ipynb)** | Eski Pauli katsayılarını ve döngüyü ayrı ayrı değiştir. Dört minimumu karşılaştır, düzeltilmiş Hamiltonyenle 39 bağımsız VQE hesabı yap. |
 | **[Dört mod mu, on altı konum mu?](modes.tr.ipynb)** | Dört modlu matrisi benzetimde kur. Örneklemeye dayalı kuantum köşegenleştirmede tek bir eksik konumun enerjiyi nasıl değiştirdiğini incele. |
 
-**Denklemleri okurken.** Numaralar [Dhaulakhandi ve Behera’nın makalesinden](https://arxiv.org/pdf/2112.15508#page=2). $M$ kaynak kütlesi, $r$ yarıçap parametresi, $K$ dört kübitli kinetik enerji matrisi. 12. denklemdeki Pauli açılımı poster enerjisinin iki katını veriyor. 5. denklemdeki iç bölenler daha 11. denklemde kayboluyor.
+**Denklemleri okurken.** Numaralar [Dhaulakhandi ve Behera’nın makalesinden](https://arxiv.org/pdf/2112.15508#page=2). $M$ kaynak kütlesi, $r$ yarıçap parametresi, $K$ dört kübitli kinetik enerji matrisi. 5. denklem enerjiyi tanımlıyor. 11’de içteki yarım çarpanlar kayboluyor. 12. denklem 11 ile aynı operatörü ölçüme uygun biçimde veriyor. 5 ile karşılaştırırken katsayıları yarıya indiriyorum.
 
 $$
 s=\frac12\left(1+\frac{M}{2r}\right)^{1/4},\qquad K=\tfrac12(P_x^2+P_y^2+P_z^2).
@@ -26,6 +26,24 @@ $$
 $$
 H_5=sK,\qquad H_{11}=H_{12}=2sK.
 $$
+
+Dört kübit için $k_0=\lambda_{\min}(K)=\pi/16$. Burada $i$ seçilen taramanın başından itibaren adımları sayar.
+
+
+### Grafikler nasıl okunur?
+
+| Hesap | Operatör veya çıktı | Sayıyı nasıl buluyorum? |
+|---|---|---|
+| [Poster eğrisi](https://tihulu.github.io/400-Project-METU/tr.html#model) | $E_i=s_i k_0$ | Seçilen ızgaranın en küçük özdeğeri. Dört kübitte 16 X işaret düzenini tek tek de deneyebilirim. |
+| [Denklem 12, tek adım](https://tihulu.github.io/400-Project-METU/tr.html#check) | $2s_i k_0$ | Özgün sekiz katsayıyla yalnızca o yarıçap için hesaplanan minimum. |
+| [2022 döngüsü](https://tihulu.github.io/400-Project-METU/tr.html#runs) | $2k_0\prod_{j=1}^i s_j$ | Birikimli matrisin kesin minimumu. Kırmızı noktalar kayıtlı grafiklerden okuduğum VQE tahminleri. |
+| [Yalnızca katsayıları yarıya indir](https://tihulu.github.io/400-Project-METU/tr.html#check) | $k_0\prod_{j=1}^i s_j$ | Bu kontrolde geçmiş çarpanları korudum. Kütle sıfırken bile her yeni adım enerjiyi yarıya indiriyor. |
+| [K’yı bir kez çöz](../notebooks/VQE.tr.ipynb) | $s_i\langle K\rangle_{\theta_*}$ | Her yöntem K’yı bir kez en aza indiriyor. Tüm çarpanlar pozitif olduğu için 39 noktada aynı sonucu ölçekliyorum. |
+| [39 bağımsız VQE hesabı](../notebooks/normalization.tr.ipynb) | $\langle s_i K\rangle_{\theta_i^*}$ | Her yarıçapta matrisi yeniden kurup SLSQP’yi aynı açılardan başlatıyorum. Her tahmini $s_i k_0$ ile karşılaştırıyorum. |
+
+**Çalıştırma adları ne anlama geliyor?** Devre açılarını SLSQP ve SPSA seçiyor. Defterimdeki grafiklerde Aer, örneklemeli aşamanın etiketi. İkinci aşamada bulunan açılardan başlayıp ideal durum vektörünün beklenti değerleriyle yeniden optimizasyon yapıyorum. Her iki aşama da benzetim. Döngünün kesin minimumunu bunlardan bağımsız hesaplıyorum.
+
+[Denklemler ve deneyler](https://tihulu.github.io/400-Project-METU/tr.html#simulation-map) · [Sunumda aç](https://tihulu.github.io/400-Project-METU/tr.html#presentation-equations) · [Tüm çıktılar](../docs/model.tr.md#simulation-map)
 
 [Üç yarıçapta dene](https://tihulu.github.io/400-Project-METU/tr.html#equations)
 

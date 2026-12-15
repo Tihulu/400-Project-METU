@@ -4,16 +4,16 @@
 <p>«I wrote the three equations in the same notation. M is the source mass, r is the number I scanned and s is the common multiplier. I set G = 1. The subscripts on H and E here refer to equation numbers in the paper.|Üç denklemi aynı gösterimle yazdım. M kaynağın kütlesi, r taradığım yarıçap, s ise üçünde de aynı olan çarpan. G = 1 aldım. Burada H ve E’nin alt indisleri makaledeki denklem numaralarını gösteriyor.»</p>
 <div class="eq">[[tex:s=\frac12\left(1+\frac M{2r}\right)^{1/4}]]</div>
 <div class="eqcompare">
-<div><h4><b>05</b> «What I put on the poster|Postere yazdığım ifade»</h4>
+<div><h4><b>05</b> «The physical quantity · Kinetic energy|Fiziksel nicelik · Kinetik enerji»</h4>
 <div class="eq">[[tex:H_5=s\left(\frac{P_x^2}{2}+\frac{P_y^2}{2}+\frac{P_z^2}{2}\right)]]</div>
 <p>«Each squared momentum is divided by two. The expression in parentheses is K, the matrix called HmtrxP in my code.|Her momentum karesini ikiye bölüyorum. Parantezin içi K. Kodumda bu matrisin adı HmtrxP.»</p></div>
-<div><h4><b>11</b> «The discretized matrix|Ayrıklaştırılmış matris»</h4>
+<div><h4><b>11</b> «Build the matrix on the grid|Izgarada matrisi kur»</h4>
 <div class="eq">[[tex:H_{11}=s\left(B_x+B_y+B_z\right)]]</div>
 <p>«Here B<sub>x</sub>, B<sub>y</sub> and B<sub>z</sub> represent the same squared momenta on the grid. The three divisors have disappeared. The sum now gives 2K.|Burada B<sub>x</sub>, B<sub>y</sub> ve B<sub>z</sub> aynı momentum karelerinin ızgaradaki karşılıkları. Üç terimin altındaki 2’ler kaybolmuş. Toplam artık 2K ediyor.»</p></div>
 </div>
 <div class="eqcompare eqpauli">
-<div><h4><b>12</b> «The same matrix in Pauli form|Aynı matrisin Pauli açılımı»</h4>
-<p>«I combined the twelve terms into eight distinct strings. Read left to right, q₃ to q₀. I leaves a qubit alone and X flips its bit. XXII means X ⊗ X ⊗ I ⊗ I.|On iki terimdeki tekrarları birleştirince sekiz farklı dizge kaldı. Soldan sağa q₃’ten q₀’a oku. I kübiti olduğu gibi bırakır, X biti tersine çevirir. XXII, X ⊗ X ⊗ I ⊗ I demek.»</p></div>
+<div><h4><b>12</b> «Turn the matrix into measurements|Matrisi ölçümlere çevir»</h4>
+<p>«I can estimate the energy from the mean of each string. I combined the twelve terms into eight distinct strings. Read left to right, q₃ to q₀. I leaves a qubit alone and X flips its bit. XXII means X ⊗ X ⊗ I ⊗ I.|Her dizgenin ölçüm ortalamasından enerjiye katkısını hesaplıyorum. On iki terimdeki tekrarları birleştirince sekiz farklı dizge kaldı. Soldan sağa q₃’ten q₀’a oku. I kübiti olduğu gibi bırakır, X biti tersine çevirir. XXII, X ⊗ X ⊗ I ⊗ I demek.»</p></div>
 <div class="eq">[[tex:\begin{aligned}
 H_{12}=\frac{s\pi}{16}\big[&9\,\mathrm{IIII}+\mathrm{XIII}\\
 &+3\,\mathrm{IXII}+3\,\mathrm{IIXI}\\
@@ -34,8 +34,12 @@ H_{12}=\frac{s\pi}{16}\big[&9\,\mathrm{IIII}+\mathrm{XIII}\\
 <div><dt>s</dt><dd id="eq-scale"></dd></div>
 <div><dt>E₅ = s × π/16</dt><dd id="eq-five"></dd></div>
 <div><dt>E₁₁ = E₁₂ = s × π/8</dt><dd id="eq-twelve"></dd></div>
+<div><dt>«Corrected|Düzeltilmiş» · E₁₂ / 2</dt><dd id="eq-matched"></dd></div>
 </dl></div></div>
 <p class="caption">«The numbers are exact minima rounded for display. In each row I start over. The additional multiplication in my 2022 loop is a separate effect.|Sayılar, gösterim için yuvarladığım kesin minimumlar. Her yarıçapta baştan hesaplıyorum. 2022 döngüsündeki birikimli çarpım ayrı bir etki.»</p>
+<h4>«13–14 · Which energy does the optimizer minimize?|13–14 · Optimizasyon hangi enerjiyi en aza indiriyor?»</h4>
+<div class="eq">[[tex:H=\sum_W c_W W,\qquad E(\theta)=\sum_W c_W\langle W\rangle_\theta\ge E_0(H)]]</div>
+<p>«For example, XXII multiplies the X outcomes on q₃ and q₂. I average their product over shots. For Eq. 12 the weight is sπ/8. For Eq. 5 it is sπ/16. The variational bound applies to the exact mean for the chosen H. A finite sample can fluctuate below it.|Örneğin XXII için q₃ ve q₂’nin X ölçüm sonuçlarını çarpıp bu çarpımın ortalamasını alıyorum. Katsayı 12. denklemde sπ/8, 5. denklemde sπ/16. Varyasyon ilkesi seçilen H’nin kesin beklenti değerine alt sınır verir. Sonlu örneklerden hesaplanan tahmin bu sınırın altına düşebilir.»</p>
 <details><summary>«1–4 · Which radius is in the metric?|1–4 · Metrikte hangi yarıçap var?»</summary>
 <div class="eqcompare"><div>
 <h4>«1 · The area of the sphere is 4πR²|1 · Kürenin alanı 4πR²»</h4>
@@ -91,5 +95,10 @@ A_z&=2\,\mathrm{IIXX}+\mathrm{IIXI}+2\,\mathrm{IIIX}+3\,\mathrm{IIII}
 \lvert\Psi\rangle&=\sum_n c_n\lvert E_n\rangle,\quad \sum_n\lvert c_n\rvert^2=1\\
 \langle H\rangle&=\sum_n\lvert c_n\rvert^2 E_n\ge E_0
 \end{aligned}]]</div></details>
-<p class="caption">«I use the paper’s numbering with my own symbols and grouped terms. Original pages|Numaralar makaleden. Sembolleri tutarlı biçimde yazıp aynı terimleri topladım. Özgün sayfalar» · <a href="https://arxiv.org/pdf/2112.15508#page=2">1–6</a> · <a href="https://arxiv.org/pdf/2112.15508#page=3">7–14</a></p>
+<details id="eq-gates"><summary>«15–16 · Which gates prepare the trial state?|15–16 · Deneme durumunu hangi kapılar hazırlıyor?»</summary>
+<p>«In the paper U₃ sets a qubit’s amplitudes and phases. CNOT flips the second bit if the first bit is 1. I abbreviate cos(θ/2) and sin(θ/2) as c and t below. The gates choose the state whose energy I measure.|Makalede U₃ tek kübitin genlik ve fazlarını ayarlar. CNOT, ilk bit 1 ise ikinci biti çevirir. Aşağıda c ve t sırasıyla cos(θ/2) ve sin(θ/2). Bu kapılar enerjisini ölçeceğim durumu hazırlar.»</p>
+<div class="eq">[[tex:U_3=\begin{pmatrix}c&-e^{i\lambda}t\\e^{i\phi}t&e^{i(\phi+\lambda)}c\end{pmatrix}]]
+[[tex:{\rm CNOT}\lvert a,b\rangle=\lvert a,b\oplus a\rangle]]</div>
+<p>«My <a href="ROOT_URLhawkingradipytsim.ipynb">saved notebook</a> uses Rᵧ and CZ in both stages. The <a href="ROOT_URLhawkingrad.py#L125-L153">standalone script</a> uses X, Y and Z rotations with CZ first, then CX. The new 39 fits follow the notebook.|<a href="ROOT_URLhawkingradipytsim.ipynb">Kayıtlı defterde</a> iki aşamada da Rᵧ ve CZ kullandım. <a href="ROOT_URLhawkingrad.py#L125-L153">Ayrı Python betiğinde</a> X, Y, Z dönüşümleri ilk aşamada CZ, ikincide CX ile birleşiyor. Yeni 39 hesapta defterdeki kapı düzenini izledim.»</p></details>
+<p class="caption">«I use the paper’s numbering with my own symbols and grouped terms. Original pages|Numaralar makaleden. Sembolleri tutarlı biçimde yazıp aynı terimleri topladım. Özgün sayfalar» · <a href="https://arxiv.org/pdf/2112.15508#page=2">1–6</a> · <a href="https://arxiv.org/pdf/2112.15508#page=3">7–14</a> · <a href="https://arxiv.org/pdf/2112.15508#page=4">15–16</a></p>
 </section>

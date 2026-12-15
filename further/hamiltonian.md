@@ -6,6 +6,14 @@ On slide 9 I went straight from the metric to the Hamiltonian. The exponent in m
 
 I use $G=c=\hbar=1$. The source has mass $M=5$ in model units. I take a spinless probe of mass $m=1$, neglect its backreaction and use signature $(-,+,+,+)$. I start with the geometry of the spatial slice from my “3+0” poster. I also work out what a distant observer would call energy. The two questions have different answers.
 
+**What I compare.** I use the same momentum grid to compare the poster with a spatial kinetic energy at fixed radius. Eq. 12 doubles the poster energy. The inverse metric changes the power of $\psi$. In the shell, a single wavefunction covers many radii and I solve a new eigenvalue problem.
+
+$$
+\psi=1+M/(2\rho),\quad H_5^{(d)}=\tfrac12\psi^{1/4}K,\quad T_\Sigma=\psi^{-4}K/m
+$$
+
+[Equations and experiments](https://tihulu.github.io/400-Project-METU/#simulation-map) · [Open the slides](https://tihulu.github.io/400-Project-METU/#presentation-equations) · [Methods and outputs](../docs/model.md#simulation-map)
+
 ## 1 · Which radius?
 
 **Equations 1–4 in one notation.** I call the radius defined by the sphere area $R$ and the isotropic radius $\rho$. The angles $\theta,\varphi$ fix a direction. The angular element is $d\Omega^2=d\theta^2+\sin^2\theta\,d\varphi^2$.

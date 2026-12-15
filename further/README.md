@@ -25,6 +25,23 @@ python further/hawkingrad_fixed.py --source hawkingrad.py --out results
 
 [Explore the comparison](https://tihulu.github.io/400-Project-METU/#normalization) · [Executed notebook](../notebooks/normalization.ipynb) · [Two slides](https://tihulu.github.io/400-Project-METU/#presentation-normalization)
 
+## What do I calculate in each experiment?
+
+[Equations and experiments](https://tihulu.github.io/400-Project-METU/#simulation-map) · [Open the slides](https://tihulu.github.io/400-Project-METU/#presentation-equations) · [Guide](../docs/model.md#simulation-map)
+
+
+| Calculation | Quantity | What I compare |
+|---|---|---|
+| [Oscillator](../examples/phys400/runhamiltonian.py) | $H=(P^2+Q^2)/2$ | I check the trace normalization with the known value $E_0=1/2$. |
+| [Optimizers](optimizers.py) | $\lvert\langle K\rangle-\pi/16\rvert$ | Six methods use exact or sampled means. I score the fitted state before applying $s$. |
+| [Width](../notebooks/variable-width.ipynb) · [Lanczos](lanczos.py) | $\lambda_{\min}(K_q)$ | VQE and dense solutions for 4–8 qubits. Classical matrix-free Lanczos extends the grid to 16 qubits. |
+| [Reversibility](https://tihulu.github.io/400-Project-METU/#purity) | $\mathrm{Tr}(\rho_A^2)$ | Purity of two qubits under $e^{-i\tau K}$. The split is a choice of subsystem. |
+| [Particle action](hamiltonian.py) · [Modes](modern.py) | $T_\Sigma=K/(m\psi^4)$, $H_{\rm shell}u=(-u''+Mu/R^3)/(2m)$ | Fixed-radius kinetic energy versus a wavefunction spanning the shell. Projected and sampled subspaces approximate the latter. |
+| [Waves](scattering.py) · [Packet](wave_packet.py) | $\Gamma_\ell(\omega)$ | Stationary flux transmission and a packet’s transmitted probability averaged over its bandwidth. |
+| [Thermal VQE](pair_vqe.py) · [Training](thermal_optimizers.py) | $\langle H_{\rm prep}\rangle$, $\bar n=\langle N_A\rangle$ | I supply $T_H=1/(8\pi M)$, minimize the preparation cost and measure occupation independently. |
+| [Horizon](horizon_qft.py) · [Pairs](squeezing.py) | $q=P(-\nu)/P(+\nu)$ at large frequency, $\tanh z=e^{-\omega/(2T_H)}$ | I infer a thermal ratio from a ray model by inverse QFT. In a separate experiment I supply the temperature and create pairs by squeezing. |
+| [Spectrum](hawking.py) | $\frac{d^2N}{dt\,d\omega}=\frac{\bar n}{2\pi}\sum_{\ell=0}^2(2\ell+1)\Gamma_\ell$ | I combine occupation and transmission for a scalar field over a finite band. The poster energy does not enter the flux. |
+
 ## The step I skipped in 2022
 
 I first checked the Fourier matrix and the eight Pauli terms against the printed equations. The factor of two enters between Eqs. 5 and 11. Going back one more step, the inverse metric brings in a power of −4. I derive the spatial and time Hamiltonians separately and compare them on the original grid. I then solve a radial boundary-value problem using two independent coordinates. The [four-qubit VQE](../notebooks/hamiltonian.ipynb) now varies the shape of the radial wavefunction.
@@ -215,13 +232,13 @@ I load the amplitudes on $0<z<20$ classically and simulate an inverse quantum Fo
 
 **What if I only have counts?** With 8,192 simulated shots at that frequency I expect about 19 of the 53 negative-frequency bins to be empty. I fit the sign counts in each pair with a conditional binomial likelihood using the arctangent above. At $w=0.60$ none of 64 repeats gave a finite positive temperature at this budget. Blank entries in the table record that failure.
 
-I pass the **ideal** fitted $q$ at each frequency to the six-qubit VQE in §6, then use the classical transmissions in §4. On the same grid and with the same trapezoid rule as §5 I get $M^2P_{\rm band}=7.39667\times10^{-5}$. Removing the eight-level cutoff while keeping the fitted ratios gives $7.40135\times10^{-5}$. The comparison separates the occupation cutoff from the Fourier fit.
+I pass the **ideal** fitted $q$ at each frequency to the six-qubit VQE in `6, then use the classical transmissions in `4. On the same grid and with the same trapezoid rule as `5 I get $M^2P_{\rm band}=7.39667\times10^{-5}$. Removing the eight-level cutoff while keeping the fitted ratios gives $7.40135\times10^{-5}$. The comparison separates the occupation cutoff from the Fourier fit.
 
 [Notebook](../notebooks/horizon-qft.ipynb) · [Code](horizon_qft.py) · [Fits](horizon_qft.csv) · [Counts](horizon_counts.csv) · [Spectrum](horizon_flux.csv) · [Tests](test_horizon_qft.py)
 
 ## 9 · Is VQE worth the shots here?
 
-For a controlled comparison I go back to the known $q=e^{-8\pi w}$ of §6. The pair amplitudes give the exact angles directly. With three bits per register I need only three rotations and three CX gates.
+For a controlled comparison I go back to the known $q=e^{-8\pi w}$ of `6. The pair amplitudes give the exact angles directly. With three bits per register I need only three rotations and three CX gates.
 
 $$
 \theta_j=2\arctan\!\left(q^{2^j/2}\right),\qquad
@@ -263,7 +280,7 @@ At $w=0.02$ I get four different mean occupations.
 |---|---:|
 | Six-qubit circuit, 32 steps, 393 CX before routing | 1.480198 |
 | Exact exponential of the eight-level generator | 1.481605 |
-| Keep the first eight levels of the infinite state and renormalize, as in §6 | 1.385084 |
+| Keep the first eight levels of the infinite state and renormalize, as in `6 | 1.385084 |
 | Infinite state, $\sinh^2 s$ | 1.531149 |
 
 **The order matters.** Cutting the generator removes the transition from 7 to 8 throughout the evolution. Projecting the final state changes only the result at the end. Taking smaller steps brings the first row towards the second. I vary the number of levels separately to study the cutoff.
@@ -272,7 +289,7 @@ At $w=0.02$ I get four different mean occupations.
 
 ## 11 · How much of a wave packet reaches the far side?
 
-The other factor in the spectrum is transmission. I launch a Gaussian packet from the horizon side of the [scalar barrier](https://arxiv.org/pdf/0806.2209#page=1). In the coordinates $x=r_*/M$ and $y=R/M$ of §4, the stationary equation is
+The other factor in the spectrum is transmission. I launch a Gaussian packet from the horizon side of the [scalar barrier](https://arxiv.org/pdf/0806.2209#page=1). In the coordinates $x=r_*/M$ and $y=R/M$ of `4, the stationary equation is
 
 $$
 (-\partial_x^2+U_\ell)u=w^2u,\qquad

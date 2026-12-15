@@ -17,7 +17,7 @@ If the spike in my 2022 plot brought you here, start with the first notebook. To
 | **[Is dividing by two enough?](normalization.ipynb)** | Change the coefficients and the loop separately. Compare the four minima and run 39 independent VQE optimizations on the corrected Hamiltonian. |
 | **[Four modes or sixteen positions?](modes.ipynb)** | Reconstruct the four-mode matrix on a simulator, then check how a missed site affects the energy in sample-based quantum diagonalization. |
 
-**A key to the notation.** The equation numbers come from [Dhaulakhandi and Behera](https://arxiv.org/pdf/2112.15508#page=2). $M$ is the source mass, $r$ the radius parameter and $K$ the four-qubit kinetic matrix. The Pauli expansion in (12) doubles the poster energy because the sum in (11) already lacks the halves in (5).
+**A key to the notation.** The equation numbers come from [Dhaulakhandi and Behera](https://arxiv.org/pdf/2112.15508#page=2). $M$ is the source mass, $r$ the radius parameter and $K$ the four-qubit kinetic matrix. Equation 5 defines the energy. Equation 11 drops the inner halves. Equation 12 measures the same operator as 11. I halve its coefficients when comparing with 5.
 
 $$
 s=\frac12\left(1+\frac{M}{2r}\right)^{1/4},\qquad K=\tfrac12(P_x^2+P_y^2+P_z^2).
@@ -26,6 +26,24 @@ $$
 $$
 H_5=sK,\qquad H_{11}=H_{12}=2sK.
 $$
+
+For four qubits $k_0=\lambda_{\min}(K)=\pi/16$. The index $i$ counts steps from the start of the chosen scan.
+
+
+### How to read the plots
+
+| Calculation | Operator or output | How I get the number |
+|---|---|---|
+| [Poster curve](https://tihulu.github.io/400-Project-METU/#model) | $E_i=s_i k_0$ | Lowest eigenvalue on the selected grid. At four qubits I can also try all 16 X sign patterns. |
+| [Eq. 12 once](https://tihulu.github.io/400-Project-METU/#check) | $2s_i k_0$ | Minimum with the original eight coefficients at just this radius. |
+| [2022 loop](https://tihulu.github.io/400-Project-METU/#runs) | $2k_0\prod_{j=1}^i s_j$ | Exact minimum of the accumulated matrix. The red points estimate its energy and were read from saved plots. |
+| [Halve the coefficients only](https://tihulu.github.io/400-Project-METU/#check) | $k_0\prod_{j=1}^i s_j$ | This control keeps the scan history. At zero mass, every extra step still halves the energy. |
+| [Fit K once](../notebooks/VQE.ipynb) | $s_i\langle K\rangle_{\theta_*}$ | Each optimizer fits K once. The 39 points reuse that fit because all scales are positive. |
+| [39 independent VQE runs](../notebooks/normalization.ipynb) | $\langle s_i K\rangle_{\theta_i^*}$ | I reset the matrix and restart SLSQP from the same angles at every radius. I compare each estimate with $s_i k_0$. |
+
+**What do the run labels mean?** SLSQP and SPSA choose circuit angles. In my saved notebook plots, Aer labels the sampled stage. The statevector stage starts at the fitted angles and optimizes again using ideal expectations. Both stages simulate the circuit. The exact minimum of the loop is calculated independently of either stage.
+
+[Equations and experiments](https://tihulu.github.io/400-Project-METU/#simulation-map) · [Open the slides](https://tihulu.github.io/400-Project-METU/#presentation-equations) · [All outputs](../docs/model.md#simulation-map)
 
 [Try three radii](https://tihulu.github.io/400-Project-METU/#equations)
 

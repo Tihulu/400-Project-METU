@@ -25,6 +25,23 @@ python further/hawkingrad_fixed.py --source hawkingrad.py --out results
 
 [Karşılaştırma](https://tihulu.github.io/400-Project-METU/tr.html#normalization) · [Çalıştırılmış defter](../notebooks/normalization.tr.ipynb) · [İki slayt](https://tihulu.github.io/400-Project-METU/tr.html#presentation-normalization)
 
+## Hangi deneyde neyi hesaplıyorum?
+
+[Denklemler ve deneyler](https://tihulu.github.io/400-Project-METU/tr.html#simulation-map) · [Sunumda aç](https://tihulu.github.io/400-Project-METU/tr.html#presentation-equations) · [Rehber](../docs/model.tr.md#simulation-map)
+
+
+| Hesap | Nicelik | Neyi karşılaştırıyorum? |
+|---|---|---|
+| [Osilatör](../examples/phys400/runhamiltonian.py) | $H=(P^2+Q^2)/2$ | Bilinen $E_0=1/2$ değeriyle iz normalizasyonunu sınıyorum. |
+| [Optimizasyon](optimizers.py) | $\lvert\langle K\rangle-\pi/16\rvert$ | Altı yöntem kesin veya örneklemeli ortalama kullanıyor. Bulunan durumu $s$ ile çarpmadan değerlendiriyorum. |
+| [Kübit sayısı](../notebooks/variable-width.tr.ipynb) · [Lanczos](lanczos.py) | $\lambda_{\min}(K_q)$ | 4–8 kübit için VQE ve matris çözümü. Klasik Lanczos ile matrisi saklamadan 16 kübitlik ızgaraya çıkıyorum. |
+| [Tersinirlik](https://tihulu.github.io/400-Project-METU/tr.html#purity) | $\mathrm{Tr}(\rho_A^2)$ | $e^{-i\tau K}$ evriminde iki kübitin saflığı. Hangi kübitleri izleyeceğimi ben seçiyorum. |
+| [Parçacık eylemi](hamiltonian.py) · [Modlar](modern.py) | $T_\Sigma=K/(m\psi^4)$, $H_{\rm shell}u=(-u''+Mu/R^3)/(2m)$ | Önce yarıçapı sabit tutuyorum. Kabukta dalga fonksiyonu tüm aralığa yayılıyor. Modlarla ve örneklenen alt uzaylarla kabuğun en düşük enerjisini bulmaya çalışıyorum. |
+| [Dalgalar](scattering.py) · [Paket](wave_packet.py) | $\Gamma_\ell(\omega)$ | Tek frekansta geçen akı oranı ve paketin frekans dağılımına göre ortalanmış geçiş olasılığı. |
+| [Isıl VQE](pair_vqe.py) · [Eğitim](thermal_optimizers.py) | $\langle H_{\rm prep}\rangle$, $\bar n=\langle N_A\rangle$ | $T_H=1/(8\pi M)$ sıcaklığını veriyorum. Hazırlama maliyetini en aza indirip doluluğu ayrıca ölçüyorum. |
+| [Ufuk](horizon_qft.py) · [Çiftler](squeezing.py) | $q=P(-\nu)/P(+\nu)$ yüksek frekansta, $\tanh z=e^{-\omega/(2T_H)}$ | Işın modelinde ters QFT ile ısıl oranı kestiriyorum. Ayrı bir deneyde sıcaklığı girdi olarak verip sıkıştırmayla çiftler üretiyorum. |
+| [Spektrum](hawking.py) | $\frac{d^2N}{dt\,d\omega}=\frac{\bar n}{2\pi}\sum_{\ell=0}^2(2\ell+1)\Gamma_\ell$ | Skaler alan için sonlu bir bantta doluluk ve geçiş olasılığını birleştiriyorum. Poster enerjisi akı hesabına girmiyor. |
+
 ## 2022’de atladığım adım
 
 Önce Fourier matrisini ve sekiz Pauli terimini basılı denklemlerle karşılaştırdım. İki kat fark 5. denklemden 11’e geçerken ortaya çıkıyor. Bir adım daha geriye gidince ters metrikten −4 üssü geliyor. Uzay kesitinin ve zaman evriminin Hamiltonyenlerini ayrı ayrı türetip özgün ızgarada karşılaştırdım. Sonra radyal sınır değer problemini iki bağımsız koordinatta çözdüm. [Dört kübitli yeni VQE denemesinde](../notebooks/hamiltonian.tr.ipynb) bu kez dalga fonksiyonunun radyal biçimini değiştiriyorum.

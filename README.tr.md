@@ -3,7 +3,7 @@
 *Schwarzschild geometrisinden esinlenen bir modelde deneme parçacığının temel durum enerjisinin varyasyonel kuantum yöntemiyle kestirimi*
 
 **Proje sitesi · [https://tihulu.github.io/400-Project-METU/tr.html](https://tihulu.github.io/400-Project-METU/tr.html)**  
-[English](README.md) · [38 slaytlık sunum](https://tihulu.github.io/400-Project-METU/tr.html#presentation) · [Denklemler](https://tihulu.github.io/400-Project-METU/tr.html#equations) · [39 yarıçapta düzeltme](https://tihulu.github.io/400-Project-METU/tr.html#normalization) · [2022 sonuçları](https://tihulu.github.io/400-Project-METU/tr.html#runs) · [Hawking deneyleri](https://tihulu.github.io/400-Project-METU/tr.html#hawking-lab) · [Kurulum](#sonuçları-yeniden-üret) · [Arşiv](#2022-arşivi)
+[English](README.md) · [38 slaytlık sunum](https://tihulu.github.io/400-Project-METU/tr.html#presentation) · [Denklemler](https://tihulu.github.io/400-Project-METU/tr.html#equations) · [Hangi benzetim?](#simulation-map) · [39 yarıçapta düzeltme](https://tihulu.github.io/400-Project-METU/tr.html#normalization) · [2022 sonuçları](https://tihulu.github.io/400-Project-METU/tr.html#runs) · [Hawking deneyleri](https://tihulu.github.io/400-Project-METU/tr.html#hawking-lab) · [Kurulum](#sonuçları-yeniden-üret) · [Arşiv](#2022-arşivi)
 
 **Çağıl Benibol** · Orta Doğu Teknik Üniversitesi, Fizik Bölümü · PHYS 400 · 2022  
 Proje danışmanı · Dr. Osman Barış Malcıoğlu
@@ -39,6 +39,30 @@ M&=\frac{(E/a)^4-b}{c}, & T_H&=\frac{1}{8\pi M},\quad P\propto M^{-2}.
 $$
 
 Işımayı neden ayrı hesapladığımı küçük bir örnekle anlatabilirim. $(M,r)$ için $(5,5)$ ve $(10,10)$ seçersem $M/r$ değişmiyor. İki durumda da **aynı matrisi** ve aynı minimumu, 0,108648’i buluyorum. Oysa doğal birimlerde sonsuzdaki Hawking sıcaklığı $T_H=1/(8\pi M)$ olduğundan yarıya iniyor. Spektrumu bulmak için ek fiziksel bilgiye ihtiyacım var. [Denklemler, varsayımlar ve kaynaklar](further/sources.tr.md)
+
+<a id="simulation-map"></a>
+
+## Hangi hesap hangi denklemi kullanıyor?
+
+Denklem numaralarını [Dhaulakhandi ve Behera’dan](https://arxiv.org/pdf/2112.15508#page=2) aldım. 5. denklem modelin kinetik enerjisini tanımlıyor. 12. denklem, **11’de yazılan matrisi** hangi Pauli ölçümleriyle elde edebileceğimi gösteriyor. Her iki matrisi de köşegenleştirebilir veya VQE ile çözebilirim. Çözücüleri karşılaştırırken normalizasyonu aynı tutuyorum.
+
+| Denklem | Görevi | Hesapta kullandığım ifade |
+|---|---|---|
+| 1–4 | Geometriyi tanımla, iki yarıçapı ilişkilendir | $R=\rho(1+M/(2\rho))^2$ alan yarıçapını izotropik yarıçapa bağlar. $G=c=1$ aldım. |
+| 5 | Seçilen yarıçapta kinetik enerjiyi tanımla | $H_5=s\sum_a P_a^2/2$, $s=\tfrac12(1+M/(2r))^{1/4}$ |
+| 6–10 | Sonlu konum ve momentum matrislerini kur | $Q_{jj}=\sqrt{\pi/(2N)}(j-N/2)$, $P=F^\dagger QF$, $B=P^2$ |
+| 11 | B’yi üç komşu kübit çiftine yerleştir | $H_{11}=s(B_x+B_y+B_z)=2sK$ |
+| 12 | Bu matrisi ölçülebilir Pauli dizgelerine aç | $H_{12}=\sum_W c_W W=H_{11}$, $c_W=\mathrm{Tr}(W H_{11})/16$ |
+| 13–14 | Normalize edilmiş deneme durumunun kesin ortalama enerjisine alt sınır koy | $\langle H\rangle_\theta=\sum_n p_n E_n\ge E_0(H)$, $\sum_n p_n=1$ |
+| 15–16 | Makaledeki deneme durumlarını hazırla | Makalede $U_3$ ve CNOT tanımlanıyor. Arşivdeki yarıçap defterimde $R_y$ ve CZ kullandım. |
+
+İçteki ½ çarpanları 5’ten 11’e geçerken kayboluyor. 12’deki Pauli açılımı 11’in spektrumunu koruyor. Dört kübitli ızgaramda $K=(B_x+B_y+B_z)/2$ ve $k_0=\lambda_{\min}(K)=\pi/16$. Poster için $H_5^{(d)}=H_{12}/2=sK$ kullanıyorum.
+
+[Dört eğriyi dene](https://tihulu.github.io/400-Project-METU/tr.html#check) · [9. slaytı aç](https://tihulu.github.io/400-Project-METU/tr.html#presentation-equations) · [Kapılar dahil tüm denklemler](https://tihulu.github.io/400-Project-METU/tr.html#equations)
+
+2022 grafiklerinde mavi eğri $s_i k_0$ matris referansı. Kırmızı VQE noktalarını üreten döngüde operatörün minimumu $2k_0\prod_{j=1}^i s_j$ idi. [Poster defterimde](notebooks/VQE.tr.ipynb) her yöntemle $K$’yı bir kez çözüp sonucu ölçekliyorum. [Bağımsız kontrolde](notebooks/normalization.tr.ipynb) VQE’yi her yarıçapta yeniden başlatıyorum. Isıl deneylerde mod doluluğunu ve akıyı ayrıca hesaplıyorum.
+
+[Kod ve çıktılarıyla deney rehberi](docs/model.tr.md#simulation-map)
 
 ## İki hesapta aynı Hamiltonyeni mi kullandım?
 
