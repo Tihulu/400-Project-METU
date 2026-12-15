@@ -1,7 +1,7 @@
 # Variational Quantum Estimation of the Ground-State Energy of a Test Particle in a Schwarzschild-Inspired Geometry
 
 **Project website · [https://tihulu.github.io/400-Project-METU/](https://tihulu.github.io/400-Project-METU/)**  
-[Türkçe](README.tr.md) · [42-slide presentation](https://tihulu.github.io/400-Project-METU/#presentation) · [Equations](https://tihulu.github.io/400-Project-METU/#equations) · [Which simulation?](#simulation-map) · [Five targets](#radial-targets) · [39-radius check](https://tihulu.github.io/400-Project-METU/#normalization) · [2022 results](https://tihulu.github.io/400-Project-METU/#runs) · [VQE measurements](https://tihulu.github.io/400-Project-METU/#measurements) · [Hawking lab](https://tihulu.github.io/400-Project-METU/#hawking-lab) · [Reproduce the results](#reproduce-the-results) · [Archive](#the-2022-archive)
+[Türkçe](README.tr.md) · [46-slide presentation](https://tihulu.github.io/400-Project-METU/#presentation) · [Equations](https://tihulu.github.io/400-Project-METU/#equations) · [Which simulation?](#simulation-map) · [Five targets](#radial-targets) · [39-radius check](https://tihulu.github.io/400-Project-METU/#normalization) · [2022 results](https://tihulu.github.io/400-Project-METU/#runs) · [VQE measurements](https://tihulu.github.io/400-Project-METU/#measurements) · [Hawking lab](https://tihulu.github.io/400-Project-METU/#hawking-lab) · [Reproduce the results](#reproduce-the-results) · [Archive](#the-2022-archive)
 
 **Çağıl Benibol** · Department of Physics, Middle East Technical University · PHYS 400 · 2022  
 Project advisor · Dr. Osman Barış Malcıoğlu
@@ -18,6 +18,8 @@ The four qubits on my poster encode a state with sixteen amplitudes. The radius 
 [Hawking radiation](https://arxiv.org/abs/2112.15508) led me to the paper. Information loss was the question I raised on [slide 3](Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf). My 2022 calculation stopped at energy versus radius. I added a [scalar radiation spectrum](https://tihulu.github.io/400-Project-METU/#hawking) later using a separate thermal law and transmission probabilities.
 
 For example, at $M=5$, $r=1$, the poster model gives **0.134282 in model units**. The ground state has three squared-momentum contributions, $0,\pi/8,0$. The middle one cannot vanish while both neighbors are zero because they share qubits. [Try changing the four signs](https://tihulu.github.io/400-Project-METU/#paper). With three independent registers the minimum drops to zero. This is the part of the result I find most useful for understanding the encoding.
+
+**Two new experiments.** [Hold an electron still, then let one fall past](https://tihulu.github.io/400-Project-METU/#particle-lab). The two have different energies at the same radius. [Carry the black hole mass into the EGRET comparison](https://tihulu.github.io/400-Project-METU/#sky-lab). Which photons enter the observed bands when I switch from a stellar mass to a primordial black hole?
 
 ## What I took from the paper
 
@@ -255,6 +257,28 @@ I then let the wavefunction extend between two walls outside the horizon. With 1
 
 [Compare the curves](https://tihulu.github.io/400-Project-METU/#hamiltonian) · [Derivation](further/hamiltonian.md) · [Executed notebook](notebooks/hamiltonian.ipynb) · [100 radii](further/hamiltonian.csv) · [Grid convergence](further/shell.csv)
 
+### Who measures the electron's energy?
+
+[Particle calculator](https://tihulu.github.io/400-Project-METU/#particle-lab) · [Executed notebook](notebooks/particle.ipynb) · [Python](further/particle.py) · [15 radii](further/particle.csv) · [Slides 43–44](https://tihulu.github.io/400-Project-METU/#presentation-particle)
+
+Can I tell the energy of an electron just by knowing its distance from the black hole? I started with the [Hamiltonian for Schwarzschild time](https://arxiv.org/pdf/1801.02378#page=5). Here $R$ is the radius that gives a sphere its area $4\pi R^2$. Writing the poster's isotropic coordinate as $\rho$ gives $R=\rho(1+GM/(2c^2\rho))^2$. I stay outside $R_s=2GM/c^2$. The calculator also accepts proper distance from the horizon on a slice of constant Schwarzschild time.
+
+$$
+\alpha=\sqrt{1-R_s/R},\quad
+H_\infty(R,p_R,L)=\alpha\underbrace{\sqrt{m^2c^4+c^2(\alpha^2p_R^2+L^2/R^2)}}_{E_{\rm local}}.
+$$
+
+$p_R$ is the canonical radial momentum and $L$ is the angular momentum. A stationary observer measures the components $\alpha p_R$ and $L/R$. At $R=2R_s$ I get the following energies, including rest energy.
+
+| Electron | Stationary observer there | Energy at infinity |
+| --- | ---: | ---: |
+| Held at that radius | 511.00 keV | 361.33 keV |
+| Falling from rest at infinity | 722.66 keV | 511.00 keV |
+
+The first row requires support at each radius. In the second I can follow one particle all the way down and $H_\infty$ stays constant. Try a proton, muon, neutron, a custom rest mass or a photon in the ray limit. I treat the particle as a point and neglect spin, electromagnetic forces and backreaction.
+
+In the notebook I also prepare an electron wave packet in a small lab where $\alpha$ is effectively constant. I expand the four-qubit operator into 28 Pauli terms. An inverse quantum Fourier transform and 8,192 simulated measurements give a mean of **363.220 ± 0.012 keV** for this packet, compared with **363.198 keV** by direct calculation. The uncertainty is from sampling. The packet mean and my 2022 ground-state energy answer different questions.
+
 ### Which optimizer worked on the original matrix?
 
 I ran [six optimizers](https://tihulu.github.io/400-Project-METU/#optimizers) with the same ten starts and a limit of 768 energy evaluations per fit. With exact expectations, SLSQP had the smallest median error. With 1,024 fresh shots per evaluation, Rotosolve did best on this circuit. Here I scored the returned angles exactly against $\pi/16$.
@@ -334,6 +358,29 @@ Correcting just the last readout brought the median to **0.05164**. Extra shots 
 
 For the [test particle](further/radius_shots.csv) I repeated the corrected four-qubit experiment with a product state in the X basis. Across 39 radii and 32 fits per radius, increasing the shots per setting from 256 to 4,096 reduced the mean relative energy error from **6.78% to 0.46%**. The [measurement notes](further/README.md#measurements) show how a single histogram gives the energy.
 
+### Can I compare Hawking photons with observations?
+
+[Compare with EGRET](https://tihulu.github.io/400-Project-METU/#sky-lab) · [Executed notebook](notebooks/sky.ipynb) · [Data](further/egret.csv) · [Calculation](further/sky.py) · [Ten bins](further/sky.csv) · [Slides 45–46](https://tihulu.github.io/400-Project-METU/#presentation-sky)
+
+A ten-solar-mass black hole has a Hawking temperature of about **6.17 nanokelvin**. To get into the gamma-ray band I tried a hypothetical population of much smaller primordial black holes. At $M=2\times10^{12}$ kg, $k_BT_H=\hbar c^3/(8\pi GM)=5.29$ MeV. I [recomputed the transmission for photons](further/photon_barrier.py). The first mode is $\ell=1$ and there are two polarizations. $E'$ is the emitted energy and $Q_\gamma$ counts photons per second per MeV.
+
+$$
+w=\frac{GME'}{\hbar c^3},\quad
+Q_\gamma(E')=\frac{\sum_{\ell=1}^{15}(2\ell+1)\Gamma_\ell(w)}
+{\pi\hbar[\exp(8\pi w)-1]}.
+$$
+
+I put a fraction $f=10^{-7}$ of the dark matter in these holes. I [integrated the redshifted spectrum](https://arxiv.org/pdf/1906.10113#page=2) from $z=0$ to $5$ and used the EGRET energy bins. Intensities are in photons $\mathrm{cm}^{-2}\,\mathrm{s}^{-1}\,\mathrm{sr}^{-1}$ per bin.
+
+| Energy | Primary photons | EGRET background estimate | Model / EGRET |
+| --- | ---: | ---: | ---: |
+| 30–50 MeV | $3.39\times10^{-7}$ | $1.68\times10^{-5}$ | 2.02% |
+| 50–70 MeV | $1.12\times10^{-8}$ | $1.06\times10^{-5}$ | 0.106% |
+
+If I increase $f$ to fill the first band I get only **5.24%** of the second. The ratio of the two bands cancels $f$. I get 0.0331 for this mass versus 0.631 for the [background inferred from EGRET by Strong, Moskalenko and Reimer](https://arxiv.org/pdf/astro-ph/0405441#page=4). The population I chose would struggle to explain both bands by itself.
+
+I used the Bose distribution for the main prediction. I tested the [circuit occupation](further/README.md#sky-lab) only over the frequencies common to both calculations. In the first band, the ideal circuit came within 0.05% of the analytic intensity. The sampled result reached 4.73 times that intensity. **The EGRET comparison does not establish a detection of Hawking radiation.** To infer a statistical upper limit I would need to account for mass evolution, secondary photons, the Galactic halo, absorption, other sources and foreground uncertainties.
+
 ### Can I do better on the same radial grid?
 
 For the 16-site shell I reconstructed a **four-mode** matrix from ten ideal circuit expectations. Its energy differs from the exact grid minimum by $1.08\times10^{-9}$, about 50 times less than the two-mode VQE error. Refining the grid still shifts the result by about $2\times10^{-5}$. I also tested **sample-based quantum diagonalization**. At 64 shots I missed at least one site in every trial. Adding up to two sites classically restored the full basis in 35 of 64 trials. That means solving the full matrix in those trials. [Try the shot slider](https://tihulu.github.io/400-Project-METU/#sampling) · [Method and code](further/modern.md) · [Executed notebook](notebooks/modes.ipynb)
@@ -366,10 +413,12 @@ python reproduction/run.py
 python web/vqe_example.py
 python further/optimizers.py --check
 python further/horizon_qft.py --out results/horizon_qft.csv --readout results/horizon_counts.csv --flux results/horizon_flux.csv
+python further/particle.py --particle electron --x 2
+python further/sky.py --mass-kg 2e12 --fraction 1e-7 --out results/sky.csv
 python web/source/verify.py
 ```
 
-Compare the output with [39 reference radii](reproduction/reference/radius.csv) and [the two noiseless fits](reproduction/reference/comparison-en.svg). [Regenerate all 19 tables](further/README.md#reproduce-the-five-calculations) or [build the site](web/README.md). The [optional IBM setup](notebooks/README.md#ibm) keeps `SEND_TO_QPU = False` by default. Check your quota and costs before enabling it.
+Compare the output with [39 reference radii](reproduction/reference/radius.csv) and [the two noiseless fits](reproduction/reference/comparison-en.svg). [Regenerate all 23 tables](further/README.md#reproduce-the-five-calculations) or [build the site](web/README.md). The [optional IBM setup](notebooks/README.md#ibm) keeps `SEND_TO_QPU = False` by default. Check your quota and costs before enabling it.
 
 <a name="explore-the-project"></a>
 

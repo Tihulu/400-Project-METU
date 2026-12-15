@@ -1,6 +1,6 @@
 # Variational Quantum Estimation of the Ground-State Energy of a Test Particle in a Schwarzschild-Inspired Geometry
 
-## Fifteen experiments with saved results
+## Seventeen experiments with saved results
 
 **[Türkçe](README.tr.md)** · [2022 poster](../Project%20poster%20400.pdf) · [Slides](../Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf) · [Theory](../docs/model.md)
 
@@ -17,6 +17,7 @@ If the spike in my 2022 plot brought you here, start with the first notebook. To
 | **[Which Hamiltonian?](hamiltonian-check.ipynb)** | Compare Eqs. (5), (11) and (12), turn off the source mass and test the old loop. Start from the particle action and solve a separate eigenvalue problem in a spherical shell. |
 | **[Is dividing by two enough?](normalization.ipynb)** | Change the coefficients and the loop separately. Compare the four minima and run 39 independent VQE optimizations on the corrected Hamiltonian. |
 | **[Four modes or sixteen positions?](modes.ipynb)** | Reconstruct the four-mode matrix on a simulator, then check how a missed site affects the energy in sample-based quantum diagonalization. |
+| **[Does a falling electron gain energy?](particle.ipynb)** | Compare one freely falling electron with electrons prepared at rest at different radii. Compute the local energy and the energy at infinity. [Change the particle and distance](https://tihulu.github.io/400-Project-METU/#particle-lab) · [Hamiltonian in Python](../further/particle.py) |
 
 **A key to the notation.** The equation numbers come from [Dhaulakhandi and Behera](https://arxiv.org/pdf/2112.15508#page=2). $M$ is the source mass, $r$ the radius parameter and $K$ the four-qubit kinetic matrix. Equation 5 defines the energy. Equation 11 drops the inner halves. Equation 12 measures the same operator as 11. I halve its coefficients when comparing with 5.
 
@@ -69,6 +70,10 @@ Start with the six-qubit calculation. I give it the temperature $T_H=1/(8\pi M)$
 | **[Starting from the vacuum](squeezing.ipynb)** | Squeeze two empty modes. Compare the resulting occupation with VQE and test whether matching number counts alone establish entanglement. |
 | **[How much of a wave packet gets through?](wave-packet.ipynb)** | Check one propagation step on a six-qubit circuit. Use a classical FFT for the full evolution and compare transmission with a reference averaged over the packet’s frequencies. |
 
+## Can we compare Hawking radiation with gamma-ray data?
+
+In the **[sky notebook](sky.ipynb)** I switch from a scalar field to photons. I integrate the predicted primary photon intensity from primordial black holes over the same ten energy bins as the [EGRET extragalactic background estimates](../further/egret.csv). [Vary the black hole mass and fraction of dark matter](https://tihulu.github.io/400-Project-METU/#sky-lab). In which bin does the model come closest to the measured background? The comparison alone cannot establish a detection of Hawking radiation.
+
 ## What can I learn from the counts?
 
 In the **[measurement notebook](measurements.ipynb)** I train the circuits with finite samples and take a fresh set of measurements at the fitted angles. On four qubits I use the $X$ outcomes to estimate the particle’s energy at 39 radii. On six qubits I count quanta in a scalar field mode. For $S$ shots, let $c_n$ be the number of times the three occupation bits encode $n$.
@@ -83,7 +88,7 @@ $$
 
 [Interactive guide](https://tihulu.github.io/400-Project-METU/#guide) · [Short Python example](../web/vqe_example.py) · [Compare the saved scans](https://tihulu.github.io/400-Project-METU/#runs)
 
-I saved the figures and outputs in all fifteen notebooks. **Keep the full checkout, including the files in `further/`, for these experiments.** The radius study reads the original radial notebook and imports the [five analysis scripts](../further/README.md). I rerun selected cases inside Jupyter and load the complete tables from CSV. The [reproduction commands](../further/README.md#reproduce-the-five-calculations) include the 120 optimizer comparisons, 13 widths, 90 scattering calculations and both new measurement sweeps.
+I saved the figures and outputs in all seventeen notebooks. **Keep the full checkout, including the files in `further/`, for these experiments.** The radius study reads the original radial notebook and imports the [five analysis scripts](../further/README.md). I rerun selected cases inside Jupyter and load the complete tables from CSV. The [reproduction commands](../further/README.md#reproduce-the-five-calculations) include the 120 optimizer comparisons, 13 widths, 90 scattering calculations and both new measurement sweeps.
 
 In **[From bases to a device](bases-to-device.ipynb)**, each code cell follows the equation it implements. Sections 1–3 compare the oscillator with the discrete Fourier grid, 4–6 build and solve the Pauli operator, 7–9 train and measure the circuit, and 10 tests the radius sweep. Try changing the relative phase [in your browser](https://tihulu.github.io/400-Project-METU/#step-2) before opening section 3.
 
@@ -91,7 +96,12 @@ The [notebook requirements](requirements.txt) include Qiskit Aer 0.17.2 for the 
 
 ```bash
 python -m pip install -r notebooks/requirements.txt
+python -m jupyterlab notebooks/particle.ipynb
+# or
+python -m jupyterlab notebooks/sky.ipynb
+# or
 python -m jupyterlab notebooks/radial-targets.ipynb
+# or
 python -m jupyterlab notebooks/measurements.ipynb
 # or
 python -m jupyterlab notebooks/hamiltonian-check.ipynb

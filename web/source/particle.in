@@ -1,0 +1,98 @@
+<section class="wrap" id="particle-lab">
+<div class="eyebrow">«Test particle · Schwarzschild exterior|Deneme parçacığı · Schwarzschild dış bölgesi»</div>
+<h2>«How much energy does an electron have here?|Buradaki elektronun enerjisi ne kadar?»</h2>
+<p class="intro">«First I hold an electron at rest at twice the Schwarzschild radius. An observer held beside it measures its rest energy. A distant observer assigns it a lower energy. Let it fall from rest at infinity instead. Which energy stays constant now?|Önce elektronu Schwarzschild yarıçapının iki katında hareketsiz tutuyorum. Yanındaki sabit gözlemci durgunluk enerjisini ölçüyor. Sonsuzdaki gözlemci daha düşük bir enerji hesaplıyor. Şimdi elektronu sonsuzda durgun halden serbest bırakalım. Bu kez hangi enerji sabit kalıyor?»</p>
+<div class="pt-panel">
+<div class="pt-head">
+<div class="pt-choices" role="group" aria-label="«Try an example|Bir örnek dene»">
+<button id="pt-rest">«Held at rest|Hareketsiz tut»</button>
+<button id="pt-drop">«Radial infall|Radyal düşüş»</button>
+<button id="pt-orbit">«Circular orbit|Dairesel yörünge»</button>
+</div>
+<button id="pt-reset" class="subtle">ICON(reset)«Reset|Sıfırla»</button>
+</div>
+<div class="pt-layout">
+<div class="pt-controls">
+<label>«Black hole mass|Kara deliğin kütlesi» M<select id="pt-mass">
+<option value="stellar">«Stellar mass|Yıldız kütleli» · 10 M☉</option>
+<option value="galactic">«Galactic centre scale|Galaksi merkezi ölçeği» · 4 × 10⁶ M☉</option>
+<option value="primordial">«Hypothetical|Varsayımsal» · 2 × 10¹² kg</option>
+<option value="custom">«Enter mass in kg|Kütleyi kg olarak gir»</option>
+</select></label>
+<label id="pt-kg-wrap" hidden>«Mass|Kütle» · kg<input type="text" id="pt-kg" spellcheck="false" value="2e12"></label>
+<label>«Test particle|Deneme parçacığı»<select id="pt-particle">
+<option value="electron">«Electron|Elektron»</option><option value="proton">Proton</option>
+<option value="muon">«Muon|Müon»</option><option value="neutron">«Neutron|Nötron»</option>
+<option value="photon">«Photon|Foton»</option><option value="custom">«Custom mass|Kütleyi gir»</option>
+</select></label>
+<label id="pt-m0-wrap" hidden>«Rest mass|Durgunluk kütlesi» · eV/c²<input type="text" spellcheck="false" id="pt-m0" value="1e6"></label>
+<label>«What do I keep fixed?|Neyi sabit tutuyorum?»<select id="pt-mode">
+<option value="local">«Local momenta|Yerel momentum bileşenleri»</option>
+<option value="canonical">«Canonical momenta|Kanonik momentumlar» · p_R, L</option>
+<option value="fall">«Energy at infinity|Sonsuzdaki enerji» · L = 0</option>
+</select></label>
+<div id="pt-momenta">
+<label><span id="pt-pname">«Radial momentum|Radyal momentum»</span><input type="text" spellcheck="false" id="pt-p" value="0"></label>
+<label><span id="pt-tname">«Transverse momentum|Teğetsel momentum»</span><input type="text" spellcheck="false" id="pt-t" value="0"></label>
+</div>
+<label id="pt-ray-wrap" hidden>«Photon energy at infinity|Fotonun sonsuzdaki enerjisi» · eV<input type="text" id="pt-ray" spellcheck="false" value="1"></label>
+<p class="pt-note" id="pt-rule"></p>
+<div class="pt-distance"><label>«Position|Konum»<select id="pt-unit">
+<option value="ratio">«Radius ratio|Yarıçap oranı» · R/Rₛ</option>
+<option value="radius">«Areal radius|Alansal yarıçap» · R (m)</option>
+<option value="gap">«Coordinate gap|Koordinat farkı» · R − Rₛ (m)</option>
+<option value="proper">«Proper distance|Öz uzaklık» · D (m)</option>
+</select></label>
+<label><span id="pt-rname">R/Rₛ</span><input type="text" spellcheck="false" id="pt-r" value="2" aria-describedby="pt-help"></label></div>
+<p class="pt-note" id="pt-help">«Changing M keeps R/Rₛ fixed. You can enter 2e12 or 0.001.|M değiştiğinde R/Rₛ sabit kalır. 2e12 veya 0,001 yazabilirsin.»</p>
+<p id="pt-error" role="alert" hidden></p>
+</div>
+<div class="pt-visual">
+<div id="pt-result">
+<div class="pt-energies" aria-live="polite">
+<div><span>«Local energy|Yerel enerji» · E<sub>loc</sub></span><strong id="pt-loc"></strong></div>
+<div><span>«Hamiltonian|Hamiltonyen» · H<sub>∞</sub></span><strong id="pt-H"></strong></div>
+</div>
+<svg id="pt-axis" aria-hidden="true"></svg>
+<div class="pt-distance-label"><label for="pt-slider">«Radius|Yarıçap» · R/Rₛ</label><output id="pt-x" for="pt-slider"></output></div>
+<input id="pt-slider" type="range" min="-8" max="10" step=".001" value="0">
+<div class="pt-key"><span>«Near the horizon|Ufka yakın»</span><span>«Far away|Uzakta»</span></div>
+<div class="pt-axis-caption" id="pt-caption"></div>
+<svg id="pt-plot" role="slider" tabindex="0" aria-label="«Select a radius on the energy plot|Enerji grafiğinde yarıçap seç»"></svg>
+<p class="pt-note">«Click the plot or use the arrow keys. The horizontal spacing is logarithmic in (R − Rₛ)/Rₛ. The upper diagram compresses the exterior using the redshift factor α.|Grafiğe tıkla veya ok tuşlarını kullan. Yatay aralıklar (R − Rₛ)/Rₛ için logaritmik. Üstteki şemada dış bölgeyi kırmızıya kayma çarpanı α ile gösteriyorum.»</p>
+</div>
+<p class="pt-invalid" id="pt-invalid" hidden>«Enter a valid exterior state to see the energies.|Enerjileri görmek için ufkun dışında geçerli bir durum gir.»</p>
+</div>
+</div>
+<dl class="pt-readings" id="pt-readings"></dl>
+<span id="pt-caution" class="pt-note" hidden></span>
+<div class="pt-foot">
+<button id="pt-transfer">«Use this mass for Hawking radiation|Bu kütleyle Hawking ışımasını incele» →</button>
+<button id="pt-csv">«Download energy curve|Enerji eğrisini indir» · CSV ↓</button>
+</div>
+<p class="pt-note">«For a nonrotating, uncharged hole the Hawking temperature depends only on M. Changing the test particle or its orbit leaves that temperature unchanged.|Yüksüz ve dönmeyen bir kara deliğin Hawking sıcaklığı yalnızca M’ye bağlı. Parçacığı ya da yörüngesini değiştirmek bu sıcaklığı etkilemiyor.»</p>
+</div>
+<details>
+<summary>«Which Hamiltonian does this calculate?|Burada hangi Hamiltonyeni hesaplıyorum?»</summary>
+<div class="pt-method">
+<div>
+<h3>«One event, two energy scales|Tek olay, iki enerji ölçeği»</h3>
+<p>«I use areal radius R. A sphere at R has area 4πR². A clock held at R ticks α times as fast as a clock at infinity. D measures proper distance from the horizon along a constant Schwarzschild time slice.|Burada R alansal yarıçap. R’deki kürenin alanı 4πR². R’de sabit tutulan saat, sonsuzdaki saatin α katı hızla işliyor. D, Schwarzschild zamanı sabit bir kesitte ufuktan ölçülen öz uzaklık.»</p>
+<div class="eq">[[tex:R_s=\frac{2GM}{c^2},\qquad \alpha=\sqrt{1-R_s/R}]][[tex:D=\int_{R_s}^{R}\frac{dR'}{\sqrt{1-R_s/R'}}]]</div>
+<p>«The local observer is static. At the horizon this observer would need infinite acceleration, so I restrict the calculation to R &gt; Rₛ.|Yerel gözlemci sabit konumda. Ufukta sabit kalmak sonsuz ivme gerektireceği için yalnızca R &gt; Rₛ bölgesini kullanıyorum.»</p>
+</div>
+<div>
+<h3>«Positive energy branch|Pozitif enerji dalı»</h3>
+<p>«I solve the mass-shell equation for the Hamiltonian generating Schwarzschild time translations. The radial canonical momentum p<sub>R</sub> and angular momentum L are related to the locally measured components by|Kütle kabuğu denklemini Schwarzschild zamanında evrimi veren Hamiltonyen için çözüyorum. Kanonik radyal momentum p<sub>R</sub> ve açısal momentum L ile yerel bileşenler arasındaki bağıntılar şöyle.»</p>
+<div class="eq">[[tex:-\frac{H_\infty^2}{\alpha^2 c^2}+\alpha^2 p_R^2+\frac{L^2}{R^2}=-m^2 c^2]][[tex:p_{\hat r}=\alpha p_R,\qquad p_{\hat\phi}=L/R]][[tex:H_\infty=\alpha\underbrace{\sqrt{m^2c^4+c^2(\alpha^2p_R^2+L^2/R^2)}}_{E_{\rm loc}}]]</div>
+<p>«These are classical point-particle energies including rest energy. I ignore spin, self-force, backreaction and electromagnetic interactions. I use only the electron’s mass and treat light as a ray. The <a href="ROOT_URLnotebooks/particle.SUFFIXipynb">notebook</a> also constructs a local quantum operator.|Bunlar durgunluk enerjisini de içeren klasik noktasal parçacık enerjileri. Spini, parçacığın kendi alanından kaynaklanan kuvveti, geometri üzerindeki etkisini ve elektromanyetik etkileşimi ihmal ediyorum. Elektron için yalnızca kütleyi kullanıyorum, ışığı bir ışın olarak ele alıyorum. <a href="ROOT_URLnotebooks/particle.SUFFIXipynb">Defterde</a> ayrıca yerel bir kuantum operatörü kuruyorum.»</p>
+</div></div>
+<p>«With p<sub>R</sub> = 0 and L fixed, H<sub>∞</sub> gives the effective potential. The circular example starts at a stationary point. Moving the slider afterwards samples the potential at the same L. A massive particle has stable circular orbits for R &gt; 3Rₛ. The circular photon orbit at 1.5Rₛ is unstable.|p<sub>R</sub> = 0 ve L sabitken H<sub>∞</sub> etkin potansiyeli verir. Dairesel yörünge örneği bu eğrinin türevinin sıfır olduğu noktadan başlar. Sürgüyü sonradan hareket ettirdiğinde aynı L ile potansiyeli tararsın. Kütleli bir parçacık için R &gt; 3Rₛ bölgesinde kararlı dairesel yörüngeler vardır. Fotonun 1,5Rₛ’deki dairesel yörüngesi kararsızdır.»</p>
+<div class="eq">[[tex:V_{\rm eff}(R;L)=\alpha\sqrt{m^2c^4+c^2L^2/R^2}]]</div>
+<p>«For the massive circular example I set R = 4Rₛ and solve ∂V<sub>eff</sub>/∂R = 0 for L. For the circular photon I set the local energy to 1 eV at the photon sphere.|Kütleli parçacığın dairesel yörünge örneğinde R = 4Rₛ seçip ∂V<sub>eff</sub>/∂R = 0 koşulundan L’yi buluyorum. Dairesel foton yörüngesinde yerel enerjiyi foton küresinde 1 eV seçiyorum.»</p>
+<div class="eq">[[tex:L_{\rm circ}=\frac{mcR}{\sqrt{2R/R_s-3}}\quad (m>0)]][[tex:R_\gamma=\tfrac32 R_s,\qquad L_\gamma=R_\gamma E_{\rm loc}/c]]</div>
+<p>«In radial infall L = 0. For a massive particle released from rest at infinity, H<sub>∞</sub> = mc². For an incoming photon I specify H<sub>∞</sub> directly. The negative root describes inward motion in each case.|Radyal düşüşte L = 0. Kütleli parçacığı sonsuzda durgun halden bırakırsam H<sub>∞</sub> = mc² olur. İçeri doğru ilerleyen foton için H<sub>∞</sub> değerini doğrudan seçiyorum. Her iki durumda da negatif kök içeri yönelen hareketi verir.»</p>
+<div class="eq">[[tex:p_{\hat r}=-\frac{1}{c}\sqrt{\frac{H_\infty^2}{\alpha^2}-m^2c^4}]]</div>
+</details>
+<div class="more"><a href="ROOT_URLnotebooks/particle.SUFFIXipynb">«Run the notebook|Defteri çalıştır» →</a><a href="ROOT_URLfurther/particle.py">Python</a><a href="https://keni.ucsd.edu/w17/lec11.pdf#page=1">«Energy and redshift|Enerji ve kırmızıya kayma»</a><a href="https://www.damtp.cam.ac.uk/user/examples/D22b.pdf#page=3">«Circular orbits|Dairesel yörüngeler»</a></div>
+</section>

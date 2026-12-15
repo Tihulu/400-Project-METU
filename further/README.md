@@ -90,6 +90,8 @@ python further/hawkingrad_fixed.py --source hawkingrad.py --out results
 | [Thermal VQE](pair_vqe.py) · [Training](thermal_optimizers.py) | $\langle H_{\rm prep}\rangle$, $\bar n=\langle N_A\rangle$ | I supply $T_H=1/(8\pi M)$, minimize the preparation cost and measure occupation independently. |
 | [Horizon](horizon_qft.py) · [Pairs](squeezing.py) | $q=P(-\nu)/P(+\nu)$ at large frequency, $\tanh z=e^{-\omega/(2T_H)}$ | I infer a thermal ratio from a ray model by inverse QFT. In a separate experiment I supply the temperature and create pairs by squeezing. |
 | [Spectrum](hawking.py) | $\frac{d^2N}{dt\,d\omega}=\frac{\bar n}{2\pi}\sum_{\ell=0}^2(2\ell+1)\Gamma_\ell$ | I combine occupation and transmission for a scalar field over a finite band. The poster energy does not enter the flux. |
+| [Particle energy](#particle-lab) | $H_\infty=\alpha E_{\rm local}$ | An electron held at rest and one falling freely through the same radius. |
+| [Photons and EGRET](#sky-lab) | $I_i$ | Primary photons from primordial black holes and the extragalactic gamma-ray background in each energy bin. |
 
 ## The step I skipped in 2022
 
@@ -426,13 +428,61 @@ The medians across the 32 fits were 0.139265, 0.135200 and 0.134593 in order of 
 
 [Particle simulation](radius_shots.py) · [Exact minima](PHYS400-39-radius.csv) · [Measurement notebook](../notebooks/measurements.ipynb)
 
+<a name="particle-lab"></a>
+
+## 13 · What does a stationary observer measure as an electron falls past?
+
+[Change the particle and distance](https://tihulu.github.io/400-Project-METU/#particle-lab) · [Notebook](../notebooks/particle.ipynb) · [Calculator](particle.py) · [15 radii](particle.csv)
+
+Here I use the areal radius $R>R_s=2GM/c^2$. With $\alpha=\sqrt{1-R_s/R}$, a stationary observer measures radial momentum $\alpha p_R$ and transverse momentum $L/R$. The [Schwarzschild time Hamiltonian](https://arxiv.org/pdf/1801.02378#page=5) gives the energy at infinity, including rest energy.
+
+$$
+H_\infty=\alpha E_{\rm local}
+=\alpha\sqrt{m^2c^4+c^2\left(\alpha^2p_R^2+L^2/R^2\right)}.
+$$
+
+At $R=2R_s$ an electron held at rest has $H_\infty=361.33$ keV. An electron falling radially from rest at infinity keeps $H_\infty=511.00$ keV all the way down. The observer at that same radius measures **722.66 keV** as it passes. Changing $R$ at fixed local momentum compares different preparations.
+
+The calculator treats the particle classically and neglects spin and electromagnetic forces. The default black hole has ten solar masses. The last example sets a custom particle mass in $\mathrm{eV}/c^2$, a proper distance of 50 km from the horizon at constant Schwarzschild time and a transverse momentum of $2000\,\mathrm{eV}/c$.
+
+```bash
+python further/particle.py --particle electron --x 2
+python further/particle.py --particle electron --x 2 --energy-ev 510998.95069
+python further/particle.py --particle 1.5e6 --proper-m 50000 --p-transverse 2000
+```
+
+<a name="sky-lab"></a>
+
+## 14 · How bright would a population of primordial black holes be?
+
+[Change the population](https://tihulu.github.io/400-Project-METU/#sky-lab) · [Notebook](../notebooks/sky.ipynb) · [Photon transmission](photon_barrier.py) · [Sky integral](sky.py) · [Results](sky.csv)
+
+I recalculated the [transmission probabilities](photon_barrier.csv) for spin 1. Photons have two polarizations and their first radiating mode has $\ell=1$. For emitted energy $E'$ and $w=GME'/(\hbar c^3)$, my primary photon rate per black hole is
+
+$$
+Q_\gamma(E')=\frac{d^2N}{dt\,dE'}\simeq
+\frac{2\sum_{\ell=1}^{15}(2\ell+1)\Gamma_\ell(w)}
+{2\pi\hbar[\exp(8\pi w)-1]}.
+$$
+
+I take a fraction $f$ of today's cold dark matter density $\rho_{\rm DM}$ in holes of one mass $M$. With the [expansion rate](https://arxiv.org/abs/1807.06209) $H(z)=H_0\sqrt{0.315(1+z)^3+0.685}$, I [sum over redshift](https://arxiv.org/abs/1906.10113) and integrate over each observed energy bin.
+
+$$
+I_i=\frac{cf\rho_{\rm DM}}{4\pi M}
+\int_{E_i}^{E_{i+1}}dE\int_0^5\frac{Q_\gamma((1+z)E)}{H(z)}\,dz.
+$$
+
+For $M=2\times10^{12}$ kg and $f=10^{-7}$ I get $3.39\times10^{-7}$ photons $\mathrm{cm}^{-2}\,\mathrm{s}^{-1}\,\mathrm{sr}^{-1}$ at 30–50 MeV, **2.02%** of the EGRET residual. I omit the Galactic halo, mass evolution, absorption and secondary photons. This comparison alone establishes neither a detection nor a confidence limit. Compare `vqe` and `sampled` with `shared`, the analytic result over the circuit's frequency range. Only the occupation comes from the simulations.
+
+**Data credit.** I transcribed the first ten rows of [Strong, Moskalenko & Reimer (2004), Table 2](https://arxiv.org/pdf/astro-ph/0405441#page=4) into [egret.csv](egret.csv). Columns 1–3 give the bins, the fitted extragalactic background for $10^\circ<|b|<80^\circ$ and fractional systematics. I also include the all-sky “Total” fit to the same observations. The intensities and statistical errors already include the table's $10^{-6}$ factor.
+
 <a name="reproduce-the-four-calculations"></a>
 
 <a name="reproduce-the-five-calculations"></a>
 
 ## Reproduce the calculations
 
-From the repository root in an activated [Python 3.12 environment](../notebooks/README.md), run the following in Bash. The notebooks use the bundled tables and repeat selected calculations. The commands below regenerate all 19 tables and the two versions of the measurement plot in `results/`. The `--flux` option in `horizon_qft.py` reads [the bundled scattering table](scattering.csv). The [notebook requirements](../notebooks/requirements.txt) include Qiskit Aer 0.17.2 for `field_shots.py`, which reads [the bundled Fourier results](horizon_flux.csv).
+From the repository root in an activated [Python 3.12 environment](../notebooks/README.md), run the following in Bash. The notebooks use the bundled tables and repeat selected calculations. The commands below regenerate all 23 tables and the two versions of the measurement plot in `results/`. The `--flux` option in `horizon_qft.py` reads [the bundled scattering table](scattering.csv). The [notebook requirements](../notebooks/requirements.txt) include Qiskit Aer 0.17.2 for `field_shots.py`, which reads [the bundled Fourier results](horizon_flux.csv). `sky.py` reads the bundled `photon_barrier.csv`, `horizon_flux.csv`, `field_shots.csv` and `egret.csv`. The 23 outputs exclude the published data in `egret.csv`.
 
 ```bash
 python -m pip install -r notebooks/requirements.txt
@@ -456,8 +506,12 @@ python further/squeezing.py --out results/squeezing.csv
 python further/wave_packet.py --out results/wave_packet.csv
 python further/field_shots.py --out results/field_shots.csv --counts results/field_counts.csv
 python further/radius_shots.py --out results/radius_shots.csv
+python further/radial_targets.py --out results/radial_targets.csv
+python further/particle.py --out results/particle.csv
+python further/photon_barrier.py --out results/photon_barrier.csv
+python further/sky.py --mass-kg 2e12 --fraction 1e-7 --out results/sky.csv
 python further/plot_measurements.py --input results/field_shots.csv --out results/
 python -m jupyterlab notebooks/radius-study.ipynb
 ```
 
-`--check` validates the bundled optimizer angles, probabilities, counts and energies against Qiskit and the Fourier matrix. Compare the energies and residuals with the tables here. The first ten tables have 39, 100, 7, 216, 121, 13, 90, 30, 30 and 9 data rows in command order. The three Fourier tables have 15, 10 and 30 rows, followed by 45 optimizer comparisons, 90 squeezing circuits and 30 packet runs. The last three files have 180 field summaries, 4,320 field count records and 117 radius summaries. The last digits and optimizer paths can vary across platforms.
+`--check` validates the bundled optimizer angles, probabilities, counts and energies against Qiskit and the Fourier matrix. Compare the energies and residuals with the tables here. The first ten tables have 39, 100, 7, 216, 121, 13, 90, 30, 30 and 9 data rows in command order. The three Fourier tables have 15, 10 and 30 rows, followed by 45 optimizer comparisons, 90 squeezing circuits and 30 packet runs. Next come 180 field summaries, 4,320 field count records and 117 radius summaries. The radial target table adds 3,003 rows. The final three tables cover 15 radii, 532 photon frequencies and 10 observed energy bins. The last digits and optimizer paths can vary across platforms.

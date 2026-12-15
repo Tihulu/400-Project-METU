@@ -3,7 +3,7 @@
 *Schwarzschild geometrisinden esinlenen bir modelde deneme parçacığının temel durum enerjisinin varyasyonel kuantum yöntemiyle kestirimi*
 
 **Proje sitesi · [https://tihulu.github.io/400-Project-METU/tr.html](https://tihulu.github.io/400-Project-METU/tr.html)**  
-[English](README.md) · [42 slaytlık sunum](https://tihulu.github.io/400-Project-METU/tr.html#presentation) · [Denklemler](https://tihulu.github.io/400-Project-METU/tr.html#equations) · [Hangi benzetim?](#simulation-map) · [Beş hedef](#radial-targets) · [39 yarıçapta düzeltme](https://tihulu.github.io/400-Project-METU/tr.html#normalization) · [2022 sonuçları](https://tihulu.github.io/400-Project-METU/tr.html#runs) · [VQE ölçümleri](https://tihulu.github.io/400-Project-METU/tr.html#measurements) · [Hawking deneyleri](https://tihulu.github.io/400-Project-METU/tr.html#hawking-lab) · [Kurulum](#sonuçları-yeniden-üret) · [Arşiv](#2022-arşivi)
+[English](README.md) · [46 slaytlık sunum](https://tihulu.github.io/400-Project-METU/tr.html#presentation) · [Denklemler](https://tihulu.github.io/400-Project-METU/tr.html#equations) · [Hangi benzetim?](#simulation-map) · [Beş hedef](#radial-targets) · [39 yarıçapta düzeltme](https://tihulu.github.io/400-Project-METU/tr.html#normalization) · [2022 sonuçları](https://tihulu.github.io/400-Project-METU/tr.html#runs) · [VQE ölçümleri](https://tihulu.github.io/400-Project-METU/tr.html#measurements) · [Hawking deneyleri](https://tihulu.github.io/400-Project-METU/tr.html#hawking-lab) · [Kurulum](#sonuçları-yeniden-üret) · [Arşiv](#2022-arşivi)
 
 **Çağıl Benibol** · Orta Doğu Teknik Üniversitesi, Fizik Bölümü · PHYS 400 · 2022  
 Proje danışmanı · Dr. Osman Barış Malcıoğlu
@@ -20,6 +20,8 @@ Posterdeki dört kübit, on altı genlikli bir kuantum durumunu temsil ediyor. H
 Çıkış noktam [Hawking ışıması üzerine bir makaleydi](https://arxiv.org/abs/2112.15508). [Sunumumun üçüncü slaytında](Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf) bilgi kaybı sorusunu da gündeme getirmiştim. 2022’de enerji ile yarıçap arasındaki ilişkiyi incelemekle yetindim. [Skaler alanın ışıma spektrumunu](https://tihulu.github.io/400-Project-METU/tr.html#hawking) daha sonra, ısıl dağılım ve geçiş olasılıklarıyla ayrı bir hesap olarak ekledim.
 
 Örneğin $M=5$ ve $r=1$ için posterdeki modelde **0,134282** buluyorum. Bu sayı model biriminde. Temel durumda üç momentum karesinin katkısı sırasıyla $0,\pi/8,0$. Ortadaki terim iki komşusuyla da kübit paylaştığı için onlar sıfırken kendisi sıfıra inemiyor. [Dört işareti değiştirerek deneyebilirsin.](https://tihulu.github.io/400-Project-METU/tr.html#paper) Üç eksene ayrı yazmaçlar verince minimum sıfıra düşüyor. Kodlama seçiminin fiziksel yorumu nasıl etkilediğini en iyi bu örnekte görebiliyorum.
+
+**İki yeni deney.** [Elektronu sabit tutup sonra serbest bırak](https://tihulu.github.io/400-Project-METU/tr.html#particle-lab). Aynı yarıçapta farklı enerjiler bulacaksın. Ardından kara deliğin kütlesini [EGRET karşılaştırmasına aktar](https://tihulu.github.io/400-Project-METU/tr.html#sky-lab). Yıldız kütlesinden ilksel kara deliklere geçince hangi fotonlar gözlem bandına giriyor?
 
 ## Makaleden ne aldım, ben ne yaptım?
 
@@ -257,6 +259,28 @@ Sonra dalga fonksiyonunu ufkun dışında iki duvar arasında çözdüm. 16 rady
 
 [Eğrileri karşılaştır](https://tihulu.github.io/400-Project-METU/tr.html#hamiltonian) · [Türetim](further/hamiltonian.tr.md) · [Çalıştırılmış defter](notebooks/hamiltonian.tr.ipynb) · [100 yarıçap](further/hamiltonian.csv) · [Izgara yakınsaması](further/shell.csv)
 
+### Elektronun enerjisini kim ölçüyor?
+
+[Parçacık hesabı](https://tihulu.github.io/400-Project-METU/tr.html#particle-lab) · [Çalıştırılmış defter](notebooks/particle.tr.ipynb) · [Python](further/particle.py) · [15 yarıçap](further/particle.csv) · [43–44. slaytlar](https://tihulu.github.io/400-Project-METU/tr.html#presentation-particle)
+
+Elektronun kara deliğe uzaklığını bilmek tek başına yeterli mi? Bunu denemek için [Schwarzschild zamanına karşılık gelen Hamiltonyeni](https://arxiv.org/pdf/1801.02378#page=5) yazdım. Buradaki $R$ bir kürenin alanını $4\pi R^2$ yapan yarıçap. Posterde kullandığım izotropik koordinatı $\rho$ diye yazarsam $R=\rho(1+GM/(2c^2\rho))^2$. Dış bölgede $R>R_s=2GM/c^2$. Hesaplayıcıya ufuktan özuzaklığı da girebilirsin.
+
+$$
+\alpha=\sqrt{1-R_s/R},\quad
+H_\infty(R,p_R,L)=\alpha\underbrace{\sqrt{m^2c^4+c^2(\alpha^2p_R^2+L^2/R^2)}}_{E_{\rm yerel}}.
+$$
+
+$p_R$ kanonik radyal momentum, $L$ açısal momentum. Sabit duran gözlemci momentumun radyal bileşenini $\alpha p_R$, enine bileşenini $L/R$ ölçer. $R=2R_s$ için durgunluk enerjisini de hesaba kattım.
+
+| Elektron | O noktada sabit duran gözlemci | Sonsuzdaki enerji |
+| --- | ---: | ---: |
+| Orada tutuluyor | 511,00 keV | 361,33 keV |
+| Sonsuzda durgun halden düşüyor | 722,66 keV | 511,00 keV |
+
+İlk satırda her yarıçapta elektronu tutacak bir kuvvet gerekiyor. İkinci satırda aynı parçacığın hareketi boyunca $H_\infty$ korunuyor. Elektron, proton, müon, nötron ya da kendi girdiğin kütleyle deneyebilirsin. Foton için ışın yaklaşımını kullanıyorum. Noktasal deneme parçacığının spinini, elektromanyetik kuvvetleri ve geometriye etkisini ihmal ettim.
+
+Defterde küçük bir laboratuvarda $\alpha$ sabitken bir elektron dalga paketini de hazırladım. Dört kübitlik yerel operatörü 28 Pauli terimine ayırdım. Ters kuantum Fourier dönüşümünden sonra 8.192 ölçümle paket için ortalama **363,220 ± 0,012 keV** buldum. Doğrudan hesap **363,198 keV** veriyor. Belirsizlik örneklemeden geliyor. Bu, sonlu bir kutudaki paket için bir ortalama. 2022’de aradığım temel durumun enerjisiyle farklı soruları yanıtlıyor.
+
 ### Özgün matriste hangi yöntem daha iyi çalıştı?
 
 [Altı yönteme](https://tihulu.github.io/400-Project-METU/tr.html#optimizers) aynı on başlangıç noktasını verdim. Her denemede en fazla 768 enerji hesabına izin verdim. Kesin beklenen değerlerle en küçük ortanca hata SLSQP’deydi. Her adımda 1.024 yeni ölçüm aldığımda bu devrede en iyi sonucu Rotosolve verdi. Aşağıdaki tabloda her yöntemin bulduğu son açılardaki enerjiyi kesin olarak hesaplayıp $\pi/16$ ile karşılaştırdım.
@@ -336,6 +360,29 @@ Yalnızca son okumayı düzeltince ortanca **0,05164** oldu. Ölçüm sayısın�
 
 [Deneme parçacığı](further/radius_shots.csv) için düzeltilmiş dört kübitlik operatöre döndüm. Çarpım durumunu X bazında ölçtüm. Her yarıçapta 32 deneme yaptım. Ayar başına ölçüm sayısı 256’dan 4.096’ya çıkınca 39 yarıçaptaki ortalama bağıl enerji hatası **%6,78’den %0,46’ya** düştü. [Ölçüm notlarında](further/README.tr.md#measurements) tek bir histogramdan enerjiyi nasıl bulduğumu gösterdim.
 
+### Hawking fotonlarını gözlemle karşılaştırabilir miyim?
+
+[EGRET ile karşılaştır](https://tihulu.github.io/400-Project-METU/tr.html#sky-lab) · [Çalıştırılmış defter](notebooks/sky.tr.ipynb) · [Gözlem tablosu](further/egret.csv) · [Hesap](further/sky.py) · [On bant](further/sky.csv) · [45–46. slaytlar](https://tihulu.github.io/400-Project-METU/tr.html#presentation-sky)
+
+On Güneş kütleli bir kara deliğin Hawking sıcaklığı yaklaşık **6,17 nanokelvin**. Gama ışınlarına bakmak için çok daha küçük, varsayımsal bir ilksel kara delik topluluğu seçtim. $M=2\times10^{12}$ kg için $k_BT_H=\hbar c^3/(8\pi GM)=5{,}29$ MeV. Bu kez [geçiş olasılıklarını foton için](further/photon_barrier.py) hesapladım. İlk mod $\ell=1$ ve iki kutuplanma var. $E'$ yayım anındaki enerji, $Q_\gamma$ saniye ve MeV başına foton sayısı.
+
+$$
+w=\frac{GME'}{\hbar c^3},\quad
+Q_\gamma(E')=\frac{\sum_{\ell=1}^{15}(2\ell+1)\Gamma_\ell(w)}
+{\pi\hbar[\exp(8\pi w)-1]}.
+$$
+
+Karanlık maddenin $f=10^{-7}$ kadarını bu kara deliklere ayırdım. [Kırmızıya kaymayı hesaba katarak](https://arxiv.org/pdf/1906.10113#page=2) $z=0$ ile $5$ arasında, EGRET’in enerji aralıklarında integral aldım. Şiddetler bant başına foton $\mathrm{cm}^{-2}\,\mathrm{s}^{-1}\,\mathrm{sr}^{-1}$ cinsinden.
+
+| Enerji | Birincil fotonlar | EGRET arka plan tahmini | Model / EGRET |
+| --- | ---: | ---: | ---: |
+| 30–50 MeV | $3{,}39\times10^{-7}$ | $1{,}68\times10^{-5}$ | %2,02 |
+| 50–70 MeV | $1{,}12\times10^{-8}$ | $1{,}06\times10^{-5}$ | %0,106 |
+
+İlk bandı tutturmak için $f$ değerini artırırsam ikincinin ancak **%5,24**’ünü açıklayabiliyorum. Çünkü iki bandın oranı $f$ değerinden bağımsız. Modelde 0,0331, [Strong, Moskalenko ve Reimer’in EGRET verilerinden çıkardığı arka planda](https://arxiv.org/pdf/astro-ph/0405441#page=4) 0,631. Bu sonuç seçtiğim kütledeki topluluğun tek başına bu iki değeri açıklamakta zorlandığını gösteriyor.
+
+Ana hesapta Bose dağılımını kullandım. [Devreden gelen doluluğu](further/README.tr.md#sky-lab) yalnızca ortak frekans aralığında sınadım. İlk bantta ideal devre analitik şiddete %0,05 içinde yaklaşırken sonlu ölçümlerle 4,73 katını buldum. **EGRET sonucu Hawking ışıması tespiti değil.** Kütle kaybını, ikincil fotonları, Galaksi halesini, soğurmayı, diğer kaynakları ve ön plan hatalarını birlikte ele almadan bu hesaptan istatistiksel bir üst sınır çıkarmıyorum.
+
 ### Aynı radyal ızgarada daha iyi bir sonuç alabilir miyim?
 
 16 noktalı kabukta on ideal devre beklenti değeriyle **dört modlu** bir matris kurdum. Temel durum enerjisinin ızgaradaki kesin değerden farkı $1{,}08\times10^{-9}$. Bu, iki modlu VQE hatasının yaklaşık ellide biri. Izgarayı sıklaştırınca sonuç hâlâ yaklaşık $2\times10^{-5}$ değişiyor. Bir de **örneklemeye dayalı kuantum köşegenleştirmeyi** denedim. 64 ölçümlük her denemede en az bir konum eksik kaldı. Klasik olarak en fazla iki konum ekleyince 64 denemenin 35’inde tüm baza ulaştım. Bu denemelerde matrisin tamamını klasik bilgisayarda çözüyorum. [Ölçüm sayısını değiştir](https://tihulu.github.io/400-Project-METU/tr.html#sampling) · [Yöntem ve kod](further/modern.tr.md) · [Çalıştırılmış defter](notebooks/modes.tr.ipynb)
@@ -368,10 +415,12 @@ python reproduction/run.py
 python web/vqe_example.py
 python further/optimizers.py --check
 python further/horizon_qft.py --out results/horizon_qft.csv --readout results/horizon_counts.csv --flux results/horizon_flux.csv
+python further/particle.py --particle electron --x 2
+python further/sky.py --mass-kg 2e12 --fraction 1e-7 --out results/sky.csv
 python web/source/verify.py
 ```
 
-Çıktıyı [39 yarıçap için referans değerlerle](reproduction/reference/radius.csv) ve [iki gürültüsüz denemeyle](reproduction/reference/comparison-tr.svg) karşılaştırabilirsin. [19 tabloyu üretmek](further/README.tr.md#beş-hesabı-yeniden-çalıştırma) ve [siteyi derlemek](web/README.md) için komutları ilgili klasörlere koydum. [IBM Quantum örneğinde](notebooks/README.tr.md#ibm) `SEND_TO_QPU = False` bıraktım. Gerçek işlemciye iş göndermeden önce kotanı ve ücretleri kontrol et.
+Çıktıyı [39 yarıçap için referans değerlerle](reproduction/reference/radius.csv) ve [iki gürültüsüz denemeyle](reproduction/reference/comparison-tr.svg) karşılaştırabilirsin. [23 tabloyu üretmek](further/README.tr.md#beş-hesabı-yeniden-çalıştırma) ve [siteyi derlemek](web/README.md) için komutları ilgili klasörlere koydum. [IBM Quantum örneğinde](notebooks/README.tr.md#ibm) `SEND_TO_QPU = False` bıraktım. Gerçek işlemciye iş göndermeden önce kotanı ve ücretleri kontrol et.
 
 <a name="projede-yolunu-bul"></a>
 

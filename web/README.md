@@ -4,10 +4,12 @@
 
 [English](https://tihulu.github.io/400-Project-METU/) · [Türkçe](https://tihulu.github.io/400-Project-METU/tr.html) · [Presentation](https://tihulu.github.io/400-Project-METU/#presentation) · [Sunum](https://tihulu.github.io/400-Project-METU/tr.html#presentation) · [Executed notebooks](../notebooks/)
 
-I built this page around the two curves in my 2022 talk. The [42-slide presentation](https://tihulu.github.io/400-Project-METU/#presentation) supports arrow keys, swipes and Escape. The [original slides](../Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf) are still available.
+I built this page around the two curves in my 2022 talk. The [46-slide presentation](https://tihulu.github.io/400-Project-METU/#presentation) supports arrow keys, swipes and Escape. The [original slides](../Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf) are still available.
 
 | Panel | Where the values come from |
 | --- | --- |
+| [Particle calculator](https://tihulu.github.io/400-Project-METU/#particle-lab) · [Slide 43](https://tihulu.github.io/400-Project-METU/#presentation-particle) | Select a rest mass and momenta, switch between proper distance and areal radius, then compare the local and conserved energy. [Source](source/particle.js) · [Python](../further/particle.py) |
+| [EGRET comparison](https://tihulu.github.io/400-Project-METU/#sky-lab) · [Slide 45](https://tihulu.github.io/400-Project-METU/#presentation-sky) | Transfer the black hole mass or choose a primordial population. [The browser](source/sky.js) integrates [spin-one transmission](../further/photon_barrier.csv) in the bins of [Strong et al. (2004), Table 2](https://arxiv.org/pdf/astro-ph/0405441#page=4). Change the abundance and compare the ratio of the two lowest bins. Download the ten bands as CSV. |
 | [Which calculation?](https://tihulu.github.io/400-Project-METU/#simulation-map) · [Slide 9](https://tihulu.github.io/400-Project-METU/#presentation-equations) | Eq. 5 defines the particle energy. Eq. 12 measures the matrix in 11. Compare one fit of $K$ with 39 fits of $s_i K$ and the archived loop. [Bilingual source](source/simulation-map.in) |
 | [Equations 1–16](https://tihulu.github.io/400-Project-METU/#equations) | Compare $H_5=sK$ and $H_{11}=H_{12}=2sK$ at three radii. Here $s=(1+M/(2r))^{1/4}/2$ and $K$ is the four-qubit kinetic matrix. Expand the metric, Fourier matrix, Pauli terms and variational bound in place. |
 | [Hamiltonian from the action](https://tihulu.github.io/400-Project-METU/#hamiltonian) | [100 radii](../further/hamiltonian.csv) compare $sK$ and $2sK$ with $K/(m\psi^4)$. Expand the radial example to inspect [seven pairs of grid calculations](../further/shell.csv). The signed static chart is restricted to the selected exterior for the energy at infinity. |
@@ -29,7 +31,7 @@ The [measurement panel](source/measurements.js) also runs fresh, seeded Monte Ca
 
 ## GitHub Pages
 
-The public site is served from the root of [`gh-pages`](https://github.com/Tihulu/400-Project-METU/tree/gh-pages). I keep the editable sources here on `main`. For a new release, build and verify locally, then publish the eleven runtime files listed below at the root of `gh-pages` alongside `.nojekyll`. Keep the existing branch history. Both languages use paths relative to this project, including [tr.html](https://tihulu.github.io/400-Project-METU/tr.html#paper).
+The public site is served from the root of [`gh-pages`](https://github.com/Tihulu/400-Project-METU/tree/gh-pages). I keep the editable sources here on `main`. For a new release, build and verify locally, then publish the twelve runtime files listed below at the root of `gh-pages` alongside `.nojekyll`. Keep the existing branch history. Both languages use paths relative to this project, including [tr.html](https://tihulu.github.io/400-Project-METU/tr.html#paper).
 
 ```text
 index.html  tr.html  lab.js  lab-data.js  lab.css  math.css  type.css
@@ -74,6 +76,8 @@ python web/source/verify.py
 [Beş hedefi karşılaştır](https://tihulu.github.io/400-Project-METU/tr.html#check) · [41–42. slaytlar](https://tihulu.github.io/400-Project-METU/tr.html#presentation-targets) · [Defter](../notebooks/radial-targets.tr.ipynb)
 
 Başlangıçta $M=5$, $r=1$. Hedefleri ayrı ayrı açıp kapatabilir, her $H=aK$ için $a\pi/16$ ile VQE sonucunu karşılaştırabilirsin. Arşiv grafiği yalnız $M=5$ için 0,1’den başlayan taramaya ait. Pembe eğri $m=1$ için $K/\psi^4$ uzaysal kinetik terimini gösteriyor.
+
+[Parçacık hesabında](https://tihulu.github.io/400-Project-METU/tr.html#particle-lab) kara deliğin kütlesini [EGRET karşılaştırmasına](https://tihulu.github.io/400-Project-METU/tr.html#sky-lab) aktar. Yıldız kütlesinde sıcaklığı, ilksel kara delik örneğinde on banttaki birincil foton şiddetini incele. İlk bandı eşleştirdikten sonra ikincisine bak. [43. slayt](https://tihulu.github.io/400-Project-METU/tr.html#presentation-particle) ve [45. slayt](https://tihulu.github.io/400-Project-METU/tr.html#presentation-sky) bu iki hesabı özetliyor.
 
 [VQE ölçümlerinde](https://tihulu.github.io/400-Project-METU/tr.html#measurements) grafiğe tıkla ya da sürgüyü kullan. Kayıtlı bir denemenin sayımlarını açabilir, yeni deneme çalıştırabilir, CSV indirebilir ve o denemenin bağlantısını paylaşabilirsin. Tarayıcıda çalışan Monte Carlo benzetimi devre olasılıklarından örnek alır. Kayıtlı Python sonuçları sabit kalır. %1 hata ve düzeltilmiş okuma aynı ham sayımları kullanır.
 

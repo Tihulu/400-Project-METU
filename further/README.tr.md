@@ -90,6 +90,8 @@ python further/hawkingrad_fixed.py --source hawkingrad.py --out results
 | [Isıl VQE](pair_vqe.py) · [Eğitim](thermal_optimizers.py) | $\langle H_{\rm prep}\rangle$, $\bar n=\langle N_A\rangle$ | $T_H=1/(8\pi M)$ sıcaklığını veriyorum. Hazırlama maliyetini en aza indirip doluluğu ayrıca ölçüyorum. |
 | [Ufuk](horizon_qft.py) · [Çiftler](squeezing.py) | $q=P(-\nu)/P(+\nu)$ yüksek frekansta, $\tanh z=e^{-\omega/(2T_H)}$ | Işın modelinde ters QFT ile ısıl oranı kestiriyorum. Ayrı bir deneyde sıcaklığı girdi olarak verip sıkıştırmayla çiftler üretiyorum. |
 | [Spektrum](hawking.py) | $\frac{d^2N}{dt\,d\omega}=\frac{\bar n}{2\pi}\sum_{\ell=0}^2(2\ell+1)\Gamma_\ell$ | Skaler alan için sonlu bir bantta doluluk ve geçiş olasılığını birleştiriyorum. Poster enerjisi akı hesabına girmiyor. |
+| [Parçacığın enerjisi](#particle-lab) | $H_\infty=\alpha E_{\rm yerel}$ | Sabit bir yarıçapta durgun tutulan elektron ve aynı noktadan serbest düşüşte geçen elektron. |
+| [Fotonlar ve EGRET](#sky-lab) | $I_i$ | İlksel kara deliklerin doğrudan yaydığı fotonların her enerji aralığındaki şiddeti ve galaksi dışı gama ışını arka planı. |
 
 ## 2022’de atladığım adım
 
@@ -426,13 +428,61 @@ buluyorum. Ölçüm sayısını artırdığımda 32 denemenin ortancası sıras�
 
 [Parçacık benzetimi](radius_shots.py) · [Kesin minimumlar](PHYS400-39-radius.csv) · [Ölçüm defteri](../notebooks/measurements.tr.ipynb)
 
+<a name="particle-lab"></a>
+
+## 13 · Düşen elektronun enerjisi gözlemciye göre nasıl değişir?
+
+[Parçacığı ve uzaklığı değiştir](https://tihulu.github.io/400-Project-METU/tr.html#particle-lab) · [Defter](../notebooks/particle.tr.ipynb) · [Hesaplayıcı](particle.py) · [15 yarıçap](particle.csv)
+
+Burada alan yarıçapını kullanıyorum, $R>R_s=2GM/c^2$. $\alpha=\sqrt{1-R_s/R}$ yazarsam sabit bir gözlemcinin ölçtüğü radyal momentum $\alpha p_R$, enine momentum ise $L/R$ olur. [Schwarzschild zamanına göre Hamiltonyen](https://arxiv.org/pdf/1801.02378#page=5), durgunluk enerjisi dâhil sonsuzdaki gözlemciye göre toplam enerjiyi verir.
+
+$$
+H_\infty=\alpha E_{\rm yerel}
+=\alpha\sqrt{m^2c^4+c^2\left(\alpha^2p_R^2+L^2/R^2\right)}.
+$$
+
+$R=2R_s$ konumunda durgun tutulan bir elektron için $H_\infty=361{,}33$ keV buluyorum. Sonsuzda durgun hâlden radyal düşüşe başlayan elektronun $H_\infty=511{,}00$ keV değeri ise düşüş boyunca korunuyor. Aynı yarıçapta bekleyen gözlemci, yanından geçen bu elektronun enerjisini **722,66 keV** ölçüyor. Yerel momentumu sabit tutup $R$’yi değiştirirsem her noktada ayrı hazırlanmış parçacıkları karşılaştırmış oluyorum.
+
+Hesaplayıcıda parçacığı klasik olarak ele aldım. Spini ve elektromanyetik kuvvetleri ihmal ettim. Varsayılan kara delik kütlesi on Güneş kütlesi. Üçüncü örnekte parçacığın kütlesini $\mathrm{eV}/c^2$ cinsinden giriyorum. Sabit Schwarzschild zamanı kesitinde ufuktan ölçülen öz uzaklığı 50 km, enine momentumu $2000\,\mathrm{eV}/c$ seçiyorum.
+
+```bash
+python further/particle.py --particle electron --x 2
+python further/particle.py --particle electron --x 2 --energy-ev 510998.95069
+python further/particle.py --particle 1.5e6 --proper-m 50000 --p-transverse 2000
+```
+
+<a name="sky-lab"></a>
+
+## 14 · İlksel kara deliklerin gama ışını arka planına katkısı ne kadar olabilir?
+
+[Kütleyi ve karanlık maddedeki payı değiştir](https://tihulu.github.io/400-Project-METU/tr.html#sky-lab) · [Defter](../notebooks/sky.tr.ipynb) · [Foton geçişi](photon_barrier.py) · [Gökyüzü integrali](sky.py) · [Sonuçlar](sky.csv)
+
+[Geçiş olasılıklarını](photon_barrier.csv) spin 1 için yeniden hesapladım. Fotonun iki kutuplanması var ve ışıma yapan ilk mod $\ell=1$. Yayım anındaki foton enerjisine $E'$, boyutsuz frekansa $w=GME'/(\hbar c^3)$ dersem bir kara deliğin doğrudan yaydığı fotonların sayı spektrumunu şöyle buluyorum.
+
+$$
+Q_\gamma(E')=\frac{d^2N}{dt\,dE'}\simeq
+\frac{2\sum_{\ell=1}^{15}(2\ell+1)\Gamma_\ell(w)}
+{2\pi\hbar[\exp(8\pi w)-1]}.
+$$
+
+Bugünkü soğuk karanlık madde yoğunluğunun ($\rho_{\rm DM}$) $f$ kadarlık bölümünün aynı $M$ kütleli kara deliklerden oluştuğunu varsayıyorum. [Evrenin genişleme hızı](https://arxiv.org/abs/1807.06209) için $H(z)=H_0\sqrt{0{,}315(1+z)^3+0{,}685}$ alıyorum. Sonra [kırmızıya kayma üzerinden](https://arxiv.org/abs/1906.10113) ve gözlenen her enerji aralığında integral alıyorum.
+
+$$
+I_i=\frac{cf\rho_{\rm DM}}{4\pi M}
+\int_{E_i}^{E_{i+1}}dE\int_0^5\frac{Q_\gamma((1+z)E)}{H(z)}\,dz.
+$$
+
+$M=2\times10^{12}$ kg ve $f=10^{-7}$ için 30–50 MeV aralığında $3{,}39\times10^{-7}$ foton $\mathrm{cm}^{-2}\,\mathrm{s}^{-1}\,\mathrm{sr}^{-1}$ buldum. Bu, EGRET verilerinden çıkarılan galaksi dışı arka planın **%2,02’si**. Samanyolu halesini, kütle değişimini, soğurmayı ve ikincil fotonları hesaba katmadım. Bu karşılaştırmadan tek başına Hawking ışıması tespiti ya da istatistiksel bir üst sınır çıkaramam. Benzetimlerden yalnızca doluluk sayısını alıyorum. `vqe` ve `sampled` sütunlarını aynı frekans aralığındaki analitik sonuçla (`shared`) karşılaştır.
+
+**Veri kaynağı.** [Strong, Moskalenko ve Reimer (2004), Tablo 2](https://arxiv.org/pdf/astro-ph/0405441#page=4) içindeki ilk on satırı [egret.csv](egret.csv) dosyasına aktardım. İlk üç sütun enerji aralıklarını, $10^\circ<|b|<80^\circ$ için galaksi dışı arka plan kestirimini ve bağıl sistematik hatayı veriyor. Aynı gözlemlerin tüm gökyüzü için yapılan “Total” uyumunu da ekledim. Şiddet ve istatistiksel hatalara tablodaki $10^{-6}$ çarpanını uyguladım.
+
 <a name="dört-hesabı-yeniden-çalıştırma"></a>
 
 <a name="beş-hesabı-yeniden-çalıştırma"></a>
 
 ## Hesapları yeniden çalıştırma
 
-Deponun ana klasöründe [Python 3.12 ortamını](../notebooks/README.tr.md) etkinleştirip aşağıdaki komutları Bash’te çalıştır. Defterler depodaki tabloları kullanıp seçili hesapları tekrarlar. Aşağıdaki komutlar 19 tabloyu ve ölçüm grafiğinin iki dildeki sürümlerini `results/` klasöründe yeniden üretir. `horizon_qft.py` içindeki `--flux` seçeneği [depodaki saçılma tablosunu](scattering.csv) okur. [Kurulum listesine](../notebooks/requirements.txt) Qiskit Aer 0.17.2’yi ekledim. Bu benzeticiyi kullanan `field_shots.py` girdilerini [depodaki Fourier sonuçlarından](horizon_flux.csv) alır.
+Deponun ana klasöründe [Python 3.12 ortamını](../notebooks/README.tr.md) etkinleştirip aşağıdaki komutları Bash’te çalıştır. Defterler depodaki tabloları kullanıp seçili hesapları tekrarlar. Aşağıdaki komutlar 23 tabloyu ve ölçüm grafiğinin iki dildeki sürümlerini `results/` klasöründe yeniden üretir. `horizon_qft.py` içindeki `--flux` seçeneği [depodaki saçılma tablosunu](scattering.csv) okur. [Kurulum listesine](../notebooks/requirements.txt) Qiskit Aer 0.17.2’yi ekledim. Bu benzeticiyi kullanan `field_shots.py` girdilerini [depodaki Fourier sonuçlarından](horizon_flux.csv) alır. `sky.py` girdilerini depodaki `photon_barrier.csv`, `horizon_flux.csv`, `field_shots.csv` ve `egret.csv` dosyalarından okur. `egret.csv` yayımlanmış gözlem verilerini içerdiği için 23 çıktının dışında.
 
 ```bash
 python -m pip install -r notebooks/requirements.txt
@@ -456,8 +506,12 @@ python further/squeezing.py --out results/squeezing.csv
 python further/wave_packet.py --out results/wave_packet.csv
 python further/field_shots.py --out results/field_shots.csv --counts results/field_counts.csv
 python further/radius_shots.py --out results/radius_shots.csv
+python further/radial_targets.py --out results/radial_targets.csv
+python further/particle.py --out results/particle.csv
+python further/photon_barrier.py --out results/photon_barrier.csv
+python further/sky.py --mass-kg 2e12 --fraction 1e-7 --out results/sky.csv
 python further/plot_measurements.py --input results/field_shots.csv --out results/
 python -m jupyterlab notebooks/radius-study.tr.ipynb
 ```
 
-`--check` seçeneği, kayıtlı optimizasyon sonuçlarındaki açıları, olasılıkları, sayımları ve enerjileri Qiskit ve Fourier matrisiyle denetler. Enerjileri ve artıkları buradaki tablolarla karşılaştırabilirsin. Komut sırasıyla ilk on tabloda başlık dışında 39, 100, 7, 216, 121, 13, 90, 30, 30 ve 9 satır var. Üç Fourier tablosunda 15, 10 ve 30 satır bulunuyor. Ardından 45 optimizasyon karşılaştırması, 90 sıkıştırma devresi ve 30 dalga paketi hesabı geliyor. Son üç dosyada alan için 180 özet ve 4.320 sayım kaydı ile yarıçap taramasından 117 özet var. Son basamaklar ve optimizasyonun izlediği yol platforma göre değişebilir.
+`--check` seçeneği, kayıtlı optimizasyon sonuçlarındaki açıları, olasılıkları, sayımları ve enerjileri Qiskit ve Fourier matrisiyle denetler. Enerjileri ve artıkları buradaki tablolarla karşılaştırabilirsin. Komut sırasıyla ilk on tabloda başlık dışında 39, 100, 7, 216, 121, 13, 90, 30, 30 ve 9 satır var. Üç Fourier tablosunda 15, 10 ve 30 satır bulunuyor. Ardından 45 optimizasyon karşılaştırması, 90 sıkıştırma devresi ve 30 dalga paketi hesabı geliyor. Sonraki üç dosyada alan için 180 özet ve 4.320 sayım kaydı ile yarıçap taramasından 117 özet var. Beş hedefi karşılaştıran tabloda 3.003 satır var. Son üç tabloda 15 yarıçap, 532 foton frekansı ve gözlenen 10 enerji aralığı yer alıyor. Son basamaklar ve optimizasyonun izlediği yol platforma göre değişebilir.

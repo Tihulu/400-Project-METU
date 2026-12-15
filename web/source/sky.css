@@ -1,0 +1,45 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+#sky-lab .intro{max-width:890px}
+.sk-box{margin:30px 0 24px;padding:clamp(16px,2.4vw,36px);background:linear-gradient(145deg,#101f29,#0a121b 50%,#101722);border:1px solid #2e3c4d;border-radius:20px;line-height:1.55;font-size:15px;font-variant-numeric:tabular-nums}
+.sk-top,.sk-group,.sk-tools,.sk-key{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sk-top{justify-content:space-between}
+.sk-top label{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.sk-box button,.sk-box select,.sk-top input{font-size:14px;font-weight:550;padding:9px 14px;min-height:42px;border-radius:9px;border:1px solid #374857;background:#17232e;color:var(--light)}
+.sk-box button:hover:not(:disabled),.sk-box select:hover{border-color:var(--gold)}
+.sk-box button[aria-pressed=true],#sk-equal:not(:disabled){background:var(--gold);color:#0c1118;border-color:transparent}
+.sk-box button:disabled{opacity:.47;cursor:not-allowed}
+.sk-box label,.sk-temps,.sk-read,.sk-box p,.sk-unit,.sk-axis,.sk-caveat,.sk-method p{color:#b4c1ce}
+.sk-top input{width:12em;max-width:100%;background:#090f18}
+#sk-reset{background:none;display:inline-flex;align-items:center;gap:7px;border-color:transparent}
+.sk-temps,.sk-read{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:22px 0;border-block:1px solid #2c3948;padding:22px 0;font-size:14px}
+.sk-temps b,.sk-read strong{font-weight:550;display:block;font-size:clamp(17px,2vw,24px);color:var(--light);line-height:1.4;margin-top:3px;overflow-wrap:anywhere}
+.sk-read strong{color:var(--gold)}
+#sk-observed,.sk-key span:first-child{color:#7bdbeb}
+.sk-read small{display:block;font-size:13px;margin-top:5px}
+.sk-layout,.sk-question{display:grid;grid-template-columns:minmax(235px,1fr) minmax(0,2.5fr);align-items:center;gap:clamp(26px,4vw,70px)}
+.sk-settings{display:grid;gap:17px;font-size:14px}
+.sk-settings output{float:right;color:var(--gold);font-weight:600}
+.sk-settings input,.sk-settings select{display:block;width:100%;margin:7px 0 0;accent-color:var(--gold)}
+.sk-settings input{height:20px}
+.sk-key{color:var(--gold);font-weight:550;justify-content:space-between;margin-bottom:12px}
+#sk-chart{width:100%;display:block;cursor:pointer;margin-top:5px;touch-action:pan-y}
+#sk-chart text{font:12px var(--sans);fill:#acbaca}
+#sk-chart g:hover rect{fill:#fff1}
+.sk-unit,.sk-axis,#sk-descr{font-size:13px}
+.sk-axis{text-align:center}
+.sk-box p{font-size:15px;margin:12px 0 0;max-width:940px}
+.sk-question{grid-template-columns:minmax(0,1.6fr) minmax(180px,1fr);margin:24px 0 0;padding:24px 0;border-top:1px solid #2c3948}
+.sk-question h3{margin:0;font:500 27px/1.2 var(--serif)}
+.sk-colour div{background:linear-gradient(#293541,#293541) no-repeat bottom left/100% 5px;color:#7bdbeb}
+.sk-colour div+div{margin-top:16px;color:var(--gold)}
+.sk-colour b{float:right}
+.sk-colour i{display:block;height:5px;background:currentColor;border-radius:2px;margin-top:5px}
+.sk-circuit,.sk-method{padding:18px 0 0;border-top:1px solid #2c3948}
+.sk-circuit summary,.sk-method summary{font-weight:550;color:var(--gold);cursor:pointer}
+.sk-method .eq{overflow:auto}
+.sk-method h3{margin:24px 0 0}
+.sk-caveat{font-size:16px;max-width:930px}
+#sk-out{color:var(--gold)}
+.hero-labs{display:flex;gap:0 24px;flex-wrap:wrap;margin-top:4px}
+@media(max-width:850px){.sk-layout,.sk-question{grid-template-columns:1fr}.sk-settings{grid-template-columns:1fr 1fr}.sk-settings label:first-child{grid-column:1/-1}.sk-read strong{font-size:17px}}
+@media(max-width:650px){.sk-group{gap:6px}.sk-box button{padding:8px 10px}.sk-layout,.sk-settings,.sk-question{grid-template-columns:minmax(0,1fr)}.sk-temps,.sk-read{grid-template-columns:1fr;gap:12px}.sk-temps>div{display:flex;align-items:center;justify-content:space-between;gap:10px}.sk-temps b{font-size:15px;text-align:right}.sk-key{font-size:13px;gap:5px}.sk-top input{width:9em}#sk-chart text{font-size:10px}.sk-top label{gap:5px}.sk-plot{min-width:0}.sk-read>div{position:relative}.sk-read strong{display:inline-block;margin:0 0 0 10px}.sk-read small{margin:0}.hero-labs{gap:0 15px}}

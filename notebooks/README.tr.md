@@ -1,6 +1,6 @@
 # Variational Quantum Estimation of the Ground-State Energy of a Test Particle in a Schwarzschild-Inspired Geometry
 
-## Kayıtlı sonuçlarıyla on beş deney
+## Kayıtlı sonuçlarıyla on yedi deney
 
 **[English](README.md)** · [2022 posteri](../Project%20poster%20400.pdf) · [Sunum](../Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf) · [Kuramsal açıklama](../docs/model.tr.md)
 
@@ -17,6 +17,7 @@
 | **[Hangi Hamiltonyen?](hamiltonian-check.tr.ipynb)** | Makalenin (5), (11) ve (12) numaralı denklemlerini karşılaştır. Eski döngüyü kütleyi sıfırlayarak sına. Parçacığın eyleminden başlayıp küresel kabukta ayrı bir özdeğer problemi çöz. |
 | **[İkiye bölmek yeterli mi?](normalization.tr.ipynb)** | Eski Pauli katsayılarını ve döngüyü ayrı ayrı değiştir. Dört minimumu karşılaştır, düzeltilmiş Hamiltonyenle 39 bağımsız VQE hesabı yap. |
 | **[Dört mod mu, on altı konum mu?](modes.tr.ipynb)** | Dört modlu matrisi benzetimde kur. Örneklemeye dayalı kuantum köşegenleştirmede tek bir eksik konumun enerjiyi nasıl değiştirdiğini incele. |
+| **[Düşen elektronun enerjisi artar mı?](particle.tr.ipynb)** | Serbest düşen tek bir elektronla her yarıçapta durgun hazırlanan elektronları karşılaştır. Yerel enerjiyi ve sonsuzdaki gözlemciye göre enerjiyi hesapla. [Parçacığı ve uzaklığı değiştir](https://tihulu.github.io/400-Project-METU/tr.html#particle-lab) · [Hamiltonyenin Python kodu](../further/particle.py) |
 
 **Denklemleri okurken.** Numaralar [Dhaulakhandi ve Behera’nın makalesinden](https://arxiv.org/pdf/2112.15508#page=2). $M$ kaynak kütlesi, $r$ yarıçap parametresi, $K$ dört kübitli kinetik enerji matrisi. 5. denklem enerjiyi tanımlıyor. 11’de içteki yarım çarpanlar kayboluyor. 12. denklem 11 ile aynı operatörü ölçüme uygun biçimde veriyor. 5 ile karşılaştırırken katsayıları yarıya indiriyorum.
 
@@ -69,6 +70,10 @@ $$
 | **[Vakumdan başlayınca](squeezing.tr.ipynb)** | İki boş moda sıkıştırma dönüşümü uygula. Doluluğu VQE sonucuyla karşılaştır. İki modda aynı sayıda kuantum ölçmenin dolanıklığı kanıtlamaya yetip yetmediğini sına. |
 | **[Dalga paketinin ne kadarı engeli geçer?](wave-packet.tr.ipynb)** | Yayılımın bir adımını altı kübitli devrede sına. Tüm evrimi klasik hızlı Fourier dönüşümüyle hesapla. Geçiş olasılığını paketin frekans dağılımına göre ağırlıklandırılmış ortalamayla karşılaştır. |
 
+## Hawking ışımasını gama ışını verileriyle karşılaştırabilir miyiz?
+
+**[Gökyüzü defterinde](sky.tr.ipynb)** skaler alandan fotonlara geçiyorum. İlksel kara deliklerin doğrudan yaydığı fotonların beklenen şiddetini [EGRET’in galaksi dışı gama ışını verilerindeki](../further/egret.csv) on enerji aralığında hesaplıyorum. [Kara delik kütlesini ve karanlık maddedeki payını değiştir](https://tihulu.github.io/400-Project-METU/tr.html#sky-lab). Modelin hangi aralıkta gözlenen arka plana yaklaştığını incele. Bu karşılaştırma tek başına Hawking ışımasının gözlendiğini göstermez.
+
 ## Sayımlardan ne öğrenebilirim?
 
 **[Ölçüm defterinde](measurements.tr.ipynb)** devrelerin açılarını sonlu sayıda ölçümle belirliyorum. Bulduğum açılarda devreyi yeniden ölçüyorum. Dört kübitli devrede $X$ bazındaki sonuçlardan parçacığın enerjisini 39 yarıçapta kestiriyorum. Altı kübitli devrede skaler alanın tek bir modundaki kuantaları sayıyorum. $S$ ölçümde üç doluluk bitinin $n$ sayısını kaç kez verdiğine $c_n$ dersek ortalamayı şöyle buluyorum.
@@ -83,7 +88,7 @@ $$
 
 [Etkileşimli rehber](https://tihulu.github.io/400-Project-METU/tr.html#guide) · [Kısa Python örneği](../web/vqe_example.py) · [Arşiv taramalarını karşılaştır](https://tihulu.github.io/400-Project-METU/tr.html#runs)
 
-On beş defterin de çıktıları kayıtlı. **Deneyler için `further/` klasörüyle birlikte deponun tamamını indir.** Yarıçap incelemesinde özgün defterdeki görselleri okuyup [beş hesaplama betiğini](../further/README.tr.md) içe aktarıyorum. Seçtiğim örnekleri defterde yeniden hesaplıyorum. Taramaların tamamını CSV dosyalarından okuyorum. 120 optimizasyonu, 13 farklı kübit sayısıyla yaptığım hesabı, 90 saçılma hesabını ve iki yeni ölçüm taramasını [bu komutlarla](../further/README.tr.md#beş-hesabı-yeniden-çalıştırma) tekrarlayabilirsin.
+On yedi defterin de çıktıları kayıtlı. **Deneyler için `further/` klasörüyle birlikte deponun tamamını indir.** Yarıçap incelemesinde özgün defterdeki görselleri okuyup [beş hesaplama betiğini](../further/README.tr.md) içe aktarıyorum. Seçtiğim örnekleri defterde yeniden hesaplıyorum. Taramaların tamamını CSV dosyalarından okuyorum. 120 optimizasyonu, 13 farklı kübit sayısıyla yaptığım hesabı, 90 saçılma hesabını ve iki yeni ölçüm taramasını [bu komutlarla](../further/README.tr.md#beş-hesabı-yeniden-çalıştırma) tekrarlayabilirsin.
 
 **[Bazlardan işlemciye](bases-to-device.tr.ipynb)** defterinde her kod hücresinden önce uyguladığı denklem var. 1–3. bölümlerde osilatör ve ayrık Fourier ızgarası, 4–6. bölümlerde Pauli ayrışımı ve kesin çözüm, 7–9. bölümlerde devre optimizasyonu ve ölçüm, 10. bölümde yarıçap taraması inceleniyor. 3. bölüme geçmeden önce [tarayıcıda bağıl fazı değiştir](https://tihulu.github.io/400-Project-METU/tr.html#step-2).
 
@@ -91,7 +96,12 @@ Altı kübitli okuma deneyi için Qiskit Aer 0.17.2’yi [kurulum listesine](req
 
 ```bash
 python -m pip install -r notebooks/requirements.txt
+python -m jupyterlab notebooks/particle.tr.ipynb
+# veya
+python -m jupyterlab notebooks/sky.tr.ipynb
+# veya
 python -m jupyterlab notebooks/radial-targets.tr.ipynb
+# veya
 python -m jupyterlab notebooks/measurements.tr.ipynb
 # veya
 python -m jupyterlab notebooks/hamiltonian-check.tr.ipynb

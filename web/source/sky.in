@@ -1,0 +1,71 @@
+<section class="band" id="sky-lab"><div class="wrap">
+<div class="eyebrow">«Hawking photons · EGRET · 30 MeV to 10 GeV|Hawking fotonları · EGRET · 30 MeV – 10 GeV»</div>
+<h2>«Would the photons show up in the sky?|Bu fotonları gökyüzünde görebilir miyiz?»</h2>
+<p class="intro">«Try the mass of a collapsed star first. Then try a much smaller primordial black hole. For the second experiment I let a whole population emit photons and count how many arrive in each energy band. EGRET measured gamma rays from many sources. The points below estimate what remains after fitting the Milky Way.|Önce yıldız kütleli bir kara deliği, sonra çok daha küçük bir ilksel kara deliği dene. İkinci deneyde aynı kütledeki birçok kara deliğin yaydığı fotonlardan her enerji aralığında bize kaç tane ulaştığını hesaplıyorum. EGRET pek çok kaynaktan gama ışınları ölçtü. Grafikteki gözlem değerleri, Samanyolu’nun katkısı modellendikten sonra geriye kalan ışınımın tahmini.»</p>
+<div class="sk-box">
+<div class="sk-top">
+<div class="sk-group"><button id="sk-star">10 M☉</button><button id="sk-hot">10¹² kg</button><button id="sk-default">2 × 10¹² kg</button></div>
+<label>«Black hole mass (kg)|Kara delik kütlesi (kg)» <input id="sk-mass" value="2e12" type="number" step="any" min="1" max="1e50"></label>
+<button id="sk-reset">ICON(reset)«Reset|Sıfırla»</button>
+</div>
+<div class="sk-temps" aria-live="polite">
+<div>«Hawking temperature|Hawking sıcaklığı» <b id="sk-temp"></b></div>
+<div>«Thermal energy|Isıl enerji» kT <b id="sk-kt"></b></div>
+<div>«Lowest bin edge|İlk bandın alt sınırı» / kT <b id="sk-scale"></b></div>
+</div>
+<p id="sk-out" role="status" hidden></p>
+<div id="sk-live">
+<div class="sk-layout">
+<div class="sk-settings">
+<label>«Mass|Kütle» <output id="sk-m-label" for="sk-m"></output><input type="range" min="12" max="14" step="any" id="sk-m" value="12.30103"></label>
+<label>«Dark matter fraction|Karanlık madde payı» <output id="sk-f-label" for="sk-f"></output><input type="range" min="-12" max="0" step="any" value="-7" id="sk-f"></label>
+<label>«Redshift cutoff|Kırmızıya kayma sınırı» <output id="sk-z-label" for="sk-z"></output><input type="range" min=".1" max="10" step=".1" value="5" id="sk-z"></label>
+<label>«Galactic foreground fit|Galaktik ön plan uyumu»<select id="sk-fit"><option value="region">10° &lt; |b| &lt; 80°</option><option value="all">«All sky · Total|Tüm gökyüzü · Toplam»</option></select></label>
+<label>«Observed energy band|Gözlenen enerji aralığı»<select id="sk-bin"></select></label>
+</div>
+<div class="sk-plot">
+<div class="sk-key"><span>━ «EGRET residual|EGRET artığı»</span><span>◆ «Primary photons|Birincil fotonlar»</span></div>
+<div class="sk-unit">«Photons per band|Bant başına foton» · cm⁻² s⁻¹ sr⁻¹</div>
+<svg id="sk-chart" role="img" aria-labelledby="sk-descr"></svg>
+<div class="sk-axis">«Observed photon energy (MeV)|Gözlenen foton enerjisi (MeV)»</div>
+<p id="sk-descr">«Select a band on the plot or in the menu. Whiskers combine statistical and instrument errors in quadrature. Arrows mark predictions below the plot. A dash marks the numerical cutoff.|Grafikten ya da menüden bir bant seç. Hata çubuklarında istatistik ve aygıt hatalarını kareleri toplamının kareköküyle birleştirdim. Oklar grafiğin altında kalan değerleri, çizgiler sayısal kesimi gösteriyor.»</p>
+</div>
+</div>
+<div class="sk-read" aria-live="polite">
+<div><span id="sk-energy"></span><strong id="sk-observed"></strong><small>«EGRET residual ± error|EGRET artığı ± hata»</small></div>
+<div><span>«Population model|Kara delik topluluğu»</span><strong id="sk-pred"></strong><small>«Primary photons only|Yalnız birincil fotonlar»</small></div>
+<div><span>«Model / EGRET|Model / EGRET»</span><strong id="sk-ratio"></strong><small id="sk-match"></small></div>
+</div>
+<div class="sk-tools"><button id="sk-equal">«Match this band|Bu bandı eşleştir»</button><button id="sk-export">«Download ten bands|On bandı indir» ↓ CSV</button></div>
+<p id="sk-hint"></p>
+<div class="sk-question">
+<div><h3>«Now compare the shape|Şimdi de biçimleri karşılaştır»</h3>
+<p>«Can the same population account for both bands? Divide the 50–70 MeV intensity by the 30–50 MeV intensity. Changing the abundance multiplies both by the same number. Changing the mass moves the spectrum.|Aynı topluluk iki bandı da açıklayabilir mi? 50–70 MeV şiddetini 30–50 MeV şiddetine böl. Karanlık madde payını değiştirmek ikisini aynı sayıyla çarpar. Kütleyi değiştirmekse spektrumun yerini değiştirir.»</p></div>
+<div class="sk-colour"><div>EGRET <b id="sk-hard-obs"></b><i></i></div><div>«Model|Model» <b id="sk-hard"></b><i></i></div></div>
+</div>
+<details class="sk-circuit" open><summary>«How much of this band did my quantum circuit cover?|Kuantum devrem bu bandın ne kadarını kapsıyor?»</summary>
+<p id="sk-overlap"></p>
+<div id="sk-window">
+<div class="sk-temps"><div>«Bose occupation|Bose doluluğu» <b id="sk-bose"></b></div><div>«Ideal VQE|İdeal VQE» <b id="sk-vqe"></b></div><div>Aer · «4,096|4.096» × 24 <b id="sk-aer"></b></div></div>
+<p id="sk-bias"></p></div>
+<p>«All three entries are band intensities over the same emitted frequencies, 0.02 ≤ w ≤ 0.60. I reuse only the bosonic occupation. I replace the scalar transmission by the photon calculation throughout. For Aer I average 24 fits at 4,096 shots per setting without added readout errors. Tiny occupation errors at high w can dominate the integral. The main plot uses the analytic Bose factor.|Üç değer de aynı yayılan frekans aralığındaki bant şiddetini veriyor, 0,02 ≤ w ≤ 0,60. Önceki deneyden yalnızca bozon doluluğunu aldım. Her üçünde de geçiş olasılığını fotonlar için hesapladım. Aer’de her devre ayarı için 4.096 ölçümle 24 denemenin ortalamasını aldım. Ek okuma hatası yok. Yüksek w’deki küçük doluluk hataları integrali belirleyebiliyor. Ana grafikte analitik Bose çarpanını kullandım.»</p>
+</details>
+</div></div>
+<details class="sk-method">
+<summary>«From one black hole to the intensity in an observed band|Tek kara delikten gözlenen bant şiddetine»</summary>
+<h3>«Which photons escape?|Hangi fotonlar kaçıyor?»</h3>
+<p>«For each polarization, I scatter a spin-one wave off the curvature barrier. The lowest multipole is the dipole. In units of GM/c², y is the areal radius and x is the tortoise coordinate. Γ is the transmitted fraction of the incoming flux.|Her kutuplanma için eğrilik engelinde spin-1 dalga saçılmasını çözüyorum. İlk terim dipol. GM/c² biriminde y alansal yarıçap, x kaplumbağa koordinatı. Γ, gelen akının engelden geçen kesri.»</p>
+<div class="eq">[[tex:T_H=\frac{\hbar c^3}{8\pi G M k_B},\qquad w=\frac{GME_{\rm em}}{\hbar c^3}]]
+[[tex:x=y+2\ln(y/2-1),\quad\frac{d^2u_\ell}{dx^2}+\left[w^2-\left(1-\frac2y\right)\frac{\ell(\ell+1)}{y^2}\right]u_\ell=0]]
+[[tex:W(w)=\sum_{\ell=1}^{15}(2\ell+1)\Gamma_\ell(w),\qquad Q(E_{\rm em})=\frac{2W(w)}{2\pi\hbar[\exp(8\pi w)-1\rbrack}]]</div>
+<p>«Q counts primary photons per second per MeV, including both polarizations. I interpolate W on a logarithmic grid and use 27w² above w = 2. At 100 kT I stop integrating the tail.|Q iki kutuplanma için saniye ve MeV başına birincil foton sayısı. W için logaritmik ölçekte ara değerleri hesaplıyor, w = 2 üzerinde 27w² kullanıyorum. Kuyruk integralini 100 kT’de kesiyorum.»</p>
+<h3>«What arrives here?|Bize ne ulaşıyor?»</h3>
+<p>«I assign a fraction f of the present dark matter density to black holes of one mass. The photon energy at emission was higher by 1 + z. For a number spectrum the stretch in arrival time cancels the change in bin width.|Bugünkü karanlık madde yoğunluğunun f kadarını tek kütleli kara deliklere ayırıyorum. Yayım anındaki foton enerjisi bugün ölçülenin 1 + z katıydı. Sayı spektrumunda iki fotonun gelişleri arasındaki sürenin uzamasıyla enerji aralığının daralması birbirini götürüyor.»</p>
+<div class="eq">[[tex:H(z)=H_0\sqrt{0.315(1+z)^3+0.685},\qquad \rho_{\rm DM}=0.265\,\frac{3H_0^2}{8\pi G}]]
+[[tex:B_i=\frac{10^{-4}c f \rho_{\rm DM}}{4\pi M}\int_{E_i}^{E_{i+1}}dE\int_0^{z_{\max}}\frac{Q((1+z)E)}{H(z)}\,dz]]</div>
+<p>«I use H₀ = 67.4 km s⁻¹ Mpc⁻¹ and convert m⁻² to cm⁻². This is a transparent, low-redshift calculation with constant masses. Secondary photons and mass evolution matter especially at the low-mass end. A limit on f would require testing these assumptions and modelling the Galactic halo, other sources, attenuation, foreground uncertainties and correlations. The two sky fits use the same data.|H₀ = 67,4 km s⁻¹ Mpc⁻¹ alıp m⁻²’yi cm⁻²’ye çeviriyorum. Düşük kırmızıya kaymada evreni saydam ve kütleyi sabit aldım. Küçük kütlelerde ikincil fotonlar ve kütle kaybı özellikle önemli. f için bir üst sınır çıkarmadan önce bu varsayımları sınamak, Galaksi halesini, diğer kaynakları, soğurmayı, ön plan belirsizliğini ve korelasyonları modellemek gerekir. İki gökyüzü uyumu aynı veriyi kullanıyor.»</p>
+<p><a href="https://arxiv.org/pdf/astro-ph/0405441#page=4">Strong, Moskalenko &amp; Reimer (2004), «Table 2|Tablo 2»</a> · <a href="https://arxiv.org/pdf/1906.10113#page=2">Ballesteros et al. (2020)</a> · <a href="https://arxiv.org/abs/1807.06209">Planck 2018</a> · <a href="https://doi.org/10.1103/PhysRevD.75.104012">«Photon scattering|Foton saçılması»</a></p>
+</details>
+<p class="sk-caveat">«The comparison tests the scale and shape of one hypothetical contribution. Matching one band neither identifies Hawking photons nor sets a confidence limit on their abundance.|Burada varsayımsal bir katkının büyüklüğünü ve spektrumunu sınayabiliyorum. Bir bandı eşleştirmek Hawking fotonlarının keşfi anlamına gelmiyor ve bollukları için istatistiksel bir sınır vermiyor.»</p>
+<div class="more"><a href="ROOT_URLnotebooks/sky.SUFFIXipynb">«Run the notebook|Defteri çalıştır» →</a><a href="ROOT_URLfurther/egret.csv">EGRET CSV</a><a href="ROOT_URLfurther/photon_barrier.py">«Spin-one waves|Spin-1 dalgalar»</a><a href="ROOT_URLfurther/sky.py">Python</a><a href="#presentation-sky">«Slides|Sunum»</a></div>
+</div></section>

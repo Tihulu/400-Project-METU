@@ -194,6 +194,10 @@
     if(location.hash==='#presentation-targets'||location.hash==='#presentation-flat'){
       history.replaceState(null,'',location.pathname+location.search+'#check');
       $('#check').scrollIntoView();
+    }else if(['#presentation-particle','#presentation-sky'].includes(location.hash)){
+      const dest=location.hash.replace('presentation-','')+'-lab';
+      history.replaceState(null,'',location.pathname+location.search+dest);
+      $(dest).scrollIntoView();
     }else if(location.hash==='#presentation-shots'){
       history.replaceState(null,'',location.pathname+location.search+'#measurements');
       $('#measurements').scrollIntoView();
@@ -231,7 +235,7 @@
   function route(){
     const m=location.hash.match(/^#step-([1-7])$/);
     if(m)showStep(+m[1]-1,true);
-    if(['#presentation-equations','#presentation-normalization','#presentation-hawking','#presentation-shots','#presentation-targets','#presentation-flat'].includes(location.hash)){
+    if(['#presentation-equations','#presentation-normalization','#presentation-hawking','#presentation-shots','#presentation-targets','#presentation-flat','#presentation-particle','#presentation-sky'].includes(location.hash)){
       openDeck(slides.findIndex(s=>s.id===location.hash.slice(1)));
     }else if(location.hash==='#presentation')openDeck();
     else if(dialog.open)dialog.close();

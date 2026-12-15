@@ -63,9 +63,11 @@ for page in ["index.html", "tr.html"]:
     parser.close()
     assert {"check", "nomass", "backscan", "equations", "eq-five", "eq-twelve", "eq-scale"} <= parser.ids
     assert {"normalization", "norm-r", "norm-vqe", "presentation-normalization"} <= parser.ids
-    assert parser.slides == 42 and parser.radii == [0.2, 1.0, 5.0]
+    assert parser.slides == 46 and parser.radii == [0.2, 1.0, 5.0]
     assert {'sampling','thermal-vqe','pairfreq','sqtable','pairrun'} <= parser.ids
     assert {'hawking-lab','presentation-hawking','hl-ray','hl-fit','hl-pair','hl-wave'} <= parser.ids
+    assert {'particle-lab','sky-lab','pt-H','pt-transfer','sk-chart','sk-ratio',
+            'presentation-particle','presentation-sky'} <= parser.ids
     assert {'ms-curve','ms-hist','measurements','presentation-shots','ms-rerun'} <= parser.ids
 
     assert {'simulation-map','presentation-equations','eq-matched','eq-gates',
@@ -311,3 +313,12 @@ for data_row, original in zip(targets, source, strict=True):
     assert [ideal, sampled] == [float(original[k]) for k in ('ideal','sampled')]
     assert abs(ideal / float(original['exact']) - 1) < 1e-12
 print('6,006 target fits and both interactive guides verified.')
+
+# Both languages use the published EGRET table and the spin-one transmission.
+assert len(study['egret']) == 10 and len(study['photons']) == 532
+assert study['egret'] == [{k:float(v) for k,v in row.items()} for row in read_table('egret')]
+assert study['photons'] == [[float(row['w']),float(row['weight'])] for row in read_table('photon_barrier')]
+first,second,*_ = read_table('sky')
+assert_allclose(float(first['ratio']),0.0201942,rtol=1e-5)
+assert_allclose(float(second['ratio'])/float(first['ratio']),0.05238,rtol=2e-4)
+print('Test particle and photon data OK')

@@ -35,6 +35,8 @@ lessons=lessons.replace('BITLAB',bits)+'''<div class="flex spread guidepager"><b
 resources=''
 for i,(file,title,description) in enumerate([
 ('radial-targets','«Five targets, five VQE fits|Beş hedef, beş VQE hesabı»','«Fit the 2022 loop, the corrected model, two controls and a spatial Schwarzschild term. Compare exact means with fresh shot counts.|2022 döngüsünü, düzeltilmiş modeli, iki kontrolü ve Schwarzschild uzay kesitini ayrı ayrı çöz. Kesin ortalamalarla yeni sayımları karşılaştır.»'),
+('particle','«An electron at a given radius|Belirli bir yarıçapta elektron»','«Choose a particle, its momentum and who measures the energy. Build a local wave packet and measure it with an inverse QFT.|Parçacığı, momentumunu ve enerjiyi kimin ölçtüğünü seç. Yerel bir dalga paketi kurup ters QFT ile ölç.»'),
+('sky','«Hawking photons in ten energy bands|On enerji bandında Hawking fotonları»','«Compute the primary photon spectrum, integrate over redshift and compare two adjacent EGRET bands.|Birincil foton spektrumunu hesapla, kırmızıya kayma üzerinden integral al ve komşu iki EGRET bandını karşılaştır.»'),
 ('measurements','«From bit strings to measurements|Bit dizilerinden ölçümlere»','«Fit a six-qubit circuit in Aer and a four-qubit particle state in Qiskit. Inspect the raw histograms and separate readout bias from sampling noise.|Aer ile altı kübitlik bir devreyi, Qiskit ile dört kübitlik parçacık durumunu eğit. Ham histogramları incele. Okuma hatasının etkisini örnekleme gürültüsünden ayır.»'),
 ('horizon-qft','«From a ray to a temperature|Işından sıcaklığa»','«Estimate the frequency ratio with an inverse QFT. Feed it to a second circuit to calculate the outgoing flux.|Ters QFT ile frekans bileşenlerinin oranını kestir. Bu oranı ikinci devreye verip dışarı giden akıyı hesapla.»'),
 ('thermal-optimizers','«Which angles need training?|Hangi açıları öğrenmek gerekiyor?»','«Compare 2,560 fits with direct state preparation. Try to resolve the rare counts at high frequency.|2.560 optimizasyonu doğrudan durum hazırlamayla karşılaştır. Yüksek frekanstaki seyrek sayımları incele.»'),
@@ -237,7 +239,25 @@ r'''[[tex:\psi_i=1,\quad s_i=1/2,\quad A_i=2^{-i}]]
 [[tex:E_4^{\rm half}\simeq0.01227185,\quad E_4^{\rm old}\simeq0.02454369]]''','presentation-flat')
 ])
 # The short label identifies what the number on each slide represents.
+deck.extend([
+('«How much energy does a distant observer assign to an electron?|Uzaktaki gözlemci elektrona hangi enerjiyi atfeder?»',
+'«I need a radius, a momentum and a clock. Here R is the areal radius. For a test particle outside a Schwarzschild black hole I use the positive energy branch. An electron held at twice the horizon radius has a local energy of 511.00 keV.|Yarıçapı, momentumu ve hangi saati kullandığımı belirtmem gerekiyor. Burada R alansal yarıçap. Schwarzschild kara deliğinin dışındaki deneme parçacığı için pozitif enerji dalını alıyorum. Ufuk yarıçapının iki katında tutulan elektronun yerel enerjisi 511,00 keV.»',
+r'[[tex:\alpha=\sqrt{1-R_s/R},\quad R_s=2GM/c^2]][[tex:H_\infty=\alpha\sqrt{m^2c^4+c^2(\alpha^2p_R^2+L^2/R^2)}]][[tex:H_\infty(2R_s,0,0)=m_ec^2/\sqrt{2}\simeq361.33\,\mathrm{keV}]]','presentation-particle'),
+('«Let it fall|Serbest bırakalım»',
+'«Now the electron starts at rest at infinity. Its energy at infinity stays fixed. A stationary observer at twice the horizon radius sees the electron rush past at 0.707 c and measures 722.66 keV. Both numbers include the rest energy.|Şimdi elektron sonsuzda durgun halden düşmeye başlıyor. Sonsuzdaki enerjisi korunuyor. Ufuk yarıçapının iki katında duran gözlemci, yanından 0,707 c hızla geçen elektron için 722,66 keV ölçüyor. Her iki değer de durgunluk enerjisini içeriyor.»',
+r'[[tex:H_\infty=m_ec^2,\quad E_{\rm loc}=H_\infty/\alpha]][[tex:v^{\hat r}=-c\sqrt{R_s/R},\quad p_{\hat r}=\alpha p_R]]<p class="cite">«Neutral background · Point particle · Spin and electromagnetic interactions omitted|Yüksüz kara delik · Noktasal parçacık · Spin ve elektromanyetik etkileşimler ihmal edildi»</p>'),
+('«Which black holes could emit gamma rays?|Hangi kara delikler gama ışınları yayabilir?»',
+'«At ten solar masses the Hawking temperature is only 6.17 nanokelvin. At two trillion kilograms the thermal energy reaches 5.29 MeV. To count photons I keep the Bose occupation and solve a new scattering problem for spin one.|On Güneş kütlesinde Hawking sıcaklığı yalnızca 6,17 nanokelvin. İki trilyon kilogramda ısıl enerji 5,29 MeV’e ulaşıyor. Fotonları saymak için Bose doluluğunu koruyup saçılma problemini spin 1 için yeniden çözüyorum.»',
+r'[[tex:k_BT_H=\hbar c^3/(8\pi GM),\quad w=GME/(\hbar c^3)]][[tex:Q(E)=\frac{\sum_{\ell=1}^{15}(2\ell+1)\Gamma_\ell(w)}{\pi\hbar[\exp(8\pi w)-1\rbrack}]]<p class="cite">«Primary photons · Two polarizations · Rate per MeV|Birincil fotonlar · İki kutuplanma · MeV başına yayım hızı»</p>','presentation-sky'),
+('«Can one abundance fit two bands?|Tek bir bolluk iki banda uyuyor mu?»',
+'«I integrate the redshifted primary photon flux from 0 to z = 5 at a fixed mass of 2 × 10¹² kg. After matching the first EGRET residual, I reach just 5.24% of the second. Other sources contribute to this background. This test cannot establish a detection.|Kütleyi 2 × 10¹² kg alıp kırmızıya kaymış birincil foton akısını z = 0’dan 5’e kadar topladım. İlk EGRET bandını eşleştirince ikincinin yalnızca %5,24’üne ulaştım. Arka plana başka kaynaklar da katkı veriyor. Bu kıyaslama tek başına bir keşif göstermiyor.»',
+r'[[tex:B_i=\int_{E_i}^{E_{i+1}} I(E)\,dE,\qquad C=\frac{B_{50-70}}{B_{30-50}}]][[tex:C_{\rm model}=0.03305,\quad C_{\rm EGRET}=0.63095]]<p class="cite">MeV · <a href="https://arxiv.org/pdf/astro-ph/0405441#page=4">Strong, Moskalenko &amp; Reimer (2004), «Table 2|Tablo 2»</a></p>'),
+])
 roles = {
+ 43:'«Schwarzschild exterior · Energy|Schwarzschild dış bölgesi · Enerji»',
+ 44:'«Radial infall · Conservation|Radyal düşüş · Korunum»',
+ 45:'«Hawking radiation · Photons|Hawking ışıması · Fotonlar»',
+ 46:'«EGRET · Spectral shape|EGRET · Spektrumun biçimi»',
  2:'«Eqs. 1–4 · Coordinates|Denklem 1–4 · Koordinatlar»',
  3:'«Oscillator · Trace check|Osilatör · İz kontrolü»',
  4:'«Eqs. 3–4 · Spatial geometry|Denklem 3–4 · Uzay geometrisi»',
@@ -287,7 +307,7 @@ for i,(title,story,formula,*anchor) in enumerate(deck):
  role='<div class="slide-role">'+roles[i+1]+'</div>' if i else ''
  slides+='<article'+slide_id+(' hidden' if i else ' class="first"')+'>'+role+'<h2>'+title+'</h2><p>'+story+'</p><div class="slideformula">'+formula+'</div></article>'
 s=src.joinpath('page.template').read_text()
-for key,value in dict(PAPER_SECTION=src.joinpath('paper.in').read_text(),SIMULATION_MAP=src.joinpath('simulation-map.in').read_text(),EQUATION_WALK=src.joinpath('equations.in').read_text(),SLIDECOUNT=str(len(deck)),MEASUREMENT_PANEL=src.joinpath('measurements.in').read_text(),HAWKING_LAB=src.joinpath('hawking.in').read_text(),EXPERIMENTS=src.joinpath('experiments.in').read_text(),ARCHIVE=src.joinpath('archive.in').read_text(),WIDTHS=widths,TOPICS=topics,LESSONS=lessons,RESOURCES=resources,SETUP=setup(False),IBMSET=setup(True),SLIDES=slides,ROOT_URL=repo+'/blob/main/',REPO_URL=repo).items():s=s.replace(key,value)
+for key,value in dict(PAPER_SECTION=src.joinpath('paper.in').read_text(),SIMULATION_MAP=src.joinpath('simulation-map.in').read_text(),EQUATION_WALK=src.joinpath('equations.in').read_text(),SLIDECOUNT=str(len(deck)),PARTICLE_PANEL=src.joinpath('particle.in').read_text(),SKY_PANEL=src.joinpath('sky.in').read_text(),MEASUREMENT_PANEL=src.joinpath('measurements.in').read_text(),HAWKING_LAB=src.joinpath('hawking.in').read_text(),EXPERIMENTS=src.joinpath('experiments.in').read_text(),ARCHIVE=src.joinpath('archive.in').read_text(),WIDTHS=widths,TOPICS=topics,LESSONS=lessons,RESOURCES=resources,SETUP=setup(False),IBMSET=setup(True),SLIDES=slides,ROOT_URL=repo+'/blob/main/',REPO_URL=repo).items():s=s.replace(key,value)
 s=re.sub(r'ICON\((\w+)\)',icon,s)
 for i,(slug,lang,suff) in enumerate([('index','en',''),('tr','tr','tr.')]):
  t=re.sub('«([^«»|]*)\\|([^«»]*)»',lambda m:m[i+1],s).replace('LANG',lang).replace('SUFFIX',suff)
@@ -326,6 +346,8 @@ def target_row(d):
 data = {
     'targets': [target_row(d) for d in rows('radial_targets.csv')],
     'fieldShots': field,
+    'egret': numeric_rows('egret.csv'),
+    'photons': [[float(d['w']),float(d['weight'])] for d in rows('photon_barrier.csv')],
     'fieldCounts': [[int(d['c'+str(i)]) for i in range(8)] for d in raw_counts],
     'particleShots': numeric_rows('radius_shots.csv'),
     'ray': numeric_rows('horizon_qft.csv'),
@@ -350,6 +372,6 @@ data = {
 }
 assert [len(data[k]) for k in ('sizes','fits','waves')]==[13,120,90] and len(data["thermal"])==30
 for ext in ('js','css'):
-    files = [src/(name+'.'+ext) for name in ('lab','archive','experiments','hawking','measurements')]
+    files = [src/(name+'.'+ext) for name in ('lab','archive','experiments','hawking','measurements','particle','sky')]
     values = ('const study='+json.dumps(data,separators=(',',':'))+';\n') if ext=='js' else ''
     (dist/('lab.'+ext)).write_text(values+'\n'.join(f.read_text() for f in files))
