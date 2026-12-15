@@ -47,6 +47,10 @@
 <label><span id="pt-rname">R/Rₛ</span><input type="text" spellcheck="false" id="pt-r" value="2" aria-describedby="pt-help"></label></div>
 <p class="pt-note" id="pt-help">«Changing M keeps R/Rₛ fixed. You can enter 2e12 or 0.001.|M değiştiğinde R/Rₛ sabit kalır. 2e12 veya 0,001 yazabilirsin.»</p>
 <p id="pt-error" role="alert" hidden></p>
+<div class="pt-run">
+<a href="#measurements" id="pt-vqe">«Open the four-qubit VQE experiment|Dört kübitlik VQE deneyini aç» →</a>
+<p class="pt-note">«Here I evaluate the energy directly. The VQE experiment minimizes the poster Hamiltonian at M = 5 in model units. It has its own radius and takes no inputs from this panel.|Burada enerjiyi doğrudan hesaplıyorum. VQE deneyinde poster Hamiltonyeninin en düşük enerjisini arıyorum. Orada M = 5 ve yarıçap model birimlerinde. Bu paneldeki değerler deneye aktarılmıyor.»</p>
+</div>
 </div>
 <div class="pt-visual">
 <div id="pt-result">
@@ -54,7 +58,44 @@
 <div><span>«Local observer|Yerel gözlemci» · E<sub>loc</sub></span><strong id="pt-loc"></strong></div>
 <div><span>«At infinity|Sonsuzda» · H<sub>∞</sub></span><strong id="pt-H"></strong></div>
 </div>
-<p id="pt-shift"></p>
+<div id="pt-equation" aria-labelledby="pt-eq-title" role="group">
+<div class="pt-eq-head">
+<span id="pt-eq-title">«Classical Hamiltonian|Klasik Hamiltonyen» · <span id="pt-species"></span></span>
+<select id="pt-scale" aria-label="«Energy unit for the equations and both readings|Denklemlerin ve iki enerji değerinin birimi»">
+<option value="auto">«Auto|Otomatik»</option>
+<option>eV</option><option>keV</option><option>MeV</option><option>GeV</option>
+</select></div>
+<details>
+<summary><span class="pt-math">[[tex:\alpha=\sqrt{1-R_s/R}]]</span>
+<span class="pt-subst" id="pt-shift"></span></summary>
+<p id="pt-alpha-note"></p>
+</details>
+<details>
+<summary><span class="pt-math">
+<span data-pt-law="rest">[[tex:E_{\rm loc}=mc^2]]</span>
+<span data-pt-law="local" hidden>[[tex:E_{\rm loc}=\sqrt{(mc^2)^2+(cp_{\hat r})^2+(cp_{\hat\phi})^2}]]</span>
+<span data-pt-law="canonical" hidden>[[tex:E_{\rm loc}=\sqrt{(mc^2)^2+(c\alpha p_R)^2+(cL/R)^2}]]</span>
+<span data-pt-law="fall" hidden>[[tex:E_{\rm loc}=mc^2/\alpha]]</span>
+<span data-pt-law="ray" hidden>[[tex:E_{\rm loc}=E_{\gamma,\infty}/\alpha]]</span>
+</span>
+<span class="pt-subst" id="pt-local-terms"></span></summary>
+<div class="pt-math pt-expand" id="pt-momentum-map" hidden>[[tex:p_{\hat r}=\alpha p_R,\quad p_{\hat\phi}=L/R]]</div>
+<div class="pt-math pt-expand" id="pt-rest-map" hidden>[[tex:E_{\rm loc}=\sqrt{(mc^2)^2+0^2+0^2}]]</div>
+<p id="pt-local-note"></p>
+</details>
+<details>
+<summary><span class="pt-math">[[tex:H_\infty=\alpha\,E_{\rm loc}]]</span>
+<span class="pt-subst" id="pt-h-terms"></span></summary>
+<div class="pt-math pt-expand">
+<span data-pt-law="rest">[[tex:H_\infty(R)=mc^2\sqrt{1-R_s/R}]]</span>
+<span data-pt-law="local" hidden>[[tex:H_\infty=\alpha\sqrt{m^2c^4+c^2(p_{\hat r}^2+p_{\hat\phi}^2)}]]</span>
+<span data-pt-law="canonical" hidden>[[tex:H_\infty=\alpha\sqrt{m^2c^4+c^2(\alpha^2p_R^2+L^2/R^2)}]]</span>
+<span data-pt-law="fall" hidden>[[tex:H_\infty=\alpha\,\frac{mc^2}{\alpha}=mc^2]]</span>
+<span data-pt-law="ray" hidden>[[tex:H_\infty=\alpha\,\frac{E_{\gamma,\infty}}{\alpha}=E_{\gamma,\infty}]]</span>
+</div>
+<p id="pt-h-note"></p>
+</details>
+</div>
 <svg id="pt-axis" aria-hidden="true"></svg>
 <div class="pt-distance-label"><label for="pt-slider">«Radius|Yarıçap» · R/Rₛ</label><output id="pt-x" for="pt-slider"></output></div>
 <input id="pt-slider" type="range" min="-8" max="10" step=".001" value="0">

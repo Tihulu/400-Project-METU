@@ -1269,13 +1269,17 @@ const study={"targets":[[0,1,0,0.09817477042468095,0.0992293822163524],[0,1,1,0.
         'Her noktada 24 bağımsız Aer denemesi var. Her birinde X, Y ve Z bazlarında 9 eğitim devresi ve bir bağımsız son okuma kullandım. QFT oranı ve engel her frekansta sabit.'):
       t('32 independent Qiskit fits per radius. Each uses 12 training circuits and one fresh X readout. M = 5, with sampling noise only. The saved histogram is from the first fit.',
         'Yarıçap başına 32 bağımsız Qiskit denemesi var. Her birinde 12 eğitim devresi ve bir bağımsız X okuması kullandım. M = 5. Yalnızca örnekleme gürültüsü var. Kayıtlı histogram ilk denemeden.');
-    $('origin').textContent=liveSeed?t('Browser · ','Tarayıcı · ')+liveSeed:field?'Qiskit Aer':'Qiskit';
+    $('origin').textContent=liveSeed?t('Browser simulation · seed ','Tarayıcı benzetimi · tohum ')+liveSeed:
+      t('Saved · ','Kayıtlı · ')+(field?'Qiskit Aer':'Qiskit');
+    const training=field?9:12;
+    $('budget').textContent=t('Training','Eğitim')+' · '+training+' × '+s.shots+'   +   '+
+      t('final measurement','son ölçüm')+' · 1 × '+s.shots;
     $('now').textContent=s.name+' = '+nfmt(s.value,6);
     const pairs=[
       [t('Target','Hedef'),nfmt(p.target,6)],
       [t('Median','Ortanca'),nfmt(p.median,6)],
       [t('10–90% range','%10–90 aralığı'),nfmt(p.lo)+' — '+nfmt(p.hi)],
-      [t('Shots per fit','Deneme başına ölçüm'),s.shots*(field?10:13)]
+      [t('Shots per fit','Deneme başına ölçüm'),s.shots*(training+1)]
     ];
     if(field) pairs.push([t('Zero-count runs','Sıfır kuantalı deneme'),s.row.zeros+' / '+s.row.repeats]);
     if (s.power) {
@@ -1307,6 +1311,15 @@ const study={"targets":[[0,1,0,0.09817477042468095,0.0992293822163524],[0,1,1,0.
   }
   $('field').onclick=()=>{ field=true; resetRun(); };
   $('particle').onclick=()=>{ field=false; resetRun(); };
+  // Keep the particle calculator intact when returning from the separate VQE model.
+  const shortcut=document.getElementById('pt-vqe');
+  shortcut.href='?msView=particle#measurements';
+  shortcut.addEventListener('click',event=>{
+    if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+    event.preventDefault();
+    if(field)$('particle').click();
+    location.hash='measurements';
+  });
   $('shots').onchange=$('trial').onchange=resetRun;
   $('detector').onchange=()=>{
     // Switching correction on/off compares exactly the same raw shots.
@@ -1698,6 +1711,67 @@ const study={"targets":[[0,1,0,0.09817477042468095,0.0992293822163524],[0,1,1,0.
   function circular(d) {
     return !d.pr && d.pt && (d.m?Math.abs((2*d.x-3)*(d.pt/d.m)**2-1)<1e-9:Math.abs(d.x-1.5)<1e-9);
   }
+  // Use one display unit for the entire calculation. The state and CSV stay in eV.
+  // A fixed reference scale avoids unit changes as the radius slider moves.
+  const scales={eV:1,keV:1e3,MeV:1e6,GeV:1e9};
+  function equation(params,d) {
+    const ref=d.m || (params.mode==='fall'?params.ray:params.mode==='local'?Math.hypot(params.p,params.b):0) || 1;
+    const auto=Object.keys(scales).filter(key=>ref>=scales[key]).pop()||'eV';
+    const unit=$('scale').value==='auto'?auto:$('scale').value;
+    const f=(energy,k=8)=>number(energy/scales[unit],k).replace(/^-/, '−');
+    const energy=v=>f(v)+' '+unit;
+    const alpha=number(d.alpha,d.alpha>.9999?12:8);
+    const x=span(d.x,d.g<.01?13:11);
+    const law=params.mode==='fall'?(d.m?'fall':'ray'):
+      params.mode==='local'&&!d.pr&&!d.pt?'rest':params.mode;
+    for (const el of root.querySelectorAll('[data-pt-law]')) el.hidden=el.dataset.ptLaw!==law;
+    $('species').textContent=$('particle').selectedOptions[0].textContent;
+    $('loc').textContent=energy(d.local);
+    $('H').textContent=energy(d.H);
+    // Round for display only. All three rows use the same unrounded state as the plot.
+    function substitute(id,terms,value) {
+      const end=document.createElement('span');
+      end.textContent='≈ '+value;
+      $(id).replaceChildren();
+      if(terms) {
+        const expr=document.createElement('span');
+        expr.textContent='≈ '+terms;
+        $(id).append(expr);
+      }
+      $(id).append(end);
+    }
+    substitute('shift','√(1 − 1/'+x+')',alpha);
+    $('alpha-note').textContent='Rₛ = 2GM/c² ≈ '+quantity(d.rs,'m',8)+'   ·   R = '+x+' Rₛ. '+
+      t('A clock held here ticks '+alpha+' seconds per second at infinity.',
+        'Sonsuzda bir saniye geçerken burada sabit duran saat '+alpha+' saniye ilerler.');
+    $('momentum-map').hidden=law!=='canonical';
+    $('rest-map').hidden=law!=='rest';
+    let terms='', note='';
+    if(law==='rest'){
+      note=t('Both momentum components vanish. A stationary observer measures only the rest energy.',
+        'İki momentum bileşeni de sıfır. Burada sabit duran gözlemci yalnızca durgunluk enerjisini ölçer.');
+    }else if(law==='fall'||law==='ray'){
+      terms=energy(d.H)+' / '+alpha;
+      note=law==='fall'?t('Released from rest at infinity, the particle keeps H∞ = mc². Its local energy grows as α decreases.',
+        'Parçacık sonsuzda durgun hâlden bırakıldı. H∞ = mc² sabit kalırken α küçüldükçe yerel enerji artar.'):
+        t('The photon has zero rest mass. Dividing its energy at infinity by α gives the blueshift measured here.',
+        'Fotonun durgunluk kütlesi sıfır. Sonsuzdaki enerjisini α’ya bölünce burada ölçülen maviye kaymış enerjiyi buluruz.');
+    }else{
+      // The three squared terms are energies, all in the selected display unit.
+      const square=v=>v===0?'0':(v<0||f(v).includes('×')?'('+f(v)+')':f(v))+'²';
+      terms='√('+[d.m,d.pr,d.pt].map(square).join(' + ')+') '+unit;
+      note=t('The terms under the root are the squares of the rest energy, radial momentum times c and transverse momentum times c, in that order.',
+        'Kökün içinde sırayla durgunluk enerjisinin, c ile çarpılan yerel radyal momentumun ve c ile çarpılan yerel teğetsel momentumun kareleri var.');
+    }
+    substitute('local-terms',terms,energy(d.local));
+    $('local-note').textContent=note;
+    substitute('h-terms',alpha+' × '+energy(d.local),energy(d.H));
+    $('h-note').textContent=law==='fall'||law==='ray'?
+      t('The factors α and 1/α cancel. Move the radius slider and watch the energy at infinity stay constant.',
+        'α ve 1/α çarpanları birbirini götürür. Yarıçapı değiştirirken sonsuzdaki enerjinin sabit kaldığını görebilirsin.'):
+      t('Multiplying by α converts the local energy to the energy defined by the clock at infinity.',
+        'Yerel enerjiyi α ile çarpınca sonsuzdaki saate göre tanımlanan enerjiyi buluruz.');
+  }
   function controls(mode,m) {
     $('kg-wrap').hidden=$('mass').value!=='custom';
     $('m0-wrap').hidden=$('particle').value!=='custom';
@@ -1768,10 +1842,8 @@ const study={"targets":[[0,1,0,0.09817477042468095,0.0992293822163524],[0,1,1,0.
         mode==='canonical'&&circular(d)?'orbit':'');
       for(const b of root.querySelectorAll('[data-pt-x]'))
         b.setAttribute('aria-pressed',String(Math.abs(d.x-Number(b.dataset.ptX))<1e-9));
-      $('shift').innerHTML='H<sub>∞</sub> = α E<sub>loc</sub> &nbsp; · &nbsp; α = '+number(d.alpha, d.alpha>.9999?11:6);
+      equation(params,d);
       $('distance-now').textContent='R = '+(d.radius>1e3?quantity(d.radius/1e3,'km'):quantity(d.radius,'m'));
-      $('loc').textContent=quantity(d.local,'eV',8);
-      $('H').textContent=quantity(d.H,'eV',8);
       $('x').textContent=number(d.x,gap<1e-4?12:7);
       $('slider').value=Math.log10(gap);
       $('slider').setAttribute('aria-valuetext',$('x').textContent);
@@ -1908,6 +1980,7 @@ const study={"targets":[[0,1,0,0.09817477042468095,0.0992293822163524],[0,1,1,0.
     update();
   };
   $('slider').oninput=()=>{gap=10**+$('slider').value;update();};
+  $('scale').onchange=()=>{if(current)equation(current,previous);};
   $('r').oninput=()=>update(true);
   for(const key of ['unit','mass'])$(key).onchange=()=>update();
   for(const key of ['kg','m0','p','t','ray'])$(key).oninput=()=>update($('r').hasAttribute('aria-invalid'));
@@ -1943,8 +2016,9 @@ const study={"targets":[[0,1,0,0.09817477042468095,0.0992293822163524],[0,1,1,0.
   };
   $('reset').onclick=()=>{
     const initial={particle:'electron',mass:'stellar',mode:'local',p:'0',t:'0',kg:'2e12',
-                   unit:'ratio',m0:'1e6',ray:'1'};
+                   unit:'ratio',m0:'1e6',ray:'1',scale:'auto'};
     for(const [key,value] of Object.entries(initial))$(key).value=value;
+    for(const item of $('equation').querySelectorAll('details'))item.open=false;
     gap=1;
     update();
   };
@@ -1967,6 +2041,11 @@ const study={"targets":[[0,1,0,0.09817477042468095,0.0992293822163524],[0,1,1,0.
   const panel=root.querySelector('.pt-panel');
   panel.hidden=false;
   try {
+    const species=new URLSearchParams(location.search).get('ptParticle');
+    if(Object.hasOwn(rest,species)) {
+      $('particle').value=species;
+      if(!rest[species])$('p').value='-1';
+    }
     update();
     $('fallback').hidden=true;
   } catch(error) {

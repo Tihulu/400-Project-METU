@@ -254,13 +254,17 @@
         'Her noktada 24 bağımsız Aer denemesi var. Her birinde X, Y ve Z bazlarında 9 eğitim devresi ve bir bağımsız son okuma kullandım. QFT oranı ve engel her frekansta sabit.'):
       t('32 independent Qiskit fits per radius. Each uses 12 training circuits and one fresh X readout. M = 5, with sampling noise only. The saved histogram is from the first fit.',
         'Yarıçap başına 32 bağımsız Qiskit denemesi var. Her birinde 12 eğitim devresi ve bir bağımsız X okuması kullandım. M = 5. Yalnızca örnekleme gürültüsü var. Kayıtlı histogram ilk denemeden.');
-    $('origin').textContent=liveSeed?t('Browser · ','Tarayıcı · ')+liveSeed:field?'Qiskit Aer':'Qiskit';
+    $('origin').textContent=liveSeed?t('Browser simulation · seed ','Tarayıcı benzetimi · tohum ')+liveSeed:
+      t('Saved · ','Kayıtlı · ')+(field?'Qiskit Aer':'Qiskit');
+    const training=field?9:12;
+    $('budget').textContent=t('Training','Eğitim')+' · '+training+' × '+s.shots+'   +   '+
+      t('final measurement','son ölçüm')+' · 1 × '+s.shots;
     $('now').textContent=s.name+' = '+nfmt(s.value,6);
     const pairs=[
       [t('Target','Hedef'),nfmt(p.target,6)],
       [t('Median','Ortanca'),nfmt(p.median,6)],
       [t('10–90% range','%10–90 aralığı'),nfmt(p.lo)+' — '+nfmt(p.hi)],
-      [t('Shots per fit','Deneme başına ölçüm'),s.shots*(field?10:13)]
+      [t('Shots per fit','Deneme başına ölçüm'),s.shots*(training+1)]
     ];
     if(field) pairs.push([t('Zero-count runs','Sıfır kuantalı deneme'),s.row.zeros+' / '+s.row.repeats]);
     if (s.power) {
@@ -292,6 +296,15 @@
   }
   $('field').onclick=()=>{ field=true; resetRun(); };
   $('particle').onclick=()=>{ field=false; resetRun(); };
+  // Keep the particle calculator intact when returning from the separate VQE model.
+  const shortcut=document.getElementById('pt-vqe');
+  shortcut.href='?msView=particle#measurements';
+  shortcut.addEventListener('click',event=>{
+    if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+    event.preventDefault();
+    if(field)$('particle').click();
+    location.hash='measurements';
+  });
   $('shots').onchange=$('trial').onchange=resetRun;
   $('detector').onchange=()=>{
     // Switching correction on/off compares exactly the same raw shots.

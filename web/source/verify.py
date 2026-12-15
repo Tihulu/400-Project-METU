@@ -77,6 +77,10 @@ for page in ["index.html", "tr.html"]:
     assert {'particle-lab','sky-lab','pt-H','pt-transfer','sk-chart','sk-ratio',
             'presentation-particle','presentation-sky'} <= parser.ids
     assert {'ms-curve','ms-hist','measurements','presentation-shots','ms-rerun'} <= parser.ids
+    assert {'pt-equation','pt-shift','pt-local-terms','pt-h-terms','pt-scale',
+            'pt-vqe','ms-budget','ms-origin'} <= parser.ids
+    for law in ('rest','local','canonical','fall','ray'):
+        assert html.count(f'data-pt-law="{law}"') == 2, (page, law)
 
     assert {'simulation-map','presentation-equations','eq-matched','eq-gates',
             'energy-five','energy-twelve','energy-half','energy-loop','checkwhy'} <= parser.ids

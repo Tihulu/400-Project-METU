@@ -26,12 +26,13 @@
 <p class="ms-caption-text" id="ms-caption"></p>
 </div>
 <aside class="ms-sample">
-<div class="ms-caption"><h3>«One run|Tek deneme»</h3><span id="ms-origin"></span></div>
+<div class="ms-caption"><h3>«One VQE run|Tek VQE denemesi»</h3><span id="ms-origin" role="status"></span></div>
 <output id="ms-now" aria-live="polite"></output>
 <dl id="ms-stats"></dl>
 <label id="ms-trial-wrap">«Saved fit|Kayıtlı deneme»<select id="ms-trial"></select></label>
 <div class="ms-actions"><button class="btn primary" id="ms-rerun">«Run VQE again|VQE’yi tekrarla»</button><button id="ms-revert">«Restore|Geri dön»</button></div>
-<p class="ms-caption-text">«A new run samples the circuit probabilities in this browser, including training. The saved band stays fixed.|Yeni deneme, eğitim dâhil devre olasılıklarından tarayıcıda örnekleme yapar. Kayıtlı dağılım bandı sabit kalır.»</p>
+<p class="ms-caption-text" id="ms-budget"></p>
+<p class="ms-caption-text">«Each press fits the angles again at the selected point and samples a fresh histogram in your browser. The saved band stays fixed. No job is sent to IBM Quantum.|Her tıklamada tarayıcı seçtiğin noktada açıları yeniden optimize eder ve yeni ölçümlerle histogramı oluşturur. Kayıtlı bant sabit kalır. IBM Quantum’a iş gönderilmez.»</p>
 </aside>
 </div>
 <div class="ms-raw">
