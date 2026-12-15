@@ -1,16 +1,27 @@
 # Interactive guide · METU Physics 400
 
-[English](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/) · [Türkçe](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/tr) · [Presentation](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/#presentation) · [Sunum](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/tr#presentation) · [Executed notebooks](../notebooks/)
+[English](https://tihulu.github.io/400-Project-METU/) · [Türkçe](https://tihulu.github.io/400-Project-METU/tr.html) · [Presentation](https://tihulu.github.io/400-Project-METU/#presentation) · [Sunum](https://tihulu.github.io/400-Project-METU/tr.html#presentation) · [Executed notebooks](../notebooks/)
 
-I built this page around the two curves in my 2022 talk. The [13-slide presentation](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/#presentation) supports arrow keys, swipes and Escape. The [original slides](../Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf) are still available.
+I built this page around the two curves in my 2022 talk. The [17-slide presentation](https://tihulu.github.io/400-Project-METU/#presentation) supports arrow keys, swipes and Escape. The [original slides](../Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf) are still available.
 
 | Panel | Where the values come from |
 | --- | --- |
-| [Model](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/#model) | The browser multiplies the exact $K_q$ minima from the [width study](../notebooks/variable-width.ipynb) by the radial scale. The CSV spans 0.1 to 6.0 in steps of 0.05. |
-| [2022 results](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/#runs) | Six saved plots up to 3.9. Their radius cursor is independent of the model above. [Pixel measurements](../further/radius_audit.csv) include a two-pixel tolerance for comparison. |
-| [Optimizers](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/#optimizers) and [Lanczos](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/#lanczos) | I ran 120 fits and 13 eigenvalue calculations locally. The browser reads the results embedded at build time. |
-| [Reversibility](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/#purity) and [scattering](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/#waves) | The purity follows the analytic expression for two qubits. Transmission and reflection come from 90 numerical integrations in the Schwarzschild exterior. |
-| [Theory and code](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/#guide) | Seven Python examples with fixed inputs, a position and momentum demo and an interactive calculation of Pauli eigenvalues. |
+| [Model](https://tihulu.github.io/400-Project-METU/#model) | The browser multiplies the exact $K_q$ minima from the [width study](../notebooks/variable-width.ipynb) by the radial scale. The CSV spans 0.1 to 6.0 in steps of 0.05. |
+| [Paper and code](https://tihulu.github.io/400-Project-METU/#paper) | Use the four sign buttons to test which terms contribute to the energy. Compare two masses at a fixed radius or fixed radius-to-mass ratio. |
+| [Hawking spectrum](https://tihulu.github.io/400-Project-METU/#hawking) | A new calculation for a massless scalar field using [30 sampled frequencies](../further/hawking.csv). The tab switches between number and energy spectra. |
+| [2022 results](https://tihulu.github.io/400-Project-METU/#runs) | Six saved plots up to 3.9. Their radius cursor is independent of the model above. [Pixel measurements](../further/radius_audit.csv) include a two-pixel tolerance for comparison. |
+| [Optimizers](https://tihulu.github.io/400-Project-METU/#optimizers) and [Lanczos](https://tihulu.github.io/400-Project-METU/#lanczos) | I ran 120 fits and 13 eigenvalue calculations locally. The browser reads the results embedded at build time. |
+| [Reversibility](https://tihulu.github.io/400-Project-METU/#purity) and [scattering](https://tihulu.github.io/400-Project-METU/#waves) | The purity follows the analytic expression for two qubits. Transmission and reflection come from 90 numerical integrations in the Schwarzschild exterior. |
+| [Theory and code](https://tihulu.github.io/400-Project-METU/#guide) | Seven Python examples with fixed inputs, a position and momentum demo and an interactive calculation of Pauli eigenvalues. |
+
+## GitHub Pages
+
+The public site is served from the root of [`gh-pages`](https://github.com/Tihulu/400-Project-METU/tree/gh-pages). I keep the editable sources here on `main`. For a new release, build and verify locally, then publish the eleven runtime files listed below at the root of `gh-pages` alongside `.nojekyll`. Keep the existing branch history. Both languages use paths relative to this project, including [tr.html](https://tihulu.github.io/400-Project-METU/tr.html#paper).
+
+```text
+index.html  tr.html  lab.js  lab-data.js  lab.css  math.css  type.css
+schwarzschild.webp  orbit.svg  licenses.txt  vqe_example.py
+```
 
 ## Local copy
 
@@ -31,7 +42,7 @@ python web/vqe_example.py
 python web/source/verify.py
 ```
 
-The verifier recomputes five spectra with NumPy, compares the archived PNGs byte-for-byte, checks internal links and confirms that the seven displayed Python blocks match [the script](vqe_example.py). It also compares the numerical panels to the three CSV tables in [further](../further/). Keep those tables and the original radial notebook in the checkout. The [experiment templates](source/experiments.in), [JavaScript](source/experiments.js) and [styles](source/experiments.css) are bundled by `make.py`. To update the generated files after editing [the templates and code](source/), run
+The verifier recomputes five spectra with NumPy, compares the archived PNGs byte-for-byte, checks internal links and confirms that the seven displayed Python blocks match [the script](vqe_example.py). It also compares the numerical panels to four CSV tables in [further](../further/). Keep those tables and the original radial notebook in the checkout. The [paper comparison](source/paper.in) includes the four-sign calculation and the mass comparison. The [experiment templates](source/experiments.in), [JavaScript](source/experiments.js) and [styles](source/experiments.css) are bundled by `make.py`. To update the generated files after editing [the templates and code](source/), run
 
 ```bash
 npm ci --prefix web/source --ignore-scripts
@@ -47,9 +58,9 @@ python web/source/verify.py
 
 ## Türkçe kullanım
 
-Ana klasörde yukarıdaki yerel sunucu komutunu çalıştırıp [Türkçe sayfayı](http://127.0.0.1:8000/tr.html) aç. Kütle, yarıçap ve kübit sayısı üstteki enerji grafiğini belirler. Eski sonuçların sürgüsü bu ayarlardan bağımsızdır. Sunumda ok tuşlarını kullanabilir veya ekranı kaydırabilirsin. Esc sunumu kapatır. [Yeni deneyler](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/tr#further) bölümünde altı optimizasyon yöntemini karşılaştırabilir, kübit sayısını 16’ya kadar artırabilir, saflığın zamanla değişimini ve dalganın ne kadarının ufka ulaştığını inceleyebilirsin. Sayfalara veriyi [hesaplama betiklerinin](../further/README.tr.md) ürettiği tablolardan aktardım.
+Ana klasörde yukarıdaki yerel sunucu komutunu çalıştırıp [Türkçe sayfayı](http://127.0.0.1:8000/tr.html) aç. Kütle, yarıçap ve kübit sayısı üstteki enerji grafiğini belirler. Eski sonuçların sürgüsü bu ayarlardan bağımsızdır. Sunumda ok tuşlarını kullanabilir veya ekranı kaydırabilirsin. Esc sunumu kapatır. [Yeni deneyler](https://tihulu.github.io/400-Project-METU/tr.html#further) bölümünde altı optimizasyon yöntemini karşılaştırabilir, kübit sayısını 16’ya kadar artırabilir, saflığın zamanla değişimini ve dalganın ne kadarının ufka ulaştığını inceleyebilirsin. Sayfalara veriyi [hesaplama betiklerinin](../further/README.tr.md) ürettiği tablolardan aktardım.
 
-[Defter ortamında](../notebooks/README.tr.md) `python web/source/verify.py` komutu beş spektrumu yeniden hesaplar, görselleri özgün kayıtla ve sitedeki kodu betikle karşılaştırır. Kaynak şablonlarını değiştirirsen yukarıdaki yeniden üretim komutlarını sırayla çalıştır. Kapaktaki yığılma diski temsili bir görselleştirmedir.
+[Defter ortamında](../notebooks/README.tr.md) `python web/source/verify.py` komutu beş spektrumu yeniden hesaplar, görselleri özgün kayıtla ve sitedeki kodu betikle karşılaştırır. Kaynak şablonlarını değiştirirsen yukarıdaki yeniden üretim komutlarını sırayla çalıştır. [Makale karşılaştırmasında](https://tihulu.github.io/400-Project-METU/tr.html#paper) dört işareti değiştirerek hangi çiftin enerjiye katkı verdiğini, [spektrumda](https://tihulu.github.io/400-Project-METU/tr.html#hawking) parçacık sayısı ile enerji arasındaki farkı görebilirsin. Kapaktaki yığılma diski temsili bir görselleştirmedir.
 
 ## Licensing
 

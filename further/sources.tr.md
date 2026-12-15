@@ -25,6 +25,29 @@ Burada $G=1$. [Kodda](../hawkingrad.py#L32-L63) dört noktalı bir ızgara ve $I
 
 Denklem (5)’te her momentum bileşeninin karesi **köşeli parantezin içinde** ikiye bölünüyor. Denklem (11)’de bu bölenler yok. Örneğin Denklem (12)’de parantez içindeki birim matris terimlerinin katsayıları toplamı $9\pi/16$ ediyor. Bu, [$K$’daki katsayının](../reproduction/reference/pauli.csv) iki katı. Üstelik döngüde her adımda operatörün üzerine ölçeklenmiş hâlini yazmışım. Tablodaki sayılar üç operatörün de en küçük özdeğerlerini gösteriyor. Bu değerler optimizasyonun başarısından bağımsız.
 
+## Makaleden ne aldım, kendim neyi sınadım?
+
+Çıkış noktam Dhaulakhandi ve Behera’nın [*Quantum Simulation of Hawking Radiation Using VQE Algorithm on IBM Quantum Computer*](https://arxiv.org/abs/2112.15508) başlıklı ön baskısıydı. Posterde bu çalışmadaki enerji hesabını yeniden kurup bağımsız bir yoldan kontrol etmek istedim. Dördüncü dereceden kök, ızgara ve dört kübitli operatör makalede var. Benim inceleyebildiğim kısım, kullandığım iki operatörün ne kadar uyuştuğu, optimizasyon yönteminin sonucu nasıl etkilediği ve bu enerjiden hangi fiziksel sonuçları çıkarabileceğim.
+
+| Soru | Dhaulakhandi ve Behera | 2022’deki hesabım |
+| --- | --- | --- |
+| Devrede neyi en aza indirdik? | 12. denklemde momentum karelerinden kurulan dört kübitli operatörün beklenen değerini | Aynı Pauli terimlerinden başladım. Döngümde ayrıca her adımın çarpanı bir sonrakine taşındı. |
+| Neyi değiştirdik? | SPSA ile üç deneme devresi, kara delik kütlesi ve uzaklık | Posterde $M=5$ alıp $R_y$ ve CZ kapılı devrede SLSQP ile SPSA’yı karşılaştırdım. Betikte başka bir devre de denedim. |
+| Yatay eksen neydi? | [Şekil 4b](https://arxiv.org/pdf/2112.15508#page=6) üzerinde $GM$ cinsinden uzaklık | Doğrudan `r` sayısı. $M=5$ ve $G=1$ için birimler uyumluysa `r=1`, 0,2 oranına karşılık geliyor. |
+| Ne elde ettik? | Enerji tahminleri, ardından eğri uyumuyla ve kütleye bağlı bilinen bağıntılarla sıcaklık ve güç grafikleri | Matrisin minimumu, varyasyonel tahmin ve bir tarama için eğri uyumu. Önce harmonik osilatörün bilinen spektrumuyla hesabı sınadım. |
+
+**Enerji hangi sisteme ait?** Makalede bu operatöre kara deliğin Hamiltonyeni deniyor. Benim kodda ona verebildiğim anlam daha sınırlı. Dört kübit, on altı genlikli bir durum vektörünü temsil ediyor. Terimler, kütlesi birim seçilmiş bir deneme parçacığının kinetik enerjisine benziyor. $M$ ise dışarıdan verdiğim kaynak kütlesi. Devrede kütleçekim alanının dinamik değişkenleri, foton sayısı veya kaynaktan aktarılan enerji yok. Hesaplayabildiğim nicelik, bu şekilde kodladığım kinetik enerji operatörünün en küçük özdeğeri. Daha yüksek çıkan tahminleri yorumlarken hazırladığım duruma, operatörün normalizasyonuna ve tahminin doğruluğuna bakıyorum.
+
+### Sıcaklık hesabına bir kontrol
+
+[V. bölümde ve Şekil 3–5’te](https://arxiv.org/pdf/2112.15508#page=5) yazarlar enerji değerlerine uydurdukları eğriden kütleyi bulup sıcaklık ve gücün kütleye bağlılığını kullanıyorlar. Sabit $r$ için $E=a(b+cM)^{1/4}$ yazarsam $ac\ne0$ koşulunda $M=((E/a)^4-b)/c$ elde ediyorum. Sabit $b$ terimini korumak gerekiyor. Dört kübitli referansta eğri uydurmadan da tersini alabiliyorum. Doğal birimlerde iki bağıntıyı yan yana yazayım.
+
+$$
+M=2r\left[\left(\frac{32E_5}{\pi}\right)^4-1\right],\qquad T_H=\frac{1}{8\pi M}.
+$$
+
+İlk bağıntı, yarıçapı ve normalizasyonu biliyorsam matrise verdiğim kütleyi geri veriyor. İkincisi için [Hawking’in sonucunu](https://doi.org/10.1007/BF02345020) ayrıca kullanmam gerekiyor. $(M,r)=(5,5)$ ve $(10,10)$ için matrisin tamamı aynı ve iki durumda da $E_5=0{,}108648$. Oysa sonsuzdaki Hawking sıcaklığı yarıya iniyor. Kütleyi sabit tutup yarıçap sürgüsünü oynatırsam da sonsuzdaki sıcaklık sabit kalıyor. Yerel bir termometrenin ne göstereceğini sormak için gözlemciyi ve alanın durumunu belirtmek gerekir. [Karşılaştırmada](https://tihulu.github.io/400-Project-METU/tr.html#paper) iki girdiyi birlikte ya da ayrı değiştirebilirsin. [Spektrum hesabında](https://tihulu.github.io/400-Project-METU/tr.html#hawking) ısıl dağılımı ayrıca veriyorum.
+
 ## Grafiklerden hangi sonuçları çıkarabilirim?
 
 Sunumun 14. slaytında ve posterin sonuç bölümünde **Aer benzetimlerini** gösterdim. Solda SLSQP, sağda SPSA var. 15. slaytta $r=1$’in altındaki sapmalara dikkat çekmiştim. Eğriler bu değerin üstünde de birbirinden ayrılıyor. Sekiz Pauli terimi de $X$ bazında köşegen olduğundan 16 olası özdeğer kombinasyonunu tek tek kontrol edebiliyorum. Böylece $E_0(K)=\pi/16$ buluyorum. Posterdeki Hamiltonyen için temel durum enerjisi şu biçimi alıyor.

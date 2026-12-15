@@ -6,7 +6,7 @@
 
 3. slayttaki bir cümlemi de düzeltmem gerekiyor. [Kohli](https://arxiv.org/abs/1110.6204), kendi koordinatlarında dalga fonksiyonunun belirli koşullarda tekillikte sıfıra gitmesini tartışıyor ve geometrik yaklaşımın sınırını belirtiyor. Ben bu ifadeyi olay ufkuna taşımışım. Dalga fonksiyonunun bir noktada sıfır olması ya da iki enerji eğrisinin uyuşmaması, buharlaşma sırasında üniterliğin bozulduğunu göstermez. [Sunum ve posterdeki kaynaklara](../further/sources.tr.md) bu gözle yeniden baktım.
 
-[Altı taramayı karşılaştır](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/tr#runs) · [Yeni hesabı çalıştır](../notebooks/radius-study.tr.ipynb) · [Sonuçlar ve yöntemler](../further/README.tr.md)
+[Altı taramayı karşılaştır](https://tihulu.github.io/400-Project-METU/tr.html#runs) · [Yeni hesabı çalıştır](../notebooks/radius-study.tr.ipynb) · [Sonuçlar ve yöntemler](../further/README.tr.md)
 
 ## 1. Bilinen bir spektrumla başlamak
 
@@ -74,6 +74,18 @@ $$
 
 $M=5$ için $R(1)=R(6{,}25)=12{,}25$. Oysa aynı iki noktada modelin verdiği enerjiler 0,134282 ve 0,106790. Kullandığım çarpan hangi dalda olduğuma bağlı. Enerjiyi yalnız kürenin alanından çıkaramıyorum. $\rho=2{,}5$ değerinin altında $\rho$ küçüldükçe $R$ büyüyor. $\rho=0{,}2$ için alan yarıçapı 36,45’e ulaşmış oluyor. Öte yandan $E_0(r)$, $r$ azaldıkça düzgün biçimde artıyor ve $r\ll M$ için $r^{-1/4}$ ile orantılı hâle geliyor. Bu iki bağıntıda da 1’in özel bir yeri yok.
 
+### Kinetik enerji hangi sisteme ait?
+
+`Px2_`, `Py2_` ve `Pz2_` adları Kartezyen bileşenleri çağrıştırıyor. Dört kübitli uzayda bu terimler kübit paylaşan üç çifte etki ediyor. $B$’yi Pauli bazında açınca her çift için şu ifadeyi buluyorum.
+
+$$
+B=\frac{\pi}{16}\left(3I_4+X\otimes I+2I\otimes X+2X\otimes X\right).
+$$
+
+$(+,+),(+,-),(-,+),(-,-)$ işaret çiftleri için özdeğerler sırasıyla $\pi/2,0,\pi/8,\pi/8$. Yalnız $(+,-)$ çiftinde sıfır elde ediyorum. Komşu iki çiftin aynı anda bu işaretleri alması imkânsız. Temel durumda üç beklenen değer $(0,\pi/8,0)$ oluyor. $K$ içindeki yarım çarpanıyla $\pi/16$ kalıyor. Dört düzeyli üç bağımsız yazmaçta ise bütün momentumları aynı anda sıfır seçebilirim. [İşaretleri değiştirerek dene.](https://tihulu.github.io/400-Project-METU/tr.html#paper)
+
+Alıştığımız $p^2/(2m)$ gösteriminde deneme parçacığının kütlesini birim seçmiş oluyorum. Diğer kütle $M$ arka plan geometrisine ait. Modelde bir parçacık türü tanımlamadım veya ızgaraya fiziksel bir dalga boyu ölçeği vermedim. Dört kübitte hazırladığım deneme durumuyla sonlu bir kinetik enerji operatörünün minimumunu arıyorum. Bu değer, kaynağın enerjisinden de yayılan bir kuantanın $\hbar\omega$ enerjisinden de farklı. [Makale karşılaştırmasında](../further/sources.tr.md) ve [ayrı ışıma hesabında](../further/hawking.py) hangi girdileri kullandığımı açıkladım.
+
 ## 4. Aynı problemi iki yoldan çözmek
 
 **Pauli ayrışımı.** 13. slayttaki baz değişiminde, Pauli dizilerinin iz iç çarpımına göre dik olmasından yararlanılıyor. Dört kübitlik her $S$ dizisinin katsayısı $c_S=\operatorname{Tr}(SK)/16$. Olası 256 terimden [sekizinin katsayısı sıfırdan farklı](../reproduction/reference/pauli.csv). İndisler soldan sağa, Qiskit’in ekrana yazdığı $q_3q_2q_1q_0$ sırasını izliyor.
@@ -113,7 +125,7 @@ Sütunlarda her operatörün **hesaplanmış en küçük özdeğeri** var. Kırm
 
 **Çarpanları hesaba katınca geriye ne kalıyor?** $r=0{,}2$ için ilk Aer taramasında SLSQP noktasını yaklaşık 1,84 okudum. Döngünün minimumu 0,424939. Durum vektörüyle yeniden optimizasyon yaptığım grafikte ise aynı nokta yaklaşık 0,427. [Örnekleri sabit tuttuğum deneyde](../further/README.tr.md) tepeyi yeniden elde edebildim. Kesin gradyanın normu 0,689 iken 16 açının tamamında sonlu fark sıfır çıktı. Eski taramanın ilk noktası bu denemeyle uyuşmuyor. Özgün çalıştırmanın ara adımları kaydedilmemiş.
 
-Tersinirliği incelemek için [dört kübitin zaman evrimini](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/tr#purity) hesapladım. İki kübitin saflığıyla dört kübitin birlikte ilk duruma dönme olasılığını karşılaştırdım. [Saçılma içinse](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/tr#waves) ayrı bir klasik dalga denklemi çözdüm. Bu iki hesapta da ışınımın kuantum durumu ya da değişen bir kara delik kütlesi yok.
+Tersinirliği incelemek için [dört kübitin zaman evrimini](https://tihulu.github.io/400-Project-METU/tr.html#purity) hesapladım. İki kübitin saflığıyla dört kübitin birlikte ilk duruma dönme olasılığını karşılaştırdım. [Saçılma içinse](https://tihulu.github.io/400-Project-METU/tr.html#waves) ayrı bir klasik dalga denklemi çözdüm. Bu iki hesapta da ışınımın kuantum durumu ya da değişen bir kara delik kütlesi yok.
 
 ## Dosya rehberi
 

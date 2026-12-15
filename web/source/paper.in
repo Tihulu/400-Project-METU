@@ -1,0 +1,31 @@
+<section id="paper" class="band"><div class="wrap">
+<div class="eyebrow">«Reading the paper with my code open|Makaleyi kodumla karşılaştırırken»</div>
+<h2>«Whose energy did I calculate?|Neyin enerjisini hesapladım?»</h2>
+<p class="intro">«The black hole enters my calculation through the mass M. What I can vary on the circuit is a state with sixteen amplitudes. I wanted to know how low I could bring its kinetic energy and how close the circuit could get to the answer from the matrix.|Kara delik hesaba M kütlesiyle giriyor. Devrede değiştirebildiğim şey ise on altı genlikli bir kuantum durumu. Bu durumun kinetik enerjisini ne kadar düşürebileceğimi ve devreyle matristen bulduğum sonuca ne kadar yaklaşabileceğimi merak ettim.»</p>
+<div class="labpair">
+<div><h3>«Where the energy sits|Enerji hangi terimden geliyor?»</h3>
+<p>«I borrowed a model for a free particle from|Serbest parçacık için kullandığım modeli» <a href="https://arxiv.org/pdf/2112.15508#page=2">Dhaulakhandi &amp; Behera</a>« (2021). Each squared momentum acts on a pair of qubits. The pair needs signs (+, −) in the X basis to reach zero. The middle pair shares a qubit with each neighbor. Try to make all three pairs read (+, −).|’nın 2021 tarihli çalışmasından aldım. Her momentum karesi bir kübit çiftine etki ediyor. Bir çiftin enerjisinin sıfır olması için X bazında (+, −) okumam gerekiyor. Ortadaki çift iki komşusuyla da birer kübiti paylaşıyor. Üçünü birden (+, −) yapmayı dene.»</p>
+<div class="eq">[[tex:K=\tfrac12(B_{32}+B_{21}+B_{10}),\qquad B=P_d^2]]</div>
+<p>«In the minimizing state (+, −, +, −), the two outer contributions vanish and the middle one is π/8. Half the sum gives π/16. Giving each axis its own two qubits lets all three contributions vanish. This tells me how much the encoding matters.|En düşük enerjili durumda (+, −, +, −) iki dış terim sıfır, ortadaki ise π/8 oluyor. Toplamın yarısı π/16. Her eksene ayrı iki kübit verirsem üçü birden sıfıra inebiliyor. Demek ki sonucu yorumlarken kodlamayı da hesaba katmalıyım.»</p></div>
+<div class="bench"><div class="flex spread"><h4>«Try the four signs|Dört işareti değiştir»</h4><button id="pairmin">«Ground state|Temel durum»</button></div>
+<div class="spins" id="pairbits"><button data-pair="0">+</button><button data-pair="1">−</button><button data-pair="2">+</button><button data-pair="3">−</button></div>
+<div class="pairlines"><span></span><span></span><span></span></div>
+<div id="paircost" aria-live="polite"></div>
+<dl id="pairread"></dl>
+<p class="caption">«The same four-qubit operator as on the poster, before applying s. The bit string runs from q₃ to q₀. A Hadamard maps + to 0 and − to 1.|Posterdeki dört kübitli operatör, s çarpanını henüz uygulamadım. Soldan sağa q₃, q₂, q₁, q₀. Hadamard kapısından sonra + işaretini 0, − işaretini 1 okuyorum.»</p></div>
+</div>
+<div class="labpair">
+<div><h3>«Can the energy tell me the temperature?|Enerjiden sıcaklığı bulabilir miyim?»</h3>
+<p>«The authors varied M and r, tried three circuits with SPSA and used fitted curves together with known relations for temperature and power. I kept M = 5 for my poster, changed the optimizer and compared each run to a matrix calculation. The paper labels distances in units of GM. I used the number r directly.|Yazarlar M ve r’yi değiştirip SPSA ile üç devre denediler. Sıcaklık ve güç grafiklerini çizerken eğri uyumunun yanında bilinen fizik bağıntılarını kullandılar. Ben posterde M = 5 alıp optimizasyon yöntemini değiştirdim ve sonuçları matris hesabıyla karşılaştırdım. Makalede uzaklık GM biriminde. Kodumda r’yi doğrudan sayı olarak verdim.»</p>
+<div class="eq">[[tex:E_5=\frac{\pi}{32}\left(1+\frac M{2r}\right)^{1/4},\quad T_H=\frac1{8\pi M}]]</div>
+<p>«Double both M and r. Their ratio stays fixed, so the entire matrix stays the same. The Hawking temperature at infinity halves. The circuit alone cannot distinguish the two masses.|M ile r’yi birlikte iki katına çıkar. Oran değişmediği için matrisin tamamı aynı kalıyor. Oysa sonsuzdaki Hawking sıcaklığı yarıya iniyor. Devre tek başına iki kütleyi ayırt edemiyor.»</p>
+</div>
+<div class="bench">
+<div class="flex spread"><label for="ratio">«Distance in units of M|M cinsinden uzaklık» · r/M</label><output id="ratiov"></output></div>
+<input type="range" min="0.1" max="4" value="1" step="0.1" id="ratio">
+<label class="paired"><input type="checkbox" checked id="both">«Double the radius as well as the mass|Kütleyle birlikte yarıçapı da iki katına çıkar»</label>
+<table id="ab" aria-live="polite"></table>
+<p class="caption">«In this four-qubit example E₅ uses Eq. 5. E₁₂ uses the Pauli coefficients in Eq. 12, applied once. My old loop then carried each scale forward. T_H uses the independent semiclassical formula in natural units. These columns have different physical meanings.|Dört kübitli bu örnekte E₅ için 5. denklemi, E₁₂ için 12. denklemdeki Pauli katsayılarını bir kez kullandım. Eski döngümde ayrıca her çarpan bir sonraki adıma taşınıyordu. T_H için bağımsız yarı klasik bağıntıyı doğal birimlerde kullandım. Satırlar fiziksel olarak farklı nicelikler gösteriyor.»</p></div>
+</div>
+<div class="more"><a href="https://arxiv.org/pdf/2112.15508#page=3">«Read equations 11 and 12|11. ve 12. denklemler»</a><a href="ROOT_URLnotebooks/radius-study.SUFFIXipynb">«Check the matrices in Python|Matrisleri Python ile kontrol et»</a><a href="#hawking">«From transmission to radiation|Geçişten ışımaya»</a></div>
+</div></section>

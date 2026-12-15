@@ -67,6 +67,58 @@
     plot('wcurve',[0,...data.map(r=>r[2])],i+1,0,.60);
     stats('waveread',[[t('Transmitted','Geçen'),p(T)],[t('Reflected','Yansıyan'),p(R)],['|T + R − 1|',scientific(Math.abs(T+R-1))]]);
   }
+  const signs=[1,-1,1,-1];
+  function pairs(){
+    const pairButtons=Array.from($('pairbits').querySelectorAll('button'));
+    for (const [j,btn] of pairButtons.entries()){
+      btn.textContent=signs[j]===1?'+':'−';
+      btn.setAttribute('aria-label','q'+(3-j)+' '+t('sign','işareti')+' '+btn.textContent);
+      btn.setAttribute('aria-pressed',String(signs[j]===-1));
+    }
+    const units=signs.slice(1).map((right,j)=>(3+signs[j]+2*right+2*signs[j]*right)/2);
+    $('paircost').innerHTML=units.map((u,j)=>'<div><small>'+['B₃₂','B₂₁','B₁₀'][j]+'</small><b class="'+(u?'cost':'zero')+'">'+(['0','π/8',null,null,'π/2'][u])+'</b></div>').join('');
+    const a=units.reduce((x,y)=>x+y);
+    stats('pairread',[[t('Readout','Ölçüm'),signs.map(k=>k===1?'0':'1').join('')],['⟨K⟩', (a===1?'':a)+'π/16 = '+number(a*Math.PI/16,6)], [t('Energy above the minimum','Minimumdan fark'),number((a-1)*Math.PI/16,6)]]);
+  }
+  $('pairmin').onclick=()=>{signs.splice(0,4,1,-1,1,-1);pairs();};
+  for (const btn of $('pairbits').querySelectorAll('button')){
+    btn.onclick=()=>{signs[+btn.dataset.pair]*=-1;pairs();};
+  }
+  function compare(){
+    const ratio=slide('ratio'), both=$('both').checked;
+    $('ratiov').textContent=number(ratio,1);
+    const row=(k,x,z)=>'<tr><th scope="row">'+k+'</th><td>'+x+'</td><td>'+z+'</td></tr>';
+    const r=5*ratio, r2=both?2*r:r;
+    const energies=(m,u)=>Math.PI/32*(1+m/(2*u))**.25;
+    const a=energies(5,r),b=energies(10,r2);
+    $('ab').innerHTML='<thead><tr><th></th><th scope="col">A</th><th scope="col">B</th></tr></thead><tbody>'+
+    row('M',5,10)+row('r',number(r,1),number(r2,1))+row('M/r',number(5/r),number(10/r2))+
+    row('E₅',number(a,6),number(b,6))+row('E₁₂',number(2*a,6),number(2*b,6))+
+    row('T<sub>H</sub>', number(1/(40*Math.PI),6), number(1/(80*Math.PI),6))+'</tbody>';
+  }
+  function thermal(){
+    const n=$('fluxkind').value==='number',w=slide('freq');
+    $('freqv').textContent=number(w,2);
+    const d=study.thermal, i=Math.round(w*50)-1;
+    const series=d.map(row=>row[n?2:3]),peak=series.indexOf(Math.max(...series));
+    const x=z=>64+392*z/.60, ymax=n ? .005 : .0005, y=v=>192-167*v/ymax;
+    let paths='';
+    for(let k=0;k<=4;k++){
+      const v=ymax*k/4;
+      paths+=line(64,y(v),456,y(v))+label(56,y(v)+5,number(v*(n?1000:10000),2),'end');
+      paths+=label(x(.15*k),217,number(.15*k,2));
+    }
+    paths+=label(9,12,n?'×10⁻³':'×10⁻⁴','start');
+    paths+='<polyline stroke="'+(n?'#87d9cd':'#ffbf7e')+'" stroke-width="2.8" fill="none" points="'+d.map((r,j)=>x(r[0])+','+y(series[j])).join(' ')+'"/>';
+    const px=x(d[peak][0]), py=y(series[peak]);
+    paths+='<circle cx="'+px+'" cy="'+py+'" r="7" stroke="#fff" fill="none"/>';
+    $('spec').innerHTML=paths+line(x(w),192,x(w),y(series[i]),'#ffd2a6')+dot(x(w),y(series[i]),4.5);
+    const area=series.slice(1).reduce((a,v,j)=>a+.01*(v+series[j]),0);
+    stats('specout',[[t('Thermal occupation','Isıl doluluk')+' nᵦ',scientific(d[i][1])],[n?'Fₙ':'w Fₙ',scientific(series[i])],[t('Peak on grid','Izgaradaki tepe'),'Mω = '+number(d[peak][0],2)],[t('Band integral','Bant integrali')+(n?' · M Ṅ':' · M² P'),scientific(area)]]);
+  }
+  $('ratio').oninput=$('both').onchange=compare;
+  $('fluxkind').onchange=$('freq').oninput=thermal;
+  pairs();compare();thermal();
   function geo(){
     const m=+$('mass').value,r=+$('radius').value, pair=m*m/(4*r);
     const side=2*r<m?t('A smaller ρ takes me farther from the throat.','ρ küçüldükçe boğazdan uzaklaşıyorum.'):2*r===m?t('This is the minimum areal radius.','Alan yarıçapı burada en küçük değerinde.'):t('A smaller ρ takes me closer to the throat until ρ = M/2.','ρ azaldıkça M/2 değerine kadar boğaza yaklaşıyorum.');

@@ -353,3 +353,27 @@ nav{gap:clamp(16px,2vw,30px)}
 @media(min-width:931px) and (max-width:1030px){nav{gap:13px}.bar{font-size:13px}.tools{gap:12px}.brand{font-size:16px}.brand img{width:34px}}
 @media(max-width:930px){.labpair,.resources{grid-template-columns:1fr;gap:20px}#labswitch button{padding:11px 10px}.bar nav{gap:0}.modelbody{padding:52px 0}}
 @media(max-width:600px){#labswitch{display:grid;grid-template-columns:1fr 1fr;margin:18px 0 26px;gap:3px}#labswitch button{font-size:14px;text-align:left}.bench{padding:16px}.bench #noise{font-size:14px}.drow{grid-template-columns:106px 1fr 34px;font-size:12px}.drow small{font-size:11px}.drow b,.drow span:last-child{font-size:12px}.bench dd{font-size:15px}.bench dt{font-size:14px}.bench .studyplot{font-size:17px}.bench select{font-size:14px}.jumps button{padding:9px;font-size:13px}.bench .flex{gap:4px}#runs .ar-presets button{font-size:13px}.labpair h3{font-size:29px}#runs{padding-block:46px}.resources{gap:25px}}
+
+#paper{background:var(--bg);border-bottom:0}
+#paper .labpair{margin-top:42px}
+#paper .labpair+.labpair{padding-top:48px;border-top:1px solid var(--line);margin-top:52px}
+#paper h4{margin:0;font:550 17px/1.35 var(--sans)}
+#pairmin{color:var(--gold);font-size:14px}
+.spins{display:flex;justify-content:space-between;margin:32px 0 0;padding-inline:4%}
+.spins button{border:1px solid #87d9cd;border-radius:50%;width:13%;max-width:62px;aspect-ratio:1;font-size:clamp(20px,2.4vw,36px);line-height:1;background:#172b30;color:#95efe1}
+.spins button[aria-pressed=true]{background:#352921;color:var(--gold);border-color:#ffbf7e}
+#paircost,.pairlines{display:grid;grid-template-columns:repeat(3,1fr);margin:7px 10%;text-align:center}
+.pairlines span{border:solid #687384;border-width:0 1px 1px;height:13px;border-radius:0 0 7px 7px;margin:0 2px}
+#paircost b{display:block;font:480 28px/1.3 var(--serif)}
+#paircost small{color:var(--muted);font-size:15px}
+.cost,#ab tr:nth-child(4){color:var(--gold)}
+.zero,#ab tr:last-child{color:#87d9cd}
+#paper .paired{display:flex;align-items:center;font-size:14px;cursor:pointer;line-height:1.45;gap:8px}
+.paired input{margin:0;accent-color:var(--gold);width:18px;height:18px;flex-shrink:0}
+#ab{width:100%;margin-top:14px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+#ab td,#ab th{padding:7px 0;text-align:right;font-size:16px;border-bottom:1px solid var(--line)}
+#ab th{font-weight:550}
+#ab tbody th{text-align:left}
+#ratio,#freq{display:block;width:100%;margin:16px auto 20px}
+@media(min-width:931px) and (max-width:1110px){.brand span{display:none}.bar nav{font-size:13px;gap:13px}.tools{gap:13px}#labswitch button{padding-inline:13px}}
+@media(max-width:600px){#paper .labpair{margin-top:30px}#ab td,#ab th,.bench #specout dd{font-size:14px}.bench #specout dt{font-size:13px}.spins button{width:17%}#paper h4{font-size:15px}#pairmin{font-size:13px}#pairread dt,#pairread dd{font-size:14px}#labswitch button:last-child{grid-column:span 2}}

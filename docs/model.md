@@ -6,7 +6,7 @@ I opened my 2022 talk with a question about reversibility. I wanted to see how f
 
 I also need to correct a sentence on slide 3. [Kohli](https://arxiv.org/abs/1110.6204) discusses a conditional zero of the wavefunction at the singularity in his coordinates and qualifies the geometric argument. I had placed that zero at the horizon. Neither a node nor a disagreement between two energy curves tests the unitarity of evaporation. I went back through [the slide and poster references](../further/sources.md) to check which statements survive the calculation.
 
-[Examine the six scans](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/#runs) · [Run my follow-up notebook](../notebooks/radius-study.ipynb) · [Results and methods](../further/README.md)
+[Examine the six scans](https://tihulu.github.io/400-Project-METU/#runs) · [Run my follow-up notebook](../notebooks/radius-study.ipynb) · [Results and methods](../further/README.md)
 
 ## 1. Start with a known spectrum
 
@@ -74,6 +74,18 @@ $$
 
 At $M=5$, $R(1)=R(6.25)=12.25$, yet the two model energies are 0.134282 and 0.106790. The scale I used depends on the branch. It cannot be interpreted as a function of sphere area alone. Below $\rho=2.5$ reducing $\rho$ increases $R$. At $\rho=0.2$ the areal radius is already 36.45. Meanwhile $E_0(r)$ grows smoothly as $r$ decreases, approaching a multiple of $r^{-1/4}$ for $r\ll M$. Neither expression singles out 1.
 
+### What carries the kinetic energy?
+
+The subscripts on `Px2_`, `Py2_` and `Pz2_` suggest Cartesian components. In the actual four-qubit space they refer to overlapping pairs. A convenient local identity follows from the trace expansion of $B$.
+
+$$
+B=\frac{\pi}{16}\left(3I_4+X\otimes I+2I\otimes X+2X\otimes X\right).
+$$
+
+For signs $(+,+),(+,-),(-,+),(-,-)$, the four eigenvalues in that order are $\pi/2,0,\pi/8,\pi/8$. The only zero requires $(+,-)$. Two neighboring pairs cannot both have this pattern. In the ground state the three expectations are $(0,\pi/8,0)$ and the half in $K$ gives $\pi/16$. On three independent four-level registers the all-zero momentum choice is allowed. [Change the signs](https://tihulu.github.io/400-Project-METU/#paper) to test this.
+
+In the familiar $p^2/(2m)$ notation I have set the probe mass to one. The other mass $M$ belongs to the background. Nothing in the model specifies a particle species or calibrates the grid to physical wavelengths. The four-qubit state is a trial state for this finite kinetic operator. Its ground energy is distinct from the energy of the source and from the energy $\hbar\omega$ of an emitted quantum. [My comparison with the paper](../further/sources.md) and the [separate radiation calculation](../further/hawking.py) spell out the inputs each requires.
+
 ## 4. Solve the same problem two ways
 
 **Pauli expansion.** Slide 13 introduces the change of basis. Orthogonality under the trace gives the coefficient of each four-qubit Pauli string $S$ as $c_S=\operatorname{Tr}(SK)/16$. Of 256 possible strings, [eight survive](../reproduction/reference/pauli.csv). The subscripts 1 through 4 below count from the left, matching the printed Qiskit order $q_3q_2q_1q_0$.
@@ -111,7 +123,7 @@ The three columns give **exact minima** calculated directly from the operators. 
 
 **What remains after correcting the scale?** At $r=0.2$ the first Aer SLSQP marker is about 1.84. The loop minimum is 0.424939. Reoptimizing with a statevector gave roughly 0.427 in the archived image. My [fixed-sample experiment](../further/README.md) found a way to reproduce the peak. With those draws, all 16 finite differences were zero even though the exact gradient norm was 0.689. The first point of the old scan disagrees with this reconstruction. The original step history is missing.
 
-To ask about reversibility I [evolved four qubits](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/#purity) and compared the purity of two of them with the return probability of all four. For [scattering](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/#waves) I solved a separate classical wave equation. Neither calculation contains a quantum radiation state or a changing black-hole mass.
+To ask about reversibility I [evolved four qubits](https://tihulu.github.io/400-Project-METU/#purity) and compared the purity of two of them with the return probability of all four. For [scattering](https://tihulu.github.io/400-Project-METU/#waves) I solved a separate classical wave equation. Neither calculation contains a quantum radiation state or a changing black-hole mass.
 
 ## Archive guide
 

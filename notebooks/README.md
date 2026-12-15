@@ -6,18 +6,18 @@ If the spike in my 2022 plot brought you here, start with the first notebook. To
 
 | Start here | What to try |
 |---|---|
-| **[What happened below r = 1?](radius-study.ipynb)** | Check the six archived scans, compare six optimization methods and solve with Lanczos. Then test reversibility and scatter a scalar wave in Schwarzschild spacetime. |
+| **[What happened below r = 1?](radius-study.ipynb)** | Rebuild Eq. 12 of the paper and find which pair of qubits contributes the energy. Check the original plots and six optimizers. Compare the VQE observable with a separate Hawking spectrum. |
 | **[From bases to a device](bases-to-device.ipynb)** | Derive the Fourier matrix, project onto Pauli strings and recover an energy from counts. Run the entire example offline and inspect the optional IBM code. |
 | **[Variable-width VQE](variable-width.ipynb)** | Run 4, 5, 6, 7 and 8 qubits. Compare two different eight-qubit Hamiltonians, examine entanglement and choose your own width and radius. |
 | [The poster example](VQE.ipynb) | Work through the four-qubit derivation, SLSQP and SPSA, 39 radii and the crossing in the archived plots. |
 
 ## Read or rerun the experiments
 
-[Interactive guide](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/#guide) · [Short Python example](../web/vqe_example.py) · [Compare the saved scans](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/#runs)
+[Interactive guide](https://tihulu.github.io/400-Project-METU/#guide) · [Short Python example](../web/vqe_example.py) · [Compare the saved scans](https://tihulu.github.io/400-Project-METU/#runs)
 
-I saved the figures and outputs in all four notebooks. **Keep the full checkout for the radius study.** It reads the original radial notebook and imports the [four analysis scripts](../further/README.md). I rerun selected cases inside Jupyter and load the complete tables from CSV. To repeat all 120 optimizations, 13 widths and 90 scattering calculations use the commands in that directory.
+I saved the figures and outputs in all four notebooks. **Keep the full checkout for the radius study.** It reads the original radial notebook and imports the [five analysis scripts](../further/README.md). I rerun selected cases inside Jupyter and load the complete tables from CSV. To repeat all 120 optimizations, 13 widths and 90 scattering calculations followed by a 30-point spectrum use the commands in that directory.
 
- In **[From bases to a device](bases-to-device.ipynb)**, each code cell follows the equation it implements. Sections 1–3 compare the oscillator with the discrete Fourier grid, 4–6 build and solve the Pauli operator, 7–9 train and measure the circuit, and 10 tests the radius sweep. Try changing the relative phase [in your browser](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/#step-2) before opening section 3.
+ In **[From bases to a device](bases-to-device.ipynb)**, each code cell follows the equation it implements. Sections 1–3 compare the oscillator with the discrete Fourier grid, 4–6 build and solve the Pauli operator, 7–9 train and measure the circuit, and 10 tests the radius sweep. Try changing the relative phase [in your browser](https://tihulu.github.io/400-Project-METU/#step-2) before opening section 3.
 
 From the repository root in an activated Python 3.12 environment, run
 

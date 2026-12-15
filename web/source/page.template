@@ -10,7 +10,7 @@
 <a class="skip" href="#model">«Go to model|Modele geç»</a>
 <header><div class="wrap bar">
 <a class="brand" href="#top"><img src="orbit.svg" width="40" height="40" alt=""><b>«METU|ODTÜ»</b><span>«Physics 400|Fizik 400»</span></a>
-<nav id="menu"><a href="#model">«Model|Model»</a><a href="#runs">«2022 results|2022 sonuçları»</a><a href="#further">«Further work|Yeni deneyler»</a><a href="#guide">«Theory &amp; code|Kuram ve kod»</a><a href="#notebooks">«Notebooks|Defterler»</a></nav>
+<nav id="menu"><a href="#model">«Model|Model»</a><a href="#paper">«Paper|Makale»</a><a href="#runs">«2022 results|2022 sonuçları»</a><a href="#further">«Further work|Yeni deneyler»</a><a href="#guide">«Theory &amp; code|Kuram ve kod»</a><a href="#notebooks">«Notebooks|Defterler»</a></nav>
 <div class="tools"><div class="lang"><a lang="en" href="./">EN</a><i></i><a lang="tr" href="tr.html">TR</a></div>
 <a class="github" href="REPO_URL" aria-label="GitHub">ICON(github)<span>GitHub</span></a>
 <button id="burger" aria-controls="menu" aria-expanded="false" aria-label="«Navigation|Gezinme»">ICON(menu)</button></div>
@@ -21,8 +21,8 @@
 <div class="wrap lead">
 <div class="eyebrow"><span></span>«Schwarzschild geometry|Schwarzschild geometrisi» &nbsp; / &nbsp; VQE</div>
 <h1>«A black hole,<br><em>two curves</em>|Bir kara delik,<br><em>iki eğri</em>»</h1>
-<p>«In 2022 I plotted energy against radius. Below <i>r</i> = 1, my SLSQP run on Aer gave a much higher energy than the matrix did. Why?|2022’de enerjiyi yarıçapa göre çizdim. <i>r</i> = 1’in altında Aer’de SLSQP ile bulduğum enerji, matrisin en küçük özdeğerinin çok üstüne çıktı. Neden?»</p>
-<div class="heroactions"><a class="btn primary" href="#runs">ICON(chart)«See the two curves|Eğrilere bak»</a><button type="button" class="btn" id="present">ICON(play)«Presentation|Sunum»</button></div>
+<p>«I used four qubits to estimate the ground energy of a particle model. What does that number tell me about a black hole, and why did my two curves disagree?|Dört kübitle bir parçacık modelinin en düşük enerjisini hesapladım. Bu sayı bana kara delikle ilgili ne söylüyor? İki eğrim neden birbirini tutmadı?»</p>
+<div class="heroactions"><a class="btn primary" href="#paper">ICON(book)«What I measured|Neyi ölçtüm?»</a><button type="button" class="btn" id="present">ICON(play)«Presentation|Sunum»</button></div>
 <p class="author">Çağıl Benibol <span>·</span> «Middle East Technical University|Orta Doğu Teknik Üniversitesi»</p>
 </div></div>
 <section id="model" class="wrap">
@@ -36,7 +36,7 @@
 <div class="modelbody">
 <div><div class="eyebrow">«The question on slide 3|3. slayttaki soru»</div>
 <h2>«Was I getting closer to the horizon?|Ufka yaklaşıyor muydum?»</h2>
-<p>«I started this project wondering whether a black hole could destroy quantum information. I chose a calculation I could check in two ways. For a free particle on a spatial slice, how closely could a variational quantum eigensolver reproduce the lowest eigenvalue of my discrete Hamiltonian?|Bu projeye bir kara deliğin kuantum bilgisini yok edip edemeyeceğini merak ederek başladım. İki yoldan sınayabileceğim bir hesap seçtim. Bir uzay kesitinde serbest parçacık için kurduğum ayrık Hamiltonyenin en küçük özdeğerine varyasyonel kuantum özdeğer çözücüsüyle ne kadar yaklaşabilirdim?»</p>
+<p>«I started this project wondering whether a black hole could destroy quantum information. I chose a calculation I could check in two ways. How close could a variational quantum eigensolver get to the lowest energy of a discrete kinetic model inspired by a free test particle?|Bu projeye bir kara deliğin kuantum bilgisini yok edip edemeyeceğini merak ederek başladım. İki yoldan sınayabileceğim bir hesap seçtim. Serbest bir deneme parçacığından esinlenerek kurduğum kinetik enerji modelinin en küçük özdeğerine varyasyonel kuantum özdeğer çözücüsüyle ne kadar yaklaşabilirdim?»</p>
 <div class="eq">[[tex:H(r)=\underbrace{\frac12\left(1+\frac{M}{2r}\right)^{1/4}}_{s(r,M)} K_q]]</div>
 <p>«I used r as a number outside the matrix. At fixed width every energy gets the same positive multiplier. The ground state stays put. If I read r as an isotropic radius ρ, the area of a sphere is 4πR², where|Kodda r’yi matrisin dışında bir sayı olarak kullandım. Kübit sayısını sabit tutunca bütün enerjiler aynı pozitif çarpanla değişiyor. Temel durum aynı kalıyor. r’yi izotropik yarıçap ρ olarak alırsam kürenin alanı 4πR² oluyor. İki yarıçap arasındaki bağıntı şöyle.»</p>
 <div class="eq">[[tex:R=\rho\left(1+\frac{M}{2\rho}\right)^2,\quad R_{\min}=2M]]</div>
@@ -54,6 +54,7 @@
 <p class="caption">«I use the poster’s four qubits as a starting point. Each width changes the Fourier grid. The line uses E₀(r) = s(r,M) E₀(Kq). Geometry readouts use ρ = r. Drag on the chart to sample another point.|Dört kübit posterdeki örnek. Her kübit sayısında Fourier ızgarası farklı. Eğri E₀(r) = s(r,M) E₀(Kq) ilişkisini, geometri değerleri ρ = r seçimini kullanır. Başka bir nokta için grafikte sürükle.»</p>
 <button class="subtle" id="csv">ICON(download)«Download curve · CSV|Eğriyi indir · CSV»</button></div>
 </div></section>
+PAPER_SECTION
 ARCHIVE
 EXPERIMENTS
 <section class="band" id="guide"><div class="wrap">
@@ -67,7 +68,7 @@ EXPERIMENTS
 <section id="notebooks" class="band"><div class="wrap">
 <div class="eyebrow">«Reproducibility|Yeniden üretilebilirlik»</div>
 <h2>«Run the experiments|Deneyleri çalıştır»</h2>
-<p class="intro">«Read the saved results on GitHub or run the notebooks locally. The radius study reads the archive and the results in the full repository. Once installed, all four studies work offline.|Kayıtlı sonuçları GitHub’da inceleyebilir veya defterleri kendi bilgisayarında çalıştırabilirsin. Yarıçap incelemesi depodaki arşiv ve veri dosyalarını kullanıyor. Kurulumdan sonra dört çalışma da çevrimdışı çalışıyor.»</p>
+<p class="intro">«Read the saved results on GitHub or run the notebooks locally. The radius study reads the archive and the results in the full repository. Once installed, all four notebooks work offline.|Kayıtlı sonuçları GitHub’da inceleyebilir veya defterleri kendi bilgisayarında çalıştırabilirsin. Yarıçap incelemesi depodaki arşiv ve veri dosyalarını kullanıyor. Kurulumdan sonra dört çalışma da çevrimdışı çalışıyor.»</p>
 <div class="resources">RESOURCES</div>
 <details open><summary>«Set up a local experiment|Yerel deney ortamı»</summary>
 <p>«In a terminal with Git and Python 3.12, create a clean environment. In JupyterLab choose Kernel → Restart Kernel and Run All Cells.|Git ve Python 3.12 kurulu bir bilgisayarda terminali açıp temiz bir ortam oluştur. JupyterLab’de Kernel → Restart Kernel and Run All Cells seçeneğiyle tüm hücreleri çalıştır.»</p>

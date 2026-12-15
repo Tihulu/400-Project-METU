@@ -1,19 +1,35 @@
-# Schwarzschild geometrisinde VQE · Yarıçap 1’in altına inince ne oldu?
+# Schwarzschild geometrisinden esinlenen bir Hamiltonyeni dört kübitle sınamak
 
-**[English](README.md)** · [Etkileşimli deney](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/tr) · [13 slaytlık sunum](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/tr#presentation) · [Çalıştırılmış defter](notebooks/radius-study.tr.ipynb) · [Kurulum](#sonuçları-yeniden-üret) · [2022 arşivi](#2022-arşivi)
+**[English](README.md)** · [Etkileşimli deney](https://tihulu.github.io/400-Project-METU/tr.html) · [Makale ve kod](https://tihulu.github.io/400-Project-METU/tr.html#paper) · [17 slaytlık sunum](https://tihulu.github.io/400-Project-METU/tr.html#presentation) · [Çalıştırılmış defter](notebooks/radius-study.tr.ipynb) · [Kurulum](#sonuçları-yeniden-üret) · [2022 arşivi](#2022-arşivi)
 
 **Çağıl Benibol** · Orta Doğu Teknik Üniversitesi, Fizik Bölümü · PHYS 400 · 2022  
 Proje danışmanı · Dr. Osman Barış Malcıoğlu
 
-[2022’deki sunumumun](Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf) üçüncü slaytında iki soru sormuştum. Kuantum mekaniği tersinir mi? Bir kara delik bilgiyi yok edebilir mi? 15. slayta geldiğimde önümde çok daha somut bir soru vardı. **$r=1$’in altında kırmızı noktalar neden bu kadar yukarı çıkıyordu?**
+Fizik 400 projesine [Hawking ışımasını VQE ile inceleyen bir makaleden](https://arxiv.org/abs/2112.15508) yola çıkarak başladım. [Sunumumun](Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf) üçüncü slaytında kara deliklerin bilgiyi yok edip edemeyeceğini sormuştum. Bugün o grafiklere dönünce önce daha temel bir soruya cevap vermem gerekiyor. **Düşey eksene koyduğum enerji neyin enerjisiydi?**
 
-Cevabını bildiğim bir problemle, harmonik osilatörle başladım. Temel durum enerjisini hesaplayabildikten sonra Schwarzschild uzayzamanının bir uzay kesitinde serbest bir parçacığı ele aldım. Kurduğum matrisin en küçük özdeğerini maviyle, varyasyonel kuantum özdeğer çözücüsünden (VQE) aldığım sonucu kırmızıyla çizdim. [Postere](Project%20poster%20400.pdf) koyduğum iki grafik aşağıda. Yan yana bakarken düşey eksenlerin ölçeğine dikkat et.
+Serbest bir deneme parçacığı için kurduğum küçük modelde kinetik enerjinin alabileceği en düşük değeri aradım. Kara delik, hesabın içine bir çarpandaki $M$ kütlesiyle giriyor. Dört kübit, denediğim kuantum durumunun on altı genliğini taşıyor. Varyasyonel kuantum özdeğer çözücüsü (VQE) devrenin açılarını değiştirerek ortalama enerjiyi düşürmeye çalışıyor. Ben de matrisi köşegenleştirip sonucu kontrol ettim. Grafikteki sayı bu şekilde kodladığım sisteme ait. Buradan kara deliğin toplam enerjisini ya da dışarı kaçan bir fotonun enerjisini okuyamam.
+
+Örneğin $M=5$ ve $r=1$ için posterdeki modelde **0,134282** buluyorum. Bu sayı model biriminde. Temel durumda üç momentum karesinin katkısı sırasıyla $0,\pi/8,0$. Ortadaki terim iki komşusuyla da kübit paylaştığı için onlar sıfırken kendisi sıfıra inemiyor. [Dört işareti değiştirerek deneyebilirsin.](https://tihulu.github.io/400-Project-METU/tr.html#paper) Üç eksene ayrı yazmaçlar verince minimum sıfıra düşüyor. Kodlama seçiminin fiziksel yorumu nasıl etkilediğini en iyi bu örnekte görebiliyorum.
+
+## Makaleden ne aldım, ben ne yaptım?
+
+| Dhaulakhandi ve Behera (2021) | Benim 2022’deki çalışmam |
+| --- | --- |
+| [5–12. denklemlerde](https://arxiv.org/pdf/2112.15508#page=2) model, Fourier ızgarası ve Pauli gösterimi veriliyor. | Matrisi NumPy ile kurdum. Pauli terimlerini Qiskit’e verdim. İki gösterim arasındaki iki kat fark makalenin kendi denklemlerinde de var. |
+| Yazarlar SPSA ile üç deneme devresini karşılaştırıp kütleyi ve uzaklığı değiştirdiler. | Önce cevabını bildiğim harmonik osilatörle başladım. Sonra $M=5$ alıp yarıçapı tararken SLSQP ve SPSA’yı karşılaştırdım. |
+| [V. bölümde](https://arxiv.org/pdf/2112.15508#page=4) enerjiye uydurulan eğriler ve bilinen kütle bağıntıları kullanılarak sıcaklık ve güç grafikleri çiziliyor. | Ben enerjinin yarıçapla nasıl değiştiğini inceledim ve bir taramaya eğri uydurdum. Dördüncü dereceden kök bağıntısını doğrudan operatörden de kontrol edebiliyorum. |
+
+Işımayı neden ayrı hesapladığımı küçük bir örnekle anlatabilirim. $(M,r)$ için $(5,5)$ ve $(10,10)$ seçersem $M/r$ değişmiyor. İki durumda da **aynı matrisi** ve aynı minimumu, 0,108648’i buluyorum. Oysa doğal birimlerde sonsuzdaki Hawking sıcaklığı $T_H=1/(8\pi M)$ olduğundan yarıya iniyor. Spektrumu bulmak için ek fiziksel bilgiye ihtiyacım var. [Denklemler, varsayımlar ve kaynaklar](further/sources.tr.md)
+
+## Yarıçap 1’in altına inince eğriler neden ayrıldı?
+
+[Postere](Project%20poster%20400.pdf) koyduğum iki grafik aşağıda. Mavi eğri matrisin en küçük özdeğerini, kırmızı noktalar VQE ile bulduğum tahmini gösteriyor. İki grafiğin düşey eksenlerinde farklı ölçekler kullandım.
 
 | SLSQP · Aer | SPSA · Aer |
 | :---: | :---: |
 | ![SLSQP eğrisinde 0,2 yarıçapında yaklaşık 1,84’e ulaşan tepe](reproduction/reference/archive-slsqp.png) | ![Farklı düşey ölçekte SPSA sonuçları](reproduction/reference/archive-spsa.png) |
 
-[Eski grafiklerde bir nokta seç](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/tr#runs) · [Hesabı Jupyter’de tekrarla](notebooks/radius-study.tr.ipynb)
+[Eski grafiklerde bir nokta seç](https://tihulu.github.io/400-Project-METU/tr.html#runs) · [Hesabı Jupyter’de tekrarla](notebooks/radius-study.tr.ipynb)
 
 <a name="2022-grafiklerini-okumak"></a>
 
@@ -52,7 +68,7 @@ $$
 R=\rho\left(1+\frac{M}{2\rho}\right)^2.
 $$
 
-$M=5$ için [iki dal](https://arxiv.org/pdf/gr-qc/9608050#page=4) $\rho=2{,}5$ ve $R=10$’da birleşiyor. **1’den 0,2’ye indiğimde alan yarıçapı 12,25’ten 36,45’e çıkıyor.** Yani bu dalda boğazdan uzaklaşıyorum. [Kütleyi değiştirip deneyebilirsin.](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/tr#model)
+$M=5$ için [iki dal](https://arxiv.org/pdf/gr-qc/9608050#page=4) $\rho=2{,}5$ ve $R=10$’da birleşiyor. **1’den 0,2’ye indiğimde alan yarıçapı 12,25’ten 36,45’e çıkıyor.** Yani bu dalda boğazdan uzaklaşıyorum. [Kütleyi değiştirip deneyebilirsin.](https://tihulu.github.io/400-Project-METU/tr.html#model)
 
 Sunumun özetinde dalga fonksiyonunun olay ufkunda sıfırlandığını yazmıştım. [Atıf verdiğim çalışmada](https://arxiv.org/abs/1110.6204) belirli varsayımlar altında tekillikteki davranış tartışılıyor. Benim enerji taramamda içeri düşen bir durumun ya da yayılan ışınımın zaman içindeki gelişimini izlemiyorum. Bu sonuçlardan bilginin kaybolduğu ya da kuantum mekaniğinin geçerliliğini yitirdiği sonucunu çıkaramam. [Düzeltmeleri sunumdaki ve posterdeki kaynaklarla birlikte](further/sources.tr.md) derledim.
 
@@ -74,11 +90,11 @@ Her $B$ **iki kübite** etki ediyor. Komşu çiftler birer kübiti paylaşıyor.
 
 Bir $P$ Pauli dizisinin katsayısı $c_P=2^{-q}\operatorname{Tr}(PK)$. Dört kübit için [geriye kalan sekiz terimde](reproduction/reference/pauli.csv) yalnızca $I$ ve $X$ var. Olası 16 işaret dizisini elle bile kontrol edebilirim. En düşük enerjiyi veren $\lvert{+}{-}{+}{-}\rangle$ durumuna Hadamard kapılarını uygulayıp ölçersem Qiskit sırasıyla `0101` okurum. Bu sonuçla devreyi optimizasyona gerek kalmadan da sınayabilirim.
 
-[Konum ve momentumdan IBM Quantum’a](notebooks/bases-to-device.tr.ipynb) · [Python ile yedi adım](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/tr#guide) · [Ayrıntılı türetim](docs/model.tr.md)
+[Konum ve momentumdan IBM Quantum’a](notebooks/bases-to-device.tr.ipynb) · [Python ile yedi adım](https://tihulu.github.io/400-Project-METU/tr.html#guide) · [Ayrıntılı türetim](docs/model.tr.md)
 
 ## Posterden sonra ne denedim?
 
-[Altı yönteme](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/tr#optimizers) aynı on başlangıç noktasını verdim. Her denemede en fazla 768 enerji hesabına izin verdim. Kesin beklenen değerlerle en küçük ortanca hata SLSQP’deydi. Her adımda 1.024 yeni ölçüm aldığımda bu devrede en iyi sonucu Rotosolve verdi. Aşağıdaki tabloda her yöntemin bulduğu son açılardaki enerjiyi kesin olarak hesaplayıp $\pi/16$ ile karşılaştırdım.
+[Altı yönteme](https://tihulu.github.io/400-Project-METU/tr.html#optimizers) aynı on başlangıç noktasını verdim. Her denemede en fazla 768 enerji hesabına izin verdim. Kesin beklenen değerlerle en küçük ortanca hata SLSQP’deydi. Her adımda 1.024 yeni ölçüm aldığımda bu devrede en iyi sonucu Rotosolve verdi. Aşağıdaki tabloda her yöntemin bulduğu son açılardaki enerjiyi kesin olarak hesaplayıp $\pi/16$ ile karşılaştırdım.
 
 | Ölçümle optimizasyon | Ortanca enerji hatası | %1 içinde kalan |
 | --- | ---: | ---: |
@@ -88,9 +104,10 @@ Bir $P$ Pauli dizisinin katsayısı $c_P=2^{-q}\operatorname{Tr}(PK)$. Dört kü
 
 Son devreleri 4.096 bağımsız ölçümle tekrar değerlendirdiğimde on Rotosolve sonucunun sekizi %1 içinde kaldı. Parametre kaydırma, COBYLA ve Rotosolve için denediğim ek kabul kontrolünü de [tüm sonuçlarla birlikte](further/README.tr.md) paylaştım.
 
-- **[Daha fazla kübit](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/tr#lanczos)** · [4–8 kübitlik hesabı](notebooks/variable-width.tr.ipynb) hızlı Fourier dönüşümü ve Lanczos yöntemiyle klasik bilgisayarda 16 mantıksal kübite genişlettim. Kübit sayısıyla birlikte operatör de değişiyor.
-- **[Tersinirlik](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/tr#purity)** · Dört kübitin ikisine bakınca saflığın ½’ye düştüğünü görebiliyorum. Dördünün evrimini birlikte tersine çevirince başlangıç durumunu geri alıyorum.
-- **[Ufka ulaşan dalga](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/tr#waves)** · Ayrı bir klasik skaler dalga hesabında gelen akının ne kadarının ufka ulaştığını inceledim. $M\omega=0{,}30$ için $\ell=0$ modunda %99,36 olan oran $\ell=2$ modunda %0,15’e düşüyor. Bu hesap saçılmayı gösteriyor. Hawking ışıması için alanı kuantum düzeyinde ele almak gerekir.
+- **[Daha fazla kübit](https://tihulu.github.io/400-Project-METU/tr.html#lanczos)** · [4–8 kübitlik hesabı](notebooks/variable-width.tr.ipynb) hızlı Fourier dönüşümü ve Lanczos yöntemiyle klasik bilgisayarda 16 mantıksal kübite genişlettim. Kübit sayısıyla birlikte operatör de değişiyor.
+- **[Tersinirlik](https://tihulu.github.io/400-Project-METU/tr.html#purity)** · Dört kübitin ikisine bakınca saflığın ½’ye düştüğünü görebiliyorum. Dördünün evrimini birlikte tersine çevirince başlangıç durumunu geri alıyorum.
+- **[Ufka ulaşan dalga](https://tihulu.github.io/400-Project-METU/tr.html#waves)** · Ayrı bir klasik skaler dalga hesabında gelen akının ne kadarının ufka ulaştığını inceledim. $M\omega=0{,}30$ için $\ell=0$ modunda %99,36 olan oran $\ell=2$ modunda %0,15’e düşüyor. Bu hesap saçılmayı gösteriyor. Geçiş olasılıklarını bir sonraki hesapta kullanıyorum.
+- **[Hawking spektrumu](https://tihulu.github.io/400-Project-METU/tr.html#hawking)** · Kütlesiz bir skaler alan için yarı klasik doluluk bağıntısını girdi olarak alıp geçiş olasılıklarıyla birleştirdim. Izgaramda parçacık sayısı spektrumunun tepesi $M\omega=0{,}08$’de, enerjininki 0,12’de. Bu [sınırlı hesapta](further/hawking.py) üç açısal mod ve sonlu bir frekans aralığı kullandım. VQE’den parçacık üretimi türetmedim.
 
 ## Sonuçları yeniden üret
 
@@ -117,7 +134,7 @@ python further/optimizers.py --check
 python web/source/verify.py
 ```
 
-Çıktıyı [39 yarıçap için referans değerlerle](reproduction/reference/radius.csv) ve [iki gürültüsüz denemeyle](reproduction/reference/comparison-tr.svg) karşılaştırabilirsin. [Dört yeni tabloyu üretmek](further/README.tr.md#dört-hesabı-yeniden-çalıştırma) ve [siteyi derlemek](web/README.md) için komutları ilgili klasörlere koydum. [IBM Quantum örneğinde](notebooks/README.tr.md#ibm) `SEND_TO_QPU = False` bıraktım. Gerçek işlemciye iş göndermeden önce kotanı ve ücretleri kontrol et.
+Çıktıyı [39 yarıçap için referans değerlerle](reproduction/reference/radius.csv) ve [iki gürültüsüz denemeyle](reproduction/reference/comparison-tr.svg) karşılaştırabilirsin. [Beş yeni tabloyu üretmek](further/README.tr.md#beş-hesabı-yeniden-çalıştırma) ve [siteyi derlemek](web/README.md) için komutları ilgili klasörlere koydum. [IBM Quantum örneğinde](notebooks/README.tr.md#ibm) `SEND_TO_QPU = False` bıraktım. Gerçek işlemciye iş göndermeden önce kotanı ve ücretleri kontrol et.
 
 <a name="projede-yolunu-bul"></a>
 

@@ -117,3 +117,25 @@ rot = [r for r in study['fits'] if r[:2] == ['sampled', 'Rotosolve']]
 assert len(rot) == 10 and all(r[2] <= np.pi/1600 for r in rot)
 assert sum(abs(r[3] - np.pi/16) <= np.pi/1600 for r in rot) == 8
 print('13 widths, 120 optimizations and 90 scattering results match the reference tables.')
+
+# Compare the single-field spectrum with independent sums of the partial waves.
+spec = np.array(study['thermal'])
+assert spec.shape == (30, 4)
+gamma = {(w, ell): trans for w, ell, trans, refl in study['waves']}
+for (w, n, flux, power), row in zip(spec, read_table('hawking'), strict=True):
+    assert [w, n, flux, power] == [float(row[k]) for k in ('w','occupation','number','power')]
+    modes = sum((2*l+1)*gamma[w, l] for l in range(3))
+    assert_allclose(n, 1/np.expm1(8*np.pi*w), rtol=1e-13, atol=0)
+    assert_allclose([flux,power], [modes*n/(2*np.pi),w*flux], rtol=1e-13, atol=0)
+assert_allclose(spec[np.argmax(spec[:,2:], axis=0),0], [0.08,0.12])
+assert_allclose(np.trapezoid(spec[:,3], x=spec[:,0]), 7.4011311646e-5, rtol=1e-10, atol=0)
+# Local X signs in the same bit order as the four buttons in the paper section.
+modes = {1: np.array([1.,1.])/np.sqrt(2), -1: np.array([1.,-1.])/np.sqrt(2)}
+for a in modes:
+    for b in modes:
+        trial = np.kron(modes[a],modes[b])
+        fourier = np.fft.ifft(np.eye(4), norm='ortho')
+        p_squared = np.diag((np.arange(4)-2)**2*np.pi/8)
+        block = fourier.conj().T @ p_squared @ fourier
+        assert_allclose(trial @ block @ trial, np.pi/16*(3+a+2*b+2*a*b), atol=1e-14)
+print('Paper comparison, thermal spectrum and band integral OK.')

@@ -66,11 +66,25 @@ $$
 
 Ufuk yakınında içeri doğru giden dalganın genliğini bir alıyorum. [Uzak bölgede çözümü](https://arxiv.org/abs/1308.0018) gelen ve yansıyan dalgalarla eşleştirerek $A$ ve $B_{\rm out}$ genliklerini buluyorum. Geçen akının payı $T=1/|A|^2$, yansıyanınki $\mathcal R=|B_{\rm out}/A|^2$. $w=0{,}2$ için açısal momentum engeli yükseldikçe geçen akının payı azalıyor. $\ell=0,1,2$ için sırasıyla 0,909, 0,0344 ve 0,0000230 buldum.
 
-[90 kipin](scattering.csv) tamamı $T\geq\operatorname{sech}^2[(2\ell(\ell+1)+1)/(8w)]$ [alt sınırını](https://arxiv.org/pdf/0806.2209#page=2) sağladı. Akı dengesindeki $|T+\mathcal R-1|$ sapmasının en büyük değeri $2{,}29\times10^{-12}$ oldu. İki sınırı da kaydırdığımda $T$ en fazla $2{,}36\times10^{-12}$ değişti. $w=10^{-5}$ için $T_0/(16w^2)=1{,}000063$ sonucu [düşük frekans limitiyle](https://arxiv.org/pdf/hep-th/9609052#page=2) uyumlu. Bu kontroller klasik saçılma hesabını sınar. Buradan ısıl ışıma veya kara delikte bilgi kaybı sonucu çıkaramam.
+[90 kipin](scattering.csv) tamamı $T\geq\operatorname{sech}^2[(2\ell(\ell+1)+1)/(8w)]$ [alt sınırını](https://arxiv.org/pdf/0806.2209#page=2) sağladı. Akı dengesindeki $|T+\mathcal R-1|$ sapmasının en büyük değeri $2{,}28\times10^{-12}$ oldu. İki sınırı da kaydırdığımda $T$ en fazla $2{,}36\times10^{-12}$ değişti. $w=10^{-5}$ için $T_0/(16w^2)=1{,}000063$ sonucu [düşük frekans limitiyle](https://arxiv.org/pdf/hep-th/9609052#page=2) uyumlu. Bu kontroller klasik saçılma hesabını sınar. Buradan ısıl ışıma veya kara delikte bilgi kaybı sonucu çıkaramam.
 
-## Dört hesabı yeniden çalıştırma
+## 5 · Sonsuza ulaşan parçacıkları saymak
 
-Deponun ana klasöründe [Python 3.12 ortamını](../notebooks/README.tr.md) etkinleştirip aşağıdaki komutları Bash’te çalıştır. Defter, depodaki CSV dosyalarını okur ve seçilen hesapları tekrarlar. Betikler dört tablonun tamamını ayrı bir klasörde yeniden üretir.
+[Makaleyi](sources.tr.md) okurken ışıma hesabı için VQE enerjisinin yanında hangi bilgilere ihtiyacım olduğunu merak ettim. Yukarıdaki klasik geçiş olasılıklarını gri cisim çarpanları $\Gamma_\ell$ olarak kullandım. Bu dalga denkleminde iki yöndeki geçiş olasılıkları aynı. Gerçel, kütlesiz tek bir skaler alan seçtim. Sonsuzdan gelen bir ısıl banyo yok. [Hawking doluluk sayısını](https://doi.org/10.1007/BF02345020) ayrıca **girdi olarak verdim**. $G=c=\hbar=k_B=1$ birimlerinde [manyetik modları toplayınca](https://arxiv.org/pdf/hep-ph/0309054#page=6) sonsuzdaki spektrumun ilk üç açısal moddan gelen kısmını buluyorum.
+
+$$
+F_N(w)=\frac{d^2N}{dt\,d\omega}\simeq
+\frac{\sum_{\ell=0}^2(2\ell+1)\Gamma_\ell(w)}{2\pi(\exp(8\pi w)-1)},
+\quad M\frac{d^2E}{dt\,d\omega}=wF_N(w),\quad w=M\omega.
+$$
+
+[30 noktalı ızgarada](hawking.csv) sayı spektrumu 0,08’de, enerji spektrumu 0,12’de en yüksek değerini alıyor. $wF_N$’nin 0,02 ile 0,60 arasındaki integrali için yamuk kuralıyla $M^2P_{\rm bant}=7{,}4011\times10^{-5}$, Simpson kuralıyla $7{,}4128\times10^{-5}$ buldum. Aradaki fark yalnızca sayısal integrasyonla ilgili. Kütle değişince fiziksel frekans aralığı da değişiyor. Daha yüksek açısal modları ve bant dışını toplama katmadım. Geometriyi sabit tuttum. Bu hesapta dört kübitten bulduğum enerji hiç kullanılmıyor. [Spektrumu incele](https://tihulu.github.io/400-Project-METU/tr.html#hawking) · [Kod ve kontroller](hawking.py)
+
+<a name="dört-hesabı-yeniden-çalıştırma"></a>
+
+## Beş hesabı yeniden çalıştırma
+
+Deponun ana klasöründe [Python 3.12 ortamını](../notebooks/README.tr.md) etkinleştirip aşağıdaki komutları Bash’te çalıştır. Defter, depodaki CSV dosyalarını okur ve seçilen hesapları tekrarlar. Betikler beş tablonun tamamını ayrı bir klasörde yeniden üretir.
 
 ```bash
 python -m pip install -r notebooks/requirements.txt
@@ -81,7 +95,8 @@ python further/optimizers.py --check
 python further/optimizers.py --out results/optimizers.csv
 python further/lanczos.py --max-q 16 --out results/lanczos.csv
 python further/scattering.py --out results/scattering.csv
+python further/hawking.py --input results/scattering.csv --out results/hawking.csv
 python -m jupyterlab notebooks/radius-study.tr.ipynb
 ```
 
-`--check` seçeneği, kayıtlı optimizasyon sonuçlarındaki açıları, olasılıkları, sayımları ve enerjileri Qiskit ve Fourier matrisiyle denetler. Ürettiğin dört tablonun satır sayılarını (216, 121, 13, 90), enerjilerini ve artıklarını buradaki dosyalarla karşılaştırabilirsin. Son basamaklar ve optimizasyonun izlediği yol platforma göre değişebilir.
+`--check` seçeneği, kayıtlı optimizasyon sonuçlarındaki açıları, olasılıkları, sayımları ve enerjileri Qiskit ve Fourier matrisiyle denetler. Ürettiğin beş tablonun satır sayılarını (216, 121, 13, 90, 30), enerjilerini ve artıklarını buradaki dosyalarla karşılaştırabilirsin. Son basamaklar ve optimizasyonun izlediği yol platforma göre değişebilir.

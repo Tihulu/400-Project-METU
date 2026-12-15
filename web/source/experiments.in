@@ -1,12 +1,13 @@
 <section class="band" id="further"><div class="wrap">
 <div class="eyebrow">«Further work|Yeni deneyler»</div>
 <h2>«What I changed after the poster|Posterden sonra neyi değiştirdim?»</h2>
-<p class="intro">«First I made the optimizers solve the same problem. Then I went back to the question on slide 3. What would it take to see a quantum state return, or to measure how much of a wave reaches the horizon?|Önce bütün algoritmalara aynı problemi verdim. Sonra 3. slayttaki soruya döndüm. Bir kuantum durumunun başa dönüp dönmediğini görmek ya da bir dalganın ne kadarının ufka ulaştığını ölçmek için nasıl bir hesap gerekir?»</p>
+<p class="intro">«First I made the optimizers solve the same problem. Then I went back to the question on slide 3. What would it take to see a quantum state return, or to predict which frequencies reach a distant observer?|Önce bütün algoritmalara aynı problemi verdim. Sonra 3. slayttaki soruya döndüm. Bir kuantum durumunun başa dönüp dönmediğini görmek ya da uzak bir gözlemciye hangi frekansların ulaştığını hesaplamak için nasıl bir hesap gerekir?»</p>
 <div id="labswitch" role="group" aria-label="«Experiment|Deney»">
 <button data-lab="optimizers" aria-pressed="true">«Optimizers|Optimizasyon»</button>
 <button data-lab="lanczos" aria-pressed="false">«Beyond VQE|VQE dışında»</button>
 <button data-lab="purity" aria-pressed="false">«Reversibility|Tersinirlik»</button>
 <button data-lab="waves" aria-pressed="false">«Scattering|Saçılma»</button>
+<button data-lab="hawking" aria-pressed="false">«Hawking spectrum|Hawking spektrumu»</button>
 </div>
 <article id="optimizers" class="labpair">
 <div><h3>«Which optimizer can I trust with 1,024 shots?|1.024 ölçümle hangi yöntem daha iyi çalışıyor?»</h3>
@@ -57,6 +58,21 @@
 <svg class="studyplot" id="wcurve" role="img" aria-label="«Transmission vs frequency|Frekansa göre geçiş»" viewBox="0 0 480 235"></svg>
 <dl id="waveread"></dl>
 <p class="caption">«The origin is the zero-frequency limit. I integrated the wave equation at the other points. I checked the flux balance, the effect of moving the boundaries and the analytic lower bound for all 90 cases.|Başlangıç noktası sıfır frekans limitini gösteriyor. Diğer noktalarda dalga denklemini sayısal olarak çözdüm. 90 durumun tamamında akı dengesini, sınırları kaydırmanın etkisini ve analitik alt sınırı denetledim.»</p></div>
+</article>
+<article id="hawking" class="labpair" hidden>
+<div><h3>«Which frequencies reach infinity?|Sonsuza hangi frekanslar ulaşıyor?»</h3>
+<p>«In my poster I asked for the lowest energy. For radiation I need a different observable. How many quanta of frequency ω reach a distant observer per unit time and frequency? I take one real massless scalar field around a fixed Schwarzschild black hole with no incoming thermal bath.|Posterde en düşük enerjiyi aramıştım. Işımayı incelemek için başka bir nicelik seçtim. Uzak bir gözlemciye birim zamanda, birim frekans aralığında kaç kuanta ulaşıyor? Sabit Schwarzschild geometrisinde gerçel, kütlesiz tek bir skaler alan alıyorum. Sonsuzdan gelen bir ısıl banyo yok.»</p>
+<p>«From the scattering calculation I get the probability Γℓ that a mode passes through the curvature barrier. I supply the thermal occupation from Hawking’s result. At infinity, in natural units, w = Mω and|Saçılma hesabından bir modun eğrilik engelini geçme olasılığını (Γℓ) buldum. Isıl doluluk sayısını Hawking’in sonucundan alıyorum. Doğal birimlerde w = Mω olmak üzere sonsuzdaki sayı spektrumu»</p>
+<div class="eq">[[tex:F_N=\frac{d^2N}{dt\,d\omega}\simeq\frac{\sum_{\ell=0}^2(2\ell+1)\Gamma_\ell}{2\pi(e^{8\pi w}-1)}]]</div>
+<p>«A quantum carries energy ω. Weight the count by that energy and the peak shifts to the right. The four-qubit energy never enters this calculation.|Her kuanta ω kadar enerji taşıyor. Sayıları bu enerjiyle ağırlıklandırdığımda tepe sağa kayıyor. Dört kübitten elde ettiğim enerji bu hesaba hiç girmiyor.»</p>
+<p><a href="ROOT_URLfurther/hawking.py">«Python calculation|Python hesabı»</a> · <a href="ROOT_URLfurther/hawking.csv">«30 frequencies|30 frekans»</a> · <a href="https://arxiv.org/pdf/hep-ph/0309054#page=6">«Emission formula|Işıma bağıntısı»</a></p></div>
+<div class="bench"><label for="fluxkind">«Spectrum at infinity|Sonsuzdaki spektrum»</label>
+<select id="fluxkind"><option value="number">«Particle count|Parçacık sayısı» · Fₙ</option><option value="power" selected>«Energy|Enerji» · w Fₙ</option></select>
+<div class="flex spread"><label for="freq">«Frequency|Frekans» · Mω</label><output id="freqv"></output></div>
+<input type="range" min="0.02" max="0.60" value="0.12" step="0.02" id="freq">
+<svg class="studyplot" id="spec" role="img" aria-label="«Spectrum by frequency|Frekansa göre spektrum»" viewBox="0 0 480 235"></svg>
+<dl id="specout" aria-live="polite"></dl>
+<p class="caption">«I summed ℓ = 0, 1, 2 and integrated only over 0.02 ≤ Mω ≤ 0.60 using trapezoids. The marked maximum refers to this grid. The band omits higher modes and frequencies outside the window.|ℓ = 0, 1, 2 modlarını topladım. Yalnızca 0,02 ≤ Mω ≤ 0,60 aralığında yamuk kuralıyla integral aldım. Tepe değeri bu ızgara için geçerli. Daha yüksek açısal modlar ve bant dışındaki frekanslar hesaba girmiyor.»</p></div>
 </article>
 <div class="more"><a href="ROOT_URLnotebooks/radius-study.SUFFIXipynb">«Research notebook|Araştırma defteri»</a><a href="ROOT_URLfurther/README.SUFFIXmd">«Methods and data|Yöntemler ve veriler»</a><a href="ROOT_URLfurther/sources.SUFFIXmd">«What the original papers say|Kaynaklara dönüş»</a></div>
 </div></section>

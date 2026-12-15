@@ -1,19 +1,35 @@
-# VQE in Schwarzschild geometry · What happened below r = 1?
+# A four-qubit test of a Schwarzschild-inspired Hamiltonian
 
-**[Türkçe](README.tr.md)** · [Interactive experiment](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/) · [13-slide talk](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/#presentation) · [Executed notebook](notebooks/radius-study.ipynb) · [Run locally](#reproduce-the-results) · [2022 archive](#the-2022-archive)
+**[Türkçe](README.tr.md)** · [Interactive experiment](https://tihulu.github.io/400-Project-METU/) · [Paper vs. code](https://tihulu.github.io/400-Project-METU/#paper) · [17-slide talk](https://tihulu.github.io/400-Project-METU/#presentation) · [Executed notebook](notebooks/radius-study.ipynb) · [Run locally](#reproduce-the-results) · [2022 archive](#the-2022-archive)
 
 **Çağıl Benibol** · Department of Physics, Middle East Technical University · PHYS 400 · 2022  
 Project advisor · Dr. Osman Barış Malcıoğlu
 
-On slide 3 of my [original talk](Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf) I asked whether quantum mechanics is reversible and whether a black hole can destroy information. By slide 15 I had a much more immediate question. **Why were the red points so high below $r=1$?**
+I started my PHYS 400 project with a paper about [simulating Hawking radiation with VQE](https://arxiv.org/abs/2112.15508). On slide 3 of my [talk](Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf) I asked whether a black hole could destroy information. Looking back, the first question I need to answer is simpler. **Whose energy was I plotting?**
 
-I had started with a harmonic oscillator because I knew what the answer should be. Once I could calculate a ground energy, I tried a free particle on a spatial slice of Schwarzschild spacetime. I plotted the lowest eigenvalue of my matrix in blue and the estimate from a variational quantum eigensolver (VQE) in red. These are the two plots I put on the [poster](Project%20poster%20400.pdf). Look at the vertical scales.
+I calculated the lowest kinetic energy allowed by a small model of a free test particle. The black hole enters as a mass parameter $M$ in a scale factor. The four qubits hold the sixteen amplitudes of my trial state. A variational quantum eigensolver (VQE) changes that state to minimize the mean energy. I checked the answer by diagonalizing the matrix. The number on the vertical axis belongs to that encoded system. It gives me neither the black hole’s mass energy nor the energy of an escaping photon.
+
+For example, at $M=5$, $r=1$, the poster model gives **0.134282 in model units**. The ground state has three squared-momentum contributions, $0,\pi/8,0$. The middle one cannot vanish while both neighbors are zero because they share qubits. [Try changing the four signs](https://tihulu.github.io/400-Project-METU/#paper). With three independent registers the minimum drops to zero. This is the part of the result I find most useful for understanding the encoding.
+
+## What I took from the paper
+
+| Dhaulakhandi & Behera (2021) | My 2022 project |
+| --- | --- |
+| [Eqs. 5–12](https://arxiv.org/pdf/2112.15508#page=2) give the model, Fourier grid and Pauli representation. | I built the matrix in NumPy and used the Pauli terms in Qiskit. The two forms differ by a factor of two already in the paper. |
+| The authors compared three trial circuits with SPSA and scanned mass and distance. | I first tested an oscillator with a known ground energy. Then I fixed $M=5$ and compared SLSQP with SPSA on a radius scan. |
+| [Section V](https://arxiv.org/pdf/2112.15508#page=4) uses fitted energies and known mass laws to plot temperature and power. | I stopped at energy versus radius and fitted one curve. I can check the fourth-root shape directly from the operator. |
+
+A quick check explains why I keep the radiation calculation separate. Change $(M,r)$ from $(5,5)$ to $(10,10)$. Both give the **same matrix** and the same minimum, 0.108648, because the scale depends on $M/r$. The Hawking temperature at infinity, $T_H=1/(8\pi M)$ in natural units, halves. I need additional physics to predict a spectrum. [Equations, assumptions and sources](further/sources.md)
+
+## Why did the curves come apart below r = 1?
+
+These are the [poster](Project%20poster%20400.pdf) plots. Blue is the matrix minimum. Red is my variational estimate. Notice the different vertical scales.
 
 | SLSQP · Aer | SPSA · Aer |
 | :---: | :---: |
 | ![SLSQP peaks near 1.84 at radius 0.2](reproduction/reference/archive-slsqp.png) | ![SPSA on a different vertical scale](reproduction/reference/archive-spsa.png) |
 
-[Move the cursor over the original plots](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/#runs) or [repeat the calculation in Jupyter](notebooks/radius-study.ipynb).
+[Move the cursor over the original plots](https://tihulu.github.io/400-Project-METU/#runs) or [repeat the calculation in Jupyter](notebooks/radius-study.ipynb).
 
 <a name="reading-the-2022-plots"></a>
 
@@ -52,7 +68,7 @@ $$
 R=\rho\left(1+\frac{M}{2\rho}\right)^2.
 $$
 
-At $M=5$ the [two branches](https://arxiv.org/pdf/gr-qc/9608050#page=4) meet at $\rho=2.5$, where $R=10$. **Going from 1 down to 0.2 takes $R$ from 12.25 up to 36.45.** On this branch I am moving away from the throat. [Try changing the mass](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/#model).
+At $M=5$ the [two branches](https://arxiv.org/pdf/gr-qc/9608050#page=4) meet at $\rho=2.5$, where $R=10$. **Going from 1 down to 0.2 takes $R$ from 12.25 up to 36.45.** On this branch I am moving away from the throat. [Try changing the mass](https://tihulu.github.io/400-Project-METU/#model).
 
 I had also put a zero of the wavefunction at the horizon in my abstract. [The cited argument](https://arxiv.org/abs/1110.6204) concerns the singularity under specific assumptions. The energy scan follows neither a falling state nor emitted radiation. It gives me no evidence for information loss or a breakdown of quantum mechanics. I wrote up the [corrections alongside the original sources](further/sources.md).
 
@@ -74,11 +90,11 @@ Each copy of $B$ spans **two qubits**. Adjacent pairs overlap. Giving three inde
 
 For a Pauli string $P$, $c_P=2^{-q}\operatorname{Tr}(PK)$. At $q=4$ the [eight nonzero terms](reproduction/reference/pauli.csv) contain only $I$ and $X$. I can check all 16 sign patterns by hand. The minimizing state $\lvert{+}{-}{+}{-}\rangle$ reads `0101` after Hadamards in Qiskit order. This also gives me a way to test a circuit without an optimizer.
 
-[From position and momentum to IBM Quantum](notebooks/bases-to-device.ipynb) · [Seven examples with Python](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/#guide) · [Full derivation](docs/model.md)
+[From position and momentum to IBM Quantum](notebooks/bases-to-device.ipynb) · [Seven examples with Python](https://tihulu.github.io/400-Project-METU/#guide) · [Full derivation](docs/model.md)
 
 ## Further work
 
-I ran [six optimizers](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/#optimizers) with the same ten starts and a limit of 768 energy evaluations per fit. With exact expectations, SLSQP had the smallest median error. With 1,024 fresh shots per evaluation, Rotosolve did best on this circuit. Here I scored the returned angles exactly against $\pi/16$.
+I ran [six optimizers](https://tihulu.github.io/400-Project-METU/#optimizers) with the same ten starts and a limit of 768 energy evaluations per fit. With exact expectations, SLSQP had the smallest median error. With 1,024 fresh shots per evaluation, Rotosolve did best on this circuit. Here I scored the returned angles exactly against $\pi/16$.
 
 | Sampled training | Median energy error | Within 1% |
 | --- | ---: | ---: |
@@ -88,9 +104,10 @@ I ran [six optimizers](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site
 
 With an independent 4,096-shot readout, eight of those ten Rotosolve results were within 1%. [All six methods, seeds and data](further/README.md) include parameter-shift gradients, COBYLA and the extra acceptance test I tried.
 
-- **[Larger registers](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/#lanczos)** · I extended the [4–8 qubit study](notebooks/variable-width.ipynb) to 16 logical qubits with FFTs and Lanczos on a CPU. Each width changes the operator.
-- **[Reversibility](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/#purity)** · After evolving four qubits I can see the purity of two fall to ½ and still recover the full initial state by reversing the evolution.
-- **[At the horizon](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/#waves)** · In a separate classical scalar wave calculation I can ask how much incident flux reaches the horizon. At $M\omega=0.30$ it falls from 99.36% for $\ell=0$ to 0.15% for $\ell=2$. This tests scattering. Hawking emission would require a quantum field calculation.
+- **[Larger registers](https://tihulu.github.io/400-Project-METU/#lanczos)** · I extended the [4–8 qubit study](notebooks/variable-width.ipynb) to 16 logical qubits with FFTs and Lanczos on a CPU. Each width changes the operator.
+- **[Reversibility](https://tihulu.github.io/400-Project-METU/#purity)** · After evolving four qubits I can see the purity of two fall to ½ and still recover the full initial state by reversing the evolution.
+- **[At the horizon](https://tihulu.github.io/400-Project-METU/#waves)** · In a separate classical scalar wave calculation I can ask how much incident flux reaches the horizon. At $M\omega=0.30$ it falls from 99.36% for $\ell=0$ to 0.15% for $\ell=2$. This tests scattering. I use the transmission probabilities in the next calculation.
+- **[Hawking spectrum](https://tihulu.github.io/400-Project-METU/#hawking)** · I supplied the semiclassical occupation law for a massless scalar and folded it with the transmission probabilities. On my grid the particle count peaks at $M\omega=0.08$ and the energy spectrum peaks at 0.12. This [restricted calculation](further/hawking.py) uses three angular modes and a finite band. I did not derive particle creation from VQE.
 
 ## Reproduce the results
 
@@ -117,7 +134,7 @@ python further/optimizers.py --check
 python web/source/verify.py
 ```
 
-Compare the output with [39 reference radii](reproduction/reference/radius.csv) and [the two noiseless fits](reproduction/reference/comparison-en.svg). [Regenerate the four new tables](further/README.md#reproduce-the-four-calculations) or [build the site](web/README.md). The [optional IBM setup](notebooks/README.md#ibm) keeps `SEND_TO_QPU = False` by default. Check your quota and costs before enabling it.
+Compare the output with [39 reference radii](reproduction/reference/radius.csv) and [the two noiseless fits](reproduction/reference/comparison-en.svg). [Regenerate the five new tables](further/README.md#reproduce-the-five-calculations) or [build the site](web/README.md). The [optional IBM setup](notebooks/README.md#ibm) keeps `SEND_TO_QPU = False` by default. Check your quota and costs before enabling it.
 
 <a name="explore-the-project"></a>
 

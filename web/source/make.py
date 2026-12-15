@@ -34,7 +34,7 @@ bits+='''<output id="bitenergy"></output></div><p class="caption" id="bitnote"><
 lessons=lessons.replace('BITLAB',bits)+'''<div class="flex spread guidepager"><button id="back" class="btn">«Back|Geri»</button><small id="pos"></small><button id="forward" class="btn primary">«Next step|Sonraki adım»</button></div>'''
 resources=''
 for i,(file,title,description) in enumerate([
-('radius-study','«Why the curve rises|Eğri neden yükseliyor?»','«I revisit the peak on slide 14, compare six optimization methods and follow a scalar wave toward the horizon.|14. slayttaki tepeyi yeniden inceliyorum. Altı optimizasyon yöntemini karşılaştırıp ufka doğru giden bir skaler dalgayı izliyorum.»'),
+('radius-study','«Why the curve rises|Eğri neden yükseliyor?»','«I revisit the peak on slide 14, compare six optimization methods and calculate the outgoing spectrum of a scalar field.|14. slayttaki tepeyi yeniden inceliyorum. Altı optimizasyon yöntemini karşılaştırıp skaler alanın ışıma spektrumunu hesaplıyorum.»'),
 ('bases-to-device','«From bases to a device|Bazlardan kuantum işlemcisine»','«Position and momentum, Pauli traces, VQE and a measured circuit. Includes an optional IBM experiment.|Konum ve momentum, Pauli izleri, VQE ve ölçüm devresi. İsteğe bağlı bir IBM deneyi içerir.»'),
 ('variable-width','«Four to eight qubits|Dört kübitten sekiz kübite»','«Change the register width. Compare spectra, Pauli term counts and entanglement across a cut.|Kübit sayısını değiştir. Spektrumları, Pauli terimlerinin sayılarını ve iki alt sistem arasındaki dolanıklığı karşılaştır.»'),
 ('VQE','«Revisit the poster|Posterdeki deneyi tekrarla»','«Rebuild the four-qubit operator, compare SLSQP with SPSA and reverse the 39-point sweep.|Dört kübitlik operatörü yeniden kur. SLSQP ile SPSA’yı karşılaştır ve 39 noktalı taramayı tersine çevir.»')
@@ -93,11 +93,27 @@ r'[[tex:U=e^{-i\tau K},\quad\mathrm{Tr}(\rho_A^2)=1-\tfrac12\sin^2(\pi\tau/8)]]'
 '«I solved a separate scalar wave equation. At Mω = 0.30 the transmitted flux is about 99.36% for ℓ = 0 and 0.15% for ℓ = 2. To study information loss I would also need a model for the quantum state of radiation during evaporation.|Ayrı bir skaler dalga denklemi çözdüm. Mω = 0,30 iken geçen akı ℓ = 0 için yaklaşık %99,36, ℓ = 2 için %0,15. Bilgi kaybını araştırmak için buharlaşma sırasında ışınımın kuantum durumunu da modellemem gerekir.»',
 r'[[tex:u^{\prime\prime}+(w^2-U_\ell)u=0,\quad\mathcal R+\mathcal T=1]]')
 ])
+deck.insert(5,(
+'«Whose energy?|Neyin enerjisi?»',
+'«M is a parameter. I varied a state of sixteen amplitudes. Two momentum terms can vanish together, but the pair between them still costs π/8. This is how my encoding gives a positive minimum.|M bir parametre. Devrede on altı genlikli bir durumu değiştirdim. İki momentum karesi aynı anda sıfıra inse de aralarındaki çift π/8 katkı veriyor. En düşük enerjinin pozitif çıkmasında kodlamamın payı var.»',
+r'[[tex:(\langle B_{32}\rangle,\langle B_{21}\rangle,\langle B_{10}\rangle)=(0,\pi/8,0)]][[tex:\min\langle K\rangle=\pi/16]]'))
+deck.insert(6,(
+'«What I borrowed from the paper|Makaleden ne aldım?»',
+'«My poster follows Eq. 5. The Pauli terms in Eq. 12 give twice its energy. The authors compared three circuits and used mass laws to plot temperature and power. I compared optimizers at one mass.|Posterim 5. denklemi izliyor. 12. denklemdeki Pauli terimlerinden iki kat enerji çıkıyor. Yazarlar üç devreyi karşılaştırıp kütle bağıntılarıyla sıcaklık ve güç grafikleri çizdiler. Ben tek kütlede optimizasyon yöntemlerini kıyasladım.»',
+r'[[tex:H_5=sK,\quad H_{12}=2sK]]<p>Dhaulakhandi &amp; Behera · arXiv:2112.15508</p>'))
+deck.append((
+'«Two masses, one matrix|İki kütle, bir matris»',
+'«If I double M and r together the register sees the same Hamiltonian. Yet the Hawking temperature at infinity halves. I need a separate physical input to go from the matrix to radiation.|M ve r’yi birlikte iki katına çıkarırsam yazmaçta aynı Hamiltonyen kalıyor. Oysa sonsuzdaki Hawking sıcaklığı yarıya iniyor. Matristen ışımaya geçmek için ayrı bir fiziksel bilgi gerekiyor.»',
+r'[[tex:H(2M,2r)=H(M,r),\quad T_H=\frac{1}{8\pi M}]]'))
+deck.append((
+'«Counting quanta at infinity|Sonsuzdaki kuantaları saymak»',
+'«For one massless scalar I combined the transmission through the barrier with a thermal occupation. On this grid the number spectrum peaks at Mω = 0.08. Weighting by energy shifts the peak to 0.12. I supplied the Hawking law as input.|Kütlesiz tek bir skaler alan için engeli geçme olasılığıyla ısıl doluluk sayısını bir araya getirdim. Bu ızgarada sayı spektrumunun tepesi Mω = 0,08’de. Enerjiyle ağırlıklandırınca tepe 0,12’ye kayıyor. Hawking bağıntısını girdi olarak kullandım.»',
+r'[[tex:\frac{d^2N}{dt\,d\omega}\simeq\frac{\sum_{\ell=0}^2(2\ell+1)\Gamma_\ell}{2\pi(e^{8\pi M\omega}-1)}]]'))
 slides='' 
 for i,(title,story,formula) in enumerate(deck):
  slides+='<article'+(' hidden' if i else ' class="first"')+'><h2>'+title+'</h2><p>'+story+'</p><div class="slideformula">'+formula+'</div></article>'
 s=src.joinpath('page.template').read_text()
-for key,value in dict(SLIDECOUNT=str(len(deck)),EXPERIMENTS=src.joinpath('experiments.in').read_text(),ARCHIVE=src.joinpath('archive.in').read_text(),WIDTHS=widths,TOPICS=topics,LESSONS=lessons,RESOURCES=resources,SETUP=setup(False),IBMSET=setup(True),SLIDES=slides,ROOT_URL=repo+'/blob/main/',REPO_URL=repo).items():s=s.replace(key,value)
+for key,value in dict(PAPER_SECTION=src.joinpath('paper.in').read_text(),SLIDECOUNT=str(len(deck)),EXPERIMENTS=src.joinpath('experiments.in').read_text(),ARCHIVE=src.joinpath('archive.in').read_text(),WIDTHS=widths,TOPICS=topics,LESSONS=lessons,RESOURCES=resources,SETUP=setup(False),IBMSET=setup(True),SLIDES=slides,ROOT_URL=repo+'/blob/main/',REPO_URL=repo).items():s=s.replace(key,value)
 s=re.sub(r'ICON\((\w+)\)',icon,s)
 for i,(slug,lang,suff) in enumerate([('index','en',''),('tr','tr','tr.')]):
  t=re.sub('«([^«»|]*)\\|([^«»]*)»',lambda m:m[i+1],s).replace('LANG',lang).replace('SUFFIX',suff)
@@ -109,6 +125,7 @@ def rows(name):
         return list(csv.DictReader(f))
 
 data = {
+    'thermal': [[float(d[k]) for k in ('w','occupation','number','power')] for d in rows('hawking.csv')],
     'sizes': [[int(d['dimension']),float(d['energy']),float(d['residual']),int(d['matvecs'])]
               for d in rows('lanczos.csv')],
     'fits': [[d['mode'],d['method'],float(d['exact_gap']),float(d['heldout_energy'])]
@@ -116,7 +133,7 @@ data = {
     'waves': [[float(d['w']),int(d['ell']),float(d['T']),float(d['R'])]
               for d in rows('scattering.csv')]
 }
-assert [len(data[k]) for k in ('sizes','fits','waves')]==[13,120,90]
+assert [len(data[k]) for k in ('sizes','fits','waves')]==[13,120,90] and len(data["thermal"])==30
 for ext in ('js','css'):
     files = [src/(name+'.'+ext) for name in ('lab','archive','experiments')]
     values = ('const study='+json.dumps(data,separators=(',',':'))+';\n') if ext=='js' else ''

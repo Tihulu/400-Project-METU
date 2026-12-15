@@ -25,6 +25,29 @@ Here $G=1$. The [script](../hawkingrad.py#L32-L63) uses a four-point grid and $I
 
 Eq. (5) divides each squared momentum by two **inside** the brackets. Eq. (11) drops those divisors. For example, the identity coefficient inside Eq. (12) adds to $9\pi/16$, twice the [coefficient in $K$](../reproduction/reference/pauli.csv). The loop then overwrites the operator at each step. The table gives exact eigenvalues of these three constructions, independent of optimizer performance.
 
+## What I adopted and what I tested
+
+I used the preprint [*Quantum Simulation of Hawking Radiation Using VQE Algorithm on IBM Quantum Computer*](https://arxiv.org/abs/2112.15508) as my starting point. My poster was an attempt to reproduce the energy calculation and check it independently. The fourth-root scaling, the grid and the four-qubit operator all appear in the preprint. What I can add is a test of the actual operators, the effect of the optimizer and the limits of the physical interpretation.
+
+| Question | Dhaulakhandi & Behera | My 2022 experiment |
+| --- | --- | --- |
+| What did the circuit minimize? | Eq. 12, an operator on four qubits built from squared momenta | Those same initial Pauli terms. My loop then carried each previous multiplier forward. |
+| What was varied? | Three trial circuits with SPSA, black-hole mass and distance | With $M=5$ I compared SLSQP and SPSA on a circuit of $R_y$ rotations and CZ gates. I also tried a second circuit in the script. |
+| What was on the horizontal axis? | Distance labeled in units of $GM$ in [Fig. 4b](https://arxiv.org/pdf/2112.15508#page=6) | The numerical value `r`. At $M=5$ and $G=1$, `r=1` corresponds to a ratio 0.2 if both parameters have compatible units. |
+| What came out? | Energy estimates, then fitted curves and temperature and power plots using known mass dependences | A matrix minimum, a variational estimate and a fit to one scan. The oscillator gave me a known spectrum to check first. |
+
+**Which system carries the energy?** The paper calls the operator a black-hole Hamiltonian. I can give the code a narrower interpretation. The four qubits represent one vector of 16 amplitudes. The terms resemble the kinetic energy of a test particle in units with particle mass one. $M$ is an external source parameter. The circuit has no variables for the gravitational field, no photon number and no energy transfer from the source. It is the ground energy of this encoded kinetic operator that I can compute. Higher trial energies tell me about the prepared state, the operator normalization and the quality of the estimate.
+
+### A check on the temperature argument
+
+In [Section V and Figs. 3–5](https://arxiv.org/pdf/2112.15508#page=5), the authors infer a mass from an energy fit and use the known dependence of temperature and power on mass. For a fit at fixed $r$, $E=a(b+cM)^{1/4}$ gives $M=((E/a)^4-b)/c$ when $ac\ne0$. In particular the offset $b$ matters. The exact four-qubit reference needs no fit. Inverting it and specifying the temperature at infinity in natural units gives
+
+$$
+M=2r\left[\left(\frac{32E_5}{\pi}\right)^4-1\right],\qquad T_H=\frac{1}{8\pi M}.
+$$
+
+The first equation recovers the parameter I put into the matrix, given $r$ and the normalization. The second requires [Hawking’s result](https://doi.org/10.1007/BF02345020). For $(M,r)=(5,5)$ and $(10,10)$ the entire matrix is identical and $E_5=0.108648$ both times, while $T_H$ halves. At fixed $M$, $T_H$ at infinity stays fixed as I move the radius slider. A local thermometer would require a specification of the observer and field state. The [interactive comparison](https://tihulu.github.io/400-Project-METU/#paper) lets me change one or both inputs. In a [separate spectrum calculation](https://tihulu.github.io/400-Project-METU/#hawking) I supply the thermal distribution explicitly.
+
 ## What the plots can tell me
 
 Slide 14 and the poster's results show **Aer simulations**, SLSQP on the left and SPSA on the right. My discussion on slide 15 highlighted deviations below $r=1$. The curves also separate above it. All eight Pauli terms commute, so I can check the minimum over the 16 combinations of $X$ eigenvalues. This gives $E_0(K)=\pi/16$ and, for the poster Hamiltonian,

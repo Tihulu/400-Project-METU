@@ -66,9 +66,23 @@ $$
 
 I impose unit ingoing amplitude near the horizon and [match the two far-field waves](https://arxiv.org/abs/1308.0018) with incoming amplitude $A$ and reflected amplitude $B_{\rm out}$. The transmitted and reflected flux fractions are $T=1/|A|^2$ and $\mathcal R=|B_{\rm out}/A|^2$. At $w=0.2$, $T$ falls from 0.909 to 0.0344 to 0.0000230 for $\ell=0,1,2$ as the angular barrier grows.
 
-All [90 modes](scattering.csv) satisfy the [analytic lower bound](https://arxiv.org/pdf/0806.2209#page=2) $T\geq\operatorname{sech}^2[(2\ell(\ell+1)+1)/(8w)]$. The largest flux imbalance $|T+\mathcal R-1|$ was $2.29\times10^{-12}$. Moving both boundaries changed $T$ by at most $2.36\times10^{-12}$ in absolute terms. At $w=10^{-5}$, $T_0/(16w^2)=1.000063$, consistent with the [low-frequency limit](https://arxiv.org/pdf/hep-th/9609052#page=2). These tests check classical scattering. They cannot establish thermal emission or black-hole information loss.
+All [90 modes](scattering.csv) satisfy the [analytic lower bound](https://arxiv.org/pdf/0806.2209#page=2) $T\geq\operatorname{sech}^2[(2\ell(\ell+1)+1)/(8w)]$. The largest flux imbalance $|T+\mathcal R-1|$ was $2.28\times10^{-12}$. Moving both boundaries changed $T$ by at most $2.36\times10^{-12}$ in absolute terms. At $w=10^{-5}$, $T_0/(16w^2)=1.000063$, consistent with the [low-frequency limit](https://arxiv.org/pdf/hep-th/9609052#page=2). These tests check classical scattering. They cannot establish thermal emission or black-hole information loss.
 
-## Reproduce the four calculations
+## 5 · Counting particles at infinity
+
+The [preprint](sources.md) prompted me to ask what a radiation calculation would need in addition to the VQE energy. I used the classical transmissions above as greybody factors $\Gamma_\ell$. Reciprocity makes the same probabilities applicable to outward propagation. For one real massless scalar and no incoming thermal bath, I **supply** the [Hawking occupation](https://doi.org/10.1007/BF02345020). In natural units $G=c=\hbar=k_B=1$, [summing the magnetic modes](https://arxiv.org/pdf/hep-ph/0309054#page=6) gives the truncated spectrum at infinity
+
+$$
+F_N(w)=\frac{d^2N}{dt\,d\omega}\simeq
+\frac{\sum_{\ell=0}^2(2\ell+1)\Gamma_\ell(w)}{2\pi(\exp(8\pi w)-1)},
+\quad M\frac{d^2E}{dt\,d\omega}=wF_N(w),\quad w=M\omega.
+$$
+
+On this [30-point grid](hawking.csv) the count spectrum peaks at 0.08 and the energy spectrum at 0.12. I integrate $wF_N$ between 0.02 and 0.60, obtaining $M^2P_{\rm band}=7.4011\times10^{-5}$ with trapezoids and $7.4128\times10^{-5}$ with Simpson's rule. That difference tests quadrature only. The limits move in physical frequency when $M$ changes. Higher modes and the rest of the spectrum are omitted. I keep the background fixed and never use the four-qubit energy here. [Explore the spectrum](https://tihulu.github.io/400-Project-METU/#hawking) · [Source and checks](hawking.py)
+
+<a name="reproduce-the-four-calculations"></a>
+
+## Reproduce the five calculations
 
 From the repository root in an activated [Python 3.12 environment](../notebooks/README.md), run the following in Bash. The notebook reads the bundled CSVs and repeats selected calculations. The scripts below regenerate the complete tables separately.
 
@@ -81,7 +95,8 @@ python further/optimizers.py --check
 python further/optimizers.py --out results/optimizers.csv
 python further/lanczos.py --max-q 16 --out results/lanczos.csv
 python further/scattering.py --out results/scattering.csv
+python further/hawking.py --input results/scattering.csv --out results/hawking.csv
 python -m jupyterlab notebooks/radius-study.ipynb
 ```
 
-`--check` validates the bundled optimizer angles, probabilities, counts and energies against Qiskit and the Fourier matrix. Compare the four output tables with the files here by row count (216, 121, 13, 90), energies and residuals. The last digits and optimizer paths can vary across platforms.
+`--check` validates the bundled optimizer angles, probabilities, counts and energies against Qiskit and the Fourier matrix. Compare the five output tables with the files here by row count (216, 121, 13, 90, 30), energies and residuals. The last digits and optimizer paths can vary across platforms.
