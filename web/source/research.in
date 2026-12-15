@@ -1,23 +1,27 @@
 <!doctype html>
 <html lang="LANG"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>«A quantum particle outside a black hole|Kara deliğin dışında bir kuantum parçacığı» · METU PHYS 400</title>
+<title>VQE Lab · «A quantum particle outside a black hole|Kara deliğin dışında bir kuantum parçacığı» · METU PHYS 400</title>
 <meta name="description" content="«Measure the ground energy in a Schwarzschild shell with four qubits. Explore 3,840 Qiskit Aer fits alongside exact diagonalization.|Schwarzschild geometrisinde bir parçacığın temel durum enerjisini dört kübitle hesapla. 3.840 Qiskit Aer denemesini doğrudan matris çözümüyle karşılaştır.»">
 <link rel="icon" href="../orbit.svg"><link rel="stylesheet" href="../type.css"><link rel="stylesheet" href="../math.css">
-<link rel="stylesheet" href="study.css"><script defer src="tables.js"></script><script defer src="aer.js"></script><script defer src="physics.js"></script><script defer src="charts.js"></script><script defer src="study.js"></script>
+<link rel="stylesheet" href="study.css"><link rel="stylesheet" href="extended.css"><link rel="stylesheet" href="course.css"><script defer src="tables.js"></script><script defer src="aer.js"></script><script defer src="physics.js"></script><script defer src="charts.js"></script><script defer src="study.js"></script>
+<script defer src="extension.js"></script><script defer src="extended.js"></script><script defer src="course.js"></script>
 </head><body>
 <header><div class="wrap bar">
-<a class="brand" href="#top"><img src="../orbit.svg" width="36" height="36" alt=""> <b>METU</b> <span>Physics Graduate Project</span></a>
-<nav><a href="#geometry">«Physics|Fizik»</a><a href="#circuit">«Circuit|Devre»</a><a href="#results">«Results|Sonuçlar»</a><a href="#discussion">«Discussion|Tartışma»</a><a href="#reproduce">«Code|Kod»</a></nav>
+<a class="brand" href="#top"><img src="../orbit.svg" width="36" height="36" alt=""> <b>METU</b> <span>VQE Lab</span></a>
+<nav id="course-nav" aria-label="«Lab steps|Deney adımları»">
+<a id="prevStep" href="#top" aria-label="«Previous step|Önceki adım»">←</a>
+<select id="courseSteps" aria-label="«Go to a step|Bir adıma git»">STEP_OPTIONS</select>
+<a id="nextStep" href="#control" aria-label="«Next step|Sonraki adım»">→</a></nav>
 <div class="tools"><a class="lang" id="lang" href="«tr.html|index.html»" lang="«tr|en»">«Türkçe|English»</a><a class="pdf" href="report.SUFFIXpdf">«Report|Rapor» ↓</a></div>
 </div></header>
 <main id="top">
 <div class="mast"><div class="wrap hero">
 <div class="lead">
-<div class="over">PHYS 400 &nbsp; / &nbsp; «Quantum simulation|Kuantum benzetimi»</div>
+<div class="over">PHYS 400 &nbsp; / &nbsp; «VQE Lab · 19 steps|VQE Lab · 19 adım»</div>
 <h1>«A quantum particle <em>outside a black hole</em>|Kara deliğin dışında <em>bir kuantum parçacığı</em>»</h1>
-<p>«I confine a particle between two spherical walls and move them away from a black hole. If I keep the distance between the walls fixed, how much does the lowest energy change?|Bir parçacığı iki küresel duvar arasına hapsedip duvarları kara delikten uzaklaştırıyorum. Aralarındaki öz uzaklığı sabit tutarsam parçacığın en düşük enerjisi ne kadar değişir?»</p>
-<div class="actions"><a class="primary" href="#geometry">«Start with the physics|Fizikten başla» ↓</a><a href="#results">«Compare theory and VQE|Teori ile VQE’yi karşılaştır» →</a></div>
+<p>«How much energy does an electron have near a black hole? First we have to say who measures it. I start with my poster, put a particle at a radius you choose, and compare the energy of a confined state with VQE. Then I follow Hawking photons to the sky measured by EGRET.|Kara deliğin yakınındaki bir elektronun enerjisi ne kadar? Önce kimin ölçtüğünü söylemek gerekiyor. Posterimden yola çıkıp seçtiğin uzaklığa bir parçacık yerleştiriyorum. Ardından bir kabuğa hapsettiğim parçacığın enerjisini VQE ile hesaplıyor, son bölümde Hawking fotonlarını EGRET verileriyle karşılaştırıyorum.»</p>
+<div class="actions"><a class="primary" href="#control">«Start with the poster|Posterle başla» ↓</a><a href="#particle-lab">«Try an electron or proton|Elektron veya proton seç» →</a></div>
 <small>Çağıl Benibol &nbsp; / &nbsp; «Middle East Technical University|Orta Doğu Teknik Üniversitesi»</small>
 </div>
 <figure class="annulus">
@@ -31,13 +35,52 @@
 <div class="wrap summary">
 <div><small>«Spatial grid|Konum ızgarası»</small><b>16 «sites|nokta» · 4 «qubits|kübit»</b></div>
 <div><small>«Inner radii|İç yarıçap sayısı»</small><b>40</b></div>
-<div><small>«VQE fits · Qiskit Aer|VQE denemeleri · Qiskit Aer»</small><b>«3,840 local simulations|3.840 yerel benzetim»</b></div>
+<div><small>«4-qubit shell · Aer|4 kübitli kabuk · Aer»</small><b>«3,840 local simulations|3.840 yerel benzetim»</b></div>
 <div><small>«Shift from flat space|Düz uzaya göre fark»</small><b id="hero-shift"></b></div>
 </div>
 <noscript><div class="wrap">«For the interactive plots enable JavaScript or open the|Grafikler için JavaScript’i aç veya şuradan devam et» <a href="report.SUFFIXpdf">«illustrated report|grafikli rapor»</a>.</div></noscript>
+<div class="wrap course-map">
+<a href="#particle-lab"><b>02–03</b> «Particle &amp; packet|Parçacık ve dalga paketi»</a>
+<a href="#geometry"><b>04–10</b> «4-qubit VQE|4 kübitli VQE»</a>
+<a href="#resolution"><b>11–12</b> «3–8 qubits · Aer|3–8 kübit · Aer»</a>
+<a href="#hawking"><b>13–15</b> «Hawking &amp; EGRET|Hawking ve EGRET»</a>
+<a href="#synthesis"><b>17–19</b> «Discussion &amp; code|Tartışma ve kod»</a>
+</div>
+<section class="wrap split" id="control">
+<div class="intro"><div class="over">01 &nbsp; / &nbsp; «The poster · 4 qubits|Poster · 4 kübit»</div>
+<h2>«When is one fit enough?|Tek çözüm ne zaman yeterli?»</h2>
+<div class="more"><a href="REPO/blob/main/Project%20poster%20400.pdf">«Original poster|Özgün poster» ↗</a><a href="REPO/blob/main/Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf">«18 slides|18 slayt» ↗</a><a href="REPO/blob/main/hawkingradipytsim.ipynb">«2022 notebook|2022 defteri» ↗</a></div>
+<p>«In 2022 I varied r and kept the mass parameter at M = 5. The three kinetic terms form one fixed matrix. Every radius simply changes its scale. Here r is an external model parameter. In the next step R is an areal radius in metres.|2022’de kütle parametresini M = 5 alıp r’yi değiştirdim. Üç kinetik terim tek bir sabit matris oluşturuyor. Her yarıçap bu matrisin yalnızca ölçeğini değiştiriyor. Buradaki r dışarıdan verdiğim model parametresi. Sonraki adımda R, metre cinsinden alan yarıçapı.»</p>
+<div class="math">[[tex:K=\tfrac12(P_x^2+P_y^2+P_z^2)]]
+[[tex:H_5(r)=s(r)K,\quad s(r)=\tfrac12\left(1+\tfrac5{2r}\right)^{1/4}]]
+[[tex:E_0(r)=s(r)\,\pi/16]]</div>
+<p>«I use Eq. 5 as the reference. On my grid the coefficients in Eq. 12 give twice that matrix. My old loop also multiplied each new scale into the previous one. Move r to separate the two effects.|Referansım 5. denklem. Kullandığım ızgarada 12. denklemin katsayıları bu matrisin iki katını veriyor. Eski döngüm ayrıca her yeni katsayıyı önceki sonuçla çarpıyordu. İki etkiyi ayırmak için r’yi değiştir.»</p>
+<div class="math">[[tex:H_{12}=2sK,\qquad E_{12}=\tfrac{\pi}{8}s]]
+[[tex:E_i^{2022}=\tfrac{\pi}{8}\prod_{j=1}^i s(r_j),\quad r_j=j/10]]</div>
+<p class="minor">«These minima describe the matrices. The dots are independent fits to Eq. 5, in model units.|Bu minimumlar matrislere ait. Noktalar 5. denklem için ayrı ayrı yaptığım çözümleri model birimlerinde gösteriyor.»</p>
+<p>«All terms contain only I and X. Their shared eigenbasis lets me test two angle endpoints per qubit. The minimizing state stays the same at every r. One such sweep uses 9,216 shots for the whole curve. Training Rotosolve independently at 39 radii uses 519,168.|Tüm terimler yalnızca I ve X içeriyor. Ortak özbazları sayesinde kübit başına iki uç açıyı sınayabiliyorum. Enerjiyi en aza indiren durum her r için aynı. Bu yöntemle tüm eğri için 9.216 ölçüm yeterli oldu. Rotosolve’u 39 yarıçapta bağımsız çalıştırmak 519.168 ölçüm gerektirdi.»</p>
+<details><summary>«Show K in the Pauli basis|K’yı Pauli bazında göster»</summary>
+<div class="math">[[tex:\begin{aligned}
+\frac{32}{\pi}K={}&9I+X_3+3X_2+3X_1+2X_0\\
+&+2(X_3 X_2+X_2 X_1+X_1 X_0)
+\end{aligned}]]</div>
+<p>«The sign sweep found the X-basis string 0101 in all 32 repeats with ideal gates. Scaling the same fit makes the points fully correlated. This shortcut depends on the structure of K.|İdeal kapılarla yapılan 32 tekrarın hepsinde işaret taraması X bazında 0101 dizisini buldu. Aynı çözümü ölçekleyince eğrinin tüm noktaları tam bağıntılı oluyor. Bu kısa yol K’nın yapısına özgü.»</p></details>
+</div>
+<div class="proof">
+<h3>«The error behind the line|Çizginin altında kalan hata»</h3>
+<p>«Each dot is the absolute percentage error of one independent Rotosolve fit. The median is 0.78%. At r = 2.8 the error reaches 15.23%.|Her nokta bağımsız bir Rotosolve çözümünün mutlak yüzde hatası. Ortanca %0,78. r = 2,8 noktasında hata %15,23’e çıkıyor.»</p>
+<svg id="control-plot" role="img" aria-label="«Absolute error by radius in the independent control|Kontrol deneyinde yarıçapa göre mutlak hata»"></svg>
+<div class="row"><label for="cr">«Scale parameter|Ölçek parametresi» r</label><output id="cr-val" for="cr"></output></div>
+<input type="range" min="0" max="38" step="1" id="cr" value="25">
+<dl id="ctrl-values" class="lines"></dl>
+<p class="note">«The last two values reconstruct the old operators exactly. The archived VQE runs also contain sampling and optimization errors.|Son iki değer eski operatörlerin kesin minimumlarını veriyor. Arşivdeki VQE sonuçlarında örnekleme ve optimizasyon hataları da var.»</p>
+<a href="../«index.html|tr.html»#runs">«Original plots|Özgün grafikler» ↗</a>　<a href="REPO/blob/main/lab/control.py">control.py ↗</a>　<a href="REPO/blob/main/lab/control.csv">control.csv ↗</a>
+</div></section>
+PARTICLE_PANEL
 <section class="wrap split" id="geometry">
-<div class="intro"><div class="over">01 &nbsp; / &nbsp; «Geometry|Geometri»</div>
+<div class="intro"><div class="over">04 &nbsp; / &nbsp; «Geometry|Geometri»</div>
 <h2>«What do I hold fixed?|Neyi sabit tutuyorum?»</h2>
+<p>«I now replace the point particle with a spinless wave between two reflecting walls. We can reuse the position. The shell uses G = c = ℏ = 1 and its own mass scale. Its ground energy is independent of which particle you inspected above.|Şimdi noktasal parçacığın yerine iki yansıtıcı duvar arasında spinsiz bir dalga koyuyorum. Konumu aktarabilirsin. Kabukta G = c = ℏ = 1 ve ayrı bir kütle ölçeği kullanıyorum. Temel durum enerjisi yukarıda seçtiğin parçacığın türünden bağımsız.»</p>
 <p>«A wider box already lowers the energy in flat space. To isolate the effect of geometry, I use a ruler along a radial line and keep the width L equal to 20 everywhere.|Düz uzayda bile kutuyu genişletmek enerjiyi düşürür. Geometrinin etkisini ayırmak için radyal doğrultuda bir cetvelle ölçülen genişliği her konumda L = 20 tutuyorum.»</p>
 <p>«R is the areal radius. A sphere at R has area 4πR². The proper distance s starts at the inner wall. The calculation stays outside the horizon R = 2M.|R, alanı 4πR² olan kürenin yarıçapı. Öz uzaklık s’yi iç duvardan itibaren ölçüyorum. Hesap boyunca R = 2M ufkunun dışındayım.»</p>
 <div class="note">«In units G = c = ℏ = 1 the source mass M is 5 and the spinless probe mass m is 1. The walls are imposed boundaries. The particle does not change the geometry.|G = c = ℏ = 1 birimlerinde kara deliğin kütlesi M = 5, spinsiz parçacığın kütlesi m = 1. Duvarları sınır koşulu olarak koyuyorum. Parçacığın geometri üzerindeki etkisini ihmal ediyorum.»</div>
@@ -60,7 +103,7 @@
 <p class="minor">«This model describes confinement energy on one spatial slice. Infall, rest energy as seen from infinity and Hawking emission are separate problems.|Bu model bir uzay kesitinde hapsolmuş parçacığın enerjisini veriyor. Serbest düşüş, sonsuzdan tanımlanan durgun parçacık enerjisi ve Hawking ışıması ayrı problemler.»</p>
 </div></section>
 <section class="wrap split" id="circuit">
-<div class="intro"><div class="over">02 &nbsp; / &nbsp; «Encoding|Kodlama»</div>
+<div class="intro"><div class="over">05 &nbsp; / &nbsp; «Encoding|Kodlama»</div>
 <h2>«How does a position become four bits?|Konumu dört bit ile nasıl gösteririm?»</h2>
 <p>«I divide the proper width into 17 intervals. The 16 interior samples form the amplitudes of a four-qubit state. The boundary values stay fixed at zero.|Öz genişliği 17 aralığa ayırıyorum. İçerideki 16 noktadaki dalga fonksiyonu değerleri dört kübitlik durumun genliklerini oluşturuyor. Duvarlardaki değerler hep sıfır.»</p>
 <div class="math">[[tex:h=\frac{L}{N+1},\quad V_j=\frac{M}{2mR_j^3}]]
@@ -103,7 +146,7 @@ print(trial["theta"], trial["energy"])]]</code></pre>
 <a href="REPO/blob/main/lab/measured.py">measured.py ↗</a> · <a href="REPO/blob/main/lab/experiment.py">experiment.py ↗</a></details>
 </div></section>
 <section class="wrap split" id="fit">
-<div class="intro"><div class="over">03 &nbsp; / &nbsp; «Variational fit|Varyasyonel çözüm»</div>
+<div class="intro"><div class="over">06 &nbsp; / &nbsp; «Variational fit|Varyasyonel çözüm»</div>
 <h2>«How do the counts give an energy?|Sayım nasıl enerjiye dönüşüyor?»</h2>
 <p>«The variational quantum eigensolver (VQE) searches for the angle that minimizes the mean energy. I know the kinetic eigenvalues of the flat box, so the only part I need to sample is the spatially varying term V.|Varyasyonel kuantum özdeğer çözücüsü (VQE), ortalama enerjiyi en aza indiren açıyı arıyor. Düz kutunun kinetik özdeğerlerini bildiğim için yalnızca konumla değişen V terimini örneklemem gerekiyor.»</p>
 <div class="math">[[tex:\lambda_k=\frac{2}{mh^2}\sin^2\!\frac{k\pi}{2(N+1)}]]
@@ -151,7 +194,7 @@ print(trial["theta"], trial["energy"])]]</code></pre>
 </div>
 <div class="data-band">
 <section class="wrap" id="results">
-<div class="over">04 &nbsp; / &nbsp; «The radius scan|Yarıçap taraması»</div>
+<div class="over">07 &nbsp; / &nbsp; «The radius scan|Yarıçap taraması»</div>
 <h2>«How close does VQE get?|VQE ne kadar yaklaşıyor?»</h2>
 <p class="wide">«Start at the inner edge of the scan. Switch to the error view to separate curves that look identical. Every orange dot is the median of 32 independently trained circuits at that radius.|Taramaya en içteki noktadan başla. Üst üste binen eğrilerin farkını görmek için hata görünümüne geç. Her turuncu nokta o yarıçapta bağımsız olarak eğitilen 32 devrenin sonuçlarının ortancası.»</p>
 <div class="sheet">
@@ -185,7 +228,7 @@ print(trial["theta"], trial["energy"])]]</code></pre>
 </div>
 </section>
 <section class="wrap" id="counts">
-<div class="over">05 &nbsp; / &nbsp; «Inside one run|Bir denemenin içinde»</div>
+<div class="over">08 &nbsp; / &nbsp; «Inside one run|Bir denemenin içinde»</div>
 <h2>«What did the qubits measure?|Kübitlerle ne ölçtüm?»</h2>
 <p class="wide">«The blue bars show counts from one circuit. The line gives the expectation at that angle. Follow the first three measurements to the fitted angle θ*, then check the independent fourth result. A new browser run leaves the saved scan unchanged.|Mavi sütunlar bir devrenin sayımlarını, çizgi o açıda beklenen sayımı gösteriyor. İlk üç ölçümden θ* açısına nasıl geldiğimi izle, sonra bağımsız dördüncü ölçümü kontrol et. Tarayıcıda yeni bir deneme yaptığında kayıtlı tarama aynı kalır.»</p>
 <div class="sheet">
@@ -217,7 +260,7 @@ print(trial["theta"], trial["energy"])]]</code></pre>
 </section>
 </div>
 <section class="wrap split" id="accuracy">
-<div class="intro"><div class="over">06 &nbsp; / &nbsp; «Interpretation|Yorum»</div>
+<div class="intro"><div class="over">09 &nbsp; / &nbsp; «Interpretation|Yorum»</div>
 <h2>«Three ways to miss the answer|Üç ayrı hata kaynağı»</h2>
 <p>«I separate the grid spacing, the restriction to two modes and the randomness of the readout. A bigger shot budget only tackles the last of these.|Izgara aralığının, iki modla sınırlı kalmanın ve rastgele örneklemenin etkisini ayrı ayrı hesaplıyorum. Ölçüm sayısını artırmak yalnızca sonuncusunu azaltır.»</p>
 <p id="errors-at" class="minor"></p>
@@ -234,7 +277,7 @@ print(trial["theta"], trial["energy"])]]</code></pre>
 <p class="minor">«These standard errors refer to the final readout at the same ideal angle. The separate-Pauli estimate assumes optimal fractional allocation and no grouping. The position estimate uses analytic kinetic energy. Neither includes gate errors or training cost. The two-mode problem also has a fast classical solution.|Bu standart hatalar aynı ideal açıda son okuma için geçerli. Ayrı Pauli ölçümlerinde en iyi kesirli dağılımı varsaydım ve terimleri gruplamadım. Konum ölçümünde kinetik enerjiyi analitik hesapladım. Kapı hataları ve eğitim maliyeti bu karşılaştırmanın dışında. Bu iki modlu problemi klasik bilgisayarda da hızlıca çözebiliyorum.»</p>
 </div></section>
 <section class="wrap" id="discussion">
-<div class="over">07 &nbsp; / &nbsp; «Discussion|Tartışma»</div>
+<div class="over">10 &nbsp; / &nbsp; «Discussion|Tartışma»</div>
 <h2>«What do the measurements resolve?|Ölçümler hangi farkı gösterebiliyor?»</h2>
 <p class="wide">«Two small numbers answer different questions. Moving the walls changes the physics. Changing the angle tells me how much the variational circuit improves on the first standing wave.|İki farklı etkiyi karşılaştırıyorum. Duvarların yerini değiştirdiğimde geometri parçacığın enerjisini değiştiriyor. Devre açısını değiştirince de ilk duran dalgaya göre ne kadar iyileşme elde ettiğimi ölçebiliyorum.»</p>
 <div class="sheet">
@@ -262,32 +305,25 @@ print(trial["theta"], trial["energy"])]]</code></pre>
 <p>«The walls keep the particle confined. This energy belongs to a spatial kinetic operator. To infer an energy at infinity or a Hawking flux I would have to change the physical model.|Duvarlar parçacığı hapsediyor. Hesapladığım enerji uzaysal kinetik enerji operatörüne ait. Sonsuzdaki enerjiyi veya Hawking akısını bulmak için fiziksel modeli değiştirmek gerekir.»</p></div>
 </div></section>
 
-<section class="wrap split" id="control">
-<div class="intro"><div class="over">08 &nbsp; / &nbsp; «Independent check|Bağımsız kontrol»</div>
-<h2>«When is one fit enough?|Tek çözüm ne zaman yeterli?»</h2>
-<p>«Here I switch to a different four-qubit test. The external parameter r multiplies the same kinetic matrix K by a positive number. It does not move the walls of the previous experiment.|Şimdi ayrı bir dört kübitlik kontrol yapıyorum. Dışarıdan verdiğim r parametresi aynı K matrisini pozitif bir katsayıyla çarpıyor. Önceki deneyin duvarları bu hesapta yer almıyor.»</p>
-<div class="math">[[tex:H(r)=s(r)K,\quad s(r)=\tfrac12\left(1+\tfrac5{2r}\right)^{1/4}]]
-[[tex:E_0(r)=s(r)\,\pi/16]]</div>
-<p>«All terms contain only I and X. Their shared eigenbasis lets me test two angle endpoints per qubit. The minimizing state stays the same at every r. One such sweep uses 9,216 shots for the whole curve. Training Rotosolve independently at 39 radii uses 519,168.|Tüm terimler yalnızca I ve X içeriyor. Ortak özbazları sayesinde kübit başına iki uç açıyı sınayabiliyorum. Enerjiyi en aza indiren durum her r için aynı. Bu yöntemle tüm eğri için 9.216 ölçüm yeterli oldu. Rotosolve’u 39 yarıçapta bağımsız çalıştırmak 519.168 ölçüm gerektirdi.»</p>
-<details><summary>«Show K in the Pauli basis|K’yı Pauli bazında göster»</summary>
-<div class="math">[[tex:\begin{aligned}
-\frac{32}{\pi}K={}&9I+X_3+3X_2+3X_1+2X_0\\
-&+2(X_3 X_2+X_2 X_1+X_1 X_0)
-\end{aligned}]]</div>
-<p>«The sign sweep found the X-basis string 0101 in all 32 repeats with ideal gates. Scaling the same fit makes the points fully correlated. This shortcut depends on the structure of K.|İdeal kapılarla yapılan 32 tekrarın hepsinde işaret taraması X bazında 0101 dizisini buldu. Aynı çözümü ölçekleyince eğrinin tüm noktaları tam bağıntılı oluyor. Bu kısa yol K’nın yapısına özgü.»</p></details>
-</div>
-<div class="proof">
-<h3>«The error behind the line|Çizginin altında kalan hata»</h3>
-<p>«Each dot is the absolute percentage error of one independent Rotosolve fit. The median is 0.78%. At r = 2.8 the error reaches 15.23%.|Her nokta bağımsız bir Rotosolve çözümünün mutlak yüzde hatası. Ortanca %0,78. r = 2,8 noktasında hata %15,23’e çıkıyor.»</p>
-<svg id="control-plot" role="img" aria-label="«Absolute error by radius in the independent control|Kontrol deneyinde yarıçapa göre mutlak hata»"></svg>
-<div class="row"><label for="cr">«Scale parameter|Ölçek parametresi» r</label><output id="cr-val" for="cr"></output></div>
-<input type="range" min="0" max="38" step="1" id="cr" value="25">
-<dl id="ctrl-values" class="lines"></dl>
-<a href="REPO/blob/main/lab/control.py">control.py ↗</a>　<a href="REPO/blob/main/lab/control.csv">control.csv ↗</a>
-</div></section>
+EXTENDED_PANELS
+SKY_PANEL
+OBSERVATION_PANEL
+BRIDGE_PANEL
+SYNTHESIS_PANEL
 <section class="wrap" id="reproduce">
-<div class="over">09 &nbsp; / &nbsp; «Reproducibility|Tekrarlanabilirlik»</div>
+<div class="over">19 &nbsp; / &nbsp; «Reproducibility|Tekrarlanabilirlik»</div>
 <h2>«Rebuild the experiment|Deneyi baştan çalıştır»</h2>
+<p>«I keep the original poster, the point-particle calculation, the shell and the photon model in separate notebooks. The plots above read local tables or run a small calculation in your browser. The stored Aer counts come from a simulator.|Posteri, noktasal parçacığı, küresel kabuğu ve foton modelini ayrı defterlerde inceliyorum. Grafikler kayıtlı tablolardan veya tarayıcıdaki hesaptan geliyor. Kayıtlı Aer sayımlarını benzeticide aldım.»</p>
+<div class="course-links">
+<a href="REPO/blob/main/workingcopyofharmonicosc.ipynb">«Oscillator check|Osilatör kontrolü» · 0.500000093 ↗</a>
+<a href="REPO/tree/main/examples/phys400">«Original and corrected scripts|Özgün ve düzeltilmiş betikler» ↗</a>
+<a href="REPO/blob/main/notebooks/observatory.SUFFIXipynb">14 · «Astronomical observations|Gökbilim gözlemleri» ↗</a>
+<a href="REPO/blob/main/notebooks/bases-to-device.SUFFIXipynb">01 · «Position, momentum &amp; Pauli basis|Konum, momentum ve Pauli bazı» ↗</a>
+<a href="REPO/blob/main/notebooks/radius-study.SUFFIXipynb">01 · «Optimizers, Lanczos &amp; scattering|Optimizasyon, Lanczos ve saçılma» ↗</a>
+<a href="REPO/blob/main/notebooks/particle.SUFFIXipynb">02 · «Particle|Parçacık» ↗</a>
+<a href="REPO/blob/main/lab/extended.SUFFIXipynb">11–15 · «Shell, radiation &amp; EGRET|Kabuk, ışınım ve EGRET» ↗</a>
+<a href="REPO/tree/main/lab/data">«Raw counts and spectra|Ham sayımlar ve spektrumlar» ↗</a>
+<a href="REPO/blob/main/lab/README.SUFFIXmd">«Reproduction guide|Yeniden çalıştırma kılavuzu» ↗</a></div>
 <div class="downloads">
 <a href="report.SUFFIXpdf"><strong>«Read the report|Raporu oku» ↓</strong>PDF · «Theory and results|Teori ve sonuçlar»</a>
 <a href="REPO/blob/main/lab/walkthrough.SUFFIXipynb"><strong>«Open the notebook|Defteri aç» ↗</strong>Jupyter · «Executed cells|Çalıştırılmış hücreler»</a>

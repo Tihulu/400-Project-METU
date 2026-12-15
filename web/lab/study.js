@@ -44,16 +44,17 @@
     if(!zoomed) target.searchParams.set('zoom','full');
     if(manual!==null) target.searchParams.set('theta',manual);
     target.hash = hash;
-    return target.href;
+    return (window.labParams?window.labParams(target):target).href;
   }
   function updateLink() {
     $('lang').href = linkTo(language,location.hash);
     const dest=linkTo(url,location.hash);
     // Keep refresh and the address bar in step. Local file URLs can disallow this.
-    if(location.protocol!=='file:' && location.href!==dest) history.replaceState(null,'',dest);
+    if(window.courseReady && location.protocol!=='file:' && location.href!==dest) history.replaceState(null,'',dest);
     set('feedback','');
   }
   window.addEventListener('hashchange',updateLink);
+  window.addEventListener('lablink',updateLink);
   // A cross section in the areal coordinate. The ruler L uses proper distance.
   function shell(row) {
     const {R,outer} = geometry(row.x);
@@ -103,6 +104,7 @@
     current=rows[index];
     const r=current;
     shell(r);
+    window.dispatchEvent(new Event('shellchange'));
     const stat=mode==='energy'?n(r.median,10):mode==='shift'?sci(r.median-r.flat):pct(100*(r.median/r.exact-1),6);
     set('selection',sourceName()+' · '+t('32 saved runs. ','32 kayıtlı deneme. ')+
       [t('Median energy','Ortanca enerji'),t('Median shift','Ortanca enerji farkı'),t('Median signed error','Ortanca işaretli hata')][['energy','shift','error'].indexOf(mode)]+' = '+stat+'. '+
@@ -274,11 +276,14 @@
     $('cr').value=controlIndex;
     $('cr').setAttribute('aria-valuetext',n(r.r));
     set('cr-val',n(r.r));
+    const product=control.slice(0,controlIndex+1).reduce((a,v)=>a*(1+5/(2*v.r))**.25/2,1);
     dl('ctrl-values',[
       [t('Exact · sπ/16','Kesin · sπ/16'),n(r.exact,8)],
       [t('One VQE fit · Rotosolve','Tek VQE denemesi · Rotosolve'),n(r.sampled,8)],
       [t('Absolute relative error','Mutlak bağıl hata'),pct(r.relative_pct,4)],
-      [t('Single fit reused · sign search','Tek çözüm · işaret taraması'),n(r.sign_median,8)]]);
+      [t('Single fit reused · sign search','Tek çözüm · işaret taraması'),n(r.sign_median,8)],
+      [t('Eq. 12 · one radius','Denklem 12 · tek yarıçap'),n(2*r.exact,8)],
+      [t('Old 2022 code · cumulative','Eski 2022 kodu · birikimli'),sci(Math.PI*product/8)]]);
     updateLink();
   }
   for(const id of ['radius','wall']) $(id).oninput=e=>{index=+e.target.value;sweep();};

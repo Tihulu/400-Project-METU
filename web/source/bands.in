@@ -1,0 +1,18 @@
+<div class="journey-box" id="bands">
+<div class="over">«Four datasets · 6 qubits · 24 Aer repeats|Dört veri kümesi · 6 kübit · 24 Aer tekrarı»</div>
+<h3>«Which instrument covers the peak?|Spektrumun tepesini hangi aygıt görebilir?»</h3>
+<p>«Try a mass below, or enter your own above. I compare the emitted photon number peak with the instrument windows before redshift. The measured point is the nearest one in log frequency or energy. A peak in range tells us where to look. Detectability also depends on the flux and the background.|Aşağıdaki örneklerden birini seç ya da yukarıda kütleyi kendin gir. Yayılan fotonların sayı spektrumunun tepesini kırmızıya kaymadan önce aygıtların aralıklarıyla karşılaştırıyorum. Logaritmik frekans veya enerji ekseninde en yakın ölçümü seçiyorum. Tepe nereye bakacağımızı gösteriyor. Sinyali ayırt edebilmek için akı ve arka plan da önemli.»</p>
+<div class="handoff"><button data-band="radio">RAE-2</button><button data-band="spi">INTEGRAL/SPI</button><button data-band="comptel">COMPTEL</button><button data-band="egret">EGRET</button><button data-band="star">10 M☉</button></div>
+<p class="way-value" id="band-status"></p>
+<div class="handoff">
+<label>«Instrument|Aygıt» <select id="lab-instrument"><option value="auto">«Automatic|Otomatik»</option><option value="radio">RAE-2</option><option value="spi">INTEGRAL/SPI</option><option value="comptel">COMPTEL</option><option value="egret">EGRET</option></select></label>
+<label>«Aer shots per setting|Ayar başına Aer ölçümü» <select id="lab-shots"><option>256</option><option>1024</option><option selected>4096</option></select></label>
+</div>
+<p id="band-setup"></p>
+<dl class="lines" id="band-values"></dl>
+<p id="band-comment" class="note"></p>
+<p id="lab-lens"></p>
+<p class="note">«The OGLE limit comes from microlensing for a single-mass population. I use the strict stellar-event interpretation. This test is independent of the photon spectrum. A dash means the model is outside its numerical range.|OGLE sınırı tek kütleli bir topluluk için mikro merceklenmeden geliyor. Olayları yıldızlara bağlayan sıkı yorumu kullandım. Bu sınama foton spektrumundan bağımsız. Çizgi, hesabın sayısal aralığın dışında kaldığını gösteriyor.»</p>
+<p class="note" id="band-transfer"></p>
+<div class="more"><a id="band-open" href="../observatory/«index.html|tr.html»">«All points &amp; error bars|Tüm noktalar ve hata çubukları» ↗</a><a href="REPO/blob/main/notebooks/observatory.SUFFIXipynb">«Notebook|Defter» ↗</a><a href="REPO/tree/main/further/observatory">«Data, units and sources|Veriler, birimler ve kaynaklar» ↗</a></div>
+</div>

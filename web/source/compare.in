@@ -1,0 +1,20 @@
+<div class="journey-box" id="compare-masses">
+<div class="over">«At the same event · MeV|Aynı olayda · MeV»</div>
+<h3>«What changes if I replace the electron with a proton?|Elektron yerine proton koyarsam ne değişir?»</h3>
+<p>«I compare two preparations for each species at the radius above. A stationary observer measures the rest energy of a held particle. A second particle, released from rest at infinity, passes the observer with a larger local energy. Each row uses the same redshift factor.|Yukarıdaki konumda her parçacığı iki şekilde hazırlıyorum. Sabit duran gözlemci, yanında tuttuğu parçacığın durgunluk enerjisini ölçüyor. Sonsuzda durgunken bıraktığım ikinci parçacık ise yanından geçerken daha yüksek bir yerel enerjiye sahip. Tüm satırlarda aynı kırmızıya kayma çarpanı var.»</p>
+<div class="eq">[[tex:R_s=\frac{2GM}{c^2},\quad \alpha=\sqrt{1-\frac{R_s}{R}},]][[tex:H_\infty=\alpha E_{\rm loc}]]</div>
+<p class="way-value" id="same-place" role="status"></p>
+<div id="same-valid">
+<div class="comparison-table" role="region" tabindex="0" aria-label="«Particle energies in MeV|MeV cinsinden parçacık enerjileri»">
+<table><thead><tr><th rowspan="2">«Particle|Parçacık»</th><th colspan="2">«Held at rest|Sabit tutuluyor»</th><th colspan="2">«Released from infinity|Sonsuzdan düşüyor»</th></tr>
+<tr><th>«Local|Yerel» · mc²</th><th>H∞ · αmc²</th><th>«Local|Yerel» · mc²/α</th><th>H∞ · mc²</th></tr></thead>
+<tbody id="mass-rows"></tbody></table></div>
+<p class="note" id="light-test"></p>
+<p class="note">«The rows compare ideal test particles, ignoring charge, spin and decay. The photon has no rest frame. The momentum controls above describe a separate state.|Tabloda yükü, spini ve bozunmayı ihmal ediyorum. Fotonun durgunluk çerçevesi yok. Yukarıdaki momentum ayarları ayrı bir durumu tarif ediyor.»</p>
+</div>
+<div class="handoff">
+<button id="use-wall">«Use the shell position here|Kabuğun konumunu buraya al»</button>
+<button id="set-wall" class="primary">«Set the inner wall|İç duvarı ayarla» →</button>
+<a href="#packet-lab">«Continue to the packet|Dalga paketine geç» ↓</a></div>
+<p class="note" id="position-link"></p>
+</div>

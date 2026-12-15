@@ -1,0 +1,4 @@
+<div class="journey-box">
+<p>«In step 14 I can vary mass continuously. Here I use saved occupations from step 13 at five masses and three redshift cutoffs. Match the population parameters first, then change the number of qubits. The individual circuit in step 14 samples a single mode separately.|14. adımda kütleyi kesintisiz değiştirebiliyorum. Burada 13. adımdaki kayıtlı dolulukları beş kütle ve üç kırmızıya kayma sınırı için kullanıyorum. Önce topluluk ayarlarını eşleştir, sonra kübit sayısını değiştir. 14. adımdaki tek modlu devre ayrı bir örnekleme yapıyor.»</p>
+<div class="handoff"><button id="from-sky">«Use step 14 settings here|14. adımın ayarlarını al»</button><button id="to-sky">«Use these in step 14|Bu ayarları 14. adıma taşı» ↑</button></div>
+<p class="note" id="sky-alignment" role="status"></p></div>

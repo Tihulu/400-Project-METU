@@ -1,0 +1,83 @@
+<section class="wrap exp" id="observation">
+<div class="over">11　/　«A comparison with data|Gözlemle karşılaştırma»</div>
+<h2>«Would this appear in a gamma-ray telescope?|Bir gama ışını teleskobu ne görürdü?»</h2>
+<p class="wide">«EGRET measured diffuse gamma rays. I use the residual left after modelling the Galactic foreground, integrated over each energy band. This includes contributions from many sources. I compare one hypothetical population of primordial black holes with that total.|EGRET yaygın gama ışınlarını ölçtü. Burada Samanyolu’nun katkısı modellendikten sonra kalan ve enerji bandı boyunca toplanan şiddeti kullanıyorum. Bu artığa birçok kaynak katkı yapıyor. Varsayımsal bir ilksel kara delik topluluğunun katkısını bu toplamla karşılaştırıyorum.»</p>
+<div class="math">[[tex:\begin{gathered} k_BT_H=\frac{\hbar c^3}{8\pi GM},\quad w=\frac{GME_{\rm em}}{\hbar c^3}\\Q_\gamma(E_{\rm em})=\frac{\sum_{\ell=1}^{15}(2\ell+1)\Gamma_{\ell,1}(w)}{\pi\hbar}\bar n(w)\end{gathered}]]</div>
+<div class="math">[[tex:\begin{gathered}J(E)=\int_0^{z_{\max}}\frac{Q_\gamma((1+z)E)}{H(z)}\,dz\\ I_i=\frac{c\, f \rho_{\rm DM}}{4\pi M}\int_{E_i}^{E_{i+1}}J(E)\,dE\end{gathered}]]</div>
+<p class="wide">«Only the bosonic occupation carries over. For photons I switch to the spin-one barrier and include both polarizations. M is now a population mass in kg. f is the share of dark matter in these objects. The shell sliders have no effect on the sky.|Önceki deneyden yalnızca bozon doluluğunu taşıyorum. Fotonlar için spin-1 bariyerini ve iki kutuplanmayı kullanıyorum. M artık topluluktaki her kara deliğin kilogram cinsinden kütlesi. f bu cisimlerdeki karanlık madde payı. Kabuk ayarları gökyüzü grafiğini etkilemez.»</p>
+<div class="sheet"><div class="xp-controls">
+<label>M / 10¹² kg<select id="smass"><option>1</option><option>1.5</option><option selected>2</option><option>3</option><option>5</option></select></label>
+<label>z max<select id="sz"><option>1</option><option>3</option><option selected>5</option></select></label>
+<label>EGRET<select id="sobs"><option value="obs">10° &lt; |b| &lt; 80°</option><option value="all">«All sky|Tüm gökyüzü»</option></select></label>
+<label>«Scale|Ölçek»<select id="sscale"><option value="ratio">«Share of EGRET|EGRET payı»</option><option value="intensity">«Intensity|Şiddet»</option></select></label>
+<label>«Band|Bant» · MeV<select id="sband"></select></label>
+<label>«View|Görünüm»<select id="szoom"><option value="all">«All 10 bands|10 bant»</option><option value="near">«Three nearby bands|Yakın üç bant»</option></select></label>
+</div>
+<div class="row"><label for="sf">«Population fraction|Topluluk payı» · f</label><output id="sfval"></output></div><input id="sf" type="range" min="-10" max="-3" step=".05" value="-7">
+<div class="plot-grid"><div><div id="shead" class="xp-head"></div><svg id="ssky" role="img"></svg><div id="ssky-key" class="xp-key"></div>
+<p class="minor" id="slegend"></p>
+<div class="row"><button id="sfit">«Match this band|Bu banda uydur»</button><button id="sreset">«Reset sky|Gökyüzünü sıfırla»</button><button id="scsv" class="link">«10 bands|10 bant» · CSV ↓</button></div><div role="status" id="sstatus" class="minor"></div></div>
+<aside><dl id="sresult" class="numbers"></dl></aside></div>
+<p id="sread"></p><p id="scompare" class="note"></p>
+<a href="#hawking">«Change the register or shot count|Kübit veya ölçüm sayısını değiştir» ↑</a>
+</div>
+<details><summary>«Assumptions, units and selection effects|Varsayımlar, birimler ve seçim etkileri»</summary>
+<p>«All intensities are integrated over the observed band in photons cm⁻² s⁻¹ sr⁻¹. EGRET points are the first ten rows of Strong, Moskalenko &amp; Reimer, Table 2. Errors shown combine the listed statistical and fractional systematic contributions in quadrature. I apply the same fractional values to the alternate sky fit as a sensitivity check. These sky fits overlap.|Şiddetleri gözlenen bant boyunca foton cm⁻² s⁻¹ sr⁻¹ biriminde topladım. EGRET noktaları Strong, Moskalenko ve Reimer’in 2. tablosundaki ilk on satır. İstatistiksel hata ile bağıl sistematik katkının karelerini toplayıp karekök aldım. Duyarlılık kontrolünde aynı bağıl değerleri tüm gökyüzü uyumuna da uyguladım. İki uyum ortak veri kullanıyor.»</p>
+<p>«I keep the mass fixed, use the primary extragalactic photons and assume transparent propagation. The full integral stops at Eₑₘ/kT = 100 and uses geometric optics above w = 2. The circuit comparison covers only 0.02 ≤ w ≤ 0.60. I interpolate the ratio to the Bose law between measured nodes. The plotted Aer value averages 16 spectra. A missing point means zero counts or no numerical support. I omit secondary photons, mass evolution, the Galactic halo and other populations. Matching a band gives a normalization exercise, with no detection significance or abundance limit.|Kütleyi sabit tuttum. Galaksi dışı birincil fotonlar ve saydam yayılım varsaydım. Tam integral Eₑₘ/kT = 100’de kesiliyor, w > 2 için geometrik optik kullanılıyor. Devre 0,02 ≤ w ≤ 0,60 aralığını kapsıyor. İki ölçüm noktası arasında Bose yasasına oranı doğrusal aradeğerliyorum. Aer değeri 16 spektrumun ortalaması. Eksik nokta sıfır sayıma veya sayısal aralığın dışına işaret eder. İkincil fotonları, kütle evrimini, Galaktik haloyu ve diğer toplulukları eklemedim. Tek banttan normalizasyon seçmek bir keşif anlamlılığı ya da bolluk sınırı vermez.»</p>
+</details>
+</section>
+<section class="wrap exp" id="discussion">
+<div class="over">12　/　«Discussion|Tartışma»</div>
+<h2>«How much of the energy comes from the walls?|Enerjinin ne kadarı duvarlardan geliyor?»</h2>
+<p class="wide">«When I moved the box away from the horizon I expected the geometric term to weaken. Yet the ground energy barely moved on the scale of the whole graph. Even in flat space the walls force the wavefunction to vanish at both ends. I therefore repeated the comparison after subtracting the flat box on exactly the same grid.|Kutuyu ufuktan uzaklaştırdıkça geometrik terimin küçülmesini bekliyordum. Grafikte toplam enerji pek az değişti. Düz uzayda bile dalga fonksiyonu iki duvarda sıfıra düşmek zorunda. Bu yüzden her yarıçapta aynı ızgaradaki düz kutunun enerjisini çıkarıp geriye ne kaldığına baktım.»</p>
+<div class="math">[[tex:\begin{gathered}
+h=\frac{L}{N+1},\qquad E^{\rm flat}_N=\frac{2}{mh^2}\sin^2\!\frac{\pi}{2(N+1)}\\
+\Delta E_N(x)=E_N(x)-E^{\rm flat}_N,\qquad x=R_{\rm in}/M
+\end{gathered}]]</div>
+<p class="wide">«The subtraction compares two ground states. It includes the change in the wavefunction as well as the potential. Moving the walls out at fixed proper width reduces M/(2mR³) at each site. The kinetic matrix stays the same, so the variational principle predicts a decreasing minimum.|Bu farkı iki ayrı temel durumdan hesaplıyorum. Potansiyelle birlikte dalga fonksiyonundaki değişim de sonuca giriyor. Öz genişliği sabit tutup duvarları dışarı taşıdığımda her noktada M/(2mR³) azalıyor. Kinetik matris sabit kaldığı için varyasyon ilkesine göre minimum da düşüyor.»</p>
+<div class="sheet">
+<div class="xp-controls">
+<label>«What should I compare?|Neyi karşılaştırayım?»<select id="dview"><option value="relative">«Change from 2.2 M (%)|2,2 M’ye göre değişim (%)»</option><option value="shift">«Energy above flat space|Düz kutuya göre enerji farkı»</option></select></label>
+<label>«Qubits|Kübit»<select id="dq"></select></label>
+<button id="dexample">«8 qubits · four modes|8 kübit · dört mod»</button>
+<a href="#resolution">«Choose optimizer and readout|Yöntemi ve okumayı seç» ↑</a>
+</div>
+<div class="plot-grid"><div>
+<div class="xp-head" id="dhead"></div>
+<svg id="dplot" role="img"></svg><div class="xp-key" id="dplot-key"></div>
+<div class="row"><label for="dx">«Inner wall|İç duvar» · Rᵢₙ/M</label><output id="dxvalue"></output></div><input id="dx" type="range" min="0" max="39" step="1" value="0">
+<p class="minor" id="dmode"></p>
+</div><aside><dl class="numbers" id="dvalues"></dl></aside></div>
+<p id="drange" class="note"></p>
+</div>
+<div class="xp-pair">
+<div><h3>«What sets the precision?|Hassasiyeti ne sınırlıyor?»</h3>
+<p id="dsummary"></p>
+<p id="dspread"></p>
+<p>«All three ideal four-mode fits reach the same projected minimum. Median energy evaluations were 27 for Rotosolve, 31 for SLSQP and 91 for COBYLA. These counts leave out the cost of the sine transform. I can diagonalize the four-mode matrix on a laptop, so this test alone gives no evidence of a quantum speedup.|Dört modda üç ideal yöntem de aynı alt uzay minimumuna ulaştı. Ortanca enerji değerlendirmesi sayısı Rotosolve için 27, SLSQP için 31, COBYLA için 91 oldu. Bu sayılar sinüs dönüşümünün kapı maliyetini içermiyor. Dört modlu matrisi dizüstü bilgisayarda da köşegenleştirebildiğim için bu deneyden kuantum hızlanması sonucu çıkaramıyorum.»</p>
+<a href="#readout">«Inspect the counts|Sayımları incele» ↑</a></div>
+<div><h3>«Why can another energy increase?|Diğer enerji neden artıyor?»</h3>
+<p>«If I hold a particle at rest, its energy as seen from infinity increases with radius as the gravitational redshift weakens. If I release it from rest at infinity, its conserved energy stays fixed. The box calculation instead asks about the lowest allowed spatial wave.|Bir parçacığı sabit tuttuğumda uzaktaki gözlemcinin ona atadığı enerji, kütleçekimsel kırmızıya kayma zayıfladıkça artıyor. Sonsuzda durgun bırakılan parçacığın korunan enerjisi sabit kalıyor. Kutuda ise iki duvar arasına sığan en düşük enerjili uzaysal dalgayı arıyorum.»</p>
+<div class="math">[[tex:E_\infty^{\rm static}=mc^2\sqrt{1-2/x},\qquad E_\infty^{\rm fall}=mc^2]]</div>
+<label>«At the inner wall|İç duvarda»<select id="dparticle"><option value="510998.95069">«Electron|Elektron»</option><option value="938272089.43">Proton</option><option value="105658375.5">«Muon|Müon»</option></select></label>
+<p id="denergy" class="note"></p></div></div>
+<div class="xp-pair">
+<div><h3>«What does a zero count tell me?|Sıfır sayım ne anlatıyor?»</h3>
+<p>«For small w, the register leaves out highly occupied levels. At w = 0.02 the thermal mean is 1.531. Four qubits give 0.913 and eight give 1.526. At w = 0.60 it is rare to see even one quantum. Across sixteen independent runs of 4,096 shots, an eight-qubit register has a 98.17% chance of showing only the vacuum.|Küçük w değerlerinde yazmaç, yüksek doluluklu seviyelerin bir kısmını dışarıda bırakıyor. w = 0,02 için ısıl ortalama 1,531. Dört kübitte 0,913, sekiz kübitte 1,526 buldum. w = 0,60 için tek bir kuantum görmek bile güç. Sekiz kübitte 4.096’şar ölçümlük 16 bağımsız tekrarın tamamında yalnızca vakum görme olasılığı %98,17.»</p>
+<div class="math">[[tex:a=e^{-8\pi w},\quad D=2^{q/2},\qquad P(0,\dots,0)=\left(\frac{1-a}{1-a^D}\right)^{16S}]]</div>
+<p id="drad" class="note"></p><a href="#hawking">«Change frequency and shots|Frekansı ve ölçüm sayısını değiştir» ↑</a></div>
+<div><h3>«Can the next band test the model?|Sonraki bantta da uyum var mı?»</h3>
+<p>«The abundance f scales every band together. Dividing the second band by the first removes f, so I can test the spectral shape even if I force the first bin to agree.|Bolluk parametresi f bütün bantları aynı oranda değiştiriyor. İkinci bandı birinciye böldüğümde f sadeleşiyor. Böylece ilk noktayı tutturduğumda bile spektrumun şeklini sınayabiliyorum.»</p>
+<div class="math">[[tex:\mathcal R=\frac{I^{\rm model}_{50-70}/I^{\rm model}_{30-50}}{I^{\rm EGRET}_{50-70}/I^{\rm EGRET}_{30-50}}]]</div>
+<p id="dsky" class="note"></p>
+<p>«This uses the full primary photon spectrum. Other sources contribute to the EGRET residual. The calculation omits secondary emission, mass evolution and the Galactic halo. A mismatch limits this single-component explanation.|Burada birincil fotonların tam spektrumunu kullandım. EGRET artığına başka kaynaklar da katkıda bulunuyor. İkincil fotonları, kütle evrimini ve Galaktik haloyu hesaba katmadım. Uyuşmazlık, bütün artığı tek bir bileşenle açıklama fikrini sınırlıyor.»</p>
+<a href="#observation">«Change the mass and sky region|Kütleyi ve gökyüzü bölgesini değiştir» ↑</a> · <a href="https://arxiv.org/pdf/astro-ph/0405441#page=4">EGRET · «Table 2|Tablo 2»</a></div></div>
+</section>
+<section class="wrap exp" id="conclusion">
+<div class="over">13　/　«Conclusion|Sonuç»</div>
+<h2>«What did the experiment establish?|Deneyden ne öğrendim?»</h2>
+<p class="wide">«I found the same trend on all six grids. Moving a shell of fixed proper width outward lowers its ground energy toward the flat-box limit. On 256 sites, moving the inner wall from 2.2 M to 10 M reduces the total by 5.28% and the excess over the flat box by 98.23%. The walls account for most of the energy that remains.|Altı ızgaranın hepsinde aynı eğilimi buldum. Öz genişliği sabit kabuğu dışarı taşıdıkça temel enerji düz kutu sınırına yaklaşıyor. 256 noktada iç duvarı 2,2 M’den 10 M’ye götürünce toplam enerji %5,28, düz kutunun üzerindeki enerji farkı ise %98,23 azalıyor. Geriye kalan enerjinin büyük kısmı parçacığın iki duvar arasına hapsedilmesinden geliyor.»</p>
+<p class="wide">«The four-mode circuit resolves the ground state to high accuracy in this model. I would spend the next measurement budget on repeated, independent readouts at the same precision target and compare the compiled circuit with a classical tridiagonal solver.|Dört modlu devre bu modelde temel enerjiyi yüksek doğrulukla yakalıyor. Bir sonraki deneyde aynı hata hedefini koyup bağımsız ölçümleri artırır ve temel kapılara derlenmiş devrenin maliyetini üç köşegenli matrisi çözen klasik yöntemle karşılaştırırdım.»</p>
+<p class="wide">«In the separate field experiment I supplied the Hawking temperature. I tested how well the circuit represents the occupation and how the resulting spectrum compares with the sky. For a mass of 2 × 10¹² kg and z ≤ 5, matching the first high-latitude EGRET band accounts for only 5.24% of the second. These data establish neither a detection nor an abundance bound. Information loss remains open because the calculation has no evaporation history or correlations across emitted modes.|Ayrı alan deneyinde Hawking sıcaklığını girdi olarak verdim. Devrenin doluluğu ne kadar iyi temsil ettiğini ve spektrumun gözlemlerle nasıl karşılaştırılabileceğini sınadım. 2 × 10¹² kg ve z ≤ 5 için ilk EGRET bandına (10° &lt; &#124;b&#124; &lt; 80°) uydurduğum model ikinci bandın yalnızca %5,24’ünü açıklıyor. Buradan bir keşif ya da bolluk sınırı çıkaramıyorum. Buharlaşmanın zaman içindeki gelişimini ve yayılan modlar arasındaki korelasyonları modellemediğim için bilgi kaybı sorusu da açık kalıyor.»</p>
+<a href="#discussion">«Explore the evidence|Bulguları incele» ↑</a>　·　<a href="#reproduce">«Review the code and data|Kodu ve verileri incele» ↓</a>
+</section>

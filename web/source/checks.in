@@ -1,0 +1,55 @@
+<div class="wrap course-checks" id="poster-tests">
+<h3>«What did I change after the poster?|Posterden sonra neyi değiştirdim?»</h3>
+<p>«In the first plot I fixed M at 5. Here I can repeat the scan in either direction and even set M to zero. Each row has its own VQE fit. Only the two rows with a product can remember the previous radii.|İlk grafikte M’yi 5 aldım. Burada taramayı iki yönde de yapabiliyor, hatta M’yi sıfırlayabiliyorum. Her satır için ayrı bir VQE çözümü var. Yalnızca çarpım içeren iki satır önceki yarıçaplardan etkilenebilir.»</p>
+<div class="eq">[[tex:\psi=1+\frac{M}{2r},\qquad s=\frac{\psi^{1/4}}{2}]][[tex:H=aK,\qquad E_0=a\,\frac{\pi}{16}]]</div>
+<div class="handoff">
+<label>M <select id="audit-m"></select></label>
+<label>«Scan|Tarama» <select id="audit-dir"><option value="forward">0.1 → 3.9</option><option value="back">3.9 → 0.1</option></select></label>
+<button id="audit-zero">M = 0</button><button id="audit-original">M = 5</button>
+</div>
+<div class="row"><label for="audit-r">r · «model units|model birimleri»</label><output id="audit-rvalue"></output></div>
+<input id="audit-r" type="range" min="0" max="38" value="9">
+<p class="way-value" id="audit-info"></p>
+<div class="comparison-table" tabindex="0"><table>
+<thead><tr><th>«Target|Hedef»</th><th>a</th><th>«Exact|Kesin»</th><th>«Ideal VQE|İdeal VQE»</th><th>«Sampled VQE|Ölçümlü VQE»</th></tr></thead>
+<tbody id="audit-results"></tbody></table></div>
+<p class="note">«4 qubits · four independent angles · Rotosolve. The last column uses 1,024 samples per call and a separate 1,024-shot readout. “Old 2022 code” reconstructs the operator I passed to the optimizer in 2022. These fits are new local simulations.|4 kübit · dört bağımsız açı · Rotosolve. Son sütunda her enerji hesabı için 1.024 örnek ve son okuma için bağımsız 1.024 ölçüm kullandım. “Eski 2022 kodu” o yıl optimizasyona verdiğim operatörü yeniden kuruyor. Bu çözümleri sonradan yerel benzetimde aldım.»</p>
+<p id="audit-note"></p>
+<details><summary>«Where did the fifth row come from?|Beşinci satır nereden geldi?»</summary>
+<p>«I froze the isotropic radius ρ = r in the spatial metric. Each inverse metric component contributes ψ⁻⁴. I kept the canonical momentum grid and used unit mass. Moving the particle through space requires a choice of observer. This is the reason for step 02.|Uzaysal metrikte izotropik yarıçapı ρ = r değerinde sabitledim. Ters metriğin her köşegen bileşeninden ψ⁻⁴ geliyor. Kanonik momentum ızgarasını korudum ve birim kütle kullandım. Parçacığın hareketine geçerken gözlemciyi seçmem gerekiyor. İkinci adıma bunun için geçiyorum.»</p>
+<div class="eq">[[tex:d\ell^2=\psi^4 d\mathbf{x}^2,\quad H_\Sigma=\psi^{-4}K]][[tex:R=\rho\left(1+\frac{M}{2\rho}\right)^2]]</div>
+<p>«R has a minimum at ρ = M/2 for M &gt; 0. Below that value decreasing ρ increases R on the other exterior branch. The poster scan is not an infalling trajectory.|M &gt; 0 iken R en küçük değerini ρ = M/2’de alıyor. Bunun altında ρ azaldıkça diğer dış dalda R artıyor. Poster taramasından içeri düşen bir parçacığın yörüngesini okuyamam.»</p>
+<a href="REPO/blob/main/further/hamiltonian.SUFFIXmd">«Derivation|Türetim» ↗</a> · <a href="REPO/blob/main/further/radial_targets.csv">3 003 «operators|operatör» ↗</a>
+</details>
+<details><summary>«Which optimizer worked on K? · 4 qubits|K için hangi yöntem işe yaradı? · 4 kübit»</summary>
+<p>«For the original 16-angle circuit I gave each method the same ten starts and up to 768 calls. Compare the median final state energy error with the absolute error of a separate 4,096-shot estimate. This test samples ideal X-basis probabilities.|Özgün 16 açılı devrede her yönteme aynı on başlangıç noktasını ve en fazla 768 çağrı verdim. Son durumun ortanca enerji hatasını 4.096 bağımsız ölçümdeki mutlak hatanın ortancasıyla karşılaştır. Burada ideal X bazı olasılıklarını örnekliyorum.»</p>
+<label>«Training|Eğitim» <select id="op-regime"><option value="sampled">«1,024 samples per call|Çağrı başına 1.024 örnek»</option><option value="ideal">«Exact|Kesin»</option></select></label>
+<div class="comparison-table" tabindex="0"><table><thead><tr><th>«Method|Yöntem»</th><th>«State|Durum» · |ΔE|</th><th>«Readout|Okuma» · |ΔE|</th><th>«State within 1%|Durum hatası ≤ %1»</th></tr></thead><tbody id="op-rows"></tbody></table></div>
+<a href="REPO/blob/main/further/optimizers.csv">120 «fits|çözüm» · CSV ↗</a></details>
+<details><summary>«Two checks on K · Lanczos and reversibility|K üzerinde iki kontrol · Lanczos ve tersinirlik»</summary>
+<p>«Increasing the Fourier grid changes K itself. I used a classical Lanczos solver on the matrix of dimension 2ᑫ. The residual tests the computed eigenpair at that size.|Fourier ızgarası büyüdükçe K da değişiyor. 2ᑫ boyutlu matrisi klasik Lanczos yöntemiyle çözdüm. Artık normu o boyutta bulduğum özçifti sınar.»</p>
+<label>q <select id="lc-q"></select></label><p class="way-value" id="lc-results"></p>
+<p>«Now return to four qubits and evolve |0000⟩ with K. At τ = 4 the left pair looks mixed. Reversing the full unitary returns the original state.|Şimdi dört kübite dönüp |0000⟩ durumunu K ile evrimleştiriyorum. τ = 4 anında soldaki çift karışık görünüyor. Dört kübitin evrimini birlikte tersine çevirdiğimde ilk durumu geri alıyorum.»</p>
+<div class="eq">[[tex:\mathrm{Tr}(\rho_A^2)=1-\tfrac12\sin^2(\pi\tau/8)]]</div>
+<label for="pur-time">τ</label><input id="pur-time" type="range" min="0" max="8" value="4" step=".1"><output id="pur-value"></output>
+<p><a href="REPO/blob/main/notebooks/radius-study.SUFFIXipynb">«Open both experiments|İki deneyi de aç» ↗</a></p>
+</details></div>
+<!-- next -->
+<details id="fixed-test"><summary>«Before moving the walls · convergence and sampled diagonalization|Duvarları hareket ettirmeden önce · yakınsama ve örneklemeli köşegenleştirme»</summary>
+<p>«An earlier test fixed R/M at 2.5 and 6. Here L follows from the walls. Compare two grids as N grows. Then on 16 sites sample positions in a four-qubit Qiskit statevector and diagonalize the sampled subspace classically. The adaptive version adds up to two sites. I show the median absolute error over 64 repeats.|Önceki deneyde duvarları R/M = 2,5 ve 6’da sabitledim. Burada L’yi duvarlar belirliyor. N büyürken iki ızgarayı karşılaştır. Sonra 16 konumda dört kübitli Qiskit durum vektörünü örnekleyip seçilmiş altuzayı klasik olarak köşegenleştiriyorum. Uyarlamalı sürüm en fazla iki konum ekliyor. 64 tekrarın ortanca mutlak hatasını gösteriyorum.»</p>
+<label>N <select id="check-grid"></select></label><p id="grid-values"></p>
+<label>«Shots|Ölçüm» <select id="check-shots"></select></label><p id="sqd-values"></p>
+<a href="REPO/blob/main/further/modern.py">modern.py ↗</a> · <a href="REPO/blob/main/notebooks/hamiltonian-check.SUFFIXipynb">«Grid check|Izgara kontrolü» ↗</a>
+</details>
+<!-- next -->
+<details id="pair-test"><summary>«Generating pairs and fitting the occupation|Çift üretimi ve doluluk hesabı»</summary>
+<p>«I start in vacuum. Truncating the pair generator before evolution and cutting the final thermal distribution give different means. More circuit steps test convergence to the finite generator.|Vakumdan başlıyorum. Çift üretim operatörünü evrimden önce kesmekle son ısıl dağılımı kesmek farklı ortalamalar veriyor. Devre adımlarını artırarak sonlu üretece yakınsamayı sınıyorum.»</p>
+<div class="eq">[[tex:S(u)=\exp[u(a^\dagger b^\dagger-ab)],\qquad \tanh u=e^{-4\pi w}]]</div>
+<div class="handoff"><label>w <select id="pair-w"></select></label><label>«Total qubits|Toplam kübit» <select id="pair-q"><option>4</option><option selected>6</option><option>8</option></select></label><label>«Steps|Adım» <select id="pair-steps"></select></label></div>
+<p id="pair-results" class="way-value"></p>
+<p>«For the same w I separately fit three qubit pairs to eight thermal levels. The table gives median absolute occupation errors over 64 repeats, before and after the independent 8,192-shot readout. The direct angles need no training.|Aynı w için ayrıca üç kübit çiftini sekiz ısıl düzeye uydurdum. Tabloda 64 tekrarda doluluğun ortanca mutlak hatasını, bağımsız 8.192 ölçümden önce ve sonra gösteriyorum. Açıları doğrudan hesaplarsam eğitim gerekmiyor.»</p>
+<div class="eq">[[tex:\theta_j=2\arctan\!\left(e^{-4\pi w\,2^j}\right),\quad j=0,1,2]]</div>
+<label>«Training shots · 6 qubits|Eğitim ölçümleri · 6 kübit» <select id="pair-budget"><option>3456</option><option selected>27648</option></select></label>
+<div class="comparison-table" tabindex="0"><table><thead><tr><th>«Method|Yöntem»</th><th>«State|Durum» · |Δn|</th><th>«Readout|Okuma» · |Δn|</th><th>«Zero reads|Sıfır okuma»</th></tr></thead><tbody id="pair-rows"></tbody></table></div>
+<div class="more"><a href="REPO/blob/main/notebooks/squeezing.SUFFIXipynb">«Pair generation|Çift üretimi» ↗</a><a href="REPO/blob/main/notebooks/thermal-optimizers.SUFFIXipynb">«Thermal fits|Isıl çözümler» ↗</a></div>
+</details>

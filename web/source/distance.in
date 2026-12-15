@@ -1,0 +1,14 @@
+<div class="journey-box" id="detector">
+<div class="over">«One source · observer distance|Tek kaynak · gözlemci uzaklığı»</div>
+<h3>«How many photons cross one square metre?|Bir metrekareden kaç foton geçer?»</h3>
+<p>«I place an ideal detector far from this one black hole. Its distance d is independent of the particle position R in step 02. I spread the photon rate above over a sphere, neglecting absorption, expansion and the detector response.|Bu tek kara delikten uzağa ideal bir algılayıcı yerleştiriyorum. Algılayıcının d uzaklığı 02. adımdaki parçacığın R konumundan bağımsız. Yukarıdaki foton yayımını bir kürenin yüzeyine dağıtıyorum. Soğurmayı, evrenin genişlemesini ve dedektör yanıtını ihmal ediyorum.»</p>
+<div class="eq">[[tex:F_N(d)=\frac{\dot N_\gamma}{4\pi d^2}]][[tex:F_N(2d)=\tfrac14 F_N(d)]]</div>
+<div class="handoff">
+<label>«Distance|Uzaklık» d <input type="number" step="any" min="1e-20" max="1e30" value="1" id="observer-distance" required></label>
+<select id="observer-unit" aria-label="«Distance unit|Uzaklık birimi»"><option value="pc">pc</option><option value="au">«AU|AB»</option><option value="km">km</option></select>
+<button id="double-d">d × 2</button><button id="half-d">d / 2</button>
+</div>
+<p class="way-value" id="detector-value" role="status"></p>
+<p id="detector-note" class="note"></p>
+<p>«Now switch to a population. EGRET reports diffuse intensity per steradian in energy bands. The comparison below integrates a distribution of sources over redshift. Moving this single detector only changes the flux above.|Şimdi çok sayıda kaynağa geçiyorum. EGRET enerji bantlarında steradyan başına yaygın şiddeti veriyor. Aşağıdaki karşılaştırmada kaynakların katkısını kırmızıya kayma boyunca topluyorum. Bu tek algılayıcıyı taşımak yalnızca yukarıdaki akıyı değiştirir.»</p>
+</div>

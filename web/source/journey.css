@@ -1,0 +1,79 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+:root{--gold:var(--apricot);--light:var(--ink);--sans:'DM Sans Variable',system-ui,sans-serif}
+[hidden]{display:none!important}
+#course-nav{display:flex;align-items:center;gap:8px;min-width:0}
+#course-nav a{color:var(--green);font-size:21px;padding:4px 8px}
+#courseSteps{min-width:0;max-width:100%;margin:0;color:var(--ink);background:#10202c}
+.course-map,.course-links{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-block:28px;font-size:15px}
+.course-map a,.course-links a{border-top:1px solid #385260;padding:14px 0 4px;line-height:1.45}
+.course-map b{display:block;color:var(--muted);font-size:12px;letter-spacing:.08em;margin-bottom:6px}
+.course-links{grid-template-columns:repeat(3,minmax(0,1fr))}
+#sky-lab{padding:76px 0;border-block:1px solid var(--line);background:#0b1520}
+#particle-lab,#control{border-top:1px solid var(--line)}
+#particle-lab select,#sky-lab select{margin-left:0;max-width:100%}
+#particle-lab svg,#sky-lab svg{max-width:100%}
+.eq,.pt-math,.katex-display{max-width:100%;overflow-x:auto;overflow-y:hidden}
+.eq{font-size:clamp(14px,1.35vw,17px);color:var(--ink);padding:4px 12px;border-left:2px solid #52847f;margin:18px 0;background:#09131d}
+.eq .katex-display{margin:.65em 0;padding:4px 0}
+.eq .katex-display>.katex{min-width:max-content}
+.more,.handoff{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;font-size:15px;margin-top:22px}
+.journey-box{padding:clamp(14px,2.4vw,28px);border:1px solid #36515e;border-radius:14px;background:#0e1e29;margin-block:32px}
+.journey-box h3,.journey-box h3:not(:first-child){margin-top:14px}
+.journey-box p{max-width:90ch}
+.journey-box p:first-child{margin-top:0}
+.journey-box .way-value{color:var(--green);font-weight:550;overflow-wrap:anywhere;line-height:1.7}
+.journey-box button:disabled{opacity:.55;cursor:default}
+.journey-box button,.handoff a{font-size:14px}
+.comparison-table{overflow:auto;max-width:100%}
+.comparison-table table{border-collapse:collapse;min-width:100%;font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.comparison-table th,.comparison-table td{padding:11px 14px;border-bottom:1px solid var(--line);text-align:right}
+.comparison-table th{color:var(--muted);font-weight:530;font-size:14px}
+.comparison-table th[scope=row],.comparison-table th[rowspan]{text-align:left;position:sticky;left:0;background:#0e1e29;color:var(--ink)}
+.comparison-table th[colspan]{text-align:center;color:var(--gold)}
+.comparison-table th[colspan],.comparison-table thead tr+tr th:nth-child(odd),.comparison-table tbody td:nth-child(even){border-left:1px solid #314858}
+.comparison-table .chosen-species>*{color:var(--green)!important;background:#142d34!important}
+#observer-distance{max-width:100%;width:140px;padding:10px 12px;background:#08121b;border:1px solid #47616b;border-radius:8px;font:inherit;color:var(--ink)}
+#detector .handoff label{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#compare-masses,#detector,#packet-lab,#qsky-panel{scroll-margin-top:12px}
+@media(max-width:850px){
+ .course-map,.course-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 20px}
+ .course-map a,.course-links a{font-size:14px}
+ #sky-lab{padding-block:46px}
+ #courseSteps{padding:7px 8px;font-size:13px;width:210px}
+ #course-nav{gap:0}
+ .bar{gap:10px}
+ .brand span{display:none}
+}
+@media(max-width:620px){
+ .bar{height:auto;flex-wrap:wrap;padding:9px 0;gap:6px}
+ .brand span{display:inline}
+ #course-nav{order:3;flex:0 0 100%;gap:8px}
+ #courseSteps{flex:1}
+ html{scroll-padding-top:112px}
+ .tools{gap:10px}
+ .journey-box{margin-block:20px}
+ .comparison-table td,.comparison-table th{padding:9px 10px;font-size:13px}
+ .journey-box .handoff{gap:8px}
+}
+@media(max-width:375px){.brand span{display:none}}
+@media(max-width:720px){
+ #particle-lab .pt-panel,#packet-lab.qp,section.wrap .sheet{margin-inline:0}
+ #detector .eq .katex-display,#compare-masses .eq .katex-display{font-size:.92em}
+ .journey-box .eq{padding-inline:6px}
+}
+
+.math .katex-display{min-width:0;max-width:100%;padding-block:3px}
+.math .katex-display>.katex{min-width:max-content}
+.course-checks{padding:0 0 52px}
+.course-checks>p{max-width:89ch}
+.course-checks select,.course-checks button,#fixed-test select,#pair-test select{max-width:100%;margin-left:0}
+.course-checks .comparison-table,.exp .comparison-table{margin-block:18px}
+.course-checks .comparison-table td:first-child,.exp .comparison-table td:first-child{text-align:left;color:var(--green)}
+#poster-tests .way-value,#pair-results{color:var(--green)}
+#poster-tests .handoff{margin-bottom:20px}
+@media(min-width:950px){.course-checks{padding-bottom:68px}}
+
+#band-values dd{font-size:clamp(15px,1.3vw,19px);overflow-wrap:anywhere;white-space:normal}
+#band-values>div{flex-wrap:wrap;gap:6px 15px}
+#bands .handoff{gap:9px}
+#bands select{margin:auto}

@@ -1,0 +1,97 @@
+<section class="wrap exp" id="resolution">
+<div class="over">08　/　«Changing the register|Kübit sayısını değiştirmek»</div>
+<h2>«What do the extra qubits buy me?|Yeni kübitler neyi değiştiriyor?»</h2>
+<p class="wide">«I keep both walls in the same place and put more points between them. The register size fixes the resolution. A separate choice sets how many sine waves I allow the trial state to mix. Start at the inner edge of the scan, then switch between two and four modes.|Duvarların yerini koruyup aralarına daha çok nokta koyuyorum. Kübit sayısı ızgara çözünürlüğünü belirliyor. Dalga fonksiyonuna kaç sinüs modu katacağımı ayrıca seçiyorum. Önce iç duvarı ufka yakın tutup iki ve dört modu karşılaştır.»</p>
+<div class="math">[[tex:\begin{gathered}N=2^q,\quad h=\frac{L}{N+1}\\ H_{jj}=\frac{1}{mh^2}+\frac{M}{2mR_j^3}\\H_{j,j+1}=-\frac{1}{2mh^2}\end{gathered}]]</div>
+<div class="sheet">
+<div class="xp-controls">
+<label>«Qubits|Kübit»<select id="xq"></select></label>
+<label>«Optimizer · modes|Optimizer · mod»<select id="xm"></select></label>
+<label>«Plot|Grafik»<select id="xview"><option value="energy">«Ground energy|Temel enerji»</option><option value="error">«Signed error|İşaretli hata»</option><option value="precision">«Variational gap|Varyasyon farkı»</option><option value="grid">«Grid convergence|Izgara yakınsaması»</option></select></label>
+<label>«Readout|Okuma»<select id="xread"><option value="1">«Analytic T + measured V|Analitik T + ölçülen V»</option><option value="2">«Measure T and V|T ve V ölçümü»</option></select></label>
+</div>
+<div class="plot-grid"><div>
+<div id="xhead" class="xp-head"></div><svg id="xsweep" role="img"></svg><div id="xsweep-key" class="xp-key"></div>
+<div class="row"><label for="xx">«Inner wall|İç duvar» · Rᵢₙ/M</label><output id="xxval"></output></div><input id="xx" type="range" min="0" max="39" step="1" value="0">
+<div class="row"><button id="xnear">«Near · 2.2|Yakın · 2,2»</button><button id="xfar">«Far · 10|Uzak · 10»</button><button id="xcsv" class="link">«All 40 radii|40 yarıçap» · CSV ↓</button></div>
+</div><aside><dl class="numbers" id="xresult"></dl><p id="xinterpret" class="minor"></p></aside></div>
+<div class="xp-scroll"><table class="xp-table"><thead><tr><th>«Method|Yöntem»</th><th>«Modes|Mod»</th><th>«Calls per fit|Çağrı / çözüm»</th><th>«State mean|Durum ort.»</th><th>«Gap to grid|Izgara farkı»</th><th>«Readout RMSE|Ölçüm RMS hatası»</th></tr></thead><tbody id="xmethods"></tbody></table></div>
+<p class="minor" id="xmethodnote"></p>
+</div>
+<div class="xp-pair">
+<div><h3>«The circuit before the sine transform|Sinüs dönüşümünden önceki devre»</h3>
+<div class="math">[[tex:c=R_y^{(0)}(\gamma)\, R_y^{(1)}(\beta)\,\mathrm{CX}_{0,1}\,R_y^{(0)}(\alpha)|00\rangle]]</div>
+<p>«All qubits start at zero. I prepare up to four amplitudes on the two low bits, then apply the discrete sine transform on all q qubits. The two-mode control sets α = β = 0. No exact eigenvector enters the fit.|Tüm kübitleri sıfırda başlatıyorum. En düşük iki bit üzerinde en fazla dört genlik hazırlayıp tüm kübitlere ayrık sinüs dönüşümü uyguluyorum. İki modlu kontrolde α = β = 0. Optimizasyona kesin özvektör vermiyorum.»</p>
+<p id="xangle" class="note"></p></div>
+<div><h3>«Which error did I reduce?|Hangi hatayı küçülttüm?»</h3>
+<div class="math">[[tex:E_\theta-E_N=(E_\theta-E_p)+(E_p-E_N)]]</div>
+<p>«I diagonalize the p-mode block to find the best possible result in that subspace. The first gap tests the optimizer. The second tests the chosen modes. I also compare Eₙ with 2,048 sites to check resolution. That finer value is still a numerical approximation.|Seçili p modlu alt uzayın erişebileceği en düşük enerjiyi bloğu köşegenleştirerek buluyorum. İlk fark optimizerı, ikincisi mod seçimini sınar. Çözünürlüğü görmek için aynı kutuyu 2.048 noktada da çözüyorum. Bu değer de sayısal bir yaklaşımdır.»</p>
+<dl class="lines" id="xgaps"></dl></div></div>
+</section>
+<section class="wrap exp" id="readout">
+<div class="over">09　/　«Inside Aer|Aer ölçümleri»</div>
+<h2>«Can I recover this number from the counts?|Sayımlardan aynı enerjiyi bulabilir miyim?»</h2>
+<p class="wide">«The two readouts use the same fitted state and separate circuits. I measure the mode k before the sine transform and the site j afterwards. Select a bin to see its contribution to the potential.|İki okumada aynı durumun ayrı kopyalarını kullanıyorum. Sinüs dönüşümünden önce k modunu, dönüşümden sonra j konumunu ölçüyorum. Bir sütuna dokunarak o konumun potansiyele katkısını görebilirsin.»</p>
+<div class="math">[[tex:\begin{gathered}\lambda_k=\frac{2\sin^2[k\pi/(2N+2)]}{mh^2}\\\widehat E=\sum_k\frac{n_k}{S}\lambda_k+\sum_j\frac{n_j}{S}\frac{M}{2mR_j^3}\\ S=1024\end{gathered}]]</div>
+<div class="sheet">
+<div class="xp-controls"><label>«Repeat|Tekrar»<select id="xrep"></select></label><div id="xhhead" class="xp-head"></div><a href="#resolution">«Choose method|Yöntemi seç» ↑</a></div>
+<div class="plot-grid"><div><svg id="xhist" role="img"></svg><div id="xhist-key" class="xp-key"></div>
+<label for="xsite">«Position index|Konum indisi»</label><input id="xsite" type="range" min="0" max="15" value="7">
+<div id="xbin" class="note"></div></div><aside><dl id="xcounts" class="numbers"></dl></aside></div>
+<p id="xcalculation" class="xp-head"></p><p id="xreadnote"></p>
+<div class="endrow"><button class="link" id="xcountscsv">«Both histograms|İki histogram» · CSV ↓</button><a href="#hawking">«Next, the radiation field|Sırada ışınım alanı» ↓</a></div></div>
+<div class="sheet"><div class="over">«Try a fresh fit|Yeni bir çözüm dene»</div>
+<h3>«How much do the answers move when I repeat the run?|Deneyi tekrarlayınca enerji ne kadar değişiyor?»</h3>
+<p>«I repeat the three-angle sweep using a seeded browser sampler. Each dot is the exact mean of the state after an update. The last measurement gets its own shots. Changing this seed leaves the recorded Qiskit runs untouched.|Üç açıyı tarayıcıda tekrar optimize ediyorum. Her nokta bir açı güncellendikten sonraki durumun tam enerji ortalaması. Son okuma için yeni ölçümler alıyorum. Buradaki rastgele seçim kayıtlı Qiskit sonuçlarını değiştirmiyor.»</p>
+<div class="xp-controls">
+<label>«Shots per evaluation|Çağrı başına ölçüm»<select id="bshots"><option>256</option><option selected>1024</option><option>4096</option><option>16384</option></select></label>
+<label>«Sweeps|Tur»<select id="bround"><option>1</option><option>2</option><option>3</option></select></label>
+<button id="bfresh" class="primary">«New seed|Yeni tohum» ↻</button>
+<button id="bfixed">«Reset seed|Tohumu sıfırla»</button>
+</div><div class="plot-grid"><div><div id="btitle" class="xp-head"></div><svg id="bchart" role="img"></svg><div id="bchart-key" class="xp-key"></div><label for="bindex">«Inspect update|Adımı incele»</label><input id="bindex" type="range" min="0" max="3" value="3"><p id="bdetail" class="minor"></p></div><aside><dl id="bsummary" class="numbers"></dl></aside></div>
+<p class="minor">«The live control always uses four modes, analytic kinetic energy and sampled position. It follows the radius and qubit count above. Its pseudorandom stream is independent of Aer.|Canlı deney her zaman dört mod, analitik kinetik enerji ve örneklenen konum kullanıyor. Yukarıdaki yarıçap ve kübit sayısına bağlı. Rastgele sayı dizisi Aer’den bağımsız.»</p></div>
+<details><summary>«How did I test each optimizer?|Optimizerları nasıl sınadım?»</summary>
+<p>«All start at the first mode. Rotosolve measures three shifted energies for each angle and uses three sweeps for four modes. SLSQP uses both parameter shifts in each gradient. COBYLA builds local linear models. These three fits use exact expectations from a Qiskit statevector in the mode subspace. I check the resulting state in the full position register.|Başlangıç durumu hep ilk mod. Rotosolve her açı için üç enerji kullanıyor, dört modda üç tur atıyor. SLSQP gradyanda iki yönlü parametre kaydırması kullanıyor. COBYLA yerel doğrusal modeller kuruyor. Üç yöntemde de eğitim maliyetini mod alt uzayındaki Qiskit durum vektöründen hesaplayıp sonucu tüm konum yazmacında doğruluyorum.»</p>
+<p>«The Aer-trained row uses one noisy sweep, nine independent batches of 1,024 position shots per fit and analytic kinetic energy. I train eight times. The other rows reuse a deterministic fit for eight fresh readouts. Every row receives another 1,024 shots in each basis. Ideal gates, no hardware noise. These budgets differ, so the table is a cost and accuracy comparison.|Aer ile eğitilen satırda her çözüm için tek turda 9 × 1.024 bağımsız konum ölçümü ve analitik kinetik enerji kullanıyorum. Eğitimi sekiz kez tekrarlıyorum. Diğer satırlarda bir ideal eğitimin ardından sekiz bağımsız son okuma var. Her son okumada iki bazın her birinde 1.024 ölçüm alıyorum. Kapılar ideal. Bütçeler farklı olduğu için hatayı çağrı sayısıyla birlikte okuyorum.»</p></details>
+</section>
+<section class="wrap exp" id="hawking">
+<div class="over">10　/　«Hawking radiation|Hawking ışıması»</div>
+<h2>«How many quanta escape?|Kaç kuanta dışarı ulaşır?»</h2>
+<p class="wide">«I now remove the walls and ask a different question about a quantum field. The energy of the confined particle never enters this calculation. For a massless scalar I supply the semiclassical temperature and compute the transmission through the exterior barrier.|Şimdi duvarları kaldırıp bir kuantum alanına geçiyorum. Kutudaki parçacığın enerjisi bu hesaba girmiyor. Kütlesiz skaler alan için yarı klasik sıcaklığı girdi olarak alıp dışarıdaki potansiyel bariyerinden geçişi hesaplıyorum.»</p>
+<div class="math">[[tex:\begin{gathered}T_H=\frac{1}{8\pi M},\quad w=M\omega\\ \bar n_\infty=\frac{1}{e^{8\pi w}-1}\\P(w)=\frac{w}{2\pi}\sum_{\ell=0}^2(2\ell+1)\,\Gamma_\ell(w)\,\bar n\end{gathered}]]</div>
+<p class="wide">«P is the dimensionless scalar power density M d²E/(dt dω). Each pair shares one binary digit of n. I minimize a sum of projectors with Rotosolve, then sample the outgoing half with Aer. I use the other half to purify the thermal state.|P, boyutsuz skaler güç yoğunluğu M d²E/(dt dω). Her kübit çifti n sayısının bir ikili basamağını paylaşıyor. Projektörlerden kurduğum maliyeti Rotosolve ile en aza indirip dışarı giden yazmacı Aer ile ölçüyorum. Diğer yazmaç ısıl durumu saf bir çift durumuyla temsil ediyor.»</p>
+<div class="math">[[tex:|\Psi_D\rangle=\frac{\sum_{n=0}^{D-1}e^{-4\pi wn}|n,n\rangle}{\sqrt{\sum_{n=0}^{D-1}e^{-8\pi wn}}},\qquad D=2^{q/2}]]</div>
+<details><summary>«Which Hamiltonian prepares this state?|Bu durumu hangi Hamiltonyen hazırlıyor?»</summary>
+<p>«For each bit j, I apply an Rᵧ gate and copy the bit with a CX gate. The target state on each pair fixes a projector. The cost vanishes at the target, but the outgoing register can still contain particles.|Her j basamağına bir Rᵧ kapısı uyguluyor, ardından CX ile o basamağı diğer yazmaca kopyalıyorum. Hedef çift durumu bir projektör belirliyor. Hedefe ulaştığımda maliyet sıfıra düşse bile çıkış yazmacında parçacık ölçebilirim.»</p>
+<div class="math">[[tex:\begin{gathered}t_j=e^{-4\pi w 2^j},\quad |\phi_j\rangle=\frac{|00\rangle+t_j|11\rangle}{\sqrt{1+t_j^2}}\\ H_{\rm pair}=\sum_{j=0}^{q/2-1}(I-|\phi_j\rangle\langle\phi_j|),\qquad \hat N_A=\sum_j 2^j\frac{I-Z_{A_j}}{2}\end{gathered}]]</div>
+<p>«The temperature sets the coefficients. To check Rotosolve, compare each angle below with 2 arctan(tⱼ). I measure N on the outgoing half for the spectrum. The other half is a mathematical copy.|Katsayıları sıcaklık belirliyor. Rotosolve’u denetlemek için aşağıdaki her açıyı 2 arctan(tⱼ) ile karşılaştırabilirsin. Spektrum için çıkış yazmacında N ölçüyorum. Diğer yazmaç matematiksel bir kopya.»</p></details>
+<div class="sheet">
+<div class="xp-controls">
+<label>«Total qubits|Toplam kübit»<select id="hq"><option>4</option><option selected>6</option><option>8</option></select></label>
+<label>«Shots|Ölçüm»<select id="hs"><option>256</option><option>1024</option><option selected>4096</option></select></label>
+<label>«Observable|Gözlenebilir»<select id="hview"><option value="power">«Scalar power|Skaler güç»</option><option value="number">«Mean occupation|Ortalama doluluk»</option></select></label>
+<label>«Partial wave|Kısmi dalga»<select id="hell"><option value="all">ℓ = 0, 1, 2</option><option>0</option><option>1</option><option>2</option></select></label>
+<label>«Readout|Okuma»<select id="hrep"></select></label></div>
+<div class="plot-grid"><div><div class="xp-head" id="hhead"></div>
+<svg id="hspectrum" role="img"></svg><div id="hspectrum-key" class="xp-key"></div>
+<div class="row"><label for="hw">w = Mω</label><output id="hwval"></output></div><input type="range" id="hw" min="0" max="29" value="4">
+<div class="row"><button id="hsoft">w = 0.02</button><button id="hhard">w = 0.60</button><button id="hcsv" class="link">«Spectrum|Spektrum» · CSV ↓</button></div>
+</div><aside><dl id="hvals" class="numbers"></dl></aside></div><p id="hnote"></p>
+<div class="xp-pair"><div><div class="xp-head" id="hcharthead"></div><svg id="hlevels" role="img"></svg><div id="hlevels-key" class="xp-key"></div><div id="hselected" class="minor"></div></div>
+<div><h3>«What does a zero tell us?|Sıfır sayım ne anlatıyor?»</h3><div class="math">[[tex:P(\text{zero})=p_0^S,\qquad p_0=\frac{1-e^{-8\pi w}}{1-e^{-8\pi wD}}]]</div>
+<p id="hzero"></p><p id="hangles" class="note"></p></div></div></div>
+<details><summary>«Independent check of temperature · inverse QFT|Sıcaklığın bağımsız kontrolü · ters QFT»</summary>
+<div class="math">[[tex:f(x)=\Theta(x)e^{-x}x^{4iw},\qquad MT_{\rm fit}=-w/\log(\mathcal R),\qquad MT_H=1/(8\pi)]]</div>
+<p>«I use the near-horizon logarithmic ray map with a decaying window. I extrapolate the ratio of negative to positive Fourier powers from the statevector. This numerical test assumes a Schwarzschild surface gravity and neglects backreaction.|Ufuk yakınındaki logaritmik ışın eşlemesini sönümlü bir pencereyle kullanıyorum. Durum vektöründen negatif ve pozitif Fourier güçleri oranını kestiriyorum. Bu sayısal kontrolde Schwarzschild yüzey çekimini varsayıp geri tepkiyi ihmal ediyorum.»</p>
+<div class="xp-controls"><label>QFT · q<select id="hqft"><option>10</option><option>12</option><option selected>14</option></select></label><label>w<select id="hqw"><option>0.02</option><option>0.08</option><option selected>0.12</option><option>0.30</option><option>0.60</option></select></label></div><p id="hqftdata" class="note"></p>
+</details>
+<details><summary>«Transmission of a wave packet · 11–12 qubits|Dalga paketinin geçişi · 11–12 kübit»</summary>
+<div class="math">[[tex:\left[-\partial_{r_*}^2+(1-2M/R)\left(\frac{\ell(\ell+1)}{R^2}+\frac{2M}{R^3}\right)\right]u=\omega^2u]]</div>
+<p>«I check one split step on a Qiskit circuit. The long propagation uses FFTs with an auxiliary time variable. Compare the outgoing packet weight with a stationary solution averaged over the packet bandwidth.|Bölünmüş evrimin tek adımını Qiskit devresinde sınadım. Uzun evrim yardımcı zaman parametresiyle klasik FFT kullanıyor. Geçen parçanın ağırlığını paketin frekans genişliği üzerinden ortalanmış durağan çözümle karşılaştır.»</p>
+<div class="xp-controls"><label>w<select id="hpw"><option>0.12</option><option>0.30</option></select></label>
+<label>ℓ<select id="hpl"><option>0</option><option>1</option><option>2</option></select></label>
+<label>«Grid and packet|Izgara ve paket»<select id="hpc"><option>base</option><option selected>fine</option><option>grid</option><option>wide</option><option>narrow</option></select></label></div><p id="hpdata" class="note"></p>
+</details>
+<details><summary>«Readout errors · earlier 6-qubit study|Okuma hatası · önceki 6 kübitli deney»</summary><p>«This earlier experiment trains with counts using the ray-derived ratio. The frequency and shots follow the selections above. I compare 24 repetitions with and without a simulated final bit-flip correction.|Bu ayrı deneyde ışın hesabından gelen oranı ve sayımları kullanarak eğitim yapıyorum. Frekans ve ölçüm sayısı yukarıdaki seçimlere bağlı. 24 tekrarın ortalamasını, son okumadaki bit hatasını düzeltmeden önce ve sonra karşılaştırıyorum.»</p>
+<label>«Readout flip probability|Okuma hatası olasılığı»<select id="hnoise"><option value="0">0%</option><option value="0.01" selected>1%</option></select></label><p id="hndata" class="note"></p></details>
+</section>

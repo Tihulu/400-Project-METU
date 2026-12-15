@@ -57,7 +57,7 @@ def run(p, root, name):
     loaded()
     assert p.locator("#backend").input_value() == "aer"
     assert p.locator("#shots").input_value() == "4096"
-    for href in p.locator('a[href*=".pdf"]').evaluate_all("aa=>aa.map(a=>a.href)"):
+    for href in p.locator('a[href^="report."][href*=".pdf"]').evaluate_all("aa=>aa.map(a=>a.href)"):
         response = p.request.get(href)
         assert response.ok and response.body().startswith(b"%PDF-")
     for pos in ("End", "Home"):

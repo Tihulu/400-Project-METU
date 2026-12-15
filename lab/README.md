@@ -7,6 +7,20 @@
 | English | [Explore the experiment](https://tihulu.github.io/400-Project-METU/lab/) | [report.pdf](report.pdf) | [walkthrough.ipynb](walkthrough.ipynb) |
 | Türkçe | [Deneyi incele](https://tihulu.github.io/400-Project-METU/lab/tr.html) | [report.tr.pdf](report.tr.pdf) | [walkthrough.tr.ipynb](walkthrough.tr.ipynb) |
 
+## From the poster to the sky
+
+1. [Poster and five targets](https://tihulu.github.io/400-Project-METU/lab/#poster-tests) — 4 qubits. Set $M=0$ and reverse the scan. With $s=(1+M/(2r))^{1/4}/2$ constant, only the products in my historical loop remember the direction. Each target has its own [saved Rotosolve fits](../further/radial_targets.csv).
+2. [Particle energy](https://tihulu.github.io/400-Project-METU/lab/#particle-lab) — Hold an electron at $R=2R_s$. Its local energy is 511.00 keV and its energy at infinity is 361.33 keV. An electron released from rest at infinity has a local energy of 722.66 keV at the same event. [Compare](https://tihulu.github.io/400-Project-METU/lab/#compare-masses) protons, neutrons and muons there. The [four-qubit packet](https://tihulu.github.io/400-Project-METU/lab/#packet-lab) samples momenta near this position.
+3. [Spherical shell](https://tihulu.github.io/400-Project-METU/lab/#geometry) — Set the inner wall using $R_{\rm in}/M=2R/R_s$. Only the geometry ratio transfers. In the shell I set $G=c=\hbar=m=1$, $M=5$ and proper width $L=20$. Start with four qubits, then inspect the [3–8 qubit scan](https://tihulu.github.io/400-Project-METU/lab/#resolution) and [raw counts](https://tihulu.github.io/400-Project-METU/lab/#readout).
+4. [Hawking modes](https://tihulu.github.io/400-Project-METU/lab/#hawking) — I calculate field occupation independently of the shell ground state. For [one source](https://tihulu.github.io/400-Project-METU/lab/#detector), $F_N=\dot N_\gamma/(4\pi d^2)$. Doubling the distance reduces the flux by a factor of four. I apply a far-field cut $d\ge100R_s$ and neglect absorption, cosmological effects and detector efficiency.
+5. [EGRET](https://tihulu.github.io/400-Project-METU/lab/#sky-lab) — Point-source flux and diffuse intensity have different units. Match the mass, redshift cutoff, abundance, foreground fit and band before comparing the [stored spectra](https://tihulu.github.io/400-Project-METU/lab/#observation). [Export the circuits](https://tihulu.github.io/400-Project-METU/lab/#quantum-bridge) for the packet or thermal mode.
+
+[Compare observations](https://tihulu.github.io/400-Project-METU/lab/#bands) for RAE-2, INTEGRAL/SPI, COMPTEL and EGRET at the same mass. I compare one radio source at the selected distance with a 1 sr background. Gamma rays use a population model. The OGLE limit comes from microlensing. [Sources and units](../further/observatory/README.md) · [Executed notebook](../notebooks/observatory.ipynb)
+
+[Executed extended notebook](extended.ipynb) · [Records](data/) · [Discussion](https://tihulu.github.io/400-Project-METU/lab/#synthesis) · [Conclusion](https://tihulu.github.io/400-Project-METU/lab/#conclusion)
+
+## Four-qubit shell experiment
+
 **What happens to the ground energy if I move a box away from a black hole without making the box wider?** I put a spinless test particle between concentric spherical walls. On a 16-site grid, the energy exceeds that of a flat box of the same proper width by **5.70%** at the nearest location and **0.10%** at the farthest.
 
 [Open the Aer scan at 4,096 shots](https://tihulu.github.io/400-Project-METU/lab/?backend=aer&s=4096#results). Pick the innermost point, switch from **Energy** to **Error**, then scroll down to inspect one run. The two energy curves look almost identical. The error plot shows how much the individual fits vary.
@@ -113,3 +127,127 @@ python -m jupyter lab walkthrough.ipynb
 ## 6. When can I reuse one fit?
 
 In the separate [calibration](control.py), $H(r)=s(r)K$ with $s(r)>0$. Here $r$ simply rescales the same matrix. Independent Rotosolve fits at 39 radii cost 519,168 shots. The median absolute relative error was 0.78%, with a maximum of 15.23%. All terms in $K$ share the X basis, so I could test two angles per qubit and reuse a single fit for the entire curve at 9,216 shots. The rescaled points share the same uncertainty. [control.csv](control.csv) records the independent runs and summarizes 32 paired repeats of the shared fits. In the shell, moving the walls changes the shape of the geometric term, so I refit at every radius.
+
+## Extended experiments
+
+[Shell script](shell_study.py) · [Radiation](radiation.py) · [Tests](test_extended.py) · [Data](data/)
+
+![Six checks](Shell-Hawking.png)
+
+### How many qubits resolve the box?
+
+I impose Dirichlet walls outside the horizon. For a spinless s wave I use the spatial Laplace–Beltrami kinetic operator reduced to proper distance $s$. In units $G=c=\hbar=1$ the masses are $M=5$, $m=1$. The proper width is $L=20$. At $R_{\rm in}/M=2.2$ I find
+
+$$H_\Sigma=-\frac{1}{2m}\partial_s^2+\frac{M}{2m R(s)^3},\qquad \frac{dR}{ds}=\sqrt{1-2M/R}.$$
+
+| Qubits | Sites | Exact grid | Rotosolve, 4 modes | Aer, mean of 8 |
+|---:|---:|---:|---:|---:|
+| 3 | 8 | 0.0129132571 | 0.0129132577 | 0.0129166417 |
+| 4 | 16 | 0.0130030937 | 0.0130030943 | 0.0130025220 |
+| 5 | 32 | 0.0130288772 | 0.0130288778 | 0.0130299702 |
+| 6 | 64 | 0.0130357971 | 0.0130357976 | 0.0130339283 |
+| 7 | 128 | 0.0130375904 | 0.0130375909 | 0.0130398406 |
+| 8 | 256 | 0.0130380469 | 0.0130380474 | 0.0130378255 |
+
+Each final column uses measured position, 1,024 shots at a time, and analytic kinetic energy. The full-register comparison uses another 1,024 shots in the sine-mode basis. The two estimates share the position sample. A readout can fall below the eigenvalue. The variational bound applies to the exact mean. The 2,048-site reference at this location is 0.0130381982. The residual grid difference at 8 qubits is still about 280 times the four-mode variational gap.
+
+### What did the optimizer do?
+
+I initialize the first sine mode, prepare four real amplitudes with three $R_y$ rotations and one CX, and use the full discrete sine transform on $q$ qubits. Extra qubits refine the grid. They do not enlarge this four-mode search. The ideal objective uses an exact Qiskit statevector in the two active mode bits and a classically projected Hamiltonian. I check the fitted state against the full matrix before sampling. The computational cost of a dense sine transform prevents a hardware scaling claim.
+
+Across 240 geometries and widths the median objective counts were 27 for three sweeps of Rotosolve, 31 for parameter-shift SLSQP and 91 for COBYLA. The largest deviation from the four-mode Ritz minimum was below $5\times10^{-17}$. I would choose Rotosolve for predictable cost in this circuit. Those numbers do not predict the best optimizer under device noise.
+
+- 960 deterministic fits include the two-mode control. Eight readouts share each fit.
+- 1,920 additional one-sweep Aer fits use nine independent batches of 1,024 position shots each. I repeat both training and readout.
+- 9,600 pairs of final histograms measure site and mode separately. The shell scan uses 37,355,520 shots including training.
+- In each data/shellQ.csv, x is the inner wall divided by M. Method two is the two-mode ideal control, roto, slsqp and cobyla are ideal four-mode fits, aer uses sampled training. The 40 rows per x contain five methods in that order, then eight repeats per method.
+- In countsQ.npz, sites and modes use [radius, 8 × method_index + repeat, outcome]. Training uses [radius, repeat, probe, site]. Three consecutive probes are centre, plus and minus π/2 for γ, β, α. Bit string i maps to site or mode i+1. The CSV keeps the batch seed base. The code defines each offset.
+- The interactive browser fit has a separate random stream. It never replaces stored Qiskit results.
+
+### What can a telescope test?
+
+For the field, $w=M\omega$ and $\bar n=(e^{8\pi w}-1)^{-1}$. A separate inverse-QFT check estimates a ratio from a near-horizon ray model. In the thermal experiment I supply the semiclassical temperature, optimize a pair projector Hamiltonian with Rotosolve and read one register in Aer. A total of 4, 6 or 8 qubits gives 4, 8 or 16 levels. At $w=0.02$ the finite means are 0.913, 1.385 and 1.526 compared with 1.531 without truncation. At $w=0.60$ all 16 readouts with 4,096 shots give zero for each width. Rare counts and finite levels limit different ends of the spectrum.
+
+I use the scalar barrier for the field exercise. For EGRET I use the spin-one photon barrier with both polarizations. I integrate over redshift and observed energy. Only the occupation is shared. The thermal circuit spans $0.02\le w\le0.60$. I interpolate the ratio of the estimated occupation to the Bose value, using the known thermal shape between nodes. The earlier sky.csv uses a different interpolation and a ray-derived occupation. Compare full-band predictions directly and compare circuit values within each study.
+
+- thermal.csv holds 90 ideal fits with 4,320 Aer readouts at 256, 1,024 and 4,096 shots, 16 repeats per setting. That is 7,741,440 shots. The eight-qubit experiment resolves more of the occupation tail.
+- bands.csv stores 1,350 combinations of mass, redshift, energy bin, width and shots. The 16 spectra reuse the same measured occupation arrays across bins and masses. Treat those predictions as correlated. The 10th and 90th percentiles are descriptive.
+- At $M=2\times10^{12}$ kg, $f=10^{-7}$, $z_{\max}=5$, the primary model gives $3.393\times10^{-7}$ photons cm⁻² s⁻¹ sr⁻¹ in 30–50 MeV. EGRET gives $1.68\times10^{-5}$. Matching the first band by raising f gives only 5.24% of the second. The residual includes other sources. I have not modelled mass evolution, secondary photons or the Galactic halo. I infer no detection, population bound or information loss.
+
+## Discussion
+
+### How much energy comes from confinement?
+
+To understand why the energy stayed above zero as I moved the shell outward, I solved the same box in flat space. I kept its proper width at $L=20$. Even in flat space, a wave that vanishes at both walls has a nonzero minimum kinetic energy. I used the same grid in both calculations.
+
+$$h=\frac{L}{N+1},\qquad E^{\rm flat}_N=\frac{2}{mh^2}\sin^2\!\left(\frac{\pi}{2(N+1)}\right),\qquad
+\Delta E_N=E_N-E^{\rm flat}_N.$$
+
+| 8 qubits, 256 sites | $R_{\rm in}/M=2.2$ | $R_{\rm in}/M=10$ | Decrease |
+|---|---:|---:|---:|
+| Shell ground energy | 0.0130380469 | 0.0123492286 | 5.28% |
+| Flat-box ground energy | 0.0123368519 | 0.0123368519 | 0% |
+| Difference between the two minima | 0.0007011950 | 0.0000123767 | 98.23% |
+
+The percentages have different denominators. I divide by the initial total energy in the first row and by the initial excess over the flat box in the last. The difference between the two minima includes the response of the wavefunction. It need not equal the expectation of the potential in either state.
+
+Moving the inner wall outward increases $R$ at every fixed proper distance from that wall. The term $M/(2mR^3)$ decreases at every site and the kinetic matrix stays fixed. Every trial state therefore has a lower energy, so the minimum must fall as well. The exact ground energy decreased in all 39 successive steps on each of the six grids.
+
+### Can the measurements resolve the improvement in VQE?
+
+At an inner radius of $2.2M$ on eight qubits, four-mode Rotosolve reached a state energy $5.39\times10^{-10}$ above the grid minimum. With two modes the gap was $4.55\times10^{-8}$. That is an 84-fold reduction. At the same radius the 256-site and 2,048-site minima differed by $1.51\times10^{-7}$. I use the finer grid as a numerical reference.
+
+For eight Aer repeats, each combining analytic kinetic energy with 1,024 position measurements, the sample standard deviation was $8.09\times10^{-6}$. Three estimates fell below the grid minimum. The variational bound applies to the exact expectation of the prepared state. A finite sample can fluctuate in either direction. At this measurement budget, the readouts alone cannot resolve the 84-fold improvement seen in the statevector.
+
+All three ideal optimizers reached the four-mode minimum. The median number of energy evaluations was 27 for Rotosolve, 31 for parameter-shift SLSQP and 91 for COBYLA. Rotosolve used the fewest calls by this measure. The four-mode matrix is inexpensive to solve classically. I would need to account for the gate cost of the sine transform and hardware noise before making any claim about quantum speedup.
+
+### What did the radiation and telescope tests measure?
+
+The shell calculation gave the spatial ground energy of one particle. In a separate field calculation I supplied the Hawking temperature and measured the occupation of a mode. At $w=M\omega=0.02$ the thermal mean is 1.531. The finite register gives 0.913 with four qubits and 1.526 with eight. More levels help at this end of the spectrum.
+
+At high frequency even a single quantum is rare. For $a=e^{-8\pi w}$ and $D=2^{q/2}$, the probability of observing only the vacuum in all 16 independent repeats of $S$ shots is
+
+$$P_{\rm vac}=\left(\frac{1-a}{1-a^D}\right)^{16S}.$$
+
+At $w=0.60$, $q=8$ and $S=4096$ this probability is 98.17%. The observed string of zeros is entirely plausible for a positive mean occupation.
+
+For the full photon integral I chose $M=2\times10^{12}$ kg, $z_{\max}=5$ and $f=10^{-7}$. The model accounts for 2.02% of the [EGRET residual in the 30–50 MeV band](https://arxiv.org/pdf/astro-ph/0405441#page=4). After matching that band by adjusting the abundance, the model supplies only 5.24% of the 50–70 MeV band. Both bands scale with the same $f$, so the second comparison tests the spectral shape. Other sources contribute to the residual. I omit mass evolution, secondary photons and the Galactic halo. This comparison cannot establish a detection or an abundance bound.
+
+## Conclusion
+
+As I move a shell of fixed proper width away from the black hole, the particle’s ground energy approaches the flat-box value. Confinement accounts for most of the energy in the eight-qubit scan. Subtracting the flat box at the same width makes the dependence on geometry easier to see.
+
+Four sine modes described the ground energy accurately for this system. My next test would fix a target energy error and compare the measurement and gate costs of VQE with the cost of directly solving the classical tridiagonal matrix.
+
+The thermal circuit exposed two different limits, finite occupation levels at low frequency and rare counts at high frequency. A single population fraction could not reproduce both of the first two observed bands. This calculation leaves the question of information loss open because it does not track the evaporation history or correlations across emitted modes.
+
+### Reproduce this edition
+
+I generated the extended tables with Qiskit 2.2.3 and Aer 0.17.2. Keep this environment separate from the newer four-qubit Aer study. Run from the repository root. Tests read the stored data and the following scripts write to a separate directory.
+
+~~~bash
+python3.12 -m venv .venv-extended
+source .venv-extended/bin/activate
+python -m pip install -r lab/requirements-extended.txt
+python lab/shell_study.py --out results-extended
+python lab/radiation.py --out results-extended
+python -m unittest -v lab.test_experiment lab.test_extended
+python -m jupyter lab lab/extended.ipynb
+~~~
+
+[Strong, Moskalenko & Reimer · EGRET Table 2](https://arxiv.org/pdf/astro-ph/0405441#page=4) · [Ballesteros et al.](https://arxiv.org/abs/1906.10113) · [Traschen](https://arxiv.org/abs/gr-qc/0010055) · [Rotosolve](https://arxiv.org/abs/1905.09692)
+
+## Rebuild the lab
+
+From the repository root, use Node.js and the Python environment above to build from the stored tables. The last two tests require Playwright and Chromium. Set CHROME to use a system browser.
+
+~~~bash
+npm ci --prefix web/source
+python lab/pack.py
+node web/source/research.cjs
+node web/source/research-test.cjs
+npm install --prefix web/source --no-save --package-lock=false playwright
+web/source/node_modules/.bin/playwright install chromium
+node web/source/lab-browser.cjs
+node web/source/check-course.cjs
+~~~
