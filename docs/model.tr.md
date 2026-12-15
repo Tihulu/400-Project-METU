@@ -1,0 +1,115 @@
+# Metrikten dört kübitlik Hamiltonyene
+
+[Projeye dön](../README.tr.md) · [English](model.md) · [Poster](../Project%20poster%20400.pdf) · [Sunum](../Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf)
+
+2022’deki projenin çıkış noktası, dönmeyen bir kara deliğin geometrisinden esinlenen ayrık bir modelin en düşük enerjisini kuantum devresiyle tahmin etmekti. Osilatör denemeleri, yarıçap taraması ve verilere eğri uydurma çalışması özgün projeye ait. Sonuçları denetlemek için daha sonra $X$ bazında kesin çözüm ve aynı operatörle yapılan bir karşılaştırma eklendi.
+
+## 1. Bilinen bir spektrumla başlamak
+
+[Osilatör defterinde](../workingcopyofharmonicosc.ipynb) alçaltma operatörünün sıfırdan farklı elemanları $n=1,\ldots,15$ için $a_{n-1,n}=\sqrt n$ biçiminde tanımlanıyor. Osilatör birimlerinde konum, momentum ve enerji operatörleri şöyle yazılıyor.
+
+$$
+Q=\frac{a+a^\dagger}{\sqrt{2}},\qquad
+P=\frac{a-a^\dagger}{i\sqrt{2}},\qquad
+H_1=\frac{P^2+Q^2}{2}.
+$$
+
+16 boyutlu matris dört kübite sığıyor. İlk köşegen elemanı $1/2$. Merdiven operatörlerini **karelerini almadan önce** 16 düzeyle sınırlayınca 15. düzeyden 16. düzeye geçiş kayboluyor. Bu yüzden son köşegen elemanı $15{,}5$ yerine $7{,}5$ çıkıyor. İki boyutlu denemede kullanılan $H_1\otimes I_{16}+I_{16}\otimes H_1$ operatörünün en küçük özdeğeri ise 1.
+
+| Defterde kayıtlı hesap | Tek boyutta enerji |
+| --- | ---: |
+| Doğrudan köşegenleştirme | 0,500000 |
+| Aer ile SPSA | 0,862305 |
+| Aer ile SLSQP | 7,773438 |
+| Bir önceki Aer sonucunun açılarıyla başlatılan durum vektörü hesabı, SLSQP | 0,500000093 |
+
+Son iki satır, başlangıç açılarının ve enerjiyi hesaplama yönteminin önemini gösteriyor. Her satır tek bir çalıştırmaya ait. Yeni betik osilatörün bir ve iki boyuttaki temel durum enerjilerini yeniden hesaplıyor. İki optimizasyon yöntemini ise **yarıçapa bağlı model** üzerinde karşılaştırıyor.
+
+## 2. Geometriden modele geçerken yapılan varsayım
+
+Sunumun 7–9. slaytlarında Schwarzschild çözümü anlatılıyor. $G=c=1$ birimlerinde, sabit zamanlı uzaysal kesitte bir kürenin alanını $4\pi R^2$ yapan yarıçap $R$ ile izotropik yarıçap $\rho$ arasındaki ilişki şöyledir.
+
+$$
+\psi=1+\frac{M}{2\rho},\qquad R=\rho\psi^2,\qquad
+\gamma_{ij}=\psi^4\delta_{ij}.
+$$
+
+$R=2M$ küresi $\rho=M/2$ değerine karşılık gelir. İzotropik koordinatın bu değerin iki yanında kalan dalları da $R\geq 2M$ aralığını kapsar ([Brügmann, bölüm 2](https://arxiv.org/pdf/gr-qc/9608050#page=4)). Bu nedenle koddaki yarıçap parametresinin küçük olması, tek başına kara deliğin iç bölgesine girildiğini göstermez.
+
+Posterdeki “3+0” ifadesi burada, zaman evrimi izlenmeden uzaysal bir kesit üzerinde hesap yapıldığını anlatıyor. Uzaysal metriğin tersinde $\psi^{-4}$ çarpanı bulunur. Kodun kullandığı **dördüncü dereceden kök**, [Dhaulakhandi ve Behera’nın 5. denkleminden](https://arxiv.org/pdf/2112.15508#page=2) alınan bir model varsayımıdır. Yalnızca metriğin tersini almak bu ifadeyi vermez. [Kohli’nin kendi notu](https://arxiv.org/abs/1110.6204) da slaytlarda atıf yapılan geometrik yaklaşımın bir sınırına dikkat çekiyor.
+
+Aşağıda $r$, kodda dışarıdan verilen tarama parametresi. Kod $G=1$ ve $M=5$ kullanıyor. Sunumda beş Güneş kütlesinden söz edilse de kodda Güneş kütlesinden model birimlerine veya enerjiden SI birimlerine dönüşüm bulunmuyor. Sayısal sonuçlar model birimlerinde veriliyor.
+
+## 3. Ayrık operatörü kurmak
+
+12. slaytta ve [matrisleri kuran kodda](../hawkingrad.py#L22-L80) dört nokta kullanılıyor. $j,k=0,1,2,3$ için konum operatörü ve ayrık Fourier dönüşümü, momentum operatörünü belirliyor.
+
+$$
+Q_d=\sqrt{\frac{\pi}{8}}\operatorname{diag}(-2,-1,0,1),\qquad
+F_{jk}=\frac{1}{2}e^{2\pi i jk/4},\qquad
+P_d=F^\dagger Q_d F.
+$$
+
+$B=P_d^2$ olsun ve $I$ iki boyutlu birim matrisi göstersin. Aşağıdaki $16\times16$ boyutlu $K$ matrisi, özgün koddaki `HmtrxP` değişkenidir.
+
+$$
+K=\frac{B\otimes I\otimes I + I\otimes B\otimes I + I\otimes I\otimes B}{2}.
+$$
+
+$$
+H(r)=s(r)K,\qquad s(r)=\frac12\left(1+\frac{5}{2r}\right)^{1/4}.
+$$
+
+$B$ her terimde **iki** kübit üzerinde etki ediyor. Soldan sayıldığında bu çiftler (1,2), (2,3) ve (3,4). Her birinde dört nokta bulunan üç bağımsız eksen için $4^3=64$ durum ve altı kübit gerekirdi. [Yeni hesap](../reproduction/model.py) özgün projenin dört kübitlik gösterimini koruyor.
+
+## 4. Aynı problemi iki yoldan çözmek
+
+**Pauli ayrışımı.** 13. slayttaki baz değişiminde, Pauli dizilerinin iz iç çarpımına göre dik olmasından yararlanılıyor. Dört kübitlik her $S$ dizisinin katsayısı $c_S=\operatorname{Tr}(SK)/16$. Olası 256 terimden [sekizinin katsayısı sıfırdan farklı](../reproduction/reference/pauli.csv). İndisler soldan sağa, Qiskit’in ekrana yazdığı $q_3q_2q_1q_0$ sırasını izliyor.
+
+$$
+\frac{32K}{\pi}=9I_{16}+X_1+3X_2+3X_3+2X_4+2(X_1X_2+X_2X_3+X_3X_4).
+$$
+
+**Kesin çözüm.** Her $X_j$ yerine onun $x_j=\pm1$ özdeğerini yazabiliriz. $(+,-,+,-)$ işaretleri için $9+1-3+3-2-6=2$ bulunur. [16 olasılığı tek tek denemek](../reproduction/test_model.py), bu değerin tek minimum olduğunu doğruluyor. Dolayısıyla $E_0(K)=\pi/16$. Temel durum tek kübit durumlarının tensör çarpımı olduğundan en düşük enerjiye ulaşmak için bu örnekte dolaşıklık gerekmiyor.
+
+**Varyasyonel çözüm.** Devre, normu bir olan bir deneme durumu hazırlıyor. Klasik optimizasyon algoritması devredeki açıları değiştirerek şu beklenen değeri en aza indirmeye çalışıyor.
+
+$$
+E(\theta)=\langle\psi(\theta)|K|\psi(\theta)\rangle\geq E_0(K).
+$$
+
+[Yeni Qiskit hesabında](../reproduction/run.py) dört $R_y$ katmanı var. Aralarındaki üç CZ katmanının her biri tüm kübit çiftlerini bağlıyor. SLSQP yerel gradyan bilgisinden yararlanıyor. SPSA ise her adımda açıları rastgele seçilmiş bir doğrultuda iki zıt yönde değiştirerek enerjiyi yokluyor. Başlangıç açıları aynı, üst sınır iki yöntem için de 1.000 yineleme. SLSQP’nin fonksiyon toleransı $10^{-12}$. SPSA otomatik kalibrasyon kullanıyor.
+
+Beklenen değerler durum vektöründen hesaplandığı için sonlu sayıda ölçüm yapmaktan kaynaklanan örnekleme gürültüsü yok. B grafiği, deneme noktaları dahil o ana kadar görülen en düşük hatayı izliyor. README’deki tablo ise her algoritmanın döndürdüğü son açılarla hesaplanan enerjiyi veriyor.
+
+$s(r)>0$ olduğundan enerjiyi bu çarpanla ölçeklemek minimumu veren açıları değiştirmez. Bu nedenle her yöntemin bulduğu durum bütün yarıçaplarda yeniden kullanılıyor. Betik, analitik öngörüyü 39 bağımsız köşegenleştirme sonucuyla $10^{-12}$ mutlak toleransla karşılaştırıyor.
+
+## Arşivdeki tarama
+
+[Poster](../Project%20poster%20400.pdf) ve defterdeki doğrudan matris hesabı $K$ kullanıyor. [Koda girilen sekiz katsayı](../hawkingrad.py#L82-L89) ise $2K$ veriyor. Aynı katsayı farkı makalenin 5. denklemi ile [11 ve 12. denklemleri](https://arxiv.org/pdf/2112.15508#page=3) arasında da görülüyor. Buna ek olarak [döngü](../hawkingrad.py#L116-L121) her sonucu tekrar `Hp` değişkenine yazıyor. Böylece 0,1’den başlatılan bir taramanın $i$. adımında VQE’ye verilen operatör $2K\prod_{j=1}^{i}s(r_j)$ oluyor.
+
+| $r$ | Poster modeli | Yalnızca iki kat katsayı | İki kat katsayı ve birikimli çarpım |
+| ---: | ---: | ---: | ---: |
+| 0,1 | 0,221689 | 0,443377 | 0,443377 |
+| 1,0 | 0,134282 | 0,268563 | 0,044639 |
+| 2,0 | 0,120239 | 0,240478 | 0,000500 |
+| 3,9 | 0,111117 | 0,222233 | 0,000000018 |
+
+Sütunlarda her operatörün **hesaplanmış en küçük özdeğeri** var. Kırmızı noktalar grafikten okunmadı. [Tarama testinde](../reproduction/test_model.py) yarıçapları ters sırada dolaştığımızda belirli bir yarıçap için yalnızca birikimli sonuç değişiyor. Yarıçap büyüdükçe poster modelinin öngörüsü $\pi/32$ değerine yaklaşıyor.
+
+**15. slayttaki eğri uyumu.** Defterde Aer ile elde edilen SLSQP noktalarına $E=a(b+c/r)^{1/4}$ biçiminde bir eğri uydurulmuş. Yaklaşık değerler $a=0{,}808$, $b=-0{,}065$ ve $c=0{,}255$. Dördüncü kuvvet alındığında $E^4=a^4b+a^4c/r$ elde ediliyor. Dolayısıyla verilerden yalnızca iki bağımsız katsayı bileşimi belirlenebilir. Ayrıca $r=3{,}9$ civarında kök içi sıfıra yaklaşıyor ve sonrasında negatif oluyor. Defterde geçersiz üs alma uyarısı da kayıtlı. Bu uyum tek bir çalıştırmayı betimliyor, tarama dışına taşınabilecek bir fizik yasası vermiyor.
+
+## Dosya rehberi
+
+| Dosyalar | Hesapla ilişkisi |
+| --- | --- |
+| [İlk matrisler](../targethamiltonian.py), [tensör çarpımları](../tensor%20const.py), [bağlı osilatörler](../untitled4.py) | Osilatör çalışmasına uzanan baz, potansiyel ve tensör çarpımı denemeleri. |
+| [Elle ayrışım](../harmonicoscilatordeneme.py), [VQE denemesi](../runhamiltonian.py) | İlk betik ham izleri hesaplıyor. İkinci betikte çalışan `H2_op` ifadesi $16H_1$ verdiğinden minimum 8. [Osilatör defteri](../workingcopyofharmonicosc.ipynb) ise $1/16$ çarpanını içeriyor ve PennyLane ile karşılaştırma sunuyor. |
+| [Pauli defteri](../Qiskit-Pauli_decomposing.ipynb) | [osbama](https://github.com/osbama) tarafından eklenen tensör çarpımı, ölçüm ve Qiskit Operator Flow örnekleri. |
+| [Yarıçap taraması](../hawkingradipytsim.ipynb) | Posterdeki grafikler Aer üzerinde $R_y$ ve CZ ile elde edilmiş. Her iki yöntemde de Aer’in bulduğu açılarla durum vektörü üzerinde ikinci bir optimizasyon yapılıyor. Defterde taramanın tüm sayısal dizileri yerine grafikler kayıtlı. |
+| [Yarıçap betiği](../hawkingrad.py) | Ayrı bir devre denemesi. $R_x,R_y,R_z$ dönüşleriyle birlikte Aer aşamasında CZ, durum vektörü aşamasında CX kullanılıyor. |
+| [SC18 klasörü](../simulating-mss-qc-on-quantum-computers-master/), [Mathematica kodu](../matmetcode.txt) | Osilatör ve kozmoloji modelleri için dış kaynaklar. Klasördeki Qiskit ACQUA ayarları ve sonuçları o projeye ait. |
+
+**Neden ayrı bir çalıştırma betiği var?** Özgün defterler eski `opflow` ve `QuantumInstance` arayüzlerini kullanıyor. Yarıçap defterinde 30 ve 39 noktalı diziler karışıyor, bazı değişkenler önceki taramaların değerlerini taşıyor ve çalıştırılmamış son hücrede söz dizimi hatası var. Hücrelerin çalışma numaraları farklı oturumlara işaret ediyor. Yeni betik, arşivdeki iki grafiği hücreleri çalıştırmadan çıkarıyor. Matrisleri yeniden kurup kontrollü bir karşılaştırma yapıyor. Özgün rastgele ölçüm dizilerini birebir yeniden üretmek için yeterli kayıt bulunmuyor.
+
+Ek okumalar · [Peruzzo ve çalışma arkadaşları, VQE](https://arxiv.org/abs/1304.3061) · [Joseph ve çalışma arkadaşları, ayrık kozmoloji modelleri](https://arxiv.org/abs/2105.13849) · [Çalıştırma komutları](../README.tr.md#sonuçları-yeniden-üret)
