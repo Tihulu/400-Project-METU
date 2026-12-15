@@ -11,6 +11,8 @@ If the spike in my 2022 plot brought you here, start with the first notebook. To
 | **[Variable-width VQE](variable-width.ipynb)** | Run 4, 5, 6, 7 and 8 qubits. Compare two different eight-qubit Hamiltonians, examine entanglement and choose your own width and radius. |
 | [The poster example](VQE.ipynb) | Work through the four-qubit derivation, SLSQP and SPSA, 39 radii and the crossing in the archived plots. |
 
+**For the original Python scripts** I wrote a separate [English walkthrough](../examples/phys400/two-scripts.ipynb). It reads the 2022 Pauli coefficients from both files and checks them against the new implementations. [Get the originals or run the examples](../examples/phys400/).
+
 ## Read or rerun the experiments
 
 [Interactive guide](https://tihulu.github.io/400-Project-METU/#guide) · [Short Python example](../web/vqe_example.py) · [Compare the saved scans](https://tihulu.github.io/400-Project-METU/#runs)

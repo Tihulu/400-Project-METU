@@ -11,6 +11,8 @@
 | **[Değişken kübit sayısıyla VQE](variable-width.tr.ipynb)** | 4, 5, 6, 7 ve 8 kübitli devreleri çalıştır. Sekiz kübit kullanan iki farklı Hamiltonyeni karşılaştır, dolanıklığı incele, kübit sayısını ve yarıçapı kendin seç. |
 | [Posterdeki örnek](VQE.tr.ipynb) | Dört kübitli çözümü adım adım türet. SLSQP ve SPSA yöntemlerini, 39 yarıçapı ve arşiv grafiklerindeki kesişmeyi incele. |
 
+**İki eski Python betiği için** ayrıca [İngilizce bir uygulama defteri](../examples/phys400/two-scripts.ipynb) hazırladım. 2022’de kullandığım Pauli katsayılarını doğrudan dosyalardan okuyup yeni hesaplarla karşılaştırıyorum. [Eski sürümler ve çalıştırma komutları](../examples/phys400/).
+
 ## Deneyleri incele veya yeniden çalıştır
 
 [Etkileşimli rehber](https://tihulu.github.io/400-Project-METU/tr.html#guide) · [Kısa Python örneği](../web/vqe_example.py) · [Arşiv taramalarını karşılaştır](https://tihulu.github.io/400-Project-METU/tr.html#runs)

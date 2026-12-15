@@ -146,6 +146,8 @@ Osilatör defterinde SLSQP ile Aer’de 7,77344 elde ettim. O açılardan başla
 
 Proje danışmanım Osman Barış Malcıoğlu’na, Pauli ayrışımındaki yardımları için Sadi Turgut’a ve enerji özdeğerleri üzerine tartışmalarımız için Bayram Tekin’e teşekkür ederim.
 
+[İki betiğin 2022 sürümlerini, güncel örnekleri ve çalıştırma komutlarını](examples/phys400/) yan yana koydum. [İngilizce defterde](examples/phys400/two-scripts.ipynb) eski katsayıları doğrudan dosyalardan okuyup yeni matrislerle karşılaştırıyorum. [Kaynak notunda](examples/phys400/NOTICE.md) eski sürümlerin lisans kapsamını, Qiskit örneklerini ve atıf bilgisini bulabilirsin.
+
 ## Lisans
 
 Telif hakkı © 2022 Çağıl Benibol ([Tihulu](https://github.com/Tihulu)). [GNU Affero Genel Kamu Lisansı, yalnızca sürüm 3](LICENSE) (`AGPL-3.0-only`), yazarın altı Python dosyası ve iki özgün defterdeki katkılarıyla posterdeki ve sunumdaki kendi metin ve şekillerini kapsar. Yeni hesap kodu, [Jupyter defterleri](notebooks/), belgeler, [özgün site kodu ve kapak görseli](web/) de aynı lisansla sunuluyor. [Yazı tipleri ve harici kütüphaneler](web/licenses.txt) kendi lisanslarını koruyor.

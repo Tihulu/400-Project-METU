@@ -146,6 +146,8 @@ In the oscillator notebook, Aer with SLSQP gave 7.77344. After reoptimizing from
 
 I thank Osman Barış Malcıoğlu for advising this project, Sadi Turgut for help with the Pauli decomposition and Bayram Tekin for our discussions of energy eigenvalues.
 
+For the two original scripts, I put the [2022 sources, current examples and run commands](examples/phys400/) side by side. The [executed notebook](examples/phys400/two-scripts.ipynb) reads the old coefficients directly. The [source record](examples/phys400/NOTICE.md) gives the licence for that revision, the matching Qiskit tutorial excerpts and a suggested citation.
+
 ## License
 
 Copyright © 2022 Çağıl Benibol ([Tihulu](https://github.com/Tihulu)).
@@ -165,6 +167,7 @@ The new reproduction code, [Jupyter walkthroughs](notebooks/) and documentation 
 The following material is outside this grant. Its existing terms and copyright notices remain in effect.
 
 - **Qiskit.** The VQE scripts and notebooks adapt the initial-point and simulator examples from [Advanced VQE usage](https://github.com/Qiskit/qiskit-tutorials/blob/e0d553f110eeb6779f0a4d23e7d3ac59863e0a96/tutorials/algorithms/04_vqe_advanced.ipynb) for the project Hamiltonians. The original Qiskit code is © IBM 2017, 2021 and is licensed under the [Apache License 2.0](LICENSES/Apache-2.0.txt).
+- **Qiskit Textbook.** The inactive one-qubit example in the radial script and notebook matches [Simulating Molecules using VQE](https://github.com/qiskit-community/qiskit-textbook/blob/e404caaabe036fb77f4cc25f77a738827e5b1f1b/content/ch-applications/vqe-molecules.ipynb). Copyright 2019 IBM and its contributors, [Apache-2.0](LICENSES/Apache-2.0.txt).
 - **Other contributions.** `Qiskit-Pauli_decomposing.ipynb` and `.idea/` were contributed by [osbama](https://github.com/osbama).
 - **Reference code.** The [SC18 project directory](simulating-mss-qc-on-quantum-computers-master/) and `matmetcode.txt` are excluded. The code in `matmetcode.txt` matches the examples in the [Mathematica notebook](simulating-mss-qc-on-quantum-computers-master/mathematica_code/save_hamiltonian_clean.nb) in that directory.
 - **Embedded material.** Third-party examples, including the underlying curve-fitting example in `hawkingradipytsim.ipynb`, and third-party figures, quotations, templates and logos in the PDFs are excluded.
