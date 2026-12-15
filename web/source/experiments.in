@@ -1,15 +1,42 @@
 <section class="band" id="further"><div class="wrap">
 <div class="eyebrow">«Further work|Yeni deneyler»</div>
 <h2>«What I changed after the poster|Posterden sonra neyi değiştirdim?»</h2>
-<p class="intro">«First I made the optimizers solve the same problem. Then I went back to the question on slide 3. What would it take to see a quantum state return, or to predict which frequencies reach a distant observer?|Önce bütün algoritmalara aynı problemi verdim. Sonra 3. slayttaki soruya döndüm. Bir kuantum durumunun başa dönüp dönmediğini görmek ya da uzak bir gözlemciye hangi frekansların ulaştığını hesaplamak için nasıl bir hesap gerekir?»</p>
+<p class="intro">«I went back to the metric on slide 9. Try the same radius with three different Hamiltonians, then see how the answer changes when I let the wavefunction extend across a region of space.|9. slayttaki metriğe döndüm. Aynı yarıçapı üç Hamiltonyenle dene. Sonra dalga fonksiyonunu uzayın bir bölgesine yaydığımda sonucun nasıl değiştiğine bak.»</p>
 <div id="labswitch" role="group" aria-label="«Experiment|Deney»">
-<button data-lab="optimizers" aria-pressed="true">«Optimizers|Optimizasyon»</button>
+<button data-lab="hamiltonian" aria-pressed="true">«Hamiltonian|Hamiltonyen»</button>
+<button data-lab="optimizers" aria-pressed="false">«Optimizers|Optimizasyon»</button>
 <button data-lab="lanczos" aria-pressed="false">«Beyond VQE|VQE dışında»</button>
 <button data-lab="purity" aria-pressed="false">«Reversibility|Tersinirlik»</button>
 <button data-lab="waves" aria-pressed="false">«Scattering|Saçılma»</button>
 <button data-lab="hawking" aria-pressed="false">«Hawking spectrum|Hawking spektrumu»</button>
 </div>
-<article id="optimizers" class="labpair">
+<article id="hamiltonian" class="labpair">
+<div><h3>«Where did the fourth root come from?|Dördüncü dereceden kök nereden geldi?»</h3>
+<p>«In my poster I used the fourth root from Eq. 5. This time I started with a free particle of mass m = 1 on a spatial slice. I measured its speed with the spatial metric. Solving for velocity in terms of momentum gives the inverse metric, with exponent −4.|Posterde 5. denklemdeki dördüncü dereceden kökü kullandım. Bu kez uzaysal kesitte kütlesi m = 1 olan serbest bir parçacıkla başladım. Hızını uzaysal metrikle ölçtüm. Hızı momentum cinsinden yazınca ters metrik geliyor ve üs −4 çıkıyor.»</p>
+<div class="eq">[[tex:\psi=1+\frac{M}{2\rho},\quad L_\Sigma=\frac{m}{2}\psi^4\dot{\mathbf x}^2]]
+[[tex:\mathbf p=m\psi^4\dot{\mathbf x},\quad H_\Sigma=\frac{\mathbf p^2}{2m\psi^4}]]</div>
+<p>«Keep the four qubits and their coordinate momenta fixed. Between ρ = 1 and 0.2 the poster energy rises by 40%. The spatial energy falls by a factor of 221. Look at R, the radius that sets the area. We are moving away from the throat on this branch.|Dört kübiti ve koordinat momentumlarını sabit tutalım. ρ = 1’den 0,2’ye inince poster enerjisi %40 artıyor. Uzaysal enerji ise 221 kat küçülüyor. Alanı belirleyen R yarıçapına bak. Bu dalda boğazdan uzaklaşıyoruz.»</p>
+<details><summary>«Which clock measures the energy?|Enerjiyi hangi saatle tanımlıyorum?»</summary>
+<p>«For Schwarzschild time the energy includes rest mass and the redshift factor α. I show this column only on the chosen exterior, ρ &gt; 2.5. The spatial curve uses a coefficient frozen at each point. Both tests keep coordinate momentum fixed.|Schwarzschild zamanını kullandığımda enerjiye durgun kütle ve kırmızıya kayma çarpanı α giriyor. Bu değeri yalnız seçtiğim dış bölgede, ρ &gt; 2,5 için gösteriyorum. Uzaysal eğride her noktada katsayıyı sabit alıyorum. Her iki denemede koordinat momentumu sabit.»</p>
+<div class="eq">[[tex:E_\infty=\alpha\sqrt{m^2+2mH_\Sigma},\quad \alpha=\frac{1-M/(2\rho)}{\psi}]]</div></details>
+<details><summary>«What if the radius varies across the state?|Yarıçap durum boyunca değişirse?»</summary>
+<p>«I let the radial wavefunction vary between two reflecting walls at R/M = 2.5 and 6. With proper distance s and zero angular momentum, the Laplace–Beltrami operator reduces to|Dalga fonksiyonunu R/M = 2,5 ve 6’da iki yansıtıcı duvar arasında çözdüm. Öz uzaklık s ve sıfır açısal momentum için Laplace–Beltrami operatöründen şu ifadeyi elde ettim.»</p>
+<div class="eq">[[tex:H_u=\frac1{2m}\left(-\partial_s^2+\frac{M}{R(s)^3}\right)]]</div>
+<p>«At 16 points the VQE gives 0.00788423 and the exact matrix gives 0.00788418. Change the grid below to see how two coordinate choices converge. These walls define a new experiment with its own energy scale.|16 noktayla VQE sonucu 0,00788423, kesin matris sonucu 0,00788418. Izgarayı değiştirip iki koordinat seçiminin nasıl yakınsadığını incele. Bu duvarlar kendi enerji ölçeği olan yeni bir deney tanımlıyor.»</p>
+<label for="shell-n">«Interior points|İç nokta sayısı»</label> <select id="shell-n"></select>
+<p id="shell-compare" aria-live="polite"></p></details>
+<div class="more"><a href="ROOT_URLfurther/hamiltonian.SUFFIXmd">«Full derivation|Türetimin tamamı»</a><a href="ROOT_URLnotebooks/hamiltonian.SUFFIXipynb">«Run in Jupyter|Jupyter’de çalıştır»</a></div>
+</div>
+<div class="bench">
+<div class="flex spread"><label for="h-rho">«Isotropic radius|İzotropik yarıçap» · ρ</label><output id="h-value" for="h-rho"></output></div>
+<input id="h-rho" type="range" min="0.1" max="10" step="0.1" value="1">
+<div class="jumps" id="h-presets"><button data-rho="0.2">«Peak|Tepe»</button><button data-rho="1">ρ = 1</button><button data-rho="2.5">«Throat|Boğaz»</button><button data-rho="5">«Exterior|Dış bölge»</button></div>
+<svg class="studyplot" id="h-chart" role="img" aria-label="«Log energy as a function of isotropic radius for three Hamiltonians|Üç Hamiltonyen için izotropik yarıçapa göre logaritmik enerji»" viewBox="0 0 480 242"></svg>
+<dl id="h-rows" aria-live="polite"></dl>
+<p class="caption">«M = 5, m = 1. Logarithmic energy axis. The dashed line marks ρ = M/2. Eq. 12 gives twice Eq. 5 at every radius before my old loop accumulates any factors. The graph shows the two paper curves and the spatial check. E∞ includes rest energy and is listed separately.|M = 5, m = 1. Enerji ekseni logaritmik. Kesikli çizgi ρ = M/2’yi gösteriyor. Eski döngünün çarpanları birikmeden önce 12. denklem her yarıçapta 5. denklemin iki katını veriyor. Grafikte makaledeki iki eğriyle uzaysal kontrol var. Durgun kütleyi de içeren E∞ değerini ayrıca verdim.»</p>
+<a href="ROOT_URLfurther/hamiltonian.csv">«View 100 radii · CSV|100 yarıçapı incele · CSV»</a></div>
+</article>
+<article id="optimizers" class="labpair" hidden>
 <div><h3>«Which optimizer can I trust with 1,024 shots?|1.024 ölçümle hangi yöntem daha iyi çalışıyor?»</h3>
 <p>«I kept the same four layers of Y rotations and three layers of CZ gates. I gave each method the same ten starting points and at most 768 energy calls per fit. Each row shows ten fits. Each dot is the absolute error in the energy of K for one fit.|Dört Y dönme katmanını ve aralarındaki üç CZ katmanını korudum. Altı yönteme de aynı on başlangıç noktasını verdim. Her denemede en fazla 768 enerji hesabına izin verdim. Her satırda on deneme var. Her nokta bir denemede K için bulduğum enerjinin mutlak hatasını gösteriyor.»</p>
 <div class="eq">[[tex:\varepsilon=\left|E_{\rm final}(K)-\pi/16\right|]]</div>

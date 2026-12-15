@@ -1,4 +1,4 @@
-# Kara delik, yarıçap ve VQE üzerine dört defter
+# Kara delik, yarıçap ve VQE üzerine beş defter
 
 **[English](README.md)** · [2022 posteri](../Project%20poster%20400.pdf) · [Sunum](../Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf) · [Kuramsal açıklama](../docs/model.tr.md)
 
@@ -10,6 +10,7 @@
 | **[Bazlardan işlemciye](bases-to-device.tr.ipynb)** | Fourier matrisini ve Pauli katsayılarını hesapla. Ölçüm sayılarından enerjiyi bul. Tüm hesabı çevrimdışı çalıştırıp isteğe bağlı IBM kodunu incele. |
 | **[Değişken kübit sayısıyla VQE](variable-width.tr.ipynb)** | 4, 5, 6, 7 ve 8 kübitli devreleri çalıştır. Sekiz kübit kullanan iki farklı Hamiltonyeni karşılaştır, dolanıklığı incele, kübit sayısını ve yarıçapı kendin seç. |
 | [Posterdeki örnek](VQE.tr.ipynb) | Dört kübitli çözümü adım adım türet. SLSQP ve SPSA yöntemlerini, 39 yarıçapı ve arşiv grafiklerindeki kesişmeyi incele. |
+| **[Eylemden Hamiltonyene](hamiltonian.tr.ipynb)** | 5 ve 12. denklemleri ters metrikle karşılaştır. Dört kübitli radyal VQE örneğini dene. Özgün katsayıları okumak için deponun tamamını indir. |
 
 **İki eski Python betiği için** ayrıca [İngilizce bir uygulama defteri](../examples/phys400/two-scripts.ipynb) hazırladım. 2022’de kullandığım Pauli katsayılarını doğrudan dosyalardan okuyup yeni hesaplarla karşılaştırıyorum. [Eski sürümler ve çalıştırma komutları](../examples/phys400/).
 
@@ -17,7 +18,7 @@
 
 [Etkileşimli rehber](https://tihulu.github.io/400-Project-METU/tr.html#guide) · [Kısa Python örneği](../web/vqe_example.py) · [Arşiv taramalarını karşılaştır](https://tihulu.github.io/400-Project-METU/tr.html#runs)
 
-Dördünün de çıktıları kayıtlı. **Yarıçap incelemesi için deponun tamamını indir.** Özgün yarıçap defterindeki görselleri okuyup [beş hesaplama betiğini](../further/README.tr.md) içe aktarıyorum. Seçtiğim örnekleri defterde yeniden hesaplıyorum. Taramaların tamamını CSV dosyalarından okuyorum. 120 optimizasyonu, 13 farklı kübit sayısıyla yaptığım hesabı ve 90 saçılma hesabından ürettiğim 30 noktalı spektrumu tekrarlamak için aynı klasördeki komutları kullanabilirsin.
+Beşinin de çıktıları kayıtlı. **Yarıçap incelemesi için deponun tamamını indir.** Özgün yarıçap defterindeki görselleri okuyup [beş hesaplama betiğini](../further/README.tr.md) içe aktarıyorum. Seçtiğim örnekleri defterde yeniden hesaplıyorum. Taramaların tamamını CSV dosyalarından okuyorum. 120 optimizasyonu, 13 farklı kübit sayısıyla yaptığım hesabı ve 90 saçılma hesabından ürettiğim 30 noktalı spektrumu tekrarlamak için aynı klasördeki komutları kullanabilirsin.
 
 **[Bazlardan işlemciye](bases-to-device.tr.ipynb)** defterinde her kod hücresinden önce uyguladığı denklem var. 1–3. bölümlerde osilatör ve ayrık Fourier ızgarası, 4–6. bölümlerde Pauli ayrışımı ve kesin çözüm, 7–9. bölümlerde devre optimizasyonu ve ölçüm, 10. bölümde yarıçap taraması inceleniyor. 3. bölüme geçmeden önce [tarayıcıda bağıl fazı değiştir](https://tihulu.github.io/400-Project-METU/tr.html#step-2).
 
@@ -25,6 +26,8 @@ Depo kökünde etkinleştirilmiş bir Python 3.12 ortamında şu komutları çal
 
 ```bash
 python -m pip install -r notebooks/requirements.txt
+python -m jupyterlab notebooks/hamiltonian.tr.ipynb
+# veya
 python -m jupyterlab notebooks/radius-study.tr.ipynb
 # veya
 python -m jupyterlab notebooks/bases-to-device.tr.ipynb

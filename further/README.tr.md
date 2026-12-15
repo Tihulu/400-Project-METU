@@ -4,6 +4,12 @@
 
 [2022’deki sunumumun](../Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf) 15. slaytında özellikle küçük yarıçaplardaki sapmalara dikkat çekmiştim. Grafiğe yeniden baktığımda üç ayrı etki görüyorum. **Mavi ve kırmızı eğriler için farklı operatörler kullanmışım. Kırmızı eğri tarama sırasına bağlı. Bazı deneme durumlarının enerjisi de kendi operatörlerinin alt sınırının epey üzerinde kalmış.** Posterdeki modelde $r=1$ noktasında bir eşik yok. $r$ değerini [izotropik koordinat](https://arxiv.org/pdf/gr-qc/9608050#page=4) olarak yorumlasam bile bu taramada boğaz $r=M/2=2{,}5$ noktasında.
 
+## 2022’de atladığım adım
+
+Önce Fourier matrisini ve sekiz Pauli terimini basılı denklemlerle karşılaştırdım. İki kat fark 5. denklemden 11’e geçerken ortaya çıkıyor. Bir adım daha geriye gidince ters metrikten −4 üssü geliyor. Uzay kesitinin ve zaman evriminin Hamiltonyenlerini ayrı ayrı türetip özgün ızgarada karşılaştırdım. Sonra radyal sınır değer problemini iki bağımsız koordinatta çözdüm. [Dört kübitli yeni VQE denemesinde](../notebooks/hamiltonian.tr.ipynb) bu kez dalga fonksiyonunun radyal biçimini değiştiriyorum.
+
+[Türetim ve sonuçlar](hamiltonian.tr.md) · [Etkileşimli karşılaştırma](https://tihulu.github.io/400-Project-METU/tr.html#hamiltonian) · [Python](hamiltonian.py) · [100 yarıçap](hamiltonian.csv) · [Yedi ızgara](shell.csv)
+
 ## 1 · Arşivdeki altı grafikten ne okuyabiliyorum?
 
 Dört kübitli örnekte $H(r)=s(r)K$ yazıyorum. Ölçek çarpanını [Dhaulakhandi ve Behera’nın 5. denkleminden](https://arxiv.org/pdf/2112.15508#page=2) aldım. Kinetik enerji operatörü $K$’nin sekiz Pauli terimi de $X$ bazında köşegen. Olası 16 işaret dizisini taradığımda en küçük özdeğeri $|{+}{-}{+}{-}\rangle$ durumu için $k_0=\pi/16$ buluyorum. Model birimlerinde $M=5$ alırsam [mavi referansı](../hawkingrad.py#L164-L170) ve [VQE döngüsünde](../hawkingrad.py#L115-L121) ulaşılabilecek en düşük enerjiyi ayrı ayrı yazabilirim.
@@ -82,14 +88,18 @@ $$
 
 <a name="dört-hesabı-yeniden-çalıştırma"></a>
 
-## Beş hesabı yeniden çalıştırma
+<a name="beş-hesabı-yeniden-çalıştırma"></a>
 
-Deponun ana klasöründe [Python 3.12 ortamını](../notebooks/README.tr.md) etkinleştirip aşağıdaki komutları Bash’te çalıştır. Defter, depodaki CSV dosyalarını okur ve seçilen hesapları tekrarlar. Betikler beş tablonun tamamını ayrı bir klasörde yeniden üretir.
+## Hesapları yeniden çalıştırma
+
+Deponun ana klasöründe [Python 3.12 ortamını](../notebooks/README.tr.md) etkinleştirip aşağıdaki komutları Bash’te çalıştır. Defter, depodaki CSV dosyalarını okur ve seçilen hesapları tekrarlar. Betikler yedi tablonun tamamını ayrı bir klasörde yeniden üretir.
 
 ```bash
 python -m pip install -r notebooks/requirements.txt
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
 mkdir -p results
+python further/hamiltonian.py --out results
+python -m unittest discover -s further -p test_hamiltonian.py
 python further/radius_audit.py --out results/radius_audit.csv
 python further/optimizers.py --check
 python further/optimizers.py --out results/optimizers.csv
@@ -99,4 +109,4 @@ python further/hawking.py --input results/scattering.csv --out results/hawking.c
 python -m jupyterlab notebooks/radius-study.tr.ipynb
 ```
 
-`--check` seçeneği, kayıtlı optimizasyon sonuçlarındaki açıları, olasılıkları, sayımları ve enerjileri Qiskit ve Fourier matrisiyle denetler. Ürettiğin beş tablonun satır sayılarını (216, 121, 13, 90, 30), enerjilerini ve artıklarını buradaki dosyalarla karşılaştırabilirsin. Son basamaklar ve optimizasyonun izlediği yol platforma göre değişebilir.
+`--check` seçeneği, kayıtlı optimizasyon sonuçlarındaki açıları, olasılıkları, sayımları ve enerjileri Qiskit ve Fourier matrisiyle denetler. Ürettiğin yedi tablonun satır sayılarını (100, 7, 216, 121, 13, 90, 30), enerjilerini ve artıklarını buradaki dosyalarla karşılaştırabilirsin. Son basamaklar ve optimizasyonun izlediği yol platforma göre değişebilir.

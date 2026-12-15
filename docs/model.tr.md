@@ -2,6 +2,8 @@
 
 [Projeye dön](../README.tr.md) · [English](model.md) · [Poster](../Project%20poster%20400.pdf) · [Sunum](../Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf)
 
+Artık [iki parçacık Hamiltonyenini de türetiyorum](../further/hamiltonian.tr.md) ve [iki ızgarayı karşılaştırıyorum](../notebooks/hamiltonian.tr.ipynb). Aşağıda dördüncü dereceden kök posterdeki seçimi gösteriyor.
+
 2022’deki sunuma tersinirlik sorusuyla başlamıştım. Schwarzschild uzayzamanının bir uzay kesitinde serbest bir parçacık alıp kuantum devresiyle ne hesaplayabileceğime baktım. Seçtiğim nicelik, farklı yarıçap değerleri için sonlu boyutlu bir Hamiltonyenin en küçük özdeğeriydi. Her noktada hesabı yeniden başlattım. Dolayısıyla bir noktadan öbürüne geçerken ufka düşen bir parçacığın durumunu izlemiyordum.
 
 3. slayttaki bir cümlemi de düzeltmem gerekiyor. [Kohli](https://arxiv.org/abs/1110.6204), kendi koordinatlarında dalga fonksiyonunun belirli koşullarda tekillikte sıfıra gitmesini tartışıyor ve geometrik yaklaşımın sınırını belirtiyor. Ben bu ifadeyi olay ufkuna taşımışım. Dalga fonksiyonunun bir noktada sıfır olması ya da iki enerji eğrisinin uyuşmaması, buharlaşma sırasında üniterliğin bozulduğunu göstermez. [Sunum ve posterdeki kaynaklara](../further/sources.tr.md) bu gözle yeniden baktım.

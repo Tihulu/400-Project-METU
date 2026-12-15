@@ -4,6 +4,12 @@
 
 On slide 15 of my [2022 presentation](../Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf), I drew attention to the deviations at small radii. I can now separate three contributions to that plot. **The blue and red calculations used different operators, the red calculation depended on scan order, and some trial states were far above the minimum of their own operator.** The poster model has no threshold at $r=1$. Even if I identify $r$ with the [isotropic coordinate](https://arxiv.org/pdf/gr-qc/9608050#page=4), the throat lies at $r=M/2=2.5$ for this scan.
 
+## The step I skipped in 2022
+
+I first checked the Fourier matrix and the eight Pauli terms against the printed equations. The factor of two enters between Eqs. 5 and 11. Going back one more step, the inverse metric brings in a power of −4. I derive the spatial and time Hamiltonians separately and compare them on the original grid. I then solve a radial boundary-value problem using two independent coordinates. The [four-qubit VQE](../notebooks/hamiltonian.ipynb) now varies the shape of the radial wavefunction.
+
+[Derivation and results](hamiltonian.md) · [Interactive comparison](https://tihulu.github.io/400-Project-METU/#hamiltonian) · [Python](hamiltonian.py) · [100 radii](hamiltonian.csv) · [Seven meshes](shell.csv)
+
 ## 1 · What the six archived plots preserve
 
 In the four-qubit example I use $H(r)=s(r)K$, with the scale from [Dhaulakhandi and Behera, Eq. 5](https://arxiv.org/pdf/2112.15508#page=2). All eight Pauli terms of the kinetic operator $K$ share the $X$ basis. Checking the 16 sign choices gives $k_0=\pi/16$ for the state $|{+}{-}{+}{-}\rangle$. With $M=5$ in model units, the [blue reference](../hawkingrad.py#L164-L170) and the minimum available to the [VQE loop](../hawkingrad.py#L115-L121) are
@@ -82,7 +88,9 @@ On this [30-point grid](hawking.csv) the count spectrum peaks at 0.08 and the en
 
 <a name="reproduce-the-four-calculations"></a>
 
-## Reproduce the five calculations
+<a name="reproduce-the-five-calculations"></a>
+
+## Reproduce the calculations
 
 From the repository root in an activated [Python 3.12 environment](../notebooks/README.md), run the following in Bash. The notebook reads the bundled CSVs and repeats selected calculations. The scripts below regenerate the complete tables separately.
 
@@ -90,6 +98,8 @@ From the repository root in an activated [Python 3.12 environment](../notebooks/
 python -m pip install -r notebooks/requirements.txt
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
 mkdir -p results
+python further/hamiltonian.py --out results
+python -m unittest discover -s further -p test_hamiltonian.py
 python further/radius_audit.py --out results/radius_audit.csv
 python further/optimizers.py --check
 python further/optimizers.py --out results/optimizers.csv
@@ -99,4 +109,4 @@ python further/hawking.py --input results/scattering.csv --out results/hawking.c
 python -m jupyterlab notebooks/radius-study.ipynb
 ```
 
-`--check` validates the bundled optimizer angles, probabilities, counts and energies against Qiskit and the Fourier matrix. Compare the five output tables with the files here by row count (216, 121, 13, 90, 30), energies and residuals. The last digits and optimizer paths can vary across platforms.
+`--check` validates the bundled optimizer angles, probabilities, counts and energies against Qiskit and the Fourier matrix. Compare the seven output tables with the files here by row count (100, 7, 216, 121, 13, 90, 30), energies and residuals. The last digits and optimizer paths can vary across platforms.

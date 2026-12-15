@@ -1,13 +1,13 @@
 # A four-qubit test of a Schwarzschild-inspired Hamiltonian
 
-**[Türkçe](README.tr.md)** · [Interactive experiment](https://tihulu.github.io/400-Project-METU/) · [Paper vs. code](https://tihulu.github.io/400-Project-METU/#paper) · [17-slide talk](https://tihulu.github.io/400-Project-METU/#presentation) · [Executed notebook](notebooks/radius-study.ipynb) · [Run locally](#reproduce-the-results) · [2022 archive](#the-2022-archive)
+**[Türkçe](README.tr.md)** · [Interactive experiment](https://tihulu.github.io/400-Project-METU/) · [Paper vs. code](https://tihulu.github.io/400-Project-METU/#paper) · [Hamiltonian from the action](https://tihulu.github.io/400-Project-METU/#hamiltonian) · [19-slide talk](https://tihulu.github.io/400-Project-METU/#presentation) · [Executed notebook](notebooks/radius-study.ipynb) · [Run locally](#reproduce-the-results) · [2022 archive](#the-2022-archive)
 
 **Çağıl Benibol** · Department of Physics, Middle East Technical University · PHYS 400 · 2022  
 Project advisor · Dr. Osman Barış Malcıoğlu
 
 I started my PHYS 400 project with a paper about [simulating Hawking radiation with VQE](https://arxiv.org/abs/2112.15508). On slide 3 of my [talk](Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf) I asked whether a black hole could destroy information. Looking back, the first question I need to answer is simpler. **Whose energy was I plotting?**
 
-I calculated the lowest kinetic energy allowed by a small model of a free test particle. The black hole enters as a mass parameter $M$ in a scale factor. The four qubits hold the sixteen amplitudes of my trial state. A variational quantum eigensolver (VQE) changes that state to minimize the mean energy. I checked the answer by diagonalizing the matrix. The number on the vertical axis belongs to that encoded system. It gives me neither the black hole’s mass energy nor the energy of an escaping photon.
+I minimized the energy of a small matrix built from three squared momenta. I used a free particle as my starting point. The black hole enters as a mass parameter $M$ in a scale factor. The four qubits hold the sixteen amplitudes of my trial state. A variational quantum eigensolver (VQE) changes that state to minimize the mean energy. I checked the answer by diagonalizing the matrix. The number on the vertical axis belongs to that encoded system. It gives me neither the black hole’s mass energy nor the energy of an escaping photon.
 
 For example, at $M=5$, $r=1$, the poster model gives **0.134282 in model units**. The ground state has three squared-momentum contributions, $0,\pi/8,0$. The middle one cannot vanish while both neighbors are zero because they share qubits. [Try changing the four signs](https://tihulu.github.io/400-Project-METU/#paper). With three independent registers the minimum drops to zero. This is the part of the result I find most useful for understanding the encoding.
 
@@ -94,6 +94,16 @@ For a Pauli string $P$, $c_P=2^{-q}\operatorname{Tr}(PK)$. At $q=4$ the [eight n
 
 ## Further work
 
+### What happens if I start with the action?
+
+For the spatial kinetic energy I get $H_\Sigma=\psi^{-4}p^2/(2m)$ with $\psi=1+M/(2\rho)$. In the 2022 code I used the fourth root from the paper. Keeping the same momentum grid, at $M=5$, $m=1$ and $\rho=1$ I find **0.00130845**. Eq. 5 gives **0.13428172** and Eq. 12 gives **0.26856345**. They already differ before the optimizer runs. The energy at infinity has an extra redshift factor and includes rest mass.
+
+I then let the wavefunction extend between two walls outside the horizon. With 16 radial sites I get 0.00788423 from a two-mode VQE and 0.00788418 by diagonalization. Refining this new problem to 1,024 points gives 0.00790568. The chosen walls set the scale.
+
+[Compare the curves](https://tihulu.github.io/400-Project-METU/#hamiltonian) · [Derivation](further/hamiltonian.md) · [Executed notebook](notebooks/hamiltonian.ipynb) · [100 radii](further/hamiltonian.csv) · [Grid convergence](further/shell.csv)
+
+### Which optimizer worked on the original matrix?
+
 I ran [six optimizers](https://tihulu.github.io/400-Project-METU/#optimizers) with the same ten starts and a limit of 768 energy evaluations per fit. With exact expectations, SLSQP had the smallest median error. With 1,024 fresh shots per evaluation, Rotosolve did best on this circuit. Here I scored the returned angles exactly against $\pi/16$.
 
 | Sampled training | Median energy error | Within 1% |
@@ -111,7 +121,7 @@ With an independent 4,096-shot readout, eight of those ten Rotosolve results wer
 
 ## Reproduce the results
 
-Use the full repository and Python 3.12. I saved the plots and tables in [all four notebooks](notebooks/README.md). These commands open the radius study on Linux or macOS.
+Use the full repository and Python 3.12. I saved the plots and tables in [all five notebooks](notebooks/README.md). These commands open the radius study on Linux or macOS.
 
 ```bash
 git clone https://github.com/Tihulu/400-Project-METU.git
@@ -134,7 +144,7 @@ python further/optimizers.py --check
 python web/source/verify.py
 ```
 
-Compare the output with [39 reference radii](reproduction/reference/radius.csv) and [the two noiseless fits](reproduction/reference/comparison-en.svg). [Regenerate the five new tables](further/README.md#reproduce-the-five-calculations) or [build the site](web/README.md). The [optional IBM setup](notebooks/README.md#ibm) keeps `SEND_TO_QPU = False` by default. Check your quota and costs before enabling it.
+Compare the output with [39 reference radii](reproduction/reference/radius.csv) and [the two noiseless fits](reproduction/reference/comparison-en.svg). [Regenerate the seven tables](further/README.md#reproduce-the-five-calculations) or [build the site](web/README.md). The [optional IBM setup](notebooks/README.md#ibm) keeps `SEND_TO_QPU = False` by default. Check your quota and costs before enabling it.
 
 <a name="explore-the-project"></a>
 

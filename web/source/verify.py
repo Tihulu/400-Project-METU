@@ -139,3 +139,20 @@ for a in modes:
         block = fourier.conj().T @ p_squared @ fourier
         assert_allclose(trial @ block @ trial, np.pi/16*(3+a+2*b+2*a*b), atol=1e-14)
 print('Paper comparison, thermal spectrum and band integral OK.')
+
+# Check both input tables and the physical domain of the static energy.
+assert len(study['hamiltonian']) == 100 and len(study['shell']) == 7
+for values, row in zip(study['hamiltonian'], read_table('hamiltonian'), strict=True):
+    assert values == [float(row[k]) if row[k] else None
+                      for k in ('rho','R','E5','E12','T_slice','E_inf')]
+    rho, R, e5, e12, spatial, energy = values
+    psi = 1 + 2.5/rho
+    assert_allclose([R, e5, e12, spatial], [rho*psi**2, np.pi/32*psi**.25,
+                    2*e5, np.pi/16/psi**4], rtol=2e-10, atol=0)
+    if rho <= 2.5:
+        assert energy is None
+    else:
+        assert_allclose(energy, (1-2.5/rho)/psi*np.sqrt(1+2*spatial), rtol=2e-10)
+for point, row in zip(study['shell'], read_table('shell'), strict=True):
+    assert point == [int(row['n']), float(row['proper']), float(row['areal'])]
+print('100 radii and 7 shell refinements verified.')

@@ -68,7 +68,7 @@ EXPERIMENTS
 <section id="notebooks" class="band"><div class="wrap">
 <div class="eyebrow">«Reproducibility|Yeniden üretilebilirlik»</div>
 <h2>«Run the experiments|Deneyleri çalıştır»</h2>
-<p class="intro">«Read the saved results on GitHub or run the notebooks locally. The radius study reads the archive and the results in the full repository. Once installed, all four notebooks work offline.|Kayıtlı sonuçları GitHub’da inceleyebilir veya defterleri kendi bilgisayarında çalıştırabilirsin. Yarıçap incelemesi depodaki arşiv ve veri dosyalarını kullanıyor. Kurulumdan sonra dört çalışma da çevrimdışı çalışıyor.»</p>
+<p class="intro">«Read the saved results on GitHub or run the notebooks locally. The radius study reads the archive and the results in the full repository. Once installed, all five notebooks work offline.|Kayıtlı sonuçları GitHub’da inceleyebilir veya defterleri kendi bilgisayarında çalıştırabilirsin. Yarıçap incelemesi depodaki arşiv ve veri dosyalarını kullanıyor. Kurulumdan sonra beş çalışma da çevrimdışı çalışıyor.»</p>
 <div class="resources">RESOURCES</div>
 <details open><summary>«Set up a local experiment|Yerel deney ortamı»</summary>
 <p>«In a terminal with Git and Python 3.12, create a clean environment. In JupyterLab choose Kernel → Restart Kernel and Run All Cells.|Git ve Python 3.12 kurulu bir bilgisayarda terminali açıp temiz bir ortam oluştur. JupyterLab’de Kernel → Restart Kernel and Run All Cells seçeneğiyle tüm hücreleri çalıştır.»</p>

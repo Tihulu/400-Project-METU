@@ -128,6 +128,45 @@
   $('reset').addEventListener('click',geo);
   $('throat').onclick=()=>{$('radius').value=+$('mass').value/2;$('radius').dispatchEvent(new Event('input'));};
   $('peak').onclick=()=>{$('mass').value=5;$('radius').value=.2;document.querySelector('[data-width="4"]').click();geo();};
+  function showHamiltonian(){
+    const rho=slide('h-rho'), rows=study.hamiltonian, selected=rows[Math.round(rho*10)-1];
+    $('h-value').textContent=number(rho,1);
+    const x=r=>62+401*r/10, y=v=>16-27*Math.log10(v);
+    let chart='';
+    for(let i=0;i<=7;i++){
+      const yy=16+27*i;
+      chart+=line(62,yy,463,yy)+label(52,yy+5,['1','10⁻¹','10⁻²','10⁻³','10⁻⁴','10⁻⁵','10⁻⁶','10⁻⁷'][i],'end');
+    }
+    for(const a of [0,2.5,5,7.5,10]) chart+=label(x(a),228,number(a,a%1?1:0));
+    chart+='<path d="M'+x(2.5)+' 16V205" stroke="#8d9cb2" stroke-dasharray="4 4"/>';
+    chart+=line(x(rho),16,x(rho),205,'#e1e6ee');
+    const colors=['#ffbf7e','#c3acff','#87d9cd'];
+    colors.forEach((c,i)=>{
+      const points=rows.map(row=>x(row[0]).toFixed(2)+','+y(row[i+2]).toFixed(2)).join(' ');
+      chart+='<polyline stroke="'+c+'" stroke-width="2.8" fill="none" points="'+points+'"/>';
+      chart+='<circle cx="'+x(rho)+'" cy="'+y(selected[i+2])+'" r="5" stroke="#111923" fill="'+c+'"/>';
+    });
+    $('h-chart').innerHTML=chart+label(15,228,'ρ');
+    stats('h-rows',[
+      [t('Eq. 5 · poster','Denklem 5 · poster'),number(selected[2],8)],
+      [t('Eq. 12 · Pauli','Denklem 12 · Pauli'),number(selected[3],8)],
+      [t('Spatial · T₀','Uzaysal · T₀'),number(selected[4],8)],
+      [t('Areal radius · R','Alan yarıçapı · R'),number(selected[1],5)],
+      [t('Total · E∞','Toplam · E∞'),selected[5]===null?'—':number(selected[5],8)]
+    ]);
+    colors.forEach((c,i)=>$('h-rows').children[i].style.color=c);
+  }
+  $('h-rho').oninput=showHamiltonian;
+  for(const btn of document.querySelectorAll('#h-presets button')){
+    btn.onclick=()=>{$('h-rho').value=btn.dataset.rho;showHamiltonian();};
+  }
+  study.shell.forEach(([n],i)=>$('shell-n').add(new Option(String(n),String(i))));
+  $('shell-n').onchange=()=>{
+    const [,a,b]=study.shell[+$('shell-n').value];
+    $('shell-compare').textContent='E(s) = '+number(a,10)+' · E(R) = '+number(b,10)+' · |Δ| = '+scientific(Math.abs(a-b));
+  };
+  $('shell-n').onchange();
+  showHamiltonian();
   const switches=Array.from(document.querySelectorAll('[data-lab]'));
   function choose(id){
     for(const button of switches){
@@ -138,6 +177,7 @@
   }
   function route(){
     const name=location.hash.slice(1);
+    if(name==='further') choose('hamiltonian');
     if(switches.some(b=>b.dataset.lab===name)){
       choose(name);
       $('further').scrollIntoView();

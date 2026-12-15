@@ -2,6 +2,8 @@
 
 [English](sources.md) · [Yarıçap incelemesi](README.tr.md) · [Proje](../README.tr.md) · [Sunum](../Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf) · [Poster](../Project%20poster%20400.pdf) · [Türetim](../docs/model.tr.md)
 
+Artık [iki parçacık Hamiltonyenini de türetiyorum](../further/hamiltonian.tr.md) ve [iki ızgarayı karşılaştırıyorum](../notebooks/hamiltonian.tr.ipynb). Aşağıda dördüncü dereceden kök posterdeki seçimi gösteriyor.
+
 Sunumun üçüncü slaytında ve posterin özetinde, varyasyonel kuantum özdeğer çözücüsüyle (VQE) tahmin ettiğim temel durum enerjisinin yarıçapla nasıl değiştiğini sordum. Beni bu deneye yönelten, kuantum mekaniğinde tersinirlik ve bilgi kaybı üzerine sorulardı. Deneyde her yarıçap için sonlu boyutlu bir Hamiltonyenin beklenen değerini hesapladım. Aşağıdaki kontrolleri projeyi yeniden incelerken yaptım. Sayfa numaralarını verirken her PDF’in ilk sayfasını 1 olarak aldım.
 
 ## Hangi Hamiltonyenle hesap yaptım?

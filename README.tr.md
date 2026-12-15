@@ -1,13 +1,13 @@
 # Schwarzschild geometrisinden esinlenen bir Hamiltonyeni dört kübitle sınamak
 
-**[English](README.md)** · [Etkileşimli deney](https://tihulu.github.io/400-Project-METU/tr.html) · [Makale ve kod](https://tihulu.github.io/400-Project-METU/tr.html#paper) · [17 slaytlık sunum](https://tihulu.github.io/400-Project-METU/tr.html#presentation) · [Çalıştırılmış defter](notebooks/radius-study.tr.ipynb) · [Kurulum](#sonuçları-yeniden-üret) · [2022 arşivi](#2022-arşivi)
+**[English](README.md)** · [Etkileşimli deney](https://tihulu.github.io/400-Project-METU/tr.html) · [Makale ve kod](https://tihulu.github.io/400-Project-METU/tr.html#paper) · [Eylemden Hamiltonyene](https://tihulu.github.io/400-Project-METU/tr.html#hamiltonian) · [19 slaytlık sunum](https://tihulu.github.io/400-Project-METU/tr.html#presentation) · [Çalıştırılmış defter](notebooks/radius-study.tr.ipynb) · [Kurulum](#sonuçları-yeniden-üret) · [2022 arşivi](#2022-arşivi)
 
 **Çağıl Benibol** · Orta Doğu Teknik Üniversitesi, Fizik Bölümü · PHYS 400 · 2022  
 Proje danışmanı · Dr. Osman Barış Malcıoğlu
 
 Fizik 400 projesine [Hawking ışımasını VQE ile inceleyen bir makaleden](https://arxiv.org/abs/2112.15508) yola çıkarak başladım. [Sunumumun](Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf) üçüncü slaytında kara deliklerin bilgiyi yok edip edemeyeceğini sormuştum. Bugün o grafiklere dönünce önce daha temel bir soruya cevap vermem gerekiyor. **Düşey eksene koyduğum enerji neyin enerjisiydi?**
 
-Serbest bir deneme parçacığı için kurduğum küçük modelde kinetik enerjinin alabileceği en düşük değeri aradım. Kara delik, hesabın içine bir çarpandaki $M$ kütlesiyle giriyor. Dört kübit, denediğim kuantum durumunun on altı genliğini taşıyor. Varyasyonel kuantum özdeğer çözücüsü (VQE) devrenin açılarını değiştirerek ortalama enerjiyi düşürmeye çalışıyor. Ben de matrisi köşegenleştirip sonucu kontrol ettim. Grafikteki sayı bu şekilde kodladığım sisteme ait. Buradan kara deliğin toplam enerjisini ya da dışarı kaçan bir fotonun enerjisini okuyamam.
+Serbest bir deneme parçacığından yola çıktım. Üç momentum karesiyle kurduğum küçük bir matrisin en düşük enerjisini aradım. Kara delik, hesabın içine bir çarpandaki $M$ kütlesiyle giriyor. Dört kübit, denediğim kuantum durumunun on altı genliğini taşıyor. Varyasyonel kuantum özdeğer çözücüsü (VQE) devrenin açılarını değiştirerek ortalama enerjiyi düşürmeye çalışıyor. Ben de matrisi köşegenleştirip sonucu kontrol ettim. Grafikteki sayı bu şekilde kodladığım sisteme ait. Buradan kara deliğin toplam enerjisini ya da dışarı kaçan bir fotonun enerjisini okuyamam.
 
 Örneğin $M=5$ ve $r=1$ için posterdeki modelde **0,134282** buluyorum. Bu sayı model biriminde. Temel durumda üç momentum karesinin katkısı sırasıyla $0,\pi/8,0$. Ortadaki terim iki komşusuyla da kübit paylaştığı için onlar sıfırken kendisi sıfıra inemiyor. [Dört işareti değiştirerek deneyebilirsin.](https://tihulu.github.io/400-Project-METU/tr.html#paper) Üç eksene ayrı yazmaçlar verince minimum sıfıra düşüyor. Kodlama seçiminin fiziksel yorumu nasıl etkilediğini en iyi bu örnekte görebiliyorum.
 
@@ -94,6 +94,16 @@ Bir $P$ Pauli dizisinin katsayısı $c_P=2^{-q}\operatorname{Tr}(PK)$. Dört kü
 
 ## Posterden sonra ne denedim?
 
+### Eylemden başlarsam ne buluyorum?
+
+Uzaysal kinetik enerji için $\psi=1+M/(2\rho)$ ile $H_\Sigma=\psi^{-4}p^2/(2m)$ elde ediyorum. 2022’de makaledeki dördüncü dereceden kökü kullanmışım. Aynı momentum ızgarasında $M=5$, $m=1$ ve $\rho=1$ seçince **0,00130845** buluyorum. 5. denklem **0,13428172**, 12. denklem **0,26856345** veriyor. Hesaplar daha optimizasyona başlamadan ayrılıyor. Sonsuzdaki gözlemcinin enerjisinde ayrıca kırmızıya kayma çarpanı ve durgun kütle var.
+
+Sonra dalga fonksiyonunu ufkun dışında iki duvar arasında çözdüm. 16 radyal noktada iki modlu VQE ile 0,00788423, köşegenleştirmeyle 0,00788418 buldum. Bu yeni problemi 1.024 noktada çözünce 0,00790568 elde ettim. Enerjinin ölçeği seçtiğim duvarlara bağlı.
+
+[Eğrileri karşılaştır](https://tihulu.github.io/400-Project-METU/tr.html#hamiltonian) · [Türetim](further/hamiltonian.tr.md) · [Çalıştırılmış defter](notebooks/hamiltonian.tr.ipynb) · [100 yarıçap](further/hamiltonian.csv) · [Izgara yakınsaması](further/shell.csv)
+
+### Özgün matriste hangi yöntem daha iyi çalıştı?
+
 [Altı yönteme](https://tihulu.github.io/400-Project-METU/tr.html#optimizers) aynı on başlangıç noktasını verdim. Her denemede en fazla 768 enerji hesabına izin verdim. Kesin beklenen değerlerle en küçük ortanca hata SLSQP’deydi. Her adımda 1.024 yeni ölçüm aldığımda bu devrede en iyi sonucu Rotosolve verdi. Aşağıdaki tabloda her yöntemin bulduğu son açılardaki enerjiyi kesin olarak hesaplayıp $\pi/16$ ile karşılaştırdım.
 
 | Ölçümle optimizasyon | Ortanca enerji hatası | %1 içinde kalan |
@@ -111,7 +121,7 @@ Son devreleri 4.096 bağımsız ölçümle tekrar değerlendirdiğimde on Rotoso
 
 ## Sonuçları yeniden üret
 
-[Dört defterin](notebooks/README.tr.md) de grafiklerini ve tablolarını kaydettim. Yeniden çalıştırmak için deponun tamamı ve Python 3.12 gerekiyor. Linux ve macOS’ta şu komutları kullanabilirsin.
+[Beş defterin](notebooks/README.tr.md) de grafiklerini ve tablolarını kaydettim. Yeniden çalıştırmak için deponun tamamı ve Python 3.12 gerekiyor. Linux ve macOS’ta şu komutları kullanabilirsin.
 
 ```bash
 git clone https://github.com/Tihulu/400-Project-METU.git
@@ -134,7 +144,7 @@ python further/optimizers.py --check
 python web/source/verify.py
 ```
 
-Çıktıyı [39 yarıçap için referans değerlerle](reproduction/reference/radius.csv) ve [iki gürültüsüz denemeyle](reproduction/reference/comparison-tr.svg) karşılaştırabilirsin. [Beş yeni tabloyu üretmek](further/README.tr.md#beş-hesabı-yeniden-çalıştırma) ve [siteyi derlemek](web/README.md) için komutları ilgili klasörlere koydum. [IBM Quantum örneğinde](notebooks/README.tr.md#ibm) `SEND_TO_QPU = False` bıraktım. Gerçek işlemciye iş göndermeden önce kotanı ve ücretleri kontrol et.
+Çıktıyı [39 yarıçap için referans değerlerle](reproduction/reference/radius.csv) ve [iki gürültüsüz denemeyle](reproduction/reference/comparison-tr.svg) karşılaştırabilirsin. [Yedi tabloyu üretmek](further/README.tr.md#beş-hesabı-yeniden-çalıştırma) ve [siteyi derlemek](web/README.md) için komutları ilgili klasörlere koydum. [IBM Quantum örneğinde](notebooks/README.tr.md#ibm) `SEND_TO_QPU = False` bıraktım. Gerçek işlemciye iş göndermeden önce kotanı ve ücretleri kontrol et.
 
 <a name="projede-yolunu-bul"></a>
 

@@ -376,4 +376,13 @@ nav{gap:clamp(16px,2vw,30px)}
 #ab tbody th{text-align:left}
 #ratio,#freq{display:block;width:100%;margin:16px auto 20px}
 @media(min-width:931px) and (max-width:1110px){.brand span{display:none}.bar nav{font-size:13px;gap:13px}.tools{gap:13px}#labswitch button{padding-inline:13px}}
-@media(max-width:600px){#paper .labpair{margin-top:30px}#ab td,#ab th,.bench #specout dd{font-size:14px}.bench #specout dt{font-size:13px}.spins button{width:17%}#paper h4{font-size:15px}#pairmin{font-size:13px}#pairread dt,#pairread dd{font-size:14px}#labswitch button:last-child{grid-column:span 2}}
+@media(max-width:600px){#paper .labpair{margin-top:30px}#ab td,#ab th,.bench #specout dd{font-size:14px}.bench #specout dt{font-size:13px}.spins button{width:17%}#paper h4{font-size:15px}#pairmin{font-size:13px}#pairread dt,#pairread dd{font-size:14px}}
+
+#h-rho{display:block;width:100%;margin:16px 0}
+#h-rows dt{color:inherit}
+#h-rows div:nth-child(-n+3) dt:before{content:"";display:inline-block;width:15px;height:3px;background:currentColor;vertical-align:middle;margin-right:8px}
+#hamiltonian summary{line-height:1.45}
+#hamiltonian select{display:inline-block;font:inherit;color:var(--gold);background:var(--panel);padding:4px 10px;border:1px solid var(--line);border-radius:6px;margin-left:10px}
+#shell-compare{font-variant-numeric:tabular-nums}
+@media(min-width:931px){#labswitch button{padding-inline:12px}}
+@media(max-width:600px){#h-rows dt,#h-rows dd{font-size:13px}#h-rows div{gap:4px}#h-rows div:nth-child(-n+3) dt:before{width:9px;margin-right:5px}}

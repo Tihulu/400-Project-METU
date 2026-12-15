@@ -2,6 +2,8 @@
 
 [Project overview](../README.md) · [Türkçe](model.tr.md) · [Poster](../Project%20poster%20400.pdf) · [Slides](../Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf)
 
+I now [derive both particle Hamiltonians](../further/hamiltonian.md) and [test the two grids](../notebooks/hamiltonian.ipynb). The fourth root below identifies the poster convention.
+
 I opened my 2022 talk with a question about reversibility. I wanted to see how far I could get with a quantum circuit and a free particle on a spatial slice of Schwarzschild spacetime. The observable I chose was the lowest eigenvalue of a finite Hamiltonian at a series of radii. That choice matters. Each estimate starts a new calculation. There is no state falling through the horizon from one point to the next.
 
 I also need to correct a sentence on slide 3. [Kohli](https://arxiv.org/abs/1110.6204) discusses a conditional zero of the wavefunction at the singularity in his coordinates and qualifies the geometric argument. I had placed that zero at the horizon. Neither a node nor a disagreement between two energy curves tests the unitarity of evaporation. I went back through [the slide and poster references](../further/sources.md) to check which statements survive the calculation.
