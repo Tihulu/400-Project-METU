@@ -4,8 +4,8 @@
 <title>Variational Quantum Estimation of the Ground-State Energy of a Test Particle in a Schwarzschild-Inspired Geometry</title>
 <meta name="description" content="Schwarzschild geometrisinden esinlenen bir modelde deneme parçacığının en düşük kinetik enerjisini VQE ile hesapladım. Makaledeki denklemleri sınayıp yarıçap taramasını tekrarla. Çağıl Benibol.">
 <meta name="theme-color" content="#070a10"><link rel="icon" href="orbit.svg">
-<link rel="stylesheet" href="type.css?v=78976a05f248b20d"><link rel="stylesheet" href="math.css?v=b7a8cd5fca2d63a3"><link rel="stylesheet" href="lab.css?v=206f0fabb68d349a">
-<script defer src="lab-data.js?v=f01ac2cd75e6b0c1"></script><script defer src="lab.js?v=6771e846d0097041"></script></head>
+<link rel="stylesheet" href="type.css?v=78976a05f248b20d"><link rel="stylesheet" href="math.css?v=b7a8cd5fca2d63a3"><link rel="stylesheet" href="lab.css?v=dbced598aef728e6">
+<script defer src="lab-data.js?v=f01ac2cd75e6b0c1"></script><script defer src="lab.js?v=9eeb2d28f3dfe2aa"></script></head>
 <body>
 <a class="skip" href="#model">Modele geç</a>
 <header><div class="wrap bar">
@@ -1293,19 +1293,27 @@ c-1 5-5 9-11 9h-2L532 67 19 159h-2c-5 0-9-4-11-9l-5-22c-1-6 2-12 8-13z"/></svg><
 <div id="sk-live">
 <div class="sk-layout">
 <div class="sk-settings">
+<div id="sk-source">
+<div id="sk-source-title">Hawking fotonları · Tek kara delik</div>
+<svg id="sk-source-chart" viewBox="0 0 280 146" role="img" aria-labelledby="sk-source-title" aria-describedby="sk-peak sk-source-note"></svg>
+<div id="sk-peak"></div>
+<p id="sk-source-note">Foton sayı spektrumunu tepe değerine böldüm. Yatay eksen kütleye göre değişir.</p>
+</div>
+<div class="sk-population" data-sk-model>
 <label>Kütle <output id="sk-m-label" for="sk-m"></output><input type="range" min="12" max="14" step="any" id="sk-m" value="12.30103"></label>
 <label>Karanlık madde payı <output id="sk-f-label" for="sk-f"></output><input type="range" min="-12" max="0" step="any" value="-7" id="sk-f"></label>
 <label>Kırmızıya kayma sınırı <output id="sk-z-label" for="sk-z"></output><input type="range" min=".1" max="10" step=".1" value="5" id="sk-z"></label>
+</div>
 <label>Galaktik ön plan uyumu<select id="sk-fit"><option value="region">10° &lt; |b| &lt; 80°</option><option value="all">Tüm gökyüzü · Toplam</option></select></label>
 <label>Gözlenen enerji aralığı<select id="sk-bin"></select></label>
 </div>
 <div class="sk-plot">
-<div class="sk-key" id="egret-background"><span>━ EGRET · Galaksi dışı arka plan</span><span>◆ Hawking modeli · Birincil fotonlar</span></div>
-<p id="sk-meaning">Her mavi çizgi, bir enerji bandında Samanyolu’nun modellenen katkısı çıkarıldıktan sonra kalan gama ışını şiddetinin tahminini gösteriyor. Bu arka plana birçok kaynak katkıda bulunabilir. Turuncu baklavalar kara delik modelimin öngördüğü katkıyı gösteriyor.</p>
+<div class="sk-key" id="egret-background"><span>━ EGRET · Galaksi dışı arka plan</span><span data-sk-model>◆ Hawking modeli · Birincil fotonlar</span></div>
+<p id="sk-meaning">Her mavi çizgi, bir enerji bandında Samanyolu’nun modellenen katkısı çıkarıldıktan sonra kalan gama ışını şiddetinin tahminini gösteriyor. Bu arka plana birçok kaynak katkıda bulunabilir. <span data-sk-model>Turuncu baklavalar kara delik topluluğunun hesaplanan katkısını gösteriyor.</span></p>
 <div class="sk-unit">Bant başına foton · cm⁻² s⁻¹ sr⁻¹</div>
 <svg id="sk-chart" role="img" aria-labelledby="egret-background" aria-describedby="sk-meaning sk-descr"></svg>
 <div class="sk-axis">Gözlenen foton enerjisi (MeV)</div>
-<p id="sk-descr">Grafikten ya da menüden bir bant seç. Hata çubuklarında istatistik ve aygıt hatalarını kareleri toplamının kareköküyle birleştirdim. Oklar grafiğin altında kalan değerleri, çizgiler sayısal kesimi gösteriyor.</p>
+<p id="sk-descr">Grafikten ya da menüden bir bant seç. Hata çubuklarında istatistik ve aygıt hatalarını kareleri toplamının kareköküyle birleştirdim. <span data-sk-model>Oklar grafiğin altında kalan değerleri, çizgiler sayısal kesimi gösteriyor.</span></p>
 <details id="sk-fit-note"><summary>EGRET verilerinden arka plan nasıl hesaplandı?</summary>
 <p>Strong, Moskalenko ve Reimer her enerji bandında, gökyüzünün farklı yönlerinde ölçülen şiddeti Samanyolu’nun gama ışını modeliyle karşılaştırıp verilere bir doğru uydurdu.</p>
 <div class="eq"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>I</mi><mrow><mi mathvariant="normal">E</mi><mi mathvariant="normal">G</mi><mi mathvariant="normal">R</mi><mi mathvariant="normal">E</mi><mi mathvariant="normal">T</mi></mrow></msub><mo stretchy="false">(</mo><mover accent="true"><mi>n</mi><mo>^</mo></mover><mo stretchy="false">)</mo><mo>≃</mo><mi>a</mi><mtext> </mtext><msub><mi>I</mi><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">W</mi></mrow></msub><mo stretchy="false">(</mo><mover accent="true"><mi>n</mi><mo>^</mo></mover><mo stretchy="false">)</mo><mo>+</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">I_{\rm EGRET}(\hat n)\simeq a\,I_{\rm MW}(\hat n)+B</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.07847em;">I</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0785em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">EGRET</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6944em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">n</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.25em;"><span class="mord">^</span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≃</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">a</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.07847em;">I</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0785em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight" style="margin-right:0.01389em;">MW</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6944em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">n</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.25em;"><span class="mord">^</span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.05017em;">B</span></span></span></span></span></div>
@@ -1315,10 +1323,12 @@ c-1 5-5 9-11 9h-2L532 67 19 159h-2c-5 0-9-4-11-9l-5-22c-1-6 2-12 8-13z"/></svg><
 </div>
 <div class="sk-read" aria-live="polite">
 <div><span id="sk-energy"></span><strong id="sk-observed"></strong><small>EGRET arka plan tahmini ± belirsizlik</small></div>
-<div><span>Kara delik topluluğu</span><strong id="sk-pred"></strong><small>Yalnız birincil fotonlar</small></div>
-<div><span>Model / EGRET arka planı</span><strong id="sk-ratio"></strong><small id="sk-match"></small></div>
+<div data-sk-model><span>Kara delik topluluğu</span><strong id="sk-pred"></strong><small>Yalnız birincil fotonlar</small></div>
+<div data-sk-model><span>Model / EGRET arka planı</span><strong id="sk-ratio"></strong><small id="sk-match"></small></div>
+<div id="sk-gap" hidden><span>Seçilen bandın alt sınırı / yayım tepesi</span><strong id="sk-separation"></strong><small>Kozmolojik kırmızıya kayma öncesi enerjiye göre</small></div>
 </div>
-<div class="sk-tools"><button id="sk-equal">Bu bandı eşleştir</button><button id="sk-export">On bandı indir ↓ CSV</button></div>
+<div class="sk-tools"><button id="sk-equal" data-sk-model>Bu bandı eşleştir</button><button id="sk-export">On bandı indir ↓ CSV</button></div>
+<div data-sk-model>
 <p id="sk-hint"></p>
 <div class="sk-question">
 <div><h3>Şimdi de biçimleri karşılaştır</h3>
@@ -1332,6 +1342,7 @@ c-1 5-5 9-11 9h-2L532 67 19 159h-2c-5 0-9-4-11-9l-5-22c-1-6 2-12 8-13z"/></svg><
 <p id="sk-bias"></p></div>
 <p>Üç değer de aynı yayılan frekans aralığındaki bant şiddetini veriyor, 0,02 ≤ w ≤ 0,60. Önceki deneyden yalnızca bozon doluluğunu aldım. Her üçünde de geçiş olasılığını fotonlar için hesapladım. Aer’de her devre ayarı için 4.096 ölçümle 24 denemenin ortalamasını aldım. Ek okuma hatası yok. Yüksek w’deki küçük doluluk hataları integrali belirleyebiliyor. Ana grafikte analitik Bose çarpanını kullandım.</p>
 </details>
+</div>
 </div>
 <div id="qsky-panel" role="region" aria-labelledby="qsky-title">
 <h3 id="qsky-title">Devre ne sıklıkla bir foton gösterecek?</h3>

@@ -4,8 +4,8 @@
 <title>Variational Quantum Estimation of the Ground-State Energy of a Test Particle in a Schwarzschild-Inspired Geometry</title>
 <meta name="description" content="My PHYS 400 experiment on the lowest kinetic energy of a test particle in a Schwarzschild-inspired model. Check the paper and repeat the radius scan. Çağıl Benibol.">
 <meta name="theme-color" content="#070a10"><link rel="icon" href="orbit.svg">
-<link rel="stylesheet" href="type.css?v=78976a05f248b20d"><link rel="stylesheet" href="math.css?v=b7a8cd5fca2d63a3"><link rel="stylesheet" href="lab.css?v=206f0fabb68d349a">
-<script defer src="lab-data.js?v=f01ac2cd75e6b0c1"></script><script defer src="lab.js?v=6771e846d0097041"></script></head>
+<link rel="stylesheet" href="type.css?v=78976a05f248b20d"><link rel="stylesheet" href="math.css?v=b7a8cd5fca2d63a3"><link rel="stylesheet" href="lab.css?v=dbced598aef728e6">
+<script defer src="lab-data.js?v=f01ac2cd75e6b0c1"></script><script defer src="lab.js?v=9eeb2d28f3dfe2aa"></script></head>
 <body>
 <a class="skip" href="#model">Go to model</a>
 <header><div class="wrap bar">
@@ -1293,19 +1293,27 @@ c-1 5-5 9-11 9h-2L532 67 19 159h-2c-5 0-9-4-11-9l-5-22c-1-6 2-12 8-13z"/></svg><
 <div id="sk-live">
 <div class="sk-layout">
 <div class="sk-settings">
+<div id="sk-source">
+<div id="sk-source-title">Hawking photons · One black hole</div>
+<svg id="sk-source-chart" viewBox="0 0 280 146" role="img" aria-labelledby="sk-source-title" aria-describedby="sk-peak sk-source-note"></svg>
+<div id="sk-peak"></div>
+<p id="sk-source-note">Photon number spectrum, scaled to its peak. The horizontal axis follows the mass.</p>
+</div>
+<div class="sk-population" data-sk-model>
 <label>Mass <output id="sk-m-label" for="sk-m"></output><input type="range" min="12" max="14" step="any" id="sk-m" value="12.30103"></label>
 <label>Dark matter fraction <output id="sk-f-label" for="sk-f"></output><input type="range" min="-12" max="0" step="any" value="-7" id="sk-f"></label>
 <label>Redshift cutoff <output id="sk-z-label" for="sk-z"></output><input type="range" min=".1" max="10" step=".1" value="5" id="sk-z"></label>
+</div>
 <label>Galactic foreground fit<select id="sk-fit"><option value="region">10° &lt; |b| &lt; 80°</option><option value="all">All sky · Total</option></select></label>
 <label>Observed energy band<select id="sk-bin"></select></label>
 </div>
 <div class="sk-plot">
-<div class="sk-key" id="egret-background"><span>━ EGRET · Extragalactic background</span><span>◆ Hawking model · Primary photons</span></div>
-<p id="sk-meaning">Each blue line shows the estimated gamma-ray intensity left in one energy band after accounting for the Milky Way’s emission. Many sources can contribute to this background. The orange diamonds show how much my black hole model predicts.</p>
+<div class="sk-key" id="egret-background"><span>━ EGRET · Extragalactic background</span><span data-sk-model>◆ Hawking model · Primary photons</span></div>
+<p id="sk-meaning">Each blue line shows the estimated gamma-ray intensity left in one energy band after accounting for the Milky Way’s emission. Many sources can contribute to this background. <span data-sk-model>The orange diamonds show the predicted contribution from the black hole population.</span></p>
 <div class="sk-unit">Photons per band · cm⁻² s⁻¹ sr⁻¹</div>
 <svg id="sk-chart" role="img" aria-labelledby="egret-background" aria-describedby="sk-meaning sk-descr"></svg>
 <div class="sk-axis">Observed photon energy (MeV)</div>
-<p id="sk-descr">Select a band on the plot or in the menu. Whiskers combine statistical and instrument errors in quadrature. Arrows mark predictions below the plot. A dash marks the numerical cutoff.</p>
+<p id="sk-descr">Select a band on the plot or in the menu. Whiskers combine statistical and instrument errors in quadrature. <span data-sk-model>Arrows mark predictions below the plot. A dash marks the numerical cutoff.</span></p>
 <details id="sk-fit-note"><summary>How was the EGRET residual estimated?</summary>
 <p>In each energy band, Strong, Moskalenko and Reimer compared the measured intensity in different sky directions with a model of Galactic emission. They fitted a straight line.</p>
 <div class="eq"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>I</mi><mrow><mi mathvariant="normal">E</mi><mi mathvariant="normal">G</mi><mi mathvariant="normal">R</mi><mi mathvariant="normal">E</mi><mi mathvariant="normal">T</mi></mrow></msub><mo stretchy="false">(</mo><mover accent="true"><mi>n</mi><mo>^</mo></mover><mo stretchy="false">)</mo><mo>≃</mo><mi>a</mi><mtext> </mtext><msub><mi>I</mi><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">W</mi></mrow></msub><mo stretchy="false">(</mo><mover accent="true"><mi>n</mi><mo>^</mo></mover><mo stretchy="false">)</mo><mo>+</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">I_{\rm EGRET}(\hat n)\simeq a\,I_{\rm MW}(\hat n)+B</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.07847em;">I</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0785em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">EGRET</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6944em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">n</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.25em;"><span class="mord">^</span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≃</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">a</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.07847em;">I</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0785em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight" style="margin-right:0.01389em;">MW</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6944em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">n</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.25em;"><span class="mord">^</span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.05017em;">B</span></span></span></span></span></div>
@@ -1315,10 +1323,12 @@ c-1 5-5 9-11 9h-2L532 67 19 159h-2c-5 0-9-4-11-9l-5-22c-1-6 2-12 8-13z"/></svg><
 </div>
 <div class="sk-read" aria-live="polite">
 <div><span id="sk-energy"></span><strong id="sk-observed"></strong><small>EGRET background estimate ± uncertainty</small></div>
-<div><span>Population model</span><strong id="sk-pred"></strong><small>Primary photons only</small></div>
-<div><span>Model / EGRET background</span><strong id="sk-ratio"></strong><small id="sk-match"></small></div>
+<div data-sk-model><span>Population model</span><strong id="sk-pred"></strong><small>Primary photons only</small></div>
+<div data-sk-model><span>Model / EGRET background</span><strong id="sk-ratio"></strong><small id="sk-match"></small></div>
+<div id="sk-gap" hidden><span>Selected band edge / emission peak</span><strong id="sk-separation"></strong><small>Energy ratio before cosmological redshift</small></div>
 </div>
-<div class="sk-tools"><button id="sk-equal">Match this band</button><button id="sk-export">Download ten bands ↓ CSV</button></div>
+<div class="sk-tools"><button id="sk-equal" data-sk-model>Match this band</button><button id="sk-export">Download ten bands ↓ CSV</button></div>
+<div data-sk-model>
 <p id="sk-hint"></p>
 <div class="sk-question">
 <div><h3>Now compare the shape</h3>
@@ -1332,6 +1342,7 @@ c-1 5-5 9-11 9h-2L532 67 19 159h-2c-5 0-9-4-11-9l-5-22c-1-6 2-12 8-13z"/></svg><
 <p id="sk-bias"></p></div>
 <p>All three entries are band intensities over the same emitted frequencies, 0.02 ≤ w ≤ 0.60. I reuse only the bosonic occupation. I replace the scalar transmission by the photon calculation throughout. For Aer I average 24 fits at 4,096 shots per setting without added readout errors. Tiny occupation errors at high w can dominate the integral. The main plot uses the analytic Bose factor.</p>
 </details>
+</div>
 </div>
 <div id="qsky-panel" role="region" aria-labelledby="qsky-title">
 <h3 id="qsky-title">How often will the circuit give me a photon?</h3>

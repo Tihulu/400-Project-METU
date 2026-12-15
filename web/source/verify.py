@@ -76,6 +76,8 @@ for page in ["index.html", "tr.html"]:
     assert {'hawking-lab','presentation-hawking','hl-ray','hl-fit','hl-pair','hl-wave'} <= parser.ids
     assert {'particle-lab','sky-lab','pt-H','pt-transfer','sk-chart','sk-ratio',
             'presentation-particle','presentation-sky'} <= parser.ids
+    assert {'sk-source-chart','sk-peak','sk-separation','sk-bin','sk-fit',
+            'sk-star','sk-observed','sk-export'} <= parser.ids
     assert {'ms-curve','ms-hist','measurements','presentation-shots','ms-rerun'} <= parser.ids
     assert {'pt-equation','pt-shift','pt-local-terms','pt-h-terms','pt-scale',
             'pt-vqe','ms-budget','ms-origin'} <= parser.ids
@@ -330,6 +332,13 @@ print('6,006 target fits and both interactive guides verified.')
 assert len(study['egret']) == 10 and len(study['photons']) == 532
 assert study['egret'] == [{k:float(v) for k,v in row.items()} for row in read_table('egret')]
 assert study['photons'] == [[float(row['w']),float(row['weight'])] for row in read_table('photon_barrier')]
+# The mini plot shows the photon number spectrum per energy, not its energy-weighted form.
+w, weight = np.asarray(study['photons']).T
+peak = w[np.argmax(weight/np.expm1(8*np.pi*w))]
+assert_allclose(peak, .228, atol=1e-10)
+hbar_eVs = 6.62607015e-34/(2*np.pi*1.602176634e-19)
+peak_eV = peak * hbar_eVs * 299792458**3 / (10*1.3271244e20)
+assert_allclose(peak_eV, 3.05e-12, rtol=.002, atol=0)
 first,second,*_ = read_table('sky')
 assert_allclose(float(first['ratio']),0.0201942,rtol=1e-5)
 assert_allclose(float(second['ratio'])/float(first['ratio']),0.05238,rtol=2e-4)
