@@ -1,4 +1,3 @@
-
 # Osilatör ve Schwarzschild geometrisinden esinlenen Hamiltonyenler için VQE
 
 **[English](README.md)** · [2022 posteri](../Project%20poster%20400.pdf) · [Sunum](../Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf) · [Kuramsal açıklama](../docs/model.tr.md)
@@ -7,17 +6,39 @@
 
 | Nereden başlamalı? | Neler deneyebilirsin? |
 |---|---|
+| **[İlk defter · Bazlardan işlemciye](bases-to-device.tr.ipynb)** | Fourier matrisini ve Pauli katsayılarını hesapla. Ölçüm sayılarından enerjiyi bul. Tüm hesabı çevrimdışı çalıştırıp isteğe bağlı IBM kodunu incele. |
 | **[Değişken kübit sayısıyla VQE](variable-width.tr.ipynb)** | 4, 5, 6, 7 ve 8 kübitli devreleri çalıştır. Sekiz kübit kullanan iki farklı Hamiltonyeni karşılaştır, dolanıklığı incele, kübit sayısını ve yarıçapı kendin seç. |
 | [Posterdeki örnek](VQE.tr.ipynb) | Dört kübitli çözümü adım adım türet. SLSQP ve SPSA yöntemlerini, 39 yarıçapı ve arşiv grafiklerindeki kesişmeyi incele. |
 
-İki defterde de çalıştırılmış hücreler, tablolar ve grafikler var. Tekrar çalıştırmak için deponun ana klasöründe Python 3.12 ortamını etkinleştirip aşağıdaki komutları kullan.
+## Deneyleri incele veya yeniden çalıştır
+
+[Etkileşimli rehber](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/tr#guide) · [Kısa Python örneği](../web/vqe_example.py) · [Arşiv taramalarını karşılaştır](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/tr#runs)
+
+Üç defterde de çıktılar kayıtlı. **[Bazlardan işlemciye](bases-to-device.tr.ipynb)** defterinde her kod hücresinden önce uyguladığı denklem var. 1–3. bölümlerde osilatör ve ayrık Fourier ızgarası, 4–6. bölümlerde Pauli ayrışımı ve kesin çözüm, 7–9. bölümlerde devre optimizasyonu ve ölçüm, 10. bölümde yarıçap taraması inceleniyor. 3. bölüme geçmeden önce [tarayıcıda bağıl fazı değiştir](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/tr#step-2).
+
+Depo kökünde etkinleştirilmiş bir Python 3.12 ortamında şu komutları çalıştır.
 
 ```bash
 python -m pip install -r notebooks/requirements.txt
-python -m jupyterlab notebooks/variable-width.tr.ipynb
+python -m jupyterlab notebooks/bases-to-device.tr.ipynb
 ```
 
-JupyterLab’de **Kernel → Restart Kernel and Run All Cells** seçeneğini kullan. Kurulumdan sonra defterler birbirinden bağımsız ve çevrimdışı çalışır. Yeni deneyler, bilgisayarın işlemcisi üzerinde gürültüsüz durum vektörü benzetimi kullanıyor.
+JupyterLab’de **Kernel → Restart Kernel and Run All Cells** seçeneğini kullan. Kurulumdan sonra defterler birbirinden bağımsız olarak bilgisayarının işlemcisinde çalışır. Durum vektöründeki beklenen değer, sonlu sayıda ölçüm ve bir aygıt modeli için devre derleme, hesabın farklı aşamalarını sınar. Kayıtlı yeni sonuçlar yerel benzetimden elde edildi.
+
+<a name="ibm" id="ibm"></a>
+
+## İsteğe bağlı IBM ortamı
+
+IBM Runtime bağımlılıkları için **ayrı** bir Python 3.12 ortamı oluştur. IBM Cloud SDK, varsayılan ortamdan farklı bir `python-dateutil` sürümü gerektiriyor. Depo kökünde yeni bir terminal açıp yalnızca [requirements-ibm.txt](requirements-ibm.txt) listesini kur.
+
+```bash
+python3.12 -m venv .venv-ibm
+source .venv-ibm/bin/activate
+python -m pip install -r notebooks/requirements-ibm.txt
+python -m jupyterlab notebooks/bases-to-device.tr.ipynb
+```
+
+İlk çalıştırmada `SEND_TO_QPU = False` kalsın. 9. bölümde, derlenmiş devredeki ölçüm bitlerinin sırası asimetrik bir durumla sınanıyor. Gerçek bir iş göndermek istersen [IBM erişimini](https://quantum.cloud.ibm.com/docs/en/guides/initialize-account) defter dışında yapılandır. Kotanı ve ücretleri kontrol ettikten sonra gönderimi etkinleştirip ilgili hücreyi **bir kez** çalıştır. Aynı oturumda ayrı sonuç hücresini çalıştır. Kaydetmeden önce seçeneği yeniden `False` yap. İşlemci adını, iş kimliğini, fiziksel kübit yerleşimini, toplam ölçüm sayısını ve sonuçların dağılımını sakla. Erişim bilgilerini deftere yazma.
 
 ## Kübit sayısı artınca ne değişiyor?
 

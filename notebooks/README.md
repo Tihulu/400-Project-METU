@@ -1,4 +1,3 @@
-
 # VQE for oscillator and Schwarzschild-inspired Hamiltonians
 
 **[Türkçe](README.tr.md)** · [2022 poster](../Project%20poster%20400.pdf) · [Slides](../Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf) · [Theory](../docs/model.md)
@@ -7,17 +6,39 @@
 
 | Start here | What to try |
 |---|---|
+| **[Start here · From bases to a device](bases-to-device.ipynb)** | Derive the Fourier matrix, project onto Pauli strings and recover an energy from counts. Run the entire example offline and inspect the optional IBM code. |
 | **[Variable-width VQE](variable-width.ipynb)** | Run 4, 5, 6, 7 and 8 qubits. Compare two different eight-qubit Hamiltonians, examine entanglement and choose your own width and radius. |
 | [The poster example](VQE.ipynb) | Work through the four-qubit derivation, SLSQP and SPSA, 39 radii and the crossing in the archived plots. |
 
-Both notebooks include executed cells, tables and plots. To rerun them from the repository root in an activated Python 3.12 environment, use
+## Read or rerun the experiments
+
+[Interactive guide](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/#guide) · [Short Python example](../web/vqe_example.py) · [Compare the saved scans](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/#runs)
+
+The three notebooks include saved outputs. In **[From bases to a device](bases-to-device.ipynb)**, each code cell follows the equation it implements. Sections 1–3 compare the oscillator with the discrete Fourier grid, 4–6 build and solve the Pauli operator, 7–9 train and measure the circuit, and 10 tests the radius sweep. Try changing the relative phase [in your browser](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/#step-2) before opening section 3.
+
+From the repository root in an activated Python 3.12 environment, run
 
 ```bash
 python -m pip install -r notebooks/requirements.txt
-python -m jupyterlab notebooks/variable-width.ipynb
+python -m jupyterlab notebooks/bases-to-device.ipynb
 ```
 
-Choose **Kernel → Restart Kernel and Run All Cells**. The notebooks run independently and offline after installation. The new experiments use noiseless statevectors on a CPU.
+Choose **Kernel → Restart Kernel and Run All Cells**. After installation, each notebook runs independently on a CPU. Statevector expectations, finite sampling and compilation for a simulated device exercise different parts of the calculation. The saved runs use no physical processor.
+
+<a name="ibm" id="ibm"></a>
+
+## Optional IBM environment
+
+Use a **separate** Python 3.12 environment for the IBM Runtime dependencies. The IBM Cloud SDK needs a different version of `python-dateutil` from the default environment. From a new terminal at the repository root, install [requirements-ibm.txt](requirements-ibm.txt) alone.
+
+```bash
+python3.12 -m venv .venv-ibm
+source .venv-ibm/bin/activate
+python -m pip install -r notebooks/requirements-ibm.txt
+python -m jupyterlab notebooks/bases-to-device.ipynb
+```
+
+Leave `SEND_TO_QPU = False` for the first run. Section 9 uses an asymmetric probe to test the readout mapping after routing. For an actual job, [configure IBM access](https://quantum.cloud.ibm.com/docs/en/guides/initialize-account) outside the notebook, check your quota and costs, then enable submission and execute that cell **once**. Run the separate result cell in the same session. Restore `False` before saving. Keep the device, job ID, physical layout, shots and counts with the experiment. Keep account credentials private.
 
 ## What changes with the number of qubits?
 
