@@ -94,9 +94,9 @@ def run(page, root, lang):
     assert value("pred") > 0
 
     sweep = field("sweep")
-    assert isclose(float(sweep.get_attribute("max")), log10(STAR), rel_tol=1e-6)
+    assert isclose(float(sweep.get_attribute("max")), log10(STAR*1e9), rel_tol=1e-6)
     sweep.press("End")
-    assert isclose(float(field("mass").input_value()), STAR, rel_tol=2e-5)
+    assert isclose(float(field("mass").input_value()), STAR*1e9, rel_tol=2e-5)
     sweep.press("Home")
     assert float(field("mass").input_value()) == 1e12
     assert isclose(value("pred"), 4.532e-6, rel_tol=.001)

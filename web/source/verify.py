@@ -61,7 +61,7 @@ for page in ["index.html", "tr.html"]:
     parser = Reader()
     html = (web / page).read_text(encoding="utf-8")
     # Verify both languages against the final files, including the CSS bundle.
-    for name in ('type.css', 'math.css', 'lab.css', 'lab-data.js', 'lab.js'):
+    for name in ('type.css', 'math.css', 'lab.css', 'lab-data.js', 'lab.js', 'stellar.js', 'stellar.css'):
         revision = hashlib.sha256((web/name).read_bytes()).hexdigest()[:16]
         assert html.count(f'"{name}?v={revision}"') == 1, (page, name)
         assert f'"{name}"' not in html, (page, name)
@@ -104,7 +104,10 @@ for page in ["index.html", "tr.html"]:
             path = unquote(target[len(github):].split("#")[0])
             assert (repo / path).is_file(), path
         elif not target.startswith("https://"):
-            assert (web / target).exists(), target
+            resource, _, section = target.partition("#")
+            assert (web / resource).exists(), target
+            if section:
+                assert f'id="{section}"' in (web / resource).read_text(encoding="utf-8"), target
     print(page, "links, math and Python blocks OK")
 
 # Reconstruct the Fourier grid independently of the cached values in lab.js.

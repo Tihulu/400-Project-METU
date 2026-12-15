@@ -4,6 +4,12 @@
 
 [English](README.md) · **[VQE laboratuvarını aç](https://tihulu.github.io/400-Project-METU/lab/tr.html)** · [Yedi sayfalık rapor](lab/report.tr.pdf) · [Çalıştırılmış Jupyter defteri](lab/walkthrough.tr.ipynb) · [Kod ve veriler](lab/README.tr.md) · **[Hawking Gözlemevi](https://tihulu.github.io/400-Project-METU/observatory/tr.html)**
 
+**[Gözlenen bir kütleyle başla](https://tihulu.github.io/400-Project-METU/lab/tr.html#observations)** · [İki devreyi tek defterde çalıştır](notebooks/stellar.tr.ipynb) · [Gözlem verileri, denklemler ve sayımlar](further/stellar.md)
+
+[3–8 kübitlik defterde](lab/extended.tr.ipynb) 11. bölüm aynı hesabı beş yöntemle denemeye açıyor. Burada sekiz tekrarın ortalamasını alıyorum. [Dört kübitli temel deneyde](lab/walkthrough.tr.ipynb) 32 tekrarın ortancasını kullanıyorum. İki deneyi de [19 adımlı laboratuvarda](https://tihulu.github.io/400-Project-METU/lab/tr.html) inceleyebilirsin.
+
+Bilgisayarda 10 Güneş kütleli bir kara deliğin çevresine bir kutu yerleştirebiliyorum. Peki gökyüzünde ne görebilirim? İki ayrı hesapta aynı kara delik kütlesini kullandım. Kutunun duvarını hareket ettirdiğimde parçacığın enerjisi değişiyor, foton tayfı aynı kalıyor.
+
 ## İki küresel duvar arasındaki parçacık
 
 Dört kübitle ne kadar küçük bir enerji farkını ayırt edebilirim? Bunu sınamak için spinsiz bir deneme parçacığını Schwarzschild kara deliğinin dışında iki küresel duvar arasına hapsettim. Duvarları kara delikten uzaklaştırırken aralarındaki öz uzaklığı sabit tuttum. Böylece kutunun genişlemesinden kaynaklanabilecek enerji değişimini devreden çıkardım.
@@ -39,6 +45,46 @@ Enerjiler model biriminde. Her satırda ayar başına 4.096 ölçüm var. [Hata 
 $R_{\rm in}/M=2{,}2$ konumunda geometri, düz kutuya göre enerjiyi $701{,}16\times10^{-6}$ artırıyor. İkinci sinüs modunu eklemek ise yalnızca ilk modu kullanmaya göre en düşük enerjiyi $2{,}16\times10^{-6}$ azaltıyor. İdeal açıda 4.096 ölçümlük tek dizinin standart hatası $4{,}52\times10^{-6}$. **Geometrinin etkisini açıkça görebiliyorum. Açıyı optimize etmenin getirdiği iyileşmeyi ölçmek daha zor.**
 
 Ayar başına ölçüm sayısını 256’dan 1.024’e ve sonra 4.096’ya yükselttim. Aer için 40 yarıçap üzerinden hesapladığım hata kareleri ortalamasının karekökü sırasıyla $4{,}53$, $2{,}28$ ve $1{,}19$ oldu. Değerler enerji biriminin milyonda biri cinsinden. Ortanca yalnızca 20 konumda her iki adımda da kesin sonuca yaklaştı. Bu yüzden denemelerin dağılımını ızgara minimumuyla, 16 noktalı çözümü de 512 noktalı hesapla karşılaştırıyorum. Bu boyuttaki problemi klasik bilgisayarda da hızla çözebiliyorum. [Tartışmayı oku](https://tihulu.github.io/400-Project-METU/lab/tr.html#discussion) · [Deneyi tekrarla](lab/README.tr.md#5-deneyi-yeniden-çalıştır)
+
+## 10 Güneş kütlesine ve üstüne çıkınca ne değişiyor?
+
+[Kütleyi değiştir](https://tihulu.github.io/400-Project-METU/tr.html?skyMass=star#sky-lab) · [İki deneyi karşılaştır](https://tihulu.github.io/400-Project-METU/lab/tr.html#observations) · [Gözlem hesabını tekrarla](further/stellar.py)
+
+Yukarıdaki taramada kara delik kütlesini sabit tutup duvarları hareket ettirdim. Burada kütleyi değiştirirken **kutunun biçimini** koruyorum. $r_g=GM/c^2$ olmak üzere öz genişlik $L=4r_g$. [Enerjiyi eV’ye çevirirken](lab/scale.py) elektron kütlesinde, yüksüz ve spinsiz bir parçacık aldım. Başlangıçtaki ızgarada $M=5$ ve $m=1$ olduğu için fiziksel enerji birimine geçerken 25 çarpanı geliyor.
+
+$$
+E_{\rm kabuk}=25 E_{\rm grid}\frac{\hbar^2}{m_e r_g^2},\qquad
+\nu_*=\frac{0.228\,c^3}{2\pi GM}.
+$$
+
+Kütleyi iki katına çıkarınca enerji dörtte bire, frekans yarıya düşüyor. Frekansı [birim frekans aralığındaki foton sayısının](further/photon_barrier.csv) en büyük olduğu noktadan hesapladım. Gerçek sistemlerden kütle ölçeğini aldım. Modelde dönmeyi ve madde yığılmasını ihmal ettim.
+
+| Kütle girdisi | Izgara minimumu (eV) | Dört kübitli Aer ortancası (eV) | Foton tayfının tepesi | OGLE sıkı üst sınırı |
+|---|---:|---:|---:|---:|
+| [10 Güneş kütlesi](https://tihulu.github.io/400-Project-METU/lab/tr.html#observations) | 1,136055e−28 | 1,136015e−28 | 736,7 Hz | %1,172 |
+| [Cygnus X-1 · 21,2](https://tihulu.github.io/400-Project-METU/lab/tr.html?mass=4.21542892588e31#observations) | 2,527711e−29 | 2,527624e−29 | 347,5 Hz | %1,550 |
+| [Gaia BH3 · 32,7](https://tihulu.github.io/400-Project-METU/lab/tr.html?mass=6.50210027718e31#observations) | 1,062438e−29 | 1,062402e−29 | 225,3 Hz | %1,848 |
+| [Sgr A* · 4,297 milyon](https://tihulu.github.io/400-Project-METU/lab/tr.html?mass=8.54419721439e36#observations) | 6,152739e−40 | 6,152527e−40 | 1,715 mHz | Tablo dışında |
+
+Her satırda $R_{\rm in}/r_g=2{,}2$ ve ayar başına 4.096 ölçüm için aynı 32 koşuyu yeniden ölçekledim. Fazladan basamakları hesaplar arasındaki farkı görebilmek için bıraktım. [Gaia BH3](https://arxiv.org/abs/2404.10486) için ±0,82 Güneş kütlelik belirsizlik enerjiyi yaklaşık %5 değiştiriyor. Simülasyonların ortadaki %80’inde ızgaradan sapma %0,052’yi geçmiyor. [Cygnus X-1](https://arxiv.org/abs/2102.09091) kütlesinin belirsizliği ±2,2 Güneş kütlesi. [OGLE](https://www.astrouw.edu.pl/ogle/ogle4/LMC_OPTICAL_DEPTH/limits.txt) aynı kütledeki kompakt cisimlerden oluşan bir topluluğun karanlık maddedeki payına %95 düzeyinde üst sınır veriyor.
+
+**Teleskoba ne ulaşabilir?** 10 Güneş kütlesinde Hawking sıcaklığı 6,17 nK. [Voyager 1’in](https://doi.org/10.1126/science.1241681) ölçümünden çıkarılan yerel yoğunluk örneğinde soğuk plazmanın kesim frekansı 2,54 kHz. Bu yaklaşımda 737 Hz’lik enine dalga o plazmada yayılamıyor. Farklı bir görüş doğrultusunda yoğunluk değişebilir. Ayrıca [mikrodalga arka planı](https://arxiv.org/abs/0911.1955) kara delikten çok daha sıcak. Grafikte yalnızca yayımı hesapladım, bu ortamdan gelen soğurmayı hesaba katmadım.
+
+Kütleçekimiyle iki öngörüyü sınadım. Gaia BH3’ün yayımlanan yörüngesinden [uyuma alınmayan dört tarihteki radyal hızları](further/observatory/gaia.csv) hesapladım. Ölçümle farkın RMS değeri **0,44 km/s** çıktı. Galaksi merkezindeki yıldız yörüngelerinden hesapladığım Schwarzschild gölge çapı **53,26 μas**. [EHT’nin parlak halkadan çıkardığı gölge çapı 48,7 ± 7,0 μas](https://doi.org/10.3847/2041-8213/ac6674). Bu sonuçlar yörüngeyi ve ışığın bükülmesini sınıyor. Gözlemler varsayımsal kutudaki enerji düzeyini ölçmüyor ve Hawking ışımasını saptadığımızı göstermiyor.
+
+### Foton tayfının tepesinde ikinci bir VQE deneyi
+
+Devreye $q=\exp(-8\pi\times0{,}228)$ verdim. Üç kübit çiftiyle modun ortalama doluluğunu hesapladım. **Ayar başına 4.096 ölçümde** 24 bağımsız Aer koşusunun ortalaması VQE ile **0,00351969**, doğrudan hazırlamayla **0,00367228** çıktı. Bose dağılımı ve ideal sekiz düzeyli durum, gösterilen basamaklarda **0,00325679** veriyor. Doğrudan yöntemde açılar bilindiği için toplam ölçüm maliyeti onda bir. 16.384 ölçümde bu yöntem analitik sonuca daha çok yaklaştı. [Dört ölçüm sayısını karşılaştır](further/stellar.md). Bu deneyde ısıl dağılımı belirleyen yasayı girdi olarak kullandım.
+
+[Tepe hesabı](further/peak_vqe.py) · [96 VQE koşusu ve 96 kontrol](further/peak_vqe.csv) · [Ölçümlerle birlikte adım adım defter](notebooks/stellar.tr.ipynb)
+
+[Defter ortamını](notebooks/README.tr.md) kurduktan sonra depo kökünde çalıştırabilirsin.
+
+```bash
+python further/stellar.py
+python further/peak_vqe.py --out results/peak_vqe.csv
+python -m jupyterlab notebooks/stellar.tr.ipynb
+```
 
 ## Proje rehberi ve önceki hesaplar
 

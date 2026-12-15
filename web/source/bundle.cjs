@@ -26,7 +26,7 @@ function revision(name) {
 }
 for(let page of ['index','tr']){
  let raw=read(page+'.in')
- raw=raw.replace(/(href|src)="(lab(?:-data)?\.js|(?:lab|math|type)\.css)"/g,
+ raw=raw.replace(/(href|src)="(lab(?:-data)?\.js|(?:lab|math|type)\.css|stellar\.(?:js|css))"/g,
     (_,attr,name)=>attr+'="'+name+'?v='+revision(name)+'"')
  raw=raw.replace(/\[\[tex:(.*?)\]\]/gs,(_,s)=>k.renderToString(s.trim(),{displayMode:true,throwOnError:true}))
  raw=raw.replace(/\[\[py:(.*?)\]\]/gs,(_,s)=>hl.highlight(s.trim(),{language:"python"}).value)

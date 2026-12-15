@@ -84,3 +84,8 @@
 .sk-multi{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:13px 16px;margin-top:18px;border:1px solid #304a53;border-radius:11px;background:#10252c;color:#c0d3db}
 .sk-multi a{font-weight:600;color:#8ee4e3}
 .sk-multi a:hover,.sk-multi a:focus-visible{color:var(--gold);text-decoration:underline}
+.sk-optional{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;margin-top:12px}
+#sk-suns{font-size:14px;background:#0a131d;padding:8px 12px;color:#edf6fb;border:1px solid #405463;border-radius:8px;width:13em;max-width:100%}
+.sk-top .sk-group{flex:1 1 540px}
+.sk-top #sk-mass{width:13em;max-width:100%}
+@media(max-width:900px){.sk-top .sk-group{flex-basis:auto}.sk-top label{min-width:0}.sk-top #sk-mass{width:100%;max-width:13em}}

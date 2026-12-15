@@ -10,7 +10,7 @@ module.exports=function build({table,read,out}){
     ['counts','A single run','Tek bir deney'],['accuracy','Errors','Hatalar'],
     ['discussion','What can we resolve?','Neyi ayırt edebiliyoruz?'],['resolution','3–8 qubits','3–8 kübit'],
     ['readout','Aer and fresh fits','Aer ve yeni denemeler'],['hawking','Hawking modes','Hawking modları'],
-    ['sky-lab','Photon flux and EGRET','Foton akısı ve EGRET'],['observation','Recorded spectra','Kayıtlı spektrumlar'],
+    ['sky-lab','Photon flux and stellar masses','Foton akısı ve yıldız kütleleri'],['observation','Recorded spectra','Kayıtlı spektrumlar'],
     ['quantum-bridge','Qiskit experiments','Qiskit deneyleri'],['synthesis','Discussion','Tartışma'],
     ['conclusion','Conclusion','Sonuç'],['reproduce','Code and data','Kod ve veri']]
   const options=steps.map(([id,en,tr],i)=>'<option value="'+id+'">'+(i?String(i).padStart(2,'0')+' · ':'')+'«'+en+'|'+tr+'»</option>').join('')
@@ -26,6 +26,7 @@ module.exports=function build({table,read,out}){
       '<a class="pt-run" href="#compare-masses">«Compare all particles here|Bu konumda parçacıkları karşılaştır» ↓</a>')
     .replace('PACKET_PANEL',()=>read('compare.in')+read('packet.in').replaceAll('02 · ','03 · '))
   const sky=over(mainLinks(read('sky.in')),14)
+    .replace('STELLAR_PANEL','<div class="sk-multi"><span>«Stellar masses · plasma, orbits and the shadow|Yıldız kütleleri · plazma, yörüngeler ve gölge»</span><a id="st-transfer" href="#observations" hidden>«Compare this mass with VQE and observations|Bu kütlede VQE ile gözlemleri karşılaştır» ↓</a><a id="st-ten" href="#observations">«Open the stellar experiment|Yıldız kütlesi deneyini aç» ↓</a></div>')
     .replace('QSKY_PANEL',()=>mainLinks(read('qsky.in')))
     .replace('<div class="sk-route">',()=>read('distance.in')+read('bands.in')+'<div class="sk-route">')
   const bridge=over(mainLinks(read('bridge.in')),16).replace('href="#measurements"','href="#control"')

@@ -2,6 +2,8 @@
 
 [Türkçe](README.tr.md) · [Project](../README.md) · [Worked notebook](../notebooks/radius-study.ipynb) · [My sources and slide corrections](sources.md)
 
+**[New study at stellar masses](stellar.md)** · [Notebook](../notebooks/stellar.ipynb) · [Interactive experiment](https://tihulu.github.io/400-Project-METU/lab/#observations). I compare the scale of the shell measurement with uncertainty in an observed mass, test the orbit of Gaia BH3, and measure a separate thermal mode in [96 VQE fits and 96 controls](peak_vqe.csv).
+
 [Thermal VQE notebook](../notebooks/hawking-vqe.ipynb) · [Four-mode and sampling notebook](../notebooks/modes.ipynb) · [Four new Hawking studies](#hawking-studies) · [VQE measurements](#measurements) · [Try the experiments on GitHub Pages](https://tihulu.github.io/400-Project-METU/#further)
 
 On slide 15 of my [2022 presentation](../Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf), I drew attention to the deviations at small radii. I can now separate three contributions to that plot. **The blue and red calculations used different operators, the red calculation depended on scan order, and some trial states were far above the minimum of their own operator.** The poster model has no threshold at $r=1$. Even if I identify $r$ with the [isotropic coordinate](https://arxiv.org/pdf/gr-qc/9608050#page=4), the throat lies at $r=M/2=2.5$ for this scan.

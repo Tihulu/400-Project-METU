@@ -4,7 +4,7 @@
 <title>VQE Lab · «A quantum particle outside a black hole|Kara deliğin dışında bir kuantum parçacığı» · METU PHYS 400</title>
 <meta name="description" content="«Measure the ground energy in a Schwarzschild shell with four qubits. Explore 3,840 Qiskit Aer fits alongside exact diagonalization.|Schwarzschild geometrisinde bir parçacığın temel durum enerjisini dört kübitle hesapla. 3.840 Qiskit Aer denemesini doğrudan matris çözümüyle karşılaştır.»">
 <link rel="icon" href="../orbit.svg"><link rel="stylesheet" href="../type.css"><link rel="stylesheet" href="../math.css">
-<link rel="stylesheet" href="study.css"><link rel="stylesheet" href="extended.css"><link rel="stylesheet" href="course.css"><script defer src="tables.js"></script><script defer src="aer.js"></script><script defer src="physics.js"></script><script defer src="charts.js"></script><script defer src="study.js"></script>
+<link rel="stylesheet" href="study.css"><link rel="stylesheet" href="extended.css"><link rel="stylesheet" href="course.css"><link rel="stylesheet" href="../stellar.css"><script defer src="../stellar.js"></script><script defer src="tables.js"></script><script defer src="aer.js"></script><script defer src="physics.js"></script><script defer src="charts.js"></script><script defer src="study.js"></script>
 <script defer src="extension.js"></script><script defer src="extended.js"></script><script defer src="course.js"></script>
 </head><body>
 <header><div class="wrap bar">
@@ -21,7 +21,7 @@
 <div class="over">PHYS 400 &nbsp; / &nbsp; «VQE Lab · 19 steps|VQE Lab · 19 adım»</div>
 <h1>«A quantum particle <em>outside a black hole</em>|Kara deliğin dışında <em>bir kuantum parçacığı</em>»</h1>
 <p>«How much energy does an electron have near a black hole? First we have to say who measures it. I start with my poster, put a particle at a radius you choose, and compare the energy of a confined state with VQE. Then I follow Hawking photons to the sky measured by EGRET.|Kara deliğin yakınındaki bir elektronun enerjisi ne kadar? Önce kimin ölçtüğünü söylemek gerekiyor. Posterimden yola çıkıp seçtiğin uzaklığa bir parçacık yerleştiriyorum. Ardından bir kabuğa hapsettiğim parçacığın enerjisini VQE ile hesaplıyor, son bölümde Hawking fotonlarını EGRET verileriyle karşılaştırıyorum.»</p>
-<div class="actions"><a class="primary" href="#control">«Start with the poster|Posterle başla» ↓</a><a href="#particle-lab">«Try an electron or proton|Elektron veya proton seç» →</a></div>
+<div class="actions"><a class="primary" href="#control">«Start with the poster|Posterle başla» ↓</a><a href="#particle-lab">«Try an electron or proton|Elektron veya proton seç» →</a><a href="#observations">«Set a measured mass|Gözlenen bir kütleyi seç» ↓</a></div>
 <small>Çağıl Benibol &nbsp; / &nbsp; «Middle East Technical University|Orta Doğu Teknik Üniversitesi»</small>
 </div>
 <figure class="annulus">
@@ -307,6 +307,20 @@ print(trial["theta"], trial["energy"])]]</code></pre>
 
 EXTENDED_PANELS
 SKY_PANEL
+<section class="wrap" id="observations">
+<div class="over">14b &nbsp; / &nbsp; «From the shell to observations|Kabuktan gözlemlere»</div>
+<h2>«What can a telescope check?|Teleskopla neyi sınayabilirim?»</h2>
+<p>«Start with a mass from an orbit. It sets the size of the box and, in a separate calculation, the Hawking temperature. The two quantum experiments share this mass scale. The observations below test the orbit or light bending. Try moving the inner wall and watch which numbers stay fixed.|Yörüngeden bulunan bir kütleyle başla. Bu kütle kutunun boyunu ve ayrı bir hesapta Hawking sıcaklığını belirliyor. İki kuantum deneyi aynı kütle ölçeğini paylaşıyor. Gözlemler ise yörüngeyi veya ışığın bükülmesini sınıyor. İç duvarı hareket ettirip hangi sayıların sabit kaldığına bak.»</p>
+<div class="st-select">
+<div class="st-row"><div class="st-bar"><button data-star="10">10 M☉</button><button data-star="21.2">Cygnus X-1</button><button data-star="32.7">Gaia BH3</button><button data-star="4297000">Sgr A*</button></div><div class="st-controls"><label>«Mass|Kütle» · M☉ <input type="number" step="any" value="10" min="1" max="1e19" id="st-suns"></label>
+<label>«Shell shots|Kabuk ölçümleri» <select id="st-samples"><option>256</option><option>1024</option><option selected>4096</option></select></label></div></div>
+<input type="range" id="st-sweep" aria-label="«Mass in solar units, logarithmic|Güneş kütlesi cinsinden, logaritmik»" min="0" max="10" step="any" value="1">
+<div class="st-row"><small>1 M☉</small><small id="st-max">10¹⁰ M☉</small></div>
+<p id="st-invalid" hidden>«Choose a mass from 1 to 10¹⁹ M☉.|1 ile 10¹⁹ M☉ arasında bir kütle seç.»</p>
+</div>
+<a class="link" id="st-send" href="#sky-lab">«Use this mass for the spectrum and distance calculator|Tayf ve uzaklık hesabında bu kütleyi kullan» ↑</a>
+STELLAR_PANEL
+</section>
 OBSERVATION_PANEL
 BRIDGE_PANEL
 SYNTHESIS_PANEL
@@ -315,6 +329,7 @@ SYNTHESIS_PANEL
 <h2>«Rebuild the experiment|Deneyi baştan çalıştır»</h2>
 <p>«I keep the original poster, the point-particle calculation, the shell and the photon model in separate notebooks. The plots above read local tables or run a small calculation in your browser. The stored Aer counts come from a simulator.|Posteri, noktasal parçacığı, küresel kabuğu ve foton modelini ayrı defterlerde inceliyorum. Grafikler kayıtlı tablolardan veya tarayıcıdaki hesaptan geliyor. Kayıtlı Aer sayımlarını benzeticide aldım.»</p>
 <div class="course-links">
+<a href="REPO/blob/main/notebooks/stellar.SUFFIXipynb">14b · «Stellar masses, orbits and the shadow|Yıldız kütleleri, yörüngeler ve gölge» ↗</a>
 <a href="REPO/blob/main/workingcopyofharmonicosc.ipynb">«Oscillator check|Osilatör kontrolü» · 0.500000093 ↗</a>
 <a href="REPO/tree/main/examples/phys400">«Original and corrected scripts|Özgün ve düzeltilmiş betikler» ↗</a>
 <a href="REPO/blob/main/notebooks/observatory.SUFFIXipynb">14 · «Astronomical observations|Gökbilim gözlemleri» ↗</a>

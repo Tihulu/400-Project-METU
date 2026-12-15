@@ -1,8 +1,12 @@
 # Variational Quantum Estimation of the Ground-State Energy of a Test Particle in a Schwarzschild-Inspired Geometry
 
-## Eighteen experiments with saved results
+## Twenty experiments with saved results
 
 **[Türkçe](README.tr.md)** · [2022 poster](../Project%20poster%20400.pdf) · [Slides](../Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf) · [Theory](../docs/model.md)
+
+**[Start with the complete study](stellar.ipynb).** I run the four-qubit shell, put its energies in eV, then switch to a six-qubit photon mode. Try the four velocities from Gaia BH3 and the Sgr A* shadow comparison. The [interactive version](https://tihulu.github.io/400-Project-METU/lab/#observations) uses the same saved counts. For a closer look at the matrix, see the [shell walkthrough](../lab/walkthrough.ipynb).
+
+In [the 3–8 qubit notebook](../lab/extended.ipynb), section 11 carries any of five fitting methods through to the same masses. I use a mean over eight readouts there and a median over 32 fits in [the four-qubit walkthrough](../lab/walkthrough.ipynb). You can explore both in [the 19-step lab](https://tihulu.github.io/400-Project-METU/lab/).
 
 If the spike in my 2022 plot brought you here, start with the first notebook. To build the circuit behind the plot, open the second. I used four qubits on the poster. In the third notebook I tried wider registers.
 
@@ -100,7 +104,7 @@ To submit a real job, use the [IBM environment](#ibm), save your account locally
 
 [Interactive guide](https://tihulu.github.io/400-Project-METU/#guide) · [Short Python example](../web/vqe_example.py) · [Compare the saved scans](https://tihulu.github.io/400-Project-METU/#runs)
 
-I saved the figures and outputs in all eighteen notebooks. **Keep the full checkout, including the files in `further/`, for these experiments.** The radius study reads the original radial notebook and imports the [five analysis scripts](../further/README.md). I rerun selected cases inside Jupyter and load the complete tables from CSV. The [reproduction commands](../further/README.md#reproduce-the-five-calculations) include the 120 optimizer comparisons, 13 widths, 90 scattering calculations and both new measurement sweeps.
+I saved the figures and outputs in all twenty notebooks. **Keep the full checkout, including the files in `further/`, for these experiments.** The radius study reads the original radial notebook and imports the [five analysis scripts](../further/README.md). I rerun selected cases inside Jupyter and load the complete tables from CSV. The [reproduction commands](../further/README.md#reproduce-the-five-calculations) include the 120 optimizer comparisons, 13 widths, 90 scattering calculations and both new measurement sweeps.
 
 In **[From bases to a device](bases-to-device.ipynb)**, each code cell follows the equation it implements. Sections 1–3 compare the oscillator with the discrete Fourier grid, 4–6 build and solve the Pauli operator, 7–9 train and measure the circuit, and 10 tests the radius sweep. Try changing the relative phase [in your browser](https://tihulu.github.io/400-Project-METU/#step-2) before opening section 3.
 
@@ -112,6 +116,8 @@ python -m jupyterlab notebooks/quantum-bridge.ipynb
 # or
 python -m jupyterlab notebooks/particle.ipynb
 # or
+python -m jupyterlab notebooks/stellar.ipynb
+
 python -m jupyterlab notebooks/observatory.ipynb
 python -m jupyterlab notebooks/sky.ipynb
 # or

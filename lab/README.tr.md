@@ -14,6 +14,7 @@
 3. [Küresel kabuk](https://tihulu.github.io/400-Project-METU/lab/tr.html#geometry) — İç duvar için $R_{\rm in}/M=2R/R_s$ oranını kullanabilirsin. Yalnızca geometrik oran aktarılıyor. Kabuk hesabında $G=c=\hbar=m=1$, $M=5$ ve öz genişlik $L=20$. Önce dört kübitli deneyi, ardından [3–8 kübit taramasını](https://tihulu.github.io/400-Project-METU/lab/tr.html#resolution) ve [ham sayımları](https://tihulu.github.io/400-Project-METU/lab/tr.html#readout) incele.
 4. [Hawking modları](https://tihulu.github.io/400-Project-METU/lab/tr.html#hawking) — Isıl alanın doluluğunu kabuğun temel durumundan bağımsız hesaplıyorum. [Tek kaynağın akısı](https://tihulu.github.io/400-Project-METU/lab/tr.html#detector) için $F_N=\dot N_\gamma/(4\pi d^2)$. Kaynağı iki kat uzağa koyduğumda akı dörtte bire iner. Burada uzak alan için $d\ge100R_s$ kullandım. Soğurmayı, kozmolojik etkileri ve algılayıcının verimini dışarıda bıraktım.
 5. [EGRET](https://tihulu.github.io/400-Project-METU/lab/tr.html#sky-lab) — Tek kaynak akısı ile gökyüzü şiddetinin birimleri farklı. [Kayıtlı spektrumlara](https://tihulu.github.io/400-Project-METU/lab/tr.html#observation) geçerken aynı kütleyi, kırmızıya kayma sınırını, bolluğu, ön plan uyumunu ve bandı seç. [Qiskit adımında](https://tihulu.github.io/400-Project-METU/lab/tr.html#quantum-bridge) dalga paketi ve ısıl mod devrelerini dışarı aktarabilirsin.
+6. [Yıldız kütleli kara delikler](https://tihulu.github.io/400-Project-METU/lab/tr.html#observations) — Gaia BH3’ü seç. Aynı kütleyle kabuk enerjisini, foton tayfının tepesini ve yörünge hesabından gelen hız farklarını incele. [Çalıştırılmış defter](../notebooks/stellar.tr.ipynb)
 
 [Gözlemevi karşılaştırması](https://tihulu.github.io/400-Project-METU/lab/tr.html#bands) aynı kütlede RAE-2, INTEGRAL/SPI, COMPTEL ve EGRET verilerine bakıyor. Radyoda seçtiğin uzaklıkta tek kaynağı 1 sr içindeki arka planla karşılaştırıyorum. Gama ışınlarında bir topluluğun katkısını hesaplıyorum. OGLE sınırı mikro merceklenmeye dayanıyor. [Kaynaklar ve birimler](../further/observatory/README.md) · [Çalıştırılmış defter](../notebooks/observatory.tr.ipynb)
 
@@ -24,6 +25,8 @@
 **Bir kutuyu genişletmeden kara delikten uzaklaştırırsam içindeki parçacığın temel durum enerjisi nasıl değişir?** Spinsiz bir deneme parçacığını iç içe iki küresel duvar arasına hapsettim. Aynı öz genişliğe sahip düz uzaydaki kutuyla karşılaştırınca, 16 noktalı ızgarada enerjinin ilk konumda **%5,70**, son konumda **%0,10** daha yüksek olduğunu buldum.
 
 [Her ayarda 4.096 ölçüm aldığım Aer sonuçlarını aç](https://tihulu.github.io/400-Project-METU/lab/tr.html?backend=aer&s=4096#results). En soldaki noktayı seç, **Enerji** görünümünden **Hata** görünümüne geç. İlk grafikte neredeyse üst üste binen eğrilerin arasındaki farkı ve denemeler arasındaki saçılmayı görebilirsin. Biraz aşağıda tek bir denemenin sayımları var.
+
+[Kütleyi değiştir ve gözlemleri incele](https://tihulu.github.io/400-Project-METU/lab/tr.html#observations) · [Çalıştırılmış defterin 12. ve 13. adımları](walkthrough.tr.ipynb) · [Yıldız kütleli kara delikler ve Hawking fotonları](../notebooks/stellar.tr.ipynb)
 
 ## 1. Duvarlar arasındaki öz uzaklığı sabit tutuyorum
 
@@ -106,7 +109,7 @@ cd ../metu-lab-run
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-python -m unittest -v test_experiment test_measured
+python -m unittest -v test_experiment test_measured test_scale
 ```
 
 Windows PowerShell’de `python3.12` yerine `py -3.12` kullanıp ortamı `.\.venv\Scripts\Activate.ps1` ile etkinleştir. Yalnızca yukarıdaki tek denemeyi tekrarlamak için `python -c "import measured; print(measured.batch(2.2, 4096, repeats=1)[0])"` komutunu çalıştır.
@@ -117,7 +120,7 @@ Tam tarama için kopyanın içinde her iki veri kümesini, kontrol deneyini ve r
 python experiment.py --out .
 python measured.py --out .
 python control.py --out control.csv
-python -m unittest -v test_experiment test_measured
+python -m unittest -v test_experiment test_measured test_scale
 python report.py
 python -m jupyter lab walkthrough.tr.ipynb
 ```
@@ -127,6 +130,28 @@ python -m jupyter lab walkthrough.tr.ipynb
 ## 6. Tek bir çözümü ne zaman tekrar kullanabilirim?
 
 [Ayrı bir kontrol deneyinde](control.py) $H(r)=s(r)K$ ve $s(r)>0$. Burada $r$ yalnızca aynı matrisin ölçeğini değiştiriyor. Rotosolve’u 39 yarıçapta bağımsız çalıştırdığımda 519.168 ölçüm kullandım. Mutlak bağıl hatanın ortancası %0,78, en yüksek değeri %15,23 çıktı. $K$’nın bütün terimleri X bazında köşegen olduğu için kübit başına iki açıyı deneyip tek çözümü tüm eğriye taşıyabildim. Böylece eğri başına 9.216 ölçüm yeterli oldu. Bu eğrideki noktalar aynı tahminin belirsizliğini paylaşıyor. [control.csv](control.csv) bağımsız denemeleri ve tek çözümü ölçeklediğim iki yöntemin 32 eşleştirilmiş tekrarını özetliyor. Küresel kabukta ise duvarlar yer değiştirince geometrik terimin konuma bağlılığı da değişiyor. Bu nedenle her yarıçapta açıyı yeniden seçiyorum.
+
+## 7. Ölçülen bir kütleyle ne hesaplayabilirim?
+
+[Yörüngesinden](https://arxiv.org/abs/2404.10486) Gaia BH3’ün kütlesini $32{,}70\pm0{,}82\,M_\odot$ olarak biliyoruz. Böyle bir kara deliğin çevresinde aynı deneyi yapsaydım kutunun genişliği ve parçacığın enerjisi ne olurdu?
+
+[Ölçek hesabında](scale.py) $r_g=GM_{\rm BH}/c^2$ tanımladım. Yarıçap taramasında kutunun öz genişliğini sabit tuttum. Farklı kütleleri karşılaştırırken ise $R_{\rm in}/r_g=2{,}2$ ve $L/r_g=4$ sabit. Böylece kutu kara deliğin kütlesiyle birlikte büyüyor. Sayısal modelin $m=1$ ve $M=5$ değerleriyle boyutsuz özdeğer $\epsilon=mM^2E_{\rm kod}=25 E_{\rm kod}$ oluyor. Elektron kütlesinde, spinsiz ve yüksüz bir deneme parçacığı için
+
+$$
+E_{\rm kabuk}=\epsilon\,\frac{\hbar^2}{m_e r_g^2}.
+$$
+
+| Kütle | Öz genişlik (km) | 16 noktalı ızgara (eV) | İdeal VQE (eV) | Aer ortancası (eV) |
+|---|---:|---:|---:|---:|
+| 10 Güneş kütlesi | 59,07 | 1,136055e−28 | 1,136059e−28 | 1,136015e−28 |
+| Gaia BH3 | 193,14 | 1,062438e−29 | 1,062442e−29 | 1,062402e−29 |
+| Sgr A\* · VLTI | 25.380.231 | 6,152739e−40 | 6,152761e−40 | 6,152527e−40 |
+
+Kütle yalnızca enerji ölçeğini değiştiriyor. Üç satır için de aynı 32 Aer denemesini kullandım. Görünen basamaklar hesapları karşılaştırmaya yarıyor. Gaia BH3 için kütle aralığının uçları hesapladığım ızgara enerjisini **%4,83 düşürüyor ve %5,21 yükseltiyor**. Merkezî kütlede 4.096 ölçümlü denemelerin 10. ve 90. yüzdelikleri ise aynı değere göre **−%0,051 ve +%0,033**. Daha çok ölçüm almak yörüngeden gelen belirsizliği azaltmaz.
+
+**Hangi hesabı doğrudan gözlemle karşılaştırabilirim?** [Sgr A\* için yıldız yörüngelerinden](https://arxiv.org/pdf/2311.08680#page=8) $M_{\rm BH}=4{,}297\times10^6 M_\odot$ ve $\theta_g=r_g/D=5{,}125$ mikro yay saniyesi alıyorum. [Boşlukta ışığın izlediği yollar](https://arxiv.org/abs/2105.07101) Schwarzschild gölgesinin açısal çapı için $6\sqrt3\,\theta_g=53{,}26$ mikro yay saniyesi veriyor. Bu değer EHT’nin görüntüden çıkardığı **gölge çapı** $48{,}7\pm7{,}0$ mikro yay saniyesi aralığında. Parlak halkanın çapı ayrı bir ölçüm. Bu karşılaştırma ışığın yayıldığı geometriyle ilgili. Kabuk duvarları kuramsal bir seçim. Ne Gaia ne de EHT bu duvarlar arasındaki parçacığın enerjisini ölçtü.
+
+`lab` içinde `python scale.py 32.7 --x 2.2 --shots 4096` ile hesabı tekrarlayabilirsin. [Kontrol kodu](test_scale.py) matrisi fiziksel birimlerle yeniden kuruyor. [Yıldız kütleleri defterinde](../notebooks/stellar.tr.ipynb) aynı kütlelerin Hawking ışıması için ne anlama geldiğini ayrı bir hesapla inceliyorum.
 
 ## Genişletilmiş deneyler
 
@@ -244,6 +269,7 @@ Kayıtlı verilerden sayfayı oluşturmak için depo kökünde, Node.js ve Pytho
 ~~~bash
 npm ci --prefix web/source
 python lab/pack.py
+node web/source/stellar.cjs
 node web/source/research.cjs
 node web/source/research-test.cjs
 npm install --prefix web/source --no-save --package-lock=false playwright

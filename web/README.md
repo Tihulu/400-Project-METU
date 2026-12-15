@@ -2,6 +2,12 @@
 
 **METU Physics Graduate Project** · Interactive guide
 
+**[From the shell to observations](https://tihulu.github.io/400-Project-METU/lab/#observations) · [Kabuktan gözlemlere](https://tihulu.github.io/400-Project-METU/lab/tr.html#observations)**
+
+At [10 solar masses](https://tihulu.github.io/400-Project-METU/?skyMass=star#sky-lab), compare the vacuum photon peak with the plasma cutoff. Choose Gaia BH3 to see four ground spectra and the energy scale fixed by the orbit. Move the wall and compare the change in energy with the unchanged photon peak. Select Sgr A* for a check of the angular shadow. The [source](source/stellar.js) replays 96 peak-mode VQE fits alongside 96 direct controls. The button for one more fit samples the same ideal pair statistics in the browser independently of Qiskit. [Derivations and data](../further/stellar.md).
+
+Üç sayfada da aynı kütleyle başlayabilirsin. 10 Güneş kütlesi için plazma yoğunluğunu değiştir. Gaia BH3’te yıldızın ölçülen ve hesaplanan hızlarını, Sgr A*’ta gölge çapını karşılaştır. [Adım adım defter](../notebooks/stellar.tr.ipynb) iki kuantum deneyini yerel olarak tekrarlıyor.
+
 [English](https://tihulu.github.io/400-Project-METU/) · [Türkçe](https://tihulu.github.io/400-Project-METU/tr.html) · [Presentation](https://tihulu.github.io/400-Project-METU/#presentation) · [Sunum](https://tihulu.github.io/400-Project-METU/tr.html#presentation) · [Executed notebooks](../notebooks/)
 
 **[VQE lab](https://tihulu.github.io/400-Project-METU/lab/) · [VQE laboratuvarı](https://tihulu.github.io/400-Project-METU/lab/tr.html)**
@@ -54,10 +60,10 @@ Qiskit’s `StatevectorSampler` samples locally. Import `counts.json` into the s
 
 ## GitHub Pages
 
-The public site is served from the root of [`gh-pages`](https://github.com/Tihulu/400-Project-METU/tree/gh-pages). I keep the editable sources here on `main`. For a new release, build and verify locally, then publish both `web/lab/` and `web/observatory/` in full, plus the twelve runtime files listed below at the root of `gh-pages` alongside `.nojekyll`. Keep the existing branch history. Both languages use paths relative to this project, including [tr.html](https://tihulu.github.io/400-Project-METU/tr.html#paper).
+The public site is served from the root of [`gh-pages`](https://github.com/Tihulu/400-Project-METU/tree/gh-pages). I keep the editable sources here on `main`. For a new release, build and verify locally, then publish both `web/lab/` and `web/observatory/` in full, plus the fourteen runtime files listed below at the root of `gh-pages` alongside `.nojekyll`. Keep the existing branch history. Both languages use paths relative to this project, including [tr.html](https://tihulu.github.io/400-Project-METU/tr.html#paper).
 
 ```text
-index.html  tr.html  lab.js  lab-data.js  lab.css  math.css  type.css
+index.html  tr.html  lab.js  lab-data.js  lab.css  math.css  type.css  stellar.js  stellar.css
 schwarzschild.webp  orbit.svg  licenses.txt  vqe_example.py  PHYS400-Rapor.html
 ```
 
@@ -88,11 +94,14 @@ For an optional browser check, install Python Playwright and its Chromium browse
 
 Run `python web/source/check-observatory.py` with the same browser setup for both languages, the 30 sky points, fitted references, exports, shot distributions and lens limits. The sky test also follows the link into the observatory and back. The [builder](source/observatory.cjs) reads the first line of the newly built `lab.js` and the [observational CSVs](../further/observatory/). Edit the [bilingual template](source/observatory.in), [physics](observatory/physics.js), [controls](observatory/view.js) and [styles](observatory/style.css) directly. Rebuild both languages after any change so cached assets get new content hashes.
 
+Run `python web/source/check-stellar.py` with Playwright, NumPy and SciPy installed to follow the same mass through the three tools in English and Turkish. Edit the [shared markup](source/stellar.in), [calculator](source/stellar.js) and [stylesheet](stellar.css). The [builder](source/stellar.cjs) verifies each pair of saved histograms and produces `web/stellar.js`. Build this asset before the three pages that load it.
+
 The verifier recomputes five spectra with NumPy, compares the archived PNGs byte-for-byte, checks internal links and confirms that the seven displayed Python blocks match [the script](vqe_example.py). It also compares the numerical panels to six CSV tables in [further](../further/). Keep those tables and the original radial notebook in the checkout. The [paper comparison](source/paper.in) includes the four-sign calculation and the mass comparison. The [experiment templates](source/experiments.in), [JavaScript](source/experiments.js) and [styles](source/experiments.css) are bundled by `make.py`. To update the generated files after editing [the templates and code](source/), run
 
 ```bash
 npm ci --prefix web/source --ignore-scripts
 python web/source/figures.py
+node web/source/stellar.cjs
 python web/source/make.py
 node web/source/bundle.cjs
 node web/source/observatory.cjs

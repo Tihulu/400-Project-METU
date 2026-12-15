@@ -5,7 +5,7 @@
 <title>«Multi-Wavelength Hawking Observatory|Çok Dalga Boylu Hawking Gözlemevi» · METU PHYS 400</title>
 <meta name="description" content="«Compare primary Hawking photons with radio and gamma-ray data and check independent OGLE microlensing limits.|Birincil Hawking fotonlarını radyo ve gama ışını gözlemleriyle karşılaştır, OGLE mikro merceklenme sınırlarını incele.»">
 <link rel="icon" href="../orbit.svg"><link rel="stylesheet" href="../type.css"><link rel="stylesheet" href="../math.css"><link rel="stylesheet" href="style.css">
-<script defer src="data.js"></script><script defer src="physics.js"></script><script defer src="view.js"></script>
+<link rel="stylesheet" href="../stellar.css"><script defer src="../stellar.js"></script><script defer src="data.js"></script><script defer src="physics.js"></script><script defer src="view.js"></script>
 </head>
 <body>
 <header><nav class="wrap"><a id="back" class="brand" href="../«index.html|tr.html»#sky-lab"><img src="../orbit.svg" alt="" width="42" height="42"><span><b>METU</b> Physics Graduate Project</span></a>
@@ -21,7 +21,7 @@
 <section id="sky" class="console">
 <div class="toolbar">
 <div role="group" aria-label="«Mass examples|Kütle örnekleri»" class="presets">
-<button data-preset="radio">392 kHz</button><button data-preset="spi">0«.|,»61 MeV</button><button data-preset="comptel">5 MeV</button><button data-preset="egret">30 MeV</button><button data-preset="star">10 M☉</button></div>
+<button data-preset="radio">392 kHz</button><button data-preset="spi">0«.|,»61 MeV</button><button data-preset="comptel">5 MeV</button><button data-preset="egret">30 MeV</button><button data-preset="star">10 M☉</button><button data-star="21.2">Cygnus X-1</button><button data-star="32.7">Gaia BH3</button><button data-star="4297000">Sgr A*</button></div>
 <div class="actions"><button id="share">«Copy link|Bağlantıyı kopyala» ↗</button><button id="reset">↺ «Reset|Sıfırla»</button></div>
 </div>
 <div class="source-grid">
@@ -46,6 +46,7 @@
 </div>
 </section>
 <div id="results">
+STELLAR_PANEL
 <section id="observations">
 <div class="eyebrow">01 <span></span> «Sky measurements|Gökyüzü ölçümleri»</div>
 <div class="headline"><h2 id="obs-title"></h2><a id="citation" target="_blank" rel="noopener">«Data source|Veri kaynağı» ↗</a></div>

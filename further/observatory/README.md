@@ -2,6 +2,8 @@
 
 [Interactive observatory](https://tihulu.github.io/400-Project-METU/observatory/) · [Türkçe](https://tihulu.github.io/400-Project-METU/observatory/tr.html) · [Executed notebook](../../notebooks/observatory.ipynb) · [Çalıştırılmış defter](../../notebooks/observatory.tr.ipynb)
 
+**[What changes at 10 solar masses?](../stellar.md)** · [Run both experiments](../../notebooks/stellar.ipynb) · [Türkçe defter](../../notebooks/stellar.tr.ipynb). The four [Gaia BH3 observations](gaia.csv) are velocities of the luminous companion in km/s, with BJD UTC epochs and quoted errors from [Table C.1](https://www.eso.org/public/archives/releases/sciencepapers/eso2408/eso2408a-panuzzo-et-al.pdf#page=14). I use them to test the orbit independently of the photon spectrum.
+
 At $3.733835021\times10^{28}$ kg the photon **number** spectrum peaks near 392.3 kHz. A radio receiver covers that frequency. Could it pick out one black hole? At a distance of 1 pc in a uniform beam of 1 sr I get a flux density of $1.24\times10^{-64}$ W m⁻² Hz⁻¹ against an estimated $7.18\times10^{-22}$ W m⁻² Hz⁻¹ from the sky. Double the distance and the first number falls by a factor of four. Narrow the beam and only the second number changes, as long as the point source stays inside it.
 
 ## Reproduce the numbers

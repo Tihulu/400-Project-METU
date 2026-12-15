@@ -2,6 +2,12 @@
 
 [Türkçe](README.tr.md) · **[Open the VQE lab](https://tihulu.github.io/400-Project-METU/lab/)** · [Seven-page report](lab/report.pdf) · [Executed notebook](lab/walkthrough.ipynb) · [Code and data](lab/README.md) · **[Hawking Observatory](https://tihulu.github.io/400-Project-METU/observatory/)**
 
+**[Start with a measured mass](https://tihulu.github.io/400-Project-METU/lab/#observations)** · [Run both circuits in one notebook](notebooks/stellar.ipynb) · [Observations, equations and counts](further/stellar.md)
+
+In [the 3–8 qubit notebook](lab/extended.ipynb), section 11 carries any of five fitting methods through to the same masses. I use a mean over eight readouts there and a median over 32 fits in [the four-qubit walkthrough](lab/walkthrough.ipynb). You can explore both in [the 19-step lab](https://tihulu.github.io/400-Project-METU/lab/).
+
+At ten solar masses I can put a particle in a box on the computer. What would I actually see in the sky? I use the same black hole mass in two different calculations. Moving the wall changes the particle energy. It leaves the photon spectrum alone.
+
 ## A particle between two spherical walls
 
 How much of a change in energy can I actually resolve with four qubits? I placed a spinless test particle between two spherical walls outside a Schwarzschild black hole. I kept the proper distance between them fixed and moved the pair outward. This keeps the size of the box from explaining the change in energy.
@@ -37,6 +43,46 @@ Energies are in model units. Each row uses 4,096 shots per setting. [Explore the
 At $R_{\rm in}/M=2.2$ the geometry raises the energy by $701.16\times10^{-6}$ compared with the flat grid. The second sine mode lowers the best trial energy by just $2.16\times10^{-6}$ relative to the first mode alone. One 4,096-shot readout at the ideal angle has a standard error of $4.52\times10^{-6}$. **I can see the effect of geometry easily. Resolving the improvement from optimizing the angle takes more care.**
 
 Across 40 radii the Aer root mean square error fell from $4.53$ to $2.28$ to $1.19$ in units of $10^{-6}$ as I raised the shots per setting from 256 to 1,024 to 4,096. The median moved closer at both steps at only 20 radii. I compare the full distribution with the exact grid minimum, and the 16-site result with a 512-site calculation. This small problem also has a fast classical solution. [Read the discussion](https://tihulu.github.io/400-Project-METU/lab/#discussion) · [Reproduce the experiment](lab/README.md#5-reproduce-the-calculation)
+
+## What changes at ten solar masses and above?
+
+[Open the mass slider](https://tihulu.github.io/400-Project-METU/?skyMass=star#sky-lab) · [Compare the two experiments](https://tihulu.github.io/400-Project-METU/lab/#observations) · [Reproduce the observations](further/stellar.py)
+
+In the scan above I move the walls at a fixed source mass. Here I change the mass and keep the **shape** of the box fixed. The proper width is $L=4r_g$ with $r_g=GM/c^2$. The [energy conversion](lab/scale.py) uses a neutral, spinless particle with the mass of an electron. My original grid had $M=5$ and $m=1$. The factor 25 converts its eigenvalue to a coefficient of the physical energy unit.
+
+$$
+E_{\rm shell}=25 E_{\rm grid}\frac{\hbar^2}{m_e r_g^2},\qquad
+\nu_*=\frac{0.228\,c^3}{2\pi GM}.
+$$
+
+Doubling the mass divides the energy by four and the frequency by two. The second expression comes from the maximum of the [Schwarzschild photon number spectrum](further/photon_barrier.csv) per unit frequency. These are vacuum estimates for nonrotating holes. The named systems supply mass scales. Spin and accretion are omitted.
+
+| Mass input | Shell grid minimum (eV) | Four-qubit Aer median (eV) | Photon peak | Strict OGLE limit |
+|---|---:|---:|---:|---:|
+| [10 solar masses](https://tihulu.github.io/400-Project-METU/lab/#observations) | 1.136055e−28 | 1.136015e−28 | 736.7 Hz | 1.172% |
+| [Cygnus X-1 · 21.2](https://tihulu.github.io/400-Project-METU/lab/?mass=4.21542892588e31#observations) | 2.527711e−29 | 2.527624e−29 | 347.5 Hz | 1.550% |
+| [Gaia BH3 · 32.7](https://tihulu.github.io/400-Project-METU/lab/?mass=6.50210027718e31#observations) | 1.062438e−29 | 1.062402e−29 | 225.3 Hz | 1.848% |
+| [Sgr A* · 4.297 million](https://tihulu.github.io/400-Project-METU/lab/?mass=8.54419721439e36#observations) | 6.152739e−40 | 6.152527e−40 | 1.715 mHz | Outside table |
+
+I rescale the same 32 fits at $R_{\rm in}/r_g=2.2$ and 4,096 shots per setting. The extra digits let me see the numerical difference. For [Gaia BH3](https://arxiv.org/abs/2404.10486) the quoted mass uncertainty of ±0.82 solar masses moves the energy by about 5%. The central 80% of these simulated fits lie within 0.052% of the grid value. The [Cygnus X-1](https://arxiv.org/abs/2102.09091) mass uncertainty is ±2.2 solar masses. [OGLE](https://www.astrouw.edu.pl/ogle/ogle4/LMC_OPTICAL_DEPTH/limits.txt) gives 95% upper limits on the fraction of dark matter in compact objects of one mass.
+
+**Which predictions reach a telescope?** At ten solar masses the Hawking temperature is 6.17 nK. At the example electron density inferred by [Voyager 1](https://doi.org/10.1126/science.1241681), the local cold-plasma cutoff is 2.54 kHz. A 737 Hz transverse wave cannot propagate through that plasma in this approximation. The line of sight matters. The [microwave background](https://arxiv.org/abs/0911.1955) is also much hotter than the hole. The plotted emission excludes absorption from that bath.
+
+I checked two quantities accessible through gravity. The published Gaia BH3 orbit predicts [four velocities omitted from the orbital fit](further/observatory/gaia.csv) with an RMS residual of **0.44 km/s**. At the Galactic centre the orbital scale predicts a Schwarzschild shadow diameter of **53.26 μas**. [EHT inferred 48.7 ± 7.0 μas](https://doi.org/10.3847/2041-8213/ac6674) after calibrating the bright ring. These tests probe the orbit and light bending. Neither measures the confined particle’s energy or establishes a Hawking detection.
+
+### A second VQE experiment at the photon peak
+
+I supplied $q=\exp(-8\pi\times0.228)$ and used three pairs of qubits to estimate the mean occupation. At **4,096 shots per setting**, the Bose prediction and ideal eight-level state both give **0.00325679** to the displayed precision. My mean over 24 independent Aer readouts was **0.00351969** after VQE and **0.00367228** with direct preparation. The direct circuit uses the known angles and costs one tenth as many shots. At 16,384 shots it came closer to the analytic result. The [four budgets](further/stellar.md) show how the scatter changes. This experiment takes the thermal law as input.
+
+[Peak code](further/peak_vqe.py) · [96 fits and 96 controls](further/peak_vqe.csv) · [Step-by-step notebook with measured counts](notebooks/stellar.ipynb)
+
+From a checkout with the [notebook environment](notebooks/README.md), run
+
+```bash
+python further/stellar.py
+python further/peak_vqe.py --out results/peak_vqe.csv
+python -m jupyterlab notebooks/stellar.ipynb
+```
 
 ## Project guide and earlier calculations
 

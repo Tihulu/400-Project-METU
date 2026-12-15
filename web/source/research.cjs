@@ -25,6 +25,7 @@ for(const lang of ['en','tr']){
   const pdf='report.'+suffix+'pdf'
   fs.copyFileSync(data+pdf,out+pdf)
   const html=template
+    .replace('STELLAR_PANEL',read('stellar.in'))
     .replace(/«([^|»]+)\|([^»]+)»/g,(_,a,b)=>tr?b:a)
     .replaceAll('LANG',lang).replaceAll('SUFFIX',suffix)
     .replaceAll('REPO','https://github.com/Tihulu/400-Project-METU')

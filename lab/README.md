@@ -14,6 +14,7 @@
 3. [Spherical shell](https://tihulu.github.io/400-Project-METU/lab/#geometry) — Set the inner wall using $R_{\rm in}/M=2R/R_s$. Only the geometry ratio transfers. In the shell I set $G=c=\hbar=m=1$, $M=5$ and proper width $L=20$. Start with four qubits, then inspect the [3–8 qubit scan](https://tihulu.github.io/400-Project-METU/lab/#resolution) and [raw counts](https://tihulu.github.io/400-Project-METU/lab/#readout).
 4. [Hawking modes](https://tihulu.github.io/400-Project-METU/lab/#hawking) — I calculate field occupation independently of the shell ground state. For [one source](https://tihulu.github.io/400-Project-METU/lab/#detector), $F_N=\dot N_\gamma/(4\pi d^2)$. Doubling the distance reduces the flux by a factor of four. I apply a far-field cut $d\ge100R_s$ and neglect absorption, cosmological effects and detector efficiency.
 5. [EGRET](https://tihulu.github.io/400-Project-METU/lab/#sky-lab) — Point-source flux and diffuse intensity have different units. Match the mass, redshift cutoff, abundance, foreground fit and band before comparing the [stored spectra](https://tihulu.github.io/400-Project-METU/lab/#observation). [Export the circuits](https://tihulu.github.io/400-Project-METU/lab/#quantum-bridge) for the packet or thermal mode.
+6. [Stellar masses](https://tihulu.github.io/400-Project-METU/lab/#observations) — Choose Gaia BH3. Compare the energy in the shell and the photon peak at its measured mass, then check the radial velocities against the orbit. [Executed notebook](../notebooks/stellar.ipynb)
 
 [Compare observations](https://tihulu.github.io/400-Project-METU/lab/#bands) for RAE-2, INTEGRAL/SPI, COMPTEL and EGRET at the same mass. I compare one radio source at the selected distance with a 1 sr background. Gamma rays use a population model. The OGLE limit comes from microlensing. [Sources and units](../further/observatory/README.md) · [Executed notebook](../notebooks/observatory.ipynb)
 
@@ -24,6 +25,8 @@
 **What happens to the ground energy if I move a box away from a black hole without making the box wider?** I put a spinless test particle between concentric spherical walls. On a 16-site grid, the energy exceeds that of a flat box of the same proper width by **5.70%** at the nearest location and **0.10%** at the farthest.
 
 [Open the Aer scan at 4,096 shots](https://tihulu.github.io/400-Project-METU/lab/?backend=aer&s=4096#results). Pick the innermost point, switch from **Energy** to **Error**, then scroll down to inspect one run. The two energy curves look almost identical. The error plot shows how much the individual fits vary.
+
+[Change the mass and inspect the observations](https://tihulu.github.io/400-Project-METU/lab/#observations) · [Steps 12 and 13 of the executed notebook](walkthrough.ipynb) · [Stellar masses and Hawking photons](../notebooks/stellar.ipynb)
 
 ## 1. Keep the walls a fixed distance apart
 
@@ -106,7 +109,7 @@ cd ../metu-lab-run
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-python -m unittest -v test_experiment test_measured
+python -m unittest -v test_experiment test_measured test_scale
 ```
 
 In Windows PowerShell, use `py -3.12` for `python3.12` and activate with `.\.venv\Scripts\Activate.ps1`. To repeat only the run above, use `python -c "import measured; print(measured.batch(2.2, 4096, repeats=1)[0])"`.
@@ -117,7 +120,7 @@ For the full scan, rebuild both sets of tables, the calibration and the reports 
 python experiment.py --out .
 python measured.py --out .
 python control.py --out control.csv
-python -m unittest -v test_experiment test_measured
+python -m unittest -v test_experiment test_measured test_scale
 python report.py
 python -m jupyter lab walkthrough.ipynb
 ```
@@ -127,6 +130,28 @@ python -m jupyter lab walkthrough.ipynb
 ## 6. When can I reuse one fit?
 
 In the separate [calibration](control.py), $H(r)=s(r)K$ with $s(r)>0$. Here $r$ simply rescales the same matrix. Independent Rotosolve fits at 39 radii cost 519,168 shots. The median absolute relative error was 0.78%, with a maximum of 15.23%. All terms in $K$ share the X basis, so I could test two angles per qubit and reuse a single fit for the entire curve at 9,216 shots. The rescaled points share the same uncertainty. [control.csv](control.csv) records the independent runs and summarizes 32 paired repeats of the shared fits. In the shell, moving the walls changes the shape of the geometric term, so I refit at every radius.
+
+## 7. What can an observed mass tell me?
+
+The [orbit of Gaia BH3](https://arxiv.org/abs/2404.10486) gives a black hole mass of $32.70\pm0.82\,M_\odot$. If I repeated the experiment around a black hole of this mass, how wide would the box be and what energy would I get?
+
+In [scale.py](scale.py) I write $r_g=GM_{\rm BH}/c^2$. The radial scan keeps the proper width fixed. When comparing **different masses** I hold $R_{\rm in}/r_g=2.2$ and $L/r_g=4$ fixed, so the box grows with the mass. With $m=1$ and $M=5$ in the code, the dimensionless eigenvalue is $\epsilon=mM^2E_{\rm code}=25 E_{\rm code}$. For a neutral spinless test particle with the mass of an electron this gives
+
+$$
+E_{\rm shell}=\epsilon\,\frac{\hbar^2}{m_e r_g^2}.
+$$
+
+| Source mass | Proper width (km) | 16-site grid (eV) | Ideal VQE (eV) | Aer median (eV) |
+|---|---:|---:|---:|---:|
+| 10 solar masses | 59.07 | 1.136055e−28 | 1.136059e−28 | 1.136015e−28 |
+| Gaia BH3 | 193.14 | 1.062438e−29 | 1.062442e−29 | 1.062402e−29 |
+| Sgr A\* · VLTI | 25,380,231 | 6.152739e−40 | 6.152761e−40 | 6.152527e−40 |
+
+The mass only changes the energy scale. I use the same 32 Aer trials in all three rows and keep extra digits to compare the calculations. For Gaia BH3 the mass endpoints change my grid energy by **−4.83% and +5.21%**. At the central mass the 10th and 90th percentiles of the 4,096-shot trials differ from the same grid value by **−0.051% and +0.033%**. Taking more shots cannot reduce the orbital uncertainty.
+
+**Which prediction can I compare with an observation?** The [VLTI stellar orbits at Sgr A\*](https://arxiv.org/pdf/2311.08680#page=8) give $M_{\rm BH}=4.297\times10^6 M_\odot$ and $\theta_g=r_g/D=5.125$ microarcseconds. For a distant observer [light propagation in vacuum](https://arxiv.org/abs/2105.07101) gives a Schwarzschild shadow diameter of $6\sqrt3\,\theta_g=53.26$ microarcseconds. This falls inside the **shadow** interval of $48.7\pm7.0$ microarcseconds inferred by the EHT. The bright ring has its own diameter. That comparison tests the geometry along light rays. The shell walls are hypothetical. Neither Gaia nor the EHT measured the energy of the confined particle.
+
+Run `python scale.py 32.7 --x 2.2 --shots 4096` in `lab`. The [test](test_scale.py) builds the matrix independently in physical units. In the [stellar notebook](../notebooks/stellar.ipynb) I ask a separate question about Hawking radiation at these masses.
 
 ## Extended experiments
 
@@ -244,6 +269,7 @@ From the repository root, use Node.js and the Python environment above to build 
 ~~~bash
 npm ci --prefix web/source
 python lab/pack.py
+node web/source/stellar.cjs
 node web/source/research.cjs
 node web/source/research-test.cjs
 npm install --prefix web/source --no-save --package-lock=false playwright

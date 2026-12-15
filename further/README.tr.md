@@ -2,6 +2,8 @@
 
 [English](README.md) · [Proje](../README.tr.md) · [Adım adım Jupyter defteri](../notebooks/radius-study.tr.ipynb) · [Kaynaklarım ve slaytlara ilişkin düzeltmelerim](sources.tr.md)
 
+**[Yıldız kütlelerindeki çalışma](../notebooks/stellar.tr.ipynb)** · [Veriler ve yöntem](stellar.md) · [Etkileşimli deney](https://tihulu.github.io/400-Project-METU/lab/tr.html#observations). Kabuk deneyindeki saçılmayı gözlenen kütlenin belirsizliğiyle karşılaştırdım, Gaia BH3’ün yörüngesini sınadım ve ayrı bir ısıl mod için [96 VQE koşusu ve 96 kontrol](peak_vqe.csv) yaptım.
+
 [Isıl VQE defteri](../notebooks/hawking-vqe.tr.ipynb) · [Dört mod ve örnekleme defteri](../notebooks/modes.tr.ipynb) · [Hawking ışıması için dört yeni deney](#hawking-studies) · [VQE ölçümleri](#measurements) · [Deneyleri GitHub Pages’te aç](https://tihulu.github.io/400-Project-METU/tr.html#further)
 
 [2022’deki sunumumun](../Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf) 15. slaytında özellikle küçük yarıçaplardaki sapmalara dikkat çekmiştim. Grafiğe yeniden baktığımda üç ayrı etki görüyorum. **Mavi ve kırmızı eğriler için farklı operatörler kullanmışım. Kırmızı eğri tarama sırasına bağlı. Bazı deneme durumlarının enerjisi de kendi operatörlerinin alt sınırının epey üzerinde kalmış.** Posterdeki modelde $r=1$ noktasında bir eşik yok. $r$ değerini [izotropik koordinat](https://arxiv.org/pdf/gr-qc/9608050#page=4) olarak yorumlasam bile bu taramada boğaz $r=M/2=2{,}5$ noktasında.

@@ -5,7 +5,7 @@
 <meta name="description" content="«My PHYS 400 experiment on the lowest kinetic energy of a test particle in a Schwarzschild-inspired model. Check the paper and repeat the radius scan. Çağıl Benibol.|Schwarzschild geometrisinden esinlenen bir modelde deneme parçacığının en düşük kinetik enerjisini VQE ile hesapladım. Makaledeki denklemleri sınayıp yarıçap taramasını tekrarla. Çağıl Benibol.»">
 <meta name="theme-color" content="#070a10"><link rel="icon" href="orbit.svg">
 <link rel="stylesheet" href="type.css"><link rel="stylesheet" href="math.css"><link rel="stylesheet" href="lab.css">
-<script defer src="lab-data.js"></script><script defer src="lab.js"></script></head>
+<link rel="stylesheet" href="stellar.css"><script defer src="stellar.js"></script><script defer src="lab-data.js"></script><script defer src="lab.js"></script></head>
 <body>
 <a class="skip" href="#model">«Go to model|Modele geç»</a>
 <header><div class="wrap bar">
@@ -24,7 +24,7 @@
 <p>«How much does curved space change the energy of a confined particle? I tested this with four qubits and 3,840 local Qiskit Aer fits. <a href="#presentation-shell">What did the measurements resolve? ↗</a>|Eğri uzay, iki duvar arasındaki parçacığın enerjisini ne kadar değiştirir? Dört kübitle Qiskit Aer’de 3.840 yerel VQE denemesi yaptım. <a href="#presentation-shell">Ölçümler hangi farkı gösterebildi? ↗</a>»</p>
 <div class="heroactions"><a class="btn primary" href="lab/«index.html|tr.html»">ICON(chart)«New VQE lab|Yeni VQE deneyleri»</a><a class="btn" href="#paper">ICON(book)«What I measured|Neyi ölçtüm?»</a><button type="button" class="btn" id="present">ICON(play)«Presentation|Sunum»</button><a class="btn" href="#hawking-lab">«Hawking lab|Hawking deneyleri»</a></div>
 <p class="author">Çağıl Benibol <span>·</span> «Middle East Technical University|Orta Doğu Teknik Üniversitesi»</p>
-<div class="hero-labs"><a class="ms-jump" href="#measurements">«Earlier VQE scans|Önceki VQE taramaları» ↓</a><a class="ms-jump" href="#particle-lab">«Particle calculator|Parçacık hesabı» ↓</a><a class="ms-jump" href="#sky-lab">«Compare with EGRET|EGRET ile karşılaştır» ↓</a><a class="ms-jump" href="observatory/«index.html|tr.html»">«Multi-Wavelength Observatory|Çok dalga boylu gözlemevi» ↗</a><a class="ms-jump" href="#quantum-bridge">«Run on a QPU|Kuantum işlemcisinde çalıştır» ↓</a></div>
+<div class="hero-labs"><a class="ms-jump" href="#measurements">«Earlier VQE scans|Önceki VQE taramaları» ↓</a><a class="ms-jump" href="#particle-lab">«Particle calculator|Parçacık hesabı» ↓</a><a class="ms-jump" href="lab/«index.html|tr.html»#observations">«From VQE to the sky|VQE’den gökyüzüne» ↗</a><a class="ms-jump" href="#sky-lab">«Compare with EGRET|EGRET ile karşılaştır» ↓</a><a class="ms-jump" href="observatory/«index.html|tr.html»">«Multi-Wavelength Observatory|Çok dalga boylu gözlemevi» ↗</a><a class="ms-jump" href="#quantum-bridge">«Run on a QPU|Kuantum işlemcisinde çalıştır» ↓</a></div>
 </div></div>
 <section id="model" class="wrap">
 <div class="lab">

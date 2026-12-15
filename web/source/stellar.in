@@ -1,0 +1,79 @@
+<div id="stellar" class="st-root" hidden>
+<div class="st-head"><b id="st-title"></b><span id="st-tag"></span></div>
+<p id="st-context"></p>
+<div id="st-shell" hidden>
+<div class="st-tag">01  /  «Four qubits · Energy in the cavity|Dört kübit · Kavitedeki enerji»</div>
+<div class="st-row"><label for="st-wall">«Inner wall|İç duvar» · Rᵢₙ/r<sub>g</sub> <output id="st-x"></output></label><span id="st-size"></span></div>
+<input type="range" min="0" max="39" step="1" value="0" id="st-wall">
+<div class="st-row"><span>2.2 r<sub>g</sub></span><span>10 r<sub>g</sub></span></div>
+<div class="st-stats">
+<div>«Exact grid|Tam köşegenleştirme»<b id="st-exact"></b></div>
+<div>«Ideal VQE|İdeal VQE»<b id="st-ideal"></b></div>
+<div><span id="st-backend"></span><b id="st-median"></b></div>
+</div>
+<p id="st-spread"></p>
+<div id="st-errors" hidden>
+<h3>«Which uncertainty matters more?|Hangi belirsizlik daha büyük?»</h3>
+<p id="st-range"></p>
+<svg id="st-errorplot" role="img" aria-labelledby="st-range"></svg>
+<small>«Both intervals use the grid energy at the central mass as zero. The first varies only the quoted mass. The second keeps the mass fixed and spans the 10th to 90th percentiles of the 32 circuit fits. The intervals have different statistical meanings.|İkisinde de sıfır, merkez kütledeki ızgara enerjisi. İlk aralıkta yalnızca yayımlanan kütle belirsizliğini kullandım. İkincisinde kütleyi sabit tutup 32 devre sonucunun 10. ile 90. yüzdeliklerini gösterdim. Aralıkların istatistiksel anlamları farklı.»</small>
+</div>
+<div class="st-formula">[[tex:r_g=GM/c^2,\quad L=4r_g,\quad E_{\rm shell}=25\,E_{\rm grid}\,\frac{\hbar^2}{m_e r_g^2}]]</div>
+<p>«I keep the shape of the box and use a spinless probe with the electron mass. My original grid has M = 5, so converting its energy brings in 5². Double the mass of the hole and the box doubles in size. Its kinetic energy falls by a factor of four. No telescope in this study sees these walls or measures this eigenvalue.|Kutunun biçimini koruyorum ve elektron kütlesinde spinsiz bir parçacık kullanıyorum. İlk ızgarada M = 5 olduğu için birimleri dönüştürürken 5² çarpanı geliyor. Kara deliğin kütlesini ikiye katlarsan kutu da iki kat büyüyor. Kinetik enerji dörtte bire iniyor. Buradaki teleskoplar bu varsayımsal duvarları veya enerji düzeyini gözlemlemiyor.»</p>
+</div>
+<div class="st-pair">
+<div class="st-box">
+<div class="st-tag">«Light · Local propagation|Işık · Yerel yayılım»</div>
+<h3>«Would the peak get through?|Tayfın tepesi bize ulaşır mı?»</h3>
+<div class="st-row"><span>«Photon number peak|Foton sayısı tayfının tepesi»</span><strong id="st-freq"></strong></div>
+<div class="st-row"><span>«Plasma cutoff|Plazma kesim frekansı»</span><b id="st-fp"></b></div>
+<svg id="st-wave" role="img" aria-label="«Peak and plasma frequency on a logarithmic scale|Tepe ve plazma frekansları logaritmik ölçekte»"></svg>
+<div class="st-row"><label for="st-ne">«Electron density|Elektron yoğunluğu» · cm⁻³</label><output id="st-density"></output></div>
+<input id="st-ne" type="range" min="-22" max="1" step="any" value="-1.0969100130080565">
+<div class="st-row"><button id="st-dilute">«Below threshold|Eşiğin altına in»</button><button id="st-voyager">Voyager 1</button></div>
+<p id="st-pass"></p>
+<small>«Voyager 1 measured a local plasma oscillation near 2.6 kHz in 2013. I use the inferred density as one example along a path. A cold, unmagnetized plasma blocks transverse waves below its cutoff. Passing this test alone cannot establish detectability.|Voyager 1, 2013’te yaklaşık 2,6 kHz’lik yerel bir plazma salınımı ölçtü. Bu yoğunluğu ışığın yolunda karşılaşabileceği bir örnek olarak aldım. Soğuk ve manyetize olmamış plazmada kesim frekansının altındaki enine dalga yayılamaz. Bu eşiği aşmak tek başına gözlem için yeterli olmaz.» <a href="https://doi.org/10.1126/science.1241681">Gurnett et al. ↗</a></small>
+</div>
+<div class="st-box">
+<div class="st-tag">«Gravity · Independent data|Kütleçekimi · Bağımsız veriler»</div>
+<h3 id="st-test"></h3>
+<p id="st-obs"></p>
+<svg id="st-obschart" role="img" aria-labelledby="st-test"></svg>
+<p id="st-interpret"></p>
+<details id="st-rv" hidden><summary>«Four spectra and the orbit|Dört tayf ve yörünge»</summary>
+<div class="st-formula">[[tex:E-e\sin E=2\pi(t-T_p)/P]][[tex:v_r=\gamma+K[\cos(\nu+\omega)+e\cos\omega]]</div>
+<p>«I solve Kepler’s equation for E and convert it to true anomaly ν. Here γ = −357.31 km/s and K = 56.58 km/s. The four dates are barycentric Julian dates (UTC).|Kepler denklemini E için çözüp gerçek anomaliye (ν) geçiyorum. Burada γ = −357,31 km/s ve K = 56,58 km/s. Dört zaman da barysantrik Jülyen tarihi (UTC).»</p>
+<div class="st-formula"><table><thead><tr><th>BJD</th><th>«Data|Veri»</th><th>«Orbit|Yörünge»</th></tr></thead><tbody id="st-rvrows"></tbody></table></div></details>
+<details id="st-shadow" hidden><summary>«Where does 6√3 come from?|6√3 nereden geliyor?»</summary>
+<div class="st-formula">[[tex:b(r)=\frac{r}{\sqrt{1-2r_g/r}},\qquad \frac{db}{dr}=0\ \Rightarrow\ r=3r_g]][[tex:d_{\rm sh}=\frac{2b(3r_g)}{D}=6\sqrt3\,\frac{r_g}{D}]]</div>
+<p>«At the photon sphere the critical impact parameter is 3√3 r<sub>g</sub>. For a distant observer I use twice that radius divided by distance. The stellar-orbit fit gives the angular scale directly, preserving the mass–distance correlation.|Foton küresinde kritik çarpma parametresi 3√3 r<sub>g</sub>. Uzak gözlemci için açısal çapı bu yarıçapın iki katını uzaklığa bölerek hesapladım. Yıldız yörüngelerinden bulunan açısal ölçeği doğrudan kullanarak kütle ve uzaklık arasındaki korelasyonu korudum.»</p></details>
+<a id="st-ref" href="https://arxiv.org/abs/2403.02386"></a>
+<div id="st-ogle"></div>
+</div>
+</div>
+<div class="st-row st-warm"><span id="st-cmb"></span><a href="https://arxiv.org/abs/0911.1955">Fixsen · 2.72548 K ↗</a></div>
+<details>
+<summary>«From temperature to frequency and plasma density|Sıcaklıktan frekansa ve plazma yoğunluğuna»</summary>
+<div class="st-formula">[[tex:T_H=\frac{\hbar c^3}{8\pi G M k_B},\qquad \nu_*=\frac{w_*c^3}{2\pi G M},\quad w_*=0.228]]</div>
+<div class="st-formula">[[tex:\nu_p=\frac{1}{2\pi}\sqrt{\frac{n_e e^2}{m_e\epsilon_0}},\qquad n_{\rm crit}=\frac{4\pi^2m_e\epsilon_0}{e^2}\nu_*^2]]</div>
+<p>«The photon number peak comes from the spin-one transmission table. For this plasma equation I convert cm⁻³ to m⁻³ by multiplying by one million. The example uses vacuum emission before any propagation. The temperature ratio compares heat baths, not flux densities at the receiver.|Foton sayısı tayfının tepesini spin-1 geçiş tablosundan buldum. Plazma denkleminde cm⁻³ değerini bir milyonla çarparak m⁻³ birimine geçiyorum. Yayılım öncesinde vakumdaki yayımı hesaplıyorum. Sıcaklık oranı alıcıdaki akı yoğunluklarını karşılaştırmaz.» <a href="https://www.cv.nrao.edu/~sransom/web/A4.html">NRAO · D.14–15 ↗</a></p>
+</details>
+<div class="st-band">
+<div class="st-tag">«Six qubits · A separate thermal mode|Altı kübit · Ayrı bir ısıl mod»</div>
+<div class="st-row"><h3>«How many quanta occupy the peak mode?|Tepe frekansındaki modda kaç kuanta var?»</h3>
+<label>«Shots per setting|Ayar başına ölçüm» <select id="st-budget"><option>256</option><option>1024</option><option selected>4096</option><option>16384</option></select></label></div>
+<p>«Mass moves the peak frequency. Its dimensionless position w* and occupation stay fixed. Here I supply the exact Hawking ratio to the circuit and measure at the peak itself. The earlier sky integral uses a fitted ratio on a frequency grid.|Kütle değişince tepe frekansı kayıyor. Boyutsuz konumu w* ve mod doluluğu sabit kalıyor. Burada devreye analitik Hawking oranını verip doğrudan tepede ölçüm aldım. Önceki gökyüzü integralinde ise frekans ızgarasında hesaplanan ısıl oranı kullandım.»</p>
+<div class="st-formula">[[tex:q=e^{-8\pi w_*},\qquad \bar n_{\rm B}=\frac{q}{1-q},\qquad \widehat n=\frac{1}{S}\sum_{n=0}^{7}n C_n]]</div>
+<div class="st-stats">
+<div>«Bose · analytic|Bose · analitik»<b id="st-bose"></b></div>
+<div>«VQE · Aer mean|VQE · Aer ortalaması»<b id="st-vqe"></b></div>
+<div>«Direct · Aer mean|Doğrudan · Aer ortalaması»<b id="st-direct"></b></div>
+</div>
+<svg id="st-trials" role="img" aria-label="«24 VQE and 24 direct measurements grouped by trial|24 VQE ve 24 doğrudan hazırlama sonucu»"></svg>
+<p id="st-diagnosis"></p>
+<small>«Each dot is an independent Qiskit Aer readout. Orange uses nine training settings plus one readout. Cyan prepares the known distribution directly and needs one readout. Equal shots per setting give VQE ten times the total cost. The white line marks the Bose mean. Ideal gates throughout.|Her nokta bağımsız bir Qiskit Aer okuması. Turuncuda dokuz eğitim ayarı ve bir son okuma var. Turkuazda bilinen dağılım doğrudan hazırlanıp bir kez okunuyor. Ayar başına ölçüm sayısı eşit olduğu için VQE toplamda on kat fazla ölçüm kullanıyor. Beyaz çizgi Bose ortalamasını gösteriyor. Simülasyonda kapılar ideal.»</small>
+<div class="st-row st-actions"><button id="st-run">«Run one browser fit|Tarayıcıda bir kez çalıştır»</button><button id="st-dl">«Download 24 pairs · CSV|24 çifti indir · CSV» ↓</button><a href="https://github.com/Tihulu/400-Project-METU/blob/main/further/peak_vqe.py">Qiskit ↗</a></div>
+<p id="st-local" role="status" hidden></p>
+</div>
+<div class="st-row st-links"><a id="st-link" href="https://tihulu.github.io/400-Project-METU/lab/#observations"></a><a id="st-notebook" href="https://github.com/Tihulu/400-Project-METU/blob/main/notebooks/stellar.«ipynb|tr.ipynb»">«Worked notebook|Çalıştırılmış defter» ↗</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/further/stellar.md">«Data and derivation|Veriler ve türetim» ↗</a></div>
+</div>
