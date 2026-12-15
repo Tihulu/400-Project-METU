@@ -61,7 +61,8 @@ for page in ["index.html", "tr.html"]:
     parser.feed((web / page).read_text(encoding="utf-8"))
     parser.close()
     assert {"check", "nomass", "backscan", "equations", "eq-five", "eq-twelve", "eq-scale"} <= parser.ids
-    assert parser.slides == 24 and parser.radii == [0.2, 1.0, 5.0]
+    assert parser.slides == 30 and parser.radii == [0.2, 1.0, 5.0]
+    assert {'sampling','thermal-vqe','pairfreq','sqtable','pairrun'} <= parser.ids
     assert parser.listings[:7] == blocks
     for target in parser.links:
         if target.startswith("#"):
@@ -163,3 +164,19 @@ for values, row in zip(study['hamiltonian'], read_table('hamiltonian'), strict=T
 for point, row in zip(study['shell'], read_table('shell'), strict=True):
     assert point == [int(row['n']), float(row['proper']), float(row['areal'])]
 print('100 radii and 7 shell refinements verified.')
+
+# Check the prep circuit against the closed form, independent of browser code.
+for key, stem in (('pairs', 'pair_vqe'), ('sampling', 'modern')):
+    assert study[key] == [{k: float(v) for k,v in row.items()} for row in read_table(stem)]
+assert len(study['pairs']) == 30
+for d, (w, mean, count, power) in zip(study['pairs'], study['thermal'], strict=True):
+    assert (d['w'], d['bits'], d['shots']) == (w, 3, 8192)
+    assert_allclose(d['n_vqe'], mean-8/np.expm1(64*np.pi*w), atol=2e-14, rtol=0)
+    assert_allclose([d['number_vqe'], d['power_vqe']],
+                    np.array([count,power])*d['n_vqe']/mean, rtol=2e-12, atol=1e-17)
+assert [d['shots'] for d in study['sampling']] == [2**k for k in range(3,12)]
+for d in study['sampling']:
+    assert 0 <= d['sqd_full'] <= d['active_full'] <= d['repeats'] == 64
+    assert d['sqd_dim'] <= d['active_dim'] <= min(16, 2+d['sqd_dim'])
+    assert d['active_err'] <= d['sqd_err']+1e-14
+print("30 thermal circuit runs and 9 sampling budgets verified.")

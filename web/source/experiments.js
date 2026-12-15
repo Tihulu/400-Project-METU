@@ -163,6 +163,52 @@
   $('ratio').oninput=$('both').onchange=compare;
   $('fluxkind').onchange=$('freq').oninput=thermal;
   pairs();compare();thermal();
+  // One stored six-qubit run per frequency. Changing D is an analytic preview.
+  function showPairs(){
+    const row=study.pairs[Math.round(slide('pairfreq')*50)-1];
+    const {w,n_vqe,n_exact,n_shots,shot_se,power_vqe}=row;
+    const D=+$('cutoff').value, q=Math.exp(-8*Math.PI*w), lost=D/Math.expm1(8*Math.PI*w*D);
+    $('pairw').textContent=number(w,2);
+    const fmt=v=>Math.abs(v)<.0001 && v!==0 ? scientific(v) : number(v,6);
+    stats('paircalc',[[t('Mean · D = ','Ortalama · D = ')+D,fmt(n_exact-lost)],
+      [t('Mean · no cutoff','Ortalama · sınırsız'),fmt(n_exact)],
+      [t('Relative deficit','Bağıl eksik')+' (%)',scientific(100*lost/n_exact)]]);
+    stats('pairrun',[[t('Ideal mean','İdeal ortalama'),fmt(n_vqe)],
+      [t('Sample mean','Örnek ortalaması'),fmt(n_shots)],
+      [t('Standard error','Standart hata'),fmt(shot_se)],
+      ['M Fₑ = w Fₙ',scientific(power_vqe)]]);
+    const bars=Math.max(8,D), step=417/bars, y=p=>185-160*p;
+    let markup='';
+    for(let i=0;i<5;i++){
+      const v=i/4;
+      markup+=line(40,y(v),465,y(v))+label(35,y(v)+5,number(v,2),'end');
+    }
+    for(let n=0;n<bars;n++){
+      const p=(1-q)*q**n, truncated=n<D?p/(1-q**D):0, x=42+step*(n+.5);
+      markup+='<rect fill="#ffbf7e" x="'+(x-.31*step)+'" y="'+y(truncated)+'" width="'+(.62*step)+'" height="'+(160*truncated)+'" rx="2"/>';
+      markup+='<circle fill="#8ad9d0" stroke="#101822" cx="'+x+'" cy="'+y(p)+'" r="4"/>';
+      if(n%(bars/8)===0) markup+=label(x,207,n);
+    }
+    $('pairplot').innerHTML=markup+label(464,207,'n')+label(40,15,'p(n)','start');
+  }
+  $('pairfreq').oninput=$('cutoff').onchange=showPairs;
+  showPairs();
+
+  function sampling(){
+    const row=study.sampling[slide('sqshots')];
+    $('sqcount').textContent=row.shots;
+    const bar=(key,caption)=>'<div class="coverage"><span>'+caption+'</span><b>'+row[key]+' / '+row.repeats+'</b><i style="width:'+100*row[key]/row.repeats+'%"></i></div>';
+    $('sqbars').innerHTML=bar('sqd_full','SQD')+bar('active_full',t('After expansion','Genişletmeden sonra'));
+    const fmt=x=>x<1e-14?'&lt; 10⁻¹⁴':scientific(x);
+    $('sqtable').tBodies[0].innerHTML=[
+      ['dim',t('Median sites','Ortanca boyut')],
+      ['err',t('Median |ΔE|','Ortanca |ΔE|')],
+      ['p90',t('90th pct. |ΔE|','%90 dilimi |ΔE|')],
+      ['res',t('Median ‖r‖','Ortanca ‖r‖')]
+    ].map(([field,name])=>'<tr><th scope="row">'+name+'</th>'+['sqd_','active_'].map(p=>'<td>'+(field==='dim'?row[p+field]:fmt(row[p+field]))+'</td>').join('')+'</tr>').join('');
+  }
+  $('sqshots').oninput=sampling;
+  sampling();
   function geo(){
     const m=+$('mass').value,r=+$('radius').value, pair=m*m/(4*r);
     const side=2*r<m?t('A smaller ρ takes me farther from the throat.','ρ küçüldükçe boğazdan uzaklaşıyorum.'):2*r===m?t('This is the minimum areal radius.','Alan yarıçapı burada en küçük değerinde.'):t('A smaller ρ takes me closer to the throat until ρ = M/2.','ρ azaldıkça M/2 değerine kadar boğaza yaklaşıyorum.');

@@ -34,6 +34,8 @@ bits+='''<output id="bitenergy"></output></div><p class="caption" id="bitnote"><
 lessons=lessons.replace('BITLAB',bits)+'''<div class="flex spread guidepager"><button id="back" class="btn">«Back|Geri»</button><small id="pos"></small><button id="forward" class="btn primary">«Next step|Sonraki adım»</button></div>'''
 resources=''
 for i,(file,title,description) in enumerate([
+('hawking-vqe','«Thermal occupation with VQE|VQE ile ısıl doluluk»','«Prepare one field mode on six qubits, count quanta and compare the emitted flux with the semiclassical spectrum.|Altı kübitte tek bir alan modu hazırla. Kuantaları sayıp akıyı yarı klasik spektrumla karşılaştır.»'),
+('modes','«Four modes or sixteen positions?|Dört mod mu, on altı konum mu?»','«Use ten energy expectations to solve a shell problem. See why missing a single site matters in a sample.|On enerji beklenti değeriyle kabuk problemini çöz. Ölçümde tek bir konumu kaçırmanın etkisini incele.»'),
 ('hamiltonian','«Deriving the Hamiltonian|Hamiltonyeni türetmek»','«Start with the action, test the printed equations and solve a radial problem using two grids and a four-qubit circuit.|Eylemden başla, makaledeki denklemleri sına ve radyal problemi iki ızgara ve dört kübitli bir devreyle çöz.»'),
 ('hamiltonian-check','«Which Hamiltonian?|Hangi Hamiltonyen?»','«Compare sK with 2sK, remove the source mass and derive a particle Hamiltonian from the action. Try a radial wavefunction in a shell.|sK ile 2sK’yi karşılaştır. Kütleyi sıfırlayıp eski döngüyü sına. Parçacık eyleminden Hamiltonyeni türet ve küresel kabukta bir dalga fonksiyonu dene.»'),
 ('radius-study','«Why the curve rises|Eğri neden yükseliyor?»','«I revisit the peak on slide 14 of my 2022 talk, compare six optimization methods and calculate the outgoing spectrum of a scalar field.|2022 sunumunun 14. slaytındaki tepeyi yeniden inceliyorum. Altı optimizasyon yöntemini karşılaştırıp skaler alanın ışıma spektrumunu hesaplıyorum.»'),
@@ -53,7 +55,7 @@ python -m jupyterlab notebooks/{"bases-to-device" if ibm else "hamiltonian-check
  return '<div class="snippet"><div><span>Linux / macOS</span><button class="copy">ICON(copy)«Copy|Kopyala»</button></div><pre><code>'+script+'</code></pre></div>'
 widths=''.join('<button data-width="%d" aria-pressed="%s">%d</button>'%(q,str(q==4).lower(),q) for q in range(4,9))
 deck=[
-('«A black hole, two curves|Bir kara delik, iki eğri»',
+('Variational Quantum Estimation of the Ground-State Energy of a Test Particle in a Schwarzschild-Inspired Geometry',
 '«I used VQE to estimate a test particle’s lowest kinetic energy at fixed radii. Why did my circuit and my matrix disagree?|VQE ile bir deneme parçacığının en düşük kinetik enerjisini farklı yarıçaplarda hesapladım. Devrem ve matrisim neden farklı sonuç verdi?»',
 '<p class="byline">Çağıl Benibol · «METU Physics|ODTÜ Fizik» · 2022</p>'),
 ('«Start with a known answer|Önce çözümünü bildiğimiz bir sistem»',
@@ -140,6 +142,32 @@ deck.insert(16,(
 '«Would this happen in flat space?|Düz uzayda da olur mu?»',
 '«I set M to zero. At each radius I should get the same matrix. My loop multiplies the preceding matrix by ½ at every step. The energy falls even with no gravity and no optimizer.|M’yi sıfırladım. Her yarıçapta aynı matrisi elde etmeliyim. Döngüm her adımda bir önceki matrisi ½ ile çarpıyor. Kütleçekimi ve optimizasyon olmadan da enerji azalıyor.»',
 r'[[tex:s=\tfrac12,\quad E_i^{\rm loop}=2^{1-i}\tfrac{\pi}{16}]][[tex:0.19635\;\to\;0.09817\;\to\;0.04909]]'))
+# The two normalizations in the archive have independent causes.
+deck.insert(2,(
+'«Why did the oscillator give 8?|Osilatör neden 8 verdi?»',
+'«I cut the ladder operators off at 16 states before squaring. That changes the top level. A separate mistake in runhamiltonian.py scales every level by 16. The four-qubit Pauli coefficients need the trace divided by 16.|Merdiven operatörlerini karelerini almadan önce 16 durumla sınırladım. Bu seçim en üst düzeyi değiştiriyor. runhamiltonian.py dosyasında ayrıca tüm düzeyleri 16 katına çıkaran bir hatam vardı. Dört kübitin Pauli katsayıları için izi 16’ya bölmek gerekiyor.»',
+r'[[tex:H_1=\mathrm{diag}\left(\tfrac12,\tfrac32,\ldots,\tfrac{29}2,\tfrac{15}2\right)]][[tex:c_P=\frac{\mathrm{Tr}(P^\dagger H_1)}{16},\quad E_0(16H_1)=8,\quad E_0(H_1)=\tfrac12]]'))
+deck.insert(-2,(
+'«Four modes from ten expectation values|On beklenti değeriyle dört mod»',
+'«I use the first four sine modes of the radial shell. Four individual energies and six pair superpositions determine the real symmetric matrix. At 16 sites the energy error drops from 5.41 × 10⁻⁸ with two modes to 1.08 × 10⁻⁹. These are ideal expectations.|Radyal kabuğun ilk dört sinüs modunu aldım. Dört ayrı enerji ve altı ikili süperpozisyon gerçel simetrik matrisi belirliyor. 16 noktada iki modla 5,41 × 10⁻⁸ olan enerji hatası 1,08 × 10⁻⁹’a düşüyor. Bunlar ideal beklenti değerleri.»',
+r'[[tex:|+\rangle_{ij}=\frac{|i\rangle+|j\rangle}{\sqrt2}]][[tex:H_{ij}={}_{ij}\langle+|H|+\rangle_{ij}-\frac{H_{ii}+H_{jj}}2]]'))
+deck.insert(-2,(
+'«Which sites did I miss?|Hangi noktaları kaçırdım?»',
+'«I diagonalize on the measured sites S, pad the state u with zeros and inspect the residual r. At 64 shots none of the 64 trials sampled all sites. Adding up to two sites classically filled the basis in 35 trials. The full basis means a full classical solve.|Ölçtüğüm S noktalarında köşegenleştiriyorum. Durum vektörü u’nun eksik noktalarına sıfır koyup r’ye bakıyorum. 64 ölçümlük 64 denemenin hiçbirinde tüm noktaları görmedim. Klasik olarak en fazla iki nokta ekleyince 35 denemede tüm baza ulaştım. Bu durumda klasik çözüm tüm matrisi kullanıyor.»',
+r'[[tex:H_{SS}u_S=Eu_S,\qquad r=Hu-Eu]][[tex:k=\arg\max_{j\notin S}\frac{|r_j|^2}{\max(|E-H_{jj}|,10^{-12})}]]<p class="cite">«Adapted from Miura (2026) · Alg. 1|Miura (2026) · Algoritma 1’den uyarlandı»</p>'))
+deck.insert(-2,(
+'«What did the paper add?|Makale hangi ek bilgiyi kullandı?»',
+'«At fixed radius a fit maps energy back to mass if a, b and c are known. Temperature and power still require physical laws. The offset b matters when converting the fourth root back into a mass.|Sabit yarıçapta a, b ve c biliniyorsa eğri uyumuyla enerjiden kütleye dönebilirim. Sıcaklık ve güç için ayrıca fizik yasaları gerekiyor. Dördüncü dereceden kökü tersine çevirirken b sabiti sonucu etkiliyor.»',
+r'[[tex:E=a(b+cM)^{1/4},\quad M=\frac{(E/a)^4-b}{c}]][[tex:T_H=\frac{1}{8\pi M},\quad P\propto M^{-2}]]<p class="cite">Dhaulakhandi &amp; Behera · «Section V, natural units|Bölüm V, doğal birimler»</p>'))
+deck.extend([
+('«A thermal state on six qubits|Altı kübitte ısıl durum»',
+'«I take the temperature as input. Each binary digit of n has a partner in an auxiliary register. Three rotations and three controlled X gates prepare these pairs. I vary the angles to minimize a cost whose ground state has the desired weights.|Sıcaklığı girdi olarak alıyorum. n’nin her ikili basamağının yardımcı yazmaçta bir eşi var. Üç dönme ve üç kontrollü X kapısıyla bu çiftleri hazırlıyorum. Açıları değiştirerek temel durumu istediğim ağırlıkları taşıyan bir maliyeti en aza indiriyorum.»',
+r'[[tex:q=e^{-8\pi M\omega},\quad t_j=q^{2^j/2}]][[tex:|\phi_j\rangle=\frac{|00\rangle+t_j|11\rangle}{\sqrt{1+t_j^2}}]][[tex:H_{\rm prep}=\sum_{j=0}^2\left(I-|\phi_j\rangle\langle\phi_j|\right)]]'),
+('«Where did the missing quanta go?|Eksik kuantalar nerede?»',
+'«At Mω = 0.02 the ideal circuit gives 1.38508 quanta. Allowing all levels gives 1.53115. The difference is exactly the cost of truncating at n = 7. A separate 8,192-shot readout gives 1.35388. I use the number operator for the flux.|Mω = 0,02 için ideal devre 1,38508 kuanta veriyor. Tüm düzeyleri açınca 1,53115 buluyorum. Fark, n = 7’de kesmenin sonucu. Ayrıca 8.192 ölçümle 1,35388 elde ettim. Akı hesabında sayı operatörünü kullanıyorum.»',
+r'[[tex:q=e^{-8\pi M\omega},\quad N_A=\sum_{j=0}^2 2^j\frac{I-Z_j}{2}]][[tex:\langle N_A\rangle=\frac{q}{1-q}-\frac{8q^8}{1-q^8}]][[tex:F_N^{(8)}=\frac{\langle N_A\rangle}{2\pi}\sum_{\ell=0}^2(2\ell+1)\Gamma_\ell]]')
+])
+
 slides=''
 for i,(title,story,formula) in enumerate(deck):
  slides+='<article'+(' hidden' if i else ' class="first"')+'><h2>'+title+'</h2><p>'+story+'</p><div class="slideformula">'+formula+'</div></article>'
@@ -155,7 +183,12 @@ def rows(name):
     with (dist.parent/'further'/name).open(encoding='utf-8') as f:
         return list(csv.DictReader(f))
 
+def numeric_rows(name):
+    return [{k: float(v) for k, v in row.items()} for row in rows(name)]
+
 data = {
+    'pairs': numeric_rows('pair_vqe.csv'),
+    'sampling': numeric_rows('modern.csv'),
     'hamiltonian': [[float(d[k]) if d[k] else None for k in ('rho','R','E5','E12','T_slice','E_inf')]
                     for d in rows('hamiltonian.csv')],
     'shell': [[int(d['n']),float(d['proper']),float(d['areal'])] for d in rows('shell.csv')],

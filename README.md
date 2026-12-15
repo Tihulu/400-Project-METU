@@ -1,6 +1,7 @@
-# A test particle near a black hole · Ground-state energy with VQE
+# Variational Quantum Estimation of the Ground-State Energy of a Test Particle in a Schwarzschild-Inspired Geometry
 
-**[Türkçe](README.tr.md)** · [Interactive experiment](https://tihulu.github.io/400-Project-METU/) · [Paper vs. code](https://tihulu.github.io/400-Project-METU/#paper) · [Hamiltonian from the action](https://tihulu.github.io/400-Project-METU/#hamiltonian) · [24-slide talk](https://tihulu.github.io/400-Project-METU/#presentation) · [Executed notebook](notebooks/radius-study.ipynb) · [Run locally](#reproduce-the-results) · [2022 archive](#the-2022-archive)
+**Project website · [https://tihulu.github.io/400-Project-METU/](https://tihulu.github.io/400-Project-METU/)**  
+[Türkçe](README.tr.md) · [30-slide presentation](https://tihulu.github.io/400-Project-METU/#presentation) · [Equations](https://tihulu.github.io/400-Project-METU/#equations) · [2022 results](https://tihulu.github.io/400-Project-METU/#runs) · [Hawking experiment](https://tihulu.github.io/400-Project-METU/#thermal-vqe) · [Reproduce the results](#reproduce-the-results) · [Archive](#the-2022-archive)
 
 **Çağıl Benibol** · Department of Physics, Middle East Technical University · PHYS 400 · 2022  
 Project advisor · Dr. Osman Barış Malcıoğlu
@@ -8,6 +9,11 @@ Project advisor · Dr. Osman Barış Malcıoğlu
 **How does the lowest kinetic energy of a test particle change as I vary the radius?** For my PHYS 400 project I took a finite model inspired by the Schwarzschild geometry. I fixed the black hole mass at $M=5$ in code units, chose 39 values of $r$ and tried to get the same answer twice. I diagonalized a matrix with NumPy and minimized a circuit’s mean energy with a variational quantum eigensolver (VQE) in Qiskit.
 
 The four qubits on my poster encode a state with sixteen amplitudes. The radius is a number I supply before each run. Each point is a separate, static calculation. The vertical axis measures the energy of the encoded particle model. The curves disagreed, and going back through the equations helped me understand why.
+
+**Start with [the two working examples](examples/phys400/two-scripts.ipynb).** To check the radial calculation I visit $r=1$, then $0.1$, then $1$ again. Both visits to $1$ give **0.134281723**. You can [run the scripts](examples/phys400/README.md), [derive the Hamiltonian](notebooks/hamiltonian.ipynb) or [follow the circuit from position space to a measurement](notebooks/bases-to-device.ipynb).
+
+> [!WARNING]
+> I kept the original scripts for comparison. In [hawkingrad.py](hawkingrad.py#L75-L89) I gave the circuit twice the reference operator and [carried each multiplier into the next step](hawkingrad.py#L115-L121). In [runhamiltonian.py](runhamiltonian.py) I used raw Pauli traces for the oscillator. Dividing by $2^4=16$ changes the minimum from $8$ to $1/2$. For new runs use [the corrected radial scan](examples/phys400/hawkingrad.py) and [the corrected oscillator](examples/phys400/runhamiltonian.py).
 
 [Hawking radiation](https://arxiv.org/abs/2112.15508) led me to the paper. Information loss was the question I raised on [slide 3](Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf). My 2022 calculation stopped at energy versus radius. I added a [scalar radiation spectrum](https://tihulu.github.io/400-Project-METU/#hawking) later using a separate thermal law and transmission probabilities.
 
@@ -20,6 +26,15 @@ For example, at $M=5$, $r=1$, the poster model gives **0.134282 in model units**
 | [Eqs. 5–12](https://arxiv.org/pdf/2112.15508#page=2) give the model, Fourier grid and Pauli representation. | I built the matrix in NumPy and used the Pauli terms in Qiskit. The two forms differ by a factor of two already in the paper. |
 | The authors compared three trial circuits with SPSA and scanned mass and distance. | I first tested an oscillator with a known ground energy. Then I fixed $M=5$ and compared SLSQP with SPSA on a radius scan. |
 | [Section V](https://arxiv.org/pdf/2112.15508#page=4) uses fitted energies and known mass laws to plot temperature and power. | I stopped at energy versus radius and fitted one curve. I can check the fourth-root shape directly from the operator. |
+
+In Section V the authors fit the first curve at fixed $r$ and the second at fixed $M$. I use different letters for their fit parameters. Recovering a mass requires knowing the radius and the fit. The temperature and power laws enter separately, in natural units.
+
+$$
+\begin{aligned}
+E(M)&=a(b+cM)^{1/4}, & E(r)&=A(B+C/r)^{1/4},\\
+M&=\frac{(E/a)^4-b}{c}, & T_H&=\frac{1}{8\pi M},\quad P\propto M^{-2}.
+\end{aligned}
+$$
 
 A quick check explains why I keep the radiation calculation separate. Change $(M,r)$ from $(5,5)$ to $(10,10)$. Both give the **same matrix** and the same minimum, 0.108648, because the scale depends on $M/r$. The Hawking temperature at infinity, $T_H=1/(8\pi M)$ in natural units, halves. I need additional physics to predict a spectrum. [Equations, assumptions and sources](further/sources.md)
 
@@ -106,7 +121,7 @@ $$
 
 At $M=5$ the [two branches](https://arxiv.org/pdf/gr-qc/9608050#page=4) meet at $\rho=2.5$, where $R=10$. **Going from 1 down to 0.2 takes $R$ from 12.25 up to 36.45.** On this branch I am moving away from the throat. [Try changing the mass](https://tihulu.github.io/400-Project-METU/#model).
 
-I had also put a zero of the wavefunction at the horizon in my abstract. [The cited argument](https://arxiv.org/abs/1110.6204) concerns the singularity under specific assumptions. The energy scan follows neither a falling state nor emitted radiation. It gives me no evidence for information loss or a breakdown of quantum mechanics. I wrote up the [corrections alongside the original sources](further/sources.md).
+I had also put a zero of the wavefunction at the horizon in my abstract. [The cited argument](https://arxiv.org/abs/1110.6204) discusses a conditional zero at $r=0$. On this isotropic slice, $\rho\to0^+$ means $R\to\infty$ at the other end of the slice. The curvature singularity $R=0$ lies outside the chart. The energy scan follows neither a falling state nor emitted radiation. It gives me no evidence for information loss or a breakdown of quantum mechanics. I wrote up the [corrections alongside the original sources](further/sources.md).
 
 <a name="work-through-the-calculation-in-jupyter"></a>
 
@@ -169,6 +184,25 @@ With an independent 4,096-shot readout, eight of those ten Rotosolve results wer
 - **[At the horizon](https://tihulu.github.io/400-Project-METU/#waves)** · In a separate classical scalar wave calculation I can ask how much incident flux reaches the horizon. At $M\omega=0.30$ it falls from 99.36% for $\ell=0$ to 0.15% for $\ell=2$. This tests scattering. I use the transmission probabilities in the next calculation.
 - **[Hawking spectrum](https://tihulu.github.io/400-Project-METU/#hawking)** · I supplied the semiclassical occupation law for a massless scalar and folded it with the transmission probabilities. On my grid the particle count peaks at $M\omega=0.08$ and the energy spectrum peaks at 0.12. This [restricted calculation](further/hawking.py) uses three angular modes and a finite band. I did not derive particle creation from VQE.
 
+### Can I use the same VQE workflow for Hawking radiation?
+
+I can reuse the Pauli expansion, a parameterized circuit and the optimization loop. The observable changes. I supply the temperature $T_H$ and prepare a **single thermal mode** of a real massless scalar field. The first three qubits store its occupation $n=0,\ldots,7$. The other three hold a copy. The preparation cost reaches zero. The outgoing flux depends on the mean occupation measured on the first register.
+
+$$
+q=e^{-8\pi w},\quad p_n=\frac{(1-q)q^n}{1-q^8},\quad
+\bar n_8=\sum_{n=0}^7 n p_n.
+$$
+
+$$
+F_N^{(8)}=\frac{\bar n_8}{2\pi}\sum_{\ell=0}^2(2\ell+1)\Gamma_\ell(w),\qquad F_E^{(8)}=\omega F_N^{(8)}.
+$$
+
+Here $q$ is a Boltzmann factor, $w=M\omega$ and $\Gamma_\ell$ is the probability of transmission through the curvature barrier. At $w=0.02$ I get **1.38508** quanta with eight levels and **1.53115** with all levels. The circuit agrees with the finite distribution to numerical precision. At low frequencies the missing high occupations matter. [Change the cutoff](https://tihulu.github.io/400-Project-METU/#thermal-vqe) · [Executed notebook](notebooks/hawking-vqe.ipynb) · [Python](further/pair_vqe.py) · [30 frequencies](further/pair_vqe.csv)
+
+### Can I do better on the same radial grid?
+
+For the 16-site shell I reconstructed a **four-mode** matrix from ten ideal circuit expectations. Its energy differs from the exact grid minimum by $1.08\times10^{-9}$, about 50 times less than the two-mode VQE error. Refining the grid still shifts the result by about $2\times10^{-5}$. I also tested **sample-based quantum diagonalization**. At 64 shots I missed at least one site in every trial. Adding up to two sites classically restored the full basis in 35 of 64 trials. That means solving the full matrix in those trials. [Try the shot slider](https://tihulu.github.io/400-Project-METU/#sampling) · [Method and code](further/modern.md) · [Executed notebook](notebooks/modes.ipynb)
+
 ## Reproduce the results
 
 Use the full repository and Python 3.12. I saved the plots and tables in [the notebooks](notebooks/README.md). These commands open the radius study on Linux or macOS.
@@ -187,6 +221,9 @@ In PowerShell use `py -3.12 -m venv .venv` and `.\.venv\Scripts\Activate.ps1`. I
 <a name="check-your-results"></a>
 
 ```bash
+python examples/phys400/hawkingrad.py --mass 5 --radii 1 0.1 1
+python -m unittest discover -s examples/phys400
+python -m unittest discover -s further
 python reproduction/test_model.py -v
 python reproduction/run.py
 python web/vqe_example.py
@@ -194,7 +231,7 @@ python further/optimizers.py --check
 python web/source/verify.py
 ```
 
-Compare the output with [39 reference radii](reproduction/reference/radius.csv) and [the two noiseless fits](reproduction/reference/comparison-en.svg). [Regenerate the seven tables](further/README.md#reproduce-the-five-calculations) or [build the site](web/README.md). The [optional IBM setup](notebooks/README.md#ibm) keeps `SEND_TO_QPU = False` by default. Check your quota and costs before enabling it.
+Compare the output with [39 reference radii](reproduction/reference/radius.csv) and [the two noiseless fits](reproduction/reference/comparison-en.svg). [Regenerate the nine tables](further/README.md#reproduce-the-five-calculations) or [build the site](web/README.md). The [optional IBM setup](notebooks/README.md#ibm) keeps `SEND_TO_QPU = False` by default. Check your quota and costs before enabling it.
 
 <a name="explore-the-project"></a>
 

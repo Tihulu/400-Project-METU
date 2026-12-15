@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="LANG"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>«A test particle near a black hole · VQE|Kara delik yakınında bir deneme parçacığı · VQE» · «METU Physics 400|ODTÜ Fizik 400»</title>
+<title>Variational Quantum Estimation of the Ground-State Energy of a Test Particle in a Schwarzschild-Inspired Geometry</title>
 <meta name="description" content="«My PHYS 400 experiment on the lowest kinetic energy of a test particle in a Schwarzschild-inspired model. Check the paper and repeat the radius scan. Çağıl Benibol.|Schwarzschild geometrisinden esinlenen bir modelde deneme parçacığının en düşük kinetik enerjisini VQE ile hesapladım. Makaledeki denklemleri sınayıp yarıçap taramasını tekrarla. Çağıl Benibol.»">
 <meta name="theme-color" content="#070a10"><link rel="icon" href="orbit.svg">
 <link rel="stylesheet" href="type.css"><link rel="stylesheet" href="math.css"><link rel="stylesheet" href="lab.css">
@@ -9,7 +9,7 @@
 <body>
 <a class="skip" href="#model">«Go to model|Modele geç»</a>
 <header><div class="wrap bar">
-<a class="brand" href="#top"><img src="orbit.svg" width="40" height="40" alt=""><b>«METU|ODTÜ»</b><span>«Physics 400|Fizik 400»</span></a>
+<a class="brand" href="#top"><img src="orbit.svg" width="40" height="40" alt=""><div lang="en"><b>METU</b> <span>Physics Graduate Project</span></div></a>
 <nav id="menu"><a href="#model">«Model|Model»</a><a href="#paper">«Equations|Denklemler»</a><a href="#runs">«2022 results|2022 sonuçları»</a><a href="#further">«Further work|Yeni deneyler»</a><a href="#guide">«Theory &amp; code|Kuram ve kod»</a><a href="#notebooks">«Notebooks|Defterler»</a></nav>
 <div class="tools"><div class="lang"><a lang="en" href="./">EN</a><i></i><a lang="tr" href="tr.html">TR</a></div>
 <a class="github" href="REPO_URL" aria-label="GitHub">ICON(github)<span>GitHub</span></a>
@@ -19,8 +19,8 @@
 <div class="mast">
 <div class="sky"><img id="hole" src="schwarzschild.webp" fetchpriority="high" alt="«Illustration of light bending around a dark central shadow and a bright accretion disk.|Karanlık merkez çevresinde bükülen ışığın ve parlak yığılma diskinin temsili görünümü.»"></div>
 <div class="wrap lead">
-<div class="eyebrow"><span></span>«Schwarzschild geometry|Schwarzschild geometrisi» &nbsp; / &nbsp; VQE</div>
-<h1>«A particle near<br><em>a black hole</em>|Kara deliğin<br>yakınında<br><em>bir parçacık</em>»</h1>
+<div class="eyebrow"><span></span>«PHYS 400 · Undergraduate project|Fizik 400 · Lisans bitirme projesi» &nbsp; / &nbsp; 2022</div>
+<h1 lang="en">Variational Quantum Estimation of the <span class="term">Ground-State</span> Energy of a Test Particle in a <em><span class="term">Schwarzschild-Inspired</span> Geometry</em></h1>
 <p>«How does a test particle’s lowest kinetic energy change with radius? In 2022 I compared a four-qubit estimate with a matrix calculation. Why did the curves disagree?|Bir deneme parçacığının en düşük kinetik enerjisi yarıçapla nasıl değişir? 2022’de dört kübitle bulduğum enerjiyi matrisin en küçük özdeğeriyle karşılaştırdım. Eğriler neden ayrıldı?»</p>
 <div class="heroactions"><a class="btn primary" href="#paper">ICON(book)«What I measured|Neyi ölçtüm?»</a><button type="button" class="btn" id="present">ICON(play)«Presentation|Sunum»</button></div>
 <p class="author">Çağıl Benibol <span>·</span> «Middle East Technical University|Orta Doğu Teknik Üniversitesi»</p>
@@ -44,7 +44,7 @@
 <p id="branch" aria-live="polite"></p>
 <div class="jumps"><button id="throat">«Go to ρ = M/2|ρ = M/2’ye git»</button><button id="peak">«Poster peak · r = 0.2|Poster tepesi · r = 0,2»</button></div>
 <details><summary>«Where did the fourth root come from?|Dördüncü dereceden kök nereden geldi?»</summary>
-<p>«I followed|Posterde» <a href="https://arxiv.org/pdf/2112.15508#page=2">Dhaulakhandi &amp; Behera, «Eq. 5|Denklem 5»</a>« on the poster. Slide 9 of my 2022 talk quotes a different Laplacian sign from Kohli. With p² = −ℏ²∇² I use the positive squared momentum from the code. Inverting the spatial metric produces the power −4. I keep the fourth root to reproduce the poster.|’i izledim. 2022 sunumunun 9. slaytında Kohli’den aldığım Laplasyen ifadesinin işareti farklı. Kodda p² = −ℏ²∇² işaretiyle pozitif momentum karesini kullanıyorum. Uzaysal metriğin tersinde kuvvet −4. Posteri yeniden üretirken dördüncü dereceden kökü koruyorum.»</p>
+<p>«I used the prefactor from|Posterdeki çarpanı» <a href="https://arxiv.org/pdf/2112.15508#page=2">Dhaulakhandi &amp; Behera, «Eq. 5|Denklem 5»</a>« on the poster. Slide 9 of my 2022 talk quotes a different Laplacian sign from Kohli. With p² = −ℏ²∇² I use the positive squared momentum from the code. Inverting the spatial metric produces the power −4. I keep the fourth root to reproduce the poster.|’ten aldım. 2022 sunumunun 9. slaytında Kohli’den aldığım Laplasyen ifadesinin işareti farklı. Kodda p² = −ℏ²∇² işaretiyle pozitif momentum karesini kullanıyorum. Uzaysal metriğin tersinde kuvvet −4. Posteri yeniden üretirken dördüncü dereceden kökü koruyorum.»</p>
 <div class="eq">[[tex:\begin{aligned}
 \psi&=1+M/(2\rho)\\
 \hat H_{\rm Kohli}&=+\tfrac12\psi^{1/4}\hbar^2\nabla^2\\
@@ -94,7 +94,7 @@ IBMSET
 <div><a href="ROOT_URLLICENSE">AGPL-3.0-only</a> · <a href="licenses.txt">«Third-party licenses|Üçüncü taraf lisansları»</a><br><a href="#top">«Back to top|Başa dön»</a></div>
 </div></footer>
 <dialog id="deck" aria-label="«Project presentation|Proje sunumu»">
-<div class="deckbox"><div class="flex spread decktop"><div class="flex"><img src="orbit.svg" width="36" height="36" alt="">«METU Physics 400|ODTÜ Fizik 400»</div>
+<div class="deckbox"><div class="flex spread decktop"><div class="flex"><img src="orbit.svg" width="36" height="36" alt="">METU Physics Graduate Project</div>
 <button id="close" aria-label="«Close|Kapat»">ICON(close)</button></div>
 <div id="slides">SLIDES</div>
 <div class="deckfoot"><progress value="1" max="SLIDECOUNT"></progress><div class="flex spread"><div id="number" aria-live="polite"></div><div class="flex">

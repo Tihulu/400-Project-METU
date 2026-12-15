@@ -1,6 +1,9 @@
-# Kara deliğin yakınında bir parçacık · VQE ile temel durum enerjisi
+# Variational Quantum Estimation of the Ground-State Energy of a Test Particle in a Schwarzschild-Inspired Geometry
 
-**[English](README.md)** · [Etkileşimli deney](https://tihulu.github.io/400-Project-METU/tr.html) · [Makale ve kod](https://tihulu.github.io/400-Project-METU/tr.html#paper) · [Eylemden Hamiltonyene](https://tihulu.github.io/400-Project-METU/tr.html#hamiltonian) · [24 slaytlık sunum](https://tihulu.github.io/400-Project-METU/tr.html#presentation) · [Çalıştırılmış defter](notebooks/radius-study.tr.ipynb) · [Kurulum](#sonuçları-yeniden-üret) · [2022 arşivi](#2022-arşivi)
+*Schwarzschild geometrisinden esinlenen bir modelde deneme parçacığının temel durum enerjisinin varyasyonel kuantum yöntemiyle kestirimi*
+
+**Proje sitesi · [https://tihulu.github.io/400-Project-METU/tr.html](https://tihulu.github.io/400-Project-METU/tr.html)**  
+[English](README.md) · [30 slaytlık sunum](https://tihulu.github.io/400-Project-METU/tr.html#presentation) · [Denklemler](https://tihulu.github.io/400-Project-METU/tr.html#equations) · [2022 sonuçları](https://tihulu.github.io/400-Project-METU/tr.html#runs) · [Hawking deneyi](https://tihulu.github.io/400-Project-METU/tr.html#thermal-vqe) · [Kurulum](#sonuçları-yeniden-üret) · [Arşiv](#2022-arşivi)
 
 **Çağıl Benibol** · Orta Doğu Teknik Üniversitesi, Fizik Bölümü · PHYS 400 · 2022  
 Proje danışmanı · Dr. Osman Barış Malcıoğlu
@@ -8,6 +11,11 @@ Proje danışmanı · Dr. Osman Barış Malcıoğlu
 **Yarıçapı değiştirdiğimde bir deneme parçacığının en düşük kinetik enerjisi nasıl değişir?** Fizik 400 projemde bu soruyu Schwarzschild geometrisinden esinlenen sonlu bir modelle ele aldım. Kara deliğin kütlesini kod birimlerinde $M=5$ aldım. Seçtiğim 39 yarıçapta aynı enerjiyi iki yoldan bulmaya çalıştım. NumPy ile matrisi köşegenleştirdim. Qiskit’te ise varyasyonel kuantum özdeğer çözücüsüyle (VQE) devrenin ortalama enerjisini en aza indirdim.
 
 Posterdeki dört kübit, on altı genlikli bir kuantum durumunu temsil ediyor. Her çalıştırmadan önce yarıçapı ben veriyorum. Grafikteki her nokta ayrı bir statik hesap. Düşey eksende gösterdiğim enerji bu şekilde modellediğim parçacığa ait. İki eğri uyuşmayınca denklemlere ve koduma geri döndüm.
+
+**Başlamak için [iki örneği birlikte çalıştırdığım defteri](examples/phys400/two-scripts.ipynb) öneririm.** Yarıçapı önce $1$, sonra $0{,}1$ ve tekrar $1$ seçtim. İlk ve son hesapta aynı enerjiyi buldum, **0,134281723**. [Betikleri çalıştırabilir](examples/phys400/README.md), [Hamiltonyeni eylemden türetebilir](notebooks/hamiltonian.tr.ipynb) ya da [konum bazından ölçüme kadar devreyi kurabilirsin](notebooks/bases-to-device.tr.ipynb).
+
+> [!WARNING]
+> Eski betikleri karşılaştırma için sakladım. [hawkingrad.py](hawkingrad.py#L75-L89) içinde devreye referans operatörünün iki katını vermişim. Üstelik [her yarıçapın çarpanı bir sonraki adıma taşınıyor](hawkingrad.py#L115-L121). [runhamiltonian.py](runhamiltonian.py) içinde ise osilatörün Pauli izlerini doğrudan kullanmışım. İzleri $2^4=16$ ile bölünce minimum $8$’den $1/2$’ye iniyor. Yeni deneyler için [düzeltilmiş yarıçap taramasını](examples/phys400/hawkingrad.py) ve [osilatör örneğini](examples/phys400/runhamiltonian.py) kullan.
 
 Çıkış noktam [Hawking ışıması üzerine bir makaleydi](https://arxiv.org/abs/2112.15508). [Sunumumun üçüncü slaytında](Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf) bilgi kaybı sorusunu da gündeme getirmiştim. 2022’de enerji ile yarıçap arasındaki ilişkiyi incelemekle yetindim. [Skaler alanın ışıma spektrumunu](https://tihulu.github.io/400-Project-METU/tr.html#hawking) daha sonra, ısıl dağılım ve geçiş olasılıklarıyla ayrı bir hesap olarak ekledim.
 
@@ -20,6 +28,15 @@ Posterdeki dört kübit, on altı genlikli bir kuantum durumunu temsil ediyor. H
 | [5–12. denklemlerde](https://arxiv.org/pdf/2112.15508#page=2) model, Fourier ızgarası ve Pauli gösterimi veriliyor. | Matrisi NumPy ile kurdum. Pauli terimlerini Qiskit’e verdim. İki gösterim arasındaki iki kat fark makalenin kendi denklemlerinde de var. |
 | Yazarlar SPSA ile üç deneme devresini karşılaştırıp kütleyi ve uzaklığı değiştirdiler. | Önce cevabını bildiğim harmonik osilatörle başladım. Sonra $M=5$ alıp yarıçapı tararken SLSQP ve SPSA’yı karşılaştırdım. |
 | [V. bölümde](https://arxiv.org/pdf/2112.15508#page=4) enerjiye uydurulan eğriler ve bilinen kütle bağıntıları kullanılarak sıcaklık ve güç grafikleri çiziliyor. | Ben enerjinin yarıçapla nasıl değiştiğini inceledim ve bir taramaya eğri uydurdum. Dördüncü dereceden kök bağıntısını doğrudan operatörden de kontrol edebiliyorum. |
+
+V. bölümde yazarlar ilk eğriyi sabit $r$, ikincisini sabit $M$ için uyduruyor. İki uyumun katsayılarını ayrı harflerle gösterdim. Enerjiden kütleye dönebilmek için yarıçapı ve uyum katsayılarını bilmek gerekiyor. Doğal birimlerde sıcaklık ve güç bağıntılarını ayrıca kullanıyoruz.
+
+$$
+\begin{aligned}
+E(M)&=a(b+cM)^{1/4}, & E(r)&=A(B+C/r)^{1/4},\\
+M&=\frac{(E/a)^4-b}{c}, & T_H&=\frac{1}{8\pi M},\quad P\propto M^{-2}.
+\end{aligned}
+$$
 
 Işımayı neden ayrı hesapladığımı küçük bir örnekle anlatabilirim. $(M,r)$ için $(5,5)$ ve $(10,10)$ seçersem $M/r$ değişmiyor. İki durumda da **aynı matrisi** ve aynı minimumu, 0,108648’i buluyorum. Oysa doğal birimlerde sonsuzdaki Hawking sıcaklığı $T_H=1/(8\pi M)$ olduğundan yarıya iniyor. Spektrumu bulmak için ek fiziksel bilgiye ihtiyacım var. [Denklemler, varsayımlar ve kaynaklar](further/sources.tr.md)
 
@@ -106,7 +123,7 @@ $$
 
 $M=5$ için [iki dal](https://arxiv.org/pdf/gr-qc/9608050#page=4) $\rho=2{,}5$ ve $R=10$’da birleşiyor. **1’den 0,2’ye indiğimde alan yarıçapı 12,25’ten 36,45’e çıkıyor.** Yani bu dalda boğazdan uzaklaşıyorum. [Kütleyi değiştirip deneyebilirsin.](https://tihulu.github.io/400-Project-METU/tr.html#model)
 
-Sunumun özetinde dalga fonksiyonunun olay ufkunda sıfırlandığını yazmıştım. [Atıf verdiğim çalışmada](https://arxiv.org/abs/1110.6204) belirli varsayımlar altında tekillikteki davranış tartışılıyor. Benim enerji taramamda içeri düşen bir durumun ya da yayılan ışınımın zaman içindeki gelişimini izlemiyorum. Bu sonuçlardan bilginin kaybolduğu ya da kuantum mekaniğinin geçerliliğini yitirdiği sonucunu çıkaramam. [Düzeltmeleri sunumdaki ve posterdeki kaynaklarla birlikte](further/sources.tr.md) derledim.
+Sunumun özetinde dalga fonksiyonunun olay ufkunda sıfırlandığını yazmıştım. [Atıf verdiğim çalışmada](https://arxiv.org/abs/1110.6204) belirli koşullarda $r=0$ için bir sıfırdan söz ediliyor. Buradaki izotropik kesitte $\rho\to0^+$ iken öteki uçta $R\to\infty$ oluyor. Eğrilik tekilliği $R=0$ bu koordinatların dışında. Benim enerji taramamda içeri düşen bir durumun ya da yayılan ışınımın zaman içindeki gelişimini izlemiyorum. Bu sonuçlardan bilginin kaybolduğu ya da kuantum mekaniğinin geçerliliğini yitirdiği sonucunu çıkaramam. [Düzeltmeleri sunumdaki ve posterdeki kaynaklarla birlikte](further/sources.tr.md) derledim.
 
 <a name="jupyter-ile-adım-adım-hesap"></a>
 
@@ -169,6 +186,25 @@ Son devreleri 4.096 bağımsız ölçümle tekrar değerlendirdiğimde on Rotoso
 - **[Ufka ulaşan dalga](https://tihulu.github.io/400-Project-METU/tr.html#waves)** · Ayrı bir klasik skaler dalga hesabında gelen akının ne kadarının ufka ulaştığını inceledim. $M\omega=0{,}30$ için $\ell=0$ modunda %99,36 olan oran $\ell=2$ modunda %0,15’e düşüyor. Bu hesap saçılmayı gösteriyor. Geçiş olasılıklarını bir sonraki hesapta kullanıyorum.
 - **[Hawking spektrumu](https://tihulu.github.io/400-Project-METU/tr.html#hawking)** · Kütlesiz bir skaler alan için yarı klasik doluluk bağıntısını girdi olarak alıp geçiş olasılıklarıyla birleştirdim. Izgaramda parçacık sayısı spektrumunun tepesi $M\omega=0{,}08$’de, enerjininki 0,12’de. Bu [sınırlı hesapta](further/hawking.py) üç açısal mod ve sonlu bir frekans aralığı kullandım. VQE’den parçacık üretimi türetmedim.
 
+### Aynı VQE adımlarıyla Hawking ışımasını hesaplayabilir miyim?
+
+Pauli ayrışımını, parametreli devreyi ve optimizasyon döngüsünü yeniden kullandım. Bu kez ölçmek istediğim nicelik farklı. Sıcaklığı $T_H$ olarak dışarıdan verip gerçel, kütlesiz bir skaler alanın **tek bir ısıl modunu** hazırlıyorum. İlk üç kübit $n=0,\ldots,7$ doluluk sayısını, diğer üçü bu sayının bir kopyasını tutuyor. Hazırlama maliyeti sıfıra iniyor. Dışarıya ulaşan akıyı ilk yazmaçta ölçtüğüm ortalama doluluk belirliyor.
+
+$$
+q=e^{-8\pi w},\quad p_n=\frac{(1-q)q^n}{1-q^8},\quad
+\bar n_8=\sum_{n=0}^7 n p_n.
+$$
+
+$$
+F_N^{(8)}=\frac{\bar n_8}{2\pi}\sum_{\ell=0}^2(2\ell+1)\Gamma_\ell(w),\qquad F_E^{(8)}=\omega F_N^{(8)}.
+$$
+
+Burada $q$ Boltzmann çarpanı, $w=M\omega$ ve $\Gamma_\ell$ dalganın eğrilik engelini geçme olasılığı. $w=0{,}02$ için sekiz düzeyle **1,38508**, tüm düzeylerle **1,53115** kuanta buldum. Devre sonlu dağılımı sayısal duyarlılık içinde veriyor. Özellikle düşük frekanslarda dışarıda kalan yüksek doluluklar önemli. [Düzey sayısını değiştir](https://tihulu.github.io/400-Project-METU/tr.html#thermal-vqe) · [Çalıştırılmış defter](notebooks/hawking-vqe.tr.ipynb) · [Python](further/pair_vqe.py) · [30 frekans](further/pair_vqe.csv)
+
+### Aynı radyal ızgarada daha iyi bir sonuç alabilir miyim?
+
+16 noktalı kabukta on ideal devre beklenti değeriyle **dört modlu** bir matris kurdum. Temel durum enerjisinin ızgaradaki kesin değerden farkı $1{,}08\times10^{-9}$. Bu, iki modlu VQE hatasının yaklaşık ellide biri. Izgarayı sıklaştırınca sonuç hâlâ yaklaşık $2\times10^{-5}$ değişiyor. Bir de **örneklemeye dayalı kuantum köşegenleştirmeyi** denedim. 64 ölçümlük her denemede en az bir konum eksik kaldı. Klasik olarak en fazla iki konum ekleyince 64 denemenin 35’inde tüm baza ulaştım. Bu denemelerde matrisin tamamını klasik bilgisayarda çözüyorum. [Ölçüm sayısını değiştir](https://tihulu.github.io/400-Project-METU/tr.html#sampling) · [Yöntem ve kod](further/modern.tr.md) · [Çalıştırılmış defter](notebooks/modes.tr.ipynb)
+
 ## Sonuçları yeniden üret
 
 [Defterlerdeki](notebooks/README.tr.md) grafik ve tabloları kaydettim. Yeniden çalıştırmak için deponun tamamı ve Python 3.12 gerekiyor. Linux ve macOS’ta şu komutları kullanabilirsin.
@@ -187,6 +223,9 @@ PowerShell’de ortamı `py -3.12 -m venv .venv` ile oluşturup `.\.venv\Scripts
 <a name="sonuçlarını-denetle"></a>
 
 ```bash
+python examples/phys400/hawkingrad.py --mass 5 --radii 1 0.1 1
+python -m unittest discover -s examples/phys400
+python -m unittest discover -s further
 python reproduction/test_model.py -v
 python reproduction/run.py
 python web/vqe_example.py
@@ -194,7 +233,7 @@ python further/optimizers.py --check
 python web/source/verify.py
 ```
 
-Çıktıyı [39 yarıçap için referans değerlerle](reproduction/reference/radius.csv) ve [iki gürültüsüz denemeyle](reproduction/reference/comparison-tr.svg) karşılaştırabilirsin. [Yedi tabloyu üretmek](further/README.tr.md#beş-hesabı-yeniden-çalıştırma) ve [siteyi derlemek](web/README.md) için komutları ilgili klasörlere koydum. [IBM Quantum örneğinde](notebooks/README.tr.md#ibm) `SEND_TO_QPU = False` bıraktım. Gerçek işlemciye iş göndermeden önce kotanı ve ücretleri kontrol et.
+Çıktıyı [39 yarıçap için referans değerlerle](reproduction/reference/radius.csv) ve [iki gürültüsüz denemeyle](reproduction/reference/comparison-tr.svg) karşılaştırabilirsin. [Dokuz tabloyu üretmek](further/README.tr.md#beş-hesabı-yeniden-çalıştırma) ve [siteyi derlemek](web/README.md) için komutları ilgili klasörlere koydum. [IBM Quantum örneğinde](notebooks/README.tr.md#ibm) `SEND_TO_QPU = False` bıraktım. Gerçek işlemciye iş göndermeden önce kotanı ve ücretleri kontrol et.
 
 <a name="projede-yolunu-bul"></a>
 

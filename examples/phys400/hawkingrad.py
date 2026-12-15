@@ -4,6 +4,13 @@
 The historical filename survives here. The observable is a particle's lowest
 energy on a finite grid. There are no radiation modes or Hawking flux.
 
+Try this from the repository root to visit r=1 twice:
+    python examples/phys400/hawkingrad.py --mass 5 --radii 1 0.1 1
+
+Read exact and vqe for the corrected calculation. The last two columns
+show what went wrong in 2022. The old Pauli sum was twice the reference,
+then each new radius multiplied the matrix from the previous step.
+
 The old script optimized Rx/Ry/Rz circuits on Aer, switching from CZ to CX
 between the sampled and statevector runs. Here SLSQP optimizes one Ry/CZ
 statevector locally. Optional shots measure that same state. No QPU is used.
@@ -28,6 +35,8 @@ def bases():
     j = np.arange(4)
     q = np.sqrt(np.pi / 8) * np.diag(j - 2)
     f = np.exp(2j * np.pi * np.outer(j, j) / 4) / 2
+    # In this convention the momentum grid uses the same four eigenvalues
+    # as Q. Apply F to the state, multiply by that grid, then transform back.
     return q, f, f.conj().T @ q @ f
 
 
@@ -38,11 +47,17 @@ def kinetic():
     left = np.kron(b, np.eye(4))
     middle = np.kron(np.kron(np.eye(2), b), np.eye(2))
     right = np.kron(np.eye(4), b)
+    # Keep each p²/2 in the 2022 dense reference (the paper's Eq. 5).
+    # Omitting this divisor reproduces the old Pauli table, Hp = 2K.
     return (left + middle + right) / 2
 
 
 def scale(r, mass=5.0):
-    """The project's scalar factor for positive radii and G = 1."""
+    """Reproduce the project's fourth root, with r > 0 and G = 1.
+
+    The power 1/4 is an assumption of this model. The inverse spatial
+    metric would give a power of -4. See notebooks/hamiltonian-check.ipynb.
+    """
     r = np.asarray(r, dtype=float)
     if np.any(~np.isfinite(r)) or np.any(r <= 0):
         raise ValueError("Each radius must be positive and finite.")
@@ -57,7 +72,7 @@ def hamiltonian(r, mass=5.0):
 
 
 def pauli(matrix):
-    """Expand a matrix using coefficients tr(Pauli @ matrix) / dimension."""
+    """Qiskit includes the divisor in Tr(S† H)/16 for a four-qubit word S."""
     return SparsePauliOp.from_operator(Operator(matrix), atol=1e-12, rtol=0)
 
 
@@ -95,6 +110,7 @@ def sample_x(circuit, shots=4096, seed=50):
     counts = {str(b): int(n) for b, n in state.sample_counts(shots).items()}
 
     def sign(bits, word):
+        # A measured 1 means X = -1. Ignore the bits where the word has I.
         flips = sum(b == "1" and p == "X" for b, p in zip(bits, word))
         return (-1) ** flips
 
@@ -115,8 +131,12 @@ def sweep(radii, energy, mass=5.0):
     It does not reconstruct the optimizer's measured values.
     """
     radii = np.asarray(radii, dtype=float)
+    if radii.ndim != 1 or not radii.size:
+        raise ValueError("Supply radii as a nonempty one-dimensional list.")
     factors = scale(radii, mass)
     k0 = np.linalg.eigvalsh(kinetic())[0]
+    # Recreate the old assignment Hp = Hmtrxcm only in the diagnostic.
+    # Each corrected row below uses its own factor s and the original K.
     legacy = 2 * k0 * np.cumprod(factors)
     return [
         dict(r=float(r), exact=float(s * k0), vqe=float(s * energy),
@@ -137,7 +157,7 @@ def plot(rows, path):
         ("doubled", "--", "Doubled only"),
         ("legacy_min", ":", "Old loop, exact minimum"),
     ]:
-        ax.plot(r, [row[key] for row in rows], style, label=label,
+        ax.plot(r, [row[key] for row in rows], "o" if len(rows) == 1 else style, label=label,
                 markerfacecolor="none", markersize=5, linewidth=2)
     ax.set(xlabel="Radius parameter r", ylabel="Energy (model units)")
     ax.legend(frameon=False)
@@ -146,23 +166,35 @@ def plot(rows, path):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__,
+                                     formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--mass", type=float, default=5.0)
+    parser.add_argument("--radii", type=float, nargs="+", default=RADII, metavar="R",
+                        help="positive radii in visit order (default 0.1, 0.2, ..., 3.9)")
     parser.add_argument("--seed", type=int, default=50)
     parser.add_argument("--shots", type=int, help="sample the final state in the X basis")
     parser.add_argument("--out", type=Path, help="save the radius sweep as CSV")
     parser.add_argument("--plot", type=Path, help="save a plot, e.g. radial.png")
     args = parser.parse_args()
+    if args.seed < 0 or (args.shots is not None and args.shots <= 0):
+        parser.error("Use a nonnegative seed and a positive shot count.")
+    if args.out and args.plot and args.out.resolve() == args.plot.resolve():
+        parser.error("Choose different files for --out and --plot.")
+    try:
+        scale(args.radii, args.mass)
+    except ValueError as exc:
+        parser.error(str(exc))
     fit = fit_vqe(args.seed)
-    rows = sweep(RADII, fit.energy, args.mass)
+    rows = sweep(args.radii, fit.energy, args.mass)
     print(f"K  exact={np.linalg.eigvalsh(kinetic())[0]:.12f}  VQE={fit.energy:.12f}"
           f"  calls={fit.calls}  converged={fit.success}")
     if args.shots is not None:
         counts, estimate = sample_x(fit.circuit, args.shots, args.seed)
         print(f"X counts={counts}  sampled K={estimate:.12f}")
-    print("    r          exact            vqe        doubled     legacy_min")
+    print("Use exact and vqe. The last two columns diagnose the old normalization and loop.")
+    print("         r          exact            vqe        doubled     legacy_min")
     for row in rows:
-        print(f"{row['r']:5.1f}" + "".join(f"{row[k]:15.9g}" for k in list(row)[1:]))
+        print(f"{row['r']:10g}" + "".join(f"{row[k]:15.9g}" for k in list(row)[1:]))
     if args.out:
         args.out.parent.mkdir(parents=True, exist_ok=True)
         with args.out.open("w", newline="", encoding="utf-8") as file:

@@ -6,9 +6,11 @@
 <button data-lab="hamiltonian" aria-pressed="true">«Hamiltonian|Hamiltonyen»</button>
 <button data-lab="optimizers" aria-pressed="false">«Optimizers|Optimizasyon»</button>
 <button data-lab="lanczos" aria-pressed="false">«Beyond VQE|VQE dışında»</button>
+<button data-lab="sampling" aria-pressed="false">«Sampling|Örnekleme»</button>
 <button data-lab="purity" aria-pressed="false">«Reversibility|Tersinirlik»</button>
 <button data-lab="waves" aria-pressed="false">«Scattering|Saçılma»</button>
 <button data-lab="hawking" aria-pressed="false">«Hawking spectrum|Hawking spektrumu»</button>
+<button data-lab="thermal-vqe" aria-pressed="false">«Thermal VQE|Isıl VQE»</button>
 </div>
 <article id="hamiltonian" class="labpair">
 <div><h3>«Where did the fourth root come from?|Dördüncü dereceden kök nereden geldi?»</h3>
@@ -102,6 +104,7 @@ T_0&=\tfrac{\pi}{16}\psi^{-4}
 [[tex:F_E=\frac{d^2E}{dt\,d\omega}=\omega F_N]]</div>
 <p>«Here n is the mean thermal occupation. Each angular momentum ℓ has 2ℓ + 1 orientations.|Burada n ortalama ısıl doluluk sayısı. Her ℓ açısal momentum değeri için 2ℓ + 1 yönelim var.»</p>
 <p>«A quantum carries energy ω. Weight the count by that energy and the peak shifts to the right. The four-qubit energy never enters this calculation.|Her kuanta ω kadar enerji taşıyor. Sayıları bu enerjiyle ağırlıklandırdığımda tepe sağa kayıyor. Dört kübitten elde ettiğim enerji bu hesaba hiç girmiyor.»</p>
+<p><a href="#thermal-vqe">«Prepare one of these modes on six qubits|Bu modlardan birini altı kübitte hazırla» →</a></p>
 <p><a href="ROOT_URLfurther/hawking.py">«Python calculation|Python hesabı»</a> · <a href="ROOT_URLfurther/hawking.csv">«30 frequencies|30 frekans»</a> · <a href="https://arxiv.org/pdf/hep-ph/0309054#page=6">«Emission formula|Işıma bağıntısı»</a></p></div>
 <div class="bench"><label for="fluxkind">«Spectrum at infinity|Sonsuzdaki spektrum»</label>
 <select id="fluxkind"><option value="number">«Particle count|Parçacık sayısı» · Fₙ</option><option value="power" selected>«Energy|Enerji» · w Fₙ</option></select>
@@ -111,5 +114,52 @@ T_0&=\tfrac{\pi}{16}\psi^{-4}
 <dl id="specout" aria-live="polite"></dl>
 <p class="caption">«I summed ℓ = 0, 1, 2 and integrated only over 0.02 ≤ Mω ≤ 0.60 using trapezoids. The marked maximum refers to this grid. The band omits higher modes and frequencies outside the window.|ℓ = 0, 1, 2 modlarını topladım. Yalnızca 0,02 ≤ Mω ≤ 0,60 aralığında yamuk kuralıyla integral aldım. Tepe değeri bu ızgara için geçerli. Daha yüksek açısal modlar ve bant dışındaki frekanslar hesaba girmiyor.»</p></div>
 </article>
+<article id="thermal-vqe" class="labpair" hidden>
+<div>
+<h3>«How many quanta fit in three bits?|Üç bite kaç kuanta sığar?»</h3>
+<p>«In 2022 I minimized the energy of a test particle. Here I use the same steps to prepare a thermal state of one scalar field mode. I supply Hawking’s temperature and use the transmission probabilities from|2022’de bir deneme parçacığının enerjisini en aza indirmiştim. Şimdi aynı adımlarla skaler alanın tek bir modunun ısıl durumunu hazırlıyorum. Hawking sıcaklığını girdi olarak alıyorum. Dalganın geçiş olasılıkları için» <a href="#waves">«the scattering experiment|saçılma hesabını»</a>«.| kullanıyorum.»</p>
+<div class="eq">[[tex:T_H=\frac{1}{8\pi M},\quad w=M\omega,\quad q=e^{-8\pi w}]]
+[[tex:p_D(n)=\frac{(1-q)q^n}{1-q^D},\quad 0\le n<D]]</div>
+<p>«Each extra quantum carries energy ω. The probability falls by a factor q at each step. Register A holds n, register B holds a copy. Reading A alone gives the probabilities above. For three bits per register D = 8. B is an auxiliary register.|Her ek kuantanın enerjisi ω. Bir üst düzeyin olasılığı, alttakinin q katı. A yazmacına n sayısını, yardımcı B yazmacına da bir kopyasını kodluyorum. Yalnızca A’yı okursam yukarıdaki dağılımı elde ediyorum. Yazmaç başına üç bit için D = 8.»</p>
+<div class="eq">[[tex:t_j=q^{2^j/2},\quad |\phi_j\rangle=\frac{|00\rangle+t_j|11\rangle}{\sqrt{1+t_j^2}}]]
+[[tex:H_{\rm prep}=\sum_{j=0}^2\left(I-|\phi_j\rangle\langle\phi_j|\right)]]</div>
+<p>«I vary one rotation per pair, followed by a controlled X. Rotosolve minimizes the cost ⟨H<sub>prep</sub>⟩. Its minimum is zero. To compute the flux I measure a different observable, the number of quanta in A.|Her çift için bir dönme açısını değiştirip kontrollü X uyguluyorum. Rotosolve ile en aza indirdiğim hazırlama maliyetinin alt sınırı sıfır. Akı hesabında ise A’daki kuanta sayısını ölçüyorum.»</p>
+<div class="eq">[[tex:N_A=\sum_{j=0}^2 2^j\frac{I-Z_j}{2}]]
+[[tex:F_N^{(8)}=\frac{\langle N_A\rangle}{2\pi}\sum_{\ell=0}^2(2\ell+1)\Gamma_\ell]]</div>
+<p>«The temperature sets the target state. This experiment checks how well a finite circuit represents it. The original ground energy never enters the flux.|Hazırlamak istediğim durumu sıcaklık belirliyor. Burada sonlu devrenin bu durumu ne kadar iyi temsil ettiğini sınadım. Özgün temel durum enerjisi akı hesabına girmiyor.»</p>
+<p><a href="ROOT_URLnotebooks/hawking-vqe.SUFFIXipynb">«Run the notebook|Defteri çalıştır»</a> · <a href="ROOT_URLfurther/pair_vqe.py">Python</a> · <a href="ROOT_URLfurther/pair_vqe.csv">CSV</a> · <a href="#hawking">«Full spectrum|Spektrum»</a></p>
+</div>
+<div class="bench">
+<div class="flex spread"><label for="pairfreq">«Frequency|Frekans» · Mω</label><output id="pairw"></output></div>
+<input type="range" min="0.02" max="0.60" value="0.02" step="0.02" id="pairfreq">
+<label for="cutoff">«Analytic comparison · levels D|Analitik karşılaştırma · düzey sayısı D»</label>
+<select id="cutoff"><option>2</option><option>4</option><option selected>8</option><option>16</option><option>32</option></select>
+<svg class="studyplot" id="pairplot" role="img" aria-label="«Probability of n quanta with and without a cutoff|Düzey sınırı varken ve yokken n kuanta olasılığı»" viewBox="0 0 480 224"></svg>
+<p class="pairlegend"><span>«Finite D|Sonlu D»</span><span>«No cutoff|Sınırsız»</span></p>
+<div class="eq">[[tex:\bar n_D=\frac{q}{1-q}-\frac{Dq^D}{1-q^D}]]</div>
+<dl id="paircalc" aria-live="polite"></dl>
+<h4>«Recorded VQE · six qubits, D = 8|Kaydedilen VQE · altı kübit, D = 8»</h4>
+<dl id="pairrun" aria-live="polite"></dl>
+<p class="caption">«The slider selects a saved statevector run. Changing D above only updates the analytic prediction. I used 8,192 simulated shots after training. At high frequencies an entire batch can contain only zeros. The flux uses the ideal circuit mean.|Sürgü kayıtlı durum vektörü benzetimini seçiyor. D seçimi yalnızca analitik tahmini değiştiriyor. Optimizasyon sonrasında 8.192 ölçümü benzettim. Yüksek frekansta tüm ölçümler sıfır çıkabiliyor. Akı hesabında ideal devre ortalamasını kullandım.»</p>
+</div></article>
+<article id="sampling" class="labpair" hidden>
+<div>
+<h3>«What do a few missing sites cost?|Birkaç konum eksik kalırsa ne olur?»</h3>
+<p>«I took the|Bu deneyde» <a href="#hamiltonian">«same 16 radial sites|aynı 16 radyal noktayı»</a>« between two walls outside the horizon. I prepared the first sine mode on four simulated qubits and recorded the positions I actually saw. Sample-based quantum diagonalization (SQD) solves the smaller matrix on those sites S.| kullandım. Ufkun dışındaki iki duvar arasında ilk sinüs modunu dört kübitlik bir benzetimde hazırladım. Örneklemeye dayalı kuantum köşegenleştirme (SQD), matrisi yalnızca ölçümde gördüğüm konumların oluşturduğu S kümesinde çözüyor.»</p>
+<div class="eq">[[tex:H_{SS}u_S=Eu_S,\qquad r=Hu-Eu]]</div>
+<p>«I set u to zero on the missing sites. The residual r shows where the wave equation fails. I add the missing site with the highest score, solve again and repeat once. Both additions are classical.|Eksik noktalarda u’yu sıfır alıyorum. Artık vektörü r, dalga denkleminin nerede sağlanmadığını gösteriyor. En yüksek puanlı eksik noktayı ekleyip problemi yeniden çözüyorum. Bunu bir kez daha tekrarlıyorum. İki eklemeyi de klasik bilgisayarda yaptım.»</p>
+<div class="eq">[[tex:a_k=\frac{|r_k|^2}{\max(|E-H_{kk}|,10^{-12})},\quad k\notin S]]</div>
+<p>«Try 64 shots. The median error after two additions looks tiny because 35 of 64 trials include the entire basis. The 90th percentile shows how much error remains in the harder cases.|64 ölçümü dene. İki ekleme sonunda 64 denemenin 35’inde tüm baza ulaşıyorum. Bu yüzden ortanca hata çok küçük. Zor örneklerde kalan hatayı görmek için yüzde 90’lık dilime bak.»</p>
+<p>«I also tried four smooth sine modes. Ten ideal energy expectations determine their real symmetric matrix. The energy error falls from 5.41 × 10⁻⁸ with two modes to 1.08 × 10⁻⁹ with four. Refining the radial grid changes the answer by about 2 × 10⁻⁵, a much larger effect.|Dört düzgün sinüs modunu da denedim. On ideal enerji beklenti değeri, gerçel simetrik matrisi kurmaya yetti. İki modla 5,41 × 10⁻⁸ olan enerji hatası dört modla 1,08 × 10⁻⁹’a indi. Radyal ızgarayı sıklaştırınca sonuç yaklaşık 2 × 10⁻⁵ değişiyor. Burada en büyük farkı ızgara yaratıyor.»</p>
+<div class="eq">[[tex:H_{ij}=E\!\left(\frac{|i\rangle+|j\rangle}{\sqrt2}\right)-\frac{H_{ii}+H_{jj}}2]]</div>
+<p><a href="ROOT_URLnotebooks/modes.SUFFIXipynb">«Run the notebook|Defteri çalıştır»</a> · <a href="ROOT_URLfurther/modern.SUFFIXmd">«Methods and references|Yöntem ve kaynaklar»</a> · <a href="ROOT_URLfurther/modern.py">Python</a> · <a href="ROOT_URLfurther/modern.csv">CSV</a></p>
+</div><div class="bench">
+<div class="flex spread"><label for="sqshots">«Shots per trial|Deneme başına ölçüm»</label><output id="sqcount"></output></div>
+<input id="sqshots" type="range" min="0" max="8" step="1" value="3">
+<p>«Trials with all 16 sites, out of 64|64 denemede 16 noktanın tamamına ulaşanlar»</p>
+<div id="sqbars"></div>
+<table id="sqtable"><thead><tr><th>«Metric|Ölçüt»</th><th>SQD</th><th>«+ ≤ 2 sites|+ ≤ 2 nokta»</th></tr></thead><tbody aria-live="polite"></tbody></table>
+<p class="caption">«Absolute energy errors use the exact 16-site answer, 0.007884175626. Values below 10⁻¹⁴ are at numerical precision here. Each column uses the same 64 simulated samples. Full coverage means I solved the entire problem classically.|Mutlak enerji hatalarında 16 noktanın kesin çözümünü, 0,007884175626’yı kullandım. Bu hesapta 10⁻¹⁴ altı değerler sayısal duyarlılık düzeyinde. İki sütunda da aynı 64 benzetim örneği var. Tüm noktaları gördüğümde problemin tamamını klasik olarak çözmüş oluyorum.»</p>
+</div></article>
 <div class="more"><a href="ROOT_URLnotebooks/radius-study.SUFFIXipynb">«Research notebook|Araştırma defteri»</a><a href="ROOT_URLfurther/README.SUFFIXmd">«Methods and data|Yöntemler ve veriler»</a><a href="ROOT_URLfurther/sources.SUFFIXmd">«What the original papers say|Kaynaklara dönüş»</a></div>
 </div></section>

@@ -1,4 +1,6 @@
-# Deneme parçacığı, yarıçap ve VQE üzerine altı defter
+# Variational Quantum Estimation of the Ground-State Energy of a Test Particle in a Schwarzschild-Inspired Geometry
+
+## Kayıtlı sonuçlarıyla sekiz deney
 
 **[English](README.md)** · [2022 posteri](../Project%20poster%20400.pdf) · [Sunum](../Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf) · [Kuramsal açıklama](../docs/model.tr.md)
 
@@ -12,6 +14,8 @@
 | [Posterdeki örnek](VQE.tr.ipynb) | Dört kübitli çözümü adım adım türet. SLSQP ve SPSA yöntemlerini, 39 yarıçapı ve arşiv grafiklerindeki kesişmeyi incele. |
 | **[Eylemden Hamiltonyene](hamiltonian.tr.ipynb)** | 5 ve 12. denklemleri ters metrikle karşılaştır. Dört kübitli radyal VQE örneğini dene. Özgün katsayıları okumak için deponun tamamını indir. |
 | **[Hangi Hamiltonyen?](hamiltonian-check.tr.ipynb)** | Makalenin (5), (11) ve (12) numaralı denklemlerini karşılaştır. Eski döngüyü kütleyi sıfırlayarak sına. Parçacığın eyleminden başlayıp küresel kabukta ayrı bir özdeğer problemi çöz. |
+| **[VQE ile ısıl doluluk](hawking-vqe.tr.ipynb)** | Skaler alanın tek bir modunu hazırla. Doluluk sayısını ölçüp geçiş olasılığıyla birlikte akıyı hesapla. Yazmacı sekiz düzeyle sınırlamanın etkisini incele. |
+| **[Dört mod mu, on altı konum mu?](modes.tr.ipynb)** | Dört modlu matrisi benzetimde kur. Örneklemeye dayalı kuantum köşegenleştirmede tek bir eksik konumun enerjiyi nasıl değiştirdiğini incele. |
 
 **Denklemleri okurken.** Numaralar [Dhaulakhandi ve Behera’nın makalesinden](https://arxiv.org/pdf/2112.15508#page=2). $M$ kaynak kütlesi, $r$ yarıçap parametresi, $K$ dört kübitli kinetik enerji matrisi. 12. denklemdeki Pauli açılımı poster enerjisinin iki katını veriyor. 5. denklemdeki iç bölenler daha 11. denklemde kayboluyor.
 
@@ -31,7 +35,7 @@ $$
 
 [Etkileşimli rehber](https://tihulu.github.io/400-Project-METU/tr.html#guide) · [Kısa Python örneği](../web/vqe_example.py) · [Arşiv taramalarını karşılaştır](https://tihulu.github.io/400-Project-METU/tr.html#runs)
 
-Altısının da çıktıları kayıtlı. **Yarıçap incelemesi için deponun tamamını indir.** Özgün yarıçap defterindeki görselleri okuyup [beş hesaplama betiğini](../further/README.tr.md) içe aktarıyorum. Seçtiğim örnekleri defterde yeniden hesaplıyorum. Taramaların tamamını CSV dosyalarından okuyorum. 120 optimizasyonu, 13 farklı kübit sayısıyla yaptığım hesabı ve 90 saçılma hesabından ürettiğim 30 noktalı spektrumu tekrarlamak için aynı klasördeki komutları kullanabilirsin.
+Sekizinin de çıktıları kayıtlı. **Deneyler için `further/` klasörüyle birlikte deponun tamamını indir.** Yarıçap incelemesi özgün defterdeki görselleri okuyup [beş hesaplama betiğini](../further/README.tr.md) içe aktarıyorum. Seçtiğim örnekleri defterde yeniden hesaplıyorum. Taramaların tamamını CSV dosyalarından okuyorum. 120 optimizasyonu, 13 farklı kübit sayısıyla yaptığım hesabı ve 90 saçılma hesabından ürettiğim 30 noktalı spektrumu tekrarlamak için aynı klasördeki komutları kullanabilirsin.
 
 **[Bazlardan işlemciye](bases-to-device.tr.ipynb)** defterinde her kod hücresinden önce uyguladığı denklem var. 1–3. bölümlerde osilatör ve ayrık Fourier ızgarası, 4–6. bölümlerde Pauli ayrışımı ve kesin çözüm, 7–9. bölümlerde devre optimizasyonu ve ölçüm, 10. bölümde yarıçap taraması inceleniyor. 3. bölüme geçmeden önce [tarayıcıda bağıl fazı değiştir](https://tihulu.github.io/400-Project-METU/tr.html#step-2).
 
@@ -46,6 +50,10 @@ python -m jupyterlab notebooks/hamiltonian.tr.ipynb
 python -m jupyterlab notebooks/radius-study.tr.ipynb
 # veya
 python -m jupyterlab notebooks/bases-to-device.tr.ipynb
+# veya
+python -m jupyterlab notebooks/hawking-vqe.tr.ipynb
+# veya
+python -m jupyterlab notebooks/modes.tr.ipynb
 ```
 
 JupyterLab’de **Kernel → Restart Kernel and Run All Cells** seçeneğini kullan. Kurulumdan sonra defterler birbirinden bağımsız olarak bilgisayarının işlemcisinde çalışır. Durum vektöründeki beklenen değer, sonlu sayıda ölçüm ve bir aygıt modeli için devre derleme, hesabın farklı aşamalarını sınar. Kayıtlı yeni sonuçlar yerel benzetimden elde edildi.

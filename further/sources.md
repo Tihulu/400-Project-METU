@@ -170,12 +170,7 @@ $$
 p^2=-\hbar^2\nabla^2,\qquad \hat H_K=-\tfrac12\psi^{1/4}p^2,\qquad H_5=+\tfrac14\psi^{1/4}p^2.
 $$
 
-
-$$
-p^2=-\hbar^2\nabla^2,\qquad \hat H_K=-\tfrac12\psi^{1/4}p^2,\qquad H_5=+\tfrac14\psi^{1/4}p^2.
-$$
-
-* **Slide 3.** [Kohli, pp. 5–6](https://arxiv.org/pdf/1110.6204#page=5) discusses a conditional zero at $r=0$. My abstract's claim about vanishing at the horizon overstates that argument. [Kohli's own caveat](https://arxiv.org/abs/1110.6204) flags the geometric limitation. A zero at one point cannot establish loss of unitarity. Testing [thermal emission](https://doi.org/10.1007/BF02345020) or [information loss](https://doi.org/10.1103/PhysRevD.14.2460) would require physical observables and evolution beyond this static energy calculation.
+* **Slide 3.** [Kohli, pp. 5–6](https://arxiv.org/pdf/1110.6204#page=5) discusses a conditional zero at $r=0$. In the isotropic coordinate above, $\rho\to0^+$ gives $R\to\infty$ at the other end of the spatial slice. My abstract's claim about vanishing at the horizon overstates that argument. [Kohli's own caveat](https://arxiv.org/abs/1110.6204) flags the geometric limitation. A zero at one point cannot establish loss of unitarity. Testing [thermal emission](https://doi.org/10.1007/BF02345020) or [information loss](https://doi.org/10.1103/PhysRevD.14.2460) would require physical observables and evolution beyond this static energy calculation.
 
 ## Guide to the remaining references
 

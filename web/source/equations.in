@@ -78,7 +78,7 @@ B_z&=I_2\otimes I_2\otimes B
 <div><p>«For a two-qubit string W I divide the trace by four, the dimension of B. The three copies of 3II together give 9IIII in the register.|İki kübitlik W dizgesinde izi B’nin boyutu olan dörde bölüyorum. Üç çiftin her birindeki 3II terimi yazmaçta toplanıp 9IIII veriyor.»</p>
 <div class="eq">[[tex:c_W=\frac{\mathrm{Tr}(WB)}4]]
 [[tex:B=\frac{\pi}{16}(3II+XI+2IX+2XX)]]</div></div></div>
-<p>«Before grouping, each line below comes from one pair. The three lines reproduce the twelve terms of Eq. 12 in the order I enter them in Python.|Terimleri toplamadan önce her satır bir kübit çiftine karşılık geliyor. 12. denklemin on iki terimini Python’a bu sırayla giriyorum.»</p>
+<p>«Each row represents one qubit pair. I use Aᵢ = 16 Bᵢ/π to show the twelve terms of Eq. 12. The script combines them into eight strings.|Her satır bir kübit çiftine karşılık geliyor. Aᵢ = 16 Bᵢ/π alarak 12. denklemdeki on iki terimi yazıyorum. Betikte bunları sekiz dizgede topladım.»</p>
 <div class="eq">[[tex:\begin{aligned}
 A_x&=2\,\mathrm{XXII}+\mathrm{XIII}+2\,\mathrm{IXII}+3\,\mathrm{IIII}\\
 A_y&=2\,\mathrm{IXXI}+\mathrm{IXII}+2\,\mathrm{IIXI}+3\,\mathrm{IIII}\\

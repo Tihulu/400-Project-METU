@@ -2,6 +2,8 @@
 
 [English](README.md) · [Proje](../README.tr.md) · [Adım adım Jupyter defteri](../notebooks/radius-study.tr.ipynb) · [Kaynaklarım ve slaytlara ilişkin düzeltmelerim](sources.tr.md)
 
+[Isıl VQE defteri](../notebooks/hawking-vqe.tr.ipynb) · [Dört mod ve örnekleme defteri](../notebooks/modes.tr.ipynb) · [Deneyleri GitHub Pages’te aç](https://tihulu.github.io/400-Project-METU/tr.html#further)
+
 [2022’deki sunumumun](../Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf) 15. slaytında özellikle küçük yarıçaplardaki sapmalara dikkat çekmiştim. Grafiğe yeniden baktığımda üç ayrı etki görüyorum. **Mavi ve kırmızı eğriler için farklı operatörler kullanmışım. Kırmızı eğri tarama sırasına bağlı. Bazı deneme durumlarının enerjisi de kendi operatörlerinin alt sınırının epey üzerinde kalmış.** Posterdeki modelde $r=1$ noktasında bir eşik yok. $r$ değerini [izotropik koordinat](https://arxiv.org/pdf/gr-qc/9608050#page=4) olarak yorumlasam bile bu taramada boğaz $r=M/2=2{,}5$ noktasında.
 
 ## 2022’de atladığım adım
@@ -122,27 +124,74 @@ $$
 
 [30 noktalı ızgarada](hawking.csv) sayı spektrumu 0,08’de, enerji spektrumu 0,12’de en yüksek değerini alıyor. $wF_N$’nin 0,02 ile 0,60 arasındaki integrali için yamuk kuralıyla $M^2P_{\rm bant}=7{,}4011\times10^{-5}$, Simpson kuralıyla $7{,}4128\times10^{-5}$ buldum. Aradaki fark yalnızca sayısal integrasyonla ilgili. Kütle değişince fiziksel frekans aralığı da değişiyor. Daha yüksek açısal modları ve bant dışını toplama katmadım. Geometriyi sabit tuttum. Bu hesapta dört kübitten bulduğum enerji hiç kullanılmıyor. [Spektrumu incele](https://tihulu.github.io/400-Project-METU/tr.html#hawking) · [Kod ve kontroller](hawking.py)
 
+## 6 · Küçük bir devrede ısıl dağılımı elde edebilir miyim?
+
+Schwarzschild geometrisini ve yukarıdaki saçılma hesabını korudum. Bu kez alanın **tek bir modu** için doğru doluluk olasılıklarını veren bir durum hazırlıyorum. $G=c=\hbar=k_B=1$ birimlerinde $T_H=(8\pi M)^{-1}$ sıcaklığını girdi olarak alıyorum. Her ek $\omega$ enerjili kuanta, olasılığı $q$ ile çarpıyor. Doluluk sayısı için $b$, kopyası için de $b$ kübit kullanıyorum.
+
+$$
+q=e^{-\omega/T_H},\quad D=2^b,\quad
+|\Psi_D\rangle=\sqrt{\frac{1-q}{1-q^D}}\sum_{n=0}^{D-1}q^{n/2}|n\rangle_B|n\rangle_A.
+$$
+
+Bu, [ısıl çift durumunun](https://arxiv.org/abs/1811.11528) sonlu boyutlu bir örneği. İkinci yazmaç ilk yazmacın karışık durumunu daha büyük uzayda saf bir durumla temsil etmeye yarıyor. Bu yardımcı yazmaca ufkun arkasında bir konum atamıyorum. $n$ sayısını ikili yazınca genlikler kübit çiftlerine ayrılıyor. Aşağıdaki Hamiltonyeni, aradığım çift durumlarının hazırlama maliyeti sıfır olacak şekilde seçtim.
+
+$$
+t_j=q^{2^j/2},\qquad |\phi_j\rangle=\frac{|00\rangle+t_j|11\rangle}{\sqrt{1+t_j^2}},\qquad
+H_{\rm prep}=\sum_{j=0}^{b-1}(I-|\phi_j\rangle\langle\phi_j|).
+$$
+
+Her çifti $|00\rangle$ ile başlatıyorum. İlk kübite $R_y(\theta_j)$, ardından ikinciye kontrollü X uyguluyorum. [Rotosolve](https://arxiv.org/abs/1905.09692) her açı için $0,\pm\pi/2$ noktalarındaki üç ideal Pauli beklenti değerinden sinüs eğrisini buluyor. Çiftler bağımsız olduğu için tek tur yetiyor. Maliyet, durumu ne kadar iyi hazırladığımı gösteriyor. Işıma için A yazmacındaki sayı operatörünü ölçüp ortalamasını açısal geçiş toplamıyla çarpıyorum.
+
+$$
+N_A=\sum_{j=0}^{b-1}2^j\frac{I-Z_j}{2},\qquad
+\langle N_A\rangle_D=\frac{q}{1-q}-\frac{Dq^D}{1-q^D}.
+$$
+
+$$
+F_N^{(D)}=\frac{\langle N_A\rangle_D}{2\pi}\sum_{\ell=0}^2(2\ell+1)\Gamma_\ell,\qquad F_E^{(D)}=\omega F_N^{(D)}.
+$$
+
+Varsayılan **altı kübit** için $D=8$. 30 frekansta ideal devreyle sonlu dağılım arasındaki en büyük mutlak fark $1{,}34\times10^{-15}$ değerinin altında. $M\omega=0{,}02$ noktasında sınırsız dağılımla 1,53115, sekiz düzeyle 1,38508 buldum. Dışarıda kalan düzeyler %9,54’lük farkı açıklıyor. Yazmaç başına dört bit seçince analitik fark %0,34’e iniyor. Altı kübitle yaptığım bağımsız 8.192 ölçümde ise 1,35388 buldum. Örnekleme belirsizliğiyle kesme hatasını böylece ayrı ayrı izleyebiliyorum.
+
+İdeal devre ortalamasını ve aynı yamuk kuralını kullanınca $M^2P_{\rm bant}=7{,}3964571\times10^{-5}$ buldum. Bu değer aynı ızgaradaki sınırsız Bose sonucundan yaklaşık %0,063 düşük. $T_H$ bağıntısı ve geçiş çarpanları bu hesabın girdileri. Burada ısıl bir modu nasıl temsil ettiğimi sınadım. Bu sonuçla Hawking sıcaklığını bağımsız olarak türetmiş olmuyorum. Bilgi kaybı konusunda da bir çıkarım yapamıyorum.
+
+[Çalıştırılmış defter](../notebooks/hawking-vqe.tr.ipynb) · [Kod](pair_vqe.py) · [Veri](pair_vqe.csv) · [Düzey sayısını değiştir](https://tihulu.github.io/400-Project-METU/tr.html#thermal-vqe) · [Testler](test_pair_vqe.py)
+
+## 7 · Bazı değiştirince ne kazanıyorum?
+
+Radyal kabuk için dört ayrı modun ve altı eşit ağırlıklı ikili süperpozisyonun enerjisini hesapladım. Matris gerçel ve simetrik olduğundan köşegen dışındaki elemanları doğrudan bulabiliyorum.
+
+$$
+|+\rangle_{ij}=\frac{|i\rangle+|j\rangle}{\sqrt2},\qquad H_{ij}={}_{ij}\langle+|H|+\rangle_{ij}-\frac{H_{ii}+H_{jj}}2.
+$$
+
+Dört modla 0,007884176710, 16 noktalı ızgaranın tamamında 0,007884175626 elde ettim. Hata, iki modlu VQE hatasının yaklaşık ellide biri. Ölçümde gördüğüm konumlarda örneklemeye dayalı köşegenleştirmeyi de denedim. 64 ölçümden sonra artık vektörüne bakarak iki konum eklediğimde çoğu kez tüm baza ulaştım. Yalnızca ortancayı verirsem kötü sonuçları gözden kaçırabilirim. [Ayrıntılı karşılaştırmada](modern.tr.md) yüzde 90’lık dilime de bakabilirsin. Bu hesapların hepsini yerel benzetimde yaptım.
+
+[Defter](../notebooks/modes.tr.ipynb) · [Kod](modern.py) · [Veri](modern.csv) · [Ölçüm sayısını değiştir](https://tihulu.github.io/400-Project-METU/tr.html#sampling) · [Testler](test_modern.py)
+
 <a name="dört-hesabı-yeniden-çalıştırma"></a>
 
 <a name="beş-hesabı-yeniden-çalıştırma"></a>
 
 ## Hesapları yeniden çalıştırma
 
-Deponun ana klasöründe [Python 3.12 ortamını](../notebooks/README.tr.md) etkinleştirip aşağıdaki komutları Bash’te çalıştır. Defter, depodaki CSV dosyalarını okur ve seçilen hesapları tekrarlar. Betikler yedi tablonun tamamını ayrı bir klasörde yeniden üretir.
+Deponun ana klasöründe [Python 3.12 ortamını](../notebooks/README.tr.md) etkinleştirip aşağıdaki komutları Bash’te çalıştır. Defter, depodaki CSV dosyalarını okur ve seçilen hesapları tekrarlar. Betikler dokuz tablonun tamamını ayrı bir klasörde yeniden üretir.
 
 ```bash
 python -m pip install -r notebooks/requirements.txt
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
 mkdir -p results
 python further/hamiltonian.py --out results
-python -m unittest discover -s further -p test_hamiltonian.py
+python -m unittest discover -s further
 python further/radius_audit.py --out results/radius_audit.csv
 python further/optimizers.py --check
 python further/optimizers.py --out results/optimizers.csv
 python further/lanczos.py --max-q 16 --out results/lanczos.csv
 python further/scattering.py --out results/scattering.csv
 python further/hawking.py --input results/scattering.csv --out results/hawking.csv
+python further/pair_vqe.py --input results/scattering.csv --out results/pair_vqe.csv
+python further/modern.py --out results
 python -m jupyterlab notebooks/radius-study.tr.ipynb
 ```
 
-`--check` seçeneği, kayıtlı optimizasyon sonuçlarındaki açıları, olasılıkları, sayımları ve enerjileri Qiskit ve Fourier matrisiyle denetler. Ürettiğin yedi tablonun satır sayılarını (100, 7, 216, 121, 13, 90, 30), enerjilerini ve artıklarını buradaki dosyalarla karşılaştırabilirsin. Son basamaklar ve optimizasyonun izlediği yol platforma göre değişebilir.
+`--check` seçeneği, kayıtlı optimizasyon sonuçlarındaki açıları, olasılıkları, sayımları ve enerjileri Qiskit ve Fourier matrisiyle denetler. Ürettiğin dokuz tablonun satır sayılarını (100, 7, 216, 121, 13, 90, 30, 30, 9), enerjilerini ve artıklarını buradaki dosyalarla karşılaştırabilirsin. Son basamaklar ve optimizasyonun izlediği yol platforma göre değişebilir.

@@ -2,6 +2,8 @@
 
 [Türkçe](README.tr.md) · [Project](../README.md) · [Worked notebook](../notebooks/radius-study.ipynb) · [My sources and slide corrections](sources.md)
 
+[Thermal VQE notebook](../notebooks/hawking-vqe.ipynb) · [Four-mode and sampling notebook](../notebooks/modes.ipynb) · [Try the experiments on GitHub Pages](https://tihulu.github.io/400-Project-METU/#further)
+
 On slide 15 of my [2022 presentation](../Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf), I drew attention to the deviations at small radii. I can now separate three contributions to that plot. **The blue and red calculations used different operators, the red calculation depended on scan order, and some trial states were far above the minimum of their own operator.** The poster model has no threshold at $r=1$. Even if I identify $r$ with the [isotropic coordinate](https://arxiv.org/pdf/gr-qc/9608050#page=4), the throat lies at $r=M/2=2.5$ for this scan.
 
 ## The step I skipped in 2022
@@ -122,6 +124,51 @@ $$
 
 On this [30-point grid](hawking.csv) the count spectrum peaks at 0.08 and the energy spectrum at 0.12. I integrate $wF_N$ between 0.02 and 0.60, obtaining $M^2P_{\rm band}=7.4011\times10^{-5}$ with trapezoids and $7.4128\times10^{-5}$ with Simpson's rule. That difference tests quadrature only. The limits move in physical frequency when $M$ changes. Higher modes and the rest of the spectrum are omitted. I keep the background fixed and never use the four-qubit energy here. [Explore the spectrum](https://tihulu.github.io/400-Project-METU/#hawking) · [Source and checks](hawking.py)
 
+## 6 · Can a small circuit reproduce the thermal factor?
+
+I keep the Schwarzschild background and the scattering calculation above. The new ingredient is a state with the right occupation probabilities for a **single** mode. In units $G=c=\hbar=k_B=1$ the input temperature is $T_H=(8\pi M)^{-1}$. Each additional quantum of energy $\omega$ reduces the probability by a factor $q$. I use $b$ qubits for its occupation and $b$ for a copy.
+
+$$
+q=e^{-\omega/T_H},\quad D=2^b,\quad
+|\Psi_D\rangle=\sqrt{\frac{1-q}{1-q^D}}\sum_{n=0}^{D-1}q^{n/2}|n\rangle_B|n\rangle_A.
+$$
+
+This is a finite [thermofield double](https://arxiv.org/abs/1811.11528). The second register purifies the first. I assign no location behind the horizon to it. Writing $n$ in binary makes the amplitudes factor across pairs. I chose the following projector Hamiltonian so that the required pair states have zero cost.
+
+$$
+t_j=q^{2^j/2},\qquad |\phi_j\rangle=\frac{|00\rangle+t_j|11\rangle}{\sqrt{1+t_j^2}},\qquad
+H_{\rm prep}=\sum_{j=0}^{b-1}(I-|\phi_j\rangle\langle\phi_j|).
+$$
+
+Each pair starts in $|00\rangle$. I apply $R_y(\theta_j)$ to its first bit, then a controlled X to the second. For each angle [Rotosolve](https://arxiv.org/abs/1905.09692) uses three ideal Pauli expectation values at $0,\pm\pi/2$ to fit a sinusoid. Since the pairs are independent, one sweep suffices. The resulting cost checks the preparation. For radiation I measure the number operator on A, then multiply its mean by the angular transmission sum.
+
+$$
+N_A=\sum_{j=0}^{b-1}2^j\frac{I-Z_j}{2},\qquad
+\langle N_A\rangle_D=\frac{q}{1-q}-\frac{Dq^D}{1-q^D}.
+$$
+
+$$
+F_N^{(D)}=\frac{\langle N_A\rangle_D}{2\pi}\sum_{\ell=0}^2(2\ell+1)\Gamma_\ell,\qquad F_E^{(D)}=\omega F_N^{(D)}.
+$$
+
+For the default **six qubits**, $D=8$. Across 30 frequencies the largest absolute discrepancy between the ideal circuit and the finite prediction was $1.34\times10^{-15}$ or less. At $M\omega=0.02$ I got 1.38508 instead of the unlimited 1.53115. The missing tail explains the 9.54% deficit. With four bits per register the analytic deficit drops to 0.34%. An independent 8,192-shot readout at the original six qubits gave 1.35388. Sampling uncertainty and the cutoff are different effects.
+
+Using the ideal circuit mean and the same trapezoid rule I obtain $M^2P_{\rm band}=7.3964571\times10^{-5}$, about 0.063% below the unbounded Bose result on the same grid. The law for $T_H$ and the transmission factors are inputs. This calculation tests the representation of a thermal mode. It gives no independent derivation of the Hawking temperature or evidence of information loss.
+
+[Executed notebook](../notebooks/hawking-vqe.ipynb) · [Source](pair_vqe.py) · [Data](pair_vqe.csv) · [Change the cutoff](https://tihulu.github.io/400-Project-METU/#thermal-vqe) · [Tests](test_pair_vqe.py)
+
+## 7 · What do we gain by changing the basis?
+
+For the radial shell I estimated four diagonal energies and six energies of equal superpositions. The matrix is real and symmetric, so the off-diagonal entries follow directly.
+
+$$
+|+\rangle_{ij}=\frac{|i\rangle+|j\rangle}{\sqrt2},\qquad H_{ij}={}_{ij}\langle+|H|+\rangle_{ij}-\frac{H_{ii}+H_{jj}}2.
+$$
+
+The four-mode result is 0.007884176710, compared with 0.007884175626 on the full 16-site grid. Its error is about 50 times smaller than in the two-mode VQE. I also ran a sample-based diagonalization on the measured sites. At 64 shots, adding two sites by a residual test often recovered the whole basis. The median alone hides the failures. See the 90th percentile in the [full comparison](modern.md). All these tests used local simulations.
+
+[Notebook](../notebooks/modes.ipynb) · [Source](modern.py) · [Data](modern.csv) · [Adjust the shot budget](https://tihulu.github.io/400-Project-METU/#sampling) · [Tests](test_modern.py)
+
 <a name="reproduce-the-four-calculations"></a>
 
 <a name="reproduce-the-five-calculations"></a>
@@ -135,14 +182,16 @@ python -m pip install -r notebooks/requirements.txt
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
 mkdir -p results
 python further/hamiltonian.py --out results
-python -m unittest discover -s further -p test_hamiltonian.py
+python -m unittest discover -s further
 python further/radius_audit.py --out results/radius_audit.csv
 python further/optimizers.py --check
 python further/optimizers.py --out results/optimizers.csv
 python further/lanczos.py --max-q 16 --out results/lanczos.csv
 python further/scattering.py --out results/scattering.csv
 python further/hawking.py --input results/scattering.csv --out results/hawking.csv
+python further/pair_vqe.py --input results/scattering.csv --out results/pair_vqe.csv
+python further/modern.py --out results
 python -m jupyterlab notebooks/radius-study.ipynb
 ```
 
-`--check` validates the bundled optimizer angles, probabilities, counts and energies against Qiskit and the Fourier matrix. Compare the seven output tables with the files here by row count (100, 7, 216, 121, 13, 90, 30), energies and residuals. The last digits and optimizer paths can vary across platforms.
+`--check` validates the bundled optimizer angles, probabilities, counts and energies against Qiskit and the Fourier matrix. Compare the nine output tables with the files here by row count (100, 7, 216, 121, 13, 90, 30, 30, 9), energies and residuals. The last digits and optimizer paths can vary across platforms.

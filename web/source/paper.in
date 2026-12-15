@@ -2,6 +2,12 @@
 <div class="eyebrow">«Reading the paper with my code open|Makaleyi kodumla karşılaştırırken»</div>
 <h2>«Whose energy did I calculate?|Neyin enerjisini hesapladım?»</h2>
 <p class="intro">«The circuit stores sixteen amplitudes for a test particle in a simplified kinetic model. M describes the black hole and r is a number I choose before each run. I estimated the lowest energy of that register. The 2022 experiment had no outgoing field modes to count. I added a <a href="#hawking">separate Hawking spectrum</a> later.|Devredeki on altı genlik, basitleştirilmiş bir kinetik enerji modelindeki deneme parçacığına ait. M kara deliğin kütlesi, r ise her çalıştırmadan önce seçtiğim bir sayı. Hesapladığım nicelik bu yazmacın en düşük enerjisi. 2022 deneyinde dışarı yayılan parçacıkları sayabileceğim alan modları yoktu. <a href="#hawking">Hawking spektrumunu</a> daha sonra ayrı bir hesap olarak ekledim.»</p>
+<aside class="caution" role="note">
+<p><strong>«Before you run the 2022 scripts|2022 betiklerini çalıştırmadan önce»</strong></p>
+<p>«In hawkingrad.py I started with twice the kinetic matrix K and kept multiplying by the scale at each radius. I now build s(r)K from scratch every time. In the oscillator script runhamiltonian.py I used the raw Pauli traces. Dividing by 16 recovers the expected minimum of ½.|hawkingrad.py içinde kinetik enerji matrisi K’nın iki katıyla başlayıp önceki yarıçapın çarpanını bir sonraki adıma taşıdım. Şimdi her yarıçapta s(r)K matrisini baştan kuruyorum. Osilatör için runhamiltonian.py içinde Pauli izlerini doğrudan kullanmıştım. 16’ya bölünce beklenen ½ değerini elde ediyorum.»</p>
+<div class="eq">[[tex:H_i=s(r_i)K,\qquad c_P=\frac{\operatorname{Tr}(P^\dagger H_i)}{16}]]</div>
+<p><a href="ROOT_URLexamples/phys400/two-scripts.ipynb">«Run both corrected examples (EN)|Düzeltilmiş iki örneği çalıştır (EN)»</a> · <a href="ROOT_URLexamples/phys400/README.md">«Original files and instructions|Özgün dosyalar ve kılavuz»</a></p>
+</aside>
 <a href="#check">«Why the two curves differ|İki eğri neden ayrılıyor?» ↓</a>
 EQUATION_WALK
 <div class="labpair">
@@ -63,7 +69,9 @@ E_5&=\frac{\pi}{32}\left(1+\frac M{2r}\right)^{1/4}\\
 E_{12}&=2E_5,\qquad T_H=\frac1{8\pi M}
 \end{aligned}]]</div>
 <p>«At fixed r the fit gives a mass only after I specify its constants a, b and c. The temperature law then supplies new physics. Here T<sub>H</sub> is measured at infinity in natural units.|r sabitken eğri uyumundan kütleyi bulabilmek için a, b ve c sabitlerini bilmem gerekiyor. Ardından sıcaklık bağıntısını ayrıca kullanıyorum. Buradaki T<sub>H</sub> doğal birimlerde sonsuzdaki sıcaklık.»</p>
-<div class="eq">[[tex:E=a(b+cM)^{1/4},\quad M=\frac{(E/a)^4-b}{c}]]</div>
+<div class="eq">[[tex:E(M)=a(b+cM)^{1/4},\quad M=\frac{(E/a)^4-b}{c}]]
+[[tex:E(r)=A(B+C/r)^{1/4},\quad P\propto M^{-2}]]</div>
+<p>«In the second fit I keep M fixed. A, B and C describe the radial curve. P is the radiated power under the mass law used in the paper. A nonzero b prevents a simple inverse fourth power of E for the temperature.|İkinci uyumda M sabit. A, B ve C yarıçap eğrisini belirliyor. P makalede kullanılan kütle bağıntısına göre yayılan güç. b sıfırdan farklıysa sıcaklık basitçe E’nin eksi dördüncü kuvvetiyle orantılı olamaz.»</p>
 <p>«Double both M and r. Their ratio stays fixed, so the entire matrix stays the same. The Hawking temperature at infinity halves. The circuit alone cannot distinguish the two masses.|M ile r’yi birlikte iki katına çıkar. Oran değişmediği için matrisin tamamı aynı kalıyor. Oysa sonsuzdaki Hawking sıcaklığı yarıya iniyor. Devre tek başına iki kütleyi ayırt edemiyor.»</p>
 </div>
 <div class="bench">
