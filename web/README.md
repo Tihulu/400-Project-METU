@@ -17,7 +17,7 @@ I built this page around the two curves in my 2022 talk. The [50-slide presentat
 | Panel | Where the values come from |
 | --- | --- |
 | [Particle calculator](https://tihulu.github.io/400-Project-METU/#particle-lab) · [Slide 43](https://tihulu.github.io/400-Project-METU/#presentation-particle) | Select a rest mass and momenta, switch between proper distance and areal radius, then compare the local and conserved energy. [Source](source/particle.js) · [Python](../further/particle.py) |
-| [EGRET comparison](https://tihulu.github.io/400-Project-METU/#sky-lab) · [Slide 45](https://tihulu.github.io/400-Project-METU/#presentation-sky) | Transfer the black hole mass or choose a primordial population. [The browser](source/sky.js) integrates [spin-one transmission](../further/photon_barrier.csv) in the bins of [Strong et al. (2004), Table 2](https://arxiv.org/pdf/astro-ph/0405441#page=4). Change the abundance and compare the ratio of the two lowest bins. Download the ten bands as CSV. |
+| [EGRET comparison](https://tihulu.github.io/400-Project-METU/#sky-lab) · [Slide 45](https://tihulu.github.io/400-Project-METU/#presentation-sky) | Transfer the mass or [start at 10 M☉](https://tihulu.github.io/400-Project-METU/?skyMass=star#sky-lab). Follow the peak from 737 Hz into the gamma-ray band as you reduce the mass. Export the single-source spectrum or choose **Compare** for a population at 2 × 10¹² kg. [The browser](source/sky.js) integrates [spin-one transmission](../further/photon_barrier.csv) in the bins of [Strong et al. (2004), Table 2](https://arxiv.org/pdf/astro-ph/0405441#page=4). Change the abundance and compare the ratio of the two lowest bins. Download the ten bands as CSV. |
 | [Gaussian packet](https://tihulu.github.io/400-Project-METU/#packet-lab) | Change the phase $\phi_j=2\pi k_0 j/16$. The four-qubit inverse QFT samples signed mode $k$. The calculator adds $kh/B$ to the selected local radial momentum for box length $B$ and holds the transverse momentum fixed. |
 | [Photon occupation](https://tihulu.github.io/400-Project-METU/#qsky-panel) | Six qubits form three $R_y$–CX pairs. The angles come directly from $q=e^{-8\pi w}$ without VQE training. Read the three least significant bits as $n=0,\ldots,7$. The sky integral stays classical. |
 | [Which calculation?](https://tihulu.github.io/400-Project-METU/#simulation-map) · [Slide 9](https://tihulu.github.io/400-Project-METU/#presentation-equations) | Eq. 5 defines the particle energy. Eq. 12 measures the matrix in 11. Compare one fit of $K$ with 39 fits of $s_i K$ and the archived loop. [Bilingual source](source/simulation-map.in) |
@@ -72,6 +72,8 @@ python -m http.server 8000 --bind 127.0.0.1 --directory web
 
 The local Turkish page is `/tr.html`. For a preset, try `/tr.html?M=5&r=1&q=6#model`. Append `#step-2` to either page to open the Fourier experiment. The model explorer and the archive viewer use independent controls.
 
+In the [photon comparison](https://tihulu.github.io/400-Project-METU/?skyMass=star#sky-lab), changing the mass, band, foreground, fraction, redshift or source axis updates the page URL. On the hosted site these settings survive a reload and the language switch. The source CSV includes all tabulated frequencies. In the band CSV, an empty model entry with `support=0` marks the numerical cutoff. Empty circuit fields mark bands without overlap with the simulated modes.
+
 ## Verify or regenerate
 
 Use the repository's [Python 3.12 notebook environment](../notebooks/README.md). Only rebuilding the HTML and fonts requires Node.js and npm.
@@ -80,6 +82,8 @@ Use the repository's [Python 3.12 notebook environment](../notebooks/README.md).
 python web/vqe_example.py
 python web/source/verify.py
 ```
+
+For an optional browser check, install Python Playwright and its Chromium browser, then run `python web/source/check-sky.py`. The [test](source/check-sky.py) serves the built files on localhost and checks the spectra, language switch, mass presets and both CSV downloads on desktop and mobile layouts.
 
 The verifier recomputes five spectra with NumPy, compares the archived PNGs byte-for-byte, checks internal links and confirms that the seven displayed Python blocks match [the script](vqe_example.py). It also compares the numerical panels to six CSV tables in [further](../further/). Keep those tables and the original radial notebook in the checkout. The [paper comparison](source/paper.in) includes the four-sign calculation and the mass comparison. The [experiment templates](source/experiments.in), [JavaScript](source/experiments.js) and [styles](source/experiments.css) are bundled by `make.py`. To update the generated files after editing [the templates and code](source/), run
 
@@ -105,7 +109,7 @@ python web/source/verify.py
 
 Başlangıçta $M=5$, $r=1$. Hedefleri ayrı ayrı açıp kapatabilir, her $H=aK$ için $a\pi/16$ ile VQE sonucunu karşılaştırabilirsin. Arşiv grafiği yalnız $M=5$ için 0,1’den başlayan taramaya ait. Pembe eğri $m=1$ için $K/\psi^4$ uzaysal kinetik terimini gösteriyor.
 
-[Parçacık hesabında](https://tihulu.github.io/400-Project-METU/tr.html#particle-lab) kara deliğin kütlesini [EGRET karşılaştırmasına](https://tihulu.github.io/400-Project-METU/tr.html#sky-lab) aktar. Yıldız kütlesinde sıcaklığı, ilksel kara delik örneğinde on banttaki birincil foton şiddetini incele. İlk bandı eşleştirdikten sonra ikincisine bak. [43. slayt](https://tihulu.github.io/400-Project-METU/tr.html#presentation-particle) ve [45. slayt](https://tihulu.github.io/400-Project-METU/tr.html#presentation-sky) bu iki hesabı özetliyor.
+[Parçacık hesabında](https://tihulu.github.io/400-Project-METU/tr.html#particle-lab) kara deliğin kütlesini [EGRET karşılaştırmasına](https://tihulu.github.io/400-Project-METU/tr.html#sky-lab) aktar. [10 M☉ örneğinde](https://tihulu.github.io/400-Project-METU/tr.html?skyMass=star#sky-lab) 737 Hz civarındaki tepeyi bul. Kütleyi azalt ve tepenin gama ışınlarına doğru nasıl kaydığını izle. **Karşılaştır** ile 2 × 10¹² kg için 30–50 MeV bandını aç. İlk bandı eşleştirdikten sonra ikincisine bak. [43. slayt](https://tihulu.github.io/400-Project-METU/tr.html#presentation-particle) ve [45. slayt](https://tihulu.github.io/400-Project-METU/tr.html#presentation-sky) bu iki hesabı özetliyor.
 
 [VQE ölçümlerinde](https://tihulu.github.io/400-Project-METU/tr.html#measurements) grafiğe tıkla ya da sürgüyü kullan. Kayıtlı bir denemenin sayımlarını açabilir, yeni deneme çalıştırabilir, CSV indirebilir ve o denemenin bağlantısını paylaşabilirsin. Tarayıcıda çalışan Monte Carlo benzetimi devre olasılıklarından örnek alır. Kayıtlı Python sonuçları sabit kalır. %1 hata ve düzeltilmiş okuma aynı ham sayımları kullanır.
 

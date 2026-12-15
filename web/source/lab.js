@@ -21,12 +21,20 @@
   if ([4,5,6,7,8].includes(+params.get('q'))) q=+params.get('q');
   const scale = r => 0.5 * (1 + +mass.value / (2*r))**0.25;
   const energy = r => scale(r)*minima[q-4];
+  let skyQuery=params;
+  window.addEventListener('skysettings',ev=>{
+    skyQuery=new URLSearchParams(ev.detail);
+    shareState();
+  });
   function shareState() {
     const u = new URL(location.href);
     const hash=u.hash;
     for(const a of all('.lang a')) {
       const href = new URL(a.getAttribute('href'),location.href);
       href.search=new URLSearchParams({M:mass.value,r:radius.value,q});
+      for(const key of ['skyMass','skyBin','skyFit','skyZ','skyF','skyAxis']){
+        if(skyQuery.has(key))href.searchParams.set(key,skyQuery.get(key));
+      }
       href.hash=hash;
       a.href=href.toString();
     }

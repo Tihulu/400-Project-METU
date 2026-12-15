@@ -403,13 +403,19 @@ For the [test particle](further/radius_shots.csv) I repeated the corrected four-
 
 [Compare with EGRET](https://tihulu.github.io/400-Project-METU/#sky-lab) · [Executed notebook](notebooks/sky.ipynb) · [Data](further/egret.csv) · [Calculation](further/sky.py) · [Ten bins](further/sky.csv) · [Slides 45–46](https://tihulu.github.io/400-Project-METU/#presentation-sky)
 
-A ten-solar-mass black hole has a Hawking temperature of about **6.17 nanokelvin**. To get into the gamma-ray band I tried a hypothetical population of much smaller primordial black holes. At $M=2\times10^{12}$ kg, $k_BT_H=\hbar c^3/(8\pi GM)=5.29$ MeV. I [recomputed the transmission for photons](further/photon_barrier.py). The first mode is $\ell=1$ and there are two polarizations. $E'$ is the emitted energy and $Q_\gamma$ counts photons per second per MeV.
+[Start with a ten-solar-mass black hole](https://tihulu.github.io/400-Project-METU/?skyMass=star#sky-lab). At **6.17 nanokelvin**, the emitted photon number spectrum peaks near **737 Hz**. The corresponding wavelength is about **407 km**. The first EGRET band starts at 30 MeV, almost 19 orders of magnitude above that peak. Move the mass slider to the left and watch the orange dot approach the blue band.
+
+I [recomputed the transmission for photons](further/photon_barrier.py). The first mode is $\ell=1$ and there are two polarizations. $E'$ is the emitted energy and $Q_\gamma$ counts photons per second per MeV.
 
 $$
 w=\frac{GME'}{\hbar c^3},\quad
 Q_\gamma(E')=\frac{\sum_{\ell=1}^{15}(2\ell+1)\Gamma_\ell(w)}
 {\pi\hbar[\exp(8\pi w)-1]}.
 $$
+
+The maximum on my [transmission grid](further/photon_barrier.csv) occurs at $w\simeq0.228$, so $E'_{\rm peak}\simeq5.73\,k_BT_H$. Integrating $Q_\gamma$ over the tabulated range gives about **3 photons per second** escaping in all directions from this isolated black hole. A telescope would collect only a fraction of them. The [interactive calculation](web/source/sky.js) lets you download the spectrum in energy and frequency.
+
+**Compare** switches to a hypothetical population of much smaller black holes and selects 30–50 MeV. At $M=2\times10^{12}$ kg, $k_BT_H=\hbar c^3/(8\pi GM)=5.29$ MeV and the peak reaches **30.29 MeV** before cosmological redshift. I stop the population integral at $100\,k_BT_H$. A band starting beyond this cutoff gets a dash in the plot and an empty model field in the CSV.
 
 I put a fraction $f=10^{-7}$ of the dark matter in these holes. I [integrated the redshifted spectrum](https://arxiv.org/pdf/1906.10113#page=2) from $z=0$ to $5$ and used the EGRET energy bins. Intensities are in photons $\mathrm{cm}^{-2}\,\mathrm{s}^{-1}\,\mathrm{sr}^{-1}$ per bin.
 

@@ -79,6 +79,8 @@ for page in ["index.html", "tr.html"]:
             'presentation-particle','presentation-sky'} <= parser.ids
     assert {'sk-source-chart','sk-peak','sk-separation','sk-bin','sk-fit',
             'sk-star','sk-observed','sk-export'} <= parser.ids
+    assert {'sk-source-export','sk-compare','sk-ruler','sk-sweep','sk-rate',
+            'sk-frequency','sk-wavelength','sk-energy-mode','sk-frequency-mode'} <= parser.ids
     assert {'ms-curve','ms-hist','measurements','presentation-shots','ms-rerun'} <= parser.ids
     assert {'pt-equation','pt-shift','pt-local-terms','pt-h-terms','pt-scale',
             'pt-vqe','ms-budget','ms-origin'} <= parser.ids

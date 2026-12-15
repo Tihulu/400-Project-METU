@@ -405,13 +405,19 @@ Yalnızca son okumayı düzeltince ortanca **0,05164** oldu. Ölçüm sayısın�
 
 [EGRET ile karşılaştır](https://tihulu.github.io/400-Project-METU/tr.html#sky-lab) · [Çalıştırılmış defter](notebooks/sky.tr.ipynb) · [Gözlem tablosu](further/egret.csv) · [Hesap](further/sky.py) · [On bant](further/sky.csv) · [45–46. slaytlar](https://tihulu.github.io/400-Project-METU/tr.html#presentation-sky)
 
-On Güneş kütleli bir kara deliğin Hawking sıcaklığı yaklaşık **6,17 nanokelvin**. Gama ışınlarına bakmak için çok daha küçük, varsayımsal bir ilksel kara delik topluluğu seçtim. $M=2\times10^{12}$ kg için $k_BT_H=\hbar c^3/(8\pi GM)=5{,}29$ MeV. Bu kez [geçiş olasılıklarını foton için](further/photon_barrier.py) hesapladım. İlk mod $\ell=1$ ve iki kutuplanma var. $E'$ yayım anındaki enerji, $Q_\gamma$ saniye ve MeV başına foton sayısı.
+[Önce 10 Güneş kütleli bir kara deliğe bak](https://tihulu.github.io/400-Project-METU/tr.html?skyMass=star#sky-lab). Hawking sıcaklığı **6,17 nanokelvin**. Yayılan fotonların sayı spektrumu yaklaşık **737 Hz**’de tepe yapıyor. Buna karşılık gelen dalga boyu **407 km**. EGRET’in ilk bandı 30 MeV’de, tepe enerjisinin yaklaşık 19 mertebe üzerinde başlıyor. Kütle kaydırıcısını sola çektikçe turuncu noktanın mavi banda yaklaştığını görebilirsin.
+
+Bu kez [geçiş olasılıklarını foton için](further/photon_barrier.py) hesapladım. İlk mod $\ell=1$ ve iki kutuplanma var. $E'$ yayım anındaki enerji, $Q_\gamma$ saniye ve MeV başına foton sayısı.
 
 $$
 w=\frac{GME'}{\hbar c^3},\quad
 Q_\gamma(E')=\frac{\sum_{\ell=1}^{15}(2\ell+1)\Gamma_\ell(w)}
 {\pi\hbar[\exp(8\pi w)-1]}.
 $$
+
+[Geçiş olasılıklarını hesapladığım noktalarda](further/photon_barrier.csv) tepe $w\simeq0{,}228$ değerinde. Buradan $E'_{\rm tepe}\simeq5{,}73\,k_BT_H$ çıkıyor. $Q_\gamma$ fonksiyonunu tablodaki aralık boyunca integre ettiğimde, yalıtılmış bu kara delikten her yöne toplam **saniyede yaklaşık 3 foton** yayıldığını buluyorum. Bir teleskoba bunların ancak küçük bir kısmı ulaşabilir. [Etkileşimli hesapta](web/source/sky.js) spektrumu hem enerji hem frekans cinsinden indirebilirsin.
+
+**Karşılaştır** düğmesi çok daha küçük kara deliklerden oluşan varsayımsal bir topluluğa geçiyor ve 30–50 MeV bandını seçiyor. $M=2\times10^{12}$ kg için $k_BT_H=\hbar c^3/(8\pi GM)=5{,}29$ MeV. Kozmolojik kırmızıya kaymadan önce tepe **30,29 MeV**’de. Topluluk integralini $100\,k_BT_H$ değerinde kesiyorum. Bu sınırın ötesinde başlayan bantlar için grafiğe kısa çizgi koyuyor, CSV’de model değerini boş bırakıyorum.
 
 Karanlık maddenin $f=10^{-7}$ kadarını bu kara deliklere ayırdım. [Kırmızıya kaymayı hesaba katarak](https://arxiv.org/pdf/1906.10113#page=2) $z=0$ ile $5$ arasında, EGRET’in enerji aralıklarında integral aldım. Şiddetler bant başına foton $\mathrm{cm}^{-2}\,\mathrm{s}^{-1}\,\mathrm{sr}^{-1}$ cinsinden.
 

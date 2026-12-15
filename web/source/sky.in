@@ -1,7 +1,7 @@
 <section class="band" id="sky-lab"><div class="wrap">
 <div class="eyebrow">«Hawking photons · EGRET · 30 MeV to 10 GeV|Hawking fotonları · EGRET · 30 MeV – 10 GeV»</div>
 <h2>«Would the photons show up in the sky?|Bu fotonları gökyüzünde görebilir miyiz?»</h2>
-<p class="intro">«Try the mass of a collapsed star first. Then try a much smaller primordial black hole. For the second experiment I let a whole population emit photons and count how many arrive in each energy band. I compare that prediction with data from <a href="https://heasarc.gsfc.nasa.gov/docs/cgro/cgro/egret.html">EGRET</a>, the Energetic Gamma Ray Experiment Telescope aboard NASA’s Compton Gamma Ray Observatory.|Önce yıldız kütleli bir kara deliği, sonra çok daha küçük bir ilksel kara deliği dene. İkinci deneyde aynı kütledeki birçok kara deliğin yaydığı fotonlardan her enerji aralığında bize kaç tane ulaştığını hesaplıyorum. Bu tahmini NASA’nın Compton Gama Işını Gözlemevi’ndeki <a href="https://heasarc.gsfc.nasa.gov/docs/cgro/cgro/egret.html">EGRET</a> teleskobunun (Energetic Gamma Ray Experiment Telescope) verileriyle karşılaştırıyorum.»</p>
+<p class="intro">«Start at 10 M☉ and follow the peak as you lower the mass. How small would a black hole have to be for the peak to reach the first gamma-ray band? I use ten bands from <a href="https://heasarc.gsfc.nasa.gov/docs/cgro/cgro/egret.html">EGRET</a>, the gamma-ray telescope on NASA’s Compton Gamma Ray Observatory.|10 M☉ ile başla ve kütleyi azaltırken tepeyi izle. Tepeyi ilk gama ışını bandına getirmek için kara deliğin kütlesini ne kadar küçültmek gerekir? Burada NASA’nın Compton Gama Işını Gözlemevi’ndeki <a href="https://heasarc.gsfc.nasa.gov/docs/cgro/cgro/egret.html">EGRET</a> teleskobundan on enerji bandı kullanıyorum.»</p>
 <div id="sk-fallback"><p>«If the interactive spectrum does not load, see the|Etkileşimli spektrum açılmazsa şuradan devam et» <a href="ROOT_URLnotebooks/sky.SUFFIXipynb">«executed comparison|çalıştırılmış karşılaştırma»</a>.</p></div>
 <div class="sk-box" hidden>
 <div class="sk-top">
@@ -12,20 +12,50 @@
 <div class="sk-temps" aria-live="polite">
 <div>«Hawking temperature|Hawking sıcaklığı» <b id="sk-temp"></b></div>
 <div>«Thermal energy|Isıl enerji» kT <b id="sk-kt"></b></div>
-<div>«Lowest bin edge|İlk bandın alt sınırı» / kT <b id="sk-scale"></b></div>
+<div>30 MeV / kT <b id="sk-scale"></b></div>
 </div>
-<p id="sk-out" role="status" hidden></p>
+<div id="sk-source">
+<div class="sk-emission">
+<div class="sk-source-head"><strong id="sk-source-title">«One black hole|Tek kara delik»</strong>
+<div class="sk-units" role="group" aria-label="«Horizontal axis|Yatay eksen»"><button id="sk-frequency-mode">«Frequency|Frekans»</button><button id="sk-energy-mode">«Energy|Enerji»</button></div></div>
+<svg id="sk-source-chart" viewBox="0 0 280 146" role="img" aria-labelledby="sk-source-title" aria-describedby="sk-peak sk-source-note"></svg>
+<p id="sk-source-note">«Photon number spectrum divided by its peak. This axis follows the peak as the mass changes.|Foton sayı spektrumunu tepe değerine böldüm. Kütle değiştikçe bu eksen de tepeyle birlikte ölçeklenir.»</p>
+<button id="sk-source-export">«Download spectrum|Spektrumu indir» ↓ CSV</button>
+</div>
+<div class="sk-scales">
+<div class="sk-source-head"><strong id="sk-scale-title">«Where is the peak?|Spektrumun tepesi nerede?»</strong><span id="sk-peak"></span></div>
+<div class="sk-metrics">
+<div>«Frequency|Frekans»<b id="sk-frequency"></b></div>
+<div>«Wavelength|Dalga boyu»<b id="sk-wavelength"></b></div>
+<div>«Total emission¹|Toplam yayım¹»<b id="sk-rate"></b></div>
+</div>
+<svg id="sk-ruler" role="img" aria-labelledby="sk-scale-title" aria-describedby="sk-peak sk-out"></svg>
+<div class="sk-sweep">
+<label for="sk-sweep">«Mass · log scale|Kütle · logaritmik ölçek» <output for="sk-sweep" id="sk-sweep-label"></output></label>
+<input id="sk-sweep" type="range" min="12" max="31.2985" step="any">
+<div><span>10¹² kg</span><span>10 M☉</span></div>
+</div>
+</div>
+</div>
+<div class="sk-route">
+<p id="sk-out" role="status"></p>
+<button id="sk-compare">«Compare|Karşılaştır» · 2 × 10¹² kg · 30–50&nbsp;MeV ↓</button>
+</div>
+<details id="sk-math">
+<summary>«¹ How many photons does a single black hole emit?|¹ Tek bir kara delik kaç foton yayıyor?»</summary>
+<p>«I count primary photons escaping in all directions from an isolated, nonrotating black hole. I integrate the photon number spectrum over the tabulated range of w, including both polarizations. The result is a rate at the source. A detector would intercept only a fraction of these photons.|Dönmeyen, yalıtılmış bir kara delikten her yöne kaçan birincil fotonları sayıyorum. Foton sayı spektrumunu tablodaki w aralığında iki kutuplanmayı da hesaba katarak integre ediyorum. Bu hız kaynağın tamamına ait. Bir dedektöre bu fotonların ancak bir kısmı ulaşabilir.»</p>
+<div class="eq">[[tex:w=\frac{GME}{\hbar c^3},\qquad \dot N_\gamma=\frac{c^3}{\pi GM}\int_{10^{-4}}^{2}\frac{W(w)}{\exp(8\pi w)-1}\,dw]]</div>
+<p>«W sums the transmission probabilities through the curvature barrier, weighted by angular multiplicity. On my grid the number of photons per unit energy peaks at w ≈ 0.228. I use that peak to mark the energy scale before cosmological redshift.|W, eğrilik engelini geçme olasılıklarının açısal çoklukla ağırlıklandırılmış toplamı. Hesapladığım noktalarda birim enerji başına foton sayısı w ≈ 0,228’de en yüksek değerini alıyor. Ölçekte bu tepenin kozmolojik kırmızıya kaymadan önceki yerini gösteriyorum.»</p>
+<div class="eq">[[tex:E_{\rm peak}\simeq 5.73\,k_B T_H=h\nu_{\rm peak},\qquad \lambda_{\rm peak}=c/\nu_{\rm peak}]]</div>
+<p>«The first EGRET band begins at 30 MeV. Solving for the mass that places the peak at this edge gives|EGRET’in ilk bandı 30 MeV’de başlıyor. Tepe enerjisi bu sınıra eşit olacak şekilde kütleyi çözersem»</p>
+<div class="eq">[[tex:M_{30}\simeq\frac{0.228\,\hbar c^3}{G\,(30\,\mathrm{MeV})}\simeq 2.02\times10^{12}\,\mathrm{kg}.]]</div>
+<p>«I use populations with masses between 10¹² and 10¹⁴ kg. The comparison button uses a nearby round mass and selects the first band. The orange diamonds below include the redshift of the whole population. The calculation stops at an emitted energy of 100 kT. A dash means the band starts beyond that cutoff.|Topluluk modelini 10¹²–10¹⁴ kg ile sınırladım. Karşılaştırma düğmesi bu kütleye yakın yuvarlak bir değerle ilk bandı seçer. Aşağıdaki turuncu baklavalar topluluğun kırmızıya kaymasını da içeriyor. Hesabı yayım enerjisi 100 kT’ye ulaştığında durduruyorum. Kısa çizgi, bandın bu sınırın ötesinde başladığını gösterir.»</p>
+</details>
 <div id="sk-live">
 <div class="sk-layout">
 <div class="sk-settings">
-<div id="sk-source">
-<div id="sk-source-title">«Hawking photons · One black hole|Hawking fotonları · Tek kara delik»</div>
-<svg id="sk-source-chart" viewBox="0 0 280 146" role="img" aria-labelledby="sk-source-title" aria-describedby="sk-peak sk-source-note"></svg>
-<div id="sk-peak"></div>
-<p id="sk-source-note">«Photon number spectrum, scaled to its peak. The horizontal axis follows the mass.|Foton sayı spektrumunu tepe değerine böldüm. Yatay eksen kütleye göre değişir.»</p>
-</div>
 <div class="sk-population" data-sk-model>
-<label>«Mass|Kütle» <output id="sk-m-label" for="sk-m"></output><input type="range" min="12" max="14" step="any" id="sk-m" value="12.30103"></label>
+<label>«Mass per black hole|Kara delik başına kütle» <output id="sk-m-label" for="sk-m"></output><input type="range" min="12" max="14" step="any" id="sk-m" value="12.30103"></label>
 <label>«Dark matter fraction|Karanlık madde payı» <output id="sk-f-label" for="sk-f"></output><input type="range" min="-12" max="0" step="any" value="-7" id="sk-f"></label>
 <label>«Redshift cutoff|Kırmızıya kayma sınırı» <output id="sk-z-label" for="sk-z"></output><input type="range" min=".1" max="10" step=".1" value="5" id="sk-z"></label>
 </div>

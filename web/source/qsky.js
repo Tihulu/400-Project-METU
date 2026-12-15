@@ -24,7 +24,7 @@
   function spectrum() {
     const w=+$('w').value, W=transmission(w);
     const energy=w*hbar*299792458**3/(6.67430e-11*mass);
-    $('energy').textContent = mass>0 && Number.isFinite(energy) ? fmt(energy)+' MeV' : '—';
+    $('energy').textContent = mass>0 && Number.isFinite(energy) ? (energy<.001?fmt(energy*1e6)+' eV':fmt(energy)+' MeV') : '—';
     $('weight').textContent = fmt(W);
     $('rate').textContent = settings() ? fmt(W*measured/(pi*hbar)) : '—';
   }
@@ -66,7 +66,7 @@
         bar.style.width=(100*Math.log1p(value)/Math.log1p(shots))+'%';
         bars.append(bar);
       }
-      row.insertCell().textContent=fmt(p*shots,3);
+      row.insertCell().textContent=fmt(p*shots,6);
       row.insertCell().textContent=counts[n];
     });
     const tail=shots*(1-probs[0]);

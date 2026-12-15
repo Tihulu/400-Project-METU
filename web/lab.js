@@ -22,12 +22,20 @@ const study={"targets":[[0,1,0,0.09817477042468095,0.0992293822163524],[0,1,1,0.
   if ([4,5,6,7,8].includes(+params.get('q'))) q=+params.get('q');
   const scale = r => 0.5 * (1 + +mass.value / (2*r))**0.25;
   const energy = r => scale(r)*minima[q-4];
+  let skyQuery=params;
+  window.addEventListener('skysettings',ev=>{
+    skyQuery=new URLSearchParams(ev.detail);
+    shareState();
+  });
   function shareState() {
     const u = new URL(location.href);
     const hash=u.hash;
     for(const a of all('.lang a')) {
       const href = new URL(a.getAttribute('href'),location.href);
       href.search=new URLSearchParams({M:mass.value,r:radius.value,q});
+      for(const key of ['skyMass','skyBin','skyFit','skyZ','skyF','skyAxis']){
+        if(skyQuery.has(key))href.searchParams.set(key,skyQuery.get(key));
+      }
       href.hash=hash;
       a.href=href.toString();
     }
@@ -2122,12 +2130,34 @@ const study={"targets":[[0,1,0,0.09817477042468095,0.0992293822163524],[0,1,1,0.
   // This is the emitted shape Q(E)/max Q, never a flux at the telescope.
   const shape=grid.filter(([w])=>w<=.8).map(([w,W])=>[8*pi*w,W/Math.expm1(8*pi*w)]);
   const [peakX,peakY]=shape.reduce((a,b)=>a[1]>b[1]?a:b);
-  const energyText=mev=>mev<.001?format(mev*1e6,3)+' eV':format(mev,3)+' MeV';
+  const h=2*pi*hbar, thermalMass=hbar*c**3/(8*pi*G); // MeV s, MeV kg
+  const energyText=mev=>mev<.001?scientific(mev*1e6)+' eV':scientific(mev)+' MeV';
+  const power=n=>'10'+String(n).split('').map(a=>a==='-'?'⁻':'⁰¹²³⁴⁵⁶⁷⁸⁹'[a]).join('');
+  const scientific=x=>format(x).replace(/e(-?\d+)$/,(_,n)=>' × '+power(n));
+  const wavelength=metres=>{
+    const [scale,unit]=[[1e3,'km'],[1,'m'],[1e-3,'mm'],[1e-6,'µm'],[1e-9,'nm'],[1e-12,'pm'],[1e-15,'fm']]
+      .find(([s])=>metres>=s)||[1,'m'];
+    return format(metres/scale)+' '+unit;
+  };
+  // Q(E) dE = c³/(πGM) × W(w) dw / expm1(8πw). Integrate only the
+  // tabulated interval, once for all masses. Both polarizations are included.
+  let numberIntegral=0;
+  for(let i=1;i<grid.length;i++){
+    const left=grid[i-1][0], half=(grid[i][0]-left)/2;
+    for(const [x,g] of gl){
+      const w=left+(x+1)*half;
+      numberIntegral+=half*g*Math.exp(interp(logs,Math.log(w)))/Math.expm1(8*pi*w);
+    }
+  }
+  let axis='auto';
   function source(kt){
-    const end=shape[shape.length-1][0], unit=peakX*kt<.001?'eV':'MeV';
-    const max=end*kt*(unit==='eV'?1e6:1);
+    const peak=peakX*kt, nu=peak/h, frequency=axis==='frequency'||(axis==='auto'&&peak<.001);
+    const end=shape[shape.length-1][0], unit=frequency?'Hz':peak<.001?'eV':'MeV';
+    const max=end*kt*(frequency?1/h:unit==='eV'?1e6:1);
     const exponent=(max>=.1&&max<1e4)?0:Math.floor(Math.log10(max*peakX/end));
-    const factor=exponent?'10'+String(exponent).split('').map(a=>a==='-'?'⁻':'⁰¹²³⁴⁵⁶⁷⁸⁹'[a]).join('')+' ':'';
+    const factor=exponent?power(exponent)+' ':'';
+    $('frequency-mode').setAttribute('aria-pressed',String(frequency));
+    $('energy-mode').setAttribute('aria-pressed',String(!frequency));
     const X=x=>28+232*x/end, Y=y=>96-78*y/peakY;
     const path='M28 96'+shape.map(([x,y])=>'L'+X(x).toFixed(2)+' '+Y(y).toFixed(2)).join('');
     let svg='<path d="M28 18H260M28 57H260M28 96H260" stroke="#30424f"/>'+
@@ -2135,13 +2165,79 @@ const study={"targets":[[0,1,0,0.09817477042468095,0.0992293822163524],[0,1,1,0.
       '<path d="'+path+'V96Z" fill="#ffbf7e18"/><path d="'+path+'" stroke="#ffbf7e" fill="none" stroke-width="2"/>'+
       '<path d="M'+X(peakX)+' 18V96" stroke="#ffbf7e" stroke-dasharray="3 4"/>'+
       '<circle cx="'+X(peakX)+'" cy="18" r="3.5" fill="#ffbf7e"/>';
-    // Choose rounded tick labels without rounding the energy of the peak.
     const span=max/10**exponent, base=10**Math.floor(Math.log10(span/5));
     const step=base*[1,1.5,2,2.5,3,4,5,7.5,10].find(v=>v*base>=span/5);
     for(let i=0;i*step<=span;i++)svg+='<text x="'+X(end*i*step/span)+'" y="114" text-anchor="middle">'+format(i*step,4)+'</text>';
     $('source-chart').innerHTML=svg+'<text x="144" y="137" text-anchor="middle">'+
-      t('Emitted energy','Yayılan foton enerjisi')+' ('+factor+unit+')</text>';
-    txt('peak',t('Peak near ','Tepe ≈ ')+energyText(kt*peakX));
+      (frequency?t('Frequency','Frekans'):t('Emitted energy','Yayılan foton enerjisi'))+' ('+factor+unit+')</text>';
+    txt('peak',energyText(peak));
+    txt('frequency',format(nu)+' Hz');
+    txt('wavelength',wavelength(c/nu));
+    txt('rate',format(8*kt*numberIntegral/hbar)+t(' photons/s',' foton/s'));
+  }
+  // Common energy coordinate at z=0. Keep it fixed across the mass sweep.
+  // Only extend it if the user enters an extreme mass in the number field.
+  function ruler(){
+    if($('source').hidden)return;
+    const svg=$('ruler'), width=Math.max(210,Math.round(svg.getBoundingClientRect().width));
+    const peak=Math.log10(1e6*peakX*thermalMass/+$('mass').value);
+    const left=Math.min(-13,Math.floor(peak)-1), right=Math.max(11,Math.ceil(peak)+1);
+    const X=v=>14+(width-28)*(v-left)/(right-left);
+    const step=3*Math.max(1,Math.ceil(44*(right-left)/(width-28)/3));
+    const dot=X(peak), start=X(Math.log10(30e6)), stop=X(10), d=data[active];
+    const a=X(Math.log10(d.lo*1e6)), b=X(Math.log10(d.hi*1e6));
+    const gold='#ffbf7e', blue='#7bdbeb';
+    const textAt=(x,y,s,color='#b4c6d6',anchor='middle')=>'<text x="'+x+'" y="'+y+'" fill="'+color+'" text-anchor="'+anchor+'">'+s+'</text>';
+    let drawing='<path d="M14 39H'+(width-14)+'" stroke="#4b6374" stroke-width="2"/>';
+    for(let i=left;i<=right;i++){
+      const x=X(i), major=i%step===0;
+      drawing+='<path d="M'+x+' 45v'+(major?7:3)+'" stroke="#688196"/>';
+      if(major&&x>=18&&x<=width-18)drawing+=textAt(x,67,power(i));
+    }
+    const labelX=Math.max(24,Math.min(width-24,dot));
+    drawing+='<rect x="'+start+'" y="33" width="'+(stop-start)+'" height="12" rx="3" fill="#357684"/>'+
+      '<rect x="'+a+'" y="33" width="'+(b-a)+'" height="12" fill="'+blue+'"/>'+
+      '<path d="M'+dot+' 22V39" stroke="'+gold+'" stroke-width="2"/>'+
+      '<circle cx="'+dot+'" cy="39" r="5.5" fill="'+gold+'" stroke="#0a141c" stroke-width="1.5"/>'+
+      textAt(labelX,15,t('Peak','Tepe'),gold)+
+      textAt(0,91,t('Energy · eV (log)','Enerji · eV (log)'),'#b4c6d6','start')+
+      textAt(width,91,width>310?'▰ EGRET · 30 MeV – 10 GeV':'▰ EGRET',blue,'end');
+    svg.setAttribute('viewBox','0 0 '+width+' 100');
+    svg.innerHTML=drawing;
+  }
+  function explain(m,kt,d){
+    const ratio=d.lo/(peakX*kt);
+    const position=ratio>=1e6 ?
+      t('The peak is about '+format(Math.log10(ratio),3)+' orders of magnitude below the start of the '+label(d)+' band.',
+        'Tepe, '+label(d)+' bandının alt sınırından yaklaşık '+format(Math.log10(ratio),3)+' mertebe aşağıda.') :
+      ratio>1 ?
+      t('The lower edge of '+label(d)+' is '+format(ratio)+' times the peak energy.',
+        label(d)+' bandının alt sınırı, tepe enerjisinin '+format(ratio)+' katı.') :
+      peakX*kt<=d.hi ? t('The peak falls in the '+label(d)+' band.', 'Tepe '+label(d)+' bandında.') :
+      t('The peak is above the '+label(d)+' band.', 'Tepe '+label(d)+' bandının üzerinde.');
+    const note=!live&&30/kt>100 ?
+      t('EGRET cannot see this peak. Lower the mass to move it to the right, or try a population of much smaller black holes.',
+        'Bu tepe EGRET’in ölçüm aralığının dışında. Kütleyi azaltarak tepeyi sağa kaydırabilir ya da çok daha küçük kara deliklerden oluşan bir topluluğu deneyebilirsin.') :
+      !live ? t('The blue lines below show the sky background. I model populations only for 10¹²–10¹⁴ kg.',
+      'Aşağıdaki mavi çizgiler gökyüzü arka planını gösteriyor. Topluluk hesabını 10¹²–10¹⁴ kg aralığıyla sınırladım.') :
+      d.lo/kt>=100 ? t('This band starts beyond the 100 kT cutoff. A dash means the integral was skipped.',
+        'Bant 100 kT sınırının ötesinde başlıyor. Çizgi, bu bantta integralin hesaplanmadığını gösterir.') :
+      t('For the population below, redshift moves photons to lower energies.',
+        'Aşağıdaki topluluk hesabında kırmızıya kayma, fotonları daha düşük enerjilere taşır.');
+    txt('out',position+' '+note);
+    const logMass=Math.log10(m);
+    if(document.activeElement!==$('sweep')||logMass<+$('sweep').min||logMass>+$('sweep').max+1e-10){
+      $('sweep').min=Math.min(12,Math.floor(logMass));
+      $('sweep').max=m>star*(1+1e-10)?Math.ceil(logMass):Math.log10(star);
+    }
+    $('sweep').value=logMass;
+    const solar=Math.abs(m/star-1)<1e-10;
+    const readout=solar?'10 M☉':scientific(m)+' kg';
+    txt('sweep-label',readout);
+    $('sweep').setAttribute('aria-valuetext',readout);
+    $('sweep').nextElementSibling.firstElementChild.textContent=power(+$('sweep').min)+' kg';
+    $('sweep').nextElementSibling.lastElementChild.textContent=+$('sweep').max>Math.log10(star)?power(+$('sweep').max)+' kg':'10 M☉';
+    ruler();
   }
   let cacheKey='',cache=[],rows=[],active=0,match=0,live=false;
   data.forEach((d,i)=>$('bin').add(new Option(label(d),i)));
@@ -2183,7 +2279,7 @@ const study={"targets":[[0,1,0,0.09817477042468095,0.0992293822163524],[0,1,1,0.
     const valid=$('mass').validity.valid&&m>0;
     live=valid&&m>=1e12&&m<=1e14;
     window.dispatchEvent(new CustomEvent('skymass',{detail:{kg:valid?m:null}}));
-    const kt=hbar*c**3/(8*pi*G*m);
+    const kt=thermalMass/m;
     txt('temp',valid?format(kt/k)+' K':'—');
     txt('kt',valid?format(kt)+' MeV':'—');
     txt('scale',valid?format(30/kt):'—');
@@ -2192,7 +2288,7 @@ const study={"targets":[[0,1,0,0.09817477042468095,0.0992293822163524],[0,1,1,0.
     $('source').hidden=!valid;
     if(valid)source(kt);
     $('gap').hidden=live||!valid;
-    $('out').hidden=live;
+
     for(const [key,value] of [['star',star],['hot',1e12],['default',2e12]])
       $(key).setAttribute('aria-pressed',String(Math.abs(m/value-1)<1e-10));
     // Both foreground fits are observations. Their values do not depend on
@@ -2203,17 +2299,13 @@ const study={"targets":[[0,1,0,0.09817477042468095,0.0992293822163524],[0,1,1,0.
     });
     active=+$('bin').value;
     const d=rows[active];
+    if(valid)explain(m,kt,d);
     txt('energy',label(d));txt('observed',format(d.obs)+' ± '+format(d.err,2));
     if(!live){
       match=0;
       $('equal').disabled=true;
       for(const id of ['ratio','pred','match','hard','vqe','bose','aer','bias','hint','overlap'])txt(id,'');
-      const cold=valid&&30/kt>100;
-      txt('out',valid?((cold?t('The Hawking spectrum peaks far below the first EGRET band at 30 MeV. ',
-        'Hawking spektrumunun tepesi, EGRET’in ilk bandının başladığı 30 MeV’in çok altında. '):'')+
-        t('The blue bands show the EGRET background. To compare it with a population of black holes, choose a mass from 10¹² to 10¹⁴ kg.',
-          'Mavi çizgiler EGRET arka planını gösteriyor. Kara delik topluluğunun katkısını da görmek için 10¹² ile 10¹⁴ kg arasında bir kütle seç.')):
-        t('Enter a mass from 1 to 10⁵⁰ kg to see the Hawking spectrum. The EGRET data remain available.',
+      if(!valid)txt('out',t('Enter a mass from 1 to 10⁵⁰ kg to see the Hawking spectrum. The EGRET data remain available.',
           'Hawking spektrumu için 1 ile 10⁵⁰ kg arasında bir kütle gir. EGRET verilerini incelemeye devam edebilirsin.'));
       txt('separation',valid?format(d.lo/(peakX*kt),3):'');
       plot();
@@ -2232,7 +2324,7 @@ const study={"targets":[[0,1,0,0.09817477042468095,0.0992293822163524],[0,1,1,0.
     match=d.match;
     txt('match',match?t('Equal at f = ','Eşitlik için f = ')+format(match):t('Above 100 kT','100 kT üzerinde'));
     $('equal').disabled=!(match>=1e-12&&match<=1);
-    txt('hint',!d.support?t('This band starts beyond the numerical cutoff. No ratio is reported. Try a lighter black hole.','Bant sayısal kesimin ötesinde başlıyor. Oran vermiyorum. Daha küçük bir kütle dene.'):
+    txt('hint',!d.support?t('No ratio is available beyond 100 kT. Select 30–50 MeV at 2 × 10¹² kg to compare both curves.','100 kT sınırının ötesinde oran hesaplamıyorum. İki sonucu karşılaştırmak için 2 × 10¹² kg ve 30–50 MeV seç.'):
       match>1?t('Even assigning all the dark matter to this population would fall short in this band.','Karanlık maddenin tamamını bu topluluğa ayırsam bile bu bandın şiddetine ulaşamam.'):
       t('Matching sets f so that the model alone fills the selected band. Compare the other bands before interpreting the result.','Eşleştirme, seçilen banttaki şiddetin tamamını model üretecek şekilde f değerini ayarlar. Sonucu yorumlamadan önce diğer bantlara bak.'));
     const hardness=rows[1].support?rows[1].model/rows[0].model:NaN;
@@ -2247,38 +2339,103 @@ const study={"targets":[[0,1,0,0.09817477042468095,0.0992293822163524],[0,1,1,0.
     if(d.shared)txt('bias',t('Sampled / Bose = ','Örnekleme / Bose = ')+format(d.sampled/d.shared)+t(' within this window.',' (ortak aralık).'));
     plot();
   }
+  // Keep the experiment in the link, including the selected band. Changing
+  // a range input redraws immediately and commits the URL on change.
+  function saveState(){
+    if(!$('mass').validity.valid||!+$('mass').value)return;
+    const url=new URL(location.href), m=+$('mass').value;
+    const fields={skyMass:Math.abs(m/star-1)<1e-10?'star':m===1e12?'hot':String(m),
+      skyBin:$('bin').value, skyFit:$('fit').value, skyZ:$('z').value, skyF:$('f').value, skyAxis:axis};
+    const defaults={skyMass:'2000000000000',skyBin:'0',skyFit:'region',skyZ:'5',skyF:'-7',skyAxis:'auto'};
+    for(const [key,value] of Object.entries(fields)){
+      if(value===defaults[key])url.searchParams.delete(key);
+      else url.searchParams.set(key,value);
+    }
+    if(!url.hash&&box.contains(document.activeElement))url.hash='sky-lab';
+    if(location.protocol!=='file:'&&url.href!==location.href)history.replaceState(history.state,'',url);
+    window.dispatchEvent(new CustomEvent('skysettings',{detail:url.search}));
+  }
   $('chart').onclick=ev=>{
     const col=ev.target.closest('[data-i]');
-    if(col){$('bin').value=col.dataset.i;update();}
+    if(col){$('bin').value=col.dataset.i;update();saveState();}
   };
-  function setMass(m){$('mass').value=m>1e14?m.toExponential(10):String(m);update();}
+  function setMass(m,save=true){
+    $('mass').value=m>1e14?m.toExponential(10):String(m);
+    update();
+    if(save)saveState();
+  }
   $('star').onclick=()=>setMass(star);
   $('hot').onclick=()=>setMass(1e12);
   $('default').onclick=()=>setMass(2e12);
-  $('mass').oninput=update;
-  $('m').oninput=()=>setMass(Number((10**(+$('m').value)).toPrecision(9)));
-  for(const name of ['z','f','fit','bin'])$(name).oninput=update;
-  $('reset').onclick=()=>{
-    $('fit').value='region';$('f').value=-7;$('bin').value=0;$('z').value=5;setMass(2e12);
+  $('compare').onclick=()=>{
+    $('bin').value=0;
+    setMass(2e12);
+    $('live').scrollIntoView({block:'start'});
   };
-  $('equal').onclick=()=>{if(match>=1e-12&&match<=1){$('f').value=Math.log10(match);update();}};
-  $('export').onclick=()=>{
-    if(!rows.length)return;
-    const out=[(live?'mass_kg,fraction,zmax,':'')+'fit,'+Object.keys(rows[0]).join(',')];
-    const prefix=live?[+$('mass').value,10**(+$('f').value),+$('z').value]:[];
-    for(const d of rows)out.push([...prefix,$('fit').value,...Object.values(d)].join(','));
+  $('sweep').oninput=()=>{
+    const logMass=+$('sweep').value;
+    const m=Math.abs(logMass-Math.log10(star))<1e-10?star:Number((10**logMass).toPrecision(10));
+    setMass(m,false);
+  };
+  $('m').oninput=()=>setMass(Number((10**(+$('m').value)).toPrecision(9)),false);
+  $('mass').oninput=()=>{update();saveState();};
+  for(const name of ['z','f','fit','bin'])$(name).oninput=update;
+  for(const name of ['mass','m','sweep','z','f','fit','bin'])$(name).onchange=saveState;
+  for(const mode of ['frequency','energy'])$(mode+'-mode').onclick=()=>{
+    axis=mode;
+    source(thermalMass/+$('mass').value);
+    saveState();
+  };
+  $('reset').onclick=()=>{
+    axis='auto';$('fit').value='region';$('f').value=-7;$('bin').value=0;$('z').value=5;setMass(2e12);
+  };
+  $('equal').onclick=()=>{if(match>=1e-12&&match<=1){$('f').value=Math.log10(match);update();saveState();}};
+  function csv(filename,out){
     const a=document.createElement('a');
     a.href=URL.createObjectURL(new Blob([out.join('\n')+'\n'],{type:'text/csv;charset=utf-8'}));
-    a.download=live?'photon-bands.csv':'egret-bands.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+    a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  }
+  $('source-export').onclick=()=>{
+    const m=+$('mass').value;
+    if(!$('mass').validity.valid||!m)return;
+    const out=['mass_kg,w,E_MeV,frequency_Hz,wavelength_m,Q_per_s_MeV,Q_relative'];
+    for(const [w,W] of grid){
+      const energy=8*pi*w*thermalMass/m, y=W/Math.expm1(8*pi*w);
+      out.push([m,w,energy,energy/h,c*h/energy,y/(pi*hbar),y/peakY].join(','));
+    }
+    csv('hawking-source.csv',out);
+  };
+  $('export').onclick=()=>{
+    if(!rows.length)return;
+    const keys=Object.keys(rows[0]);
+    const out=[(live?'mass_kg,fraction,zmax,':'')+'fit,'+keys.join(',')];
+    const prefix=live?[+$('mass').value,10**(+$('f').value),+$('z').value]:[];
+    for(const d of rows){
+      const fields=keys.map(key=>{
+        if(!d.support&&['model','ratio','match'].includes(key))return '';
+        if(!d.shared&&['shared','vqe','sampled'].includes(key))return '';
+        return d[key];
+      });
+      out.push([...prefix,$('fit').value,...fields].join(','));
+    }
+    csv(live?'photon-bands.csv':'egret-bands.csv',out);
   };
   window.addEventListener('particlemass',ev=>{if(ev.detail?.kg>0)setMass(ev.detail.kg);});
-  window.addEventListener('resize',plot);
+  window.addEventListener('resize',()=>{plot();ruler();});
   const box=document.querySelector('#sky-lab .sk-box');
   box.hidden=false;
   try {
-    const preset=new URLSearchParams(location.search).get('skyMass');
-    if(preset==='star')setMass(star);
-    else if(preset==='hot')setMass(1e12);
+    const params=new URLSearchParams(location.search);
+    const preset=params.get('skyMass'), mode=params.get('skyAxis');
+    if(['frequency','energy'].includes(mode))axis=mode;
+    for(const [param,name] of [['skyBin','bin'],['skyFit','fit'],['skyF','f'],['skyZ','z']]){
+      const raw=params.get(param), el=$(name);
+      if(!raw)continue;
+      if(el.options?Array.from(el.options).some(o=>o.value===raw):+raw>=+el.min&&+raw<=+el.max)el.value=raw;
+    }
+    if(preset==='star')setMass(star,false);
+    else if(preset==='hot')setMass(1e12,false);
+    else if(+preset>=1&&+preset<=1e50)setMass(+preset,false);
     else update();
     $('fallback').hidden=true;
   } catch(error) {
@@ -2313,7 +2470,7 @@ const study={"targets":[[0,1,0,0.09817477042468095,0.0992293822163524],[0,1,1,0.
   function spectrum() {
     const w=+$('w').value, W=transmission(w);
     const energy=w*hbar*299792458**3/(6.67430e-11*mass);
-    $('energy').textContent = mass>0 && Number.isFinite(energy) ? fmt(energy)+' MeV' : '—';
+    $('energy').textContent = mass>0 && Number.isFinite(energy) ? (energy<.001?fmt(energy*1e6)+' eV':fmt(energy)+' MeV') : '—';
     $('weight').textContent = fmt(W);
     $('rate').textContent = settings() ? fmt(W*measured/(pi*hbar)) : '—';
   }
@@ -2355,7 +2512,7 @@ const study={"targets":[[0,1,0,0.09817477042468095,0.0992293822163524],[0,1,1,0.
         bar.style.width=(100*Math.log1p(value)/Math.log1p(shots))+'%';
         bars.append(bar);
       }
-      row.insertCell().textContent=fmt(p*shots,3);
+      row.insertCell().textContent=fmt(p*shots,6);
       row.insertCell().textContent=counts[n];
     });
     const tail=shots*(1-probs[0]);
