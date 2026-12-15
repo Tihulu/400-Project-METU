@@ -63,9 +63,11 @@ for page in ["index.html", "tr.html"]:
     parser.close()
     assert {"check", "nomass", "backscan", "equations", "eq-five", "eq-twelve", "eq-scale"} <= parser.ids
     assert {"normalization", "norm-r", "norm-vqe", "presentation-normalization"} <= parser.ids
-    assert parser.slides == 38 and parser.radii == [0.2, 1.0, 5.0]
+    assert parser.slides == 40 and parser.radii == [0.2, 1.0, 5.0]
     assert {'sampling','thermal-vqe','pairfreq','sqtable','pairrun'} <= parser.ids
     assert {'hawking-lab','presentation-hawking','hl-ray','hl-fit','hl-pair','hl-wave'} <= parser.ids
+    assert {'ms-curve','ms-hist','measurements','presentation-shots','ms-rerun'} <= parser.ids
+
     assert {'simulation-map','presentation-equations','eq-matched','eq-gates',
             'energy-five','energy-twelve','energy-half','energy-loop','checkwhy'} <= parser.ids
     assert html.count('class="slide-role"') == parser.slides - 1
@@ -246,6 +248,44 @@ for d, thermal in zip(study['flux'], study['thermal'], strict=True):
 assert_allclose(np.trapezoid([d['power'] for d in study['flux']],
                              x=[d['w'] for d in study['flux']]), 7.396671576e-5, rtol=1e-9, atol=0)
 print('Hawking lab verified across six tables, including the 30-frequency band power.')
+
+# Recompute the bands and every displayed sample from raw outcomes.
+field=study['fieldShots']
+raw=study['fieldCounts']
+particles=study['particleShots']
+assert (len(field),len(raw),len(particles))==(180,4320,117)
+for key, stem in (('fieldShots','field_shots'),('particleShots','radius_shots')):
+    for row, d in zip(read_table(stem), study[key], strict=True):
+        assert {k:float(v) for k,v in row.items()} == {k:v for k,v in d.items() if k!='offset'}
+for row, counts in zip(read_table('field_counts'),raw,strict=True):
+    assert [int(row[f'c{i}']) for i in range(8)]==counts
+for idx, d in enumerate(field):
+    start=d['offset']
+    assert start == idx*24
+    block=np.asarray(raw[start:start+24])
+    assert (block.sum(axis=1)==d['shots']).all() and (block>=0).all()
+    n=block@np.arange(8)/d['shots']
+    assert n[0]==d['first'] and np.sum(n==0)==d['zeros']
+    p=d['error']
+    for pre, estimator in (('',n),('corr_', (n-7*p)/(1-2*p))):
+        assert_allclose([d[pre+k] for k in ('mean','p10','median','p90')],
+                        [estimator.mean(),*np.percentile(estimator,[10,50,90])],atol=2e-15)
+    flux=study['flux'][round(50*d['w'])-1]
+    assert_allclose([d['q'],d['power_scale']*d['target']], [flux['ratio'],flux['power']],atol=1e-14)
+for d in particles:
+    counts=np.array([d['c'+str(i)] for i in range(16)])
+    assert counts.sum()==d['shots'] and d['repeats']==32
+    scores=np.array([24,16,10,10,10,2,4,4,18,10,4,4,12,4,6,6])
+    ref=np.pi/32*(1+2.5/d['r'])**.25
+    assert_allclose([d['exact'],d['first']], [ref,(ref/2)*(counts@scores)/d['shots']],rtol=3e-14)
+    assert d['exact']-1e-14 <= d['p10'] <= d['median'] <= d['p90']
+for page in ('index.html','tr.html'):
+    text=(web/page).read_text().split('id="presentation-shots"')[1].split('</article>')[0]
+    example=next(d for d in field if d['w']==.12 and d['error']==.01 and d['shots']==1024)
+    for k in ('median','corr_median','target'):
+        value=format(example[k],'.5f')
+        assert (value.replace('.',',') if page=='tr.html' else value) in text
+print('4,320 Aer readouts and 117 radius summaries match the two measurement panels.')
 
 # The portable report embeds the same notebook, program and results as the website.
 portable = (web / 'PHYS400-Rapor.html').read_text(encoding='utf-8')

@@ -3,7 +3,7 @@
 *Schwarzschild geometrisinden esinlenen bir modelde deneme parçacığının temel durum enerjisinin varyasyonel kuantum yöntemiyle kestirimi*
 
 **Proje sitesi · [https://tihulu.github.io/400-Project-METU/tr.html](https://tihulu.github.io/400-Project-METU/tr.html)**  
-[English](README.md) · [38 slaytlık sunum](https://tihulu.github.io/400-Project-METU/tr.html#presentation) · [Denklemler](https://tihulu.github.io/400-Project-METU/tr.html#equations) · [Hangi benzetim?](#simulation-map) · [39 yarıçapta düzeltme](https://tihulu.github.io/400-Project-METU/tr.html#normalization) · [2022 sonuçları](https://tihulu.github.io/400-Project-METU/tr.html#runs) · [Hawking deneyleri](https://tihulu.github.io/400-Project-METU/tr.html#hawking-lab) · [Kurulum](#sonuçları-yeniden-üret) · [Arşiv](#2022-arşivi)
+[English](README.md) · [40 slaytlık sunum](https://tihulu.github.io/400-Project-METU/tr.html#presentation) · [Denklemler](https://tihulu.github.io/400-Project-METU/tr.html#equations) · [Hangi benzetim?](#simulation-map) · [39 yarıçapta düzeltme](https://tihulu.github.io/400-Project-METU/tr.html#normalization) · [2022 sonuçları](https://tihulu.github.io/400-Project-METU/tr.html#runs) · [VQE ölçümleri](https://tihulu.github.io/400-Project-METU/tr.html#measurements) · [Hawking deneyleri](https://tihulu.github.io/400-Project-METU/tr.html#hawking-lab) · [Kurulum](#sonuçları-yeniden-üret) · [Arşiv](#2022-arşivi)
 
 **Çağıl Benibol** · Orta Doğu Teknik Üniversitesi, Fizik Bölümü · PHYS 400 · 2022  
 Proje danışmanı · Dr. Osman Barış Malcıoğlu
@@ -281,6 +281,27 @@ En zor kısım seyrek çıkan frekansları saymak oldu. $w=0{,}60$ için 8.192 �
 
 [Deneyleri değiştir](https://tihulu.github.io/400-Project-METU/tr.html#hawking-lab) · [33–38. slaytlar](https://tihulu.github.io/400-Project-METU/tr.html#presentation-hawking) · [Türetimler ve veriler](further/README.tr.md#hawking-studies)
 
+### Devreleri tek tek ölçünce ne değişti?
+
+[Yeni bir deneme çalıştır](https://tihulu.github.io/400-Project-METU/tr.html#measurements) · [Çalıştırılmış defter](notebooks/measurements.tr.ipynb) · [Ham sayımlar](further/field_counts.csv) · [39. ve 40. slaytlar](https://tihulu.github.io/400-Project-METU/tr.html#presentation-shots)
+
+Her frekansta Fourier deneyinden gelen $q$ oranını sabit tuttum. Altı kübitli devreyi Qiskit Aer ile yalnızca ölçüm sonuçlarını kullanarak eğittim. Dokuz devreyi eğitim için kullandım. Onuncu devrede doluluğu bağımsız olarak ölçtüm. 30 frekans, üç ölçüm bütçesi ve iki okuma koşulunun her birinde 24 kez baştan başladım.
+
+$M\omega=0{,}12$ ve devre başına 1.024 ölçüm için hedef **0,05152** kuantaydı. Ortancayı **0,05176** buldum. Her biti bilerek %1 olasılıkla ters okuttuğumda bu sayı **0,12061** oldu. Doluluğu kodlayan üç bitin ağırlıkları 1, 2 ve 4. Bu okuma hatasıyla vakumda bile ortalama $7p=0{,}07$ kuanta sayıyorum.
+
+$$
+\widehat n_{\rm ham}=\frac{1}{N}\sum_{n=0}^7 n C_n,\qquad
+\widehat n_{\text{düz}}=\frac{\widehat n_{\rm ham}-7p}{1-2p}.
+$$
+
+Yalnızca son okumayı düzeltince ortanca **0,05164** oldu. Ölçüm sayısını artırınca sonuçların dağılımı daralıyor. Eğitim sırasında oluşan sistematik hata kalabiliyor. Buradaki %1 hata olasılığını benzetim için ben seçtim.
+
+![Frekansa ve ölçüm sayısına göre doluluk, okuma hatasının etkisi ve tekrarlanan deneylerin 10. ile 90. yüzdelikleri](further/measurements.tr.png)
+
+**Tek bir frekanstaki uyum tüm spektruma taşınmadı.** Okuma hatası eklemeden, ayar başına 4.096 ölçümle her frekanstaki 24 sonucun ortalamasını aldım. 30 noktadaki integrali hesaplayınca $M^2P=1{,}13604\times10^{-4}$ buldum. Bu değer sekiz düzeyli ideal devrenin sonucundan %53,6 yüksek. Yüksek frekansta doluluk çok küçükken eğitimdeki açı hataları sayımlara belirgin katkı yapıyor. [Güç spektrumunu incele](https://tihulu.github.io/400-Project-METU/tr.html?msObs=power&msN=4096#measurements).
+
+[Deneme parçacığı](further/radius_shots.csv) için düzeltilmiş dört kübitlik operatöre döndüm. Çarpım durumunu X bazında ölçtüm. Her yarıçapta 32 deneme yaptım. Ayar başına ölçüm sayısı 256’dan 4.096’ya çıkınca 39 yarıçaptaki ortalama bağıl enerji hatası **%6,78’den %0,46’ya** düştü. [Ölçüm notlarında](further/README.tr.md#measurements) tek bir histogramdan enerjiyi nasıl bulduğumu gösterdim.
+
 ### Aynı radyal ızgarada daha iyi bir sonuç alabilir miyim?
 
 16 noktalı kabukta on ideal devre beklenti değeriyle **dört modlu** bir matris kurdum. Temel durum enerjisinin ızgaradaki kesin değerden farkı $1{,}08\times10^{-9}$. Bu, iki modlu VQE hatasının yaklaşık ellide biri. Izgarayı sıklaştırınca sonuç hâlâ yaklaşık $2\times10^{-5}$ değişiyor. Bir de **örneklemeye dayalı kuantum köşegenleştirmeyi** denedim. 64 ölçümlük her denemede en az bir konum eksik kaldı. Klasik olarak en fazla iki konum ekleyince 64 denemenin 35’inde tüm baza ulaştım. Bu denemelerde matrisin tamamını klasik bilgisayarda çözüyorum. [Ölçüm sayısını değiştir](https://tihulu.github.io/400-Project-METU/tr.html#sampling) · [Yöntem ve kod](further/modern.tr.md) · [Çalıştırılmış defter](notebooks/modes.tr.ipynb)
@@ -315,7 +336,7 @@ python further/horizon_qft.py --out results/horizon_qft.csv --readout results/ho
 python web/source/verify.py
 ```
 
-Çıktıyı [39 yarıçap için referans değerlerle](reproduction/reference/radius.csv) ve [iki gürültüsüz denemeyle](reproduction/reference/comparison-tr.svg) karşılaştırabilirsin. [16 tabloyu üretmek](further/README.tr.md#beş-hesabı-yeniden-çalıştırma) ve [siteyi derlemek](web/README.md) için komutları ilgili klasörlere koydum. [IBM Quantum örneğinde](notebooks/README.tr.md#ibm) `SEND_TO_QPU = False` bıraktım. Gerçek işlemciye iş göndermeden önce kotanı ve ücretleri kontrol et.
+Çıktıyı [39 yarıçap için referans değerlerle](reproduction/reference/radius.csv) ve [iki gürültüsüz denemeyle](reproduction/reference/comparison-tr.svg) karşılaştırabilirsin. [19 tabloyu üretmek](further/README.tr.md#beş-hesabı-yeniden-çalıştırma) ve [siteyi derlemek](web/README.md) için komutları ilgili klasörlere koydum. [IBM Quantum örneğinde](notebooks/README.tr.md#ibm) `SEND_TO_QPU = False` bıraktım. Gerçek işlemciye iş göndermeden önce kotanı ve ücretleri kontrol et.
 
 <a name="projede-yolunu-bul"></a>
 

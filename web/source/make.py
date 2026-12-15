@@ -34,6 +34,7 @@ bits+='''<output id="bitenergy"></output></div><p class="caption" id="bitnote"><
 lessons=lessons.replace('BITLAB',bits)+'''<div class="flex spread guidepager"><button id="back" class="btn">«Back|Geri»</button><small id="pos"></small><button id="forward" class="btn primary">«Next step|Sonraki adım»</button></div>'''
 resources=''
 for i,(file,title,description) in enumerate([
+('measurements','«From bit strings to measurements|Bit dizilerinden ölçümlere»','«Fit a six-qubit circuit in Aer and a four-qubit particle state in Qiskit. Inspect the raw histograms and separate readout bias from sampling noise.|Aer ile altı kübitlik bir devreyi, Qiskit ile dört kübitlik parçacık durumunu eğit. Ham histogramları incele. Okuma hatasının etkisini örnekleme gürültüsünden ayır.»'),
 ('horizon-qft','«From a ray to a temperature|Işından sıcaklığa»','«Estimate the frequency ratio with an inverse QFT. Feed it to a second circuit to calculate the outgoing flux.|Ters QFT ile frekans bileşenlerinin oranını kestir. Bu oranı ikinci devreye verip dışarı giden akıyı hesapla.»'),
 ('thermal-optimizers','«Which angles need training?|Hangi açıları öğrenmek gerekiyor?»','«Compare 2,560 fits with direct state preparation. Try to resolve the rare counts at high frequency.|2.560 optimizasyonu doğrudan durum hazırlamayla karşılaştır. Yüksek frekanstaki seyrek sayımları incele.»'),
 ('squeezing','«How to create pairs|Çiftleri nasıl üretirim?»','«Evolve the vacuum with a finite squeezing generator. Test coherence with three measurement bases.|Vakumu sonlu bir sıkıştırma üreteciyle evrilt. Üç ölçüm bazında kuantum tutarlılığını sına.»'),
@@ -203,6 +204,15 @@ r'[[tex:U=e^{r(a^\dagger b^\dagger-ab)},\quad \tanh r=e^{-4\pi w}]][[tex:\langle
 '«I checked a six-qubit split step in Qiskit and ran the full propagation with the classical FFT. At w = 0.12 and ℓ = 0, 48.1135% crosses the barrier. A stationary calculation weighted by the same packet predicts 48.1138%.|Altı kübitli bir adımı Qiskit ile sınayıp tüm yayılımı klasik FFT ile hesapladım. w = 0,12 ve ℓ = 0 için paketin %48,1135’i engeli geçti. Aynı paketin ağırlıklarıyla alınan durağan ortalama %48,1138 verdi.»',
 r'[[tex:y=R/M,\quad x=y+2\ln(y/2-1)]][[tex:U_\ell=(1-2/y)\left[\ell(\ell+1)/y^2+2/y^3\right\rbrack]][[tex:\langle\Gamma_\ell\rangle=\int |A(k)|^2\Gamma_\ell(k)\,dk]]<p class="cite">σ = 40 · Δτ = 0.25 · <a href="https://arxiv.org/abs/0806.2209">«Scalar barrier|Skaler engel»</a></p>')
 ])
+deck.extend([
+('«Why did my vacuum fill up?|Vakumda neden kuanta saydım?»',
+'«Each measured bit can be misread. The three occupation bits have weights 1, 2 and 4. At a 1% flip rate that alone contributes 0.07 quanta in vacuum. Repeating the circuit makes this offset easier to see.|Okunan her bit yanlış kaydedilebilir. Doluluğu kodlayan üç bitin ağırlıkları 1, 2 ve 4. Her bit %1 olasılıkla ters okunursa vakumda bile ortalama 0,07 kuanta sayıyorum. Tekrar sayısı arttıkça bu kayma belirginleşiyor.»',
+r'[[tex:\mathbb E[\hat n_{\rm raw}]=7p+(1-2p)\langle n\rangle]][[tex:\hat n_{\rm corr}=\frac{\hat n_{\rm raw}-7p}{1-2p}]]<p class="cite">«Mω = 0.12 · Median of 24 Aer fits, 1,024 shots per circuit. Raw 0.12061 · corrected 0.05164 · target 0.05152. Training is still noisy.|Mω = 0,12 · 24 Aer denemesinin ortancası, devre başına 1.024 ölçüm. Ham 0,12061 · düzeltilmiş 0,05164 · hedef 0,05152. Eğitimdeki gürültü kalıyor.»</p>',
+'presentation-shots'),
+('«Back to the 39 radii|Tekrar 39 yarıçap»',
+'«For the test particle I estimated the energy from four signs in the X basis. I trained a fresh product state 32 times per radius and budget. With 16 times as many shots per setting the mean relative error fell from 6.78% to 0.46%.|Deneme parçacığının enerjisini X bazında dört işaretten hesapladım. Her yarıçap ve ölçüm bütçesi için çarpım durumunu 32 kez baştan eğittim. Ayar başına ölçüm sayısını 16 katına çıkarınca ortalama bağıl hata %6,78’den %0,46’ya indi.»',
+r'[[tex:H=sK,\quad E_0=s\pi/16,\quad M=5]]<table class="norm-grid"><caption>«Median energy at r = 1 · 4 qubits|r = 1 için ortanca enerji · 4 kübit»</caption><thead><tr><th>«Shots|Ölçüm»</th><th>256</th><th>1024</th><th>4096</th></tr></thead><tbody><tr><th>VQE</th><td>«0.13926|0,13926»</td><td>«0.13520|0,13520»</td><td>«0.13459|0,13459»</td></tr></tbody></table><p class="cite">«Exact energy 0.13428 · 12 training circuits and a fresh readout.|Kesin enerji 0,13428 · 12 eğitim devresi ve bağımsız bir son okuma.»</p>')
+])
 # The short label identifies what the number on each slide represents.
 roles = {
  2:'«Eqs. 1–4 · Coordinates|Denklem 1–4 · Koordinatlar»',
@@ -242,6 +252,8 @@ roles = {
  36:'«Thermal circuit · Sampling error|Isıl devre · Örnekleme hatası»',
  37:'«Pair creation · Cutoff|Çift üretimi · Kesme düzeyi»',
  38:'«Wave packet · Transmission|Dalga paketi · Geçiş olasılığı»',
+ 39:'«Six-qubit VQE · Detector bias|Altı kübitli VQE · Okuma hatası»',
+ 40:'«Four-qubit VQE · Shot budget|Dört kübitli VQE · Ölçüm sayısı»',
 }
 assert set(roles)==set(range(2,len(deck)+1))
 slides=''
@@ -250,7 +262,7 @@ for i,(title,story,formula,*anchor) in enumerate(deck):
  role='<div class="slide-role">'+roles[i+1]+'</div>' if i else ''
  slides+='<article'+slide_id+(' hidden' if i else ' class="first"')+'>'+role+'<h2>'+title+'</h2><p>'+story+'</p><div class="slideformula">'+formula+'</div></article>'
 s=src.joinpath('page.template').read_text()
-for key,value in dict(PAPER_SECTION=src.joinpath('paper.in').read_text(),SIMULATION_MAP=src.joinpath('simulation-map.in').read_text(),EQUATION_WALK=src.joinpath('equations.in').read_text(),SLIDECOUNT=str(len(deck)),HAWKING_LAB=src.joinpath('hawking.in').read_text(),EXPERIMENTS=src.joinpath('experiments.in').read_text(),ARCHIVE=src.joinpath('archive.in').read_text(),WIDTHS=widths,TOPICS=topics,LESSONS=lessons,RESOURCES=resources,SETUP=setup(False),IBMSET=setup(True),SLIDES=slides,ROOT_URL=repo+'/blob/main/',REPO_URL=repo).items():s=s.replace(key,value)
+for key,value in dict(PAPER_SECTION=src.joinpath('paper.in').read_text(),SIMULATION_MAP=src.joinpath('simulation-map.in').read_text(),EQUATION_WALK=src.joinpath('equations.in').read_text(),SLIDECOUNT=str(len(deck)),MEASUREMENT_PANEL=src.joinpath('measurements.in').read_text(),HAWKING_LAB=src.joinpath('hawking.in').read_text(),EXPERIMENTS=src.joinpath('experiments.in').read_text(),ARCHIVE=src.joinpath('archive.in').read_text(),WIDTHS=widths,TOPICS=topics,LESSONS=lessons,RESOURCES=resources,SETUP=setup(False),IBMSET=setup(True),SLIDES=slides,ROOT_URL=repo+'/blob/main/',REPO_URL=repo).items():s=s.replace(key,value)
 s=re.sub(r'ICON\((\w+)\)',icon,s)
 for i,(slug,lang,suff) in enumerate([('index','en',''),('tr','tr','tr.')]):
  t=re.sub('«([^«»|]*)\\|([^«»]*)»',lambda m:m[i+1],s).replace('LANG',lang).replace('SUFFIX',suff)
@@ -268,7 +280,21 @@ def study_table(name):
     return [{k: (v if k in ('case','method') else float(v) if v else None)
              for k, v in row.items()} for row in rows(name)]
 
+field = numeric_rows('field_shots.csv')
+raw_counts = numeric_rows('field_counts.csv')
+offset = 0
+for point in field:
+    point['offset'] = offset
+    for j in range(int(point['repeats'])):
+        trial = raw_counts[offset+j]
+        assert all(trial[key]==point[key] for key in ('w','shots','error')) and trial['trial']==j
+    offset += int(point['repeats'])
+assert len(raw_counts) == offset == 4320
+
 data = {
+    'fieldShots': field,
+    'fieldCounts': [[int(d['c'+str(i)]) for i in range(8)] for d in raw_counts],
+    'particleShots': numeric_rows('radius_shots.csv'),
     'ray': numeric_rows('horizon_qft.csv'),
     'counts': study_table('horizon_counts.csv'),
     'thermalOpt': study_table('thermal_optimizers.csv'),
@@ -291,6 +317,6 @@ data = {
 }
 assert [len(data[k]) for k in ('sizes','fits','waves')]==[13,120,90] and len(data["thermal"])==30
 for ext in ('js','css'):
-    files = [src/(name+'.'+ext) for name in ('lab','archive','experiments','hawking')]
+    files = [src/(name+'.'+ext) for name in ('lab','archive','experiments','hawking','measurements')]
     values = ('const study='+json.dumps(data,separators=(',',':'))+';\n') if ext=='js' else ''
     (dist/('lab.'+ext)).write_text(values+'\n'.join(f.read_text() for f in files))

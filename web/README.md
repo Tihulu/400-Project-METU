@@ -4,7 +4,7 @@
 
 [English](https://tihulu.github.io/400-Project-METU/) · [Türkçe](https://tihulu.github.io/400-Project-METU/tr.html) · [Presentation](https://tihulu.github.io/400-Project-METU/#presentation) · [Sunum](https://tihulu.github.io/400-Project-METU/tr.html#presentation) · [Executed notebooks](../notebooks/)
 
-I built this page around the two curves in my 2022 talk. The [38-slide presentation](https://tihulu.github.io/400-Project-METU/#presentation) supports arrow keys, swipes and Escape. The [original slides](../Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf) are still available.
+I built this page around the two curves in my 2022 talk. The [40-slide presentation](https://tihulu.github.io/400-Project-METU/#presentation) supports arrow keys, swipes and Escape. The [original slides](../Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf) are still available.
 
 | Panel | Where the values come from |
 | --- | --- |
@@ -16,6 +16,7 @@ I built this page around the two curves in my 2022 talk. The [38-slide presentat
 | [Which Hamiltonian?](https://tihulu.github.io/400-Project-METU/#check) | Compare the independent reference, the Pauli sum applied once and the accumulated minimum. Start at either end of 39 radii or remove the source mass. The [worked notebook](../notebooks/hamiltonian-check.ipynb) checks the same three curves. |
 | [Is dividing by two enough?](https://tihulu.github.io/400-Project-METU/#normalization) | Compare four exact minima and the [39 statevector estimates](../further/PHYS400-39-radius.csv) at fixed mass. [Slides 19–20](https://tihulu.github.io/400-Project-METU/#presentation-normalization) show the correction at $r=1$. The [standalone report](PHYS400-Rapor.html) contains the Turkish notebook, Python script and data for offline use. |
 | [Sampling](https://tihulu.github.io/400-Project-METU/#sampling) | [Nine shot budgets](../further/modern.csv) on the radial shell. [Rebuild the four-mode matrix](../notebooks/modes.ipynb). |
+| [VQE measurements](https://tihulu.github.io/400-Project-METU/#measurements) | Choose a frequency or radius and a shot budget. Compare the median and the 10th to 90th percentiles with [4,320 saved field readouts](../further/field_counts.csv) or [117 particle summaries](../further/radius_shots.csv). Click a graph or use its slider. Download a CSV including the counts of the selected run. |
 | [Hawking lab](https://tihulu.github.io/400-Project-METU/#hawking-lab) | Six saved tables connect the [inverse QFT](../notebooks/horizon-qft.ipynb) to the power spectrum, compare four [optimizers](../notebooks/thermal-optimizers.ipynb), evolve [pairs](../notebooks/squeezing.ipynb) and scatter a [wave packet](../notebooks/wave-packet.ipynb). The plots use local data. [Start at slide 33](https://tihulu.github.io/400-Project-METU/#presentation-hawking). |
 | [Thermal VQE](https://tihulu.github.io/400-Project-METU/#thermal-vqe) | [Six-qubit data](../further/pair_vqe.csv) beside an analytic cutoff control. The slider picks one frequency. [Notebook](../notebooks/hawking-vqe.ipynb). |
 | [Hawking spectrum](https://tihulu.github.io/400-Project-METU/#hawking) | A new calculation for a massless scalar field using [30 sampled frequencies](../further/hawking.csv). The tab switches between number and energy spectra. |
@@ -23,6 +24,8 @@ I built this page around the two curves in my 2022 talk. The [38-slide presentat
 | [Optimizers](https://tihulu.github.io/400-Project-METU/#optimizers) and [Lanczos](https://tihulu.github.io/400-Project-METU/#lanczos) | I ran 120 fits and 13 eigenvalue calculations locally. The browser reads the results embedded at build time. |
 | [Reversibility](https://tihulu.github.io/400-Project-METU/#purity) and [scattering](https://tihulu.github.io/400-Project-METU/#waves) | The purity follows the analytic expression for two qubits. Transmission and reflection come from 90 numerical integrations in the Schwarzschild exterior. |
 | [Theory and code](https://tihulu.github.io/400-Project-METU/#guide) | Seven Python examples with fixed inputs, a position and momentum demo and an interactive calculation of Pauli eigenvalues. |
+
+The [measurement panel](source/measurements.js) also runs fresh, seeded Monte Carlo fits in the browser, sampling the disjoint pair or product-state probabilities. The copy-link button preserves the controls and the run seed. The Python sweeps stay fixed. A browser run is independent of the Aer runs and uses a different random generator. Power and occupation share the same counts, as do the raw and corrected readouts at 1% noise. [Jump to slide 39](https://tihulu.github.io/400-Project-METU/#presentation-shots).
 
 ## GitHub Pages
 
@@ -67,6 +70,8 @@ python web/source/verify.py
 - [render_hero.py](source/render_hero.py) integrates Schwarzschild null geodesics for the header illustration. Disk emission, colors, glow and stars are stylized. The image is independent of the VQE output. To render a new copy with about 1 GiB of RAM, run `python web/source/render_hero.py my-render.webp`.
 
 ## Türkçe kullanım
+
+[VQE ölçümlerinde](https://tihulu.github.io/400-Project-METU/tr.html#measurements) grafiğe tıkla ya da sürgüyü kullan. Kayıtlı bir denemenin sayımlarını açabilir, yeni deneme çalıştırabilir, CSV indirebilir ve o denemenin bağlantısını paylaşabilirsin. Tarayıcıda çalışan Monte Carlo benzetimi devre olasılıklarından örnek alır. Kayıtlı Python sonuçları sabit kalır. %1 hata ve düzeltilmiş okuma aynı ham sayımları kullanır.
 
 [Hangi hesap hangi enerjiyi veriyor?](https://tihulu.github.io/400-Project-METU/tr.html#simulation-map) · [9. slayt](https://tihulu.github.io/400-Project-METU/tr.html#presentation-equations)
 

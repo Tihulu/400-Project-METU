@@ -2,7 +2,7 @@
 
 [Türkçe](README.tr.md) · [Project](../README.md) · [Worked notebook](../notebooks/radius-study.ipynb) · [My sources and slide corrections](sources.md)
 
-[Thermal VQE notebook](../notebooks/hawking-vqe.ipynb) · [Four-mode and sampling notebook](../notebooks/modes.ipynb) · [Four new Hawking studies](#hawking-studies) · [Try the experiments on GitHub Pages](https://tihulu.github.io/400-Project-METU/#further)
+[Thermal VQE notebook](../notebooks/hawking-vqe.ipynb) · [Four-mode and sampling notebook](../notebooks/modes.ipynb) · [Four new Hawking studies](#hawking-studies) · [VQE measurements](#measurements) · [Try the experiments on GitHub Pages](https://tihulu.github.io/400-Project-METU/#further)
 
 On slide 15 of my [2022 presentation](../Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf), I drew attention to the deviations at small radii. I can now separate three contributions to that plot. **The blue and red calculations used different operators, the red calculation depended on scan order, and some trial states were far above the minimum of their own operator.** The poster model has no threshold at $r=1$. Even if I identify $r$ with the [isotropic coordinate](https://arxiv.org/pdf/gr-qc/9608050#page=4), the throat lies at $r=M/2=2.5$ for this scan.
 
@@ -309,13 +309,81 @@ At $w=0.12$, $\ell=0$ the narrow packet on a 12-qubit grid gives **0.481854** af
 
 [Notebook](../notebooks/wave-packet.ipynb) · [Code](wave_packet.py) · [30 scattering runs](wave_packet.csv) · [Tests](test_wave_packet.py)
 
+<a name="measurements"></a>
+
+## 12 · Can more shots fix a readout error?
+
+[Change the settings](https://tihulu.github.io/400-Project-METU/#measurements) · [Run the notebook](../notebooks/measurements.ipynb) · [Plot the data](plot_measurements.py)
+
+I let the optimizer see only counts. Once it chose the angles, I measured the fitted circuit again. I used $S=256$, $1{,}024$ or $4{,}096$ shots **per circuit setting**. Each point in the plots summarizes repeated fits, including that final independent readout. The bands cover the 10th to 90th percentiles across runs. They describe the spread I would expect on repeating an experiment.
+
+### Six qubits · occupation of one field mode
+
+I took $q$ from the [14-qubit Fourier calculation](horizon_flux.csv) in §8 and held it fixed at each frequency. The sampling starts with the six-qubit preparation in §6. I used the parallel Rotosolve update from §9. Three angle settings in each of the $X,Y,Z$ bases cost $9S$ shots. A further $S$ shots in $Z$ give counts $c_n$ for occupations $n=0,\ldots,7$ on register A. I use the same classical transmission factors as before.
+
+$$
+\widehat n=\frac{1}{S}\sum_{n=0}^7 n c_n,\qquad
+M\frac{dP}{d\omega}=\frac{w\widehat n}{2\pi}\sum_{\ell=0}^2(2\ell+1)\Gamma_\ell(w).
+$$
+
+I repeated each fit 24 times in Qiskit Aer. In one set of runs, each measured bit independently flips with probability $p=0.01$ during **both training and readout**. In the other, $p=0$. I left the gates ideal. This is a controlled simulation with a known error probability.
+
+![Measured field occupation across frequencies and shot budgets, with and without a simulated readout error](measurements.png)
+
+The three bits carry weights 1, 2 and 4. Even if I prepare vacuum perfectly, the expected reading at 1% error is $7p=0.07$. For a fitted state of mean occupation $n_{\rm fit}$ I get
+
+$$
+\eta=1-2p,\qquad
+\mathbb E[\widehat n\mid n_{\rm fit}]=\eta n_{\rm fit}+7p,\qquad
+\widehat n_{\rm corr}=\frac{\widehat n-7p}{\eta}.
+$$
+
+I keep negative corrected estimates. They can occur when the observed mean falls below the expected vacuum offset. Replacing them by zero would bias the average upwards.
+
+**Why does a residual error survive?** During training a single measured sign is attenuated by $\eta$, a product of two by $\eta^2$. With $t_j=q^{2^j/2}$ the expected cost for pair $j$ becomes
+
+$$
+x_j=\frac{2t_j}{1+t_j^2},\qquad z_j=\frac{1-t_j^2}{1+t_j^2},
+$$
+
+$$
+\mathbb E[C_j(\theta_j)]=\frac34-
+\frac{\eta^2+2\eta z_j\cos\theta_j+2\eta^2 x_j\sin\theta_j}{4}.
+$$
+
+Its minimum shifts to $\theta_j^\star=\operatorname{atan2}(\eta x_j,z_j)$. Substituting these angles into $n_{\rm fit}=\sum_{j=0}^2 2^j\sin^2(\theta_j^\star/2)$ gives a useful **infinite-shot prediction**. At $w=0.12$ and $p=0.01$ the raw mean tends to 0.118725. Correcting only the final measurement gives 0.049719, while the eight-level target is 0.051515. The fitted angles still carry the training error.
+
+[Simulation](field_shots.py) · [180 summaries](field_shots.csv) · [4,320 final histograms](field_counts.csv)
+
+### Four qubits · energy of the test particle
+
+For comparison I went back to the corrected poster matrix $H=sK$ at $M=5$. The eight Pauli strings share an $X$ basis. For one outcome $b_3 b_2 b_1 b_0$ let $u_j=(-1)^{b_j}$. I evaluate the entire sum on each outcome, preserving the correlations between terms.
+
+$$
+E(b)=\frac{s\pi}{32}\left[9+u_3+3u_2+3u_1+2u_0+
+2(u_3u_2+u_2u_1+u_1u_0)\right],\qquad
+\widehat E=\frac1S\sum_b c_b E(b).
+$$
+
+I varied the four angles one at a time in the order $0,2,1,3$. This takes $12S$ training shots and $S$ fresh shots in $X$. I sampled Qiskit statevector probabilities with ideal gates and readout, repeating each fit 32 times at each of the 39 radii. Each row of the [radius table](radius_shots.csv) includes the first repeat’s 16 counts and fitted angles.
+
+At $r=1$ the first 256 shots gave `0001` once, `0100` four times and `0101` 251 times. All other outcomes had zero counts. I get
+
+$$
+\widehat E = \frac{s\pi}{32}\frac{16+4(10)+251(2)}{256}=0.146346.
+$$
+
+The medians across the 32 fits were 0.139265, 0.135200 and 0.134593 in order of increasing budget. The exact minimum is 0.134282. Here every string already represents an eigenvalue, so even one shot must give at least the minimum. This check relies on the shared measurement basis.
+
+[Particle simulation](radius_shots.py) · [Exact minima](PHYS400-39-radius.csv) · [Measurement notebook](../notebooks/measurements.ipynb)
+
 <a name="reproduce-the-four-calculations"></a>
 
 <a name="reproduce-the-five-calculations"></a>
 
 ## Reproduce the calculations
 
-From the repository root in an activated [Python 3.12 environment](../notebooks/README.md), run the following in Bash. The notebooks use the bundled tables and repeat selected calculations. The commands below regenerate all 16 tables in `results/`. The `--flux` option in `horizon_qft.py` reads [the bundled scattering table](scattering.csv).
+From the repository root in an activated [Python 3.12 environment](../notebooks/README.md), run the following in Bash. The notebooks use the bundled tables and repeat selected calculations. The commands below regenerate all 19 tables and the two versions of the measurement plot in `results/`. The `--flux` option in `horizon_qft.py` reads [the bundled scattering table](scattering.csv). The [notebook requirements](../notebooks/requirements.txt) include Qiskit Aer 0.17.2 for `field_shots.py`, which reads [the bundled Fourier results](horizon_flux.csv).
 
 ```bash
 python -m pip install -r notebooks/requirements.txt
@@ -337,7 +405,10 @@ python further/horizon_qft.py --out results/horizon_qft.csv \
 python further/thermal_optimizers.py --out results/thermal_optimizers.csv
 python further/squeezing.py --out results/squeezing.csv
 python further/wave_packet.py --out results/wave_packet.csv
+python further/field_shots.py --out results/field_shots.csv --counts results/field_counts.csv
+python further/radius_shots.py --out results/radius_shots.csv
+python further/plot_measurements.py --input results/field_shots.csv --out results/
 python -m jupyterlab notebooks/radius-study.ipynb
 ```
 
-`--check` validates the bundled optimizer angles, probabilities, counts and energies against Qiskit and the Fourier matrix. Compare the energies and residuals with the tables here. The first ten tables have 39, 100, 7, 216, 121, 13, 90, 30, 30 and 9 data rows in command order. The three Fourier tables have 15, 10 and 30 rows, followed by 45 optimizer comparisons, 90 squeezing circuits and 30 packet runs. The last digits and optimizer paths can vary across platforms.
+`--check` validates the bundled optimizer angles, probabilities, counts and energies against Qiskit and the Fourier matrix. Compare the energies and residuals with the tables here. The first ten tables have 39, 100, 7, 216, 121, 13, 90, 30, 30 and 9 data rows in command order. The three Fourier tables have 15, 10 and 30 rows, followed by 45 optimizer comparisons, 90 squeezing circuits and 30 packet runs. The last three files have 180 field summaries, 4,320 field count records and 117 radius summaries. The last digits and optimizer paths can vary across platforms.

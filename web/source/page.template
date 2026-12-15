@@ -24,6 +24,7 @@
 <p>«How does a test particle’s lowest kinetic energy change with radius? In 2022 I compared a four-qubit estimate with a matrix calculation. <a href="#normalization">Why did the curves disagree? ↓</a>|Bir deneme parçacığının en düşük kinetik enerjisi yarıçapla nasıl değişir? 2022’de dört kübitle bulduğum enerjiyi matrisin en küçük özdeğeriyle karşılaştırdım. <a href="#normalization">Eğriler neden ayrıldı? ↓</a>»</p>
 <div class="heroactions"><a class="btn primary" href="#paper">ICON(book)«What I measured|Neyi ölçtüm?»</a><button type="button" class="btn" id="present">ICON(play)«Presentation|Sunum»</button><a class="btn" href="#hawking-lab">«Hawking lab|Hawking deneyleri»</a></div>
 <p class="author">Çağıl Benibol <span>·</span> «Middle East Technical University|Orta Doğu Teknik Üniversitesi»</p>
+<a class="ms-jump" href="#measurements">«Run the VQE simulation|VQE benzetimini çalıştır» ↓</a>
 </div></div>
 <section id="model" class="wrap">
 <div class="lab">
@@ -65,6 +66,7 @@ PAPER_SECTION
 ARCHIVE
 EXPERIMENTS
 HAWKING_LAB
+MEASUREMENT_PANEL
 <section class="band" id="guide"><div class="wrap">
 <div class="eyebrow">«Interactive guide|Etkileşimli rehber»</div>
 <h2>«From a basis to a measurement|Baz seçiminden ölçüme»</h2>

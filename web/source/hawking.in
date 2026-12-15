@@ -1,7 +1,8 @@
 <section class="wrap" id="hawking-lab">
 <div class="eyebrow">«Hawking radiation · Numerical experiments|Hawking ışıması · Sayısal deneyler»</div>
 <h2>«Can the circuit tell me the temperature?|Devre bana sıcaklığı söyleyebilir mi?»</h2>
-<p class="intro">«In my <a href="#thermal-vqe">first circuit</a> I gave VQE the temperature. Here I start one step earlier, with the phase of a light ray traced back towards the horizon. I use a massless scalar field on a fixed Schwarzschild background. The particle energy from 2022 never enters this calculation.|<a href="#thermal-vqe">İlk devrede</a> sıcaklığı VQE’ye ben verdim. Burada bir adım geriden başlıyorum. Ufka doğru geriye izlediğim bir ışık ışınının fazına bakıyorum. Sabit Schwarzschild geometrisinde kütlesiz bir skaler alan kullanıyorum. 2022’de hesapladığım parçacık enerjisi bu hesaba girmiyor.»</p>
+<p class="intro">«In my <a href="#thermal-vqe">first circuit</a> I gave VQE the temperature. Here I trace the phase of an outgoing wave back towards the horizon. I use a massless scalar field on a fixed Schwarzschild background. The particle energy from 2022 never enters this calculation.|<a href="#thermal-vqe">İlk devrede</a> sıcaklığı VQE’ye ben verdim. Burada dışarı giden bir dalganın fazını ufka doğru geriye izliyorum. Sabit Schwarzschild geometrisinde kütlesiz bir skaler alan kullanıyorum. 2022’de hesapladığım parçacık enerjisi bu hesaba girmiyor.»</p>
+<a href="#measurements">«Explore the VQE measurements at different shot counts|Ölçüm sayısını değiştirip VQE sonuçlarını karşılaştır» →</a>
 <div class="hl-menu" role="group" aria-label="«Choose an experiment|Deney seç»">
 <button data-study="ray" aria-controls="hl-ray" aria-pressed="true">01 &nbsp; «Horizon &amp; QFT|Ufuk ve QFT»</button>
 <button data-study="fit" aria-controls="hl-fit" aria-pressed="false">02 &nbsp; «VQE optimizers|VQE yöntemleri»</button>
@@ -13,19 +14,21 @@
 <h3>«A temperature from two Fourier components|İki Fourier bileşeninden sıcaklığa»</h3>
 <p>«In units with G = c = ℏ = kᵦ = 1, the surface gravity is κ = 1/(4M). The last escaping ray has advanced time v approaching vₕ. Late retarded time u grows logarithmically as the gap shrinks.|G = c = ℏ = kᵦ = 1 birimlerinde yüzey çekimi κ = 1/(4M). Kaçabilen ışınların ileri zaman koordinatı v, sınır değer vₕ’ye yaklaşırken gecikmeli zaman u logaritmik olarak büyüyor.»</p>
 <div class="eq">[[tex:x=\kappa(v_H-v),\quad u\simeq u_0-\frac{\ln x}{\kappa}]][[tex:e^{-i\omega u}\propto x^{4iw},\qquad w=M\omega]]</div>
-<p>«I load the phase with an exponential window on 0 &lt; x &lt; 20. An inverse quantum Fourier transform separates positive and negative frequencies. From 53 pairs of bins I extrapolate the log ratio to large incoming frequency ν. Detailed balance gives the temperature.|0 &lt; x &lt; 20 aralığında faza üstel bir pencere uyguluyorum. Ters kuantum Fourier dönüşümü pozitif ve negatif frekansları ayırıyor. 53 frekans çiftinden logaritmik oranın yüksek gelen frekans sınırını kestiriyorum. Ayrıntılı denge sıcaklığı veriyor.»</p>
+<p>«I load the phase with an exponential window on 0 &lt; x &lt; 20. An inverse quantum Fourier transform separates positive and negative frequencies. From 53 pairs of bins I extrapolate the log ratio to large incoming frequency ν. Detailed balance gives the temperature.|0 &lt; x &lt; 20 aralığında faza üstel bir pencere uyguluyorum. Ters kuantum Fourier dönüşümü pozitif ve negatif frekansları ayırıyor. 53 frekans çiftini kullanarak gelen frekans büyüdükçe logaritmik oranın hangi değere yaklaştığını kestiriyorum. Ayrıntılı denge sıcaklığı veriyor.»</p>
 <div class="eq">[[tex:c_0=\lim_{\nu\to\infty}\ln\frac{P(-\nu)}{P(+\nu)},\quad M\widehat T=-\frac{w}{c_0}]]</div>
-<p>«I pass the ratio to a separate six-qubit VQE circuit and combine its mean occupation with classical transmission probabilities. On a common grid of 30 frequencies the band power differs by 0.0603% from the Bose result. The ray map supplies the physics. I load the amplitudes and fit the output classically.|Oranı ayrı bir altı kübitlik VQE devresine aktarıyorum. Ortalama doluluğu klasik geçiş olasılıklarıyla birleştiriyorum. Aynı 30 frekansta bant gücü Bose hesabından %0,0603 farklı. Fizik ışın bağıntısından geliyor. Genlikleri hazırlama ve sonuçlara eğri uydurma adımları klasik.»</p>
+<p>«I pass the ratio to a separate six-qubit VQE circuit and combine its mean occupation with classical transmission probabilities. On a common grid of 30 frequencies the band power differs by 0.0603% from the Bose result. The ray relation supplies the redshift. I load the amplitudes and fit the output classically.|Oranı ayrı bir altı kübitlik VQE devresine aktarıyorum. Ortalama doluluğu klasik geçiş olasılıklarıyla birleştiriyorum. Aynı 30 frekansta bant gücü Bose hesabından %0,0603 farklı. Kırmızıya kayma ışın bağıntısından geliyor. Genlikleri hazırlama ve sonuçlara eğri uydurma adımları klasik.»</p>
 <p class="hl-links"><a href="ROOT_URLnotebooks/horizon-qft.SUFFIXipynb">«Run the notebook|Defteri çalıştır» →</a> · <a href="https://arxiv.org/pdf/gr-qc/0010055#page=21">Traschen §5</a> · <a href="ROOT_URLfurther/horizon_qft.py">Python</a> · <a href="ROOT_URLfurther/horizon_counts.csv">«Counts|Sayımlar»</a></p>
 </div>
 <div class="bench">
 <div class="hl-controls"><label>«Frequency|Frekans» · Mω<select data-w></select></label><label>«QFT qubits|QFT kübitleri»<select id="hl-bits"><option>10</option><option>12</option><option selected>14</option></select></label></div>
-<figure class="hl-figure"><figcaption>«Power spectrum · 14 qubits + 6 qubits|Güç spektrumu · 14 kübit + 6 kübit»<br>10⁴ M dP/dω · «horizontal axis|yatay eksen» Mω</figcaption><svg class="studyplot" id="hl-spectrum" viewBox="0 0 450 175" role="img" aria-label="«Outgoing scalar power per dimensionless frequency with the selected point marked|Boyutsuz frekans başına dışarı giden skaler güç ve seçilen nokta»"></svg>
+<figure class="hl-figure"><figcaption>«Power spectrum · 14-qubit QFT, 6-qubit VQE|Güç spektrumu · 14 kübitli QFT, 6 kübitli VQE»<br>10⁴ M dP/dω · «horizontal axis|yatay eksen» Mω</figcaption>
+<svg class="studyplot hl-plot" id="hl-spectrum" viewBox="0 0 450 184" role="slider" tabindex="0" aria-label="«Select frequency on the power spectrum|Güç spektrumunda frekans seç»"></svg>
+<span class="hl-hint">«Choose one of five marked frequencies on the curve or use the arrow keys.|Eğri üzerindeki beş frekanstan birini seç veya ok tuşlarını kullan.»</span>
 <div id="hl-point"></div></figure>
 <dl id="hl-temperature" aria-live="polite"></dl>
 <label for="hl-shots">«Simulated shots · 14 qubits only|Benzetimde ölçüm sayısı · yalnızca 14 kübit»</label><select id="hl-shots"><option>8192</option><option>131072</option></select>
 <dl id="hl-readout" aria-live="polite"></dl>
-<p class="hl-note">«Finite counts need a different fit. I use the sign of each detected frequency with the expected window shape. The interval spans percentiles 10–90 among successful runs. When few succeed, even the median is unreliable.|Sonlu sayımda farklı bir kestirim kullanıyorum. Her frekansın işaretini ve pencerenin beklenen biçimini hesaba katıyorum. Aralık, sonuç alınan denemelerin 10. ve 90. yüzdelikleri arasında. Az sayıda deneme sonuç verirse ortancaya da güvenemeyiz.»</p>
+<p class="hl-note">«Finite counts need a different fit. I use the sign of each detected frequency with the expected window shape. The interval spans percentiles 10–90 among successful runs. When few succeed, even the median is unreliable.|Sonlu sayımda farklı bir kestirim kullanıyorum. Her frekansın işaretini ve pencere fonksiyonunu hesaba katıyorum. Aralık, sonuç alınan denemelerin 10. ve 90. yüzdelikleri arasında. Az sayıda deneme sonuç verirse ortancaya da güvenemeyiz.»</p>
 </div></article>
 <article id="hl-fit" class="labpair" hidden>
 <div><div class="operation">«Thermal VQE · error in the occupation|Isıl VQE · doluluk hatası»</div>
@@ -39,6 +42,12 @@
 <div class="hl-controls"><label>«Frequency|Frekans» · Mω<select data-w></select></label><label>«Training shots|Eğitim ölçümleri»<select id="hl-budget"><option>3456</option><option selected>27648</option></select></label></div>
 <label for="hl-metric">«Absolute occupation error|Dolulukta mutlak hata»</label>
 <select id="hl-metric"><option value="readout_median">«Median after readout|Ölçüm sonrası ortanca»</option><option value="fit_median">«Median before readout|Ölçüm öncesi ortanca»</option><option value="readout_p90">«90th percentile after readout|Ölçüm sonrası 90. yüzdelik»</option></select>
+<figure class="hl-figure">
+<figcaption>«Occupation error by frequency · four optimizers|Frekansa göre doluluk hatası · dört yöntem»</figcaption>
+<div class="hl-key"><span class="hl-gold">«Parallel|Paralel»</span><span class="hl-teal">«Serial|Sıralı»</span><span class="hl-blue">«Shift GD|Gradyan inişi»</span><span class="hl-pink">SPSA</span></div>
+<svg class="studyplot hl-plot" id="hl-errors" role="slider" tabindex="0" aria-label="«Select frequency to compare absolute errors|Mutlak hataları karşılaştırmak için frekans seç»" viewBox="0 0 420 196"></svg>
+<span class="hl-hint">«Mω · both axes logarithmic. Select a frequency on the graph or use the arrow keys.|Mω · iki eksen de logaritmik. Grafikte bir frekans seç veya ok tuşlarını kullan.»</span>
+</figure>
 <div id="hl-results" aria-live="polite"></div><dl id="hl-target"></dl>
 <p class="hl-note">«64 repeats per method. I split the training shots across X, Y and Z measurements and reserve another 8,192 shots for readout. The direct preparation uses zero training shots. Only sampling noise is simulated.|Her yöntemi 64 kez denedim. Eğitim ölçümlerini X, Y ve Z bazlarına dağıttım. Son okuma için ayrıca 8.192 ölçüm yaptım. Doğrudan hazırlamada eğitim ölçümü yok. Benzetime yalnızca örnekleme gürültüsünü kattım.»</p>
 </div></article>
@@ -51,7 +60,14 @@
 <p class="hl-links"><a href="ROOT_URLnotebooks/squeezing.SUFFIXipynb">«Run the notebook|Defteri çalıştır» →</a> · <a href="https://arxiv.org/pdf/2209.09980#page=3">«Pair transformation|Çift dönüşümü»</a> · <a href="ROOT_URLfurther/squeezing.py">Python</a> · <a href="ROOT_URLfurther/squeezing.csv">CSV</a></p></div>
 <div class="bench">
 <div class="hl-controls"><label>«Frequency|Frekans» · Mω<select data-w></select></label><label>«Levels per mode|Mod başına düzey»<select id="hl-levels"><option>4</option><option selected>8</option><option>16</option></select></label></div>
-<label for="hl-steps">«Strang steps|Strang adımı»</label><select id="hl-steps"><option>1</option><option>2</option><option>4</option><option>8</option><option>16</option><option selected>32</option></select>
+<label for="hl-steps">«Strang steps|Strang adımı sayısı»</label><select id="hl-steps"><option>1</option><option>2</option><option>4</option><option>8</option><option>16</option><option selected>32</option></select>
+<figure class="hl-figure">
+<figcaption>«Absolute occupation error against the finite generator|Sonlu üretece göre mutlak doluluk hatası»</figcaption>
+<div class="hl-key"><span class="hl-gold">«Circuit|Devre» · |Δn̄|</span><span class="hl-guide">«Reference|Referans» ∝ 1/N²</span></div>
+<svg class="studyplot hl-plot" id="hl-convergence" role="slider" tabindex="0" aria-label="«Select the number of Strang steps|Strang adımı sayısını seç»" viewBox="0 0 420 196"></svg>
+<span class="hl-hint">«N steps · both axes logarithmic. Select a point or use the arrow keys. The dashed line passes through the last data point.|N adım · iki eksen de logaritmik. Nokta seç veya ok tuşlarını kullan. Kesikli çizgi son noktadan geçiyor.»</span>
+<div id="hl-step-error" class="hl-reading" aria-live="polite"></div>
+</figure>
 <div id="hl-pairbars"></div><dl id="hl-circuit" aria-live="polite"></dl>
 <p class="hl-note">«Mean quanta in one mode. Entropy is for one partner after tracing out the other. The CX count is for the compiled circuit before mapping to a device.|Bir moddaki ortalama kuanta sayısı gösteriliyor. Entropi diğer modun izi alındıktan sonra kalan eşe ait. CX sayısını işlemciye yerleştirmeden önce derlenen devreden aldım.»</p>
 </div></article>
@@ -60,12 +76,19 @@
 <h3>«Which quanta get through?|Hangi kuantalar geçiyor?»</h3>
 <p>«Curvature scatters the outgoing wave. By reciprocity I can send a Gaussian packet towards the hole and measure how much crosses the same barrier. With areal radius y = R/M I use the tortoise coordinate x = r*/M.|Eğrilik dışarı giden dalgayı saçıyor. Geçiş iki yönde de aynı olduğu için kara deliğe doğru bir Gauss paketi gönderip engeli aşan kısmını ölçebilirim. Alansal yarıçap y = R/M için x = r*/M koordinatını kullanıyorum.»</p>
 <div class="eq">[[tex:x=y+2\ln(y/2-1)]][[tex:U_\ell=\left(1-\frac2y\right)\left(\frac{\ell(\ell+1)}{y^2}+\frac2{y^3}\right)]][[tex:(-\partial_x^2+U_\ell)\psi=w^2\psi]]</div>
-<p>«I alternate potential phases in position space and kinetic phases in Fourier space. This auxiliary evolution reproduces stationary scattering. I checked one six-qubit step with Qiskit. The long runs use the equivalent classical FFT. Compare each packet with the same weighted average of stationary solutions.|Konum uzayında potansiyelin, Fourier uzayında kinetik terimin fazını sırayla uyguluyorum. Bu yardımcı evrim durağan saçılmayı veriyor. Altı kübitlik bir adımı Qiskit ile sınadım. Uzun hesaplarda eşdeğer klasik FFT’yi kullandım. Paketi aynı frekans ağırlıklarıyla ortalaması alınan durağan çözümlerle karşılaştır.»</p>
+<p>«I alternate potential phases in position space and kinetic phases in Fourier space. This auxiliary evolution reproduces stationary scattering. I checked one six-qubit step with Qiskit. The long runs use the equivalent classical FFT. I solve the stationary equation (ODE) at each frequency and average its predictions using the packet’s frequency distribution.|Konum uzayında potansiyelin, Fourier uzayında kinetik terimin fazını sırayla uyguluyorum. Bu yardımcı evrim durağan saçılmayı veriyor. Altı kübitlik bir adımı Qiskit ile sınadım. Uzun hesaplarda eşdeğer klasik FFT’yi kullandım. Durağan denklemi (ODE) her frekansta çözüp geçiş olasılıklarının paketin frekans dağılımıyla ağırlıklandırılmış ortalamasını alıyorum.»</p>
 <p class="hl-links"><a href="ROOT_URLnotebooks/wave-packet.SUFFIXipynb">«Run the notebook|Defteri çalıştır» →</a> · <a href="https://arxiv.org/abs/0806.2209">«Barrier|Engel»</a> · <a href="ROOT_URLfurther/wave_packet.py">Python</a> · <a href="ROOT_URLfurther/wave_packet.csv">CSV</a></p></div>
 <div class="bench">
 <div class="hl-controls"><label>«Frequency|Frekans» · Mω<select id="hl-wp"></select></label><label>«Angular mode|Açısal mod» · ℓ<select id="hl-ell"><option>0</option><option>1</option><option>2</option></select></label></div>
 <label for="hl-width">«Packet width in position space|Konum uzayında paket genişliği»</label>
 <select id="hl-width"><option value="fine">σ = 40</option><option value="narrow">σ = 80</option></select>
+<figure class="hl-figure">
+<figcaption>«Packet transmission · absolute difference from each reference|Paketin geçiş olasılığı · iki referansla mutlak fark»</figcaption>
+<div class="hl-key"><span class="hl-gold">«Plane wave|Düzlem dalga»</span><span class="hl-teal">«Packet average|Paket ortalaması»</span></div>
+<svg class="studyplot hl-plot" id="hl-differences" role="slider" tabindex="0" aria-label="«Select angular mode to compare transmissions|Geçişleri karşılaştırmak için açısal mod seç»" viewBox="0 0 420 196"></svg>
+<span class="hl-hint">«Angular mode ℓ · logarithmic vertical axis. Select a mode on the graph or use the arrow keys.|Açısal mod ℓ · düşey eksen logaritmik. Grafikte bir mod seç veya ok tuşlarını kullan.»</span>
+<div id="hl-wave-delta" class="hl-reading" aria-live="polite"></div>
+</figure>
 <div id="hl-wavebars"></div><dl id="hl-transmission" aria-live="polite"></dl>
 <p class="hl-note" id="hl-tail"></p>
 </div></article>

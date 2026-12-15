@@ -1,6 +1,6 @@
 # Variational Quantum Estimation of the Ground-State Energy of a Test Particle in a Schwarzschild-Inspired Geometry
 
-## Kayıtlı sonuçlarıyla on üç deney
+## Kayıtlı sonuçlarıyla on dört deney
 
 **[English](README.md)** · [2022 posteri](../Project%20poster%20400.pdf) · [Sunum](../Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf) · [Kuramsal açıklama](../docs/model.tr.md)
 
@@ -51,14 +51,14 @@ Dört kübit için $k_0=\lambda_{\min}(K)=\pi/16$. Burada $i$ seçilen taramanı
 
 ## Uzaktaki gözlemciye kaç kuantum ulaşır?
 
-2022’de bir deneme parçacığının modeldeki en düşük enerjisini hesaplamıştım. Hawking ışımasıyla ilgili beş deneyde ise sabit Schwarzschild geometrisinde kütlesiz bir skaler alanı inceliyorum. Açısal frekansı $\omega$ olan tek bir mod için ortalama doluluk sayısını $\bar n$ ve eğrilik engelini aşma olasılığını $\Gamma_\ell$ bilmem gerekiyor. $G=c=\hbar=k_B=1$ birimlerinde yarı klasik kuram şu sonucu veriyor.
+2022’de bir deneme parçacığının modeldeki en düşük enerjisini hesaplamıştım. Hawking ışımasıyla ilgili deneylerde ise sabit Schwarzschild geometrisinde kütlesiz bir skaler alanı inceliyorum. Açısal frekansı $\omega$ olan tek bir mod için ortalama doluluk sayısını $\bar n$ ve eğrilik engelini aşma olasılığını $\Gamma_\ell$ bilmem gerekiyor. $G=c=\hbar=k_B=1$ birimlerinde yarı klasik kuram şu sonucu veriyor.
 
 $$
 \bar n(\omega)=\frac{1}{e^{8\pi M\omega}-1},\qquad
 \frac{d^2N_{\ell m}}{dt\,d\omega}=\frac{\Gamma_\ell(\omega)}{2\pi}\,\bar n(\omega).
 $$
 
-Önce altı kübitli VQE hesabını aç. Burada sıcaklığı $T_H=1/(8\pi M)$ olarak veriyorum, geçiş olasılıklarını da tablodan okuyorum. Diğer dört defterde bu iki girdinin nereden geldiğini ve devrede hangi adımların sonucu etkilediğini inceleyebilirsin.
+Önce altı kübitli VQE hesabını aç. Burada sıcaklığı $T_H=1/(8\pi M)$ olarak veriyorum, geçiş olasılıklarını da tablodan okuyorum. Sonraki dört defterde bu iki girdinin nereden geldiğini ve devrede hangi adımların sonucu etkilediğini inceleyebilirsin.
 
 | Deney | Neler deneyebilirsin? |
 |---|---|
@@ -68,18 +68,30 @@ $$
 | **[Vakumdan başlayınca](squeezing.tr.ipynb)** | İki boş moda sıkıştırma dönüşümü uygula. Doluluğu VQE sonucuyla karşılaştır. İki modda aynı sayıda kuantum ölçmenin dolanıklığı kanıtlamaya yetip yetmediğini sına. |
 | **[Dalga paketinin ne kadarı engeli geçer?](wave-packet.tr.ipynb)** | Yayılımın bir adımını altı kübitli devrede sına. Tüm evrimi klasik hızlı Fourier dönüşümüyle hesapla. Geçiş olasılığını paketin frekans dağılımına göre ağırlıklandırılmış ortalamayla karşılaştır. |
 
+## Sayımlardan ne öğrenebilirim?
+
+**[Ölçüm defterinde](measurements.tr.ipynb)** devrelerin açılarını sonlu sayıda ölçümle belirliyorum. Bulduğum açılarda devreyi yeniden ölçüyorum. Dört kübitli devrede $X$ bazındaki sonuçlardan parçacığın enerjisini 39 yarıçapta kestiriyorum. Altı kübitli devrede skaler alanın tek bir modundaki kuantaları sayıyorum. $S$ ölçümde üç doluluk bitinin $n$ sayısını kaç kez verdiğine $c_n$ dersek ortalamayı şöyle buluyorum.
+
+$$
+\widehat n=\frac{1}{S}\sum_{n=0}^7 n\,c_n.
+$$
+
+[Grafikleri aç](https://tihulu.github.io/400-Project-METU/tr.html#measurements). $M\omega=0{,}12$ için ayar başına ölçüm sayısını 256’dan 4.096’ya çıkar. Ardından %1 okuma hatasını aç. Dağılım ne kadar daralıyor, ortanca hangi değere yaklaşıyor? [Açıklamayı ve ham sayımları incele](../further/README.tr.md#measurements).
+
 ## Deneyleri incele veya yeniden çalıştır
 
 [Etkileşimli rehber](https://tihulu.github.io/400-Project-METU/tr.html#guide) · [Kısa Python örneği](../web/vqe_example.py) · [Arşiv taramalarını karşılaştır](https://tihulu.github.io/400-Project-METU/tr.html#runs)
 
-On üç defterin de çıktıları kayıtlı. **Deneyler için `further/` klasörüyle birlikte deponun tamamını indir.** Yarıçap incelemesinde özgün defterdeki görselleri okuyup [beş hesaplama betiğini](../further/README.tr.md) içe aktarıyorum. Seçtiğim örnekleri defterde yeniden hesaplıyorum. Taramaların tamamını CSV dosyalarından okuyorum. 120 optimizasyonu, 13 farklı kübit sayısıyla yaptığım hesabı ve 90 saçılma hesabından ürettiğim 30 noktalı spektrumu tekrarlamak için aynı klasördeki komutları kullanabilirsin.
+On dört defterin de çıktıları kayıtlı. **Deneyler için `further/` klasörüyle birlikte deponun tamamını indir.** Yarıçap incelemesinde özgün defterdeki görselleri okuyup [beş hesaplama betiğini](../further/README.tr.md) içe aktarıyorum. Seçtiğim örnekleri defterde yeniden hesaplıyorum. Taramaların tamamını CSV dosyalarından okuyorum. 120 optimizasyonu, 13 farklı kübit sayısıyla yaptığım hesabı, 90 saçılma hesabını ve iki yeni ölçüm taramasını [bu komutlarla](../further/README.tr.md#beş-hesabı-yeniden-çalıştırma) tekrarlayabilirsin.
 
 **[Bazlardan işlemciye](bases-to-device.tr.ipynb)** defterinde her kod hücresinden önce uyguladığı denklem var. 1–3. bölümlerde osilatör ve ayrık Fourier ızgarası, 4–6. bölümlerde Pauli ayrışımı ve kesin çözüm, 7–9. bölümlerde devre optimizasyonu ve ölçüm, 10. bölümde yarıçap taraması inceleniyor. 3. bölüme geçmeden önce [tarayıcıda bağıl fazı değiştir](https://tihulu.github.io/400-Project-METU/tr.html#step-2).
 
-Depo kökünde etkinleştirilmiş bir Python 3.12 ortamında şu komutları çalıştır.
+Altı kübitli okuma deneyi için Qiskit Aer 0.17.2’yi [kurulum listesine](requirements.txt) ekledim. Depo kökünde etkinleştirilmiş bir Python 3.12 ortamında şu komutları çalıştır.
 
 ```bash
 python -m pip install -r notebooks/requirements.txt
+python -m jupyterlab notebooks/measurements.tr.ipynb
+# veya
 python -m jupyterlab notebooks/hamiltonian-check.tr.ipynb
 # veya
 python -m jupyterlab notebooks/hamiltonian.tr.ipynb

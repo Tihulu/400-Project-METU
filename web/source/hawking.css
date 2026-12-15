@@ -31,4 +31,21 @@
 }
 .hl-figure{margin:8px 0 18px;font-size:14px;color:#c5d3e2}
 .hl-figure figcaption{font-size:15px;line-height:1.4}
-#hl-point{font-variant-numeric:tabular-nums;color:var(--gold);line-height:1.35;text-align:center}
+#hl-point,.hl-reading{font-variant-numeric:tabular-nums;color:var(--gold);line-height:1.45;text-align:center;margin-top:8px}
+.hl-hint{display:block;color:#b8c5d5;font-size:13px;line-height:1.4;margin-top:5px}
+.hl-figure .hl-plot{cursor:crosshair;touch-action:pan-y;user-select:none;display:block;width:100%;font-size:15px;max-width:560px;margin:12px auto 0}
+.hl-key{display:flex;flex-wrap:wrap;gap:6px 15px;align-items:center;font-size:14px;line-height:1.3;margin-top:10px}
+.hl-key span{display:inline-flex;align-items:center;gap:6px}
+.hl-key span:before{content:"";width:9px;height:9px;background:currentColor}
+.hl-key .hl-gold{color:var(--gold)}
+.hl-key .hl-gold:before{border-radius:50%}
+.hl-key .hl-teal{color:#85dccc}
+.hl-key .hl-blue{color:#94bcff}
+.hl-key .hl-blue:before{clip-path:polygon(50% 0,100% 100%,0 100%)}
+.hl-key .hl-pink{color:#efa5d7}
+.hl-key .hl-pink:before{transform:rotate(45deg);width:8px;height:8px}
+.hl-key .hl-guide:before{width:24px;height:0;border-top:2px dashed #b3bfce}
+@media(max-width:500px){
+  .hl-figure .hl-plot{font-size:17px}
+  .hl-key{font-size:13px}
+}

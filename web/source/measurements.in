@@ -1,0 +1,64 @@
+<section class="wrap" id="measurements">
+<div class="eyebrow">«VQE measurements · Simulation|VQE ölçümleri · Benzetim»</div>
+<h2>«What do the individual shots tell me?|Tek tek ölçümler ne söylüyor?»</h2>
+<p class="intro">«Pick a point on the curve to see its counts. I trained the circuit again for each repetition and kept a fresh set of measurements for the final estimate. The shaded band shows how much the result changed between fits.|Eğriden bir nokta seçip o noktadaki sayımlara bak. Her tekrarda devreyi yeniden eğittim. Sonucu hesaplarken eğitimden bağımsız bir ölçüm dizisi kullandım. Gölgeli bölge, sonucun denemeler arasında ne kadar değiştiğini gösteriyor.»</p>
+<div class="ms-switch" role="group" aria-label="«Measured system|Ölçülen sistem»">
+<button id="ms-field" aria-pressed="true">«Hawking field|Hawking alanı» · 6 «qubits|kübit»</button>
+<button id="ms-particle" aria-pressed="false">«Test particle|Deneme parçacığı» · 4 «qubits|kübit»</button>
+</div>
+<div class="ms-panel">
+<div class="ms-settings">
+<label id="ms-observable-wrap">«Observable|Gözlenebilir»<select id="ms-observable">
+<option value="n">«Mean occupation|Ortalama doluluk» · n̄</option><option value="power">«Power spectrum|Güç spektrumu» · M dP/dω</option></select></label>
+<label>«Shots per circuit|Devre başına ölçüm»<select id="ms-shots"><option>256</option><option selected>1024</option><option>4096</option></select></label>
+<label id="ms-detector-wrap">«Simulated readout|Benzetimde okuma»<select id="ms-detector"><option value="ideal">«Sampling only|Yalnız örnekleme»</option><option value="raw">«1% bit flips|%1 bit hatası»</option><option value="fixed">«1% + final correction|%1 + son okuma düzeltmesi»</option></select></label>
+<label>«Vertical axis|Düşey eksen»<select id="ms-axis"><option value="value">«Measured value|Ölçülen değer»</option><option value="delta">«Difference from target|Hedeften fark»</option></select></label>
+</div>
+<div class="ms-grid">
+<div class="ms-wide">
+<div class="ms-caption"><h3 id="ms-heading"></h3><label><input id="ms-zoom" type="checkbox">«Zoom to selection|Seçime yakınlaş»</label></div>
+<div class="ms-key"><span class="ms-ref" id="ms-reference"></span><span class="ms-gold">«Median|Ortanca»</span><span class="ms-range">«10th–90th percentiles|10.–90. yüzdelikler»</span><span class="ms-pin">«Selected run|Seçili deneme»</span></div>
+<svg id="ms-curve" role="img"></svg>
+<div class="ms-cursor"><label id="ms-xlabel" for="ms-x"></label><input type="range" min="0" max="29" value="5" id="ms-x"><output id="ms-xvalue" for="ms-x"></output></div>
+<div id="ms-traces"><div class="ms-caption"><h3 id="ms-trace-heading"></h3><span>«Select a dot to inspect that fit|Noktayı seçip denemeyi incele»</span></div>
+<svg id="ms-trace" role="img"></svg></div>
+<p class="ms-caption-text" id="ms-caption"></p>
+</div>
+<aside class="ms-sample">
+<div class="ms-caption"><h3>«One run|Tek deneme»</h3><span id="ms-origin"></span></div>
+<output id="ms-now" aria-live="polite"></output>
+<dl id="ms-stats"></dl>
+<label id="ms-trial-wrap">«Saved fit|Kayıtlı deneme»<select id="ms-trial"></select></label>
+<div class="ms-actions"><button class="btn primary" id="ms-rerun">«Run VQE again|VQE’yi tekrarla»</button><button id="ms-revert">«Restore|Geri dön»</button></div>
+<p class="ms-caption-text">«A new run samples the circuit probabilities in this browser, including training. The saved band stays fixed.|Yeni deneme, eğitim dâhil devre olasılıklarından tarayıcıda örnekleme yapar. Kayıtlı dağılım bandı sabit kalır.»</p>
+</aside>
+</div>
+<div class="ms-raw">
+<div>
+<div class="ms-caption"><h3 id="ms-hist-title"></h3><label><input id="ms-log" type="checkbox" checked>«Log scale|Logaritmik ölçek»</label></div>
+<svg id="ms-hist" role="img"></svg>
+<p id="ms-hint" class="ms-caption-text"></p>
+</div>
+<div class="ms-formula">
+<div id="ms-quanta">
+<h3>«From counts to quanta|Sayımdan kuanta sayısına»</h3>
+<div class="eq">[[tex:\widehat n=\frac{\sum_{n=0}^7 n\,C_n}{N},\quad N=\sum_{n=0}^7 C_n]]</div>
+<p>«The three measured bits have weights 1, 2 and 4. At a 1% independent flip rate, even vacuum gives an average of 0.07. I can undo the known response in the final mean.|Ölçülen üç bitin ağırlıkları 1, 2 ve 4. Her bit bağımsız olarak %1 olasılıkla ters okunursa vakum bile ortalama 0,07 veriyor. Son ortalamada bilinen okuma etkisini düzeltebilirim.»</p>
+<div class="eq">[[tex:\widehat n_{\rm corr}=\frac{\widehat n-7p}{1-2p}]]</div>
+<p>«The correction leaves training errors in place. Small negative estimates reflect statistical fluctuations. I keep them to avoid a positive bias.|Eğitim hataları kalıyor. Düzeltmeden sonraki küçük negatif kestirimler istatistiksel dalgalanmalardan kaynaklanıyor. Ortalamayı yukarı çekmemek için bu değerleri korudum.»</p>
+<div id="ms-power-eq" hidden><div class="eq">[[tex:M\frac{dP}{d\omega}=\frac{w\widehat n}{2\pi}\sum_{\ell=0}^2(2\ell+1)\Gamma_\ell(w)]]</div>
+<p>«I keep the classical transmissions Γℓ fixed. Band power uses the mean of the 24 saved fits at each of all 30 frequencies, integrated from 0.02 to 0.60. The line shows the median.|Klasik geçiş olasılıklarını sabit tutuyorum. Bant gücü için 30 frekansın her birinde 24 kayıtlı denemenin ortalamasını alıp 0,02–0,60 aralığında integral hesaplıyorum. Grafikteki çizgi ortancayı gösteriyor.»</p></div>
+</div>
+<div id="ms-signs" hidden>
+<h3>«From four signs to energy|Dört işaretten enerjiye»</h3>
+<div class="eq">[[tex:\widehat E=\frac{s\pi}{32N}\sum_{k=0}^{15}C_k\,u_k]][[tex:s=\frac12\left(1+\frac{5}{2r}\right)^{1/4}]]</div>
+<p>«Each X-basis string k gives four signs, with 0 for +1 and 1 for −1. I use those same signs in every term of the corrected matrix. Their combined score is uₖ.|X bazındaki her k dizisi dört işaret veriyor. 0 değeri +1, 1 değeri −1 demek. Düzeltilmiş matrisin tüm terimlerinde aynı işaretleri kullanıyorum. Toplamları ağırlıklarıyla birlikte uₖ değerini veriyor.»</p>
+<div class="eq">[[tex:u_k=9+x_3+3x_2+3x_1+2x_0+2\sum_{j=0}^2x_jx_{j+1}]]</div>
+<p>«Here M = 5. The reference minimum is sπ/16. This is a new simulation of the corrected operator. <a href="#runs">See my original plots.</a>|Burada M = 5. Referans minimum sπ/16. Bu yeni benzetimde düzeltilen operatörü kullandım. <a href="#runs">Özgün grafiklerime dön.</a>»</p>
+</div>
+</div>
+</div>
+<div class="ms-footer"><button id="ms-download">«Save counts and curve · CSV|Sayımları ve eğriyi indir · CSV» ↓</button><button id="ms-share">«Copy link to this run|Bu denemenin bağlantısını kopyala»</button><span id="ms-feedback" role="status"></span></div>
+</div>
+<div class="more"><a href="ROOT_URLnotebooks/measurements.SUFFIXipynb">«Executed notebook|Çalıştırılmış defter» →</a><a href="ROOT_URLfurther/README.SUFFIXmd#measurements">«Method &amp; data|Yöntem ve veriler»</a><a href="ROOT_URLfurther/field_counts.csv">«4,320 field histograms|4.320 alan histogramı»</a><a href="ROOT_URLfurther/radius_shots.csv">«39 radii|39 yarıçap»</a><a href="#presentation-shots">«Show slides|Slaytları aç»</a></div>
+</section>

@@ -1,7 +1,7 @@
 # Variational Quantum Estimation of the Ground-State Energy of a Test Particle in a Schwarzschild-Inspired Geometry
 
 **Project website · [https://tihulu.github.io/400-Project-METU/](https://tihulu.github.io/400-Project-METU/)**  
-[Türkçe](README.tr.md) · [38-slide presentation](https://tihulu.github.io/400-Project-METU/#presentation) · [Equations](https://tihulu.github.io/400-Project-METU/#equations) · [Which simulation?](#simulation-map) · [39-radius check](https://tihulu.github.io/400-Project-METU/#normalization) · [2022 results](https://tihulu.github.io/400-Project-METU/#runs) · [Hawking lab](https://tihulu.github.io/400-Project-METU/#hawking-lab) · [Reproduce the results](#reproduce-the-results) · [Archive](#the-2022-archive)
+[Türkçe](README.tr.md) · [40-slide presentation](https://tihulu.github.io/400-Project-METU/#presentation) · [Equations](https://tihulu.github.io/400-Project-METU/#equations) · [Which simulation?](#simulation-map) · [39-radius check](https://tihulu.github.io/400-Project-METU/#normalization) · [2022 results](https://tihulu.github.io/400-Project-METU/#runs) · [VQE measurements](https://tihulu.github.io/400-Project-METU/#measurements) · [Hawking lab](https://tihulu.github.io/400-Project-METU/#hawking-lab) · [Reproduce the results](#reproduce-the-results) · [Archive](#the-2022-archive)
 
 **Çağıl Benibol** · Department of Physics, Middle East Technical University · PHYS 400 · 2022  
 Project advisor · Dr. Osman Barış Malcıoğlu
@@ -279,6 +279,27 @@ The hardest part is counting the rare frequencies. At $w=0.60$ none of 64 trials
 
 [Change the experiment](https://tihulu.github.io/400-Project-METU/#hawking-lab) · [Slides 33–38](https://tihulu.github.io/400-Project-METU/#presentation-hawking) · [Derivations and data](further/README.md#hawking-studies)
 
+### What changed when I counted the outcomes?
+
+[Run a new fit](https://tihulu.github.io/400-Project-METU/#measurements) · [Executed notebook](notebooks/measurements.ipynb) · [Raw counts](further/field_counts.csv) · [Slides 39–40](https://tihulu.github.io/400-Project-METU/#presentation-shots)
+
+I kept the fitted ratio $q$ from the Fourier experiment fixed at each frequency. Then I used Qiskit Aer to train the six-qubit circuit from counts alone. Each fit used nine circuits for training and an independent tenth circuit to read the occupation. I ran 24 fits at each of 30 frequencies, for three shot budgets and two detector settings.
+
+At $M\omega=0.12$ and 1,024 shots per circuit, the target was **0.05152** quanta. I got a median of **0.05176**. When I deliberately flipped each measured bit with a 1% probability, that climbed to **0.12061**. The three occupation bits have weights 1, 2 and 4. Even in vacuum they add an average of $7p=0.07$ for this detector.
+
+$$
+\widehat n_{\rm raw}=\frac{1}{N}\sum_{n=0}^7 n C_n,\qquad
+\widehat n_{\rm corr}=\frac{\widehat n_{\rm raw}-7p}{1-2p}.
+$$
+
+Correcting just the last readout brought the median to **0.05164**. Extra shots narrow the spread. The training bias can remain. The error rate here is a setting I chose for the simulator.
+
+![Mean occupation across frequency and shot count, showing individual readout error and the 10th to 90th percentiles over repeated fits](further/measurements.png)
+
+**Agreement at a single frequency didn't carry over to the whole spectrum.** With 4,096 shots per setting and no added readout errors, I averaged the 24 runs at each frequency. Integrating those 30 means gave $M^2P=1.13604\times10^{-4}$, 53.6% above the ideal eight-level circuit. Where the true occupation is tiny, even a small error in the fitted angles can contribute appreciably to the count. [Inspect the power spectrum](https://tihulu.github.io/400-Project-METU/?msObs=power&msN=4096#measurements).
+
+For the [test particle](further/radius_shots.csv) I repeated the corrected four-qubit experiment with a product state in the X basis. Across 39 radii and 32 fits per radius, increasing the shots per setting from 256 to 4,096 reduced the mean relative energy error from **6.78% to 0.46%**. The [measurement notes](further/README.md#measurements) show how a single histogram gives the energy.
+
 ### Can I do better on the same radial grid?
 
 For the 16-site shell I reconstructed a **four-mode** matrix from ten ideal circuit expectations. Its energy differs from the exact grid minimum by $1.08\times10^{-9}$, about 50 times less than the two-mode VQE error. Refining the grid still shifts the result by about $2\times10^{-5}$. I also tested **sample-based quantum diagonalization**. At 64 shots I missed at least one site in every trial. Adding up to two sites classically restored the full basis in 35 of 64 trials. That means solving the full matrix in those trials. [Try the shot slider](https://tihulu.github.io/400-Project-METU/#sampling) · [Method and code](further/modern.md) · [Executed notebook](notebooks/modes.ipynb)
@@ -313,7 +334,7 @@ python further/horizon_qft.py --out results/horizon_qft.csv --readout results/ho
 python web/source/verify.py
 ```
 
-Compare the output with [39 reference radii](reproduction/reference/radius.csv) and [the two noiseless fits](reproduction/reference/comparison-en.svg). [Regenerate all 16 tables](further/README.md#reproduce-the-five-calculations) or [build the site](web/README.md). The [optional IBM setup](notebooks/README.md#ibm) keeps `SEND_TO_QPU = False` by default. Check your quota and costs before enabling it.
+Compare the output with [39 reference radii](reproduction/reference/radius.csv) and [the two noiseless fits](reproduction/reference/comparison-en.svg). [Regenerate all 19 tables](further/README.md#reproduce-the-five-calculations) or [build the site](web/README.md). The [optional IBM setup](notebooks/README.md#ibm) keeps `SEND_TO_QPU = False` by default. Check your quota and costs before enabling it.
 
 <a name="explore-the-project"></a>
 

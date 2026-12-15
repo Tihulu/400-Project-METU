@@ -2,7 +2,7 @@
 
 [English](README.md) · [Proje](../README.tr.md) · [Adım adım Jupyter defteri](../notebooks/radius-study.tr.ipynb) · [Kaynaklarım ve slaytlara ilişkin düzeltmelerim](sources.tr.md)
 
-[Isıl VQE defteri](../notebooks/hawking-vqe.tr.ipynb) · [Dört mod ve örnekleme defteri](../notebooks/modes.tr.ipynb) · [Hawking ışıması için dört yeni deney](#hawking-studies) · [Deneyleri GitHub Pages’te aç](https://tihulu.github.io/400-Project-METU/tr.html#further)
+[Isıl VQE defteri](../notebooks/hawking-vqe.tr.ipynb) · [Dört mod ve örnekleme defteri](../notebooks/modes.tr.ipynb) · [Hawking ışıması için dört yeni deney](#hawking-studies) · [VQE ölçümleri](#measurements) · [Deneyleri GitHub Pages’te aç](https://tihulu.github.io/400-Project-METU/tr.html#further)
 
 [2022’deki sunumumun](../Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf) 15. slaytında özellikle küçük yarıçaplardaki sapmalara dikkat çekmiştim. Grafiğe yeniden baktığımda üç ayrı etki görüyorum. **Mavi ve kırmızı eğriler için farklı operatörler kullanmışım. Kırmızı eğri tarama sırasına bağlı. Bazı deneme durumlarının enerjisi de kendi operatörlerinin alt sınırının epey üzerinde kalmış.** Posterdeki modelde $r=1$ noktasında bir eşik yok. $r$ değerini [izotropik koordinat](https://arxiv.org/pdf/gr-qc/9608050#page=4) olarak yorumlasam bile bu taramada boğaz $r=M/2=2{,}5$ noktasında.
 
@@ -309,13 +309,81 @@ $w=0{,}12$ ve $\ell=0$ için momentum dağılımı dar paketi 12 kübitlik ızga
 
 [Defter](../notebooks/wave-packet.tr.ipynb) · [Kod](wave_packet.py) · [30 saçılma hesabı](wave_packet.csv) · [Testler](test_wave_packet.py)
 
+<a name="measurements"></a>
+
+## 12 · Daha çok ölçüm yaparsam okuma hatası gider mi?
+
+[Ayarları değiştir](https://tihulu.github.io/400-Project-METU/tr.html#measurements) · [Defteri çalıştır](../notebooks/measurements.tr.ipynb) · [Grafikleri çiz](plot_measurements.py)
+
+Optimizasyonda yalnızca ölçüm sonuçlarını kullandım. Açıları belirledikten sonra devreyi bu açılarda yeniden ölçtüm. **Her devre ayarı için** $S=256$, $1\,024$ veya $4\,096$ ölçüm yaptım. Grafikteki her nokta, son okuma da dahil olmak üzere baştan sona tekrarladığım deneylerin özeti. Bantlar 10. ile 90. yüzdelikler arasını gösteriyor. Buradan deneyi tekrarladığımda sonuçların ne kadar değişebileceğini görebiliyorum.
+
+### Altı kübit · tek bir alan modunun doluluğu
+
+Her frekansta $q$ değerini 8. bölümdeki [14 kübitli Fourier hesabından](horizon_flux.csv) alıp sabit tuttum. Örneklemeye 6. bölümdeki altı kübitli devreyle başladım. Açıları 9. bölümdeki paralel Rotosolve yöntemiyle belirledim. Üç ayrı açı seçimini $X,Y,Z$ bazlarının her birinde ölçmek için toplam $9S$ ölçüm gerekiyor. Sonra $Z$ bazında $S$ yeni ölçüm aldım. A yazmacındaki $n=0,\ldots,7$ doluluklarının her birini kaç kez gördüğümü $c_n$ ile gösteriyorum. Güç spektrumu için yine klasik geçiş olasılıklarını kullandım.
+
+$$
+\widehat n=\frac{1}{S}\sum_{n=0}^7 n c_n,\qquad
+M\frac{dP}{d\omega}=\frac{w\widehat n}{2\pi}\sum_{\ell=0}^2(2\ell+1)\Gamma_\ell(w).
+$$
+
+Her ayarda optimizasyonu Qiskit Aer ile 24 kez tekrarladım. Bir seride **hem eğitimde hem son okumada** her biti diğerlerinden bağımsız olarak $p=0{,}01$ olasılıkla yanlış okudum. İkinci seride $p=0$ aldım. Kapıları ideal tuttum. Bu benzetimde okuma hatasının olasılığını baştan biliyorum.
+
+![Frekansa ve ölçüm sayısına göre skaler alanın ortalama doluluğu ve yüzde bir okuma hatasının etkisi](measurements.tr.png)
+
+Üç bitin ağırlığı 1, 2 ve 4. Vakumu kusursuz hazırlasam bile %1 okuma hatasıyla beklenen değer $7p=0{,}07$ oluyor. Bulduğum açılarda devrenin gerçek ortalama doluluğuna $n_{\rm fit}$ dersem okumanın beklenen değerini ve düzeltmeyi şöyle yazabilirim.
+
+$$
+\eta=1-2p,\qquad
+\mathbb E[\widehat n\mid n_{\rm fit}]=\eta n_{\rm fit}+7p,\qquad
+\widehat n_{\rm corr}=\frac{\widehat n-7p}{\eta}.
+$$
+
+Ölçülen ortalama vakum için beklediğim kaymanın altında kalırsa düzeltilmiş kestirim negatif çıkabiliyor. Bu değerleri sıfıra yuvarlamak ortalamayı yukarı çekeceği için oldukları gibi bıraktım.
+
+**Düzeltmeden sonra neden hâlâ fark var?** Eğitimde tek bir işaretin beklenen değeri $\eta$ ile çarpılıyor. İki işaretin çarpımında bu katsayı $\eta^2$ oluyor. $t_j=q^{2^j/2}$ için $j$ çiftine ait maliyetin beklenen değeri şu biçimi alıyor.
+
+$$
+x_j=\frac{2t_j}{1+t_j^2},\qquad z_j=\frac{1-t_j^2}{1+t_j^2},
+$$
+
+$$
+\mathbb E[C_j(\theta_j)]=\frac34-
+\frac{\eta^2+2\eta z_j\cos\theta_j+2\eta^2 x_j\sin\theta_j}{4}.
+$$
+
+Minimumun yeri $\theta_j^\star=\operatorname{atan2}(\eta x_j,z_j)$ açısına kayıyor. Bu açıları $n_{\rm fit}=\sum_{j=0}^2 2^j\sin^2(\theta_j^\star/2)$ ifadesine koyarak **ölçüm sayısı sonsuza giderken** ne beklediğimi hesaplayabilirim. $w=0{,}12$ ve $p=0{,}01$ için ham ortalama 0,118725’e yaklaşıyor. Yalnızca son okumayı düzeltince 0,049719 buluyorum. Sekiz düzeyli hedef 0,051515. Eğitim sırasındaki hata açılara yansımış durumda.
+
+[Benzetim](field_shots.py) · [180 özet](field_shots.csv) · [4.320 son okumanın histogramları](field_counts.csv)
+
+### Dört kübit · deneme parçacığının enerjisi
+
+Karşılaştırmak için $M=5$ alıp posterdeki matrisin düzeltilmiş biçimine, $H=sK$ hesabına döndüm. Sekiz Pauli teriminin tümünü $X$ bazında ölçebiliyorum. Her $b_3 b_2 b_1 b_0$ sonucu için $u_j=(-1)^{b_j}$ yazıyorum. Her ölçümde sekiz terimi birlikte hesaplayarak aralarındaki bağıntıları koruyorum.
+
+$$
+E(b)=\frac{s\pi}{32}\left[9+u_3+3u_2+3u_1+2u_0+
+2(u_3u_2+u_2u_1+u_1u_0)\right],\qquad
+\widehat E=\frac1S\sum_b c_b E(b).
+$$
+
+Dört açıyı $0,2,1,3$ sırasıyla tek tek değiştirdim. Eğitim için $12S$ ölçüm yaptım. Sonra $X$ bazında $S$ yeni ölçüm aldım. Kapıları ve okumayı ideal tutup Qiskit durum vektörünün olasılıklarından örnekler çektim. Her ölçüm bütçesi için 39 yarıçapın her birinde deneyi 32 kez tekrarladım. [Yarıçap tablosunun](radius_shots.csv) her satırında ilk denemenin açılarını ve 16 olası sonucun sayımlarını da sakladım.
+
+$r=1$ için ilk denemedeki 256 ölçümde `0001` bir kez, `0100` dört kez, `0101` ise 251 kez çıktı. Diğer sonuçların sayımı sıfırdı. Buradan
+
+$$
+\widehat E = \frac{s\pi}{32}\frac{16+4(10)+251(2)}{256}=0{,}146346
+$$
+
+buluyorum. Ölçüm sayısını artırdığımda 32 denemenin ortancası sırasıyla 0,139265, 0,135200 ve 0,134593 çıktı. Kesin minimum 0,134282. Bu örnekte her bit dizisi bir özdeğere karşılık geldiğinden tek bir ölçüm bile minimumun altında enerji veremez. Bu kontrol, ortak ölçüm bazı sayesinde mümkün.
+
+[Parçacık benzetimi](radius_shots.py) · [Kesin minimumlar](PHYS400-39-radius.csv) · [Ölçüm defteri](../notebooks/measurements.tr.ipynb)
+
 <a name="dört-hesabı-yeniden-çalıştırma"></a>
 
 <a name="beş-hesabı-yeniden-çalıştırma"></a>
 
 ## Hesapları yeniden çalıştırma
 
-Deponun ana klasöründe [Python 3.12 ortamını](../notebooks/README.tr.md) etkinleştirip aşağıdaki komutları Bash’te çalıştır. Defterler depodaki tabloları kullanıp seçili hesapları tekrarlar. Aşağıdaki komutlar 16 tabloyu `results/` klasöründe yeniden üretir. `horizon_qft.py` içindeki `--flux` seçeneği [depodaki saçılma tablosunu](scattering.csv) okur.
+Deponun ana klasöründe [Python 3.12 ortamını](../notebooks/README.tr.md) etkinleştirip aşağıdaki komutları Bash’te çalıştır. Defterler depodaki tabloları kullanıp seçili hesapları tekrarlar. Aşağıdaki komutlar 19 tabloyu ve ölçüm grafiğinin iki dildeki sürümlerini `results/` klasöründe yeniden üretir. `horizon_qft.py` içindeki `--flux` seçeneği [depodaki saçılma tablosunu](scattering.csv) okur. [Kurulum listesine](../notebooks/requirements.txt) Qiskit Aer 0.17.2’yi ekledim. Bu benzeticiyi kullanan `field_shots.py` girdilerini [depodaki Fourier sonuçlarından](horizon_flux.csv) alır.
 
 ```bash
 python -m pip install -r notebooks/requirements.txt
@@ -337,7 +405,10 @@ python further/horizon_qft.py --out results/horizon_qft.csv \
 python further/thermal_optimizers.py --out results/thermal_optimizers.csv
 python further/squeezing.py --out results/squeezing.csv
 python further/wave_packet.py --out results/wave_packet.csv
+python further/field_shots.py --out results/field_shots.csv --counts results/field_counts.csv
+python further/radius_shots.py --out results/radius_shots.csv
+python further/plot_measurements.py --input results/field_shots.csv --out results/
 python -m jupyterlab notebooks/radius-study.tr.ipynb
 ```
 
-`--check` seçeneği, kayıtlı optimizasyon sonuçlarındaki açıları, olasılıkları, sayımları ve enerjileri Qiskit ve Fourier matrisiyle denetler. Enerjileri ve artıkları buradaki tablolarla karşılaştırabilirsin. Komut sırasıyla ilk on tabloda başlık dışında 39, 100, 7, 216, 121, 13, 90, 30, 30 ve 9 satır var. Üç Fourier tablosunda 15, 10 ve 30 satır bulunuyor. Son üç tabloda 45 optimizasyon karşılaştırması, 90 sıkıştırma devresi ve 30 dalga paketi hesabı var. Son basamaklar ve optimizasyonun izlediği yol platforma göre değişebilir.
+`--check` seçeneği, kayıtlı optimizasyon sonuçlarındaki açıları, olasılıkları, sayımları ve enerjileri Qiskit ve Fourier matrisiyle denetler. Enerjileri ve artıkları buradaki tablolarla karşılaştırabilirsin. Komut sırasıyla ilk on tabloda başlık dışında 39, 100, 7, 216, 121, 13, 90, 30, 30 ve 9 satır var. Üç Fourier tablosunda 15, 10 ve 30 satır bulunuyor. Ardından 45 optimizasyon karşılaştırması, 90 sıkıştırma devresi ve 30 dalga paketi hesabı geliyor. Son üç dosyada alan için 180 özet ve 4.320 sayım kaydı ile yarıçap taramasından 117 özet var. Son basamaklar ve optimizasyonun izlediği yol platforma göre değişebilir.
