@@ -104,6 +104,21 @@ def run(page, root, lang):
     assert field("temp").inner_text() == "—" and field("observed").is_visible()
     field("reset").click()
     assert field("fit").input_value() == "region" and isclose(value("observed"), 1.68e-5)
+    # Follow the same settings through both tools in the selected language.
+    field("f").fill("-6.4723")
+    field("z").fill("3.4")
+    field("mass").fill("3.733835021e28")
+    field("observatory").click()
+    page.locator("#ratio[data-value]").wait_for()
+    assert page.locator("html").get_attribute("lang") == other
+    assert "RAE-2" in page.locator("#obs-title").inner_text()
+    assert isclose(float(page.locator("#ratio").get_attribute("data-value")), 1.72966e-43, rel_tol=1e-5)
+    page.locator('[data-preset="comptel"]').click()
+    page.locator("#back").click()
+    field("mass").wait_for()
+    assert isclose(float(field("mass").input_value()), 1.21e13)
+    assert isclose(float(field("f").input_value()), -6.4723)
+    assert isclose(float(field("z").input_value()), 3.4)
     print(lang, page.viewport_size["width"], "px · sky comparison, language, reload and downloads OK")
 
 

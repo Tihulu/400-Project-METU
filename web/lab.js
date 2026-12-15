@@ -2277,6 +2277,8 @@ const study={"targets":[[0,1,0,0.09817477042468095,0.0992293822163524],[0,1,1,0.
   function update(){
     const m=+$('mass').value, z=+$('z').value, f=10**(+$('f').value), all=$('fit').value==='all';
     const valid=$('mass').validity.valid&&m>0;
+    $('observatory').href=(tr?'observatory/tr.html':'observatory/index.html')+
+      (valid?'?'+new URLSearchParams({mass:String(m),fraction:String(f),z:String(z)}):'');
     live=valid&&m>=1e12&&m<=1e14;
     window.dispatchEvent(new CustomEvent('skymass',{detail:{kg:valid?m:null}}));
     const kt=thermalMass/m;

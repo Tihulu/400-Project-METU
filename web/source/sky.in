@@ -9,6 +9,7 @@
 <label>«Black hole mass (kg)|Kara delik kütlesi (kg)» <input id="sk-mass" value="2e12" type="number" step="any" min="1" max="1e50"></label>
 <button id="sk-reset">ICON(reset)«Reset|Sıfırla»</button>
 </div>
+<div class="sk-multi"><span>«Compare this mass with radio, gamma-ray and microlensing data.|Bu kütleyi radyo, gama ışını ve kütleçekimsel mikro merceklenme verileriyle karşılaştır.»</span><a id="sk-observatory" href="observatory/«index.html|tr.html»">«Open observatory|Gözlemevini aç» ↗</a></div>
 <div class="sk-temps" aria-live="polite">
 <div>«Hawking temperature|Hawking sıcaklığı» <b id="sk-temp"></b></div>
 <div>«Thermal energy|Isıl enerji» kT <b id="sk-kt"></b></div>

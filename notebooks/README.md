@@ -72,6 +72,8 @@ Start with the six-qubit calculation. I give it the temperature $T_H=1/(8\pi M)$
 
 ## Can we compare Hawking radiation with gamma-ray data?
 
+**[From a Hawking photon to a sky measurement](observatory.ipynb)** · [Open the observatory](https://tihulu.github.io/400-Project-METU/observatory/). I start with one source at 1 pc and a radio beam. I then use Galactic and cosmological populations for SPI, COMPTEL and EGRET, check the six-qubit occupation against the Bose prediction and interpolate three OGLE limits that use gravitational lensing. Run `python further/observatory.py` from the repository root for the numerical checks.
+
 In the **[sky notebook](sky.ipynb)** I switch from a scalar field to photons. I integrate the predicted primary photon intensity from primordial black holes over the same ten energy bins as the [EGRET extragalactic background estimates](../further/egret.csv). [Vary the black hole mass and fraction of dark matter](https://tihulu.github.io/400-Project-METU/#sky-lab). In which bin does the model come closest to the measured background? The comparison alone cannot establish a detection of Hawking radiation.
 
 ## What can I learn from the counts?
@@ -110,6 +112,7 @@ python -m jupyterlab notebooks/quantum-bridge.ipynb
 # or
 python -m jupyterlab notebooks/particle.ipynb
 # or
+python -m jupyterlab notebooks/observatory.ipynb
 python -m jupyterlab notebooks/sky.ipynb
 # or
 python -m jupyterlab notebooks/radial-targets.ipynb

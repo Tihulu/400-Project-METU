@@ -2,7 +2,7 @@
 
 *Schwarzschild geometrisinden esinlenen bir modelde deneme parçacığının temel durum enerjisinin varyasyonel kuantum yöntemiyle kestirimi*
 
-[English](README.md) · **[VQE laboratuvarını aç](https://tihulu.github.io/400-Project-METU/lab/tr.html)** · [Yedi sayfalık rapor](lab/report.tr.pdf) · [Çalıştırılmış Jupyter defteri](lab/walkthrough.tr.ipynb) · [Kod ve veriler](lab/README.tr.md)
+[English](README.md) · **[VQE laboratuvarını aç](https://tihulu.github.io/400-Project-METU/lab/tr.html)** · [Yedi sayfalık rapor](lab/report.tr.pdf) · [Çalıştırılmış Jupyter defteri](lab/walkthrough.tr.ipynb) · [Kod ve veriler](lab/README.tr.md) · **[Hawking Gözlemevi](https://tihulu.github.io/400-Project-METU/observatory/tr.html)**
 
 ## İki küresel duvar arasındaki parçacık
 
@@ -402,6 +402,14 @@ Yalnızca son okumayı düzeltince ortanca **0,05164** oldu. Ölçüm sayısın�
 [Deneme parçacığı](further/radius_shots.csv) için düzeltilmiş dört kübitlik operatöre döndüm. Çarpım durumunu X bazında ölçtüm. Her yarıçapta 32 deneme yaptım. Ayar başına ölçüm sayısı 256’dan 4.096’ya çıkınca 39 yarıçaptaki ortalama bağıl enerji hatası **%6,78’den %0,46’ya** düştü. [Ölçüm notlarında](further/README.tr.md#measurements) tek bir histogramdan enerjiyi nasıl bulduğumu gösterdim.
 
 ### Hawking fotonlarını gözlemle karşılaştırabilir miyim?
+
+**[Çok Dalga Boylu Hawking Gözlemevi](https://tihulu.github.io/400-Project-METU/observatory/tr.html)** · [Çalıştırılmış defter](notebooks/observatory.tr.ipynb) · [Kod](further/observatory.py) · [Veriler, birimler ve kaynaklar](further/observatory/)
+
+Önce $3{,}73\times10^{28}$ kg kütleli bir kara deliğe baktım. Foton sayısı tayfı **392 kHz** civarında, RAE-2’nin iki radyo kanalı arasında tepe yapıyor. Kaynak 1 pc uzakta, antenin gördüğü katı açı 1 sr ise beklenen akı yoğunluğu, gökyüzü arka planına uydurulan eğrinin yalnızca **$1{,}73\times10^{-43}$** katı. Peki bu kütledeki cisimlerin sayısını başka yoldan sınırlayabilir miyiz? [OGLE’nin mikro merceklenme verileriyle](https://tihulu.github.io/400-Project-METU/observatory/tr.html#ogle) bu cisimlerin karanlık maddedeki payına bakabiliyoruz. Yayımlanan eğrilerde komşu kütleler arasından hesapladığım %95 üst sınır, en sıkı varsayımla **%0,28**. Diğer iki modelde **%0,73** ve **%0,62** buldum.
+
+Sonra [5 MeV örneğini aç](https://tihulu.github.io/400-Project-METU/observatory/tr.html?mass=1.21e13). Bu enerji hem INTEGRAL/SPI hem COMPTEL aralığında. İkisi arasında geçiş yapınca Galaksi merkezi doğrultusu ile yüksek Galaktik enlemlerdeki arka plan için neden farklı hesaplar gerektiğini görebilirsin. Sinyalin arka plana oranında analitik tayfı kullandım. Devrenin örneklediği frekanslarda ise Bose dağılımını, ideal VQE sonucunu ve 24 Qiskit Aer tekrarını karşılaştırdım. Kübitlerle mod doluluğunu tahmin ettim. Geometriyi, foton geçiş olasılığını ve kırmızıya kaymayı ayrıca hesaba kattım.
+
+#### EGRET bantlarına yakından bakalım
 
 [EGRET ile karşılaştır](https://tihulu.github.io/400-Project-METU/tr.html#sky-lab) · [Çalıştırılmış defter](notebooks/sky.tr.ipynb) · [Gözlem tablosu](further/egret.csv) · [Hesap](further/sky.py) · [On bant](further/sky.csv) · [45–46. slaytlar](https://tihulu.github.io/400-Project-METU/tr.html#presentation-sky)
 

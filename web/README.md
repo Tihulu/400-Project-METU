@@ -17,6 +17,7 @@ I built this page around the two curves in my 2022 talk. The [50-slide presentat
 | Panel | Where the values come from |
 | --- | --- |
 | [Particle calculator](https://tihulu.github.io/400-Project-METU/#particle-lab) · [Slide 43](https://tihulu.github.io/400-Project-METU/#presentation-particle) | Select a rest mass and momenta, switch between proper distance and areal radius, then compare the local and conserved energy. [Source](source/particle.js) · [Python](../further/particle.py) |
+| [Multi-Wavelength Hawking Observatory](https://tihulu.github.io/400-Project-METU/observatory/) · [Türkçe](https://tihulu.github.io/400-Project-METU/observatory/tr.html) | Start at 392 kHz. Change the distance and beam, then select 5 MeV and switch from COMPTEL to INTEGRAL/SPI. Compare simulated shot budgets or open [OGLE](https://tihulu.github.io/400-Project-METU/observatory/#ogle) to test abundance independently of the emission model. [Data and equations](../further/observatory/) · [Executed notebook](../notebooks/observatory.ipynb) |
 | [EGRET comparison](https://tihulu.github.io/400-Project-METU/#sky-lab) · [Slide 45](https://tihulu.github.io/400-Project-METU/#presentation-sky) | Transfer the mass or [start at 10 M☉](https://tihulu.github.io/400-Project-METU/?skyMass=star#sky-lab). Follow the peak from 737 Hz into the gamma-ray band as you reduce the mass. Export the single-source spectrum or choose **Compare** for a population at 2 × 10¹² kg. [The browser](source/sky.js) integrates [spin-one transmission](../further/photon_barrier.csv) in the bins of [Strong et al. (2004), Table 2](https://arxiv.org/pdf/astro-ph/0405441#page=4). Change the abundance and compare the ratio of the two lowest bins. Download the ten bands as CSV. |
 | [Gaussian packet](https://tihulu.github.io/400-Project-METU/#packet-lab) | Change the phase $\phi_j=2\pi k_0 j/16$. The four-qubit inverse QFT samples signed mode $k$. The calculator adds $kh/B$ to the selected local radial momentum for box length $B$ and holds the transverse momentum fixed. |
 | [Photon occupation](https://tihulu.github.io/400-Project-METU/#qsky-panel) | Six qubits form three $R_y$–CX pairs. The angles come directly from $q=e^{-8\pi w}$ without VQE training. Read the three least significant bits as $n=0,\ldots,7$. The sky integral stays classical. |
@@ -53,7 +54,7 @@ Qiskit’s `StatevectorSampler` samples locally. Import `counts.json` into the s
 
 ## GitHub Pages
 
-The public site is served from the root of [`gh-pages`](https://github.com/Tihulu/400-Project-METU/tree/gh-pages). I keep the editable sources here on `main`. For a new release, build and verify locally, then publish the entire web/lab/ subdirectory plus the twelve runtime files listed below at the root of `gh-pages` alongside `.nojekyll`. Keep the existing branch history. Both languages use paths relative to this project, including [tr.html](https://tihulu.github.io/400-Project-METU/tr.html#paper).
+The public site is served from the root of [`gh-pages`](https://github.com/Tihulu/400-Project-METU/tree/gh-pages). I keep the editable sources here on `main`. For a new release, build and verify locally, then publish both `web/lab/` and `web/observatory/` in full, plus the twelve runtime files listed below at the root of `gh-pages` alongside `.nojekyll`. Keep the existing branch history. Both languages use paths relative to this project, including [tr.html](https://tihulu.github.io/400-Project-METU/tr.html#paper).
 
 ```text
 index.html  tr.html  lab.js  lab-data.js  lab.css  math.css  type.css
@@ -85,6 +86,8 @@ python web/source/verify.py
 
 For an optional browser check, install Python Playwright and its Chromium browser, then run `python web/source/check-sky.py`. The [test](source/check-sky.py) serves the built files on localhost and checks the spectra, language switch, mass presets and both CSV downloads on desktop and mobile layouts.
 
+Run `python web/source/check-observatory.py` with the same browser setup for both languages, the 30 sky points, fitted references, exports, shot distributions and lens limits. The sky test also follows the link into the observatory and back. The [builder](source/observatory.cjs) reads the first line of the newly built `lab.js` and the [observational CSVs](../further/observatory/). Edit the [bilingual template](source/observatory.in), [physics](observatory/physics.js), [controls](observatory/view.js) and [styles](observatory/style.css) directly. Rebuild both languages after any change so cached assets get new content hashes.
+
 The verifier recomputes five spectra with NumPy, compares the archived PNGs byte-for-byte, checks internal links and confirms that the seven displayed Python blocks match [the script](vqe_example.py). It also compares the numerical panels to six CSV tables in [further](../further/). Keep those tables and the original radial notebook in the checkout. The [paper comparison](source/paper.in) includes the four-sign calculation and the mass comparison. The [experiment templates](source/experiments.in), [JavaScript](source/experiments.js) and [styles](source/experiments.css) are bundled by `make.py`. To update the generated files after editing [the templates and code](source/), run
 
 ```bash
@@ -92,6 +95,7 @@ npm ci --prefix web/source --ignore-scripts
 python web/source/figures.py
 python web/source/make.py
 node web/source/bundle.cjs
+node web/source/observatory.cjs
 node web/source/research.cjs
 node web/source/research-test.cjs
 python web/source/verify.py
@@ -108,6 +112,8 @@ python web/source/verify.py
 [Beş hedefi karşılaştır](https://tihulu.github.io/400-Project-METU/tr.html#check) · [41–42. slaytlar](https://tihulu.github.io/400-Project-METU/tr.html#presentation-targets) · [Defter](../notebooks/radial-targets.tr.ipynb)
 
 Başlangıçta $M=5$, $r=1$. Hedefleri ayrı ayrı açıp kapatabilir, her $H=aK$ için $a\pi/16$ ile VQE sonucunu karşılaştırabilirsin. Arşiv grafiği yalnız $M=5$ için 0,1’den başlayan taramaya ait. Pembe eğri $m=1$ için $K/\psi^4$ uzaysal kinetik terimini gösteriyor.
+
+[Hawking Gözlemevi](https://tihulu.github.io/400-Project-METU/observatory/tr.html) kütleyi, karanlık madde payını ve kırmızıya kayma sınırını EGRET panelinden alıyor. Radyo örneğinde uzaklığı iki katına çıkar. Ardından 5 MeV’de aynı kütle için COMPTEL ve SPI sonuçlarını incele. [Türkçe defter](../notebooks/observatory.tr.ipynb) hesapları adım adım gösteriyor.
 
 [Parçacık hesabında](https://tihulu.github.io/400-Project-METU/tr.html#particle-lab) kara deliğin kütlesini [EGRET karşılaştırmasına](https://tihulu.github.io/400-Project-METU/tr.html#sky-lab) aktar. [10 M☉ örneğinde](https://tihulu.github.io/400-Project-METU/tr.html?skyMass=star#sky-lab) 737 Hz civarındaki tepeyi bul. Kütleyi azalt ve tepenin gama ışınlarına doğru nasıl kaydığını izle. **Karşılaştır** ile 2 × 10¹² kg için 30–50 MeV bandını aç. İlk bandı eşleştirdikten sonra ikincisine bak. [43. slayt](https://tihulu.github.io/400-Project-METU/tr.html#presentation-particle) ve [45. slayt](https://tihulu.github.io/400-Project-METU/tr.html#presentation-sky) bu iki hesabı özetliyor.
 

@@ -1,6 +1,6 @@
 # Variational Quantum Estimation of the Ground-State Energy of a Test Particle in a Schwarzschild-Inspired Geometry
 
-[Türkçe](README.tr.md) · **[Open the VQE lab](https://tihulu.github.io/400-Project-METU/lab/)** · [Seven-page report](lab/report.pdf) · [Executed notebook](lab/walkthrough.ipynb) · [Code and data](lab/README.md)
+[Türkçe](README.tr.md) · **[Open the VQE lab](https://tihulu.github.io/400-Project-METU/lab/)** · [Seven-page report](lab/report.pdf) · [Executed notebook](lab/walkthrough.ipynb) · [Code and data](lab/README.md) · **[Hawking Observatory](https://tihulu.github.io/400-Project-METU/observatory/)**
 
 ## A particle between two spherical walls
 
@@ -400,6 +400,14 @@ Correcting just the last readout brought the median to **0.05164**. Extra shots 
 For the [test particle](further/radius_shots.csv) I repeated the corrected four-qubit experiment with a product state in the X basis. Across 39 radii and 32 fits per radius, increasing the shots per setting from 256 to 4,096 reduced the mean relative energy error from **6.78% to 0.46%**. The [measurement notes](further/README.md#measurements) show how a single histogram gives the energy.
 
 ### Can I compare Hawking photons with observations?
+
+**[Multi-Wavelength Hawking Observatory](https://tihulu.github.io/400-Project-METU/observatory/)** · [Executed notebook](notebooks/observatory.ipynb) · [Code](further/observatory.py) · [Data, units and sources](further/observatory/)
+
+I started with a mass of $3.73\times10^{28}$ kg. The photon number spectrum peaks near **392 kHz**, between two RAE-2 radio channels. For one black hole at 1 pc in a beam of 1 sr, the predicted flux density is just **$1.73\times10^{-43}$** of the fitted sky background. At the same mass, [OGLE microlensing](https://tihulu.github.io/400-Project-METU/observatory/#ogle) can tell us something about abundance without measuring those photons. Interpolating the published curves gives a 95% upper limit of **0.28%** of dark matter in compact objects of that mass under the strict assumptions, or **0.73%** and **0.62%** under the two relaxed models.
+
+Try [5 MeV](https://tihulu.github.io/400-Project-METU/observatory/?mass=1.21e13) next. Both INTEGRAL/SPI and COMPTEL cover that energy. Switch between them to see why a Galactic line of sight and a high-latitude background require different calculations. For each comparison I use the analytic spectrum for the sky ratio, then compare Bose, ideal VQE and 24 Qiskit Aer repeats over the frequencies the circuit sampled. The qubits estimate occupation. Geometry, photon transmission and redshift enter separately.
+
+#### A closer look at the EGRET bands
 
 [Compare with EGRET](https://tihulu.github.io/400-Project-METU/#sky-lab) · [Executed notebook](notebooks/sky.ipynb) · [Data](further/egret.csv) · [Calculation](further/sky.py) · [Ten bins](further/sky.csv) · [Slides 45–46](https://tihulu.github.io/400-Project-METU/#presentation-sky)
 

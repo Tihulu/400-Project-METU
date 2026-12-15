@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="«en|tr»">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>«Multi-Wavelength Hawking Observatory|Çok Dalga Boylu Hawking Gözlemevi» · METU PHYS 400</title>
+<meta name="description" content="«Compare primary Hawking photons with radio and gamma-ray data and check independent OGLE microlensing limits.|Birincil Hawking fotonlarını radyo ve gama ışını gözlemleriyle karşılaştır, OGLE mikro merceklenme sınırlarını incele.»">
+<link rel="icon" href="../orbit.svg"><link rel="stylesheet" href="../type.css"><link rel="stylesheet" href="../math.css"><link rel="stylesheet" href="style.css">
+<script defer src="data.js"></script><script defer src="physics.js"></script><script defer src="view.js"></script>
+</head>
+<body>
+<header><nav class="wrap"><a id="back" class="brand" href="../«index.html|tr.html»#sky-lab"><img src="../orbit.svg" alt="" width="42" height="42"><span><b>METU</b> Physics Graduate Project</span></a>
+<div class="links"><a href="#circuit">«Quantum circuit|Kuantum devresi»</a><a href="#ogle">OGLE</a><a href="#methods">«Methods|Yöntem»</a></div>
+<a id="language" lang="«tr|en»" href="«tr.html|index.html»">«Türkçe|English» ↗</a></nav></header>
+<main class="wrap">
+<div class="title">
+<div class="eyebrow">PHYS 400 <span></span> «Observational tests|Gözlemsel sınamalar»</div>
+<h1>«Multi-Wavelength Hawking Observatory|Çok Dalga Boylu Hawking Gözlemevi»</h1>
+<p>«Could we pick out Hawking photons against the sky? Move the mass slider to see which instrument covers the peak. Then compare the predicted signal with the measured background.|Hawking fotonlarını gökyüzü arka planından ayırt edebilir miyiz? Kütleyi değiştirip tepenin hangi teleskobun aralığına girdiğini izle. Sonra beklenen sinyali gözlemle karşılaştır.»</p>
+</div>
+<noscript>«Enable JavaScript for the plots or use the|Grafikler için JavaScript’i aç veya şu defteri kullan» <a href="https://github.com/Tihulu/400-Project-METU/blob/main/notebooks/observatory.«ipynb|tr.ipynb»">Jupyter notebook</a>.</noscript>
+<section id="sky" class="console">
+<div class="toolbar">
+<div role="group" aria-label="«Mass examples|Kütle örnekleri»" class="presets">
+<button data-preset="radio">392 kHz</button><button data-preset="spi">0«.|,»61 MeV</button><button data-preset="comptel">5 MeV</button><button data-preset="egret">30 MeV</button><button data-preset="star">10 M☉</button></div>
+<div class="actions"><button id="share">«Copy link|Bağlantıyı kopyala» ↗</button><button id="reset">↺ «Reset|Sıfırla»</button></div>
+</div>
+<div class="source-grid">
+<div class="setmass">
+<label for="mass">«Black hole mass|Kara delik kütlesi» <span id="solar"></span></label>
+<div class="field"><input type="number" step="any" min="1" max="1e50" id="mass" value="3.733835021e28" aria-describedby="validation"><b>kg</b></div>
+<p role="alert" id="validation" hidden>«Enter 1 to 10⁵⁰ kg. The plots are paused.|1 ile 10⁵⁰ kg arasında bir değer gir. Grafikler duraklatıldı.»</p>
+<input id="sweep" aria-label="«Mass on a logarithmic scale|Logaritmik ölçekte kütle»" type="range" min="12" max="32" step="any">
+<div class="ends"><span id="min-m"></span><span id="max-m"></span></div>
+</div>
+<div class="readouts" aria-live="polite">
+<div>«Temperature|Sıcaklık»<strong id="temp"></strong></div>
+<div>«Photon number peak|Sayı spektrumunun tepesi»<strong class="amber" id="peak"></strong></div>
+<div>«Frequency|Frekans»<strong id="hz"></strong></div>
+</div>
+</div>
+<div id="active">
+<div class="map-title"><b>«Photon energy at emission|Yayım anındaki foton enerjisi»</b><span>«Log scale · before redshift|Logaritmik ölçek · kırmızıya kaymadan önce»</span></div>
+<svg id="map" role="img" aria-label="«Peak and instrument energy coverage|Tepe ve aygıtların enerji aralıkları»"></svg>
+<div class="auto"><label>«Compare with|Gözlem seç»<select id="instrument"><option value="auto">«Automatic|Otomatik»</option><option value="radio">RAE-2</option><option value="spi">INTEGRAL/SPI</option><option value="comptel">COMPTEL</option><option value="egret">EGRET</option></select></label>
+<p id="selection" role="status"></p><button id="match">«Move peak into range|Tepeyi aralığa taşı»</button></div>
+</div>
+</section>
+<div id="results">
+<section id="observations">
+<div class="eyebrow">01 <span></span> «Sky measurements|Gökyüzü ölçümleri»</div>
+<div class="headline"><h2 id="obs-title"></h2><a id="citation" target="_blank" rel="noopener">«Data source|Veri kaynağı» ↗</a></div>
+<p id="obs-intro"></p>
+<div class="workbench">
+<aside>
+<div id="single">
+<label for="dist">«Distance to source|Kaynağa uzaklık»<output id="dist-out"></output></label>
+<input id="dist" type="range" min="-2" max="5" step=".01" value="0">
+<div class="ends"><span>«0.01 pc|0,01 pc»</span><span>100 kpc</span></div>
+<label for="beam">«Beam solid angle|Hüzmenin katı açısı»<output id="beam-out"></output></label>
+<input id="beam" type="range" min="-6" max="1" step=".01" value="0">
+<div class="ends"><span>10⁻⁶ sr</span><span>10 sr</span></div>
+<p>«Double the distance and the signal falls to a quarter. I assume a uniform beam and no absorption. Both choices affect this estimate.|Uzaklık iki katına çıkınca akı dörtte bire iner. Hüzmeyi düzgün kabul ettim ve soğurmayı ihmal ettim. İkisi de tahmini etkiler.»</p>
+</div>
+<div id="population">
+<label for="fraction">«Dark matter fraction|Karanlık madde payı» <output id="fraction-out"></output></label>
+<input id="fraction" type="range" min="-12" max="0" step="any" value="-7"><div class="ends"><span>10⁻¹²</span><span>1</span></div>
+<div id="cosmic"><label for="z">«Maximum redshift|En yüksek kırmızıya kayma» <output id="z-out"></output></label>
+<input id="z" type="range" min=".1" max="10" step=".1" value="5"><div class="ends"><span>«0.1|0,1»</span><span>10</span></div>
+<p>«I integrate over a population with one mass. The redshift changes the energy of the arriving photons.|Tek kütleli bir topluluğun katkısını hesaplıyorum. Kırmızıya kayma bize ulaşan fotonların enerjisini değiştirir.»</p></div>
+<div id="galactic"><label for="column">«Effective column Σ|Etkin sütun yoğunluğu Σ» <output id="column-out"></output></label>
+<input id="column" type="range" min=".01" max="2" step=".01" value=".3"><div class="ends"><span>«0.01|0,01»</span><span>2 kg/m²</span></div>
+<p>«Choose an illustrative excess dark matter column toward the Galactic centre. SPI measured the Galactic continuum with a different spatial template.|Galaksi merkezine doğru örnek bir karanlık madde sütun fazlası seç. SPI ekibi Galaktik süreklilik tayfını farklı bir uzaysal şablonla çıkardı.»</p></div>
+</div>
+<label for="point">«Inspect a point|Bir noktayı incele»</label><select id="point"></select>
+<button id="download" class="download">«Download comparison|Karşılaştırmayı indir» ↓ CSV</button>
+</aside>
+<div class="plots">
+<div id="key"><b class="cyan">● «Observed|Gözlem»</b><b id="fit-key">┄ «Empirical fit|Gözlemsel uyum»</b><b class="amber">◆ «Model / background|Model / arka plan»</b></div>
+<div id="unit"></div>
+<svg id="chart" role="img" aria-labelledby="obs-title" aria-describedby="legend"></svg>
+<p id="legend"></p>
+</div>
+</div>
+<div class="summary" aria-live="polite">
+<div><span id="where"></span><strong id="reference" class="cyan"></strong><small id="errors"></small></div>
+<div><span>«Predicted primary photons|Beklenen birincil fotonlar»</span><strong id="pred"></strong><small id="model-unit"></small></div>
+<div><span>«Signal / background|Sinyal / arka plan»</span><strong id="ratio" class="amber"></strong><small id="percent"></small></div>
+</div>
+<p class="take" id="take"></p>
+<details id="numbers"><summary>«Values, uncertainties and ratios|Değerler, belirsizlikler ve oranlar»</summary><div class="scroll"><table><thead><tr><th id="x-label"></th><th>«Reference|Referans»</th><th>−</th><th>+</th><th>«Model|Model»</th><th>«Ratio|Oran»</th></tr></thead><tbody id="data-rows"></tbody></table></div></details>
+</section>
+<section id="circuit">
+<div class="eyebrow">02 <span></span> «Six qubits · saved Qiskit Aer runs|Altı kübit · kayıtlı Qiskit Aer deneyleri»</div>
+<h2>«How much changes when I use a circuit?|Devreyi kullanınca sonuç ne kadar değişiyor?»</h2>
+<p>«The circuit estimates the mean number of quanta in a thermal mode. I use the same photon transmission and geometry in all three calculations. Only the occupation changes.|Devre bir ısıl moddaki ortalama kuanta sayısını kestiriyor. Üç hesapta da aynı foton geçiş olasılıklarını ve geometriyi kullanıyorum. Yalnızca doluluk değişiyor.»</p>
+<div class="q-controls"><label>«Compare|Karşılaştır»<select id="scope"><option value="point">«Selected measurement|Seçilen gözlem»</option><option value="mode">«One emitted mode|Tek yayım modu»</option></select></label>
+<label>«Shots per setting|Ayar başına ölçüm»<select id="shots"><option>256</option><option>1024</option><option selected>4096</option></select></label>
+<label id="mode-label" for="mode">«Mode|Mod» w <output id="mode-out"></output><input id="mode" type="range" min="1" max="30" step="1" value="11"></label></div>
+<p id="window"></p>
+<div id="quantum">
+<div class="summary">
+<div><span>«Bose · analytic|Bose · analitik»</span><strong id="bose" class="cyan"></strong></div>
+<div><span>«Ideal VQE|İdeal VQE»</span><strong id="vqe"></strong></div>
+<div><span>«Aer · mean of 24|Aer · 24 deneyin ortalaması»</span><strong id="aer" class="amber"></strong></div>
+</div>
+<svg id="trials" role="img" aria-label="«24 simulated runs, Bose and ideal VQE|24 simülasyon, Bose ve ideal VQE»"></svg>
+<p id="trial-note"></p>
+</div>
+<p id="q-interpret"></p>
+<div class="links-bottom"><a id="circuit-link" href="../«index.html|tr.html»#qsky-panel">«Try the six-qubit circuit|Altı kübitli devreyi dene» →</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/further/field_counts.csv">«Aer counts|Aer sayımları» ↗</a></div>
+</section>
+<section id="ogle">
+<div class="eyebrow">03 <span></span> OGLE · «Large Magellanic Cloud|Büyük Macellan Bulutu»</div>
+<h2>«What does gravity alone tell us?|Yalnızca kütleçekimiyle ne öğrenebiliriz?»</h2>
+<p>«A compact object passing in front of a star can briefly brighten it. OGLE followed nearly 80 million stars over 20 years. The curves give 95% upper limits on the fraction of dark matter in compact objects of one mass.|Bir yıldızın önünden geçen kompakt bir cisim yıldızın geçici olarak daha parlak görünmesini sağlayabilir. OGLE 20 yıl boyunca yaklaşık 80 milyon yıldızı izledi. Eğriler, tek kütleli kompakt cisimlerin karanlık madde içindeki payına %95 düzeyinde üst sınır veriyor.»</p>
+<div class="ogle-grid">
+<div><div class="ogle-key"><span class="cyan">━ «Strict|Sıkı sınır»</span><span class="amber">┄ Cautun</span><span class="purple">••• Han &amp; Gould</span></div>
+<svg id="lens" role="img" aria-label="«Upper limits from microlensing|Mikro merceklenmeden üst sınırlar»"></svg></div>
+<aside>
+<label for="lens-model">«Lens model|Mercek modeli»</label>
+<select id="lens-model"><option value="0">«Strict · stellar events|Sıkı · yıldız kökenli olaylar»</option><option value="1">«Relaxed · Cautun|Esnek · Cautun»</option><option value="2">«Relaxed · Han &amp; Gould|Esnek · Han ve Gould»</option></select>
+<label for="lens-f">«Trial fraction|Denenen pay» <output id="lens-f-out"></output></label><input id="lens-f" type="range" min="-4" max="0" step=".01" value="-2">
+<div class="ends"><span>«0.01%|%0,01»</span><span>«100%|%100»</span></div>
+<div class="limit"><span id="lens-label"></span><strong id="limit"></strong></div>
+<p id="lens-note"></p><button id="lens-example">«Try 0.0188 M☉|0,0188 M☉ örneğini dene»</button>
+</aside></div>
+<p>«The strict analysis assigns all events to ordinary stars. The two relaxed analyses allow compact halo lenses under different Milky Way models. These limits test abundance independently of Hawking emission. I interpolate in log mass and log fraction only inside the published grid.|Sıkı analiz bütün olayları sıradan yıldızlara bağlıyor. İki esnek analiz farklı Samanyolu modellerinde haledeki kompakt merceklere de izin veriyor. Bu sınırlar Hawking ışımasından bağımsız olarak bolluğu sınıyor. Yalnız yayımlanan tablo içinde, logaritmik kütle ve logaritmik pay üzerinden ara değer hesaplıyorum.»</p>
+<div class="links-bottom"><a href="https://arxiv.org/pdf/2403.02386#page=3">Mróz et al. (2024) ↗</a><a href="https://www.astrouw.edu.pl/ogle/ogle4/LMC_OPTICAL_DEPTH/limits.txt">OGLE · «101 masses|101 kütle» ↗</a></div>
+</section>
+</div>
+<section id="methods">
+<div class="eyebrow">04 <span></span> «Reproducibility|Tekrarlanabilirlik»</div>
+<h2>«From one photon to a sky measurement|Tek fotondan gökyüzü ölçümüne»</h2>
+<p>«These are scale comparisons. Establishing a detection would require the instrument response, propagation, foregrounds, other sources and an uncertainty model. I use primary photons from nonrotating, uncharged holes of constant mass.|Bu karşılaştırmalar sinyalin büyüklüğünü gösteriyor. Bir gözlemsel tespit için aygıt yanıtı, yayılım, ön plan, diğer kaynaklar ve belirsizlik modeli gerekiyor. Burada dönmeyen, yüksüz ve kütlesi sabit kara deliklerden yayılan birincil fotonları kullanıyorum.»</p>
+<details><summary>«The emitted spectrum and the quantum calculation|Yayılan spektrum ve kuantum hesabı»</summary>
+<div class="eq">[[tex:k_BT_H=\frac{\hbar c^3}{8\pi GM},\quad w=\frac{GME}{\hbar c^3},\quad \bar n_{\rm B}=\frac1{e^{8\pi w}-1}]]</div>
+<div class="eq">[[tex:Q(E)=\frac{d^2N}{dt\,dE}=\frac{W(w)}{\pi\hbar}\bar n,\quad W=\sum_{\ell=1}^{15}(2\ell+1)\Gamma_\ell]]</div>
+<p>«Both photon polarizations contribute. The tabulated number spectrum peaks at w ≈ 0.228. I use the dipole law below the spin-one table, geometric optics above w = 2 and a numerical cutoff at 100 kT. A blank model entry means the integral is unavailable.|Fotonun iki kutuplanması da katkı veriyor. Tablodaki sayı spektrumu w ≈ 0,228 değerinde tepe yapıyor. Spin-1 tablosunun altında dipol yasasını, w = 2 üzerinde geometrik optiği kullanıyorum. Sayısal kesim 100 kT. Boş model hücresi hesabın o noktada yapılamadığını gösteriyor.»</p>
+<p>«The variational quantum eigensolver (VQE) prepares a purified eight-level distribution using a saved thermal ratio. The classical scattering calculation supplies W. The quantum comparison uses only 0.02 ≤ w ≤ 0.60, with logarithmic interpolation for the ideal occupation and linear interpolation of each sampled sweep. At every w the six-qubit Aer run uses nine training settings and a separate readout, with ideal gates and no added noise. The browser reuses those simulation records.|Varyasyonel kuantum özdeğer çözücüsü (VQE), kayıtlı ısıl oranı kullanarak sekiz düzeyli dağılımın saflaştırılmış halini hazırlıyor. W klasik saçılma hesabından geliyor. Kuantum karşılaştırması yalnızca 0,02 ≤ w ≤ 0,60 aralığında. İdeal doluluk için logaritmik, örneklenmiş her tarama için doğrusal ara değer alıyorum. Her w için altı kübitli Aer simülasyonunda dokuz eğitim ayarı ve bağımsız bir son okuma var. Kapılar ideal, ek gürültü yok. Tarayıcı bu simülasyon kayıtlarını kullanıyor.»</p>
+</details>
+<details><summary>«RAE-2 · A point source in a radio beam|RAE-2 · Radyo hüzmesinde nokta kaynak»</summary>
+<div class="eq">[[tex:F_\nu=\frac{2 h\nu\,W(w)\bar n}{4\pi D^2},\qquad F_{\nu,\rm sky}\simeq I_\nu\,\Omega]]</div>
+<p>«D is distance, Ω is the assumed solid angle and E = hν. The eight points are approximate readings from the Galactic centre plot in Novaco & Brown, Fig. 1. The error bars include calibration, excluding plot-reading error. The dotted curve is a separate empirical sky fit used in Wind/WAVES calibration. For x in MHz I use|D uzaklık, Ω varsayılan katı açı ve E = hν. Sekiz nokta Novaco ve Brown’ın 1. şeklindeki Galaksi merkezi grafiğinden yaklaşık okundu. Çubuklar kalibrasyonu içeriyor, grafikten okuma hatasını dışarıda bırakıyor. Kesikli eğri Wind/WAVES kalibrasyonunda kullanılan ayrı bir gökyüzü uyumu. x frekansı MHz cinsinden.»</p>
+<div class="eq">[[tex:I_\nu=1.38\times10^{-19}\,x^{-0.76}\exp(-3.28x^{-0.64})\quad {\rm W\,m^{-2}\,Hz^{-1}\,sr^{-1}}]]</div>
+<p>«The point source is assumed to be inside the beam. The signal can be much weaker after plasma absorption. No inference about receiver sensitivity follows from the ratio.|Nokta kaynağın hüzmenin içinde olduğunu varsayıyorum. Plazmada soğurma sinyali çok daha zayıf hale getirebilir. Bu orandan alıcının duyarlılığını çıkaramayız.»</p>
+<a href="https://ntrs.nasa.gov/api/citations/19770024123/downloads/19770024123.pdf#page=27">RAE-2 · Fig. 1 ↗</a> · <a href="https://maser.obspm.fr/doi/10.25935/4ztj-0s14/content/WAVES_RAD1_L3_DF_DATA_PRODUCTION.pdf#page=17">Wind/WAVES · Eq. 4.1 ↗</a></details>
+<details><summary>«Three gamma-ray datasets, two geometries|Üç gama ışını veri kümesi, iki geometri»</summary>
+<p>«For INTEGRAL/SPI I use a hypothetical excess column density Σ averaged over the Galactic field. The model intensity is averaged across each energy bin. Changing Σ rescales the result linearly. The default 0.3 kg/m² is an example, independent of the observational fit.|INTEGRAL/SPI için Galaktik alanda ortalama bir sütun yoğunluğu fazlası Σ varsayıyorum. Model şiddetini her enerji bandında ortalıyorum. Sonuç Σ ile doğrusal değişiyor. Başlangıçtaki 0,3 kg/m² gözlemsel uyumdan bağımsız bir örnek.»</p>
+<div class="eq">[[tex:I_{\rm Gal}(E)=\frac{10^{-4} f\Sigma}{4\pi M}\,Q(E),\qquad \bar I_i=\frac{\int_{E_i}^{E_{i+1}} I_{\rm Gal}(E)\,dE}{E_{i+1}-E_i}]]</div>
+<p>«For the extragalactic background I assume a transparent Universe and a fraction f of dark matter in black holes with one mass. The factor 10⁻⁴ converts m⁻² to cm⁻². COMPTEL uses the differential intensity. EGRET uses the integral over each band.|Galaksi dışı arka plan için evreni saydam kabul ediyorum ve karanlık maddenin f kadarını tek kütleli kara deliklere ayırıyorum. 10⁻⁴ çarpanı m⁻² birimini cm⁻²’ye çeviriyor. COMPTEL için diferansiyel şiddeti, EGRET için bant integralini kullanıyorum.»</p>
+<div class="eq">[[tex:I_{\rm ext}(E)=\frac{10^{-4}cf\rho_{\rm DM}}{4\pi M}\int_0^{z_{\max}}\frac{Q((1+z)E)}{H(z)}\,dz,\qquad B_i=\int_{E_i}^{E_{i+1}}I_{\rm ext}(E)\,dE]]</div>
+<div class="eq">[[tex:H(z)=H_0\sqrt{0.315(1+z)^3+0.685},\qquad \rho_{\rm DM}=0.265\,\frac{3H_0^2}{8\pi G}]]</div>
+<p>«I use H₀ = 67.4 km s⁻¹ Mpc⁻¹ and restrict these examples to 10¹²–10¹⁴ kg. Primordial black hole evaporation, secondary particles and source subtraction would matter in a full analysis.|H₀ = 67,4 km s⁻¹ Mpc⁻¹ alıp bu örnekleri 10¹²–10¹⁴ kg ile sınırladım. Ayrıntılı bir analizde ilksel kara deliklerin kütle kaybı, ikincil parçacıklar ve ayırt edilen kaynakların çıkarılması da önem taşır.»</p>
+<a href="https://arxiv.org/pdf/2202.04574#page=9">SPI ↗</a> · <a href="https://arxiv.org/pdf/1502.06116#page=22">COMPTEL ↗</a> · <a href="https://scholars.unh.edu/dissertation/2045/">Kappadath (1998) ↗</a> · <a href="https://arxiv.org/pdf/astro-ph/0405441#page=4">EGRET ↗</a> · <a href="https://arxiv.org/pdf/1906.10113#page=2">Ballesteros et al. ↗</a>
+</details>
+<div class="links-bottom"><a href="https://github.com/Tihulu/400-Project-METU/blob/main/notebooks/observatory.«ipynb|tr.ipynb»">«Executed notebook · EN|Çalıştırılmış defter · TR» ↗</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/further/observatory.py">Python ↗</a><a href="https://github.com/Tihulu/400-Project-METU/tree/main/further/observatory">«Data and sources|Veriler ve kaynaklar» ↗</a><a href="#sky">«Back to the controls|Ayarlara dön» ↑</a></div>
+</section>
+</main>
+<footer><div class="wrap">Çağıl Benibol · PHYS 400 <a href="https://github.com/Tihulu/400-Project-METU/tree/main/web/observatory">«Source code|Kaynak kod» · AGPL-3.0-only ↗</a></div></footer>
+</body></html>

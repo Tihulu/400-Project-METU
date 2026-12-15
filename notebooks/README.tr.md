@@ -72,6 +72,8 @@ $$
 
 ## Hawking ışımasını gama ışını verileriyle karşılaştırabilir miyiz?
 
+**[Hawking fotonlarını hangi teleskopla arardım?](observatory.tr.ipynb)** · [Gözlemevini aç](https://tihulu.github.io/400-Project-METU/observatory/tr.html). Radyo örneğinde 1 pc uzaktaki tek bir kaynaktan başlıyorum. SPI, COMPTEL ve EGRET için Galaksi içindeki ve evrendeki kara delik topluluklarına geçiyorum. Altı kübitli devreyi Bose dağılımıyla sınayıp aynı kütlede OGLE’nin üç mikro merceklenme sınırını hesaplıyorum. Sayısal örnekler için depo kökünde `python further/observatory.py` çalıştırabilirsin.
+
 **[Gökyüzü defterinde](sky.tr.ipynb)** skaler alandan fotonlara geçiyorum. İlksel kara deliklerin doğrudan yaydığı fotonların beklenen şiddetini [EGRET’in galaksi dışı gama ışını verilerindeki](../further/egret.csv) on enerji aralığında hesaplıyorum. [Kara delik kütlesini ve karanlık maddedeki payını değiştir](https://tihulu.github.io/400-Project-METU/tr.html#sky-lab). Modelin hangi aralıkta gözlenen arka plana yaklaştığını incele. Bu karşılaştırma tek başına Hawking ışımasının gözlendiğini göstermez.
 
 ## Sayımlardan ne öğrenebilirim?
@@ -110,6 +112,7 @@ python -m jupyterlab notebooks/quantum-bridge.tr.ipynb
 # veya
 python -m jupyterlab notebooks/particle.tr.ipynb
 # veya
+python -m jupyterlab notebooks/observatory.tr.ipynb
 python -m jupyterlab notebooks/sky.tr.ipynb
 # veya
 python -m jupyterlab notebooks/radial-targets.tr.ipynb
