@@ -1,6 +1,6 @@
 # Four-qubit VQE in a Schwarzschild-inspired model
 
-**[Türkçe](README.tr.md)**  ·  [Research poster](Project%20poster%20400.pdf)  ·  [18 slides](Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf)  ·  [Derivation](docs/model.md)  ·  [Reproduce the results](#reproduce-the-results)
+**[Türkçe](README.tr.md)**  ·  **[Jupyter walkthrough](notebooks/VQE.ipynb)**  ·  [Research poster](Project%20poster%20400.pdf)  ·  [18 slides](Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf)  ·  [Derivation](docs/model.md)  ·  [Reproduce the results](#reproduce-the-results)
 
 **Çağıl Benibol** · Department of Physics, Middle East Technical University · 2022  
 Project advisor · Dr. Osman Barış Malcıoğlu
@@ -28,6 +28,21 @@ python reproduction/run.py
 ```
 
 On Windows PowerShell, create the environment with `py -3.12 -m venv .venv` and activate it with `.\.venv\Scripts\Activate.ps1`. If you already have a checkout, start in its root and skip the first two commands.
+
+### Work through the calculation in Jupyter
+
+Open the executed notebook in **[English](notebooks/VQE.ipynb)** or **[Turkish](notebooks/VQE.tr.ipynb)** to read the ten steps with the outputs in place. Build the Hamiltonian, prepare the exact state by hand, then see how close two optimizers get. Try reversing the radius scan to explain the crossing on slide 14.
+
+To run it locally, use the activated Python 3.12 environment above. Run the following commands from the repository root. The notebook runs independently of the command-line calculation.
+
+```bash
+python -m pip install -r notebooks/requirements.txt
+python -m jupyterlab notebooks/VQE.ipynb
+```
+
+In JupyterLab choose **Kernel → Restart Kernel and Run All Cells**. The last experiment lets you change the mass and radius while keeping the reference run intact.
+
+### Check your results
 
 The six tests check the oscillator, the archived Pauli coefficients, the spectrum and the radius sweep. Expect oscillator minima of 0.5 and 1.0, followed by eight Pauli terms for the radial model. The run writes CSVs and figures to `reproduction/output/`. Compare them with the [reference files](reproduction/reference/) or use `--out PATH` for a separate run.
 
@@ -91,7 +106,7 @@ The original contributions by Çağıl Benibol in the files below are licensed u
 | `hawkingrad.py`, `runhamiltonian.py`, `hawkingradipytsim.ipynb`, `workingcopyofharmonicosc.ipynb` | Original project code and modifications to examples |
 | `Estimatıng Hamiltonian in a 3+0 Schwarzchild Metric with.pdf`, `Project poster 400.pdf` | The author's original text and figures in the presentation and poster |
 
-The new reproduction code and documentation are also available under `AGPL-3.0-only`. The archived images retain the scope of their source materials.
+The new reproduction code, [Jupyter walkthroughs](notebooks/) and documentation are also available under `AGPL-3.0-only`. The archived images retain the scope of their source materials.
 
 ## Third-party material
 

@@ -1,6 +1,6 @@
 # Schwarzschild geometrisinden esinlenen bir modelde dört kübitli VQE
 
-**[English](README.md)**  ·  [Araştırma posteri](Project%20poster%20400.pdf)  ·  [18 slaytlık sunum](Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf)  ·  [Kuramsal açıklama](docs/model.tr.md)  ·  [Sonuçları yeniden üret](#sonuçları-yeniden-üret)
+**[English](README.md)**  ·  **[Jupyter defteri](notebooks/VQE.tr.ipynb)**  ·  [Araştırma posteri](Project%20poster%20400.pdf)  ·  [18 slaytlık sunum](Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf)  ·  [Kuramsal açıklama](docs/model.tr.md)  ·  [Sonuçları yeniden üret](#sonuçları-yeniden-üret)
 
 **Çağıl Benibol** · Orta Doğu Teknik Üniversitesi, Fizik Bölümü · 2022  
 Proje danışmanı · Dr. Osman Barış Malcıoğlu
@@ -28,6 +28,21 @@ python reproduction/run.py
 ```
 
 Windows PowerShell’de sanal ortamı `py -3.12 -m venv .venv` ile oluşturup `.\.venv\Scripts\Activate.ps1` ile etkinleştir. Depoyu daha önce indirdiysen ana klasörde ilk iki komutu atlayabilirsin.
+
+### Jupyter ile adım adım hesap
+
+Çalıştırılmış defteri **[Türkçe](notebooks/VQE.tr.ipynb)** veya **[İngilizce](notebooks/VQE.ipynb)** açarak on adımı kayıtlı çıktılarla birlikte okuyabilirsin. Önce Hamiltonyeni kurup temel durumu elle hazırla. Ardından iki algoritmanın bu çözüme ne kadar yaklaştığını gör. 14. slayttaki kesişmeyi açıklamak için yarıçap taramasını ters yönde dene.
+
+Kendi bilgisayarında çalıştırmak için yukarıdaki Python 3.12 ortamını etkinleştirip deponun ana klasöründe şu iki komutu çalıştır. Defter, komut satırındaki hesaplamanın çıktılarına ihtiyaç duymaz.
+
+```bash
+python -m pip install -r notebooks/requirements.txt
+python -m jupyterlab notebooks/VQE.tr.ipynb
+```
+
+JupyterLab’de **Kernel → Restart Kernel and Run All Cells** seçeneğini kullan. Son deneyde referans hesabı koruyarak kütle ve yarıçapı değiştirebilirsin.
+
+### Sonuçlarını denetle
 
 Altı test osilatör hesabını, arşivdeki Pauli katsayılarını, özdeğerleri ve yarıçap taramasını denetler. Ekranda önce osilatör için 0,5 ve 1,0 değerlerini, ardından yarıçap modeli için sekiz Pauli terimi bulunduğunu görmelisin. Program CSV dosyalarını ve grafikleri `reproduction/output/` klasörüne yazar. Sonuçlarını [referans dosyalarıyla](reproduction/reference/) karşılaştırabilirsin. Farklı bir klasöre kaydetmek için son komuta `--out KLASÖR` ekleyebilirsin.
 
@@ -83,6 +98,6 @@ Sunumda Osman Barış Malcıoğlu’na danışmanlığı, Sadi Turgut’a Pauli 
 
 ## Lisans
 
-Telif hakkı © 2022 Çağıl Benibol ([Tihulu](https://github.com/Tihulu)). [GNU Affero Genel Kamu Lisansı, yalnızca sürüm 3](LICENSE) (`AGPL-3.0-only`), yazarın altı Python dosyası ve iki defterdeki özgün katkılarıyla posterdeki ve sunumdaki kendi metin ve şekillerini kapsar. Yeni hesap kodu ve belgeler de aynı lisansla sunuluyor.
+Telif hakkı © 2022 Çağıl Benibol ([Tihulu](https://github.com/Tihulu)). [GNU Affero Genel Kamu Lisansı, yalnızca sürüm 3](LICENSE) (`AGPL-3.0-only`), yazarın altı Python dosyası ve iki özgün defterdeki katkılarıyla posterdeki ve sunumdaki kendi metin ve şekillerini kapsar. Yeni hesap kodu, [Jupyter defterleri](notebooks/) ve belgeler de aynı lisansla sunuluyor.
 
 Qiskit’ten alınan bölümler [Apache 2.0](LICENSES/Apache-2.0.txt) kapsamında. Diğer katkıcının defteri ve `.idea/` klasörü, SC18 arşivi, `matmetcode.txt` ve üçüncü taraf içerikleri bu lisans beyanının dışında kalıyor. [Dosya bazında kapsam ve özgün bildirimler](README.md#license).
