@@ -320,7 +320,9 @@ SKY_PANEL
 </div>
 <a class="link" id="st-send" href="#sky-lab">«Use this mass for the spectrum and distance calculator|Tayf ve uzaklık hesabında bu kütleyi kullan» ↑</a>
 STELLAR_PANEL
+<div class="more"><a href="#diagnostics">«Next · Distance, M87* and the three-mode readout test|Sırada · Uzaklık, M87* ve üç modda okuma deneyi» ↓</a></div>
 </section>
+MODES_PANEL
 OBSERVATION_PANEL
 BRIDGE_PANEL
 SYNTHESIS_PANEL
@@ -329,6 +331,7 @@ SYNTHESIS_PANEL
 <h2>«Rebuild the experiment|Deneyi baştan çalıştır»</h2>
 <p>«I keep the original poster, the point-particle calculation, the shell and the photon model in separate notebooks. The plots above read local tables or run a small calculation in your browser. The stored Aer counts come from a simulator.|Posteri, noktasal parçacığı, küresel kabuğu ve foton modelini ayrı defterlerde inceliyorum. Grafikler kayıtlı tablolardan veya tarayıcıdaki hesaptan geliyor. Kayıtlı Aer sayımlarını benzeticide aldım.»</p>
 <div class="course-links">
+<a href="REPO/blob/main/lab/modes.SUFFIXipynb">14c · «Three modes and M87*|Üç mod ve M87*» ↗</a>
 <a href="REPO/blob/main/notebooks/stellar.SUFFIXipynb">14b · «Stellar masses, orbits and the shadow|Yıldız kütleleri, yörüngeler ve gölge» ↗</a>
 <a href="REPO/blob/main/workingcopyofharmonicosc.ipynb">«Oscillator check|Osilatör kontrolü» · 0.500000093 ↗</a>
 <a href="REPO/tree/main/examples/phys400">«Original and corrected scripts|Özgün ve düzeltilmiş betikler» ↗</a>

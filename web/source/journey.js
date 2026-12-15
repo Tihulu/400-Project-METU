@@ -8,7 +8,7 @@ const fmt=n=>n.toExponential(5).replace('.',tr?',':'.');
 const fire=id=>$(id).dispatchEvent(new Event('input',{bubbles:true}));
 const params=new URLSearchParams(location.search);
 const ptFields=['particle','mass','kg','m0','mode','p','t','ray','scale','unit','r'].map(key=>'pt-'+key);
-const fields=ptFields.concat(['qp-k','qp-box','qp-shots','qp-seed','qsky-w','qsky-shots','qsky-seed','observer-unit','observer-distance','lab-shots','lab-instrument']);
+const fields=ptFields.concat(['qp-k','qp-box','qp-shots','qp-seed','qsky-w','qsky-shots','qsky-seed','observer-unit','observer-distance','lab-shots','lab-instrument','mo-d','mo-w','mo-s']);
 const defaults=Object.fromEntries(fields.map(id=>[id,$(id).value]));
 const skyFields=['skyMass','skyBin','skyFit','skyZ','skyF','skyAxis'];
 const key=id=>id==='pt-particle'?'ptParticle':id;
@@ -135,6 +135,7 @@ $('to-sky').onclick=()=>{
 for(const id of ['smass','sz','sf','sobs','sband'])$(id).addEventListener('input',align);
 $('sreset').addEventListener('click',align);
 for(const type of ['click','change','input'])document.addEventListener(type,e=>{
+ if(e.target.closest('#diagnostics'))sync();
  if(e.target.closest('#particle-lab,#sky-lab,#observation')){align();sync()}
 });
 const steps=$('courseSteps'),ids=Array.from(steps.options,o=>o.value);

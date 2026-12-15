@@ -84,6 +84,16 @@ python further/peak_vqe.py --out results/peak_vqe.csv
 python -m jupyterlab notebooks/stellar.ipynb
 ```
 
+### 14c · What changes if I double the distance?
+
+**[Try 10 M☉ at 1 kpc](https://tihulu.github.io/400-Project-METU/lab/#diagnostics)** · [Executed notebook](lab/modes.ipynb) · [Five cases](lab/data/modes_sources.csv) · [384 Aer readouts](lab/data/modes_counts.csv) · [Python](lab/modes.py)
+
+At $10M_\odot$ and 1 kpc I get $F_{\nu_*}=2.33\times10^{-73}$ W m⁻² Hz⁻¹ in vacuum. At 2 kpc this drops by a factor of four because $F_{\nu_*}=L_{\nu_*}/(4\pi d^2)$. The peak stays at 737 Hz. The lowest RAE-2 point here is 250 kHz. I don’t extrapolate the radio background to the peak.
+
+I used three fixed six-qubit states to isolate readout noise. I fitted each once with Rotosolve, then measured it 32 times per shot budget in Aer. At the peak, 19 of 32 batches gave only vacuum with 256 shots. At 4,096 shots none did. This experiment separates final sampling noise from the training noise in the 24-trial comparison above.
+
+Distance also sets the angular scale. For [Gaia BH3](https://arxiv.org/html/2404.10486v1#S2.T2) I get 27.42 mas for the apparent semimajor axis of the visible star’s orbit, compared with 27.39 ± 0.49 mas. For [M87*](https://arxiv.org/abs/1906.11243) I get 3.82 µas for $GM/(D_A c^2)$, compared with 3.8 ± 0.4 µas. Both calculations reuse the fitted masses. [Equations, assumptions and reproduction](lab/README.md)
+
 ## Project guide and earlier calculations
 
 

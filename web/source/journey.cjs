@@ -40,7 +40,7 @@ module.exports=function build({table,read,out}){
   if(split<0)throw Error('Missing discussion')
   let template=read('research.in')
   for(const [key,value] of Object.entries({STEP_OPTIONS:options,PARTICLE_PANEL:particle,
-    EXTENDED_PANELS:extended,SKY_PANEL:sky,OBSERVATION_PANEL:more.slice(0,split),BRIDGE_PANEL:bridge,SYNTHESIS_PANEL:more.slice(split)}))
+    MODES_PANEL:read('modes.in'),EXTENDED_PANELS:extended,SKY_PANEL:sky,OBSERVATION_PANEL:more.slice(0,split),BRIDGE_PANEL:bridge,SYNTHESIS_PANEL:more.slice(split)}))
     template=replace(template,key,value)
   const [poster,fixedCheck,thermalCheck]=read('checks.in').split('<!-- next -->')
   template=replace(template,'<section class="wrap" id="particle-lab">',poster+'<section class="wrap" id="particle-lab">')
@@ -68,15 +68,16 @@ module.exports=function build({table,read,out}){
     thermal:project('thermal_optimizers',45,'w method budget fit_median readout_median zero_reads'),
     squeeze:table('../further/squeezing.csv',90),modern:table('../further/modern.csv',9),fixed:table('../further/shell.csv',7)
   }
-  const blocks=['bridge','packet','particle','qsky','sky','journey']
+  const blocks=['bridge','packet','particle','qsky','sky','journey','modes']
   fs.writeFileSync(out+'course.css',blocks.map(name=>read(name+'.css')).join('\n'))
   const photons=table('../further/photon_barrier.csv',532).map(row=>[row.w,row.weight])
   const flux=table('../further/horizon_flux.csv',30).map(({w,n_vqe})=>({w,n_vqe}))
-  const header='// SPDX-License-Identifier: AGPL-3.0-only\n;(()=>{\nconst study=Object.assign({egret:window.PhysData.obs,fieldShots:window.PhysData.noise},'+JSON.stringify({photons,flux,checks})+');\n'
+  const modes=table('data/modes_counts.csv',384)
+  const header='// SPDX-License-Identifier: AGPL-3.0-only\n;(()=>{\nconst study=Object.assign({egret:window.PhysData.obs,fieldShots:window.PhysData.noise},'+JSON.stringify({photons,flux,checks,modes})+');\n'
   const source=replace(read('sky.js'),"txt('rate',format(8*kt*numberIntegral/hbar)",
     "window.dispatchEvent(new CustomEvent('labflux',{detail:{rate:8*kt*numberIntegral/hbar,mass:thermalMass/kt}}));\n    txt('rate',format(8*kt*numberIntegral/hbar)")
   const calc=replace(read('particle.js'),"    update();\n    $('fallback').hidden=true;",
     "    update(window.restoreParticle());\n    $('fallback').hidden=true;")
-  fs.writeFileSync(out+'course.js',[header,read('../observatory/data.js'),read('../observatory/physics.js'),read('checks.js'),read('journey.js'),read('bridge.js'),read('packet.js'),calc,read('qsky.js'),read('bands.js'),source,'})();\n'].join('\n'))
+  fs.writeFileSync(out+'course.js',[header,read('../observatory/data.js'),read('../observatory/physics.js'),read('checks.js'),read('journey.js'),read('bridge.js'),read('packet.js'),calc,read('qsky.js'),read('bands.js'),source,read('modes.js'),'})();\n'].join('\n'))
   return template
 }

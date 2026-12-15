@@ -86,6 +86,16 @@ python further/peak_vqe.py --out results/peak_vqe.csv
 python -m jupyterlab notebooks/stellar.tr.ipynb
 ```
 
+### 14c · Uzaklığı iki katına çıkarırsam ne değişir?
+
+**[10 M☉ ve 1 kpc ile başla](https://tihulu.github.io/400-Project-METU/lab/tr.html#diagnostics)** · [Çalıştırılmış defter](lab/modes.tr.ipynb) · [Beş örnek](lab/data/modes_sources.csv) · [384 Aer okuması](lab/data/modes_counts.csv) · [Python](lab/modes.py)
+
+10 Güneş kütlesinde ve 1 kpc uzaklıkta tepedeki vakum akı yoğunluğunu $F_{\nu_*}=2{,}33\times10^{-73}$ W m⁻² Hz⁻¹ buldum. Uzaklığı 2 kpc’ye çıkarınca $F_{\nu_*}=L_{\nu_*}/(4\pi d^2)$ gereği bu değer dörtte bire iniyor. Tepe 737 Hz’de kalıyor. Kullandığım ilk RAE-2 noktası 250 kHz’de. Radyo arka planını ölçüm aralığının dışına uzatmadım.
+
+Son ölçümdeki saçılmayı ayırmak için altı kübitli devreyi üç frekansta Rotosolve ile birer kez eğittim. Açıları sabit tutup her ölçüm sayısı için Aer’de 32 okuma aldım. Tepede, 256 ölçümlük 32 denemenin 19’unda yalnızca vakum çıktı. 4.096 ölçümde bu sayı sıfıra indi. Yukarıdaki 24 denemelik karşılaştırmada eğitim sırasında da ölçüm yapıyordum.
+
+Uzaklık, gökyüzündeki açısal ölçeği de belirliyor. [Gaia BH3](https://arxiv.org/html/2404.10486v1#S2.T2) için görünen yıldızın yörüngesinin açısal yarı büyük eksenini 27,42 mas buldum. Birleşik çözüm 27,39 ± 0,49 mas veriyor. [M87*](https://arxiv.org/abs/1906.11243) için $GM/(D_A c^2)$ hesabından 3,82 µas elde ettim. EHT’nin sonucu 3,8 ± 0,4 µas. Her iki hesapta da aynı çalışmalarda belirlenen kütleleri kullandım. [Denklemler, varsayımlar ve yeniden çalıştırma](lab/README.tr.md)
+
 ## Proje rehberi ve önceki hesaplar
 
 

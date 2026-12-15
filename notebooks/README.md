@@ -1,6 +1,6 @@
 # Variational Quantum Estimation of the Ground-State Energy of a Test Particle in a Schwarzschild-Inspired Geometry
 
-## Twenty experiments with saved results
+## Experiments with saved results
 
 **[Türkçe](README.tr.md)** · [2022 poster](../Project%20poster%20400.pdf) · [Slides](../Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf) · [Theory](../docs/model.md)
 
@@ -12,6 +12,7 @@ If the spike in my 2022 plot brought you here, start with the first notebook. To
 
 | Start here | What to try |
 |---|---|
+| **[What changes if I double the distance?](../lab/modes.ipynb)** | [Try 10 M☉ at 1 kpc](https://tihulu.github.io/400-Project-METU/lab/#diagnostics) · Gaia BH3 · M87* · OGLE · Qiskit Aer |
 | **[What happened below r = 1?](radius-study.ipynb)** | Rebuild Eq. 12 of the paper and find which pair of qubits contributes the energy. Check the original plots and six optimizers. Compare the VQE observable with a separate Hawking spectrum. |
 | **[From bases to a device](bases-to-device.ipynb)** | Derive the Fourier matrix, project onto Pauli strings and recover an energy from counts. Run the entire example offline and inspect the optional IBM code. |
 | **[Variable-width VQE](variable-width.ipynb)** | Run 4, 5, 6, 7 and 8 qubits. Compare two different eight-qubit Hamiltonians, examine entanglement and choose your own width and radius. |
@@ -73,6 +74,23 @@ Start with the six-qubit calculation. I give it the temperature $T_H=1/(8\pi M)$
 | **[Which optimizer would I use?](thermal-optimizers.ipynb)** | Give serial and parallel Rotosolve, gradient descent and SPSA the same training budget. Compare their errors with those of a circuit prepared directly from the known angles. |
 | **[Starting from the vacuum](squeezing.ipynb)** | Squeeze two empty modes. Compare the resulting occupation with VQE and test whether matching number counts alone establish entanglement. |
 | **[How much of a wave packet gets through?](wave-packet.ipynb)** | Check one propagation step on a six-qubit circuit. Use a classical FFT for the full evolution and compare transmission with a reference averaged over the packet’s frequencies. |
+
+## What changes if I double the distance?
+
+**[Try 10 M☉ at 1 kpc](https://tihulu.github.io/400-Project-METU/lab/#diagnostics)** · [Executed notebook](../lab/modes.ipynb) · [Five cases](../lab/data/modes_sources.csv) · [384 Aer readouts](../lab/data/modes_counts.csv) · [Python](../lab/modes.py)
+
+At $10M_\odot$ I get $T_H=6.17$ nK and a peak near **737 Hz** in the emitted photon count per unit frequency. I used the spin-1 transmission table. The first RAE-2 point in this project is at 250 kHz, about 339 times higher. At $100M_\odot$ the peak drops to 73.7 Hz. Increasing the mass takes me further from the measured band.
+
+Follow the frequency from the photon transmission table to the plasma cutoff. Compare Gaia BH3 and M87* with the measured orbital and image scales. Rebuild a six-qubit state, then replay an Aer readout and check the OGLE limits.
+
+Run from the repository root in Python 3.12.
+
+```bash
+python -m pip install -r lab/requirements-extended.txt
+python -m lab.modes --out fresh-modes
+python -m unittest lab.test_modes
+python -m jupyterlab lab/modes.ipynb
+```
 
 ## Can we compare Hawking radiation with gamma-ray data?
 

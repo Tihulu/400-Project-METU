@@ -1,6 +1,6 @@
 # Variational Quantum Estimation of the Ground-State Energy of a Test Particle in a Schwarzschild-Inspired Geometry
 
-## Kayıtlı sonuçlarıyla yirmi deney
+## Kayıtlı sonuçlarıyla deneyler
 
 **[English](README.md)** · [2022 posteri](../Project%20poster%20400.pdf) · [Sunum](../Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf) · [Kuramsal açıklama](../docs/model.tr.md)
 
@@ -12,6 +12,7 @@
 
 | Nereden başlamalı? | Neler deneyebilirsin? |
 |---|---|
+| **[Uzaklığı iki katına çıkarırsam ne değişir?](../lab/modes.tr.ipynb)** | [10 M☉ ve 1 kpc ile başla](https://tihulu.github.io/400-Project-METU/lab/tr.html#diagnostics) · Gaia BH3 · M87* · OGLE · Qiskit Aer |
 | **[Yarıçap 1’in altına inince](radius-study.tr.ipynb)** | Makalenin 12. denklemini kur. Enerjinin hangi kübit çiftinden geldiğini bul. Eski grafikleri ve altı optimizasyon yöntemini incele. VQE sonucuyla ayrı hesapladığım Hawking spektrumunu karşılaştır. |
 | **[Bazlardan işlemciye](bases-to-device.tr.ipynb)** | Fourier matrisini ve Pauli katsayılarını hesapla. Ölçüm sayılarından enerjiyi bul. Tüm hesabı çevrimdışı çalıştırıp isteğe bağlı IBM kodunu incele. |
 | **[Değişken kübit sayısıyla VQE](variable-width.tr.ipynb)** | 4, 5, 6, 7 ve 8 kübitli devreleri çalıştır. Sekiz kübit kullanan iki farklı Hamiltonyeni karşılaştır, dolanıklığı incele, kübit sayısını ve yarıçapı kendin seç. |
@@ -73,6 +74,23 @@ $$
 | **[Hangi optimizasyon yöntemini seçerdim?](thermal-optimizers.tr.ipynb)** | Seri ve paralel Rotosolve, gradyan inişi ve SPSA için aynı sayıda eğitim ölçümü kullan. Hataları, bilinen açılarla doğrudan hazırladığın devrenin hatasıyla karşılaştır. |
 | **[Vakumdan başlayınca](squeezing.tr.ipynb)** | İki boş moda sıkıştırma dönüşümü uygula. Doluluğu VQE sonucuyla karşılaştır. İki modda aynı sayıda kuantum ölçmenin dolanıklığı kanıtlamaya yetip yetmediğini sına. |
 | **[Dalga paketinin ne kadarı engeli geçer?](wave-packet.tr.ipynb)** | Yayılımın bir adımını altı kübitli devrede sına. Tüm evrimi klasik hızlı Fourier dönüşümüyle hesapla. Geçiş olasılığını paketin frekans dağılımına göre ağırlıklandırılmış ortalamayla karşılaştır. |
+
+## Uzaklığı iki katına çıkarırsam ne değişir?
+
+**[10 M☉ ve 1 kpc ile başla](https://tihulu.github.io/400-Project-METU/lab/tr.html#diagnostics)** · [Çalıştırılmış defter](../lab/modes.tr.ipynb) · [Beş örnek](../lab/data/modes_sources.csv) · [384 Aer okuması](../lab/data/modes_counts.csv) · [Python](../lab/modes.py)
+
+10 Güneş kütlesinde Hawking sıcaklığını 6,17 nK buldum. Fotonlar için spin-1 geçiş tablosunu kullandığımda birim frekans başına yayılan foton sayısı **737 Hz** civarında en yüksek değerini alıyor. Projeye aldığım ilk RAE-2 ölçümü 250 kHz’de, yani bu frekansın yaklaşık 339 katında. Kütleyi 100 Güneş kütlesine çıkardığımda tepe 73,7 Hz’e iniyor. Kütleyi artırdıkça ölçüm bandından uzaklaşıyorum.
+
+Foton geçiş tablosundan plazma kesimine kadar frekansı takip et. Gaia BH3 ve M87* için yörünge ve görüntü ölçeklerini ölçümlerle karşılaştır. Altı kübitli durumu kur, bir Aer okumasını tekrarla ve OGLE sınırlarını kontrol et.
+
+Depo kökünden Python 3.12 ile yeniden çalıştırabilirsin.
+
+```bash
+python -m pip install -r lab/requirements-extended.txt
+python -m lab.modes --out fresh-modes
+python -m unittest lab.test_modes
+python -m jupyterlab lab/modes.tr.ipynb
+```
 
 ## Hawking ışımasını gama ışını verileriyle karşılaştırabilir miyiz?
 

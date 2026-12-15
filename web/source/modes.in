@@ -1,0 +1,71 @@
+<section class="wrap" id="diagnostics">
+<div class="over">14c &nbsp; / &nbsp; «Distance and readout noise|Uzaklık ve ölçüm gürültüsü»</div>
+<h2>«If I move the source further away, what changes?|Kaynağı uzaklaştırırsam ne değişir?»</h2>
+<p>«In 14b I sampled both the training settings and the final state. Here I fix the circuit for each of three frequencies. Try doubling the distance. The flux drops by a factor of four while the circuit still represents the same occupation.|14b’de hem eğitim sırasında hem de son durumda ölçüm yaptım. Burada üç frekansın her birinde devreyi sabit tutuyorum. Uzaklığı iki katına çıkar. Akı dörtte bire inerken devredeki ortalama doluluk aynı kalıyor.»</p>
+<div class="journey-box">
+<div class="handoff">
+<button data-mode-source="demo">10 M☉ · 1 kpc</button><button data-mode-source="cygnus">Cygnus X-1</button><button data-mode-source="gaia">Gaia BH3</button><button data-mode-source="hundred">100 M☉ · 1 kpc</button><button data-mode-source="m87">M87*</button>
+</div>
+<p class="note">«The mass and plasma density follow <a href="#observations">14b</a>. A preset here also sets the distance for this calculation. I use a nonrotating, uncharged model for all objects.|Kütle ve plazma yoğunluğu <a href="#observations">14b</a> ile ortak. Buradan bir örnek seçince bu hesaptaki uzaklık da ayarlanıyor. Bütün örneklerde dönmeyen, yüksüz bir kara delik varsayıyorum.»</p>
+<div class="handoff mo-inputs">
+<label>«Mass|Kütle» · M☉ <input type="number" step="any" min="1" max="1e19" id="mo-m" placeholder="10"></label>
+<label>«Distance|Uzaklık» · pc <input type="number" step="any" min="1e-20" max="1e30" id="mo-d" value="1000" required></label>
+<label>«Electron density|Elektron yoğunluğu» · cm⁻³ <input id="mo-ne" type="number" value="0.08" min="1e-22" max="10" step="any" required></label>
+</div>
+<p id="mo-status" class="way-value" role="status"></p>
+<div id="mo-body" hidden>
+<div class="mo-metrics">
+<div>«Hawking temperature|Hawking sıcaklığı»<strong id="mo-temp"></strong></div>
+<div>«Photon number peak|Foton sayısı tepesi»<strong id="mo-hz"></strong></div>
+<div>«Vacuum flux density at peak|Tepede vakum akı yoğunluğu»<strong id="mo-flux"></strong></div>
+</div>
+<div class="eq">[[tex:T_H=\frac{\hbar c^3}{8\pi G M k_B}]]
+[[tex:\nu_*=\frac{w_*c^3}{2\pi GM}]]
+[[tex:F_{\nu_*}=\frac{2h\nu_*W(w_*)}{4\pi d^2(e^{8\pi w_*}-1)}]]</div>
+<p>«I maximize the emitted photon count per unit frequency using the spin-1 transmission sum W. The largest grid value occurs at w* = 0.228. The two polarizations enter through the factor 2. At fixed distance doubling the mass halves the peak frequency and the flux density evaluated at that moving peak.|Spin-1 geçiş katsayılarının ağırlıklı toplamı W ile birim frekanstaki foton sayısını en büyük yapan noktayı buluyorum. Izgarada w* = 0,228 çıkıyor. 2 çarpanı iki kutuplanmadan geliyor. Uzaklık sabitken kütleyi iki katına çıkarırsan tepe frekansı ve o yeni tepedeki akı yoğunluğu yarıya iner.»</p>
+<svg id="mo-axis" role="img" aria-labelledby="mo-axis-title" aria-describedby="mo-medium"></svg>
+<p id="mo-axis-title" class="minor">«Frequency in Hz · logarithmic scale. The shaded region is the RAE-2 window used in this lab.|Frekans, Hz · logaritmik eksen. Taralı alan laboratuvara aldığım RAE-2 aralığı.»</p>
+<div class="eq">[[tex:\nu_p\simeq8980\sqrt{n_e/\mathrm{cm}^{-3}}\ {\rm Hz}]]
+[[tex:n_{e,*}=\left(\frac{\nu_*}{8980\ {\rm Hz}}\right)^2{\rm cm}^{-3}]]</div>
+<p id="mo-medium"></p><p id="mo-bg" class="note"></p>
+<p class="minor">«The electron density is a local example. I use Voyager 1’s density scale with quasi-neutral hydrogen. A cold unmagnetized plasma allows a transverse wave only above its local cutoff. A real line of sight also requires the density profile, magnetic field and absorption.|Elektron yoğunluğu için yerel bir örnek seçtim. Voyager 1’in ölçtüğü yoğunluk ölçeğinde, yaklaşık nötr bir hidrojen plazması varsayıyorum. Soğuk ve manyetik alansız plazmada enine dalga ancak yerel kesim frekansının üstünde yayılabilir. Gerçek görüş hattında yoğunluk profili, manyetik alan ve soğurma da gerekir.»</p>
+<h3>«How does this compare with observations?|Gözlemlerle ne kadar uyuşuyor?»</h3>
+<div id="mo-geometry" class="way-value"></div>
+<p id="mo-context"></p>
+<p class="note" id="mo-lensing"></p>
+<details><summary>«Reconstruct the Gaia orbit and EHT scale|Gaia yörüngesini ve EHT ölçeğini yeniden hesapla»</summary>
+<p>«For Gaia BH3 I assume the companion is dark. Kepler’s law gives the relative semimajor axis a. I convert the visible star’s share to milliarcseconds. Take P = 4253.1 days and m★ = 0.76 M☉.|Gaia BH3’te görünmeyen bileşenin ışığını ihmal ediyorum. Kepler yasası yıldızla kara deliğin göreli yörüngesinin yarı büyük ekseni a’yı verir. Görünen yıldızın payını miliyay saniyesine çeviriyorum. P = 4253,1 gün ve m★ = 0,76 M☉ alıyorum.»</p>
+<div class="eq">[[tex:a^3=\frac{G(M+m_\star)P^2}{4\pi^2}]]
+[[tex:a_1=a\frac{M}{M+m_\star}]]
+[[tex:\alpha_1[{\rm mas}]=1000\frac{a_1/{\rm AU}}{d/{\rm pc}}]]</div>
+<p>«For M87* I compare the angular gravitational radius with the EHT inference. The bright ring diameter is a separate measurement, 42 ± 3 μas. Both checks reuse parameters from the source analyses, so agreement is a consistency check.|M87* için açısal kütleçekim yarıçapını EHT’nin çıkardığı değerle karşılaştırıyorum. Parlak halkanın çapı ayrı bir ölçüm, 42 ± 3 μas. İki hesapta da kaynakların analizinde kullanılan parametreleri yeniden kullandığım için uyumu tutarlılık kontrolü olarak yorumluyorum.»</p>
+<div class="eq">[[tex:\theta_g=\frac{GM}{c^2D_A}]]
+[[tex:\theta_{\rm sh}^{\rm diam}\simeq 6\sqrt{3}\,\theta_g]]</div>
+<p class="note">«The last expression is the Schwarzschild shadow diameter for a distant observer. Here I use the distance as Dᴀ and neglect cosmological corrections to the emission.|Son bağıntı uzaktaki gözlemcinin göreceği Schwarzschild gölgesinin çapı. Uzaklığı Dᴀ olarak alıyor, ışınımda kozmolojik düzeltmeleri ihmal ediyorum.»</p>
+</details>
+<h3>«What do six qubits measure at this peak?|Bu tepede altı kübit neyi ölçüyor?»</h3>
+<p>«I fitted three entangled pairs with one Rotosolve sweep using exact circuit expectations. I sampled one side of the fitted state 32 times per shot budget in Qiskit Aer. The modes below use the thermal law as input. Each mass maps a given w to a different frequency, so the same occupation data apply across masses.|Üç dolanık kübit çiftini, devrenin kesin beklenti değerlerini kullanarak tek Rotosolve turunda optimize ettim. Her ölçüm bütçesi için durumun bir tarafını Qiskit Aer’de 32 kez örnekledim. Isıl bağıntıyı girdi olarak verdim. Aynı w her kütlede başka bir fiziksel frekansa karşılık geliyor. Bu yüzden aynı doluluk verilerini farklı kütlelerde kullanabiliyorum.»</p>
+<div class="handoff">
+<label>w <select id="mo-w"><option value="0.12">0.12</option><option value="0.228" selected>«Peak|Tepe» · 0.228</option><option value="0.6">0.60</option></select></label>
+<label>«Shots per readout|Okuma başına ölçüm» <select id="mo-s"><option>256</option><option>1024</option><option selected>4096</option><option>16384</option></select></label>
+</div>
+<p class="way-value" id="mo-mode"></p>
+<svg id="mo-trials" role="img" aria-labelledby="mo-count"></svg>
+<div class="eq">[[tex:q=e^{-8\pi w}, \quad P(0)=\frac{1-q}{1-q^8}]]
+[[tex:P(N_1=\cdots=N_S=0)=P(0)^S]]</div>
+<p id="mo-count" class="minor"></p>
+<p id="mo-pred" class="note"></p>
+<p class="note">«Each point represents one local simulation. The dashed line marks the Bose mean. With a small occupation, an entire batch can contain only the vacuum. These counts do not represent photons received by a telescope.|Her nokta bir yerel benzetim. Kesikli çizgi Bose ortalamasını gösteriyor. Doluluk küçükken bir denemenin tamamında vakum ölçebilirim. Sayımlar devreden geliyor, teleskopta gözlediğimiz fotonları temsil etmiyor.»</p>
+<button id="mo-csv">«Download this comparison|Bu karşılaştırmayı indir» · CSV ↓</button>
+</div>
+<div class="more"><a href="REPO/blob/main/lab/modes.SUFFIXipynb">«Executed notebook|Çalıştırılmış defter» ↗</a><a href="REPO/blob/main/lab/modes.py">Python ↗</a><a href="REPO/blob/main/lab/data/modes_counts.csv">«Raw counts|Ham sayımlar» ↗</a><a href="REPO/blob/main/lab/data/modes_sources.csv">«Five cases|Beş örnek» ↗</a></div>
+<details><summary>«Observational sources and assumptions|Gözlem kaynakları ve varsayımlar»</summary>
+<ul>
+<li><a href="https://arxiv.org/abs/2102.09091">Cygnus X-1</a> · Miller-Jones et al. (2021), 21.2 ± 2.2 M☉.</li>
+<li><a href="https://arxiv.org/html/2404.10486v1#S2.T2">Gaia BH3</a> · Gaia Collaboration (2024), «Table 2, combined solution|Tablo 2, birleşik çözüm».</li>
+<li><a href="https://arxiv.org/abs/1906.11243">EHT VI</a> · M87* · <a href="https://arxiv.org/abs/1906.11238">EHT I</a> · <a href="https://arxiv.org/abs/1805.03311">«Shadow size|Gölge boyutu»</a>.</li>
+<li><a href="https://arxiv.org/abs/0911.1955">Fixsen (2009) · CMB</a> · <a href="https://www.jpl.nasa.gov/images/pia17441-observed-change-in-density-shows-voyager-is-in-interstellar-space/">Voyager 1</a> · <a href="https://ntrs.nasa.gov/api/citations/19900014856/downloads/19900014856.pdf#page=132">«Plasma frequency|Plazma frekansı»</a>.</li>
+<li><a href="https://www.astrouw.edu.pl/ogle/ogle4/LMC_OPTICAL_DEPTH/limits.txt">OGLE · f₉₅</a> · <a href="https://arxiv.org/abs/2403.02386">Mróz et al. (2024)</a> · <a href="REPO/tree/main/further/observatory">RAE-2</a>.</li>
+</ul></details>
+</div>
+</section>

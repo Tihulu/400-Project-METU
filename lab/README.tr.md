@@ -15,10 +15,46 @@
 4. [Hawking modları](https://tihulu.github.io/400-Project-METU/lab/tr.html#hawking) — Isıl alanın doluluğunu kabuğun temel durumundan bağımsız hesaplıyorum. [Tek kaynağın akısı](https://tihulu.github.io/400-Project-METU/lab/tr.html#detector) için $F_N=\dot N_\gamma/(4\pi d^2)$. Kaynağı iki kat uzağa koyduğumda akı dörtte bire iner. Burada uzak alan için $d\ge100R_s$ kullandım. Soğurmayı, kozmolojik etkileri ve algılayıcının verimini dışarıda bıraktım.
 5. [EGRET](https://tihulu.github.io/400-Project-METU/lab/tr.html#sky-lab) — Tek kaynak akısı ile gökyüzü şiddetinin birimleri farklı. [Kayıtlı spektrumlara](https://tihulu.github.io/400-Project-METU/lab/tr.html#observation) geçerken aynı kütleyi, kırmızıya kayma sınırını, bolluğu, ön plan uyumunu ve bandı seç. [Qiskit adımında](https://tihulu.github.io/400-Project-METU/lab/tr.html#quantum-bridge) dalga paketi ve ısıl mod devrelerini dışarı aktarabilirsin.
 6. [Yıldız kütleli kara delikler](https://tihulu.github.io/400-Project-METU/lab/tr.html#observations) — Gaia BH3’ü seç. Aynı kütleyle kabuk enerjisini, foton tayfının tepesini ve yörünge hesabından gelen hız farklarını incele. [Çalıştırılmış defter](../notebooks/stellar.tr.ipynb)
+7. **[10 M☉ ve 1 kpc ile başla](https://tihulu.github.io/400-Project-METU/lab/tr.html#diagnostics)** · [Çalıştırılmış defter](modes.tr.ipynb) — Kaynağın uzaklığını değiştir. Devre açılarını sabit tutup üç foton modunu karşılaştır. Gaia BH3 ve M87* için açısal ölçekleri kontrol et.
 
 [Gözlemevi karşılaştırması](https://tihulu.github.io/400-Project-METU/lab/tr.html#bands) aynı kütlede RAE-2, INTEGRAL/SPI, COMPTEL ve EGRET verilerine bakıyor. Radyoda seçtiğin uzaklıkta tek kaynağı 1 sr içindeki arka planla karşılaştırıyorum. Gama ışınlarında bir topluluğun katkısını hesaplıyorum. OGLE sınırı mikro merceklenmeye dayanıyor. [Kaynaklar ve birimler](../further/observatory/README.md) · [Çalıştırılmış defter](../notebooks/observatory.tr.ipynb)
 
 [Çalıştırılmış genişletilmiş defter](extended.tr.ipynb) · [Kayıtlar](data/) · [Tartışma](https://tihulu.github.io/400-Project-METU/lab/tr.html#synthesis) · [Sonuç](https://tihulu.github.io/400-Project-METU/lab/tr.html#conclusion)
+
+## Uzaklığı iki katına çıkarırsam ne değişir?
+
+**[10 M☉ ve 1 kpc ile başla](https://tihulu.github.io/400-Project-METU/lab/tr.html#diagnostics)** · [Çalıştırılmış defter](modes.tr.ipynb) · [Beş örnek](data/modes_sources.csv) · [384 Aer okuması](data/modes_counts.csv) · [Python](modes.py)
+
+10 Güneş kütlesinde Hawking sıcaklığını 6,17 nK buldum. Fotonlar için spin-1 geçiş tablosunu kullandığımda birim frekans başına yayılan foton sayısı **737 Hz** civarında en yüksek değerini alıyor. Projeye aldığım ilk RAE-2 ölçümü 250 kHz’de, yani bu frekansın yaklaşık 339 katında. Kütleyi 100 Güneş kütlesine çıkardığımda tepe 73,7 Hz’e iniyor. Kütleyi artırdıkça ölçüm bandından uzaklaşıyorum.
+
+| Kütle ve uzaklık | Modeldeki tepe | Gözlem bize ne söylüyor? |
+|---|---:|---|
+| 10 M☉ · 1 kpc | 736,7 Hz | Varsayımsal bir örnek. Tepedeki vakum akı yoğunluğu $2{,}33\times10^{-73}$ W m⁻² Hz⁻¹. |
+| [Cygnus X-1](https://arxiv.org/abs/2102.09091) · 21,2 M☉ · 2,22 kpc | 347,5 Hz | Radyo astrometrisi ve optik verilerden 21,2 ± 2,2 M☉ kütle elde edilmiş. |
+| [Gaia BH3](https://arxiv.org/html/2404.10486v1#S2.T2) · 32,7 M☉ · 590 pc | 225,3 Hz | Görünen yıldızın yörüngesinin açısal yarı büyük eksenini **27,42 mas** buldum. Gaia’nın birleşik çözümü 27,39 ± 0,49 mas. |
+| [M87*](https://arxiv.org/abs/1906.11243) · 6,5 milyar M☉ · 16,8 Mpc | 1,13 µHz | Kütleçekim yarıçapının açısal karşılığını **3,82 µas** buldum. EHT’nin çıkardığı değer 3,8 ± 0,4 µas. [Parlak halkanın çapı](https://arxiv.org/abs/1906.11238) ise 42 ± 3 µas. |
+
+Bütün örneklerde dönmeyen, yüksüz bir kara delik varsaydım. Frekanslar modelin öngörüsü. Yörünge ve açısal yarıçap hesaplarında yayımlanan çözümlerin girdilerini tekrar kullandım. Bu uyum, ölçeği doğru kurduğumu kontrol etmemi sağlıyor. Bu ölçümlerden Hawking ışıması tespiti çıkaramam.
+
+Boyutsuz frekansı $w=2\pi GM\nu/c^3$ olarak tanımladım. Bu ızgarada foton sayı spektrumunun tepesi $w_*=0{,}228$ noktasında.
+
+$$
+T_H=\frac{\hbar c^3}{8\pi GM k_B},\qquad \nu_*=\frac{w_*c^3}{2\pi GM},\qquad
+F_{\nu_*}=\frac{2h\nu_*\, W(w_*)}{4\pi d^2\left(e^{8\pi w_*}-1\right)}.
+$$
+
+İki kutuplanma, paydaki 2 çarpanını veriyor. $W$ geçiş olasılıklarının $2\ell+1$ ile ağırlıklandırılmış toplamı. Uzaklığı iki katına çıkarınca vakum akısı dörtte bire iniyor. Soğuk ve manyetik alansız plazmada kesim frekansı yaklaşık $\nu_p=8980\sqrt{n_e/\mathrm{cm}^{-3}}$ Hz. Örnek olarak $n_e=0{,}08$ cm⁻³ alınca 2.540 Hz buluyorum. Tepe bu sınırın altında kalıyor. [Voyager’dan aldığım yoğunluk ölçeği](https://www.jpl.nasa.gov/images/pia17441-observed-change-in-density-shows-voyager-is-in-interstellar-space/) yalnızca bir örnek. Gerçek bir kaynak için görüş hattı boyunca plazmayı ayrıca modellemek gerekir. Ölçüm bandı dışında sinyalin arka plana oranını boş bırakıyorum.
+
+**Altı kübitle neyi ayırt edebiliyorum?** $w$ sabitken kütleyi değiştirsem de $\langle n\rangle=1/(e^{8\pi w}-1)$ aynı kalıyor. Üç dolanık çift kullandım. Her mod için Rotosolve ile bir kez optimizasyon yapıp dışarı giden modu Qiskit Aer’de örnekledim. Tepede Bose ve VQE ortalamaları 0,00325679’a yuvarlanıyor. 256 ölçümlük 32 denemenin 19’unda yalnızca vakum gördüm. 4.096 ölçümde bu sayı sıfıra indi. Bunlar yerel devre benzetiminin sayımları. Isıl dağılımı maliyet fonksiyonuna ben verdim.
+
+Depo kökünden Python 3.12 ile yeniden çalıştırabilirsin.
+
+```bash
+python -m pip install -r lab/requirements-extended.txt
+python -m lab.modes --out fresh-modes
+python -m unittest lab.test_modes
+python -m jupyterlab lab/modes.tr.ipynb
+```
 
 ## Dört kübitli kabuk deneyi
 

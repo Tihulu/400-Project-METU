@@ -15,10 +15,46 @@
 4. [Hawking modes](https://tihulu.github.io/400-Project-METU/lab/#hawking) — I calculate field occupation independently of the shell ground state. For [one source](https://tihulu.github.io/400-Project-METU/lab/#detector), $F_N=\dot N_\gamma/(4\pi d^2)$. Doubling the distance reduces the flux by a factor of four. I apply a far-field cut $d\ge100R_s$ and neglect absorption, cosmological effects and detector efficiency.
 5. [EGRET](https://tihulu.github.io/400-Project-METU/lab/#sky-lab) — Point-source flux and diffuse intensity have different units. Match the mass, redshift cutoff, abundance, foreground fit and band before comparing the [stored spectra](https://tihulu.github.io/400-Project-METU/lab/#observation). [Export the circuits](https://tihulu.github.io/400-Project-METU/lab/#quantum-bridge) for the packet or thermal mode.
 6. [Stellar masses](https://tihulu.github.io/400-Project-METU/lab/#observations) — Choose Gaia BH3. Compare the energy in the shell and the photon peak at its measured mass, then check the radial velocities against the orbit. [Executed notebook](../notebooks/stellar.ipynb)
+7. **[Try 10 M☉ at 1 kpc](https://tihulu.github.io/400-Project-METU/lab/#diagnostics)** · [Executed notebook](modes.ipynb) — Vary the distance to the source. Compare three photon modes at fixed circuit angles, then check the angular scales of Gaia BH3 and M87*.
 
 [Compare observations](https://tihulu.github.io/400-Project-METU/lab/#bands) for RAE-2, INTEGRAL/SPI, COMPTEL and EGRET at the same mass. I compare one radio source at the selected distance with a 1 sr background. Gamma rays use a population model. The OGLE limit comes from microlensing. [Sources and units](../further/observatory/README.md) · [Executed notebook](../notebooks/observatory.ipynb)
 
 [Executed extended notebook](extended.ipynb) · [Records](data/) · [Discussion](https://tihulu.github.io/400-Project-METU/lab/#synthesis) · [Conclusion](https://tihulu.github.io/400-Project-METU/lab/#conclusion)
+
+## What changes if I double the distance?
+
+**[Try 10 M☉ at 1 kpc](https://tihulu.github.io/400-Project-METU/lab/#diagnostics)** · [Executed notebook](modes.ipynb) · [Five cases](data/modes_sources.csv) · [384 Aer readouts](data/modes_counts.csv) · [Python](modes.py)
+
+At $10M_\odot$ I get $T_H=6.17$ nK and a peak near **737 Hz** in the emitted photon count per unit frequency. I used the spin-1 transmission table. The first RAE-2 point in this project is at 250 kHz, about 339 times higher. At $100M_\odot$ the peak drops to 73.7 Hz. Increasing the mass takes me further from the measured band.
+
+| Mass and distance | Model peak | What was measured? |
+|---|---:|---|
+| 10 M☉ at 1 kpc | 736.7 Hz | A worked example. Vacuum flux density at that frequency is $2.33\times10^{-73}$ W m⁻² Hz⁻¹. |
+| [Cygnus X-1](https://arxiv.org/abs/2102.09091) · 21.2 M☉ at 2.22 kpc | 347.5 Hz | Radio astrometry and optical observations give a mass of 21.2 ± 2.2 M☉. |
+| [Gaia BH3](https://arxiv.org/html/2404.10486v1#S2.T2) · 32.7 M☉ at 590 pc | 225.3 Hz | For the visible star I get an angular semimajor axis of **27.42 mas**. Gaia’s combined solution gives 27.39 ± 0.49 mas. |
+| [M87*](https://arxiv.org/abs/1906.11243) · 6.5 billion M☉ at 16.8 Mpc | 1.13 µHz | I get **3.82 µas** for the angular gravitational radius. EHT inferred 3.8 ± 0.4 µas. The [bright ring diameter](https://arxiv.org/abs/1906.11238) is 42 ± 3 µas. |
+
+I use a nonrotating, uncharged model for all four examples. These frequencies are predictions. The orbit and angular radius reuse inputs from the published solutions, so their agreement checks the scale. None of these measurements establishes Hawking emission.
+
+I used the dimensionless frequency $w=2\pi GM\nu/c^3$. For the maximum of the number spectrum on this grid, $w_*=0.228$.
+
+$$
+T_H=\frac{\hbar c^3}{8\pi GM k_B},\qquad \nu_*=\frac{w_*c^3}{2\pi GM},\qquad
+F_{\nu_*}=\frac{2h\nu_*\, W(w_*)}{4\pi d^2\left(e^{8\pi w_*}-1\right)}.
+$$
+
+The two polarizations supply the factor 2. $W$ sums the transmission probabilities weighted by $2\ell+1$. Twice the distance gives one quarter of the vacuum flux. To check propagation I use $\nu_p\simeq8980\sqrt{n_e/\mathrm{cm}^{-3}}$ Hz for a cold, unmagnetized plasma. At $n_e=0.08$ cm⁻³, $\nu_p\simeq2540$ Hz. The peak is below this cutoff. The [Voyager density scale](https://www.jpl.nasa.gov/images/pia17441-observed-change-in-density-shows-voyager-is-in-interstellar-space/) is illustrative. Each real sightline needs its own plasma model. I leave the signal-to-background ratio undefined outside the data.
+
+**What can six qubits resolve?** At fixed $w$ the target occupation $\langle n\rangle=1/(e^{8\pi w}-1)$ stays the same as I change the mass. I used three entangled pairs and one Rotosolve fit per mode, then sampled the outgoing register in Qiskit Aer. At the peak, the Bose and VQE means both round to 0.00325679. With 256 shots, 19 of 32 batches returned only vacuum. With 4,096 shots, none did. These are local circuit samples. The thermal law enters the cost function.
+
+Run from the repository root in Python 3.12.
+
+```bash
+python -m pip install -r lab/requirements-extended.txt
+python -m lab.modes --out fresh-modes
+python -m unittest lab.test_modes
+python -m jupyterlab lab/modes.ipynb
+```
 
 ## Four-qubit shell experiment
 
