@@ -43,7 +43,8 @@
 
 <div class="ar-breakdown"><h3>«1. Was I solving the same Hamiltonian?|1. Aynı Hamiltonyeni mi çözüyordum?»</h3>
 <p>«The blue reference starts from the same matrix K at each radius. The eight Pauli coefficients used by VQE give 2K. Then the line|Mavi referans her yarıçapta aynı K matrisinden başlıyor. VQE’ye verilen sekiz Pauli katsayısı 2K operatörünü oluşturuyor. Ardından» <code>Hp = Hmtrxcm</code> «carries the scaled operator into the next iteration. All earlier factors stay in the product.|satırı ölçeklenen operatörü bir sonraki adıma taşıyor. Önceki bütün çarpanlar sonuçta kalıyor.»</p>
-<div class="eq">[[tex:E_{\mathrm{ref}}(r_i)=\frac{\pi}{16}s(r_i),\qquad E_{\mathrm{loop}}(r_i)=\frac{\pi}{8}\prod_{j=1}^{i}s(r_j)]]</div>
+<div class="eq">[[tex:s(r_j)=\tfrac12\left(1+\tfrac{5}{2r_j}\right)^{1/4}]]
+[[tex:E_{\mathrm{ref}}(r_i)=\frac{\pi}{16}s(r_i),\qquad E_{\mathrm{loop}}(r_i)=\frac{\pi}{8}\prod_{j=1}^{i}s(r_j)]]</div>
 <p>«At r = 1 the two loop minima are 0.044639 and 0.268563. Their ratio is 6.016. In the two SLSQP statevector graphs, all 69 red marker centers agree with the loop prediction to within one pixel. A red point below the blue curve is possible because the variational bound compares energies of the same operator.|r = 1 noktasında döngünün iki ayrı minimumu 0,044639 ve 0,268563. Oranları 6,016. SLSQP’nin iki durum vektörü grafiğindeki toplam 69 kırmızı işaretin merkezi, döngü hesabıyla bir pikselden az farkla uyuşuyor. Varyasyon ilkesi aynı operatörün enerjilerini karşılaştırır. Burada iki farklı operatör kullanıldığı için kırmızı noktalar mavi eğrinin altına inebiliyor.»</p>
 
 <h3>«2. How close did the optimizer get?|2. Optimizasyon minimuma ne kadar yaklaştı?»</h3>

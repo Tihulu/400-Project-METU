@@ -3,6 +3,7 @@
 <h2>«Whose energy did I calculate?|Neyin enerjisini hesapladım?»</h2>
 <p class="intro">«The circuit stores sixteen amplitudes for a test particle in a simplified kinetic model. M describes the black hole and r is a number I choose before each run. I estimated the lowest energy of that register. The 2022 experiment had no outgoing field modes to count. I added a <a href="#hawking">separate Hawking spectrum</a> later.|Devredeki on altı genlik, basitleştirilmiş bir kinetik enerji modelindeki deneme parçacığına ait. M kara deliğin kütlesi, r ise her çalıştırmadan önce seçtiğim bir sayı. Hesapladığım nicelik bu yazmacın en düşük enerjisi. 2022 deneyinde dışarı yayılan parçacıkları sayabileceğim alan modları yoktu. <a href="#hawking">Hawking spektrumunu</a> daha sonra ayrı bir hesap olarak ekledim.»</p>
 <a href="#check">«Why the two curves differ|İki eğri neden ayrılıyor?» ↓</a>
+EQUATION_WALK
 <div class="labpair">
 <div><h3>«Where the energy sits|Enerji hangi terimden geliyor?»</h3>
 <p>«I took the kinetic operator from|Kinetik enerji operatörünü» <a href="https://arxiv.org/pdf/2112.15508#page=2">Dhaulakhandi &amp; Behera</a>« (2021). Each squared momentum acts on a pair of qubits. The pair needs signs (+, −) in the X basis to reach zero. The middle pair shares a qubit with each neighbor. Try to make all three pairs read (+, −).|’nın 2021 tarihli çalışmasından aldım. Her momentum karesi bir kübit çiftine etki ediyor. Bir çiftin enerjisinin sıfır olması için X bazında (+, −) okumam gerekiyor. Ortadaki çift iki komşusuyla da birer kübiti paylaşıyor. Üçünü birden (+, −) yapmayı dene.»</p>
@@ -16,13 +17,20 @@
 <p class="caption">«The same four-qubit operator as on the poster, before applying s. The bit string runs from q₃ to q₀. A Hadamard maps + to 0 and − to 1.|Posterdeki dört kübitli operatör, s çarpanını henüz uygulamadım. Soldan sağa q₃, q₂, q₁, q₀. Hadamard kapısından sonra + işaretini 0, − işaretini 1 okuyorum.»</p></div>
 </div>
 <div class="labpair" id="check">
-<div><h3>«Where did the second half go?|İkinci ½ nereye gitti?»</h3>
+<div><h3>«Can I isolate the error in my loop?|Döngüdeki hatayı nasıl ayırt ederim?»</h3>
 <p>«In the paper’s Eq. (5) the factor ½ appears twice. One is part of the radial scale s. The other divides each squared momentum inside K. In Eq. (11) the inner halves disappear. Expanding Eq. (11) gives exactly the Pauli terms in (12).|Makalenin (5) numaralı denkleminde ½ iki yerde karşımıza çıkıyor. Biri radyal çarpan s’nin içinde, diğeri K’daki her momentum karesinin önünde. (11)’e geçerken içteki ½’ler kayboluyor. (11)’i Pauli bazına açınca (12)’yi tam olarak elde ediyorum.»</p>
-<div class="eq">[[tex:H_5^{(d)}=sK,\qquad H_{11}=H_{12}=2sK]]</div>
+<div class="eq">[[tex:\begin{aligned}
+s_i&=\tfrac12(1+M/(2r_i))^{1/4}\\
+H_5^{(d)}&=s_iK,\quad K=\tfrac12\sum_a P_a^2\\
+H_{11}=H_{12}&=2s_iK
+\end{aligned}]]</div>
 <p>«The same momentum matrix and qubit pairs give the same minimizing state, but all 16 energies double. My blue curve used (5). My circuit started with the coefficients in (12). A change of basis preserves the trace. Here the trace doubles.|Aynı momentum matrisi ve kübit çiftleriyle temel durum aynı kalıyor ama 16 enerjinin hepsi iki katına çıkıyor. Mavi eğride (5)’i kullandım. Devrede (12)’nin katsayılarıyla başladım. Baz değişiminde iz korunur. Burada iz ikiye katlanıyor.»</p>
 <h4>«A test with no black hole|Kara deliği kaldırırsam»</h4>
 <p>«My loop also reused the preceding matrix. Set M to zero. Each fresh estimate stays constant, yet the orange curve halves at every step. Reverse the order and watch which end of the plot changes. No optimizer runs here.|Döngümde ayrıca bir önceki matrisi yeniden kullandım. M’yi sıfırla. Baştan kurulan iki matrisin de minimumu sabitken turuncu eğri her adımda yarıya iniyor. Taramayı tersine çevirip grafiğin hangi ucunun değiştiğine bak. Bu deneyde optimizasyon yok.»</p>
-<div class="eq">[[tex:E_i^{\mathrm{loop}}=\tfrac{\pi}{8}\prod_{j=1}^i s_j]]</div>
+<div class="eq">[[tex:\begin{aligned}
+E_i^{\mathrm{loop}}&=\tfrac{\pi}{8}\prod_{j=1}^i s_j\\
+M=0:\ E_i^{\mathrm{loop}}&=2^{1-i}\tfrac{\pi}{16}
+\end{aligned}]]</div>
 <a href="ROOT_URLnotebooks/hamiltonian-check.SUFFIXipynb">«Check all eight coefficients in Jupyter|Sekiz katsayıyı Jupyter’da kontrol et» →</a>
 </div>
 <div class="bench">
@@ -38,7 +46,8 @@
 <div id="metriccheck">
 <h3>«Does the fourth root follow from the metric?|Dördüncü dereceden kök metrikten çıkıyor mu?»</h3>
 <p>«I kept the paper’s fourth root to reproduce the poster. Multiplying the spatial metric by its inverse should give the identity. With ψ = 1 + M/(2ρ), this fixes the inverse power at −4. The step from Eq. (4) to (5) needs another argument.|Posteri yeniden üretirken makaledeki dördüncü dereceden kökü korudum. Uzaysal metriği tersiyle çarptığımda birim matrisi elde etmeliyim. ψ = 1 + M/(2ρ) için bu koşul ters metrikteki kuvveti −4 olarak belirliyor. (4)’ten (5)’e geçiş için başka bir gerekçe gerekiyor.»</p>
-<div class="eq">[[tex:\gamma_{ij}=\psi^4\delta_{ij},\quad\gamma^{ij}=\psi^{-4}\delta^{ij}]]</div>
+<div class="eq">[[tex:\gamma_{ij}=\psi^4\delta_{ij},\quad\gamma^{ij}=\psi^{-4}\delta^{ij}]]
+[[tex:H_5=\tfrac14\psi^{1/4}(P_x^2+P_y^2+P_z^2)]]</div>
 <details><summary>«Start from the particle action|Parçacığın eyleminden başlayalım»</summary>
 <p>«Take a particle of mass μ in the static exterior, with G = c = 1 and ρ &gt; M/2. For the coordinate time t the action is −μ∫dτ. Defining α as the ratio of a stationary clock’s proper time to dt gives|Statik dış bölgede μ kütleli bir parçacık seçelim. G = c = 1 ve ρ &gt; M/2 olsun. Eylem −μ∫dτ. Sabit konumdaki bir saatin öz zaman artışının dt’ye oranına α dersek koordinat zamanı t için şu sonucu elde ederiz.»</p>
 <div class="eq">[[tex:\begin{aligned}\alpha&=\frac{1-M/(2\rho)}{1+M/(2\rho)}\\L&=-\mu\sqrt{\alpha^2-\gamma_{ij}v^iv^j}\\H_t&=\alpha\sqrt{\mu^2+\psi^{-4}p^2}.\end{aligned}]]</div>
@@ -49,7 +58,12 @@
 <div class="labpair">
 <div><h3>«Can the energy tell me the temperature?|Enerjiden sıcaklığı bulabilir miyim?»</h3>
 <p>«The authors varied M and r, tried three circuits with SPSA and used fitted curves together with known relations for temperature and power. I kept M = 5 for my poster, changed the optimizer and compared each run to a matrix calculation. The paper labels distances in units of GM. I used the number r directly.|Yazarlar M ve r’yi değiştirip SPSA ile üç devre denediler. Sıcaklık ve güç grafiklerini çizerken eğri uyumunun yanında bilinen fizik bağıntılarını kullandılar. Ben posterde M = 5 alıp optimizasyon yöntemini değiştirdim ve sonuçları matris hesabıyla karşılaştırdım. Makalede uzaklık GM biriminde. Kodumda r’yi doğrudan sayı olarak verdim.»</p>
-<div class="eq">[[tex:E_5=\frac{\pi}{32}\left(1+\frac M{2r}\right)^{1/4},\quad T_H=\frac1{8\pi M}]]</div>
+<div class="eq">[[tex:\begin{aligned}
+E_5&=\frac{\pi}{32}\left(1+\frac M{2r}\right)^{1/4}\\
+E_{12}&=2E_5,\qquad T_H=\frac1{8\pi M}
+\end{aligned}]]</div>
+<p>«At fixed r the fit gives a mass only after I specify its constants a, b and c. The temperature law then supplies new physics. Here T<sub>H</sub> is measured at infinity in natural units.|r sabitken eğri uyumundan kütleyi bulabilmek için a, b ve c sabitlerini bilmem gerekiyor. Ardından sıcaklık bağıntısını ayrıca kullanıyorum. Buradaki T<sub>H</sub> doğal birimlerde sonsuzdaki sıcaklık.»</p>
+<div class="eq">[[tex:E=a(b+cM)^{1/4},\quad M=\frac{(E/a)^4-b}{c}]]</div>
 <p>«Double both M and r. Their ratio stays fixed, so the entire matrix stays the same. The Hawking temperature at infinity halves. The circuit alone cannot distinguish the two masses.|M ile r’yi birlikte iki katına çıkar. Oran değişmediği için matrisin tamamı aynı kalıyor. Oysa sonsuzdaki Hawking sıcaklığı yarıya iniyor. Devre tek başına iki kütleyi ayırt edemiyor.»</p>
 </div>
 <div class="bench">
@@ -59,5 +73,5 @@
 <table id="ab" aria-live="polite"></table>
 <p class="caption">«In this four-qubit example E₅ uses Eq. 5. E₁₂ uses the Pauli coefficients in Eq. 12, applied once. My old loop then carried each scale forward. T_H uses the independent semiclassical formula in natural units. These columns have different physical meanings.|Dört kübitli bu örnekte E₅ için 5. denklemi, E₁₂ için 12. denklemdeki Pauli katsayılarını bir kez kullandım. Eski döngümde ayrıca her çarpan bir sonraki adıma taşınıyordu. T_H için bağımsız yarı klasik bağıntıyı doğal birimlerde kullandım. Satırlar fiziksel olarak farklı nicelikler gösteriyor.»</p></div>
 </div>
-<div class="more"><a href="#hamiltonian">«Derive the Hamiltonian from the metric|Hamiltonyeni metrikten türet»</a><a href="https://arxiv.org/pdf/2112.15508#page=3">«Read equations 11 and 12|11. ve 12. denklemler»</a><a href="ROOT_URLnotebooks/radius-study.SUFFIXipynb">«Check the matrices in Python|Matrisleri Python ile kontrol et»</a><a href="#hawking">«From transmission to radiation|Geçişten ışımaya»</a></div>
+<div class="more"><a href="#hamiltonian">«Derive the Hamiltonian from the metric|Hamiltonyeni metrikten türet»</a><a href="https://arxiv.org/pdf/2112.15508#page=3">«Original paper · p. 3|Özgün makale · s. 3»</a><a href="ROOT_URLnotebooks/radius-study.SUFFIXipynb">«Check the matrices in Python|Matrisleri Python ile kontrol et»</a><a href="#hawking">«From transmission to radiation|Geçişten ışımaya»</a></div>
 </div></section>

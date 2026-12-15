@@ -8,6 +8,42 @@
 
 Önce Fourier matrisini ve sekiz Pauli terimini basılı denklemlerle karşılaştırdım. İki kat fark 5. denklemden 11’e geçerken ortaya çıkıyor. Bir adım daha geriye gidince ters metrikten −4 üssü geliyor. Uzay kesitinin ve zaman evriminin Hamiltonyenlerini ayrı ayrı türetip özgün ızgarada karşılaştırdım. Sonra radyal sınır değer problemini iki bağımsız koordinatta çözdüm. [Dört kübitli yeni VQE denemesinde](../notebooks/hamiltonian.tr.ipynb) bu kez dalga fonksiyonunun radyal biçimini değiştiriyorum.
 
+Alt indisler makaledeki denklem numaralarını gösteriyor. $M$ kaynağın kütlesi, $r$ taradığım yarıçap. $G=1$ alıyorum. Üç denklemde de aynı $s$ çarpanı var. Her $B_i$, $P_i^2$ teriminin ızgaradaki matris karşılığı.
+
+$$
+s=\frac12\left(1+\frac{M}{2r}\right)^{1/4},\qquad K=\tfrac12(B_x+B_y+B_z).
+$$
+
+$$
+\begin{aligned}
+H_5&=s\left(\frac{P_x^2}{2}+\frac{P_y^2}{2}+\frac{P_z^2}{2}\right)=sK,\\[4pt]
+H_{11}&=s(B_x+B_y+B_z)=2sK.
+\end{aligned}
+$$
+
+**12. denklem.** On iki terimdeki tekrarları birleştirince sekiz farklı Pauli dizgesi kalıyor. Soldan sağa $q_3$’ten $q_0$’a doğru okuyorum. $I$ biti olduğu gibi bırakıyor, $X$ tersine çeviriyor. Örneğin $\mathrm{XXII}=X\otimes X\otimes I\otimes I$.
+
+$$
+\begin{aligned}
+H_{12}=\frac{s\pi}{16}\big[&9\,\mathrm{IIII}+\mathrm{XIII}\\
+&+3\,\mathrm{IXII}+3\,\mathrm{IIXI}\\
+&+2\,\mathrm{IIIX}+2\,\mathrm{XXII}\\
+&+2\,\mathrm{IXXI}+2\,\mathrm{IIXX}\big].
+\end{aligned}
+$$
+
+**İki kat fark Pauli açılımından önce ortaya çıkıyor.** $H_5$’te parantez içindeki üç terimi de ikiye bölüyorum. $H_{11}$’de bu bölenler yok. Aynı ızgarada ve yarıçapta $H_{12}=H_{11}=2H_5$ elde ediyorum. Özdeğerler iki katına çıkıyor, özvektörler aynı kalıyor.
+
+Aynı ızgarada $\psi=1+M/(2\rho)$ ile ters uzay metriği $\gamma^{ij}=\psi^{-4}\delta^{ij}$ oluyor. $\rho$’yu sabit tutunca $m$ kütleli parçacık için üçüncü bir operatör elde ediyorum, $H_{\Sigma,\mathrm{grid}}=K/(m\psi^4)$.
+
+$$
+\begin{aligned}
+k_0&=\min\operatorname{spec}(K)=\pi/16,\\
+E_5&=s k_0,\qquad E_{11}=E_{12}=2s k_0,\\
+T_0&=k_0/(m\psi^4).
+\end{aligned}
+$$
+
 [Türetim ve sonuçlar](hamiltonian.tr.md) · [Etkileşimli karşılaştırma](https://tihulu.github.io/400-Project-METU/tr.html#hamiltonian) · [Python](hamiltonian.py) · [100 yarıçap](hamiltonian.csv) · [Yedi ızgara](shell.csv)
 
 ## 1 · Arşivdeki altı grafikten ne okuyabiliyorum?

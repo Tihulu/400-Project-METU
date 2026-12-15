@@ -13,6 +13,18 @@
 | **[Eylemden Hamiltonyene](hamiltonian.tr.ipynb)** | 5 ve 12. denklemleri ters metrikle karşılaştır. Dört kübitli radyal VQE örneğini dene. Özgün katsayıları okumak için deponun tamamını indir. |
 | **[Hangi Hamiltonyen?](hamiltonian-check.tr.ipynb)** | Makalenin (5), (11) ve (12) numaralı denklemlerini karşılaştır. Eski döngüyü kütleyi sıfırlayarak sına. Parçacığın eyleminden başlayıp küresel kabukta ayrı bir özdeğer problemi çöz. |
 
+**Denklemleri okurken.** Numaralar [Dhaulakhandi ve Behera’nın makalesinden](https://arxiv.org/pdf/2112.15508#page=2). $M$ kaynak kütlesi, $r$ yarıçap parametresi, $K$ dört kübitli kinetik enerji matrisi. 12. denklemdeki Pauli açılımı poster enerjisinin iki katını veriyor. 5. denklemdeki iç bölenler daha 11. denklemde kayboluyor.
+
+$$
+s=\frac12\left(1+\frac{M}{2r}\right)^{1/4},\qquad K=\tfrac12(P_x^2+P_y^2+P_z^2).
+$$
+
+$$
+H_5=sK,\qquad H_{11}=H_{12}=2sK.
+$$
+
+[Üç yarıçapta dene](https://tihulu.github.io/400-Project-METU/tr.html#equations)
+
 **İki eski Python betiği için** ayrıca [İngilizce bir uygulama defteri](../examples/phys400/two-scripts.ipynb) hazırladım. 2022’de kullandığım Pauli katsayılarını doğrudan dosyalardan okuyup yeni hesaplarla karşılaştırıyorum. [Eski sürümler ve çalıştırma komutları](../examples/phys400/).
 
 ## Deneyleri incele veya yeniden çalıştır

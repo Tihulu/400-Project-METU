@@ -62,6 +62,16 @@ The last column reconstructs the operator history. For the actual plots saved in
 
 ## Why the name `hawkingrad.py`?
 
+With $M$ the source mass, $r$ the scan parameter and $G=1$, the two normalizations give
+
+$$
+E_5=\frac{\pi}{32}\left(1+\frac{M}{2r}\right)^{1/4},\qquad E_{11}=E_{12}=2E_5.
+$$
+
+$$
+H(2M,2r)=H(M,r),\qquad T_H(M)=\frac{1}{8\pi M},\quad T_H(2M)=T_H(M)/2.
+$$
+
 I named the script after the [paper that got me started](https://arxiv.org/abs/2112.15508). The VQE calculation returns a test-particle energy. Doubling both mass and radius leaves that energy unchanged, while the Hawking temperature at infinity halves. The [last section of the notebook](two-scripts.ipynb) works through this example and computes a spectrum using a thermal law and scattering probabilities supplied separately. You can also [vary the parameters in your browser](https://tihulu.github.io/400-Project-METU/#hawking).
 
 The new examples and notebook are available under the [GNU AGPL v3 only](../../LICENSE). See [the source record](NOTICE.md) for the scope of my contributions and the separate Qiskit notices.

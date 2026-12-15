@@ -10,7 +10,7 @@
 <a class="skip" href="#model">«Go to model|Modele geç»</a>
 <header><div class="wrap bar">
 <a class="brand" href="#top"><img src="orbit.svg" width="40" height="40" alt=""><b>«METU|ODTÜ»</b><span>«Physics 400|Fizik 400»</span></a>
-<nav id="menu"><a href="#model">«Model|Model»</a><a href="#paper">«Paper|Makale»</a><a href="#runs">«2022 results|2022 sonuçları»</a><a href="#further">«Further work|Yeni deneyler»</a><a href="#guide">«Theory &amp; code|Kuram ve kod»</a><a href="#notebooks">«Notebooks|Defterler»</a></nav>
+<nav id="menu"><a href="#model">«Model|Model»</a><a href="#paper">«Equations|Denklemler»</a><a href="#runs">«2022 results|2022 sonuçları»</a><a href="#further">«Further work|Yeni deneyler»</a><a href="#guide">«Theory &amp; code|Kuram ve kod»</a><a href="#notebooks">«Notebooks|Defterler»</a></nav>
 <div class="tools"><div class="lang"><a lang="en" href="./">EN</a><i></i><a lang="tr" href="tr.html">TR</a></div>
 <a class="github" href="REPO_URL" aria-label="GitHub">ICON(github)<span>GitHub</span></a>
 <button id="burger" aria-controls="menu" aria-expanded="false" aria-label="«Navigation|Gezinme»">ICON(menu)</button></div>
@@ -40,11 +40,18 @@
 <div class="eq">[[tex:H(r)=\underbrace{\frac12\left(1+\frac{M}{2r}\right)^{1/4}}_{s(r,M)} K_q]]</div>
 <p>«I used r as a number outside the matrix. At fixed width every energy gets the same positive multiplier. The ground state stays put. If I read r as an isotropic radius ρ, the area of a sphere is 4πR², where|Kodda r’yi matrisin dışında bir sayı olarak kullandım. Kübit sayısını sabit tutunca bütün enerjiler aynı pozitif çarpanla değişiyor. Temel durum aynı kalıyor. r’yi izotropik yarıçap ρ olarak alırsam kürenin alanı 4πR² oluyor. İki yarıçap arasındaki bağıntı şöyle.»</p>
 <div class="eq">[[tex:R=\rho\left(1+\frac{M}{2\rho}\right)^2,\quad R_{\min}=2M]]</div>
+<p class="caption">«M is the source mass. K depends on the number of qubits q. The slider changes s, the multiplier of K. H is the matrix and E₀ its smallest eigenvalue.|M kaynağın kütlesi. K, kübit sayısı q’ya bağlı. Sürgü K’nin önündeki s çarpanını değiştiriyor. H matris, E₀ ise en küçük özdeğeri.» <a href="#equations">«See the three equations|Üç denklemi karşılaştır»</a></p>
 <p id="branch" aria-live="polite"></p>
 <div class="jumps"><button id="throat">«Go to ρ = M/2|ρ = M/2’ye git»</button><button id="peak">«Poster peak · r = 0.2|Poster tepesi · r = 0,2»</button></div>
 <details><summary>«Where did the fourth root come from?|Dördüncü dereceden kök nereden geldi?»</summary>
-<p>«I followed|Posterde» <a href="https://arxiv.org/pdf/2112.15508#page=2">Dhaulakhandi &amp; Behera, «Eq. 5|Denklem 5»</a>« on the poster. Slide 9 quotes a different Laplacian convention from Kohli. With p² = −ℏ²∇² I use the positive squared momentum from the code. Inverting the spatial metric produces the power −4. I keep the fourth root to reproduce the poster.|’i izledim. 9. slaytta Kohli’den aldığım Laplasyen ifadesinin işareti farklı. Kodda p² = −ℏ²∇² işaretiyle pozitif momentum karesini kullanıyorum. Uzaysal metriğin tersinde kuvvet −4. Posteri yeniden üretirken dördüncü dereceden kökü koruyorum.»</p>
-<p>«Slide 15 mentions five solar masses. The code only sets G = 1 and M = 5, so I report model units. On this slice the two branches meet at ρ = M/2. For M = 5 the step from 1 down to 0.2 increases R from 12.25 to 36.45. Neither branch traces an infalling observer inside the horizon.|15. slaytta beş Güneş kütlesinden söz ettim. Kodda yalnızca G = 1 ve M = 5 seçtiğim için sonuçları model biriminde veriyorum. İki dal ρ = M/2’de birleşiyor. M = 5 için 1’den 0,2’ye inince R değeri 12,25’ten 36,45’e yükseliyor. Bu kesitin iki dalı da ufuktan içeri düşen bir gözlemcinin yolunu vermiyor.»</p>
+<p>«I followed|Posterde» <a href="https://arxiv.org/pdf/2112.15508#page=2">Dhaulakhandi &amp; Behera, «Eq. 5|Denklem 5»</a>« on the poster. Slide 9 of my 2022 talk quotes a different Laplacian sign from Kohli. With p² = −ℏ²∇² I use the positive squared momentum from the code. Inverting the spatial metric produces the power −4. I keep the fourth root to reproduce the poster.|’i izledim. 2022 sunumunun 9. slaytında Kohli’den aldığım Laplasyen ifadesinin işareti farklı. Kodda p² = −ℏ²∇² işaretiyle pozitif momentum karesini kullanıyorum. Uzaysal metriğin tersinde kuvvet −4. Posteri yeniden üretirken dördüncü dereceden kökü koruyorum.»</p>
+<div class="eq">[[tex:\begin{aligned}
+\psi&=1+M/(2\rho)\\
+\hat H_{\rm Kohli}&=+\tfrac12\psi^{1/4}\hbar^2\nabla^2\\
+\hat H_{5}&=-\tfrac14\psi^{1/4}\hbar^2\nabla^2
+\end{aligned}]]</div>
+<p>«I set r = ρ and hold it fixed in both lines. The Laplacian ∇² adds the three second derivatives. Its eigenvalue on a plane wave is negative. The two signs therefore matter.|İki satırda da r = ρ alıp sabit tuttum. Laplasyen ∇², üç yöndeki ikinci türevleri topluyor. Düzlem dalgada özdeğeri negatif. Bu yüzden iki ifadenin işaret farkı önemli.» <a href="https://arxiv.org/pdf/1110.6204#page=3">«Kohli · 10|Kohli · 10»</a></p>
+<p>«Slide 15 of my 2022 talk mentions five solar masses. The code only sets G = 1 and M = 5, so I report model units. On this slice the two branches meet at ρ = M/2. For M = 5 the step from 1 down to 0.2 increases R from 12.25 to 36.45. Neither branch traces an infalling observer inside the horizon.|2022 sunumunun 15. slaytında beş Güneş kütlesinden söz ettim. Kodda yalnızca G = 1 ve M = 5 seçtiğim için sonuçları model biriminde veriyorum. İki dal ρ = M/2’de birleşiyor. M = 5 için 1’den 0,2’ye inince R değeri 12,25’ten 36,45’e yükseliyor. Bu kesitin iki dalı da ufuktan içeri düşen bir gözlemcinin yolunu vermiyor.»</p>
 <a href="#metriccheck">«Check the inverse|Ters metriği kontrol et» →</a> · <a href="ROOT_URLfurther/sources.SUFFIXmd">«My notes on the sources|Kaynaklara ilişkin notlarım»</a></details>
 </div>
 <div class="plot">

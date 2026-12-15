@@ -41,7 +41,9 @@ _STEPS = (
 <div class="eq">[[tex:\begin{aligned}2K={}&B\otimes I_2\otimes I_2\\&+I_2\otimes B\otimes I_2\\&+I_2\otimes I_2\otimes B\end{aligned}]]</div>
 <p>«I used the two middle qubits more than once. With three independent axes I would need six qubits, and all three momenta could be zero at once. I checked this in the <a href="ROOT_URLnotebooks/radius-study.ipynb">new calculation</a>. The positive floor π/16 depends on this encoding.|Ortadaki iki kübiti birden fazla kez kullandım. Üç bağımsız eksen için altı kübit gerekirdi. O durumda üç momentum da aynı anda sıfır olabiliyor. Bunu <a href="ROOT_URLnotebooks/radius-study.tr.ipynb">yeni hesapta</a> sınadım. π/16 alt sınırı seçtiğim kodlamaya bağlı.»</p>
 <div class="eq">[[tex:H=sK,\quad s=\tfrac12\left(1+\frac{M}{2r}\right)^{1/4}]]</div>
-<p>«I use Eq. (5) throughout this lesson, including the Pauli projection. The positive factor s scales every eigenvalue and preserves their order. We can diagonalize K once and multiply its lowest eigenvalue by s.|Bu derste Pauli ayrışımı dahil her adımda (5)’i kullanıyorum. Pozitif s çarpanı tüm özdeğerleri aynı oranda ölçekler ve sıralarını korur. K matrisini bir kez köşegenleştirip en küçük özdeğeri s ile çarpmak yeterli.»</p>
+<p>«The poster follows Eq. 5. Eq. 11 adds the three B blocks without dividing each by two. Eq. 12 writes that larger operator in Pauli form. The code here takes the first line.|Posterde 5. denklemi kullandım. 11. denklemde üç B bloğu ikiye bölünmeden toplanıyor. 12. denklem bu büyük operatörü Pauli bazında yazıyor. Buradaki kod ilk satırı kullanıyor.»</p>
+<div class="eq">[[tex:\begin{aligned}H_5&=sK\\ H_{11}=H_{12}&=s(B_x+B_y+B_z)=2sK\end{aligned}]]</div>
+<p>«The positive factor s scales every eigenvalue and preserves their order. We can diagonalize K once and multiply its lowest eigenvalue by s.|Pozitif s çarpanı tüm özdeğerleri aynı oranda ölçekler ve sıralarını korur. K matrisini bir kez köşegenleştirip en küçük özdeğeri s ile çarpmak yeterli.»</p>
 """,
         "«For four qubits the minimum of K is π/16. With M = 5 and r = 1 the minimum of H is 0.134281723 in model units.|Dört kübit için K’nin en küçük özdeğeri π/16. M = 5 ve r = 1 için H’nin en küçük özdeğeri model birimlerinde 0,134281723.»",
     ),
@@ -54,6 +56,12 @@ _STEPS = (
 <div class="eq">[[tex:K=\sum_S c_S S,\qquad c_S=\frac{\operatorname{Tr}(SK)}{16}]]</div>
 <p>«In this four-qubit example only I and X appear. Give each X its eigenvalue +1 or −1. Label the signs x₁ through x₄ from left to right, in Qiskit order q₃ q₂ q₁ q₀. For instance, IXXI contributes the product x₂x₃ times its coefficient.|Dört kübitli bu örnekte yalnızca I ve X kalıyor. Her X için +1 veya −1 özdeğerini seç. Qiskit’in q₃ q₂ q₁ q₀ sırasını izleyerek işaretleri soldan sağa x₁’den x₄’e numaralandır. Örneğin IXXI teriminin katkısı, katsayısı ile x₂x₃ çarpımıdır.»</p>
 <div class="eq">[[tex:\begin{aligned}\frac{32E_K}{\pi}={}&9+x_1+3x_2+3x_3+2x_4\\&+2(x_1x_2+x_2x_3+x_3x_4)\end{aligned}]]</div>
+<p>«I get the same eight terms for the Hamiltonian in Eq. 12 by doubling each coefficient of sK. Here X₁ acts on the leftmost qubit and I acts on all four.|12. denklemdeki Hamiltonyeni elde etmek için sK’nin sekiz katsayısını ikiyle çarpıyorum. X₁ en soldaki kübite etki ediyor. I dört kübitin birim operatörü.»</p>
+<div class="eq">[[tex:\begin{aligned}
+H_{12}=\frac{s\pi}{16}\big[&9I+X_1+3X_2+3X_3\\
+&+2X_4+2X_1X_2\\
+&+2X_2X_3+2X_3X_4\big]
+\end{aligned}]]</div>
 <p>«Try changing a sign. Which of the 16 arrangements gives the lowest energy? For larger grids, recompute the coefficients first. At five qubits Y terms already appear.|Bir işareti değiştir. 16 dizilimden hangisi en düşük enerjiyi veriyor? Daha büyük ızgaralarda önce katsayıları yeniden hesaplamak gerekir. Beş kübitte Y terimleri de ortaya çıkıyor.»</p>
 BITLAB
 """,

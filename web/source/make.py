@@ -35,8 +35,8 @@ lessons=lessons.replace('BITLAB',bits)+'''<div class="flex spread guidepager"><b
 resources=''
 for i,(file,title,description) in enumerate([
 ('hamiltonian','«Deriving the Hamiltonian|Hamiltonyeni türetmek»','«Start with the action, test the printed equations and solve a radial problem using two grids and a four-qubit circuit.|Eylemden başla, makaledeki denklemleri sına ve radyal problemi iki ızgara ve dört kübitli bir devreyle çöz.»'),
-('hamiltonian-check','«Which Hamiltonian?|Hangi Hamiltonyen?»','«Rebuild Eqs. (5) and (11)–(12), remove the source mass and derive a particle Hamiltonian from the action. Try a radial wavefunction in a shell.|(5), (11) ve (12)’yi kur. Kütleyi sıfırlayıp eski döngüyü sına. Parçacık eyleminden Hamiltonyeni türet ve küresel kabukta bir dalga fonksiyonu dene.»'),
-('radius-study','«Why the curve rises|Eğri neden yükseliyor?»','«I revisit the peak on slide 14, compare six optimization methods and calculate the outgoing spectrum of a scalar field.|14. slayttaki tepeyi yeniden inceliyorum. Altı optimizasyon yöntemini karşılaştırıp skaler alanın ışıma spektrumunu hesaplıyorum.»'),
+('hamiltonian-check','«Which Hamiltonian?|Hangi Hamiltonyen?»','«Compare sK with 2sK, remove the source mass and derive a particle Hamiltonian from the action. Try a radial wavefunction in a shell.|sK ile 2sK’yi karşılaştır. Kütleyi sıfırlayıp eski döngüyü sına. Parçacık eyleminden Hamiltonyeni türet ve küresel kabukta bir dalga fonksiyonu dene.»'),
+('radius-study','«Why the curve rises|Eğri neden yükseliyor?»','«I revisit the peak on slide 14 of my 2022 talk, compare six optimization methods and calculate the outgoing spectrum of a scalar field.|2022 sunumunun 14. slaytındaki tepeyi yeniden inceliyorum. Altı optimizasyon yöntemini karşılaştırıp skaler alanın ışıma spektrumunu hesaplıyorum.»'),
 ('bases-to-device','«From bases to a device|Bazlardan kuantum işlemcisine»','«Position and momentum, Pauli traces, VQE and a measured circuit. Includes an optional IBM experiment.|Konum ve momentum, Pauli izleri, VQE ve ölçüm devresi. İsteğe bağlı bir IBM deneyi içerir.»'),
 ('variable-width','«Four to eight qubits|Dört kübitten sekiz kübite»','«Change the register width. Compare spectra, Pauli term counts and entanglement across a cut.|Kübit sayısını değiştir. Spektrumları, Pauli terimlerinin sayılarını ve iki alt sistem arasındaki dolanıklığı karşılaştır.»'),
 ('VQE','«Revisit the poster|Posterdeki deneyi tekrarla»','«Rebuild the four-qubit operator, compare SLSQP with SPSA and reverse the 39-point sweep.|Dört kübitlik operatörü yeniden kur. SLSQP ile SPSA’yı karşılaştır ve 39 noktalı taramayı tersine çevir.»')
@@ -73,7 +73,7 @@ r'[[tex:c_P=\tfrac1{16}\mathrm{Tr}(PK),\quad K=\sum_P c_P P]][[tex:\left|\psi_0\
 r'[[tex:E(\theta)=s\langle \psi(\theta)|K|\psi(\theta)\rangle\ge s\,\pi/16]][[tex:E_0(1)\simeq 0.134282\quad (M=5)]]'),
 ('«Why do two scans disagree?|İki tarama neden farklı?»',
 '«The original loop doubles K and keeps multiplying the previous matrix. At r = 1, starting from 0.1 predicts 0.04464. Starting at 1 predicts 0.26856. Resetting K gives 0.13428 either way.|Eski döngü K’nın iki katıyla başlayıp bir önceki matrisi çarpmayı sürdürüyor. r = 1 için taramaya 0,1’den başlarsak 0,04464, 1’den başlarsak 0,26856 buluyoruz. Her adımda K’ya dönersek iki durumda da 0,13428 elde ediyoruz.»',
-r'[[tex:E_j^{\rm loop}=\tfrac{\pi}{8}\prod_{i=1}^{j}s_i,\quad E_j^{\rm fresh}=\tfrac{\pi}{16}s_j]]'),
+r'[[tex:s_i=\tfrac12(1+5/(2r_i))^{1/4}]][[tex:E_j^{\rm loop}=\tfrac{\pi}{8}\prod_{i=1}^{j}s_i,\quad E_j^{\rm fresh}=\tfrac{\pi}{16}s_j]]'),
 ('«What changes at five qubits?|Beş kübitte ne değişir?»',
 '«The wider grid changes the operator. Five qubits require 22 Pauli terms and the ground state is entangled across the middle cut. At any fixed width a positive radial factor still preserves the ground space.|Daha geniş ızgara operatörü değiştirir. Beş kübit için 22 Pauli terimi gerekir ve temel durum ortadan ikiye ayrılan sistemler arasında dolanıktır. Sabit kübit sayısında pozitif çarpan hâlâ temel durum uzayını korur.»',
 r'[[tex:n=2^{q-2},\qquad \dim K_q=4n=2^q]]<p>«This experiment studies a static spectrum. Modeling radiation would require additional dynamics.|Bu deney statik bir spektrumu inceliyor. Işımayı modellemek için ek dinamikler gerekir.»</p>')]
@@ -82,27 +82,27 @@ deck.insert(1,(
 '«For M = 5, the two branches meet at ρ = 2.5. Going from 1 down to 0.2 increases the areal radius from 12.25 to 36.45. No horizon lies at the point where my curves diverge.|M = 5 için iki dal ρ = 2,5’te birleşiyor. 1’den 0,2’ye indiğimde alan yarıçapı 12,25’ten 36,45’e çıkıyor. Eğrilerin ayrıldığı yerde ufuk yok.»',
 r'[[tex:R(\rho)=\rho(1+M/(2\rho))^2,\quad R_{\min}=2M]]'))
 deck.extend([
-('«The peak on slide 14|14. slayttaki tepe»',
+('«The peak in the 2022 talk|2022 sunumundaki tepe»',
 '«At r = 0.2 I read 1.84 from the SLSQP–Aer image. The blue minimum is 0.188. The exact minimum of the loop is 0.425. A fixed-sample test stalled after 17 calls at 1.837. The archive lacks the original iteration history.|r = 0,2’de SLSQP–Aer görselinden 1,84 okudum. Mavi minimum 0,188. Döngünün kesin minimumu 0,425. Sabit örnekli yeni deney 17 çağrı sonunda 1,837’de takıldı. Özgün iterasyon geçmişi arşivde yok.»',
 r'[[tex:\frac{1.84}{0.188}\simeq\frac{0.425}{0.188}\times\frac{1.84}{0.425}]]'),
 ('«Which method worked best?|Hangi yöntem daha iyi sonuç verdi?»',
 '«I used ten paired starts with up to 768 calls each. SLSQP had the smallest median error with exact means. At 1,024 shots per call Rotosolve won. Its ten final states were within 1% in exact scoring. Eight passed on fresh readout.|On ortak başlangıç ve her biri için en fazla 768 çağrı kullandım. Kesin ortalamalarla SLSQP, çağrı başına 1.024 ölçümle Rotosolve en küçük ortanca hatayı verdi. Rotosolve’un on son durumu da kesin enerjide %1 içindeydi. Yeni ölçümde sekizi bu sınırı geçti.»',
-r'[[tex:E(\theta_j+\delta)=C+A\cos\delta+B\sin\delta]]'),
+r'[[tex:E(\theta_j+\delta)=C+A\cos\delta+B\sin\delta]]<p class="cite">«Rotosolve fits A, B and C from three shifts of one angle δ = 0, ±π/2.|Rotosolve tek bir açıyı δ = 0, ±π/2 kadar kaydırıp A, B ve C’yi hesaplar.»</p>'),
 ('«Can I reverse it?|Geri dönebilir miyim?»',
 '«I evolved 0000 under K. At τ = 4 the left pair has purity ½. Reversing the full evolution brings the four qubits back with probability one. Looking at half a system can hide information carried by correlations.|0000 durumuna K ile evrim uyguladım. τ = 4’te sol çiftin saflığı ½. Tüm evrimi tersine çevirdiğimde sistem kesin olarak başa dönüyor. Sistemin yarısına bakınca korelasyonlardaki bilgiyi göremeyebilirim.»',
 r'[[tex:U=e^{-i\tau K},\quad\mathrm{Tr}(\rho_A^2)=1-\tfrac12\sin^2(\pi\tau/8)]]'),
 ('«A wave in the Schwarzschild exterior|Schwarzschild dış bölgesinde bir dalga»',
 '«I solved a separate scalar wave equation. At Mω = 0.30 the transmitted flux is about 99.36% for ℓ = 0 and 0.15% for ℓ = 2. To study information loss I would also need a model for the quantum state of radiation during evaporation.|Ayrı bir skaler dalga denklemi çözdüm. Mω = 0,30 iken geçen akı ℓ = 0 için yaklaşık %99,36, ℓ = 2 için %0,15. Bilgi kaybını araştırmak için buharlaşma sırasında ışınımın kuantum durumunu da modellemem gerekir.»',
-r'[[tex:u^{\prime\prime}+(w^2-U_\ell)u=0,\quad\mathcal R+\mathcal T=1]]')
+r'[[tex:\frac{d^2u}{dx^2}+(w^2-U_\ell)u=0,\quad w=M\omega]][[tex:U_\ell=\left(1-\frac2y\right)\left(\frac{\ell(\ell+1)}{y^2}+\frac2{y^3}\right)]][[tex:y=R/M,\quad x=y+2\ln(y/2-1)]]')
 ])
 deck.insert(5,(
 '«Whose energy?|Neyin enerjisi?»',
 '«M is a parameter. I varied a state of sixteen amplitudes. Two momentum terms can vanish together, but the pair between them still costs π/8. This is how my encoding gives a positive minimum.|M bir parametre. Devrede on altı genlikli bir durumu değiştirdim. İki momentum karesi aynı anda sıfıra inse de aralarındaki çift π/8 katkı veriyor. En düşük enerjinin pozitif çıkmasında kodlamamın payı var.»',
 r'[[tex:(\langle B_{32}\rangle,\langle B_{21}\rangle,\langle B_{10}\rangle)=(0,\pi/8,0)]][[tex:\min\langle K\rangle=\pi/16]]'))
 deck.insert(6,(
-'«What I borrowed from the paper|Makaleden ne aldım?»',
-'«Eq. 5 in my poster has a half inside each kinetic term. Eq. 11 drops it. Eq. 12 expands Eq. 11 correctly. My circuit used those doubled coefficients. With the same momentum grid the minimizing state survives while the energy doubles.|Posterde kullandığım (5)’te her momentum karesi ikiye bölünüyor. (11)’de bu bölen yok. (12), (11)’in doğru açılımı. Devremde bu katsayıları kullandım. Aynı ızgarada temel durum korunuyor, enerji ikiye katlanıyor.»',
-r'[[tex:H_5^{(d)}=sK,\quad H_{11}=H_{12}=2sK]]<p>Dhaulakhandi &amp; Behera · arXiv:2112.15508</p>'))
+'«Where did the halves go?|Paydadaki 2’ler nereye gitti?»',
+'«Call the three squared momenta B<sub>x</sub>, B<sub>y</sub> and B<sub>z</sub>. The poster divides each one by two. With the same momenta and the same radial factor, Eq. 11 doubles every energy.|Üç momentum karesine B<sub>x</sub>, B<sub>y</sub> ve B<sub>z</sub> diyelim. Posterde her birini ikiye bölüyorum. Aynı momentumlar ve aynı yarıçap çarpanıyla 11. denklem tüm enerjileri ikiye katlıyor.»',
+r'[[tex:s=\tfrac12(1+M/(2r))^{1/4}]][[tex:\begin{aligned}H_{5}&=s\left(\tfrac{B_x}{2}+\tfrac{B_y}{2}+\tfrac{B_z}{2}\right)\\[4pt] H_{11}&=s(B_x+B_y+B_z)=2H_5\end{aligned}]]<p class="cite">Dhaulakhandi &amp; Behera · «Eqs. 5 and 11|Denklem 5 ve 11» · arXiv:2112.15508</p>'))
 deck.append((
 '«Two masses, one matrix|İki kütle, bir matris»',
 '«If I double M and r together the register sees the same Hamiltonian. Yet the Hawking temperature at infinity halves. I need a separate physical input to go from the matrix to radiation.|M ve r’yi birlikte iki katına çıkarırsam yazmaçta aynı Hamiltonyen kalıyor. Oysa sonsuzdaki Hawking sıcaklığı yarıya iniyor. Matristen ışımaya geçmek için ayrı bir fiziksel bilgi gerekiyor.»',
@@ -110,24 +110,41 @@ r'[[tex:H(2M,2r)=H(M,r),\quad T_H=\frac{1}{8\pi M}]]'))
 deck.append((
 '«Counting quanta at infinity|Sonsuzdaki kuantaları saymak»',
 '«For one massless scalar I combined the transmission through the barrier with a thermal occupation. On this grid the number spectrum peaks at Mω = 0.08. Weighting by energy shifts the peak to 0.12. I supplied the Hawking law as input.|Kütlesiz tek bir skaler alan için engeli geçme olasılığıyla ısıl doluluk sayısını bir araya getirdim. Bu ızgarada sayı spektrumunun tepesi Mω = 0,08’de. Enerjiyle ağırlıklandırınca tepe 0,12’ye kayıyor. Hawking bağıntısını girdi olarak kullandım.»',
-r'[[tex:\frac{d^2N}{dt\,d\omega}\simeq\frac{\sum_{\ell=0}^2(2\ell+1)\Gamma_\ell}{2\pi(e^{8\pi M\omega}-1)}]]'))
+r'[[tex:\frac{d^2N}{dt\,d\omega}\simeq\frac{\sum_{\ell=0}^2(2\ell+1)\Gamma_\ell}{2\pi(e^{8\pi M\omega}-1)}]][[tex:\frac{d^2E}{dt\,d\omega}=\omega\,\frac{d^2N}{dt\,d\omega}]]<p class="cite">«Γℓ is the transmission probability in angular mode ℓ.|Γℓ, ℓ açısal modundaki geçiş olasılığıdır.»</p>'))
 deck.insert(7,(
 '«From a metric to a kinetic energy|Metrikten kinetik enerjiye»',
 '«Inverting the spatial metric gives an inverse fourth power. At ρ = 1 on my original grid I get 0.00130845. The poster gave 0.134282. I hold coordinate momentum fixed in both calculations.|Uzaysal metriğin tersinde üs −4. Özgün ızgaramda ρ = 1 için 0,00130845 buluyorum. Posterdeki sonuç 0,134282 idi. Her iki hesapta koordinat momentumunu sabit tutuyorum.»',
-r'[[tex:L_\Sigma=\tfrac m2\psi^4\dot{\mathbf x}^2,\quad H_\Sigma=\frac{\mathbf p^2}{2m\psi^4}]]'))
+r'[[tex:\psi=1+\frac{M}{2\rho},\quad L_\Sigma=\tfrac{m}{2}\psi^4\dot{\mathbf x}^2]][[tex:\mathbf p=m\psi^4\dot{\mathbf x},\quad H_\Sigma=\frac{\mathbf p^2}{2m\psi^4}]][[tex:m=1,\quad M=5,\quad \rho=1]]'))
 deck.insert(8,(
 '«A wavefunction between two walls|İki duvar arasında dalga fonksiyonu»',
 '«I chose walls outside the horizon. For 16 radial sites a two-mode VQE gives 0.00788423 against 0.00788418 exactly. Refining the grid to 1,024 points raises the result to 0.00790568.|Duvarları ufkun dışında seçtim. 16 radyal noktada iki modlu VQE 0,00788423, kesin çözüm 0,00788418 veriyor. Izgarayı 1.024 noktaya sıklaştırınca sonuç 0,00790568 oluyor.»',
-r'[[tex:H_u=\frac1{2m}\left(-\partial_s^2+\frac{M}{R^3}\right),\quad 2.5<R/M<6]]'))
+r'[[tex:H_u=\frac1{2m}\left(-\partial_s^2+\frac{M}{R^3}\right)]][[tex:u\big(s(2.5M)\big)=u\big(s(6M)\big)=0]]<p class="cite">«s is proper radial distance. The wave vanishes at both walls.|s öz radyal uzaklık. Dalga fonksiyonu iki duvarda da sıfır.»</p>'))
+# Each comparison slide defines its notation where it is used.
+deck.insert(9,(
+'«Which clock defines the energy?|Enerjiyi hangi saat tanımlıyor?»',
+'«A distant observer uses Schwarzschild time. That energy includes the rest mass m. The lapse α relates the clock of a static observer to the one at infinity. I use the exterior ρ > M/2.|Uzaktaki gözlemci Schwarzschild zamanını kullanır. Ölçtüğü enerjide durgun kütle m de var. α, sabit konumdaki gözlemcinin saatini sonsuzdaki saate bağlıyor. Burada ρ > M/2 dış bölgesini seçtim.»',
+r'[[tex:\alpha=\frac{1-M/(2\rho)}{1+M/(2\rho)}]][[tex:E_\infty=-p_t=\alpha\sqrt{m^2+2mH_\Sigma}]]<p class="cite">Bacchini et al. · «Eq. 12, zero shift, mass restored|Denklem 12, sıfır kayma ve açık kütle çarpanı» · arXiv:1801.02378</p>'))
 deck.insert(7,(
+'«What Eq. 12 sends to the circuit|12. denklemde devreye ne veriliyor?»',
+'«X flips a bit, I leaves it unchanged. Each string acts on four qubits from left to right. Collecting repeats leaves eight terms. I put these coefficients from Eq. 11 into my circuit.|X biti tersine çevirir, I aynı bırakır. Her dizge soldan sağa dört kübite etki eder. Tekrarları toplayınca sekiz terim kalıyor. Devreye 11. denklemin bu Pauli katsayılarını verdim.»',
+r'[[tex:\begin{aligned}H_{12}=\frac{s\pi}{16}\big[&9\,\mathrm{IIII}+\mathrm{XIII}\\&+3\,\mathrm{IXII}+3\,\mathrm{IIXI}\\&+2\,\mathrm{IIIX}+2\,\mathrm{XXII}\\&+2\,\mathrm{IXXI}+2\,\mathrm{IIXX}\big]\end{aligned}]][[tex:H_{12}=H_{11}=2H_5]]<p class="cite">Dhaulakhandi &amp; Behera · «Eq. 12, grouped terms|Denklem 12, tekrarlar toplandı»</p>'))
+deck.insert(4,(
+'«The four-by-four momentum matrix|Dört satırlık momentum matrisi»',
+'«The Fourier transform gives this Hermitian P. To find the squared momentum, I multiply the matrix by itself. I use the resulting block B three times.|Fourier dönüşümü bu Hermit P matrisini veriyor. Momentumun karesini bulmak için matrisi kendisiyle çarpıyorum. Elde ettiğim B bloğunu üç kez kullanıyorum.»',
+r'[[tex:P=a\begin{pmatrix}-1&-1-i&-1&-1+i\\-1+i&-1&-1-i&-1\\-1&-1+i&-1&-1-i\\-1-i&-1&-1+i&-1\end{pmatrix}]][[tex:a=\frac{\sqrt{\pi}}{4\sqrt2},\qquad B=P^2=F^\dagger D^2 F]]<p class="cite">Dhaulakhandi &amp; Behera · «Eq. 10, with a factor of two taken outside|Denklem 10, ortak 2 çarpanı dışarı alındı»</p>'))
+deck.insert(2,(
+'«The metric and its inverse|Metrik ve tersi»',
+'«On a slice of constant time, γ measures spatial distances. The inverse must give the identity when multiplied by γ. This is the first place I can check the power of ψ.|Zamanı sabit tuttuğumda uzaysal uzaklıkları γ ile ölçüyorum. Tersini γ ile çarptığımda birim matrisi elde etmeliyim. ψ’nin üssünü daha burada kontrol edebilirim.»',
+r'[[tex:\psi=1+\frac{M}{2\rho},\qquad R=\rho\psi^2]][[tex:\gamma=\psi^4 I_3,\quad\gamma^{-1}=\psi^{-4} I_3]][[tex:\gamma^{-1}\gamma=I_3]]<p class="cite">«Schwarzschild spatial slice · I₃ is the 3 × 3 identity|Schwarzschild uzay kesiti · I₃ üç boyutlu birim matris»</p>'))
+deck.insert(16,(
 '«Would this happen in flat space?|Düz uzayda da olur mu?»',
 '«I set M to zero. At each radius I should get the same matrix. My loop multiplies the preceding matrix by ½ at every step. The energy falls even with no gravity and no optimizer.|M’yi sıfırladım. Her yarıçapta aynı matrisi elde etmeliyim. Döngüm her adımda bir önceki matrisi ½ ile çarpıyor. Kütleçekimi ve optimizasyon olmadan da enerji azalıyor.»',
 r'[[tex:s=\tfrac12,\quad E_i^{\rm loop}=2^{1-i}\tfrac{\pi}{16}]][[tex:0.19635\;\to\;0.09817\;\to\;0.04909]]'))
-slides='' 
+slides=''
 for i,(title,story,formula) in enumerate(deck):
  slides+='<article'+(' hidden' if i else ' class="first"')+'><h2>'+title+'</h2><p>'+story+'</p><div class="slideformula">'+formula+'</div></article>'
 s=src.joinpath('page.template').read_text()
-for key,value in dict(PAPER_SECTION=src.joinpath('paper.in').read_text(),SLIDECOUNT=str(len(deck)),EXPERIMENTS=src.joinpath('experiments.in').read_text(),ARCHIVE=src.joinpath('archive.in').read_text(),WIDTHS=widths,TOPICS=topics,LESSONS=lessons,RESOURCES=resources,SETUP=setup(False),IBMSET=setup(True),SLIDES=slides,ROOT_URL=repo+'/blob/main/',REPO_URL=repo).items():s=s.replace(key,value)
+for key,value in dict(PAPER_SECTION=src.joinpath('paper.in').read_text(),EQUATION_WALK=src.joinpath('equations.in').read_text(),SLIDECOUNT=str(len(deck)),EXPERIMENTS=src.joinpath('experiments.in').read_text(),ARCHIVE=src.joinpath('archive.in').read_text(),WIDTHS=widths,TOPICS=topics,LESSONS=lessons,RESOURCES=resources,SETUP=setup(False),IBMSET=setup(True),SLIDES=slides,ROOT_URL=repo+'/blob/main/',REPO_URL=repo).items():s=s.replace(key,value)
 s=re.sub(r'ICON\((\w+)\)',icon,s)
 for i,(slug,lang,suff) in enumerate([('index','en',''),('tr','tr','tr.')]):
  t=re.sub('«([^«»|]*)\\|([^«»]*)»',lambda m:m[i+1],s).replace('LANG',lang).replace('SUFFIX',suff)

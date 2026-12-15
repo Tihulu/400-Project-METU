@@ -8,6 +8,19 @@ $G=c=\hbar=1$ alıyorum. Kaynağın kütlesi model biriminde $M=5$. Spini sıfı
 
 ## 1 · Hangi yarıçap?
 
+**1–4. denklemlerdeki yarıçaplar.** Kürenin alanından bulduğum yarıçapa $R$, izotropik yarıçapa $\rho$ diyorum. $\theta,\varphi$ açıları yönü belirliyor. Birim kürede $d\Omega^2=d\theta^2+\sin^2\theta\,d\varphi^2$.
+
+$$
+\begin{aligned}
+(1)\quad ds^2&=-f\,dt^2+f^{-1}dR^2+R^2d\Omega^2,\quad f=1-2M/R,\\
+(2)\quad (x,y,z)&=\rho\,(\sin\theta\cos\varphi,\sin\theta\sin\varphi,\cos\theta),\\
+(3)\quad ds^2&=-\alpha^2dt^2+\psi^4(dx^2+dy^2+dz^2),\\
+(4)\quad d\ell^2&=\gamma_{ij}\,dx^i dx^j,\quad \gamma_{ij}=\psi^4\delta_{ij}.
+\end{aligned}
+$$
+
+$t$’yi sabit tutunca son satırdaki uzay metriği kalıyor. (1)’den (3)’e geçerken gereken $R=\rho\psi^2$ bağıntısını aşağıda türetiyorum.
+
 Bir kürenin alanını $4\pi R^2$ yazıyorum. Uzay metriğini izotropik biçime getirmek için açısal ve radyal terimleri ayrı ayrı eşitliyorum. $f=1-2M/R$ için
 
 $$
@@ -43,7 +56,28 @@ H_\Sigma=p_i\dot x^i-L_\Sigma
 =\psi^{-4}\frac{\delta^{ij}p_i p_j}{2m}.
 $$
 
-Ters metriğin $\gamma^{ik}\gamma_{kj}=\delta^i{}_j$ sağlaması gerekiyor. VQE makalesinin atıf verdiği [Kohli’nin 8–9. denklemlerinde](https://arxiv.org/pdf/1110.6204#page=3) de dördüncü dereceden kök yazıyor. İşaret seçimi $\psi^{1/4}\psi^4=1$ eşitliğini sağlayamaz. Bu uzaysal hesap posterdeki soruyu açıkça seçtiğim kinetik enerji modeli içinde yanıtlıyor.
+Ters metriğin $\gamma^{ik}\gamma_{kj}=\delta^i{}_j$ sağlaması gerekiyor. VQE makalesinin atıf verdiği [Kohli’nin 8–11. denklemlerinde](https://arxiv.org/pdf/1110.6204#page=3) de dördüncü dereceden kök yazıyor. İşaret seçimi $\psi^{1/4}\psi^4=1$ eşitliğini sağlayamaz. Bu uzaysal hesap posterdeki soruyu açıkça seçtiğim kinetik enerji modeli içinde yanıtlıyor.
+
+Kohli’nin işaret seçimini aynı sembollerle yazayım. $\psi=1+M/(2\rho)$ ve $\nabla^2=\partial_x^2+\partial_y^2+\partial_z^2$. Uzay-zaman metriğinin uzaysal kısmındaki eksi işareti $H_K$’ye taşınıyor. Kuantum operatörüne geçerken $p_i=-i\hbar\partial_i$ koyuyorum.
+
+$$
+\begin{aligned}
+(8)\quad d\ell_K^2&=-\psi^4(dx^2+dy^2+dz^2),\\
+(9)\quad H_K&=-\tfrac12\psi^{1/4}(p_x^2+p_y^2+p_z^2),\\
+(10)\quad \hat H_K&=+\tfrac12\psi^{1/4}\hbar^2\nabla^2 .
+\end{aligned}
+$$
+
+Pozitif uzay metriği için $+\psi^4\delta_{ij}$ kullanıyorum. Tersinde $\psi^{-4}$ var, çünkü $\psi^{-4}\psi^4=1$. İşareti ve üssü ayrı ayrı sınamak gerekiyor.
+
+Dalga fonksiyonuna $\chi$ diyorum, böylece metrikteki $\psi$ ile karışmıyor. İlk satır Kohli’nin basılı 11. denklemi. İkinci satırı $\hat H_K\chi=E\chi$ eşitliğini (10)’daki çarpana bölerek elde ediyorum.
+
+$$
+\begin{aligned}
+(11)\qquad \nabla^2\chi &= \frac{2E}{\hbar^2}\psi^{4}\chi,\\
+(10)\ \Longrightarrow\quad \nabla^2\chi &= \frac{2E}{\hbar^2}\psi^{-1/4}\chi .
+\end{aligned}
+$$
 
 ## 3 · Sonsuzdaki gözlemci hangi enerjiyi ölçer?
 
@@ -57,6 +91,14 @@ $$
 
 Hızı yok ederek ya da $g^{\mu\nu}p_\mu p_\nu=-m^2$ koşulunun pozitif enerjili dalını seçerek aynı sonuca ulaşıyorum. Parçacık kütlesini geri koyduğumda bu, kayma vektörü sıfırken [Bacchini ve arkadaşlarının 12. denklemiyle](https://arxiv.org/pdf/1801.02378#page=5) uyuşuyor.
 
+Bacchini ve arkadaşlarının durağan bir metrik için verdiği 12. denklemi kütleli bir parçacıkta birim kütle başına okuyorum.
+
+$$
+H(\mathbf x,\mathbf u)=\alpha\sqrt{\gamma^{jk}u_j u_k+\epsilon}-\beta^j u_j .
+$$
+
+Kayma vektörü $\beta^j$ sıfırken sabit konumdaki saatin öz zamanı $d\tau=\alpha\,dt$ kadar ilerliyor. $\beta^j=0$, $\epsilon=1$ ve $u_j=p_j/m$ koyup $m$ ile çarpınca $E_\infty$ çıkıyor.
+
 $$
 E_\infty=-p_t=\alpha\sqrt{m^2+2mH_\Sigma},\qquad
 \Delta E_\infty=E_\infty-\alpha m
@@ -69,12 +111,67 @@ Bu, durgun kütleyi de içeren korunumlu klasik enerji. Yerel karşılaştırma 
 
 [9–12. denklemlerdeki](https://arxiv.org/pdf/2112.15508#page=3) dört noktayı kullanıyorum. $F_{jk}=e^{2\pi ijk/4}/2$ ve $Q=\sqrt{\pi/8}\,\mathrm{diag}(-2,-1,0,1)$ ile momentum $P=F^\dagger QF$. Burada posterdeki **ortak kübitli** çiftleri koruyorum.
 
+**10. denklem.** Elemanlardaki ortak 2’yi dışarı aldım. Bu matrisin karesi, her çiftte kullandığım $B$ bloğunu veriyor.
+
+$$
+P=\frac{\sqrt\pi}{4\sqrt2}
+\begin{pmatrix}
+-1 & -1-i & -1 & -1+i\\
+-1+i & -1 & -1-i & -1\\
+-1 & -1+i & -1 & -1-i\\
+-1-i & -1 & -1+i & -1
+\end{pmatrix} .
+$$
+
+$$
+\begin{aligned}
+B_x&=B\otimes I_2\otimes I_2,\\
+B_y&=I_2\otimes B\otimes I_2,\\
+B_z&=I_2\otimes I_2\otimes B .
+\end{aligned}
+$$
+
 $$
 B=P^2,\quad K=\tfrac12(B_{32}+B_{21}+B_{10}),\qquad
 c_W=2^{-4}\operatorname{Tr}(WK).
 $$
 
-10. denklemdeki momentum matrisi bu Fourier tanımıyla uyuşuyor. 5. denklemdeki iç bölümler 11. denklemde kayboluyor. 12. denklemdeki Pauli açılımı 11 ile tutarlı. [Eski betiğimdeki](https://github.com/Tihulu/400-Project-METU/blob/main/hawkingrad.py#L80-L89) sekiz sayıyı metin olarak okudum. Burada eski betiği çalıştırmıyorum.
+10. denklemdeki momentum matrisi bu Fourier tanımıyla uyuşuyor. 5. denklemde momentum karelerini ikiye bölen çarpanlar 11. denklemde kayboluyor. 12. denklemdeki Pauli açılımı 11 ile tutarlı. [Eski betiğimdeki](https://github.com/Tihulu/400-Project-METU/blob/main/hawkingrad.py#L80-L89) sekiz sayıyı metin olarak okudum. Burada eski betiği çalıştırmıyorum.
+
+Bu karşılaştırmada $r=\rho$, $s=\psi^{1/4}/2$ ve $B_i=P_i^2$ alıyorum. Yukarıdaki üç blok sırasıyla $B_{32},B_{21},B_{10}$. $H$’nin alt indisleri VQE makalesinin denklem numaraları.
+
+$$
+\begin{aligned}
+H_5&=s\left(\frac{P_x^2}{2}+\frac{P_y^2}{2}+\frac{P_z^2}{2}\right)=sK,\\[4pt]
+H_{11}&=s(B_x+B_y+B_z)=2sK.
+\end{aligned}
+$$
+
+$A_i=16 B_i/\pi$ olsun. Kodda olduğu gibi her satır bir kübit çiftine karşılık geliyor.
+
+$$
+\begin{aligned}
+A_x&=2\,\mathrm{XXII}+\mathrm{XIII}+2\,\mathrm{IXII}+3\,\mathrm{IIII},\\
+A_y&=2\,\mathrm{IXXI}+\mathrm{IXII}+2\,\mathrm{IIXI}+3\,\mathrm{IIII},\\
+A_z&=2\,\mathrm{IIXX}+\mathrm{IIXI}+2\,\mathrm{IIIX}+3\,\mathrm{IIII},\\
+H_{12}&=\frac{s\pi}{16}(A_x+A_y+A_z).
+\end{aligned}
+$$
+
+**12. denklem.** On iki terimdeki tekrarları birleştirince sekiz farklı Pauli dizgesi kalıyor. Soldan sağa $q_3$’ten $q_0$’a doğru okuyorum. $I$ biti olduğu gibi bırakıyor, $X$ tersine çeviriyor. Örneğin $\mathrm{XXII}=X\otimes X\otimes I\otimes I$.
+
+$$
+\begin{aligned}
+H_{12}=\frac{s\pi}{16}\big[&9\,\mathrm{IIII}+\mathrm{XIII}\\
+&+3\,\mathrm{IXII}+3\,\mathrm{IIXI}\\
+&+2\,\mathrm{IIIX}+2\,\mathrm{XXII}\\
+&+2\,\mathrm{IXXI}+2\,\mathrm{IIXX}\big].
+\end{aligned}
+$$
+
+2022 betiğinde `HmtrxP`, $K$ matrisini tutuyor. İlk çarpımdan önce `Hp` değişkeninin değeri $H_{12}/s=2K$. Bunu $s$ ile bir kez çarpınca $H_{12}$ elde ediyorum.
+
+Şimdi makaledeki iki ifadeyi aynı ızgarada ters metrikten elde ettiğim sonuçla karşılaştırabilirim.
 
 $$
 H_5=\tfrac12\psi^{1/4}K,\quad H_{11}=H_{12}=\psi^{1/4}K,\quad

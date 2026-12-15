@@ -158,6 +158,17 @@
   function openMenu(on){menu.classList.toggle('open',on);burger.setAttribute('aria-expanded',String(on));}
   burger.onclick=()=>openMenu(!menu.classList.contains('open'));
   document.addEventListener('click',e=>{if(!burger.contains(e.target))openMenu(false);});
+  // A fixed four-qubit comparison. Reset the multiplier for every radius.
+  function readEquation(radius) {
+    const s = .5 * (1 + 5/(2*radius))**.25;
+    put('eq-scale',num(s,8));
+    put('eq-five',num(s*Math.PI/16,8));
+    put('eq-twelve',num(s*Math.PI/8,8));
+    for (const button of all('[data-eqr]'))
+      button.setAttribute('aria-pressed',String(+button.dataset.eqr===radius));
+  }
+  for(const button of all('[data-eqr]'))button.onclick=()=>readEquation(+button.dataset.eqr);
+  readEquation(1);
   const dialog=$('#deck'), slides=all('#slides article');
   let i=0;
   function slide(n){

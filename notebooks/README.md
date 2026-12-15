@@ -13,6 +13,18 @@ If the spike in my 2022 plot brought you here, start with the first notebook. To
 | **[From the action to the Hamiltonian](hamiltonian.ipynb)** | Compare Eqs. 5 and 12 with the inverse metric. Try a four-qubit radial VQE. Keep the full checkout to read the original coefficients. |
 | **[Which Hamiltonian?](hamiltonian-check.ipynb)** | Compare Eqs. (5), (11) and (12), turn off the source mass and test the old loop. Start from the particle action and solve a separate eigenvalue problem in a spherical shell. |
 
+**A key to the notation.** The equation numbers come from [Dhaulakhandi and Behera](https://arxiv.org/pdf/2112.15508#page=2). $M$ is the source mass, $r$ the radius parameter and $K$ the four-qubit kinetic matrix. The Pauli expansion in (12) doubles the poster energy because the sum in (11) already lacks the halves in (5).
+
+$$
+s=\frac12\left(1+\frac{M}{2r}\right)^{1/4},\qquad K=\tfrac12(P_x^2+P_y^2+P_z^2).
+$$
+
+$$
+H_5=sK,\qquad H_{11}=H_{12}=2sK.
+$$
+
+[Try three radii](https://tihulu.github.io/400-Project-METU/#equations)
+
 **For the original Python scripts** I wrote a separate [English walkthrough](../examples/phys400/two-scripts.ipynb). It reads the 2022 Pauli coefficients from both files and checks them against the new implementations. [Get the originals or run the examples](../examples/phys400/).
 
 ## Read or rerun the experiments

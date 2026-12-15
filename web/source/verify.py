@@ -18,6 +18,7 @@ github = "https://github.com/Tihulu/400-Project-METU/blob/main/"
 class Reader(HTMLParser):
     def __init__(self):
         super().__init__()
+        self.slides, self.radii = 0, []
         self.listings, self.ids, self.links = [], set(), set()
         self.pre, self.lesson, self.math = False, False, False
 
@@ -30,6 +31,10 @@ class Reader(HTMLParser):
             self.links.add(attrs["href"])
         if "data-lesson" in attrs:
             self.lesson, self.math = True, False
+        if "slideformula" in attrs.get("class", "").split():
+            self.slides += 1
+        if "data-eqr" in attrs:
+            self.radii.append(float(attrs["data-eqr"]))
         if tag == "math":
             self.math = True
         if tag == "pre":
@@ -55,6 +60,8 @@ for page in ["index.html", "tr.html"]:
     parser = Reader()
     parser.feed((web / page).read_text(encoding="utf-8"))
     parser.close()
+    assert {"check", "nomass", "backscan", "equations", "eq-five", "eq-twelve", "eq-scale"} <= parser.ids
+    assert parser.slides == 24 and parser.radii == [0.2, 1.0, 5.0]
     assert parser.listings[:7] == blocks
     for target in parser.links:
         if target.startswith("#"):

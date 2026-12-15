@@ -8,6 +8,42 @@ On slide 15 of my [2022 presentation](../Estimat%C4%B1ng%20Hamiltonian%20in%20a%
 
 I first checked the Fourier matrix and the eight Pauli terms against the printed equations. The factor of two enters between Eqs. 5 and 11. Going back one more step, the inverse metric brings in a power of −4. I derive the spatial and time Hamiltonians separately and compare them on the original grid. I then solve a radial boundary-value problem using two independent coordinates. The [four-qubit VQE](../notebooks/hamiltonian.ipynb) now varies the shape of the radial wavefunction.
 
+I use the paper’s equation numbers as subscripts. $M$ is the source mass and $r$ is my scan parameter. With $G=1$ the same multiplier $s$ appears throughout. Each $B_i$ is the matrix for $P_i^2$ on the grid.
+
+$$
+s=\frac12\left(1+\frac{M}{2r}\right)^{1/4},\qquad K=\tfrac12(B_x+B_y+B_z).
+$$
+
+$$
+\begin{aligned}
+H_5&=s\left(\frac{P_x^2}{2}+\frac{P_y^2}{2}+\frac{P_z^2}{2}\right)=sK,\\[4pt]
+H_{11}&=s(B_x+B_y+B_z)=2sK.
+\end{aligned}
+$$
+
+**Equation 12.** I collected the twelve terms into eight distinct strings. Read from $q_3$ to $q_0$, $I$ leaves a bit alone and $X$ flips it. For instance, $\mathrm{XXII}=X\otimes X\otimes I\otimes I$.
+
+$$
+\begin{aligned}
+H_{12}=\frac{s\pi}{16}\big[&9\,\mathrm{IIII}+\mathrm{XIII}\\
+&+3\,\mathrm{IXII}+3\,\mathrm{IIXI}\\
+&+2\,\mathrm{IIIX}+2\,\mathrm{XXII}\\
+&+2\,\mathrm{IXXI}+2\,\mathrm{IIXX}\big].
+\end{aligned}
+$$
+
+**The factor of two enters before the Pauli expansion.** Each denominator of 2 inside the parentheses in $H_5$ is missing in $H_{11}$. That gives $H_{12}=H_{11}=2H_5$ for the same grid and radius. The eigenvalues double and the eigenvectors stay the same.
+
+On the same grid, the spatial metric gives $\gamma^{ij}=\psi^{-4}\delta^{ij}$ with $\psi=1+M/(2\rho)$. Holding $\rho$ fixed gives the third operator $H_{\Sigma,\mathrm{grid}}=K/(m\psi^4)$ for a particle of mass $m$.
+
+$$
+\begin{aligned}
+k_0&=\min\operatorname{spec}(K)=\pi/16,\\
+E_5&=s k_0,\qquad E_{11}=E_{12}=2s k_0,\\
+T_0&=k_0/(m\psi^4).
+\end{aligned}
+$$
+
 [Derivation and results](hamiltonian.md) · [Interactive comparison](https://tihulu.github.io/400-Project-METU/#hamiltonian) · [Python](hamiltonian.py) · [100 radii](hamiltonian.csv) · [Seven meshes](shell.csv)
 
 ## 1 · What the six archived plots preserve

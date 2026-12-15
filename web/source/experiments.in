@@ -15,10 +15,17 @@
 <p>«In my poster I used the fourth root from Eq. 5. This time I started with a free particle of mass m = 1 on a spatial slice. I measured its speed with the spatial metric. Solving for velocity in terms of momentum gives the inverse metric, with exponent −4.|Posterde 5. denklemdeki dördüncü dereceden kökü kullandım. Bu kez uzaysal kesitte kütlesi m = 1 olan serbest bir parçacıkla başladım. Hızını uzaysal metrikle ölçtüm. Hızı momentum cinsinden yazınca ters metrik geliyor ve üs −4 çıkıyor.»</p>
 <div class="eq">[[tex:\psi=1+\frac{M}{2\rho},\quad L_\Sigma=\frac{m}{2}\psi^4\dot{\mathbf x}^2]]
 [[tex:\mathbf p=m\psi^4\dot{\mathbf x},\quad H_\Sigma=\frac{\mathbf p^2}{2m\psi^4}]]</div>
+<p>«For the plot I fix the same four-qubit momentum grid in all three calculations. K is half the sum of the three momentum squares. Its lowest eigenvalue is π/16. Each line below gives a curve directly.|Grafikte üç hesap için de aynı dört kübitlik momentum ızgarasını kullandım. K, üç momentum karesinin toplamının yarısı. En küçük özdeğeri π/16. Aşağıdaki her satır bir eğriyi veriyor.»</p>
+<div class="eq eqtraces">[[tex:\begin{aligned}
+E_5&=\tfrac{\pi}{32}\psi^{1/4}\\
+E_{11}=E_{12}&=\tfrac{\pi}{16}\psi^{1/4}\\
+T_0&=\tfrac{\pi}{16}\psi^{-4}
+\end{aligned}]]</div>
+<p class="caption"><a href="#equations">«Compare the momentum terms in 5, 11 and 12|5, 11 ve 12’deki momentum terimlerini karşılaştır»</a></p>
 <p>«Keep the four qubits and their coordinate momenta fixed. Between ρ = 1 and 0.2 the poster energy rises by 40%. The spatial energy falls by a factor of 221. Look at R, the radius that sets the area. We are moving away from the throat on this branch.|Dört kübiti ve koordinat momentumlarını sabit tutalım. ρ = 1’den 0,2’ye inince poster enerjisi %40 artıyor. Uzaysal enerji ise 221 kat küçülüyor. Alanı belirleyen R yarıçapına bak. Bu dalda boğazdan uzaklaşıyoruz.»</p>
 <details><summary>«Which clock measures the energy?|Enerjiyi hangi saatle tanımlıyorum?»</summary>
 <p>«For Schwarzschild time the energy includes rest mass and the redshift factor α. I show this column only on the chosen exterior, ρ &gt; 2.5. The spatial curve uses a coefficient frozen at each point. Both tests keep coordinate momentum fixed.|Schwarzschild zamanını kullandığımda enerjiye durgun kütle ve kırmızıya kayma çarpanı α giriyor. Bu değeri yalnız seçtiğim dış bölgede, ρ &gt; 2,5 için gösteriyorum. Uzaysal eğride her noktada katsayıyı sabit alıyorum. Her iki denemede koordinat momentumu sabit.»</p>
-<div class="eq">[[tex:E_\infty=\alpha\sqrt{m^2+2mH_\Sigma},\quad \alpha=\frac{1-M/(2\rho)}{\psi}]]</div></details>
+<div class="eq">[[tex:\begin{aligned}\alpha&=\frac{1-M/(2\rho)}{\psi}\\[3pt]E_\infty&=\alpha\sqrt{m^2+2mH_\Sigma}\end{aligned}]]</div></details>
 <details><summary>«What if the radius varies across the state?|Yarıçap durum boyunca değişirse?»</summary>
 <p>«I let the radial wavefunction vary between two reflecting walls at R/M = 2.5 and 6. With proper distance s and zero angular momentum, the Laplace–Beltrami operator reduces to|Dalga fonksiyonunu R/M = 2,5 ve 6’da iki yansıtıcı duvar arasında çözdüm. Öz uzaklık s ve sıfır açısal momentum için Laplace–Beltrami operatöründen şu ifadeyi elde ettim.»</p>
 <div class="eq">[[tex:H_u=\frac1{2m}\left(-\partial_s^2+\frac{M}{R(s)^3}\right)]]</div>
@@ -91,6 +98,9 @@
 <p>«In my poster I asked for the lowest energy. For radiation I need a different observable. How many quanta of frequency ω reach a distant observer per unit time and frequency? I take one real massless scalar field around a fixed Schwarzschild black hole with no incoming thermal bath.|Posterde en düşük enerjiyi aramıştım. Işımayı incelemek için başka bir nicelik seçtim. Uzak bir gözlemciye birim zamanda, birim frekans aralığında kaç kuanta ulaşıyor? Sabit Schwarzschild geometrisinde gerçel, kütlesiz tek bir skaler alan alıyorum. Sonsuzdan gelen bir ısıl banyo yok.»</p>
 <p>«From the scattering calculation I get the probability Γℓ that a mode passes through the curvature barrier. I supply the thermal occupation from Hawking’s result. At infinity, in natural units, w = Mω and|Saçılma hesabından bir modun eğrilik engelini geçme olasılığını (Γℓ) buldum. Isıl doluluk sayısını Hawking’in sonucundan alıyorum. Doğal birimlerde w = Mω olmak üzere sonsuzdaki sayı spektrumu»</p>
 <div class="eq">[[tex:F_N=\frac{d^2N}{dt\,d\omega}\simeq\frac{\sum_{\ell=0}^2(2\ell+1)\Gamma_\ell}{2\pi(e^{8\pi w}-1)}]]</div>
+<div class="eq">[[tex:T_H=\frac{1}{8\pi M},\quad n_\omega=\frac{1}{e^{\omega/T_H}-1}]]
+[[tex:F_E=\frac{d^2E}{dt\,d\omega}=\omega F_N]]</div>
+<p>«Here n is the mean thermal occupation. Each angular momentum ℓ has 2ℓ + 1 orientations.|Burada n ortalama ısıl doluluk sayısı. Her ℓ açısal momentum değeri için 2ℓ + 1 yönelim var.»</p>
 <p>«A quantum carries energy ω. Weight the count by that energy and the peak shifts to the right. The four-qubit energy never enters this calculation.|Her kuanta ω kadar enerji taşıyor. Sayıları bu enerjiyle ağırlıklandırdığımda tepe sağa kayıyor. Dört kübitten elde ettiğim enerji bu hesaba hiç girmiyor.»</p>
 <p><a href="ROOT_URLfurther/hawking.py">«Python calculation|Python hesabı»</a> · <a href="ROOT_URLfurther/hawking.csv">«30 frequencies|30 frekans»</a> · <a href="https://arxiv.org/pdf/hep-ph/0309054#page=6">«Emission formula|Işıma bağıntısı»</a></p></div>
 <div class="bench"><label for="fluxkind">«Spectrum at infinity|Sonsuzdaki spektrum»</label>

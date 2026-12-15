@@ -1,6 +1,6 @@
 # Kara deliğin yakınında bir parçacık · VQE ile temel durum enerjisi
 
-**[English](README.md)** · [Etkileşimli deney](https://tihulu.github.io/400-Project-METU/tr.html) · [Makale ve kod](https://tihulu.github.io/400-Project-METU/tr.html#paper) · [Eylemden Hamiltonyene](https://tihulu.github.io/400-Project-METU/tr.html#hamiltonian) · [20 slaytlık sunum](https://tihulu.github.io/400-Project-METU/tr.html#presentation) · [Çalıştırılmış defter](notebooks/radius-study.tr.ipynb) · [Kurulum](#sonuçları-yeniden-üret) · [2022 arşivi](#2022-arşivi)
+**[English](README.md)** · [Etkileşimli deney](https://tihulu.github.io/400-Project-METU/tr.html) · [Makale ve kod](https://tihulu.github.io/400-Project-METU/tr.html#paper) · [Eylemden Hamiltonyene](https://tihulu.github.io/400-Project-METU/tr.html#hamiltonian) · [24 slaytlık sunum](https://tihulu.github.io/400-Project-METU/tr.html#presentation) · [Çalıştırılmış defter](notebooks/radius-study.tr.ipynb) · [Kurulum](#sonuçları-yeniden-üret) · [2022 arşivi](#2022-arşivi)
 
 **Çağıl Benibol** · Orta Doğu Teknik Üniversitesi, Fizik Bölümü · PHYS 400 · 2022  
 Proje danışmanı · Dr. Osman Barış Malcıoğlu
@@ -25,11 +25,31 @@ Işımayı neden ayrı hesapladığımı küçük bir örnekle anlatabilirim. $(
 
 ## İki hesapta aynı Hamiltonyeni mi kullandım?
 
-Bugün VQE’yi çalıştırmadan önce operatörleri karşılaştırıyorum. Ortak kübit kullanan üç çift için $K=\tfrac12\sum_i P_i^2$, posterdeki radyal çarpan için $s=\tfrac12(1+M/(2r))^{1/4}$ yazarsam
+Alt indisler makaledeki denklem numaralarını gösteriyor. $M$ kaynağın kütlesi, $r$ taradığım yarıçap. $G=1$ alıyorum. Üç denklemde de aynı $s$ çarpanı var. Her $B_i$, $P_i^2$ teriminin ızgaradaki matris karşılığı.
 
 $$
-H_5^{(d)}=sK,\qquad H_{11}=H_{12}=2sK .
+s=\frac12\left(1+\frac{M}{2r}\right)^{1/4},\qquad K=\tfrac12(B_x+B_y+B_z).
 $$
+
+$$
+\begin{aligned}
+H_5&=s\left(\frac{P_x^2}{2}+\frac{P_y^2}{2}+\frac{P_z^2}{2}\right)=sK,\\[4pt]
+H_{11}&=s(B_x+B_y+B_z)=2sK.
+\end{aligned}
+$$
+
+**12. denklem.** On iki terimdeki tekrarları birleştirince sekiz farklı Pauli dizgesi kalıyor. Soldan sağa $q_3$’ten $q_0$’a doğru okuyorum. $I$ biti olduğu gibi bırakıyor, $X$ tersine çeviriyor. Örneğin $\mathrm{XXII}=X\otimes X\otimes I\otimes I$.
+
+$$
+\begin{aligned}
+H_{12}=\frac{s\pi}{16}\big[&9\,\mathrm{IIII}+\mathrm{XIII}\\
+&+3\,\mathrm{IXII}+3\,\mathrm{IIXI}\\
+&+2\,\mathrm{IIIX}+2\,\mathrm{XXII}\\
+&+2\,\mathrm{IXXI}+2\,\mathrm{IIXX}\big].
+\end{aligned}
+$$
+
+$M=5$, $r=1$ örneğinde $K$’nin minimumu $\pi/16$. Bunu $s$ ile çarpınca $H_5$ için **0,13428172** buluyorum. $H_{11}$ ve $H_{12}$ için sonuç **0,26856345**. [Üç yarıçapta dene](https://tihulu.github.io/400-Project-METU/tr.html#equations)
 
 - **Makale.** Momentumları, kübit yerleşimini ve enerji birimini aynı tuttuğumda [(5)’teki](https://arxiv.org/pdf/2112.15508#page=2) iç ½ çarpanları [(11)’e](https://arxiv.org/pdf/2112.15508#page=3) geçerken kayboluyor. (12), (11)’in doğru Pauli açılımı. [Kodda kullandığım sekiz katsayının](hawkingrad.py#L82-L89) her biri $K$’dakinin iki katı. Temel durum korunuyor ama bütün enerjiler iki katına çıkıyor. Posteri yeniden üretirken (5)’i esas aldım. Yazarların hangi ölçeği amaçladığı denklemlerden kesin olarak anlaşılmıyor.
 - **Benim kodum.** [`Hp = Hmtrxcm`](hawkingrad.py#L115-L121) satırı bir önceki matrisi sonraki adıma taşıyor. [Kütleyi sıfırlayıp dene.](https://tihulu.github.io/400-Project-METU/tr.html#check) Her yarıçapta aynı matrisi elde etmem gerekirken, doğrudan köşegenleştirmeyle bile enerji her adımda yarıya iniyor.
@@ -113,6 +133,20 @@ Bir $P$ Pauli dizisinin katsayısı $c_P=2^{-q}\operatorname{Tr}(PK)$. Dört kü
 ### Eylemden başlarsam ne buluyorum?
 
 Uzaysal kinetik enerji için $\psi=1+M/(2\rho)$ ile $H_\Sigma=\psi^{-4}p^2/(2m)$ elde ediyorum. 2022’de makaledeki dördüncü dereceden kökü kullanmışım. Aynı momentum ızgarasında $M=5$, $m=1$ ve $\rho=1$ seçince **0,00130845** buluyorum. 5. denklem **0,13428172**, 12. denklem **0,26856345** veriyor. Hesaplar daha optimizasyona başlamadan ayrılıyor. Sonsuzdaki gözlemcinin enerjisinde ayrıca kırmızıya kayma çarpanı ve durgun kütle var.
+
+$$
+\begin{aligned}
+k_0&=\min\operatorname{spec}(K)=\pi/16,\\
+E_5&=s k_0,\qquad E_{11}=E_{12}=2s k_0,\\
+T_0&=k_0/(m\psi^4).
+\end{aligned}
+$$
+
+Burada $k_0$, dört kübitli sabit $K$ matrisinin en küçük özdeğeri. $T_0$, sabit $\rho$’da ters metrikle elde ettiğim minimum. $\rho>M/2$ dış dalında kütleli bir parçacığın durgun kütleyi de içeren korunumlu enerjisi ise
+
+$$
+\alpha=\frac{1-M/(2\rho)}{\psi},\qquad E_\infty=\alpha\sqrt{m^2+2mH_\Sigma}.
+$$
 
 Sonra dalga fonksiyonunu ufkun dışında iki duvar arasında çözdüm. 16 radyal noktada iki modlu VQE ile 0,00788423, köşegenleştirmeyle 0,00788418 buldum. Duvarları $R/M=2{,}5$ ve $6$’da sabit tutup öz uzaklık, alan yarıçapı ve izotropik yarıçapta eşit aralıklı [üç ızgarayla](notebooks/hamiltonian-check.tr.ipynb) hesabı tekrarladım. 1.024 iç noktada üçü de sekiz ondalık basamakta 0,00790568 veriyor. Enerjinin ölçeği seçtiğim duvarlara bağlı.
 

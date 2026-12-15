@@ -1,0 +1,95 @@
+<section id="equations" aria-labelledby="eq-title">
+<div class="eyebrow">«Dhaulakhandi &amp; Behera · The four-qubit example|Dhaulakhandi ve Behera · Dört kübitli örnek»</div>
+<h3 id="eq-title">«Where does the extra factor of two enter?|İki kat fark nerede ortaya çıkıyor?»</h3>
+<p>«I wrote the three equations in the same notation. M is the source mass, r is the number I scanned and s is the common multiplier. I set G = 1. The subscripts on H and E here refer to equation numbers in the paper.|Üç denklemi aynı gösterimle yazdım. M kaynağın kütlesi, r taradığım yarıçap, s ise üçünde de aynı olan çarpan. G = 1 aldım. Burada H ve E’nin alt indisleri makaledeki denklem numaralarını gösteriyor.»</p>
+<div class="eq">[[tex:s=\frac12\left(1+\frac M{2r}\right)^{1/4}]]</div>
+<div class="eqcompare">
+<div><h4><b>05</b> «What I put on the poster|Postere yazdığım ifade»</h4>
+<div class="eq">[[tex:H_5=s\left(\frac{P_x^2}{2}+\frac{P_y^2}{2}+\frac{P_z^2}{2}\right)]]</div>
+<p>«Each squared momentum is divided by two. The expression in parentheses is K, the matrix called HmtrxP in my code.|Her momentum karesini ikiye bölüyorum. Parantezin içi K. Kodumda bu matrisin adı HmtrxP.»</p></div>
+<div><h4><b>11</b> «The discretized matrix|Ayrıklaştırılmış matris»</h4>
+<div class="eq">[[tex:H_{11}=s\left(B_x+B_y+B_z\right)]]</div>
+<p>«Here B<sub>x</sub>, B<sub>y</sub> and B<sub>z</sub> represent the same squared momenta on the grid. The three divisors have disappeared. The sum now gives 2K.|Burada B<sub>x</sub>, B<sub>y</sub> ve B<sub>z</sub> aynı momentum karelerinin ızgaradaki karşılıkları. Üç terimin altındaki 2’ler kaybolmuş. Toplam artık 2K ediyor.»</p></div>
+</div>
+<div class="eqcompare eqpauli">
+<div><h4><b>12</b> «The same matrix in Pauli form|Aynı matrisin Pauli açılımı»</h4>
+<p>«I combined the twelve terms into eight distinct strings. Read left to right, q₃ to q₀. I leaves a qubit alone and X flips its bit. XXII means X ⊗ X ⊗ I ⊗ I.|On iki terimdeki tekrarları birleştirince sekiz farklı dizge kaldı. Soldan sağa q₃’ten q₀’a oku. I kübiti olduğu gibi bırakır, X biti tersine çevirir. XXII, X ⊗ X ⊗ I ⊗ I demek.»</p></div>
+<div class="eq">[[tex:\begin{aligned}
+H_{12}=\frac{s\pi}{16}\big[&9\,\mathrm{IIII}+\mathrm{XIII}\\
+&+3\,\mathrm{IXII}+3\,\mathrm{IIXI}\\
+&+2\,\mathrm{IIIX}+2\,\mathrm{XXII}\\
+&+2\,\mathrm{IXXI}+2\,\mathrm{IIXX}\big]
+\end{aligned}]]</div></div>
+<div class="eqresult">
+<div><strong>[[tex:H_{12}=H_{11}=2H_5]]</strong>
+<p>«The change comes before the Pauli expansion. At fixed M and r the minimizing state stays the same and all eigenvalues double.|Fark Pauli açılımından önce ortaya çıkıyor. M ve r sabitken en düşük enerjiyi veren durum aynı kalıyor, tüm özdeğerler iki katına çıkıyor.»</p></div>
+<div class="eqnumeric">
+<p>«Try a radius · M = 5|Bir yarıçap seç · M = 5»</p>
+<div class="jumps" role="group" aria-label="«Radius for the example|Örnek için yarıçap»">
+<button data-eqr="0.2" aria-pressed="false">«r = 0.2|r = 0,2»</button>
+<button data-eqr="1" aria-pressed="true">r = 1</button>
+<button data-eqr="5" aria-pressed="false">r = 5</button>
+</div>
+<dl aria-live="polite">
+<div><dt>s</dt><dd id="eq-scale"></dd></div>
+<div><dt>E₅ = s × π/16</dt><dd id="eq-five"></dd></div>
+<div><dt>E₁₁ = E₁₂ = s × π/8</dt><dd id="eq-twelve"></dd></div>
+</dl></div></div>
+<p class="caption">«The numbers are exact minima rounded for display. In each row I start over. The additional multiplication in my 2022 loop is a separate effect.|Sayılar, gösterim için yuvarladığım kesin minimumlar. Her yarıçapta baştan hesaplıyorum. 2022 döngüsündeki birikimli çarpım ayrı bir etki.»</p>
+<details><summary>«1–4 · Which radius is in the metric?|1–4 · Metrikte hangi yarıçap var?»</summary>
+<div class="eqcompare"><div>
+<h4>«1 · The area of the sphere is 4πR²|1 · Kürenin alanı 4πR²»</h4>
+<div class="eq">[[tex:\begin{aligned}ds^2&=-f\,dt^2+\frac{dR^2}{f}+R^2d\Omega^2\\ f&=1-2M/R\end{aligned}]]</div>
+<p>«Here t is the Schwarzschild time and dΩ² is the angular part on a unit sphere. I use G = c = 1.|t Schwarzschild zamanı, dΩ² birim küredeki açısal uzaklığın karesi. G = c = 1 aldım.»</p>
+<h4>«2 · The spatial coordinates|2 · Uzay koordinatları»</h4>
+<div class="eq">[[tex:\begin{aligned}x&=\rho\sin\theta\cos\varphi\\y&=\rho\sin\theta\sin\varphi\\z&=\rho\cos\theta\end{aligned}]]</div></div>
+<div><h4>«3–4 · The isotropic form|3–4 · İzotropik gösterim»</h4>
+<p>«θ and φ specify a direction. To connect the two metrics I also need a radial change of variable. I call the isotropic radius ρ to distinguish it from R.|θ ve φ yönü belirliyor. İki metriği birbirine bağlamak için yarıçapı da dönüştürmem gerekiyor. Alan yarıçapı R ile karışmasın diye izotropik yarıçapa ρ diyorum.»</p>
+<div class="eq">[[tex:\begin{aligned}\psi&=1+M/(2\rho),\quad R=\rho\psi^2\\
+\alpha&=(1-M/(2\rho))/\psi\\
+ds^2&=-\alpha^2dt^2+\psi^4d\mathbf x^2\\
+\gamma_{ij}&=\psi^4\delta_{ij}
+\end{aligned}]]</div>
+<p>«At fixed t only the spatial part γ remains. Its inverse contains ψ⁻⁴. The fourth root in Eq. 5 needs another assumption.|t sabitken geriye yalnızca uzaysal kısım γ kalıyor. Tersinde ψ⁻⁴ var. 5. denklemdeki dördüncü dereceden kök için ek bir varsayım gerekiyor.»</p></div></div></details>
+<details><summary>«6–10 · See the grid, Fourier transform and momentum matrix|6–10 · Izgara, Fourier dönüşümü ve momentum matrisi»</summary>
+<div class="eqcompare"><div><h4>«6–8 · From position to momentum|6–8 · Konumdan momentuma»</h4>
+<p>«The grid has N points, with j and k running from 0 to N − 1. Q is diagonal in the position basis. F changes the basis and F† takes us back.|Izgarada N nokta var. j ve k, 0’dan N − 1’e kadar gidiyor. Q konum bazında köşegen. F bazı değiştiriyor, F† geri getiriyor.»</p>
+<div class="eq">[[tex:\begin{aligned}Q_{jj}&=\sqrt{\pi/(2N)}\,(j-N/2)\\
+F_{jk}&=e^{2\pi i jk/N}/\sqrt N\\
+P&=F^\dagger QF,\quad B=P^2
+\end{aligned}]]</div></div>
+<div><h4>«9–10 · The four-point case|9–10 · Dört noktalı örnek»</h4>
+<div class="eq">[[tex:Q=\sqrt{\pi/8}\,\mathrm{diag}(-2,-1,0,1)]]
+[[tex:P=\frac{\sqrt\pi}{4\sqrt2}\!
+\begin{pmatrix}
+-1&-1-i&-1&-1+i\\
+-1+i&-1&-1-i&-1\\
+-1&-1+i&-1&-1-i\\
+-1-i&-1&-1+i&-1
+\end{pmatrix}]]</div>
+<p>«I factored a 2 out of the entries. Squaring P gives the block B in the next calculation.|Matrisin elemanlarındaki ortak 2’yi dışarı aldım. P’nin karesi bir sonraki hesaptaki B bloğunu veriyor.»</p></div></div></details>
+<details><summary>«11 → 12 · How one pair produces four terms|11 → 12 · Bir kübit çiftinden dört terim nasıl çıkıyor?»</summary>
+<div class="eqcompare"><div><p>«Put B on each neighboring pair. The identity matrix I₂ keeps the other qubits fixed. These three operators act on the same 16 amplitudes.|B’yi sırayla komşu çiftlere yerleştiriyorum. I₂ birim matrisi kalan kübitleri sabit tutuyor. Üç operatör de aynı 16 genlik üzerinde etkili.»</p>
+<div class="eq">[[tex:\begin{aligned}
+B_x&=B\otimes I_2\otimes I_2\\
+B_y&=I_2\otimes B\otimes I_2\\
+B_z&=I_2\otimes I_2\otimes B
+\end{aligned}]]</div></div>
+<div><p>«For a two-qubit string W I divide the trace by four, the dimension of B. The three copies of 3II together give 9IIII in the register.|İki kübitlik W dizgesinde izi B’nin boyutu olan dörde bölüyorum. Üç çiftin her birindeki 3II terimi yazmaçta toplanıp 9IIII veriyor.»</p>
+<div class="eq">[[tex:c_W=\frac{\mathrm{Tr}(WB)}4]]
+[[tex:B=\frac{\pi}{16}(3II+XI+2IX+2XX)]]</div></div></div>
+<p>«Before grouping, each line below comes from one pair. The three lines reproduce the twelve terms of Eq. 12 in the order I enter them in Python.|Terimleri toplamadan önce her satır bir kübit çiftine karşılık geliyor. 12. denklemin on iki terimini Python’a bu sırayla giriyorum.»</p>
+<div class="eq">[[tex:\begin{aligned}
+A_x&=2\,\mathrm{XXII}+\mathrm{XIII}+2\,\mathrm{IXII}+3\,\mathrm{IIII}\\
+A_y&=2\,\mathrm{IXXI}+\mathrm{IXII}+2\,\mathrm{IIXI}+3\,\mathrm{IIII}\\
+A_z&=2\,\mathrm{IIXX}+\mathrm{IIXI}+2\,\mathrm{IIIX}+3\,\mathrm{IIII}
+\end{aligned}]]
+[[tex:H_{12}=\frac{s\pi}{16}(A_x+A_y+A_z)]]</div></details>
+<details><summary>«13–14 · Why does VQE have a lower bound?|13–14 · VQE enerjisinin neden bir alt sınırı var?»</summary>
+<p>«Write the normalized trial state in eigenstates of the same H. The weights are probabilities. Their weighted mean cannot fall below the lowest eigenvalue E₀. In the middle of Eq. 14, a single Eₙ works for an eigenstate. For a general trial state I need the sum over levels shown here.|Normalize edilmiş deneme durumunu aynı H’nin özdurumlarıyla yazıyorum. Ağırlıklar birer olasılık. Bu ağırlıklarla alınan ortalama, en küçük özdeğer E₀’ın altına inemez. 14. denklemin ortasındaki tek Eₙ bir özdurum için geçerli. Genel bir deneme durumu için aşağıdaki gibi tüm düzeyleri topluyorum.»</p>
+<div class="eq">[[tex:\begin{aligned}
+\lvert\Psi\rangle&=\sum_n c_n\lvert E_n\rangle,\quad \sum_n\lvert c_n\rvert^2=1\\
+\langle H\rangle&=\sum_n\lvert c_n\rvert^2 E_n\ge E_0
+\end{aligned}]]</div></details>
+<p class="caption">«I use the paper’s numbering with my own symbols and grouped terms. Original pages|Numaralar makaleden. Sembolleri tutarlı biçimde yazıp aynı terimleri topladım. Özgün sayfalar» · <a href="https://arxiv.org/pdf/2112.15508#page=2">1–6</a> · <a href="https://arxiv.org/pdf/2112.15508#page=3">7–14</a></p>
+</section>

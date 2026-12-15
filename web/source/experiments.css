@@ -94,3 +94,48 @@ nav{gap:clamp(16px,2vw,30px)}
 #metriccheck .eq{margin:0}
 #metriccheck .eq .katex-display{margin:4px 0}
 @media(max-width:600px){#checkvals dt,#checkvals dd{font-size:14px}#checkplot{font-size:16px}#check .bench .flex{flex-wrap:wrap}#checkvals dt:before{width:9px;margin-right:5px}}
+
+/* Keep the paper, its discretization and the measured operator together. */
+#equations{margin:46px 0 52px;padding:32px 0 28px;border-block:1px solid var(--line);scroll-margin-top:82px}
+#equations h3{margin:14px 0 20px;font:470 clamp(32px,3vw,48px)/1.14 var(--serif);letter-spacing:-.03em}
+#equations h4{display:flex;align-items:baseline;gap:12px}
+#equations h4 b{color:var(--gold);font-variant-numeric:tabular-nums}
+#equations p{max-width:83ch}
+.eqcompare,.eqresult{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6%;margin:16px 0}
+#equations .eq{margin:14px 0;padding:0}
+#equations .katex-display{margin:0;padding:10px 0}
+.eqcompare p{margin:12px 0}
+.eqcompare .eq{font-size:1.04em}
+#equations>.eq{width:fit-content;max-width:100%}
+.eqpauli{align-items:center;border-top:1px solid var(--line);padding-top:17px}
+.eqresult{padding:24px 28px;border:1px solid #335451;border-radius:14px;background:#102123;align-items:center}
+.eqresult strong .katex-display{font-size:1.2em;color:#9bebd9;text-align:left}
+.eqresult p{margin:10px 0;font-size:16px}
+.eqresult .jumps button[aria-pressed=true]{color:#102123;background:#9bebd9;border-color:#9bebd9}
+.eqnumeric dl{margin:16px 0 0;font-variant-numeric:tabular-nums}
+.eqnumeric dl div{display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-top:1px solid #365154;padding:6px 0}
+.eqnumeric dd{margin:0;color:#9bebd9}
+#paper #equations summary{font-weight:550;line-height:1.45}
+#equations details .eq{font-size:.97em}
+#slides .slideformula .cite{margin-top:8px;color:var(--muted);font:500 14px/1.5 var(--sans)}
+#slides .slideformula .katex-display{margin:10px 0}
+#slides article{min-width:0}
+#slides .slideformula{font-size:clamp(16px,1.58vw,27px)}
+@media(max-width:930px){
+ .eqcompare,.eqresult{grid-template-columns:1fr;gap:18px}
+ .eqresult{padding:18px}
+ #equations .eq{font-size:.95em}
+ #equations{padding-top:26px;margin-block:32px}
+}
+@media(max-width:560px){
+ #equations .eq,#equations details .eq{font-size:clamp(12px,3.8vw,16px)}
+ #equations details .eq:has(.mtable){font-size:clamp(11px,3.3vw,15px)}
+ #equations h4{font-size:16px}
+ .eqnumeric dl{font-size:14px}
+ .eqresult .jumps{gap:5px}
+ .eqresult .jumps button{padding:6px 9px}
+ #slides .slideformula{font-size:clamp(12px,3.6vw,16px)}
+ #slides{padding:16px 0}
+ #slides h2{font-size:clamp(30px,8.5vw,41px)}
+ #slides p{font-size:17px}
+}

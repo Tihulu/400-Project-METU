@@ -44,6 +44,14 @@ $R=2M$ küresi $\rho=M/2$ değerine karşılık gelir. İzotropik koordinatın b
 
 Posterdeki “3+0” ifadesi burada, zaman evrimi izlenmeden uzaysal bir kesit üzerinde hesap yapıldığını anlatıyor. Uzaysal metriğin tersinde $\psi^{-4}$ çarpanı bulunur. Kodun kullandığı **dördüncü dereceden kök**, [Dhaulakhandi ve Behera’nın 5. denkleminden](https://arxiv.org/pdf/2112.15508#page=2) alınan bir model varsayımıdır. Yalnızca metriğin tersini almak bu ifadeyi vermez. [Kohli’nin kendi notu](https://arxiv.org/abs/1110.6204) da slaytlarda atıf yapılan geometrik yaklaşımın bir sınırına dikkat çekiyor.
 
+$$
+s=\frac12\left(1+\frac{M}{2r}\right)^{1/4},\qquad G=1,
+$$
+
+$$
+H_5=s\left(\frac{P_x^2}{2}+\frac{P_y^2}{2}+\frac{P_z^2}{2}\right)=sK.
+$$
+
 Aşağıda $r$, kodda dışarıdan verilen tarama parametresi. Kod $G=1$ ve $M=5$ kullanıyor. Sunumda beş Güneş kütlesinden söz edilse de kodda Güneş kütlesinden model birimlerine veya enerjiden SI birimlerine dönüşüm bulunmuyor. Sayısal sonuçlar model birimlerinde veriliyor.
 
 <a name="particle-action"></a>
@@ -142,6 +150,28 @@ $s(r)>0$ olduğundan enerjiyi bu çarpanla ölçeklemek minimumu veren açılar�
 ## Arşivdeki tarama
 
 [Poster](../Project%20poster%20400.pdf) ve defterdeki doğrudan matris hesabı $K$ kullanıyor. [Koda girilen sekiz katsayı](../hawkingrad.py#L82-L89) ise $2K$ veriyor. Aynı katsayı farkı makalenin 5. denklemi ile [11 ve 12. denklemleri](https://arxiv.org/pdf/2112.15508#page=3) arasında da görülüyor. Buna ek olarak [döngü](../hawkingrad.py#L116-L121) her sonucu tekrar `Hp` değişkenine yazıyor. Böylece 0,1’den başlatılan bir taramanın $i$. adımında VQE’ye verilen operatör $2K\prod_{j=1}^{i}s(r_j)$ oluyor.
+
+Burada $B_i=P_i^2$ ve $s=s(r)$. İçteki çarpanların kaybolduğu adımı iki operatörü alt alta yazarak görebilirsin.
+
+$$
+\begin{aligned}
+H_5&=s\left(\frac{P_x^2}{2}+\frac{P_y^2}{2}+\frac{P_z^2}{2}\right)=sK,\\[4pt]
+H_{11}&=s(B_x+B_y+B_z)=2sK.
+\end{aligned}
+$$
+
+**12. denklem.** On iki terimdeki tekrarları birleştirince sekiz farklı Pauli dizgesi kalıyor. Soldan sağa $q_3$’ten $q_0$’a doğru okuyorum. $I$ biti olduğu gibi bırakıyor, $X$ tersine çeviriyor. Örneğin $\mathrm{XXII}=X\otimes X\otimes I\otimes I$.
+
+$$
+\begin{aligned}
+H_{12}=\frac{s\pi}{16}\big[&9\,\mathrm{IIII}+\mathrm{XIII}\\
+&+3\,\mathrm{IXII}+3\,\mathrm{IIXI}\\
+&+2\,\mathrm{IIIX}+2\,\mathrm{XXII}\\
+&+2\,\mathrm{IXXI}+2\,\mathrm{IIXX}\big].
+\end{aligned}
+$$
+
+2022 betiğinde `HmtrxP`, $K$ matrisini tutuyor. İlk çarpımdan önce `Hp` değişkeninin değeri $H_{12}/s=2K$. Bunu $s$ ile bir kez çarpınca $H_{12}$ elde ediyorum.
 
 | $r$ | Poster modeli | Yalnızca iki kat katsayı | İki kat katsayı ve birikimli çarpım |
 | ---: | ---: | ---: | ---: |

@@ -44,6 +44,14 @@ The sphere $R=2M$ corresponds to $\rho=M/2$. The isotropic coordinate branches o
 
 The poster's “3+0” refers here to a calculation on a spatial slice with no time evolution. The inverse spatial metric contains $\psi^{-4}$. The **fourth root** used below is a prescription adopted from [Dhaulakhandi & Behera, Eq. 5](https://arxiv.org/pdf/2112.15508#page=2). It does not follow from simply inverting the spatial metric. [Kohli's note](https://arxiv.org/abs/1110.6204) also explains a limitation of the geometric argument cited in the slides.
 
+$$
+s=\frac12\left(1+\frac{M}{2r}\right)^{1/4},\qquad G=1,
+$$
+
+$$
+H_5=s\left(\frac{P_x^2}{2}+\frac{P_y^2}{2}+\frac{P_z^2}{2}\right)=sK.
+$$
+
 To match the code, use $r$ for the external scan parameter, $G=1$ and $M=5$. The presentation mentions five solar masses. The code supplies no conversion from solar masses or mapping of the energy scale to SI units. All values here are in model units.
 
 <a name="particle-action"></a>
@@ -140,6 +148,28 @@ Since $s(r)>0$, multiplying the objective by $s(r)$ preserves its minimizers. Ea
 ## The archived sweep
 
 The [poster](../Project%20poster%20400.pdf) and the notebook's dense reference use $K$. The eight [hard-coded coefficients](../hawkingrad.py#L82-L89) give $2K$. This difference is also visible between Eq. 5 and [Eqs. 11–12 of the cited preprint](https://arxiv.org/pdf/2112.15508#page=3). Independently, [the loop](../hawkingrad.py#L116-L121) writes each result back into `Hp`. A fresh sweep starting at 0.1 therefore sends $2K\prod_{j=1}^{i}s(r_j)$ to VQE at step $i$.
+
+Set $B_i=P_i^2$ and $s=s(r)$. These are the two operators before and after the inner factors disappear.
+
+$$
+\begin{aligned}
+H_5&=s\left(\frac{P_x^2}{2}+\frac{P_y^2}{2}+\frac{P_z^2}{2}\right)=sK,\\[4pt]
+H_{11}&=s(B_x+B_y+B_z)=2sK.
+\end{aligned}
+$$
+
+**Equation 12.** I collected the twelve terms into eight distinct strings. Read from $q_3$ to $q_0$, $I$ leaves a bit alone and $X$ flips it. For instance, $\mathrm{XXII}=X\otimes X\otimes I\otimes I$.
+
+$$
+\begin{aligned}
+H_{12}=\frac{s\pi}{16}\big[&9\,\mathrm{IIII}+\mathrm{XIII}\\
+&+3\,\mathrm{IXII}+3\,\mathrm{IIXI}\\
+&+2\,\mathrm{IIIX}+2\,\mathrm{XXII}\\
+&+2\,\mathrm{IXXI}+2\,\mathrm{IIXX}\big].
+\end{aligned}
+$$
+
+In the 2022 script, `HmtrxP` is $K$. Before the first multiplication, `Hp` is $H_{12}/s=2K$. Multiplying it by $s$ once gives $H_{12}$.
 
 | $r$ | Poster minimum | Doubling alone | Doubling and repeated multiplication |
 | ---: | ---: | ---: | ---: |
