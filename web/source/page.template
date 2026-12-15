@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="LANG"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>«Black holes & quantum states|Kara delikler ve kuantum durumları» · «METU Physics 400|ODTÜ Fizik 400»</title>
+<meta name="description" content="«Explore a Schwarzschild-inspired Hamiltonian, the math behind variational quantum circuits and the 2022 experiments by Çağıl Benibol.|Çağıl Benibol’un 2022 projesini, Schwarzschild geometrisinden esinlenen Hamiltonyeni ve varyasyonel kuantum devrelerini etkileşimli olarak incele.»">
+<meta name="theme-color" content="#070a10"><link rel="icon" href="orbit.svg">
+<link rel="stylesheet" href="type.css"><link rel="stylesheet" href="math.css"><link rel="stylesheet" href="lab.css">
+<script defer src="lab-data.js"></script><script defer src="lab.js"></script></head>
+<body>
+<a class="skip" href="#model">«Go to model|Modele geç»</a>
+<header><div class="wrap bar">
+<a class="brand" href="#top"><img src="orbit.svg" width="40" height="40" alt=""><b>«METU|ODTÜ»</b><span>«Physics 400|Fizik 400»</span></a>
+<nav id="menu"><a href="#model">«Model|Model»</a><a href="#guide">«Theory & code|Kuram ve kod»</a><a href="#runs">«2022 results|2022 sonuçları»</a><a href="#notebooks">«Notebooks|Defterler»</a></nav>
+<div class="tools"><div class="lang"><a lang="en" href="./">EN</a><i></i><a lang="tr" href="tr.html">TR</a></div>
+<a class="github" href="REPO_URL" aria-label="GitHub">ICON(github)<span>GitHub</span></a>
+<button id="burger" aria-controls="menu" aria-expanded="false" aria-label="«Navigation|Gezinme»">ICON(menu)</button></div>
+</div></header>
+<main id="top">
+<div class="mast">
+<div class="sky"><img id="hole" src="schwarzschild.webp" fetchpriority="high" alt="«Illustration of light bending around a dark central shadow and a bright accretion disk.|Karanlık merkez çevresinde bükülen ışığın ve parlak yığılma diskinin temsili görünümü.»"></div>
+<div class="wrap lead">
+<div class="eyebrow"><span></span>«Computational physics|Hesaplamalı fizik» &nbsp; / &nbsp; 2022</div>
+<h1>«Black holes &amp;<br><em>quantum states</em>|Kara delikler ve<br><em>kuantum durumları</em>»</h1>
+<p>«How does a quantum circuit find the lowest energy of a model inspired by Schwarzschild geometry?|Bir kuantum devresi, Schwarzschild geometrisinden esinlenen bir modelin en düşük enerjisini nasıl bulur?»</p>
+<div class="heroactions"><a class="btn primary" href="#model">ICON(sliders)«Explore the model|Modeli incele»</a><button type="button" class="btn" id="present">ICON(play)«Presentation|Sunum»</button></div>
+<p class="author">Çağıl Benibol <span>·</span> «Middle East Technical University|Orta Doğu Teknik Üniversitesi»</p>
+</div></div>
+<section id="model" class="wrap">
+<div class="lab">
+<div class="labhead"><div class="flex">ICON(wave)<h2>«Model parameters|Model parametreleri»</h2></div><button id="reset">ICON(reset)«Reset|Sıfırla»</button></div>
+<div class="inputs">
+<div class="control"><label for="mass">«Mass|Kütle» <em>M</em><output id="mv">«5.0|5,0»</output></label><input id="mass" type="range" min="0.5" max="10" step=".1" value="5"><div><span>«0.5|0,5»</span><span>10</span></div></div>
+<div class="control"><label for="radius">«Radius|Yarıçap» <em>r</em><output id="rv">«1.0|1,0»</output></label><input id="radius" type="range" min=".1" max="6" step=".1" value="1"><div><span>«0.1|0,1»</span><span>6</span></div></div>
+<div class="energy"><div><span>«Ground energy|Temel durum enerjisi» <em>E₀</em></span><strong id="ev">«0.134282|0,134282»</strong></div><svg id="mini" aria-hidden="true" viewBox="0 0 124 55"></svg></div>
+</div></div>
+<div class="modelbody">
+<div><div class="eyebrow">«Schwarzschild geometry|Schwarzschild geometrisi»</div>
+<h2>«One state, many radii|Tek durum, farklı yarıçaplar»</h2>
+<p>«Change either slider. The model multiplies a fixed kinetic operator by a positive number. Every energy changes by the same factor, so the state with the lowest energy stays the same.|Sürgülerle kütleyi veya yarıçapı değiştir. Model sabit bir kinetik enerji operatörünü pozitif bir sayıyla çarpıyor. Bütün enerjiler aynı oranda değiştiği için en düşük enerjiyi veren durum aynı kalıyor.»</p>
+<div class="eq">[[tex:H(r)=\underbrace{\frac12\left(1+\frac{M}{2r}\right)^{1/4}}_{s(r,M)} K_q]]</div>
+<p class="muted">«The sliders use model units. Four qubits reproduce the poster example. Larger widths change the Fourier grid and its overlaps, so each width describes a different operator.|Sürgüler model birimlerinde. Dört kübit posterdeki örneği veriyor. Kübit sayısı arttıkça Fourier ızgarası ve ortak kullanılan kübitler değişiyor. Her seçim farklı bir operatörü temsil ediyor.»</p>
+<details><summary>«How does this relate to a black hole?|Kara delikle ilişkisi nedir?»</summary>
+<p>«In geometric units G = c = 1, the isotropic radius ρ and the areal radius R on a static slice satisfy|G = c = 1 geometrik birimlerinde, statik bir kesitte izotropik yarıçap ρ ve küre alanını belirleyen R yarıçapı arasında şu ilişki var.»</p>
+<div class="eq">[[tex:R=\rho\left(1+\frac{M}{2\rho}\right)^2,\quad R_{\min}=2M]]</div>
+<p>«For illustration set ρ equal to the selected r. Both branches cover R ≥ 2M. Small r alone cannot locate a black-hole interior.|Örnek olarak ρ değerini seçilen r değerine eşitleyelim. İki dal da R ≥ 2M bölgesini kapsar. Küçük r tek başına kara deliğin içine girildiğini göstermez.»</p>
+<p>«The fourth root is a modeling assumption from|Dördüncü dereceden kök için kaynak» <a href="https://arxiv.org/pdf/2112.15508#page=2">Dhaulakhandi &amp; Behera, «Eq. 5|Denklem 5»</a>. «The inverse spatial metric alone gives a different power. The numerical disk illustration is separate from the energy calculation. This static spectrum cannot measure Hawking radiation.|Uzaysal metriğin tersinden tek başına farklı bir kuvvet çıkar. Sayısal disk görselleştirmesi enerji hesabından bağımsızdır. Bu statik spektrumla Hawking ışıması ölçülemez.»</p></details>
+</div>
+<div class="plot">
+<div class="flex spread"><h3>«Energy vs. radius|Enerji ve yarıçap»</h3><div id="widths" aria-label="«Qubits|Kübit sayısı»" role="group"><span>«Qubits|Kübit»</span>WIDTHS</div></div>
+<svg id="curve" role="img" aria-label="«Ground energy decreases as radius grows. Select a point to change the radius.|Yarıçap arttıkça temel durum enerjisi azalır. Yarıçapı değiştirmek için bir noktayı seç.»" viewBox="0 0 520 254"></svg>
+<div class="ledger"><div><small>«Scale|Çarpan» <em>s</em></small><b id="sv"></b></div><div><small>«Areal radius|Alan yarıçapı» <em>R</em></small><b id="areal"></b></div><div><small>«Horizon|Olay ufku» <em>2M</em></small><b id="horizon"></b></div></div>
+<p class="caption">«The line uses E₀(r) = s(r,M) E₀(Kq). Geometry readouts use ρ = r. Drag on the chart to sample another point.|Eğri E₀(r) = s(r,M) E₀(Kq) ilişkisini, geometri değerleri ρ = r seçimini kullanır. Başka bir nokta için grafikte sürükle.»</p>
+<button class="subtle" id="csv">ICON(download)«Download curve · CSV|Eğriyi indir · CSV»</button></div>
+</div></section>
+<section class="band" id="guide"><div class="wrap">
+<div class="eyebrow">«Interactive guide|Etkileşimli rehber»</div>
+<h2>«From a basis to a measurement|Baz seçiminden ölçüme»</h2>
+<p class="intro">«Work through the equations, then run each Python block in order. This example keeps the poster settings M = 5, r = 1 and four qubits, independently of the controls above.|Önce denklemleri incele, ardından Python bloklarını sırayla çalıştır. Bu örnek yukarıdaki sürgülerden bağımsız olarak M = 5, r = 1 ve dört kübit kullanıyor.»</p>
+<div class="course"><aside><div class="topiclist">TOPICS</div><div class="sidefiles"><a href="vqe_example.py" download>ICON(download)«Full Python example|Tam Python örneği»</a>
+<a href="ROOT_URLnotebooks/bases-to-device.SUFFIXipynb">ICON(book)«Executed notebook|Çalıştırılmış defter»</a></div></aside>
+<div id="lesson">LESSONS</div></div>
+</div></section>
+ARCHIVE
+<section id="notebooks" class="band"><div class="wrap">
+<div class="eyebrow">«Reproducibility|Yeniden üretilebilirlik»</div>
+<h2>«Run the experiments|Deneyleri çalıştır»</h2>
+<p class="intro">«Read the saved results on GitHub or run the notebooks locally. Each one starts from its own inputs and works offline after installation.|Kayıtlı sonuçları GitHub’da inceleyebilir veya defterleri kendi bilgisayarında çalıştırabilirsin. Her defter kendi girdileriyle başlar ve kurulumdan sonra çevrimdışı çalışır.»</p>
+<div class="resources">RESOURCES</div>
+<details open><summary>«Set up a local experiment|Yerel deney ortamı»</summary>
+<p>«In a terminal with Git and Python 3.12, create a clean environment. In JupyterLab choose Kernel → Restart Kernel and Run All Cells.|Git ve Python 3.12 kurulu bir bilgisayarda terminali açıp temiz bir ortam oluştur. JupyterLab’de Kernel → Restart Kernel and Run All Cells seçeneğiyle tüm hücreleri çalıştır.»</p>
+SETUP
+</details>
+<details id="hardware"><summary>«Use an IBM quantum processor|IBM kuantum işlemcisiyle çalışmak»</summary>
+<p>«Start in the repository root and use a separate environment for the IBM dependencies. You can run the entire lesson there with the device switch off.|Depo kökünden başlayıp IBM bağımlılıkları için ayrı bir ortam kur. Aygıt seçeneğini kapalı tutarak dersin tamamını bu ortamda da çalıştırabilirsin.»</p>
+IBMSET
+<p>«Follow IBM’s|IBM’in» <a href="https://quantum.cloud.ibm.com/docs/en/guides/initialize-account">«account guide|hesap kılavuzunu»</a> «to configure access outside the notebook. Keep tokens out of shared code. Check your allocation and any charges before changing |izleyerek defterin dışında erişim ayarlarını yap. Erişim anahtarını paylaşılan koda yazma. Kota ve ücretleri kontrol ettikten sonra defterde »<code>SEND_TO_QPU</code> «in the notebook or|veya örnek betikte» <code>RUN_ON_QPU</code> «in the script to |değişkenini »<code>True</code>«.| yapabilirsin.»</p>
+</details>
+<div class="more"><a href="ROOT_URLdocs/model.SUFFIXmd">«Derivation and references|Türetim ve kaynaklar»</a><a href="REPO_URL/tree/main/reproduction/reference">«Reference data|Referans verileri»</a><a href="REPO_URL/tree/main/web">«Website source|Sitenin kaynak kodu»</a><a href="REPO_URL/blob/main/README.SUFFIXmd">«Repository guide|Depo rehberi»</a></div>
+</div></section>
+</main>
+<footer><div class="wrap">
+<div><strong>Çağıl Benibol</strong> · «METU Department of Physics|ODTÜ Fizik Bölümü» · 2022<br>«Project advisor|Proje danışmanı» · Dr. Osman Barış Malcıoğlu</div>
+<div><a href="ROOT_URLLICENSE">AGPL-3.0-only</a> · <a href="licenses.txt">«Third-party licenses|Üçüncü taraf lisansları»</a><br><a href="#top">«Back to top|Başa dön»</a></div>
+</div></footer>
+<dialog id="deck" aria-label="«Project presentation|Proje sunumu»">
+<div class="deckbox"><div class="flex spread decktop"><div class="flex"><img src="orbit.svg" width="36" height="36" alt="">«METU Physics 400|ODTÜ Fizik 400»</div>
+<button id="close" aria-label="«Close|Kapat»">ICON(close)</button></div>
+<div id="slides">SLIDES</div>
+<div class="deckfoot"><progress value="1" max="8"></progress><div class="flex spread"><div id="number" aria-live="polite"></div><div class="flex">
+<button id="prev" class="btn">«Previous|Önceki»</button>
+<button id="next" class="btn primary">«Next|Sonraki»</button></div></div></div></div>
+</dialog>
+</body></html>

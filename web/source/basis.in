@@ -1,0 +1,14 @@
+<div class="basis">
+<h4>«Try a change of basis|Baz değişimini dene»</h4>
+<div class="eq">[[tex:\psi_p(k)=\tfrac12\sum_{j=0}^3 e^{i\pi jk/2}\psi_x(j)]]</div>
+<label for="wave">«Prepare a state|Başlangıç durumu»</label>
+<select id="wave">
+<option value="1">«One position|Tek konum» · |1⟩</option>
+<option value="0">«One position|Tek konum» · |0⟩</option>
+<option value="even">«Two positions|İki konum» · (|0⟩ + |2⟩) / √2</option>
+<option value="odd">«Opposite signs|Zıt işaretler» · (|0⟩ − |2⟩) / √2</option>
+<option value="plane">«Plane wave|Düzlem dalga» · (1, −i, −1, i) / 2</option>
+</select>
+<div class="twoviews"><figure><figcaption>«Position|Konum» · |ψₓ(j)|²</figcaption><div id="position"></div></figure>
+<figure><figcaption>«Momentum|Momentum» · |ψₚ(k)|²</figcaption><div id="momentum"></div></figure></div>
+<p class="caption">«The bars show probabilities. Numbers 0–3 label the bins. Switch the relative sign of the two-position state and watch the occupied momentum bins change.|Çubuklar olasılıkları, 0–3 sayıları ızgara indislerini gösteriyor. İki konumlu durumun bağıl işaretini değiştir ve hangi momentumların olası kaldığına bak.»</p></div>

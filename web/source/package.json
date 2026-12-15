@@ -1,0 +1,8 @@
+{
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource-variable/newsreader": "^5.3.1",
+    "highlight.js": "^11.11.1",
+    "katex": "^0.16.22"
+  }
+}

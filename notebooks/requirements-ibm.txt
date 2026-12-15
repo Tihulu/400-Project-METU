@@ -1,0 +1,32 @@
+# Standalone Python 3.12 environment for the optional IBM Quantum section.
+# IBM Cloud dependencies use python-dateutil 2.x here. Install this file alone.
+contourpy==1.4.0
+cycler==0.12.1
+dill==0.4.1
+fonttools==4.69.1
+kiwisolver==1.5.1
+matplotlib==3.10.8
+numpy==2.3.5
+packaging==26.4
+pillow==13.0.0
+pyparsing==3.3.3
+qiskit==2.2.3
+qiskit-algorithms==0.4.0
+rustworkx==0.18.1
+scipy==1.17.0
+stevedore==5.10.0
+typing_extensions==4.16.0
+tzdata==2026.6
+jupyterlab==4.7.0
+ipykernel==7.4.0
+matplotlib-inline==0.2.2
+pylatexenc==2.10
+nbformat==5.11.1
+nbclient==0.11.0
+nbconvert==7.18.0
+python-dateutil==2.9.0.post0
+qiskit-ibm-runtime==0.47.0
+samplomatic==0.16.1
+ibm-quantum-schemas==0.10.20260723
+ibm-platform-services==0.77.1
+ibm-cloud-sdk-core==3.28.0
