@@ -1,7 +1,7 @@
 # Variational Quantum Estimation of the Ground-State Energy of a Test Particle in a Schwarzschild-Inspired Geometry
 
 **Project website · [https://tihulu.github.io/400-Project-METU/](https://tihulu.github.io/400-Project-METU/)**  
-[Türkçe](README.tr.md) · [46-slide presentation](https://tihulu.github.io/400-Project-METU/#presentation) · [Equations](https://tihulu.github.io/400-Project-METU/#equations) · [Which simulation?](#simulation-map) · [Five targets](#radial-targets) · [39-radius check](https://tihulu.github.io/400-Project-METU/#normalization) · [2022 results](https://tihulu.github.io/400-Project-METU/#runs) · [VQE measurements](https://tihulu.github.io/400-Project-METU/#measurements) · [Hawking lab](https://tihulu.github.io/400-Project-METU/#hawking-lab) · [Reproduce the results](#reproduce-the-results) · [Archive](#the-2022-archive)
+[Türkçe](README.tr.md) · [48-slide presentation](https://tihulu.github.io/400-Project-METU/#presentation) · [Equations](https://tihulu.github.io/400-Project-METU/#equations) · [Which simulation?](#simulation-map) · [Five targets](#radial-targets) · [39-radius check](https://tihulu.github.io/400-Project-METU/#normalization) · [2022 results](https://tihulu.github.io/400-Project-METU/#runs) · [VQE measurements](https://tihulu.github.io/400-Project-METU/#measurements) · [Hawking lab](https://tihulu.github.io/400-Project-METU/#hawking-lab) · [Reproduce the results](#reproduce-the-results) · [Archive](#the-2022-archive)
 
 **Çağıl Benibol** · Department of Physics, Middle East Technical University · PHYS 400 · 2022  
 Project advisor · Dr. Osman Barış Malcıoğlu
@@ -19,7 +19,7 @@ The four qubits on my poster encode a state with sixteen amplitudes. The radius 
 
 For example, at $M=5$, $r=1$, the poster model gives **0.134282 in model units**. The ground state has three squared-momentum contributions, $0,\pi/8,0$. The middle one cannot vanish while both neighbors are zero because they share qubits. [Try changing the four signs](https://tihulu.github.io/400-Project-METU/#paper). With three independent registers the minimum drops to zero. This is the part of the result I find most useful for understanding the encoding.
 
-**Two new experiments.** [Hold an electron still, then let one fall past](https://tihulu.github.io/400-Project-METU/#particle-lab). The two have different energies at the same radius. [Carry the black hole mass into the EGRET comparison](https://tihulu.github.io/400-Project-METU/#sky-lab). Which photons enter the observed bands when I switch from a stellar mass to a primordial black hole?
+**Two new experiments.** [Hold an electron still, then let one fall past](https://tihulu.github.io/400-Project-METU/#particle-lab). The two have different energies at the same radius. [Carry the black hole mass into the EGRET comparison](https://tihulu.github.io/400-Project-METU/#sky-lab). Which photons enter the observed bands when I switch from a stellar mass to a primordial black hole? [Run either circuit with Qiskit](#what-can-i-run-on-a-quantum-processor).
 
 ## What I took from the paper
 
@@ -380,6 +380,21 @@ I put a fraction $f=10^{-7}$ of the dark matter in these holes. I [integrated th
 If I increase $f$ to fill the first band I get only **5.24%** of the second. The ratio of the two bands cancels $f$. I get 0.0331 for this mass versus 0.631 for the [background inferred from EGRET by Strong, Moskalenko and Reimer](https://arxiv.org/pdf/astro-ph/0405441#page=4). The population I chose would struggle to explain both bands by itself.
 
 I used the Bose distribution for the main prediction. I tested the [circuit occupation](further/README.md#sky-lab) only over the frequencies common to both calculations. In the first band, the ideal circuit came within 0.05% of the analytic intensity. The sampled result reached 4.73 times that intensity. **The EGRET comparison does not establish a detection of Hawking radiation.** To infer a statistical upper limit I would need to account for mass evolution, secondary photons, the Galactic halo, absorption, other sources and foreground uncertainties.
+
+### What can I run on a quantum processor?
+
+[Choose a circuit](https://tihulu.github.io/400-Project-METU/#quantum-bridge) · [Walk through both circuits](notebooks/quantum-bridge.ipynb) · [Python](further/quantum_bridge.py)
+
+- **[Particle, four qubits](https://tihulu.github.io/400-Project-METU/#packet-lab).** Try reversing the phase $\phi_j=2\pi k_0 j/16$ of a Gaussian packet. After the inverse quantum Fourier transform I read the four bits as a signed mode $k$, so `1111` means $-1$. In a box of length $B$, I add $kh/B$ to the chosen local radial momentum, keep the transverse momentum fixed and calculate the energy classically.
+- **[Photons, six qubits](https://tihulu.github.io/400-Project-METU/#qsky-panel).** I set the angles of three $R_y$–CX pairs directly from $q=e^{-8\pi w}$. I read only the three least significant bits. They give the occupation of one mode, so `111` means seven quanta. This skips VQE training. The transmission and the integration over the sky model stay classical.
+
+Download `experiment.json` from either panel into the repository root. In the [Python environment](#reproduce-the-results), run
+
+```bash
+python further/quantum_bridge.py experiment.json --out counts.json
+```
+
+Qiskit’s `StatevectorSampler` runs locally. Import `counts.json` into the same panel with the original settings. You can save both settings and counts. For a real job, set up the [separate IBM environment](notebooks/README.md#ibm), save your account locally and check your quota and costs. Append `--ibm BACKEND`, replacing `BACKEND` with the processor name. Keep credentials off the website. The examples here use simulation.
 
 ### Can I do better on the same radial grid?
 

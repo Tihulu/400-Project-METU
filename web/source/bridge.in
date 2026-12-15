@@ -1,0 +1,24 @@
+<section id="quantum-bridge" class="wrap">
+<div class="eyebrow">«From the browser to a quantum processor|Tarayıcıdan kuantum işlemcisine»</div>
+<h2>«Which part runs on qubits?|Hesabın hangi kısmı kübitlerde?»</h2>
+<div class="qb-parts">
+<div><a href="#measurements">«Original VQE · 4 qubits|İlk VQE · 4 kübit» ↑</a><p>«I prepare trial states and measure four X signs. The classical optimizer changes the angles to lower the Pauli energy of the poster model.|Deneme durumları hazırlayıp dört X işareti ölçüyorum. Klasik optimizasyon algoritması açıları değiştirerek poster modelinin Pauli terimlerinden hesaplanan enerjiyi düşürüyor.»</p></div>
+<div><a href="#packet-lab">«Particle packet · 4 qubits|Parçacık paketi · 4 kübit» ↑</a><p>«The inverse QFT changes the measurement basis. I convert each outcome to a momentum and use the selected radius to compute the mean energy. The geometry is a classical input.|Ters QFT ölçüm bazını değiştiriyor. Her sonucu bir momentuma çevirip seçtiğin yarıçapta ortalama enerjiyi hesaplıyorum. Geometri klasik bir girdi.»</p></div>
+<div><a href="#qsky-panel">«Hawking mode · 6 qubits|Hawking modu · 6 kübit» ↑</a><p>«Three entangled pairs encode a truncated thermal state. I count excitations on one side. Photon scattering, redshift and the comparison with the sky remain classical.|Üç dolanık çift sınırlı sayıda düzeyi olan bir ısıl durumu kodluyor. Bir taraftaki uyarılmaları sayıyorum. Foton saçılması, kırmızıya kayma ve gökyüzü karşılaştırması klasik hesaplar.»</p></div>
+</div>
+<h3>«Run either new circuit and bring the counts back|İki yeni devreden birini çalıştır ve sayımları geri yükle»</h3>
+<p>«Both panels start with a browser simulation. The same small systems are tractable classically. I use the circuits to check the encoding and measurement error. I make no claim of quantum speedup.|İki panel de tarayıcı benzetimiyle başlıyor. Bu küçük sistemleri klasik bilgisayarda da çözebiliyorum. Devrelerle kodlamayı ve ölçüm hatasını sınamak istiyorum. Kuantum hızlanması iddiasında bulunmuyorum.»</p>
+<ol>
+<li>«Download <code>experiment.json</code> from the wave packet or Hawking mode above. Save it in your local repository root. Keep the controls unchanged.|Dalga paketi veya Hawking modu panelinden <code>experiment.json</code> dosyasını indir. Yerel deponun ana dizinine koy. Paneldeki ayarları koru.»</li>
+<li>«In a Python 3.12 environment run the local Qiskit sampler. It uses its own random generator, so counts can differ from the browser even with the same seed.|Python 3.12 ortamında yerel Qiskit örnekleyicisini çalıştır. Rastgele sayı üreteci farklı olduğundan aynı tohumla bile tarayıcıdan farklı sayımlar çıkabilir.»
+<pre><code>python -m pip install -r notebooks/requirements.txt
+python further/quantum_bridge.py experiment.json --out counts.json</code></pre></li>
+<li>«Choose <b>Import counts.json</b> in the same panel. I check the experiment settings, bit width and shot total before updating the graph. The file stays in your browser.|Aynı panelde <b>counts.json yükle</b> seçeneğine bas. Grafiği güncellemeden önce deney ayarlarını, bit sayısını ve ölçüm toplamını kontrol ediyorum. Dosya tarayıcıda kalıyor.»</li>
+</ol>
+<details><summary>«Optional · Submit to IBM Quantum hardware|İsteğe bağlı · IBM Quantum işlemcisinde çalıştır»</summary>
+<p>«Use a separate environment with the IBM requirements and an account configured on your computer. Replace BACKEND with a processor you can access. The second command submits a real job and can consume quota or incur charges. It compiles the chosen circuit to the device gates and reads the measured bits with SamplerV2.|IBM gereksinimleri için ayrı bir ortam ve bilgisayarında yapılandırılmış bir hesap kullan. BACKEND yerine erişebildiğin işlemcinin adını yaz. İkinci komut gerçek bir iş gönderir, kota kullanabilir veya ücret doğurabilir. Devreyi aygıtın kapılarına derleyip ölçülen bitleri SamplerV2 ile okur.»</p>
+<pre><code>python -m pip install -r notebooks/requirements-ibm.txt
+python further/quantum_bridge.py experiment.json --out counts.json --ibm BACKEND</code></pre>
+<p>«Do not put a token in the JSON file or the page. I display the backend name reported in the file. The browser does not verify its provenance. Device noise can shift the mean by more than the displayed sampling error.|JSON dosyasına veya siteye erişim anahtarı yazma. Panel dosyadaki işlemci adını gösterir. Tarayıcı dosyanın kaynağını doğrulamaz. Aygıt gürültüsü ortalamayı örnekleme hatasından daha fazla kaydırabilir.»</p></details>
+<div class="more"><a href="ROOT_URLnotebooks/quantum-bridge.SUFFIXipynb">«Executed notebook|Çalıştırılmış defter» →</a><a href="ROOT_URLfurther/quantum_bridge.py">quantum_bridge.py</a><a href="ROOT_URLnotebooks/README.SUFFIXmd#ibm">«IBM setup|IBM kurulumu»</a><a href="#presentation-circuits">«Slides|Sunum»</a></div>
+</section>

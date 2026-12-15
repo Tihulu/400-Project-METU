@@ -69,3 +69,45 @@
   .pt-energies{grid-template-columns:minmax(0,1fr)}
   .pt-readings dd{font-size:14px}
 }
+
+.pt-step{font-size:13px;font-weight:600;letter-spacing:.035em;text-transform:uppercase;color:#b1bfce}
+.pt-head .pt-choices{flex:1}
+.pt-choices button[aria-pressed=true],.pt-choices button[aria-pressed=true]:hover{color:#15110c;background:#ffbf7e;border-color:#ffbf7e}
+.pt-choices button:disabled{opacity:.42;cursor:not-allowed}
+.pt-head>.pt-step{margin-right:8px}
+.pt-energies{gap:10px}
+.pt-energies>div{border:1px solid #264a48;border-radius:12px;padding:13px 15px;background:#102625}
+.pt-energies>div+div{border-color:#513e2e;background:#261f1b}
+.pt-energies strong{font-variant-numeric:tabular-nums;font-size:clamp(18px,1.58vw,24px)}
+#pt-shift{color:#c1ceda;font-size:15px;text-align:center;margin:0 0 3px}
+.pt-axis-caption,#pt-axis,.pt-stops{margin-top:7px}
+.pt-axis-caption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:7px;margin:17px 0 4px}
+.pt-stops{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
+.pt-stops button{min-height:32px;font-size:13px;line-height:1.2;padding:6px 12px;border:1px solid #304153;border-radius:7px;background:#142230}
+.pt-stops button[aria-pressed=true]{color:var(--gold);border-color:#95724c}
+.pt-foot a.pt-jump{background:var(--gold);color:#110e09;border-radius:9px;font-size:14px;font-weight:600;padding:10px 15px;text-align:center}
+.pt-foot #pt-transfer{background:#14202d;color:var(--gold);border-color:#4c4239}
+.pt-foot #pt-transfer:hover{color:#110e09}
+.pt-distance:has(#pt-unit option:not([value=ratio]):checked){grid-template-columns:minmax(0,1fr)}
+@media(max-width:1030px){.pt-step{width:100%}.pt-energies>div{padding:10px 11px}.pt-energies strong{font-size:17px}}
+@media(max-width:870px){
+ .pt-visual{grid-row:1;border:0;padding:0}
+ .pt-controls{border-top:1px solid var(--line);padding-top:18px}
+ .pt-head{margin-bottom:16px;gap:10px}
+ .pt-head .pt-choices{flex-basis:100%}
+ .pt-head .pt-step{flex:1}
+ .pt-head #pt-reset{order:0}
+ .pt-head .pt-choices{order:1}
+ .pt-panel input[type=text],.pt-panel select{font-size:16px}
+}
+@media(max-width:565px){
+ .pt-foot a.pt-jump{width:100%}
+ .pt-stops{gap:5px}
+ .pt-stops button{padding:6px 9px}
+ .pt-head .pt-step{font-size:11px}
+ .pt-energies strong{font-size:clamp(13px,3.8vw,16px)}
+ .pt-energies>div{padding:10px 7px}
+ .pt-head .pt-choices{gap:5px;flex-wrap:nowrap}
+ .pt-choices button{flex:1;align-self:stretch;padding:7px 3px;font-size:13px}
+}
+@media(max-width:365px){.pt-energies{grid-template-columns:repeat(2,minmax(0,1fr))}.pt-energies span{font-size:11px}}

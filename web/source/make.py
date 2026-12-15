@@ -34,6 +34,7 @@ bits+='''<output id="bitenergy"></output></div><p class="caption" id="bitnote"><
 lessons=lessons.replace('BITLAB',bits)+'''<div class="flex spread guidepager"><button id="back" class="btn">«Back|Geri»</button><small id="pos"></small><button id="forward" class="btn primary">«Next step|Sonraki adım»</button></div>'''
 resources=''
 for i,(file,title,description) in enumerate([
+('quantum-bridge','«From the graph to a quantum computer|Grafikten kuantum bilgisayarına»','«Run both circuits with Qiskit. Bring the counts back to the same panels. IBM hardware is optional.|İki devreyi Qiskit ile çalıştır. Sayımları aynı panellere geri yükle. IBM donanımı isteğe bağlı.»'),
 ('radial-targets','«Five targets, five VQE fits|Beş hedef, beş VQE hesabı»','«Fit the 2022 loop, the corrected model, two controls and a spatial Schwarzschild term. Compare exact means with fresh shot counts.|2022 döngüsünü, düzeltilmiş modeli, iki kontrolü ve Schwarzschild uzay kesitini ayrı ayrı çöz. Kesin ortalamalarla yeni sayımları karşılaştır.»'),
 ('particle','«An electron at a given radius|Belirli bir yarıçapta elektron»','«Choose a particle, its momentum and who measures the energy. Build a local wave packet and measure it with an inverse QFT.|Parçacığı, momentumunu ve enerjiyi kimin ölçtüğünü seç. Yerel bir dalga paketi kurup ters QFT ile ölç.»'),
 ('sky','«Hawking photons in ten energy bands|On enerji bandında Hawking fotonları»','«Compute the primary photon spectrum, integrate over redshift and compare two adjacent EGRET bands.|Birincil foton spektrumunu hesapla, kırmızıya kayma üzerinden integral al ve komşu iki EGRET bandını karşılaştır.»'),
@@ -253,7 +254,18 @@ r'[[tex:k_BT_H=\hbar c^3/(8\pi GM),\quad w=GME/(\hbar c^3)]][[tex:Q(E)=\frac{\su
 '«I integrate the redshifted primary photon flux from 0 to z = 5 at a fixed mass of 2 × 10¹² kg. After matching the first EGRET residual, I reach just 5.24% of the second. Other sources contribute to this background. This test cannot establish a detection.|Kütleyi 2 × 10¹² kg alıp kırmızıya kaymış birincil foton akısını z = 0’dan 5’e kadar topladım. İlk EGRET bandını eşleştirince ikincinin yalnızca %5,24’üne ulaştım. Arka plana başka kaynaklar da katkı veriyor. Bu kıyaslama tek başına bir keşif göstermiyor.»',
 r'[[tex:B_i=\int_{E_i}^{E_{i+1}} I(E)\,dE,\qquad C=\frac{B_{50-70}}{B_{30-50}}]][[tex:C_{\rm model}=0.03305,\quad C_{\rm EGRET}=0.63095]]<p class="cite">MeV · <a href="https://arxiv.org/pdf/astro-ph/0405441#page=4">Strong, Moskalenko &amp; Reimer (2004), «Table 2|Tablo 2»</a></p>'),
 ])
+deck.extend([
+('«How can four bits give an energy?|Dört bit enerjiyi nasıl veriyor?»',
+'«I prepare a wave packet on 16 positions in a local box. The inverse Fourier transform lets me measure momentum. For instance, 1110 means mode −2. I use the radius and momentum to assign an energy to that mode, then average the counts.|Yerel bir kutuda 16 konum üzerinde bir dalga paketi hazırlıyorum. Ters Fourier dönüşümüyle momentumu ölçebiliyorum. Örneğin 1110 sonucu −2 moduna karşılık geliyor. Yarıçap ve momentum bu modun enerjisini veriyor. Ardından sayımlarla ağırlıklı ortalamayı alıyorum.»',
+r'[[tex:E_k=\alpha\sqrt{m^2c^4+(cp_{\hat r}+khc/B)^2+c^2p_\perp^2}]][[tex:\widehat E_\infty=\frac1S\sum_{k=-8}^7 C_k E_k]]<p class="cite">«B = 50 pm · R = 2Rₛ · Electron packet centred on k = −2 with zero grid offset. Exact mean 363.198 keV.|B = 50 pm · R = 2Rₛ · k = −2 merkezli elektron paketi, ızgara kayması sıfır. Kesin ortalama 363,198 keV.»</p>',
+'presentation-circuits'),
+('«Which bits count quanta?|Hangi bitler kuantaları sayıyor?»',
+'«I encode one thermal mode with three entangled pairs. Reading one side gives a number from 0 to 7. I can set the angles directly or train them with VQE. I still need the classical photon transmission W to obtain a spectrum.|Bir ısıl modu üç dolanık çiftle kodluyorum. Bir tarafı okuyunca 0 ile 7 arasında bir sayı elde ediyorum. Açıları doğrudan ayarlayabilir ya da VQE ile öğrenebilirim. Spektrumu elde etmek için klasik foton geçiş hesabı W de gerekiyor.»',
+r'[[tex:q=e^{-8\pi w},\quad \theta_j=2\arctan(q^{2^j/2})]][[tex:\widehat n=\sum_{n=0}^7n\,C_n/S,\qquad \widehat Q_\gamma=\frac{W(w)}{\pi\hbar}\widehat n]]<p class="cite">«The two new circuits accept counts from Qiskit or IBM Quantum. The browser starts with a simulation.|İki yeni devreye Qiskit veya IBM Quantum sayımlarını yükleyebilirsin. Tarayıcıda önce benzetim çalışıyor.»</p>'),
+])
 roles = {
+ 47:'«Wave packet · Inverse QFT|Dalga paketi · Ters QFT»',
+ 48:'«Hawking mode · Counting|Hawking modu · Sayım»',
  43:'«Schwarzschild exterior · Energy|Schwarzschild dış bölgesi · Enerji»',
  44:'«Radial infall · Conservation|Radyal düşüş · Korunum»',
  45:'«Hawking radiation · Photons|Hawking ışıması · Fotonlar»',
@@ -307,7 +319,7 @@ for i,(title,story,formula,*anchor) in enumerate(deck):
  role='<div class="slide-role">'+roles[i+1]+'</div>' if i else ''
  slides+='<article'+slide_id+(' hidden' if i else ' class="first"')+'>'+role+'<h2>'+title+'</h2><p>'+story+'</p><div class="slideformula">'+formula+'</div></article>'
 s=src.joinpath('page.template').read_text()
-for key,value in dict(PAPER_SECTION=src.joinpath('paper.in').read_text(),SIMULATION_MAP=src.joinpath('simulation-map.in').read_text(),EQUATION_WALK=src.joinpath('equations.in').read_text(),SLIDECOUNT=str(len(deck)),PARTICLE_PANEL=src.joinpath('particle.in').read_text(),SKY_PANEL=src.joinpath('sky.in').read_text(),MEASUREMENT_PANEL=src.joinpath('measurements.in').read_text(),HAWKING_LAB=src.joinpath('hawking.in').read_text(),EXPERIMENTS=src.joinpath('experiments.in').read_text(),ARCHIVE=src.joinpath('archive.in').read_text(),WIDTHS=widths,TOPICS=topics,LESSONS=lessons,RESOURCES=resources,SETUP=setup(False),IBMSET=setup(True),SLIDES=slides,ROOT_URL=repo+'/blob/main/',REPO_URL=repo).items():s=s.replace(key,value)
+for key,value in dict(PAPER_SECTION=src.joinpath('paper.in').read_text(),SIMULATION_MAP=src.joinpath('simulation-map.in').read_text(),EQUATION_WALK=src.joinpath('equations.in').read_text(),SLIDECOUNT=str(len(deck)),PARTICLE_PANEL=src.joinpath('particle.in').read_text(),SKY_PANEL=src.joinpath('sky.in').read_text(),PACKET_PANEL=src.joinpath('packet.in').read_text(),QSKY_PANEL=src.joinpath('qsky.in').read_text(),QUANTUM_GUIDE=src.joinpath('bridge.in').read_text(),MEASUREMENT_PANEL=src.joinpath('measurements.in').read_text(),HAWKING_LAB=src.joinpath('hawking.in').read_text(),EXPERIMENTS=src.joinpath('experiments.in').read_text(),ARCHIVE=src.joinpath('archive.in').read_text(),WIDTHS=widths,TOPICS=topics,LESSONS=lessons,RESOURCES=resources,SETUP=setup(False),IBMSET=setup(True),SLIDES=slides,ROOT_URL=repo+'/blob/main/',REPO_URL=repo).items():s=s.replace(key,value)
 s=re.sub(r'ICON\((\w+)\)',icon,s)
 for i,(slug,lang,suff) in enumerate([('index','en',''),('tr','tr','tr.')]):
  t=re.sub('«([^«»|]*)\\|([^«»]*)»',lambda m:m[i+1],s).replace('LANG',lang).replace('SUFFIX',suff)
@@ -372,6 +384,6 @@ data = {
 }
 assert [len(data[k]) for k in ('sizes','fits','waves')]==[13,120,90] and len(data["thermal"])==30
 for ext in ('js','css'):
-    files = [src/(name+'.'+ext) for name in ('lab','archive','experiments','hawking','measurements','particle','sky')]
+    files = [src/(name+'.'+ext) for name in ('lab','archive','experiments','hawking','measurements','bridge','packet','particle','sky','qsky')]
     values = ('const study='+json.dumps(data,separators=(',',':'))+';\n') if ext=='js' else ''
     (dist/('lab.'+ext)).write_text(values+'\n'.join(f.read_text() for f in files))

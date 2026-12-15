@@ -1,6 +1,6 @@
 # Variational Quantum Estimation of the Ground-State Energy of a Test Particle in a Schwarzschild-Inspired Geometry
 
-## Seventeen experiments with saved results
+## Eighteen experiments with saved results
 
 **[Türkçe](README.tr.md)** · [2022 poster](../Project%20poster%20400.pdf) · [Slides](../Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf) · [Theory](../docs/model.md)
 
@@ -84,11 +84,21 @@ $$
 
 [Open the plots](https://tihulu.github.io/400-Project-METU/#measurements) at $M\omega=0.12$. Change the shots per setting from 256 to 4,096. Then turn on the 1% readout error. Which part of the spread shrinks, and where does the centre of the distribution settle? [Check the explanation and raw counts](../further/README.md#measurements).
 
+## How do I bring my own counts back to the calculator?
+
+The **[Qiskit notebook](quantum-bridge.ipynb)** walks through two circuits. In the [four-qubit Gaussian packet](https://tihulu.github.io/400-Project-METU/#packet-lab), change the phase and read the signed momentum mode after the inverse QFT. In the [six-qubit photon circuit](https://tihulu.github.io/400-Project-METU/#qsky-panel), the three low bits give the occupation. I set the angles from $q=e^{-8\pi w}$ directly, skipping VQE training. I calculate the particle energy and integrate the sky model classically.
+
+1. [Select the experiment](https://tihulu.github.io/400-Project-METU/#quantum-bridge) and download `experiment.json` into the repository root.
+2. Run [the script](../further/quantum_bridge.py) with `python further/quantum_bridge.py experiment.json --out counts.json`. This uses Qiskit’s local `StatevectorSampler`.
+3. Import `counts.json` into the same panel without changing the controls. Save both files to reproduce the comparison.
+
+To submit a real job, use the [IBM environment](#ibm), save your account locally and check your quota and costs. Append `--ibm BACKEND` to the command using your processor’s name in place of `BACKEND`. Keep credentials off the website.
+
 ## Read or rerun the experiments
 
 [Interactive guide](https://tihulu.github.io/400-Project-METU/#guide) · [Short Python example](../web/vqe_example.py) · [Compare the saved scans](https://tihulu.github.io/400-Project-METU/#runs)
 
-I saved the figures and outputs in all seventeen notebooks. **Keep the full checkout, including the files in `further/`, for these experiments.** The radius study reads the original radial notebook and imports the [five analysis scripts](../further/README.md). I rerun selected cases inside Jupyter and load the complete tables from CSV. The [reproduction commands](../further/README.md#reproduce-the-five-calculations) include the 120 optimizer comparisons, 13 widths, 90 scattering calculations and both new measurement sweeps.
+I saved the figures and outputs in all eighteen notebooks. **Keep the full checkout, including the files in `further/`, for these experiments.** The radius study reads the original radial notebook and imports the [five analysis scripts](../further/README.md). I rerun selected cases inside Jupyter and load the complete tables from CSV. The [reproduction commands](../further/README.md#reproduce-the-five-calculations) include the 120 optimizer comparisons, 13 widths, 90 scattering calculations and both new measurement sweeps.
 
 In **[From bases to a device](bases-to-device.ipynb)**, each code cell follows the equation it implements. Sections 1–3 compare the oscillator with the discrete Fourier grid, 4–6 build and solve the Pauli operator, 7–9 train and measure the circuit, and 10 tests the radius sweep. Try changing the relative phase [in your browser](https://tihulu.github.io/400-Project-METU/#step-2) before opening section 3.
 
@@ -96,6 +106,8 @@ The [notebook requirements](requirements.txt) include Qiskit Aer 0.17.2 for the 
 
 ```bash
 python -m pip install -r notebooks/requirements.txt
+python -m jupyterlab notebooks/quantum-bridge.ipynb
+# or
 python -m jupyterlab notebooks/particle.ipynb
 # or
 python -m jupyterlab notebooks/sky.ipynb
@@ -134,7 +146,7 @@ python -m pip install -r notebooks/requirements-ibm.txt
 python -m jupyterlab notebooks/bases-to-device.ipynb
 ```
 
-Leave `SEND_TO_QPU = False` for the first run. Section 9 uses an asymmetric probe to test the readout mapping after routing. For an actual job, [configure IBM access](https://quantum.cloud.ibm.com/docs/en/guides/initialize-account) outside the notebook, check your quota and costs, then enable submission and execute that cell **once**. Run the separate result cell in the same session. Restore `False` before saving. Keep the device, job ID, physical layout, shots and counts with the experiment. Keep account credentials private.
+For the [bases-to-device notebook](bases-to-device.ipynb), leave `SEND_TO_QPU = False` for the first run. Section 9 uses an asymmetric probe to test the readout mapping after routing. For an actual job, [configure IBM access](https://quantum.cloud.ibm.com/docs/en/guides/initialize-account) outside the notebook, check your quota and costs, then enable submission and execute that cell **once**. Run the separate result cell in the same session. Restore `False` before saving. Keep the device, job ID, physical layout, shots and counts with the experiment. Keep account credentials private.
 
 ## What changes with the number of qubits?
 

@@ -18,8 +18,16 @@ let dist=src+'katex/dist/'
 let styles=read(dist+'katex.min.css').replace(/url\((fonts\/[^)]+\.woff2)\)[^;}]+/g,(_,n)=>url(dist+n))
 write('math.css',styles)
 write('licenses.txt',licenses+'\nKaTeX\n'+read(src+'katex/LICENSE')+'\nHighlight.js\n'+read(src+'highlight.js/LICENSE'))
+// The HTML and its dependencies can have different cache lifetimes on Pages.
+// Change the URL only for assets whose actual bytes have changed.
+const crypto=require('node:crypto')
+function revision(name) {
+  return crypto.createHash('sha256').update(fs.readFileSync(dst+name)).digest('hex').slice(0,16)
+}
 for(let page of ['index','tr']){
  let raw=read(page+'.in')
+ raw=raw.replace(/(href|src)="(lab(?:-data)?\.js|(?:lab|math|type)\.css)"/g,
+    (_,attr,name)=>attr+'="'+name+'?v='+revision(name)+'"')
  raw=raw.replace(/\[\[tex:(.*?)\]\]/gs,(_,s)=>k.renderToString(s.trim(),{displayMode:true,throwOnError:true}))
  raw=raw.replace(/\[\[py:(.*?)\]\]/gs,(_,s)=>hl.highlight(s.trim(),{language:"python"}).value)
  write(page+'.html',raw)

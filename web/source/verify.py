@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 """Check the two rendered guides, the exact minima and the archive images offline."""
 import base64
+import hashlib
 from html.parser import HTMLParser
 import json
 from pathlib import Path
@@ -37,7 +38,7 @@ class Reader(HTMLParser):
             self.radii.append(float(attrs["data-eqr"]))
         if tag == "math":
             self.math = True
-        if tag == "pre":
+        if tag == "pre" and self.lesson:
             assert not self.lesson or self.math
             self.pre = True
             self.listings.append("")
@@ -47,7 +48,7 @@ class Reader(HTMLParser):
             self.listings[-1] += text
 
     def handle_endtag(self, tag):
-        if tag == "pre":
+        if tag == "pre" and self.lesson:
             self.pre = False
         if tag == "article":
             self.lesson = False
@@ -59,11 +60,18 @@ assert len(blocks) == 7 and "RUN_ON_QPU = False" in blocks[-1]
 for page in ["index.html", "tr.html"]:
     parser = Reader()
     html = (web / page).read_text(encoding="utf-8")
+    # Verify both languages against the final files, including the CSS bundle.
+    for name in ('type.css', 'math.css', 'lab.css', 'lab-data.js', 'lab.js'):
+        revision = hashlib.sha256((web/name).read_bytes()).hexdigest()[:16]
+        assert html.count(f'"{name}?v={revision}"') == 1, (page, name)
+        assert f'"{name}"' not in html, (page, name)
     parser.feed(html)
     parser.close()
     assert {"check", "nomass", "backscan", "equations", "eq-five", "eq-twelve", "eq-scale"} <= parser.ids
     assert {"normalization", "norm-r", "norm-vqe", "presentation-normalization"} <= parser.ids
-    assert parser.slides == 46 and parser.radii == [0.2, 1.0, 5.0]
+    assert {'quantum-bridge','packet-lab','qsky-panel','qp-counts','pt-fallback',
+            'presentation-circuits','pt-hold-label'} <= parser.ids
+    assert parser.slides == 48 and parser.radii == [0.2, 1.0, 5.0]
     assert {'sampling','thermal-vqe','pairfreq','sqtable','pairrun'} <= parser.ids
     assert {'hawking-lab','presentation-hawking','hl-ray','hl-fit','hl-pair','hl-wave'} <= parser.ids
     assert {'particle-lab','sky-lab','pt-H','pt-transfer','sk-chart','sk-ratio',
@@ -79,7 +87,7 @@ for page in ["index.html", "tr.html"]:
     assert 'id="nomass" type="checkbox" checked' not in html
     assert html.count('class="operation"') == 7 + 8 + 4
     assert 'SIMULATION_MAP' not in html
-    assert parser.listings[:7] == blocks
+    assert parser.listings == blocks
     for target in parser.links:
         if target.startswith("#"):
             assert target[1:] in parser.ids, target

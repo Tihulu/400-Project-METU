@@ -87,6 +87,12 @@
     $('invalid').hidden=!msg;
     $('caution').hidden=true;
   }
+  function markPreset(active) {
+    for(const name of ['rest','drop','orbit'])$(name).setAttribute('aria-pressed',String(name===active));
+  }
+  function circular(d) {
+    return !d.pr && d.pt && (d.m?Math.abs((2*d.x-3)*(d.pt/d.m)**2-1)<1e-9:Math.abs(d.x-1.5)<1e-9);
+  }
   function controls(mode,m) {
     $('kg-wrap').hidden=$('mass').value!=='custom';
     $('m0-wrap').hidden=$('particle').value!=='custom';
@@ -107,7 +113,7 @@
     }
     if(params.mode==='canonical'){
       if(!d.pr && d.pt){
-        const orbit=d.m?Math.abs((2*d.x-3)*(d.pt/d.m)**2-1)<1e-9:Math.abs(d.x-1.5)<1e-9;
+        const orbit=circular(d);
         if(orbit) return t('Circular orbit at the marked radius. ','İşaretli yarıçapta dairesel yörünge. ')+
           (d.x>3?t('Stable minimum of H∞ at fixed L.','Sabit L için H∞ kararlı bir minimumda.'):
             d.x===3?t('Marginally stable orbit.','Kararlılık sınırındaki yörünge.'):
@@ -153,6 +159,12 @@
       const d=state(params,gap);
       previous=d;
       current=params;
+      markPreset(mode==='fall'?'drop':mode==='local'&&!p&&!b?'rest':
+        mode==='canonical'&&circular(d)?'orbit':'');
+      for(const b of root.querySelectorAll('[data-pt-x]'))
+        b.setAttribute('aria-pressed',String(Math.abs(d.x-Number(b.dataset.ptX))<1e-9));
+      $('shift').innerHTML='H<sub>∞</sub> = α E<sub>loc</sub> &nbsp; · &nbsp; α = '+number(d.alpha, d.alpha>.9999?11:6);
+      $('distance-now').textContent='R = '+(d.radius>1e3?quantity(d.radius/1e3,'km'):quantity(d.radius,'m'));
       $('loc').textContent=quantity(d.local,'eV',8);
       $('H').textContent=quantity(d.H,'eV',8);
       $('x').textContent=number(d.x,gap<1e-4?12:7);
@@ -181,9 +193,13 @@
           'Deneme parçacığı yaklaşımını kontrol et. Bu enerji geometriyi etkileyebilir.');
       }
       draw();
+      window.dispatchEvent(new CustomEvent('particlestate',{detail:{...d}}));
     } catch (e) {
       if (!(e instanceof RangeError)) throw e;
       current=null;
+      markPreset('');
+      $('rule').textContent='';
+      window.dispatchEvent(new CustomEvent('particlestate',{detail:null}));
       message(e.message);
     }
   }
@@ -282,6 +298,10 @@
     gap=10**Math.max(-8,Math.min(10,v));
     update();
   });
+  for(const button of root.querySelectorAll('[data-pt-x]'))button.onclick=()=>{
+    gap=Number(button.dataset.ptX)-1;
+    update();
+  };
   $('slider').oninput=()=>{gap=10**+$('slider').value;update();};
   $('r').oninput=()=>update(true);
   for(const key of ['unit','mass'])$(key).onchange=()=>update();
@@ -339,6 +359,15 @@
     link.click();
     setTimeout(()=>URL.revokeObjectURL(link.href),1000);
   };
-  update();
-  new ResizeObserver(()=>draw()).observe(root);
+  const panel=root.querySelector('.pt-panel');
+  panel.hidden=false;
+  try {
+    update();
+    $('fallback').hidden=true;
+  } catch(error) {
+    panel.hidden=true;
+    console.error('Particle calculator',error);
+  }
+  if ('ResizeObserver' in window) new ResizeObserver(()=>draw()).observe(root);
+  else window.addEventListener('resize',draw);
 })();

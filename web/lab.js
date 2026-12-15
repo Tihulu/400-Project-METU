@@ -192,7 +192,10 @@ const study={"targets":[[0,1,0,0.09817477042468095,0.0992293822163524],[0,1,1,0.
   $('#close').onclick=()=>dialog.close();
   dialog.onclose=()=>{
     document.body.classList.remove('presenting');
-    if(location.hash==='#presentation-targets'||location.hash==='#presentation-flat'){
+    if(location.hash==='#presentation-circuits'){
+      history.replaceState(null,'',location.pathname+location.search+'#quantum-bridge');
+      $('#quantum-bridge').scrollIntoView();
+    }else if(location.hash==='#presentation-targets'||location.hash==='#presentation-flat'){
       history.replaceState(null,'',location.pathname+location.search+'#check');
       $('#check').scrollIntoView();
     }else if(['#presentation-particle','#presentation-sky'].includes(location.hash)){
@@ -236,7 +239,7 @@ const study={"targets":[[0,1,0,0.09817477042468095,0.0992293822163524],[0,1,1,0.
   function route(){
     const m=location.hash.match(/^#step-([1-7])$/);
     if(m)showStep(+m[1]-1,true);
-    if(['#presentation-equations','#presentation-normalization','#presentation-hawking','#presentation-shots','#presentation-targets','#presentation-flat','#presentation-particle','#presentation-sky'].includes(location.hash)){
+    if(['#presentation-equations','#presentation-normalization','#presentation-hawking','#presentation-shots','#presentation-targets','#presentation-flat','#presentation-particle','#presentation-sky','#presentation-circuits'].includes(location.hash)){
       openDeck(slides.findIndex(s=>s.id===location.hash.slice(1)));
     }else if(location.hash==='#presentation')openDeck();
     else if(dialog.open)dialog.close();
@@ -1378,6 +1381,229 @@ const study={"targets":[[0,1,0,0.09817477042468095,0.0992293822163524],[0,1,1,0.
 })();
 
 // SPDX-License-Identifier: AGPL-3.0-only
+// Only numeric settings and counts cross the browser boundary. No credentials.
+;(() => {
+  'use strict';
+  const tr=document.documentElement.lang==='tr', t=(en,turkish)=>tr?turkish:en;
+  // Seeded inverse-CDF draws. The Python sampler uses its own RNG.
+  function sample(probabilities,shots,seed) {
+    const counts=Array(probabilities.length).fill(0);
+    let s=seed>>>0;
+    for(let i=0;i<shots;i++){
+      s=(s+0x6D2B79F5)>>>0;
+      let u=Math.imul(s^(s>>>15),1|s);
+      u^=u+Math.imul(u^(u>>>7),61|u);
+      let p=((u^(u>>>14))>>>0)/4294967296;
+      for(let j=0;j<counts.length;j++){
+        p-=probabilities[j];
+        if(p<0||j===counts.length-1){counts[j]++;break;}
+      }
+    }
+    return counts;
+  }
+  function read(result,settings){
+    const same=(a,b)=>a===b||typeof a==='number'&&typeof b==='number'&&
+      Number.isFinite(a)&&Math.abs(a-b)<=1e-12*Math.abs(b);
+    if(!settings||!result?.settings||!Object.entries(settings).every(([k,v])=>same(result.settings[k],v)))
+      throw new Error(t('These settings differ. Restore the downloaded settings before importing counts.',
+        'Ayarlar farklı. Sayımları yüklemeden önce indirdiğin deneydeki ayarlara dön.'));
+    const bits=settings.kind==='packet'?4:3;
+    const counts=Array(1<<bits).fill(0);
+    if(!result.counts||Array.isArray(result.counts)||typeof result.backend!=='string'||
+        !result.backend.trim()||result.backend.length>128)throw new Error();
+    for(const [key,n] of Object.entries(result.counts)){
+      if(key.length!==bits||!/^[01]+$/.test(key)||!Number.isSafeInteger(n)||n<0||n>settings.shots)throw new Error();
+      counts[parseInt(key,2)]=n;
+    }
+    if(counts.reduce((x,y)=>x+y,0)!==settings.shots)throw new Error();
+    return counts;
+  }
+  function controls(container,current,loaded) {
+    const save=document.createElement('button'), load=document.createElement('button');
+    const file=document.createElement('input'), guide=document.createElement('a'), status=document.createElement('p');
+    save.type=load.type='button';
+    save.textContent=t('Download experiment.json','experiment.json indir');
+    load.textContent=t('Import counts.json','counts.json yükle');
+    guide.textContent=t('Run with Qiskit or IBM Quantum','Qiskit veya IBM Quantum ile çalıştır')+' →';
+    guide.href='#quantum-bridge';
+    file.type='file';file.hidden=true;file.accept='.json,application/json';
+    status.className='qb-status';status.setAttribute('role','status');
+    container.classList.add('qb-controls');
+    container.append(save,load,file,guide,status);
+    save.onclick=()=>{
+      const settings=current();
+      if(!settings)return;
+      const link=document.createElement('a');
+      link.href=URL.createObjectURL(new Blob([JSON.stringify(settings,null,2)+'\n'],{type:'application/json'}));
+      link.download='experiment.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+      status.textContent=t('Run the downloaded settings with quantum_bridge.py, then import counts.json here.',
+        'İndirdiğin ayarları quantum_bridge.py ile çalıştır, sonra counts.json dosyasını buraya yükle.');
+    };
+    load.onclick=()=>{file.value='';file.click();};
+    file.onchange=async()=>{
+      if(!file.files.length)return;
+      const invalid=t('Invalid result. Use counts.json generated by quantum_bridge.py.',
+        'Geçersiz sonuç. quantum_bridge.py ile üretilen counts.json dosyasını kullan.');
+      try{
+        const data=file.files[0];
+        if(data.size>65536)throw new Error();
+        const result=JSON.parse(await data.text());
+        const counts=read(result,current());
+        loaded(counts,result.backend);
+        status.textContent=t('Imported counts from ','Yüklenen sayımlar · ')+result.backend+
+          (typeof result.job_id==='string'?' · Job '+result.job_id.slice(0,100):'');
+      }catch(e){status.textContent=e instanceof SyntaxError?invalid:e.message||invalid;}
+    };
+  }
+  window.QBridge={sample,controls};
+})();
+
+// SPDX-License-Identifier: AGPL-3.0-only
+;(() => {
+  'use strict';
+  const $=name=>document.getElementById('qp-'+name);
+  const tr=document.documentElement.lang==='tr', t=(en,turkish)=>tr?turkish:en;
+  const fmt=(v,n=6)=>v.toLocaleString(tr?'tr-TR':'en-US',{useGrouping:false,maximumSignificantDigits:n,
+    notation:Math.abs(v)>=1e8||(v!==0&&Math.abs(v)<.001)?'scientific':'standard'}).replace('E','e');
+  const pi=Math.PI, hc=6.62607015e-34*299792458/1.602176634e-19;
+  const mode=i=>i<8?i:i-16;
+  const indices=Array.from({length:16},(_,i)=>i);
+  const bits=i=>i.toString(2).padStart(4,'0');
+  // Simulate the gates of F-dagger in little-endian qubit order.
+  function spectrum(k0){
+    const env=indices.map(j=>Math.exp(-((j-7.5)**2)/16));
+    const norm=Math.hypot(...env);
+    const pos=env.map((a,j)=>[a*Math.cos(2*pi*k0*j/16)/norm,a*Math.sin(2*pi*k0*j/16)/norm]);
+    const v=pos.map((_,j)=>pos[parseInt(bits(j).split('').reverse().join(''),2)].slice());
+    for(let q=0;q<4;q++){
+      const mask=1<<q;
+      for(let lower=0;lower<q;lower++){
+        const angle=-pi/2**(q-lower), c=Math.cos(angle),s=Math.sin(angle);
+        for(const i of indices)if((i&mask)&&(i&(1<<lower))){
+          const [a,b]=v[i];
+          v[i]=[c*a-s*b,s*a+c*b];
+        }
+      }
+      for(const i of indices)if(!(i&mask)){
+        const [a,b]=v[i],[c,d]=v[i+mask];
+        v[i]=[(a+c)*Math.SQRT1_2,(b+d)*Math.SQRT1_2];
+        v[i+mask]=[(a-c)*Math.SQRT1_2,(b-d)*Math.SQRT1_2];
+      }
+    }
+    const prob=v.map(([a,b])=>a*a+b*b);
+    const direct=indices.map(k=>{
+      let re=0,im=0;
+      pos.forEach(([a,b],j)=>{
+        const u=2*pi*j*k/16;
+        re+=a*Math.cos(u)+b*Math.sin(u);
+        im+=b*Math.cos(u)-a*Math.sin(u);
+      });
+      return (re*re+im*im)/16;
+    });
+    if(prob.some((p,i)=>Math.abs(p-direct[i])>1e-12))throw new Error('Inverse QFT reference mismatch');
+    return {prob,direct};
+  }
+  function diagram(){
+    let svg='';
+    for(let i=0;i<4;i++){
+      const y=19+i*35;
+      svg+='<text x="0" y="'+(y+4)+'">q'+i+'</text><text x="23" y="'+(y+4)+'">|0⟩</text>'+
+       '<path d="M47 '+y+'H321" stroke="#71839a"/><rect x="260" y="'+(y-12)+'" width="36" height="24" rx="4" fill="#273446" stroke="#b3bfce"/>'+
+       '<text x="278" y="'+(y+4)+'" text-anchor="middle">Z</text>';
+    }
+    for(const [x,a,b,color] of [[60,'ψ(x)','16 × 1','#93e5d4'],[157,'QFT†','4 q','#ffbf7e']]){
+      svg+='<rect x="'+x+'" y="5" width="80" height="134" rx="8" fill="#101c29" stroke="'+color+'"/>'+
+        '<text x="'+(x+40)+'" y="69" fill="'+color+'" text-anchor="middle" font-size="17">'+a+'</text>'+
+        '<text x="'+(x+40)+'" y="90" text-anchor="middle">'+b+'</text>';
+    }
+    $('circuit').innerHTML=svg;
+  }
+  let state=null, settings=null, imported=null, selected=14, last=null;
+  function showMode(){
+    const {counts,values,prob}=last, i=selected;
+    for(const b of $('counts').children)b.setAttribute('aria-pressed',String(+b.dataset.i===i));
+    $('mode').textContent=bits(i)+' → k = '+mode(i)+' · '+counts[i]+' / '+settings.shots+
+      ' · P = '+fmt(prob[i],4)+' · '+fmt(values[i],8)+' eV';
+  }
+  function bars(){
+    const {counts,prob}=last;
+    const max=Math.max(...counts,...prob.map(p=>p*settings.shots),1);
+    for(let k=-8;k<8;k++){
+      const i=(k+16)%16, b=$('counts').children[k+8];
+      b.firstElementChild.style.height=100*counts[i]/max+'%';
+      b.lastElementChild.style.bottom=100*prob[i]*settings.shots/max+'%';
+      b.title=bits(i)+' · k = '+k+' · '+counts[i]+' / '+settings.shots;
+      b.setAttribute('aria-label',b.title);
+    }
+    showMode();
+  }
+  function warn(msg) {
+    $('visible').hidden=!!msg;
+    $('warning').hidden=!msg;
+    $('warning').textContent=msg;
+    if(msg)settings=null;
+  }
+  function render(){
+    $('wait').hidden=!!state;
+    $('active').hidden=!state;
+    if(!state){settings=null;return;}
+    const {kg,x,m,pr,pt,alpha,radius,rs,proper}=state;
+    const box=+$('box').value,k0=+$('k').value,shots=+$('shots').value,seed=+$('seed').value;
+    $('context').textContent=document.getElementById('pt-particle').selectedOptions[0].textContent+
+      '   ·   R/Rₛ = '+fmt(x,10)+'   ·   α = '+fmt(alpha)+'   ·   pᵣ = '+fmt(pr)+' eV/c   ·   p⊥ = '+fmt(pt)+' eV/c';
+    if(!$('seed').validity.valid||!$('box').validity.valid)
+      return warn(t('Use a positive length from 10⁻²⁰ to 10²⁰ pm and an integer seed from 0 to 2147483647.',
+        '10⁻²⁰ ile 10²⁰ pm aralığında pozitif bir uzunluk ve 0 ile 2147483647 arasında tam sayı tohum gir.'));
+    const B=box*1e-12, eps=B*rs/(2*radius*radius*alpha);
+    if(B>=proper||eps>1e-4){
+      const size=.5*Math.min(proper,1e-4*2*radius*radius*alpha/rs)*1e12;
+      return warn(t('This box is too large to treat α as constant here. Try a larger black hole, move out or reduce the box length to ',
+        'Bu konumda α’yı sabit almak için kutu fazla büyük. Daha büyük bir kara delik seç, ufuktan uzaklaş veya kutu boyunu şu değere indir · ')+fmt(size,3)+' pm.');
+    }
+    warn('');
+    settings={kind:'packet',mass_kg:kg,x,rest_eV:m,pr,pt,box_pm:box,k0,shots,seed};
+    const values=indices.map(i=>alpha*Math.hypot(m,pr+hc*mode(i)/B,pt));
+    const {prob,direct}=spectrum(k0);
+    const counts=imported?imported.counts:window.QBridge.sample(prob,shots,seed);
+    const exact=direct.reduce((s,p,i)=>s+p*values[i],0);
+    const mean=counts.reduce((s,n,i)=>s+n*values[i]/shots,0);
+    const se=Math.sqrt(counts.reduce((s,n,i)=>s+n*(values[i]-mean)**2,0)/(shots*(shots-1)));
+    $('exact').textContent=fmt(exact,9)+' eV';
+    $('mean').textContent=fmt(mean,9)+' eV';
+    $('se').textContent='± '+fmt(se,4)+' eV';
+    $('source').textContent=(imported?t('Imported counts · ','Yüklenen sayımlar · ')+imported.backend:
+      t('Ideal circuit simulation in this browser','Bu tarayıcıda ideal devre benzetimi'))+
+      '   ·   ΔE = '+fmt(mean-exact,4)+' eV   ·   ε = '+fmt(eps,3);
+    last={counts,prob,values};
+    bars();
+  }
+  function restart(){
+    imported=null;
+    $('bridge').querySelector('.qb-status').textContent='';
+    render();
+  }
+  diagram();
+  for(let k=-8;k<8;k++){
+    const i=(k+16)%16, b=document.createElement('button');
+    b.type='button';b.dataset.i=i;
+    b.innerHTML='<i></i><span>'+k+'</span><em></em>';
+    b.onclick=()=>{selected=i;showMode();};
+    $('counts').append(b);
+  }
+  for(const key of ['k','shots','seed','box'])$(key).oninput=()=>{
+    if(key==='k')selected=(16+Number($('k').value))%16;
+    restart();
+  };
+  $('next').onclick=()=>{$('seed').value=(+$('seed').value+1)%2147483648;restart();};
+  $('reset').onclick=()=>{
+    $('seed').value=400;$('k').value=-2;$('shots').value=8192;$('box').value=50;selected=14;
+    document.getElementById('pt-reset').click();
+  };
+  window.QBridge.controls($('bridge'),()=>settings,(counts,backend)=>{imported={counts,backend};render();});
+  window.addEventListener('particlestate',event=>{state=event.detail;restart();});
+})();
+
+// SPDX-License-Identifier: AGPL-3.0-only
 ;(() => {
   'use strict';
   const root=document.getElementById('particle-lab');
@@ -1466,6 +1692,12 @@ const study={"targets":[[0,1,0,0.09817477042468095,0.0992293822163524],[0,1,1,0.
     $('invalid').hidden=!msg;
     $('caution').hidden=true;
   }
+  function markPreset(active) {
+    for(const name of ['rest','drop','orbit'])$(name).setAttribute('aria-pressed',String(name===active));
+  }
+  function circular(d) {
+    return !d.pr && d.pt && (d.m?Math.abs((2*d.x-3)*(d.pt/d.m)**2-1)<1e-9:Math.abs(d.x-1.5)<1e-9);
+  }
   function controls(mode,m) {
     $('kg-wrap').hidden=$('mass').value!=='custom';
     $('m0-wrap').hidden=$('particle').value!=='custom';
@@ -1486,7 +1718,7 @@ const study={"targets":[[0,1,0,0.09817477042468095,0.0992293822163524],[0,1,1,0.
     }
     if(params.mode==='canonical'){
       if(!d.pr && d.pt){
-        const orbit=d.m?Math.abs((2*d.x-3)*(d.pt/d.m)**2-1)<1e-9:Math.abs(d.x-1.5)<1e-9;
+        const orbit=circular(d);
         if(orbit) return t('Circular orbit at the marked radius. ','İşaretli yarıçapta dairesel yörünge. ')+
           (d.x>3?t('Stable minimum of H∞ at fixed L.','Sabit L için H∞ kararlı bir minimumda.'):
             d.x===3?t('Marginally stable orbit.','Kararlılık sınırındaki yörünge.'):
@@ -1532,6 +1764,12 @@ const study={"targets":[[0,1,0,0.09817477042468095,0.0992293822163524],[0,1,1,0.
       const d=state(params,gap);
       previous=d;
       current=params;
+      markPreset(mode==='fall'?'drop':mode==='local'&&!p&&!b?'rest':
+        mode==='canonical'&&circular(d)?'orbit':'');
+      for(const b of root.querySelectorAll('[data-pt-x]'))
+        b.setAttribute('aria-pressed',String(Math.abs(d.x-Number(b.dataset.ptX))<1e-9));
+      $('shift').innerHTML='H<sub>∞</sub> = α E<sub>loc</sub> &nbsp; · &nbsp; α = '+number(d.alpha, d.alpha>.9999?11:6);
+      $('distance-now').textContent='R = '+(d.radius>1e3?quantity(d.radius/1e3,'km'):quantity(d.radius,'m'));
       $('loc').textContent=quantity(d.local,'eV',8);
       $('H').textContent=quantity(d.H,'eV',8);
       $('x').textContent=number(d.x,gap<1e-4?12:7);
@@ -1560,9 +1798,13 @@ const study={"targets":[[0,1,0,0.09817477042468095,0.0992293822163524],[0,1,1,0.
           'Deneme parçacığı yaklaşımını kontrol et. Bu enerji geometriyi etkileyebilir.');
       }
       draw();
+      window.dispatchEvent(new CustomEvent('particlestate',{detail:{...d}}));
     } catch (e) {
       if (!(e instanceof RangeError)) throw e;
       current=null;
+      markPreset('');
+      $('rule').textContent='';
+      window.dispatchEvent(new CustomEvent('particlestate',{detail:null}));
       message(e.message);
     }
   }
@@ -1661,6 +1903,10 @@ const study={"targets":[[0,1,0,0.09817477042468095,0.0992293822163524],[0,1,1,0.
     gap=10**Math.max(-8,Math.min(10,v));
     update();
   });
+  for(const button of root.querySelectorAll('[data-pt-x]'))button.onclick=()=>{
+    gap=Number(button.dataset.ptX)-1;
+    update();
+  };
   $('slider').oninput=()=>{gap=10**+$('slider').value;update();};
   $('r').oninput=()=>update(true);
   for(const key of ['unit','mass'])$(key).onchange=()=>update();
@@ -1718,8 +1964,17 @@ const study={"targets":[[0,1,0,0.09817477042468095,0.0992293822163524],[0,1,1,0.
     link.click();
     setTimeout(()=>URL.revokeObjectURL(link.href),1000);
   };
-  update();
-  new ResizeObserver(()=>draw()).observe(root);
+  const panel=root.querySelector('.pt-panel');
+  panel.hidden=false;
+  try {
+    update();
+    $('fallback').hidden=true;
+  } catch(error) {
+    panel.hidden=true;
+    console.error('Particle calculator',error);
+  }
+  if ('ResizeObserver' in window) new ResizeObserver(()=>draw()).observe(root);
+  else window.addEventListener('resize',draw);
 })();
 
 // SPDX-License-Identifier: AGPL-3.0-only
@@ -1815,6 +2070,7 @@ const study={"targets":[[0,1,0,0.09817477042468095,0.0992293822163524],[0,1,1,0.
   function update(){
     const m=+$('mass').value, z=+$('z').value, f=10**(+$('f').value), all=$('fit').value==='all';
     const valid=$('mass').validity.valid&&m>0, live=valid&&m>=1e12&&m<=1e14;
+    window.dispatchEvent(new CustomEvent('skymass',{detail:{kg:valid?m:null}}));
     const kt=hbar*c**3/(8*pi*G*m);
     txt('temp',valid?format(kt/k)+' K':'—');
     txt('kt',valid?format(kt)+' MeV':'—');
@@ -1886,5 +2142,140 @@ const study={"targets":[[0,1,0,0.09817477042468095,0.0992293822163524],[0,1,1,0.
   };
   window.addEventListener('particlemass',ev=>{if(ev.detail?.kg>0)setMass(ev.detail.kg);});
   window.addEventListener('resize',plot);
-  update();
+  const box=document.querySelector('#sky-lab .sk-box');
+  box.hidden=false;
+  try {
+    update();
+    $('fallback').hidden=true;
+  } catch(error) {
+    box.hidden=true;
+    console.error('Sky comparison',error);
+  }
+})();
+
+// SPDX-License-Identifier: AGPL-3.0-only
+;(() => {
+  'use strict';
+  const $ = id => document.getElementById('qsky-'+id);
+  const tr = document.documentElement.lang === 'tr', t = (en, turkish) => tr ? turkish : en;
+  const fmt = (x, precision=4) => x.toLocaleString(tr?'tr-TR':'en-US', {
+    maximumSignificantDigits:precision, useGrouping:false,
+    notation: x && (x < .001 || x >= 1e5) ? 'scientific' : 'standard'
+  }).replace('E','e');
+  const bridge = window.QBridge, pi = Math.PI;
+  const hbar = 6.62607015e-34/(2*pi*1.602176634e-19*1e6); // MeV s
+  const grid = study.photons.map(([w,W]) => [Math.log(w),Math.log(W)]);
+  function transmission(w) {
+    const x = Math.log(w), i = grid.findIndex(p => p[0] >= x);
+    const [a,u] = grid[i-1], [b,v] = grid[i];
+    return Math.exp(u+(v-u)*(x-a)/(b-a));
+  }
+  let mass = Number(document.getElementById('sk-mass')?.value || 2e12);
+  let measured = 0, imported = null;
+  function settings() {
+    if (!$('seed').value || !$('seed').validity.valid) return null;
+    return {kind:'hawking', w:+$('w').value, shots:+$('shots').value, seed:+$('seed').value};
+  }
+  function spectrum() {
+    const w=+$('w').value, W=transmission(w);
+    const energy=w*hbar*299792458**3/(6.67430e-11*mass);
+    $('energy').textContent = mass>0 && Number.isFinite(energy) ? fmt(energy)+' MeV' : '—';
+    $('weight').textContent = fmt(W);
+    $('rate').textContent = settings() ? fmt(W*measured/(pi*hbar)) : '—';
+  }
+  function circuit(angles) {
+    const y = j => 17+34*j;
+    let wires='', gates='';
+    for (let j=0; j<6; j++) {
+      const row=y(j), name=(j<3?'A':'B')+(j%3);
+      wires += `<text x="2" y="${row+4}">${name}</text><text x="24" y="${row+4}">|0⟩</text>
+        <path d="M47 ${row}H302" stroke="#7990a4"/>`;
+    }
+    angles.forEach((angle,j) => {
+      const row=y(j), x=162+34*j;
+      gates += `<g transform="translate(0 ${row})">
+        <rect x="51" y="-13" width="93" height="26" rx="5" fill="#16353e" stroke="#7bdbeb"/>
+        <text x="97" y="4" text-anchor="middle">Rᵧ ${fmt(angle,3)}</text>
+        <g transform="translate(${x} 0)" stroke="var(--gold)" stroke-width="1.6">
+          <path d="M0 0V102"/><circle r="4" fill="var(--gold)"/>
+          <circle cy="102" r="9" fill="#101722"/><path d="M0 93v18M-9 102h18"/>
+        </g>
+        <rect x="256" y="-12" width="35" height="24" rx="4" fill="#213143" stroke="#acbaca"/>
+        <text x="273" y="4" text-anchor="middle">Z</text></g>`;
+    });
+    $('circuit').innerHTML = wires+gates;
+    $('angles').textContent = angles.map((x,j)=>'θ'+j+' = '+fmt(x,5)).join(', ');
+  }
+  function histogram(probs,counts,shots) {
+    const table=$('counts').tBodies[0];
+    table.replaceChildren();
+    probs.forEach((p,n) => {
+      const row=table.insertRow(), label=document.createElement('th');
+      label.scope='row';
+      label.textContent=n.toString(2).padStart(3,'0');
+      row.append(label);
+      row.insertCell().textContent=n;
+      const bars=row.insertCell();
+      for (const value of [p*shots,counts[n]]) {
+        const bar=document.createElement('i');
+        bar.style.width=(100*Math.log1p(value)/Math.log1p(shots))+'%';
+        bars.append(bar);
+      }
+      row.insertCell().textContent=fmt(p*shots,3);
+      row.insertCell().textContent=counts[n];
+    });
+    const tail=shots*(1-probs[0]);
+    $('rare').textContent=t('Expected shots with n > 0','n > 0 için beklenen ölçüm sayısı')+
+      ' ≈ '+fmt(tail)+t('. Observed ','. Gözlenen ')+(shots-counts[0])+'.';
+  }
+  function render() {
+    const {w,shots,seed}=settings(), q=Math.exp(-8*pi*w);
+    const angles=[1,2,4].map(weight=>2*Math.atan(q**(weight/2)));
+    // Marginalize B. Each independent pair carries bit 2^j in both registers.
+    const probabilities=Array.from({length:8},(_,n)=>angles.reduce((p,angle,j)=>
+      p*((n>>j)&1 ? Math.sin(angle/2)**2 : Math.cos(angle/2)**2),1));
+    const counts=imported ? imported.counts : bridge.sample(probabilities,shots,seed);
+    const mean=xs=>xs.reduce((sum,x,n)=>sum+n*x,0);
+    measured=mean(counts)/shots;
+    $('value').textContent=w.toFixed(2).replace('.',tr?',':'.');
+    $('source').textContent=imported ? t('Imported counts · ','Yüklenen sayımlar · ')+imported.backend
+      : t('Ideal circuit simulation in this browser','Bu tarayıcıda ideal devre simülasyonu');
+    $('bose').textContent=fmt(q/(1-q));
+    $('target').textContent=fmt(mean(probabilities));
+    $('mean').textContent=fmt(measured);
+    circuit(angles);
+    histogram(probabilities,counts,shots);
+    spectrum();
+  }
+  function restart() {
+    imported=null;
+    const hint=$('bridge').querySelector('.qb-status');
+    if(hint) hint.textContent='';
+    if (!settings()) {
+      $('source').textContent=t('Choose an integer seed from 0 to 4294967295.','0 ile 4294967295 arasında bir tam sayı gir.');
+      $('seed').setAttribute('aria-invalid','true');
+      for (const id of ['mean','rate','rare']) $(id).textContent='—';
+      $('counts').tBodies[0].replaceChildren();
+      return;
+    }
+    $('seed').removeAttribute('aria-invalid');
+    render();
+  }
+  for(const name of ['w','shots','seed']) $(name).addEventListener('input',restart);
+  $('next').onclick=()=>{
+    $('seed').value=settings() ? (+$('seed').value+1)%4294967296 : 400;
+    restart();
+  };
+  $('reset').onclick=()=>{
+    $('seed').value=400;
+    $('shots').value=8192;
+    $('w').value=.12;
+    restart();
+  };
+  window.addEventListener('skymass',ev=>{mass=ev.detail.kg; spectrum();});
+  bridge.controls($('bridge'),settings,(counts,backend)=>{
+    imported={counts,backend};
+    render();
+  });
+  render();
 })();

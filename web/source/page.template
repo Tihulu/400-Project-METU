@@ -24,7 +24,7 @@
 <p>«How does a test particle’s lowest kinetic energy change with radius? In 2022 I compared a four-qubit estimate with a matrix calculation. <a href="#check">Why did the curves disagree? ↓</a>|Bir deneme parçacığının en düşük kinetik enerjisi yarıçapla nasıl değişir? 2022’de dört kübitle bulduğum enerjiyi matrisin en küçük özdeğeriyle karşılaştırdım. <a href="#check">Eğriler neden ayrıldı? ↓</a>»</p>
 <div class="heroactions"><a class="btn primary" href="#paper">ICON(book)«What I measured|Neyi ölçtüm?»</a><button type="button" class="btn" id="present">ICON(play)«Presentation|Sunum»</button><a class="btn" href="#hawking-lab">«Hawking lab|Hawking deneyleri»</a></div>
 <p class="author">Çağıl Benibol <span>·</span> «Middle East Technical University|Orta Doğu Teknik Üniversitesi»</p>
-<div class="hero-labs"><a class="ms-jump" href="#measurements">«Run the VQE simulation|VQE benzetimini çalıştır» ↓</a><a class="ms-jump" href="#particle-lab">«Particle calculator|Parçacık hesabı» ↓</a><a class="ms-jump" href="#sky-lab">«Compare with EGRET|EGRET ile karşılaştır» ↓</a></div>
+<div class="hero-labs"><a class="ms-jump" href="#measurements">«Run the VQE simulation|VQE benzetimini çalıştır» ↓</a><a class="ms-jump" href="#particle-lab">«Particle calculator|Parçacık hesabı» ↓</a><a class="ms-jump" href="#sky-lab">«Compare with EGRET|EGRET ile karşılaştır» ↓</a><a class="ms-jump" href="#quantum-bridge">«Run on a QPU|Kuantum işlemcisinde çalıştır» ↓</a></div>
 </div></div>
 <section id="model" class="wrap">
 <div class="lab">
@@ -72,6 +72,7 @@ HAWKING_LAB
 MEASUREMENT_PANEL
 PARTICLE_PANEL
 SKY_PANEL
+QUANTUM_GUIDE
 <section class="band" id="guide"><div class="wrap">
 <div class="eyebrow">«Interactive guide|Etkileşimli rehber»</div>
 <h2>«From a basis to a measurement|Baz seçiminden ölçüme»</h2>

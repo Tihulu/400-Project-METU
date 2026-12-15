@@ -1,6 +1,6 @@
 # Variational Quantum Estimation of the Ground-State Energy of a Test Particle in a Schwarzschild-Inspired Geometry
 
-## Kayıtlı sonuçlarıyla on yedi deney
+## Kayıtlı sonuçlarıyla on sekiz deney
 
 **[English](README.md)** · [2022 posteri](../Project%20poster%20400.pdf) · [Sunum](../Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf) · [Kuramsal açıklama](../docs/model.tr.md)
 
@@ -84,11 +84,21 @@ $$
 
 [Grafikleri aç](https://tihulu.github.io/400-Project-METU/tr.html#measurements). $M\omega=0{,}12$ için ayar başına ölçüm sayısını 256’dan 4.096’ya çıkar. Ardından %1 okuma hatasını aç. Dağılım ne kadar daralıyor, ortanca hangi değere yaklaşıyor? [Açıklamayı ve ham sayımları incele](../further/README.tr.md#measurements).
 
+## Kendi sayımlarımı hesaplayıcıda nasıl kullanırım?
+
+**[Qiskit defterinde](quantum-bridge.tr.ipynb)** iki devre kuruyorum. [Dört kübitli Gauss dalga paketinde](https://tihulu.github.io/400-Project-METU/tr.html#packet-lab) fazı değiştirip ters kuantum Fourier dönüşümünden sonra momentum modunun işaretine bak. [Altı kübitli foton devresinde](https://tihulu.github.io/400-Project-METU/tr.html#qsky-panel) en düşük basamaklı üç bit doluluğu veriyor. VQE eğitimini atlayıp açıları doğrudan $q=e^{-8\pi w}$ ile belirliyorum. Parçacığın enerjisini ve gökyüzü modelinin integralini klasik olarak hesaplıyorum.
+
+1. [Deneyi seç](https://tihulu.github.io/400-Project-METU/tr.html#quantum-bridge) ve `experiment.json` dosyasını deponun ana klasörüne indir.
+2. [Betiği](../further/quantum_bridge.py) `python further/quantum_bridge.py experiment.json --out counts.json` komutuyla çalıştır. Qiskit’in `StatevectorSampler` benzetimi bilgisayarında çalışır.
+3. Ayarları değiştirmeden aynı panelde `counts.json` dosyasını içe aktar. Karşılaştırmayı tekrarlamak için iki dosyayı da sakla.
+
+Gerçek işlemci kullanmak istersen [IBM ortamını](#ibm) kur, hesabını bilgisayarına kaydet, kotanı ve ücretleri kontrol et. Komuta `--ibm BACKEND` ekleyip `BACKEND` yerine işlemcinin adını yaz. Siteye erişim bilgilerini girme.
+
 ## Deneyleri incele veya yeniden çalıştır
 
 [Etkileşimli rehber](https://tihulu.github.io/400-Project-METU/tr.html#guide) · [Kısa Python örneği](../web/vqe_example.py) · [Arşiv taramalarını karşılaştır](https://tihulu.github.io/400-Project-METU/tr.html#runs)
 
-On yedi defterin de çıktıları kayıtlı. **Deneyler için `further/` klasörüyle birlikte deponun tamamını indir.** Yarıçap incelemesinde özgün defterdeki görselleri okuyup [beş hesaplama betiğini](../further/README.tr.md) içe aktarıyorum. Seçtiğim örnekleri defterde yeniden hesaplıyorum. Taramaların tamamını CSV dosyalarından okuyorum. 120 optimizasyonu, 13 farklı kübit sayısıyla yaptığım hesabı, 90 saçılma hesabını ve iki yeni ölçüm taramasını [bu komutlarla](../further/README.tr.md#beş-hesabı-yeniden-çalıştırma) tekrarlayabilirsin.
+On sekiz defterin de çıktıları kayıtlı. **Deneyler için `further/` klasörüyle birlikte deponun tamamını indir.** Yarıçap incelemesinde özgün defterdeki görselleri okuyup [beş hesaplama betiğini](../further/README.tr.md) içe aktarıyorum. Seçtiğim örnekleri defterde yeniden hesaplıyorum. Taramaların tamamını CSV dosyalarından okuyorum. 120 optimizasyonu, 13 farklı kübit sayısıyla yaptığım hesabı, 90 saçılma hesabını ve iki yeni ölçüm taramasını [bu komutlarla](../further/README.tr.md#beş-hesabı-yeniden-çalıştırma) tekrarlayabilirsin.
 
 **[Bazlardan işlemciye](bases-to-device.tr.ipynb)** defterinde her kod hücresinden önce uyguladığı denklem var. 1–3. bölümlerde osilatör ve ayrık Fourier ızgarası, 4–6. bölümlerde Pauli ayrışımı ve kesin çözüm, 7–9. bölümlerde devre optimizasyonu ve ölçüm, 10. bölümde yarıçap taraması inceleniyor. 3. bölüme geçmeden önce [tarayıcıda bağıl fazı değiştir](https://tihulu.github.io/400-Project-METU/tr.html#step-2).
 
@@ -96,6 +106,8 @@ Altı kübitli okuma deneyi için Qiskit Aer 0.17.2’yi [kurulum listesine](req
 
 ```bash
 python -m pip install -r notebooks/requirements.txt
+python -m jupyterlab notebooks/quantum-bridge.tr.ipynb
+# veya
 python -m jupyterlab notebooks/particle.tr.ipynb
 # veya
 python -m jupyterlab notebooks/sky.tr.ipynb
@@ -134,7 +146,7 @@ python -m pip install -r notebooks/requirements-ibm.txt
 python -m jupyterlab notebooks/bases-to-device.tr.ipynb
 ```
 
-İlk çalıştırmada `SEND_TO_QPU = False` kalsın. 9. bölümde, derlenmiş devredeki ölçüm bitlerinin sırası asimetrik bir durumla sınanıyor. Gerçek bir iş göndermek istersen [IBM erişimini](https://quantum.cloud.ibm.com/docs/en/guides/initialize-account) defter dışında yapılandır. Kotanı ve ücretleri kontrol ettikten sonra gönderimi etkinleştirip ilgili hücreyi **bir kez** çalıştır. Aynı oturumda ayrı sonuç hücresini çalıştır. Kaydetmeden önce seçeneği yeniden `False` yap. İşlemci adını, iş kimliğini, fiziksel kübit yerleşimini, toplam ölçüm sayısını ve sonuçların dağılımını sakla. Erişim bilgilerini deftere yazma.
+[Bazlardan işlemciye defterini](bases-to-device.tr.ipynb) ilk kez çalıştırırken `SEND_TO_QPU = False` kalsın. 9. bölümde, derlenmiş devredeki ölçüm bitlerinin sırası asimetrik bir durumla sınanıyor. Gerçek bir iş göndermek istersen [IBM erişimini](https://quantum.cloud.ibm.com/docs/en/guides/initialize-account) defter dışında yapılandır. Kotanı ve ücretleri kontrol ettikten sonra gönderimi etkinleştirip ilgili hücreyi **bir kez** çalıştır. Aynı oturumda ayrı sonuç hücresini çalıştır. Kaydetmeden önce seçeneği yeniden `False` yap. İşlemci adını, iş kimliğini, fiziksel kübit yerleşimini, toplam ölçüm sayısını ve sonuçların dağılımını sakla. Erişim bilgilerini deftere yazma.
 
 ## Kübit sayısı artınca ne değişiyor?
 

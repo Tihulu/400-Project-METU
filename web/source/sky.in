@@ -2,7 +2,8 @@
 <div class="eyebrow">«Hawking photons · EGRET · 30 MeV to 10 GeV|Hawking fotonları · EGRET · 30 MeV – 10 GeV»</div>
 <h2>«Would the photons show up in the sky?|Bu fotonları gökyüzünde görebilir miyiz?»</h2>
 <p class="intro">«Try the mass of a collapsed star first. Then try a much smaller primordial black hole. For the second experiment I let a whole population emit photons and count how many arrive in each energy band. EGRET measured gamma rays from many sources. The points below estimate what remains after fitting the Milky Way.|Önce yıldız kütleli bir kara deliği, sonra çok daha küçük bir ilksel kara deliği dene. İkinci deneyde aynı kütledeki birçok kara deliğin yaydığı fotonlardan her enerji aralığında bize kaç tane ulaştığını hesaplıyorum. EGRET pek çok kaynaktan gama ışınları ölçtü. Grafikteki gözlem değerleri, Samanyolu’nun katkısı modellendikten sonra geriye kalan ışınımın tahmini.»</p>
-<div class="sk-box">
+<div id="sk-fallback"><p>«If the interactive spectrum does not load, see the|Etkileşimli spektrum açılmazsa şuradan devam et» <a href="ROOT_URLnotebooks/sky.SUFFIXipynb">«executed comparison|çalıştırılmış karşılaştırma»</a>.</p></div>
+<div class="sk-box" hidden>
 <div class="sk-top">
 <div class="sk-group"><button id="sk-star">10 M☉</button><button id="sk-hot">10¹² kg</button><button id="sk-default">2 × 10¹² kg</button></div>
 <label>«Black hole mass (kg)|Kara delik kütlesi (kg)» <input id="sk-mass" value="2e12" type="number" step="any" min="1" max="1e50"></label>
@@ -50,7 +51,9 @@
 <p id="sk-bias"></p></div>
 <p>«All three entries are band intensities over the same emitted frequencies, 0.02 ≤ w ≤ 0.60. I reuse only the bosonic occupation. I replace the scalar transmission by the photon calculation throughout. For Aer I average 24 fits at 4,096 shots per setting without added readout errors. Tiny occupation errors at high w can dominate the integral. The main plot uses the analytic Bose factor.|Üç değer de aynı yayılan frekans aralığındaki bant şiddetini veriyor, 0,02 ≤ w ≤ 0,60. Önceki deneyden yalnızca bozon doluluğunu aldım. Her üçünde de geçiş olasılığını fotonlar için hesapladım. Aer’de her devre ayarı için 4.096 ölçümle 24 denemenin ortalamasını aldım. Ek okuma hatası yok. Yüksek w’deki küçük doluluk hataları integrali belirleyebiliyor. Ana grafikte analitik Bose çarpanını kullandım.»</p>
 </details>
-</div></div>
+</div>
+QSKY_PANEL
+</div>
 <details class="sk-method">
 <summary>«From one black hole to the intensity in an observed band|Tek kara delikten gözlenen bant şiddetine»</summary>
 <h3>«Which photons escape?|Hangi fotonlar kaçıyor?»</h3>

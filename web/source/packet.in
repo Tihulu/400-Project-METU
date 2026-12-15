@@ -1,0 +1,49 @@
+<section id="packet-lab" class="qp" aria-labelledby="qp-title">
+<div class="pt-step">«02 · Four qubits · Momentum measurement|02 · Dört kübit · Momentum ölçümü»</div>
+<h3 id="qp-title">«What would the qubits measure?|Kübitlerle neyi ölçüyoruz?»</h3>
+<p>«The two numbers above describe a particle at one point in phase space. I now prepare a wave packet in a small box at the same radius. Each measurement returns four bits. Those bits identify a momentum mode. The energy comes from weighting the modes with the Hamiltonian.|Üstteki iki enerji, konumu ve momentumu belirli bir parçacığa ait. Şimdi aynı yarıçapta küçük bir kutuda dalga paketi hazırlıyorum. Her ölçüm dört bit veriyor. Bu bitler bir momentum modunu seçiyor. Modların enerjilerini Hamiltonyenden hesaplayıp sayımlarla ağırlıklandırıyorum.»</p>
+<p id="qp-wait">«Choose a valid particle above to load this simulation.|Benzetimi açmak için yukarıda geçerli bir parçacık durumu seç.»</p>
+<div id="qp-active" hidden>
+<div id="qp-context"></div>
+<div class="qp-inputs">
+<label>«Central mode|Merkez modu» k₀<select id="qp-k"><option>-4</option><option>-3</option><option selected>-2</option><option>-1</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+<label>«Box length|Kutu boyu» · pm<input id="qp-box" value="50" type="number" step="any" min="1e-20" max="1e20" required></label>
+<label>«Shots|Ölçüm sayısı»<select id="qp-shots"><option>256</option><option>1024</option><option>4096</option><option selected>8192</option><option>16384</option></select></label>
+<label>«Seed|Tohum»<input id="qp-seed" type="number" value="400" min="0" max="2147483647" step="1" required></label>
+<button id="qp-next">«Sample again|Yeniden ölç»</button>
+<button id="qp-reset">«Notebook example|Defterdeki örnek»</button>
+</div>
+<div id="qp-warning" role="status" hidden></div>
+<div id="qp-visible">
+<div class="qp-grid">
+<div>
+<h4>«Position → momentum|Konum → momentum»</h4>
+<svg id="qp-circuit" role="img" aria-labelledby="qp-explain" viewBox="0 0 328 146"></svg>
+<p id="qp-explain">«I load 16 position amplitudes, apply the inverse quantum Fourier transform and measure all four qubits in the Z basis. The last column reads q₃q₂q₁q₀ from bottom to top.|16 konum genliğini yüklüyor, ters kuantum Fourier dönüşümünü uyguluyor ve dört kübiti Z bazında ölçüyorum. Son sütunu aşağıdan yukarıya q₃q₂q₁q₀ olarak okuyorum.»</p>
+</div>
+<div>
+<h4>«Measured momentum modes|Ölçülen momentum modları»</h4>
+<div class="qp-key"><span>«Counts|Sayımlar»</span><span>«Expected|Beklenen»</span></div>
+<div id="qp-counts" role="group" aria-label="«Select a momentum mode|Bir momentum modu seç»"></div>
+<p id="qp-mode" aria-live="polite"></p>
+</div>
+</div>
+<div class="qp-values">
+<div>«Exact packet mean|Paketin kesin ortalaması»<strong id="qp-exact"></strong></div>
+<div>«From counts|Sayımlardan»<strong id="qp-mean"></strong></div>
+<div>«Sampling error · 1 SE|Örnekleme hatası · 1 SH»<strong id="qp-se"></strong></div>
+</div>
+<p id="qp-source" role="status"></p>
+<p>«Try k₀ = 0. Even a packet centred at zero momentum has a spread in momentum. That is why its average can exceed the energy of the stationary particle. At fixed preparation the radius changes the energy scale. It does not change the bit probabilities.|k₀ = 0 seç. Merkez momentumu sıfır olan bir paketin bile momentum dağılımı var. Bu yüzden ortalama enerji, hareketsiz parçacığın enerjisini aşabilir. Hazırlama aynı kaldığında yarıçap enerji ölçeğini değiştirir. Bit olasılıkları aynı kalır.»</p>
+<div id="qp-bridge"></div>
+</div>
+</div>
+<details>
+<summary>«How does a bit string become an energy?|Bit dizisinden enerjiye nasıl geçiyorum?»</summary>
+<p>«I keep the lapse α fixed in a box of proper length B. The local radial momentum from the calculator shifts the Fourier grid. The transverse component stays fixed. I use a Gaussian envelope of width two sites and label the modes from −8 to 7.|Öz uzunluğu B olan kutuda α’yı sabit alıyorum. Hesaplayıcıdaki yerel radyal momentum Fourier ızgarasını kaydırıyor. Teğetsel bileşen sabit. İki ızgara aralığı genişliğinde bir Gauss zarfı kullanıyorum. Modları −8’den 7’ye kadar numaralandırıyorum.»</p>
+<div class="eq">[[tex:\psi_j\propto e^{-(j-7.5)^2/16}\,e^{2\pi i k_0 j/16},\qquad P(k)=|(F^\dagger\psi)_k|^2]]
+[[tex:E_k=\alpha\sqrt{m^2c^4+(cp_{\hat r}+khc/B)^2+c^2p_\perp^2}]]
+[[tex:\langle H_\infty\rangle=\sum_k P(k)E_k,\qquad \widehat H_\infty=\frac{1}{S}\sum_k C_k E_k]]</div>
+<p>«The browser evolves an ideal state with swaps, controlled phases and Hadamards. The reference uses a direct Fourier sum. S is the number of shots and Cₖ is the count of mode k. The reported uncertainty excludes device errors. The model tests the positive energy dispersion of a spinless packet. The massless limit omits photon polarization.|Tarayıcı ideal duruma SWAP, kontrollü faz ve Hadamard kapıları uyguluyor. Referansı doğrudan Fourier toplamıyla buluyorum. S ölçüm sayısı, Cₖ ise k modunun sayımı. Belirsizlik aygıt hatalarını içermiyor. Bu paket için pozitif enerji dalını kullanıp spini ihmal ediyorum. Kütlesiz limitte foton kutuplanmasını modellemiyorum.»</p>
+</details>
+</section>

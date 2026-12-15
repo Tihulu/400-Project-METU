@@ -3,7 +3,7 @@
 *Schwarzschild geometrisinden esinlenen bir modelde deneme parçacığının temel durum enerjisinin varyasyonel kuantum yöntemiyle kestirimi*
 
 **Proje sitesi · [https://tihulu.github.io/400-Project-METU/tr.html](https://tihulu.github.io/400-Project-METU/tr.html)**  
-[English](README.md) · [46 slaytlık sunum](https://tihulu.github.io/400-Project-METU/tr.html#presentation) · [Denklemler](https://tihulu.github.io/400-Project-METU/tr.html#equations) · [Hangi benzetim?](#simulation-map) · [Beş hedef](#radial-targets) · [39 yarıçapta düzeltme](https://tihulu.github.io/400-Project-METU/tr.html#normalization) · [2022 sonuçları](https://tihulu.github.io/400-Project-METU/tr.html#runs) · [VQE ölçümleri](https://tihulu.github.io/400-Project-METU/tr.html#measurements) · [Hawking deneyleri](https://tihulu.github.io/400-Project-METU/tr.html#hawking-lab) · [Kurulum](#sonuçları-yeniden-üret) · [Arşiv](#2022-arşivi)
+[English](README.md) · [48 slaytlık sunum](https://tihulu.github.io/400-Project-METU/tr.html#presentation) · [Denklemler](https://tihulu.github.io/400-Project-METU/tr.html#equations) · [Hangi benzetim?](#simulation-map) · [Beş hedef](#radial-targets) · [39 yarıçapta düzeltme](https://tihulu.github.io/400-Project-METU/tr.html#normalization) · [2022 sonuçları](https://tihulu.github.io/400-Project-METU/tr.html#runs) · [VQE ölçümleri](https://tihulu.github.io/400-Project-METU/tr.html#measurements) · [Hawking deneyleri](https://tihulu.github.io/400-Project-METU/tr.html#hawking-lab) · [Kurulum](#sonuçları-yeniden-üret) · [Arşiv](#2022-arşivi)
 
 **Çağıl Benibol** · Orta Doğu Teknik Üniversitesi, Fizik Bölümü · PHYS 400 · 2022  
 Proje danışmanı · Dr. Osman Barış Malcıoğlu
@@ -21,7 +21,7 @@ Posterdeki dört kübit, on altı genlikli bir kuantum durumunu temsil ediyor. H
 
 Örneğin $M=5$ ve $r=1$ için posterdeki modelde **0,134282** buluyorum. Bu sayı model biriminde. Temel durumda üç momentum karesinin katkısı sırasıyla $0,\pi/8,0$. Ortadaki terim iki komşusuyla da kübit paylaştığı için onlar sıfırken kendisi sıfıra inemiyor. [Dört işareti değiştirerek deneyebilirsin.](https://tihulu.github.io/400-Project-METU/tr.html#paper) Üç eksene ayrı yazmaçlar verince minimum sıfıra düşüyor. Kodlama seçiminin fiziksel yorumu nasıl etkilediğini en iyi bu örnekte görebiliyorum.
 
-**İki yeni deney.** [Elektronu sabit tutup sonra serbest bırak](https://tihulu.github.io/400-Project-METU/tr.html#particle-lab). Aynı yarıçapta farklı enerjiler bulacaksın. Ardından kara deliğin kütlesini [EGRET karşılaştırmasına aktar](https://tihulu.github.io/400-Project-METU/tr.html#sky-lab). Yıldız kütlesinden ilksel kara deliklere geçince hangi fotonlar gözlem bandına giriyor?
+**İki yeni deney.** [Elektronu sabit tutup sonra serbest bırak](https://tihulu.github.io/400-Project-METU/tr.html#particle-lab). Aynı yarıçapta farklı enerjiler bulacaksın. Ardından kara deliğin kütlesini [EGRET karşılaştırmasına aktar](https://tihulu.github.io/400-Project-METU/tr.html#sky-lab). Yıldız kütlesinden ilksel kara deliklere geçince hangi fotonlar gözlem bandına giriyor? [Seçtiğin devreyi Qiskit ile çalıştır](#kuantum-işlemcisinde-ne-çalıştırabilirim).
 
 ## Makaleden ne aldım, ben ne yaptım?
 
@@ -382,6 +382,21 @@ Karanlık maddenin $f=10^{-7}$ kadarını bu kara deliklere ayırdım. [Kırmız
 İlk bandı tutturmak için $f$ değerini artırırsam ikincinin ancak **%5,24**’ünü açıklayabiliyorum. Çünkü iki bandın oranı $f$ değerinden bağımsız. Modelde 0,0331, [Strong, Moskalenko ve Reimer’in EGRET verilerinden çıkardığı arka planda](https://arxiv.org/pdf/astro-ph/0405441#page=4) 0,631. Bu sonuç seçtiğim kütledeki topluluğun tek başına bu iki değeri açıklamakta zorlandığını gösteriyor.
 
 Ana hesapta Bose dağılımını kullandım. [Devreden gelen doluluğu](further/README.tr.md#sky-lab) yalnızca ortak frekans aralığında sınadım. İlk bantta ideal devre analitik şiddete %0,05 içinde yaklaşırken sonlu ölçümlerle 4,73 katını buldum. **EGRET sonucu Hawking ışıması tespiti değil.** Kütle kaybını, ikincil fotonları, Galaksi halesini, soğurmayı, diğer kaynakları ve ön plan hatalarını birlikte ele almadan bu hesaptan istatistiksel bir üst sınır çıkarmıyorum.
+
+### Kuantum işlemcisinde ne çalıştırabilirim?
+
+[Devreyi seç](https://tihulu.github.io/400-Project-METU/tr.html#quantum-bridge) · [İki devreyi adım adım kur](notebooks/quantum-bridge.tr.ipynb) · [Python](further/quantum_bridge.py)
+
+- **[Parçacık, dört kübit](https://tihulu.github.io/400-Project-METU/tr.html#packet-lab).** Gauss dalga paketinin $\phi_j=2\pi k_0 j/16$ fazında $k_0$’ın işaretini değiştir. Ters kuantum Fourier dönüşümünden sonra dört biti işaretli mod sayısı $k$ olarak okuyorum. Örneğin `1111` sonucu $-1$ demek. $B$ uzunluğundaki bir kutuda seçtiğim yerel radyal momentuma $kh/B$ ekliyorum. Teğetsel momentumu sabit tutup enerjiyi klasik olarak hesaplıyorum.
+- **[Fotonlar, altı kübit](https://tihulu.github.io/400-Project-METU/tr.html#qsky-panel).** Üç $R_y$–CX çiftinin açılarını VQE ile eğitmeden doğrudan $q=e^{-8\pi w}$ ile belirliyorum. Yalnızca en düşük basamaklı üç biti okuyorum. Bu kez `111` sonucu tek bir modda yedi kuantum demek. Geçiş olasılığını ve gökyüzü modelinin integralini klasik olarak hesaplıyorum.
+
+İki panelden birini seçip `experiment.json` dosyasını deponun ana klasörüne indir. [Python ortamını](#sonuçları-yeniden-üret) etkinleştirip şu komutu çalıştır.
+
+```bash
+python further/quantum_bridge.py experiment.json --out counts.json
+```
+
+Qiskit’in `StatevectorSampler` benzetimi bilgisayarında çalışır. Ayarları değiştirmeden aynı panelde `counts.json` dosyasını içe aktar. Hem ayarları hem sayımları kaydedebilirsin. Gerçek işlemci için [ayrı IBM ortamını](notebooks/README.tr.md#ibm) kur, hesabını bilgisayarına kaydet, kotanı ve ücretleri kontrol et. Komuta `--ibm BACKEND` ekleyip `BACKEND` yerine işlemcinin adını yaz. Siteye erişim bilgilerini girme. Buradaki örnekler benzetimle çalıştırıldı.
 
 ### Aynı radyal ızgarada daha iyi bir sonuç alabilir miyim?
 

@@ -1,10 +1,11 @@
 <section class="wrap" id="particle-lab">
 <div class="eyebrow">«Test particle · Schwarzschild exterior|Deneme parçacığı · Schwarzschild dış bölgesi»</div>
-<h2>«How much energy does an electron have here?|Buradaki elektronun enerjisi ne kadar?»</h2>
-<p class="intro">«First I hold an electron at rest at twice the Schwarzschild radius. An observer held beside it measures its rest energy. A distant observer assigns it a lower energy. Let it fall from rest at infinity instead. Which energy stays constant now?|Önce elektronu Schwarzschild yarıçapının iki katında hareketsiz tutuyorum. Yanındaki sabit gözlemci durgunluk enerjisini ölçüyor. Sonsuzdaki gözlemci daha düşük bir enerji hesaplıyor. Şimdi elektronu sonsuzda durgun halden serbest bırakalım. Bu kez hangi enerji sabit kalıyor?»</p>
-<div class="pt-panel">
+<h2>«Particle energy near a black hole|Kara delik yakınında parçacık enerjisi»</h2>
+<p class="intro">«Keep an electron at rest, then let a second one fall past it. At the same radius, what does a stationary observer measure? Compare the two curves, then <a href="#packet-lab">measure a wave packet on four qubits</a>.|Bir elektronu sabit tutup ikinci bir elektronu yanından serbest düşüşle geçirelim. O noktada duran gözlemci her biri için ne ölçer? Eğrileri karşılaştır, sonra <a href="#packet-lab">dört kübitte bir dalga paketini ölç</a>.»</p>
+<div id="pt-fallback" role="status"><p>«Example at R = 2Rₛ · A stationary electron has 511.00 keV locally and 361.33 keV at infinity. If the calculator does not load, enable JavaScript or open the|R = 2Rₛ örneği · Hareketsiz elektronun yerel enerjisi 511,00 keV, sonsuzdaki enerjisi 361,33 keV. Hesaplayıcı açılmazsa JavaScript’i etkinleştir ya da şuradan devam et» <a href="ROOT_URLnotebooks/particle.SUFFIXipynb">«executed notebook|çalıştırılmış defter»</a>.</p></div>
+<div class="pt-panel" hidden>
 <div class="pt-head">
-<div class="pt-choices" role="group" aria-label="«Try an example|Bir örnek dene»">
+<span class="pt-step" id="pt-hold-label">«01 · Classical trajectory or state|01 · Klasik yörünge veya durum»</span><div class="pt-choices" role="group" aria-label="«Try an example|Bir örnek dene»">
 <button id="pt-rest">«Held at rest|Hareketsiz tut»</button>
 <button id="pt-drop">«Radial infall|Radyal düşüş»</button>
 <button id="pt-orbit">«Circular orbit|Dairesel yörünge»</button>
@@ -15,7 +16,7 @@
 <div class="pt-controls">
 <label>«Black hole mass|Kara deliğin kütlesi» M<select id="pt-mass">
 <option value="stellar">«Stellar mass|Yıldız kütleli» · 10 M☉</option>
-<option value="galactic">«Galactic centre scale|Galaksi merkezi ölçeği» · 4 × 10⁶ M☉</option>
+<option value="galactic">«Galactic centre|Galaksi merkezi» · 4 × 10⁶ M☉</option>
 <option value="primordial">«Hypothetical|Varsayımsal» · 2 × 10¹² kg</option>
 <option value="custom">«Enter mass in kg|Kütleyi kg olarak gir»</option>
 </select></label>
@@ -26,7 +27,7 @@
 <option value="photon">«Photon|Foton»</option><option value="custom">«Custom mass|Kütleyi gir»</option>
 </select></label>
 <label id="pt-m0-wrap" hidden>«Rest mass|Durgunluk kütlesi» · eV/c²<input type="text" spellcheck="false" id="pt-m0" value="1e6"></label>
-<label>«What do I keep fixed?|Neyi sabit tutuyorum?»<select id="pt-mode">
+<label>«Fixed quantity|Sabit tutulan nicelik»<select id="pt-mode">
 <option value="local">«Local momenta|Yerel momentum bileşenleri»</option>
 <option value="canonical">«Canonical momenta|Kanonik momentumlar» · p_R, L</option>
 <option value="fall">«Energy at infinity|Sonsuzdaki enerji» · L = 0</option>
@@ -50,14 +51,18 @@
 <div class="pt-visual">
 <div id="pt-result">
 <div class="pt-energies" aria-live="polite">
-<div><span>«Local energy|Yerel enerji» · E<sub>loc</sub></span><strong id="pt-loc"></strong></div>
-<div><span>«Hamiltonian|Hamiltonyen» · H<sub>∞</sub></span><strong id="pt-H"></strong></div>
+<div><span>«Local observer|Yerel gözlemci» · E<sub>loc</sub></span><strong id="pt-loc"></strong></div>
+<div><span>«At infinity|Sonsuzda» · H<sub>∞</sub></span><strong id="pt-H"></strong></div>
 </div>
+<p id="pt-shift"></p>
 <svg id="pt-axis" aria-hidden="true"></svg>
 <div class="pt-distance-label"><label for="pt-slider">«Radius|Yarıçap» · R/Rₛ</label><output id="pt-x" for="pt-slider"></output></div>
 <input id="pt-slider" type="range" min="-8" max="10" step=".001" value="0">
 <div class="pt-key"><span>«Near the horizon|Ufka yakın»</span><span>«Far away|Uzakta»</span></div>
-<div class="pt-axis-caption" id="pt-caption"></div>
+<div class="pt-stops" aria-label="«Radius presets|Örnek yarıçaplar»">
+<button data-pt-x="1.1">«1.1|1,1» Rₛ</button><button data-pt-x="2">2 Rₛ</button><button data-pt-x="3">3 Rₛ</button><button data-pt-x="10">10 Rₛ</button>
+</div>
+<div class="pt-axis-caption"><span id="pt-caption"></span><span id="pt-distance-now"></span></div>
 <svg id="pt-plot" role="slider" tabindex="0" aria-label="«Select a radius on the energy plot|Enerji grafiğinde yarıçap seç»"></svg>
 <p class="pt-note">«Click the plot or use the arrow keys. The horizontal spacing is logarithmic in (R − Rₛ)/Rₛ. The upper diagram compresses the exterior using the redshift factor α.|Grafiğe tıkla veya ok tuşlarını kullan. Yatay aralıklar (R − Rₛ)/Rₛ için logaritmik. Üstteki şemada dış bölgeyi kırmızıya kayma çarpanı α ile gösteriyorum.»</p>
 </div>
@@ -67,6 +72,7 @@
 <dl class="pt-readings" id="pt-readings"></dl>
 <span id="pt-caution" class="pt-note" hidden></span>
 <div class="pt-foot">
+<a class="pt-jump" href="#packet-lab">«Measure a wave packet|Dalga paketini ölç» ↓</a>
 <button id="pt-transfer">«Use this mass for Hawking radiation|Bu kütleyle Hawking ışımasını incele» →</button>
 <button id="pt-csv">«Download energy curve|Enerji eğrisini indir» · CSV ↓</button>
 </div>
@@ -94,5 +100,6 @@
 <p>«In radial infall L = 0. For a massive particle released from rest at infinity, H<sub>∞</sub> = mc². For an incoming photon I specify H<sub>∞</sub> directly. The negative root describes inward motion in each case.|Radyal düşüşte L = 0. Kütleli parçacığı sonsuzda durgun halden bırakırsam H<sub>∞</sub> = mc² olur. İçeri doğru ilerleyen foton için H<sub>∞</sub> değerini doğrudan seçiyorum. Her iki durumda da negatif kök içeri yönelen hareketi verir.»</p>
 <div class="eq">[[tex:p_{\hat r}=-\frac{1}{c}\sqrt{\frac{H_\infty^2}{\alpha^2}-m^2c^4}]]</div>
 </details>
+PACKET_PANEL
 <div class="more"><a href="ROOT_URLnotebooks/particle.SUFFIXipynb">«Run the notebook|Defteri çalıştır» →</a><a href="ROOT_URLfurther/particle.py">Python</a><a href="https://keni.ucsd.edu/w17/lec11.pdf#page=1">«Energy and redshift|Enerji ve kırmızıya kayma»</a><a href="https://www.damtp.cam.ac.uk/user/examples/D22b.pdf#page=3">«Circular orbits|Dairesel yörüngeler»</a></div>
 </section>

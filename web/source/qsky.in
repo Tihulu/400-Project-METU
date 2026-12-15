@@ -1,0 +1,42 @@
+<div id="qsky-panel" role="region" aria-labelledby="qsky-title">
+<h3 id="qsky-title">«How often will the circuit give me a photon?|Devre ne sıklıkla bir foton gösterecek?»</h3>
+<p>«Start at w = 0.12. Try 0.50 next. Did the signal disappear, or did you run out of shots? Here I prepare the thermal distribution of one mode directly. In the|Önce w = 0,12 değerini, ardından 0,50 değerini dene. Sinyal mi kayboldu, yoksa ölçüm sayısı mı yetmedi? Burada tek bir modun ısıl dağılımını doğrudan hazırlıyorum.» <a href="ROOT_URLnotebooks/hawking-vqe.SUFFIXipynb">«VQE notebook|VQE defterinde»</a> «I instead search for the angles by minimizing a preparation cost. Both experiments take the thermal ratio q as input.|ise hazırlama maliyetini en aza indirerek açıları arıyorum. İki deneyde de ısıl oran q bir girdi.»</p>
+<div class="eq">[[tex:q=e^{-8\pi w},\quad \theta_j=2\arctan\sqrt{q^{\,2^j}},\quad j=0,1,2]]
+[[tex:\lvert\psi\rangle=\sum_{n=0}^7\sqrt{p_n}\lvert n\rangle_A\lvert n\rangle_B,\qquad p_n=\frac{q^n}{\sum_{k=0}^7q^k}]]</div>
+<div class="qs-tools">
+<label for="qsky-w">«Mode frequency|Mod frekansı» w <output id="qsky-value" for="qsky-w"></output><input type="range" min="0.02" max="0.60" step="0.02" value="0.12" id="qsky-w"></label>
+<label>«Shots|Ölçüm sayısı» <select id="qsky-shots"><option>256</option><option>1024</option><option>4096</option><option selected>8192</option><option>16384</option></select></label>
+<label>«Seed|Tohum» <input id="qsky-seed" type="number" step="1" min="0" required max="4294967295" value="400"></label>
+<button type="button" id="qsky-next">«Sample again|Yeniden ölç»</button>
+<button type="button" id="qsky-reset">«Reset circuit|Devreyi sıfırla»</button>
+</div>
+<div id="qsky-source" role="status"></div>
+<div class="qs-layout">
+<div>
+<svg id="qsky-circuit" role="img" aria-labelledby="qsky-caption qsky-angles" viewBox="0 0 310 204"></svg>
+<p id="qsky-caption">«All six qubits start in zero. Each Rᵧ rotates Aⱼ by θⱼ radians. A controlled X pairs Aⱼ with Bⱼ. Read the three low bits A₂A₁A₀ in the Z basis. The string 101 means five quanta.|Altı kübit sıfırdan başlıyor. Rᵧ kapısı Aⱼ kübitini θⱼ radyan döndürüyor. Kontrollü X, Aⱼ ile Bⱼ kübitlerini eşliyor. En düşük üç biti Z bazında A₂A₁A₀ sırasıyla oku. 101 sonucu beş kuanta demek.»</p>
+<span id="qsky-angles" hidden></span>
+</div>
+<div>
+<table id="qsky-counts">
+<caption>«Outcomes · bar lengths use ln(1 + count)|Sonuçlar · çubuk boyu ln(1 + sayım)»</caption>
+<thead><tr><th scope="col">A₂A₁A₀</th><th scope="col">n</th><th scope="col" aria-label="«Comparison|Karşılaştırma»"></th><th scope="col">«Expected|Beklenen»</th><th scope="col">«Counts|Sayım»</th></tr></thead>
+<tbody></tbody></table>
+<p id="qsky-rare"></p>
+</div>
+</div>
+<div class="sk-temps" aria-live="polite">
+<div>«Bose · all levels|Bose · tüm düzeyler» <b id="qsky-bose"></b></div>
+<div>«Mean · levels 0–7|Ortalama · 0–7 arası» <b id="qsky-target"></b></div>
+<div>«Measured mean|Ölçülen ortalama» <b id="qsky-mean"></b></div>
+</div>
+<p>«Each shot returns an occupation n. I average those integers and use the photon transmission sum W from the classical scattering calculation. Both polarizations contribute. Change the black hole mass above at fixed w to move this point along the emitted energy axis.|Her ölçüm bir n doluluğu veriyor. Bu tam sayıların ortalamasını ve klasik saçılma hesabından gelen foton geçiş toplamı W’yi kullanıyorum. İki kutuplanmanın da katkısı var. w sabitken yukarıdaki kara delik kütlesini değiştirip bu noktanın yayım enerjisi ekseninde nasıl kaydığını gör.»</p>
+<div class="eq">[[tex:\hat n=\frac{\sum_n n\,c_n}{\sum_n c_n},\quad E_{\rm em}=\frac{w\hbar c^3}{GM},\quad \widehat Q_\gamma(E_{\rm em})=\frac{W(w)\,\hat n}{\pi\hbar}]]</div>
+<div class="sk-read">
+<div>«Emitted energy|Yayım enerjisi» <strong id="qsky-energy"></strong></div>
+<div>«Transmission sum|Geçiş toplamı» <strong id="qsky-weight"></strong></div>
+<div>«One source · estimated Qγ|Tek kaynak · Qγ kestirimi» <strong id="qsky-rate"></strong><small>«photons s⁻¹ MeV⁻¹|foton s⁻¹ MeV⁻¹»</small></div>
+</div>
+<p>«These counts describe one mode. They leave the EGRET comparison above unchanged. To predict an observed band I also need the source abundance, redshift distribution and energy integral.|Bu sayımlar tek bir modu anlatıyor. Yukarıdaki EGRET karşılaştırması değişmiyor. Gözlenen bir bandı hesaplamak için kaynak bolluğu, kırmızıya kayma dağılımı ve enerji integrali de gerekiyor.»</p>
+<div id="qsky-bridge"></div>
+</div>

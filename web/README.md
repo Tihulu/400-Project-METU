@@ -4,12 +4,14 @@
 
 [English](https://tihulu.github.io/400-Project-METU/) · [Türkçe](https://tihulu.github.io/400-Project-METU/tr.html) · [Presentation](https://tihulu.github.io/400-Project-METU/#presentation) · [Sunum](https://tihulu.github.io/400-Project-METU/tr.html#presentation) · [Executed notebooks](../notebooks/)
 
-I built this page around the two curves in my 2022 talk. The [46-slide presentation](https://tihulu.github.io/400-Project-METU/#presentation) supports arrow keys, swipes and Escape. The [original slides](../Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf) are still available.
+I built this page around the two curves in my 2022 talk. The [48-slide presentation](https://tihulu.github.io/400-Project-METU/#presentation) supports arrow keys, swipes and Escape. The [original slides](../Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf) are still available.
 
 | Panel | Where the values come from |
 | --- | --- |
 | [Particle calculator](https://tihulu.github.io/400-Project-METU/#particle-lab) · [Slide 43](https://tihulu.github.io/400-Project-METU/#presentation-particle) | Select a rest mass and momenta, switch between proper distance and areal radius, then compare the local and conserved energy. [Source](source/particle.js) · [Python](../further/particle.py) |
 | [EGRET comparison](https://tihulu.github.io/400-Project-METU/#sky-lab) · [Slide 45](https://tihulu.github.io/400-Project-METU/#presentation-sky) | Transfer the black hole mass or choose a primordial population. [The browser](source/sky.js) integrates [spin-one transmission](../further/photon_barrier.csv) in the bins of [Strong et al. (2004), Table 2](https://arxiv.org/pdf/astro-ph/0405441#page=4). Change the abundance and compare the ratio of the two lowest bins. Download the ten bands as CSV. |
+| [Gaussian packet](https://tihulu.github.io/400-Project-METU/#packet-lab) | Change the phase $\phi_j=2\pi k_0 j/16$. The four-qubit inverse QFT samples signed mode $k$. The calculator adds $kh/B$ to the selected local radial momentum for box length $B$ and holds the transverse momentum fixed. |
+| [Photon occupation](https://tihulu.github.io/400-Project-METU/#qsky-panel) | Six qubits form three $R_y$–CX pairs. The angles come directly from $q=e^{-8\pi w}$ without VQE training. Read the three least significant bits as $n=0,\ldots,7$. The sky integral stays classical. |
 | [Which calculation?](https://tihulu.github.io/400-Project-METU/#simulation-map) · [Slide 9](https://tihulu.github.io/400-Project-METU/#presentation-equations) | Eq. 5 defines the particle energy. Eq. 12 measures the matrix in 11. Compare one fit of $K$ with 39 fits of $s_i K$ and the archived loop. [Bilingual source](source/simulation-map.in) |
 | [Equations 1–16](https://tihulu.github.io/400-Project-METU/#equations) | Compare $H_5=sK$ and $H_{11}=H_{12}=2sK$ at three radii. Here $s=(1+M/(2r))^{1/4}/2$ and $K$ is the four-qubit kinetic matrix. Expand the metric, Fourier matrix, Pauli terms and variational bound in place. |
 | [Hamiltonian from the action](https://tihulu.github.io/400-Project-METU/#hamiltonian) | [100 radii](../further/hamiltonian.csv) compare $sK$ and $2sK$ with $K/(m\psi^4)$. Expand the radial example to inspect [seven pairs of grid calculations](../further/shell.csv). The signed static chart is restricted to the selected exterior for the energy at infinity. |
@@ -29,6 +31,18 @@ I built this page around the two curves in my 2022 talk. The [46-slide presentat
 
 The [measurement panel](source/measurements.js) also runs fresh, seeded Monte Carlo fits in the browser, sampling the disjoint pair or product-state probabilities. The copy-link button preserves the controls and the run seed. The Python sweeps stay fixed. A browser run is independent of the Aer runs and uses a different random generator. Power and occupation share the same counts, as do the raw and corrected readouts at 1% noise. [Jump to slide 39](https://tihulu.github.io/400-Project-METU/#presentation-shots).
 
+## From the calculator to Qiskit and back
+
+[Choose a circuit](https://tihulu.github.io/400-Project-METU/#quantum-bridge) · [Notebook](../notebooks/quantum-bridge.ipynb) · [Python](../further/quantum_bridge.py)
+
+Download `experiment.json` into the repository root. In the [notebook environment](../notebooks/README.md), run
+
+```bash
+python further/quantum_bridge.py experiment.json --out counts.json
+```
+
+Qiskit’s `StatevectorSampler` samples locally. Import `counts.json` into the same panel at the original settings. Both settings and counts can be downloaded. For real hardware, use the [separate IBM environment](../notebooks/README.md#ibm), save your account locally and check your quota and costs. Append `--ibm BACKEND`, replacing `BACKEND` with the processor name. Keep credentials off the website.
+
 ## GitHub Pages
 
 The public site is served from the root of [`gh-pages`](https://github.com/Tihulu/400-Project-METU/tree/gh-pages). I keep the editable sources here on `main`. For a new release, build and verify locally, then publish the twelve runtime files listed below at the root of `gh-pages` alongside `.nojekyll`. Keep the existing branch history. Both languages use paths relative to this project, including [tr.html](https://tihulu.github.io/400-Project-METU/tr.html#paper).
@@ -37,6 +51,8 @@ The public site is served from the root of [`gh-pages`](https://github.com/Tihul
 index.html  tr.html  lab.js  lab-data.js  lab.css  math.css  type.css
 schwarzschild.webp  orbit.svg  licenses.txt  vqe_example.py  PHYS400-Rapor.html
 ```
+
+[Slides 47–48](https://tihulu.github.io/400-Project-METU/#presentation-circuits) follow the bits from the two new circuits to the measured quantities. The builder appends a SHA-256 content revision to each CSS and JavaScript URL. This lets a returning browser load changed code with the new HTML. Publish the pages and their assets together. `verify.py` checks the revisions against the built files.
 
 ## Local copy
 
@@ -94,6 +110,14 @@ Ana klasörde yukarıdaki yerel sunucu komutunu çalıştırıp [Türkçe sayfay
 [Defter ortamında](../notebooks/README.tr.md) `python web/source/verify.py` komutu beş spektrumu yeniden hesaplar, görselleri özgün kayıtla ve sitedeki kodu betikle karşılaştırır. Kaynak şablonlarını değiştirirsen yukarıdaki yeniden üretim komutlarını sırayla çalıştır. [Makale karşılaştırmasında](https://tihulu.github.io/400-Project-METU/tr.html#paper) dört işareti değiştirerek hangi çiftin enerjiye katkı verdiğini, [spektrumda](https://tihulu.github.io/400-Project-METU/tr.html#hawking) parçacık sayısı ile enerji arasındaki farkı görebilirsin. Kapaktaki yığılma diski temsili bir görselleştirmedir.
 
 [Sıfır kütle deneyinde](https://tihulu.github.io/400-Project-METU/tr.html#check) 39 yarıçapı iki yönde de tarayabilirsin. [Defterde](../notebooks/hamiltonian-check.tr.ipynb) aynı deneyi NumPy ile tekrarlayıp deneme parçacığının eyleminden Hamiltonyene nasıl geçildiğini inceleyebilirsin.
+
+### Hesaplayıcıdaki devreyi Qiskit ile çalıştır
+
+[Devreyi seç](https://tihulu.github.io/400-Project-METU/tr.html#quantum-bridge) · [Defter](../notebooks/quantum-bridge.tr.ipynb) · [Python](../further/quantum_bridge.py)
+
+[Dört kübitli dalga paketinde](https://tihulu.github.io/400-Project-METU/tr.html#packet-lab) fazı değiştir ve ters kuantum Fourier dönüşümünden sonra momentum modunun işaretine bak. [Altı kübitli foton devresinde](https://tihulu.github.io/400-Project-METU/tr.html#qsky-panel) en düşük basamaklı üç bit doluluğu verir. Açılar VQE eğitimi gerektirmeden $q=e^{-8\pi w}$ ile belirlenir. Enerji hesabı ve gökyüzü integrali klasiktir.
+
+`experiment.json` dosyasını deponun ana klasörüne indir. Yerel `StatevectorSampler` benzetimi için `python further/quantum_bridge.py experiment.json --out counts.json` komutunu çalıştır. Ayarları değiştirmeden aynı panelde `counts.json` dosyasını içe aktar. Hem ayarları hem sayımları indirebilirsin. Gerçek işlemci kullanmak istersen [IBM ortamını](../notebooks/README.tr.md#ibm) kur, hesabını bilgisayarına kaydet, kotanı ve ücretleri kontrol et. Komuta `--ibm BACKEND` ekleyip `BACKEND` yerine işlemcinin adını yaz. Siteye erişim bilgilerini girme.
 
 ## Licensing
 

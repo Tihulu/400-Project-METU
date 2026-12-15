@@ -91,6 +91,7 @@
   function update(){
     const m=+$('mass').value, z=+$('z').value, f=10**(+$('f').value), all=$('fit').value==='all';
     const valid=$('mass').validity.valid&&m>0, live=valid&&m>=1e12&&m<=1e14;
+    window.dispatchEvent(new CustomEvent('skymass',{detail:{kg:valid?m:null}}));
     const kt=hbar*c**3/(8*pi*G*m);
     txt('temp',valid?format(kt/k)+' K':'—');
     txt('kt',valid?format(kt)+' MeV':'—');
@@ -162,5 +163,13 @@
   };
   window.addEventListener('particlemass',ev=>{if(ev.detail?.kg>0)setMass(ev.detail.kg);});
   window.addEventListener('resize',plot);
-  update();
+  const box=document.querySelector('#sky-lab .sk-box');
+  box.hidden=false;
+  try {
+    update();
+    $('fallback').hidden=true;
+  } catch(error) {
+    box.hidden=true;
+    console.error('Sky comparison',error);
+  }
 })();

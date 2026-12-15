@@ -1,0 +1,18 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+#quantum-bridge{padding:clamp(54px,7vw,98px) 0}
+.qb-parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin:28px 0}
+.qb-parts>div{border-top:1px solid #475265;padding-top:16px}
+.qb-parts p,#quantum-bridge li{font-size:16px;line-height:1.55;color:#c3ceda}
+#quantum-bridge h3{margin:38px 0 12px}
+#quantum-bridge ol{padding-left:22px}
+#quantum-bridge li{padding-left:8px;margin:18px 0}
+#quantum-bridge li::marker{font-weight:600;color:var(--gold)}
+#quantum-bridge pre{max-width:100%;overflow:auto;background:#101823;border:1px solid #293847;border-radius:12px;padding:16px}
+#quantum-bridge code{color:#b6dfec}
+.qb-controls{display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px;margin-top:22px;font-size:15px}
+.qb-controls button{border:1px solid #44546b;border-radius:8px;padding:10px 15px;background:#172534;font-size:14px}
+.qb-controls button:first-of-type{background:var(--gold);color:#110f0b;border-color:transparent;font-weight:600}
+.qb-controls button:hover{border-color:var(--gold);filter:brightness(1.13)}
+.qb-controls .qb-status{width:100%;font-size:14px;overflow-wrap:anywhere;color:#b8dce2;margin:0}
+.qb-controls .qb-status:empty{display:none}
+@media(max-width:780px){.qb-parts{grid-template-columns:1fr;gap:10px}.qb-controls{gap:9px}.qb-controls button{flex-grow:1}}
