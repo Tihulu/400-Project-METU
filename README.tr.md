@@ -1,13 +1,15 @@
-# Schwarzschild geometrisinden esinlenen bir Hamiltonyeni dört kübitle sınamak
+# Kara deliğin yakınında bir parçacık · VQE ile temel durum enerjisi
 
-**[English](README.md)** · [Etkileşimli deney](https://tihulu.github.io/400-Project-METU/tr.html) · [Makale ve kod](https://tihulu.github.io/400-Project-METU/tr.html#paper) · [Eylemden Hamiltonyene](https://tihulu.github.io/400-Project-METU/tr.html#hamiltonian) · [19 slaytlık sunum](https://tihulu.github.io/400-Project-METU/tr.html#presentation) · [Çalıştırılmış defter](notebooks/radius-study.tr.ipynb) · [Kurulum](#sonuçları-yeniden-üret) · [2022 arşivi](#2022-arşivi)
+**[English](README.md)** · [Etkileşimli deney](https://tihulu.github.io/400-Project-METU/tr.html) · [Makale ve kod](https://tihulu.github.io/400-Project-METU/tr.html#paper) · [Eylemden Hamiltonyene](https://tihulu.github.io/400-Project-METU/tr.html#hamiltonian) · [20 slaytlık sunum](https://tihulu.github.io/400-Project-METU/tr.html#presentation) · [Çalıştırılmış defter](notebooks/radius-study.tr.ipynb) · [Kurulum](#sonuçları-yeniden-üret) · [2022 arşivi](#2022-arşivi)
 
 **Çağıl Benibol** · Orta Doğu Teknik Üniversitesi, Fizik Bölümü · PHYS 400 · 2022  
 Proje danışmanı · Dr. Osman Barış Malcıoğlu
 
-Fizik 400 projesine [Hawking ışımasını VQE ile inceleyen bir makaleden](https://arxiv.org/abs/2112.15508) yola çıkarak başladım. [Sunumumun](Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf) üçüncü slaytında kara deliklerin bilgiyi yok edip edemeyeceğini sormuştum. Bugün o grafiklere dönünce önce daha temel bir soruya cevap vermem gerekiyor. **Düşey eksene koyduğum enerji neyin enerjisiydi?**
+**Yarıçapı değiştirdiğimde bir deneme parçacığının en düşük kinetik enerjisi nasıl değişir?** Fizik 400 projemde bu soruyu Schwarzschild geometrisinden esinlenen sonlu bir modelle ele aldım. Kara deliğin kütlesini kod birimlerinde $M=5$ aldım. Seçtiğim 39 yarıçapta aynı enerjiyi iki yoldan bulmaya çalıştım. NumPy ile matrisi köşegenleştirdim. Qiskit’te ise varyasyonel kuantum özdeğer çözücüsüyle (VQE) devrenin ortalama enerjisini en aza indirdim.
 
-Serbest bir deneme parçacığından yola çıktım. Üç momentum karesiyle kurduğum küçük bir matrisin en düşük enerjisini aradım. Kara delik, hesabın içine bir çarpandaki $M$ kütlesiyle giriyor. Dört kübit, denediğim kuantum durumunun on altı genliğini taşıyor. Varyasyonel kuantum özdeğer çözücüsü (VQE) devrenin açılarını değiştirerek ortalama enerjiyi düşürmeye çalışıyor. Ben de matrisi köşegenleştirip sonucu kontrol ettim. Grafikteki sayı bu şekilde kodladığım sisteme ait. Buradan kara deliğin toplam enerjisini ya da dışarı kaçan bir fotonun enerjisini okuyamam.
+Posterdeki dört kübit, on altı genlikli bir kuantum durumunu temsil ediyor. Her çalıştırmadan önce yarıçapı ben veriyorum. Grafikteki her nokta ayrı bir statik hesap. Düşey eksende gösterdiğim enerji bu şekilde modellediğim parçacığa ait. İki eğri uyuşmayınca denklemlere ve koduma geri döndüm.
+
+Çıkış noktam [Hawking ışıması üzerine bir makaleydi](https://arxiv.org/abs/2112.15508). [Sunumumun üçüncü slaytında](Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf) bilgi kaybı sorusunu da gündeme getirmiştim. 2022’de enerji ile yarıçap arasındaki ilişkiyi incelemekle yetindim. [Skaler alanın ışıma spektrumunu](https://tihulu.github.io/400-Project-METU/tr.html#hawking) daha sonra, ısıl dağılım ve geçiş olasılıklarıyla ayrı bir hesap olarak ekledim.
 
 Örneğin $M=5$ ve $r=1$ için posterdeki modelde **0,134282** buluyorum. Bu sayı model biriminde. Temel durumda üç momentum karesinin katkısı sırasıyla $0,\pi/8,0$. Ortadaki terim iki komşusuyla da kübit paylaştığı için onlar sıfırken kendisi sıfıra inemiyor. [Dört işareti değiştirerek deneyebilirsin.](https://tihulu.github.io/400-Project-METU/tr.html#paper) Üç eksene ayrı yazmaçlar verince minimum sıfıra düşüyor. Kodlama seçiminin fiziksel yorumu nasıl etkilediğini en iyi bu örnekte görebiliyorum.
 
@@ -20,6 +22,20 @@ Serbest bir deneme parçacığından yola çıktım. Üç momentum karesiyle kur
 | [V. bölümde](https://arxiv.org/pdf/2112.15508#page=4) enerjiye uydurulan eğriler ve bilinen kütle bağıntıları kullanılarak sıcaklık ve güç grafikleri çiziliyor. | Ben enerjinin yarıçapla nasıl değiştiğini inceledim ve bir taramaya eğri uydurdum. Dördüncü dereceden kök bağıntısını doğrudan operatörden de kontrol edebiliyorum. |
 
 Işımayı neden ayrı hesapladığımı küçük bir örnekle anlatabilirim. $(M,r)$ için $(5,5)$ ve $(10,10)$ seçersem $M/r$ değişmiyor. İki durumda da **aynı matrisi** ve aynı minimumu, 0,108648’i buluyorum. Oysa doğal birimlerde sonsuzdaki Hawking sıcaklığı $T_H=1/(8\pi M)$ olduğundan yarıya iniyor. Spektrumu bulmak için ek fiziksel bilgiye ihtiyacım var. [Denklemler, varsayımlar ve kaynaklar](further/sources.tr.md)
+
+## İki hesapta aynı Hamiltonyeni mi kullandım?
+
+Bugün VQE’yi çalıştırmadan önce operatörleri karşılaştırıyorum. Ortak kübit kullanan üç çift için $K=\tfrac12\sum_i P_i^2$, posterdeki radyal çarpan için $s=\tfrac12(1+M/(2r))^{1/4}$ yazarsam
+
+$$
+H_5^{(d)}=sK,\qquad H_{11}=H_{12}=2sK .
+$$
+
+- **Makale.** Momentumları, kübit yerleşimini ve enerji birimini aynı tuttuğumda [(5)’teki](https://arxiv.org/pdf/2112.15508#page=2) iç ½ çarpanları [(11)’e](https://arxiv.org/pdf/2112.15508#page=3) geçerken kayboluyor. (12), (11)’in doğru Pauli açılımı. [Kodda kullandığım sekiz katsayının](hawkingrad.py#L82-L89) her biri $K$’dakinin iki katı. Temel durum korunuyor ama bütün enerjiler iki katına çıkıyor. Posteri yeniden üretirken (5)’i esas aldım. Yazarların hangi ölçeği amaçladığı denklemlerden kesin olarak anlaşılmıyor.
+- **Benim kodum.** [`Hp = Hmtrxcm`](hawkingrad.py#L115-L121) satırı bir önceki matrisi sonraki adıma taşıyor. [Kütleyi sıfırlayıp dene.](https://tihulu.github.io/400-Project-METU/tr.html#check) Her yarıçapta aynı matrisi elde etmem gerekirken, doğrudan köşegenleştirmeyle bile enerji her adımda yarıya iniyor.
+- **Fiziksel yorum.** $\gamma_{ij}=\psi^4\delta_{ij}$ ise tersinde $\psi^{-4}$ var. Yalnızca tersini alarak (5)’teki $\psi^{1/4}$ çarpanına ulaşamıyorum. Parçacık yorumu kinetik terimleri anlamlandırıyor. Dinamiği türetmek için hangi zamanı ve hangi eylemi kullandığımı da belirtmem gerekiyor.
+
+[Denklemleri sına ve küresel kabuk deneyini çalıştır](notebooks/hamiltonian-check.tr.ipynb) · [Parçacık eyleminden Hamiltonyene](docs/model.tr.md#particle-action) · [Makaleyi kodumla karşılaştır](further/sources.tr.md#normalization)
 
 ## Yarıçap 1’in altına inince eğriler neden ayrıldı?
 
@@ -98,7 +114,7 @@ Bir $P$ Pauli dizisinin katsayısı $c_P=2^{-q}\operatorname{Tr}(PK)$. Dört kü
 
 Uzaysal kinetik enerji için $\psi=1+M/(2\rho)$ ile $H_\Sigma=\psi^{-4}p^2/(2m)$ elde ediyorum. 2022’de makaledeki dördüncü dereceden kökü kullanmışım. Aynı momentum ızgarasında $M=5$, $m=1$ ve $\rho=1$ seçince **0,00130845** buluyorum. 5. denklem **0,13428172**, 12. denklem **0,26856345** veriyor. Hesaplar daha optimizasyona başlamadan ayrılıyor. Sonsuzdaki gözlemcinin enerjisinde ayrıca kırmızıya kayma çarpanı ve durgun kütle var.
 
-Sonra dalga fonksiyonunu ufkun dışında iki duvar arasında çözdüm. 16 radyal noktada iki modlu VQE ile 0,00788423, köşegenleştirmeyle 0,00788418 buldum. Bu yeni problemi 1.024 noktada çözünce 0,00790568 elde ettim. Enerjinin ölçeği seçtiğim duvarlara bağlı.
+Sonra dalga fonksiyonunu ufkun dışında iki duvar arasında çözdüm. 16 radyal noktada iki modlu VQE ile 0,00788423, köşegenleştirmeyle 0,00788418 buldum. Duvarları $R/M=2{,}5$ ve $6$’da sabit tutup öz uzaklık, alan yarıçapı ve izotropik yarıçapta eşit aralıklı [üç ızgarayla](notebooks/hamiltonian-check.tr.ipynb) hesabı tekrarladım. 1.024 iç noktada üçü de sekiz ondalık basamakta 0,00790568 veriyor. Enerjinin ölçeği seçtiğim duvarlara bağlı.
 
 [Eğrileri karşılaştır](https://tihulu.github.io/400-Project-METU/tr.html#hamiltonian) · [Türetim](further/hamiltonian.tr.md) · [Çalıştırılmış defter](notebooks/hamiltonian.tr.ipynb) · [100 yarıçap](further/hamiltonian.csv) · [Izgara yakınsaması](further/shell.csv)
 
@@ -121,7 +137,7 @@ Son devreleri 4.096 bağımsız ölçümle tekrar değerlendirdiğimde on Rotoso
 
 ## Sonuçları yeniden üret
 
-[Beş defterin](notebooks/README.tr.md) de grafiklerini ve tablolarını kaydettim. Yeniden çalıştırmak için deponun tamamı ve Python 3.12 gerekiyor. Linux ve macOS’ta şu komutları kullanabilirsin.
+[Defterlerdeki](notebooks/README.tr.md) grafik ve tabloları kaydettim. Yeniden çalıştırmak için deponun tamamı ve Python 3.12 gerekiyor. Linux ve macOS’ta şu komutları kullanabilirsin.
 
 ```bash
 git clone https://github.com/Tihulu/400-Project-METU.git

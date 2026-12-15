@@ -1,13 +1,15 @@
-# A four-qubit test of a Schwarzschild-inspired Hamiltonian
+# A test particle near a black hole · Ground-state energy with VQE
 
-**[Türkçe](README.tr.md)** · [Interactive experiment](https://tihulu.github.io/400-Project-METU/) · [Paper vs. code](https://tihulu.github.io/400-Project-METU/#paper) · [Hamiltonian from the action](https://tihulu.github.io/400-Project-METU/#hamiltonian) · [19-slide talk](https://tihulu.github.io/400-Project-METU/#presentation) · [Executed notebook](notebooks/radius-study.ipynb) · [Run locally](#reproduce-the-results) · [2022 archive](#the-2022-archive)
+**[Türkçe](README.tr.md)** · [Interactive experiment](https://tihulu.github.io/400-Project-METU/) · [Paper vs. code](https://tihulu.github.io/400-Project-METU/#paper) · [Hamiltonian from the action](https://tihulu.github.io/400-Project-METU/#hamiltonian) · [20-slide talk](https://tihulu.github.io/400-Project-METU/#presentation) · [Executed notebook](notebooks/radius-study.ipynb) · [Run locally](#reproduce-the-results) · [2022 archive](#the-2022-archive)
 
 **Çağıl Benibol** · Department of Physics, Middle East Technical University · PHYS 400 · 2022  
 Project advisor · Dr. Osman Barış Malcıoğlu
 
-I started my PHYS 400 project with a paper about [simulating Hawking radiation with VQE](https://arxiv.org/abs/2112.15508). On slide 3 of my [talk](Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf) I asked whether a black hole could destroy information. Looking back, the first question I need to answer is simpler. **Whose energy was I plotting?**
+**How does the lowest kinetic energy of a test particle change as I vary the radius?** For my PHYS 400 project I took a finite model inspired by the Schwarzschild geometry. I fixed the black hole mass at $M=5$ in code units, chose 39 values of $r$ and tried to get the same answer twice. I diagonalized a matrix with NumPy and minimized a circuit’s mean energy with a variational quantum eigensolver (VQE) in Qiskit.
 
-I minimized the energy of a small matrix built from three squared momenta. I used a free particle as my starting point. The black hole enters as a mass parameter $M$ in a scale factor. The four qubits hold the sixteen amplitudes of my trial state. A variational quantum eigensolver (VQE) changes that state to minimize the mean energy. I checked the answer by diagonalizing the matrix. The number on the vertical axis belongs to that encoded system. It gives me neither the black hole’s mass energy nor the energy of an escaping photon.
+The four qubits on my poster encode a state with sixteen amplitudes. The radius is a number I supply before each run. Each point is a separate, static calculation. The vertical axis measures the energy of the encoded particle model. The curves disagreed, and going back through the equations helped me understand why.
+
+[Hawking radiation](https://arxiv.org/abs/2112.15508) led me to the paper. Information loss was the question I raised on [slide 3](Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf). My 2022 calculation stopped at energy versus radius. I added a [scalar radiation spectrum](https://tihulu.github.io/400-Project-METU/#hawking) later using a separate thermal law and transmission probabilities.
 
 For example, at $M=5$, $r=1$, the poster model gives **0.134282 in model units**. The ground state has three squared-momentum contributions, $0,\pi/8,0$. The middle one cannot vanish while both neighbors are zero because they share qubits. [Try changing the four signs](https://tihulu.github.io/400-Project-METU/#paper). With three independent registers the minimum drops to zero. This is the part of the result I find most useful for understanding the encoding.
 
@@ -20,6 +22,20 @@ For example, at $M=5$, $r=1$, the poster model gives **0.134282 in model units**
 | [Section V](https://arxiv.org/pdf/2112.15508#page=4) uses fitted energies and known mass laws to plot temperature and power. | I stopped at energy versus radius and fitted one curve. I can check the fourth-root shape directly from the operator. |
 
 A quick check explains why I keep the radiation calculation separate. Change $(M,r)$ from $(5,5)$ to $(10,10)$. Both give the **same matrix** and the same minimum, 0.108648, because the scale depends on $M/r$. The Hawking temperature at infinity, $T_H=1/(8\pi M)$ in natural units, halves. I need additional physics to predict a spectrum. [Equations, assumptions and sources](further/sources.md)
+
+## Did I give both calculations the same Hamiltonian?
+
+I now check the operators before running VQE. I use $K=\tfrac12\sum_i P_i^2$ for the three overlapping pairs of qubits and $s=\tfrac12(1+M/(2r))^{1/4}$ for the poster’s radial factor.
+
+$$
+H_5^{(d)}=sK,\qquad H_{11}=H_{12}=2sK .
+$$
+
+- **The paper.** With the same momenta, embedding and energy units, the inner halves in [Eq. (5)](https://arxiv.org/pdf/2112.15508#page=2) disappear in [Eq. (11)](https://arxiv.org/pdf/2112.15508#page=3). Eq. (12) expands (11) correctly. All eight coefficients in my [active Pauli sum](hawkingrad.py#L82-L89) are twice those of $K$. The ground state survives this rescaling. Every energy doubles. I keep (5) to reproduce the poster. The equations alone cannot tell me which normalization the authors intended.
+- **My code.** The line [`Hp = Hmtrxcm`](hawkingrad.py#L115-L121) reused the previous matrix. [Try setting the mass to zero](https://tihulu.github.io/400-Project-METU/#check). Every radius should give an identical matrix. My loop still halves the energy at each step, even with exact diagonalization.
+- **The physics.** If $\gamma_{ij}=\psi^4\delta_{ij}$, its inverse contains $\psi^{-4}$. Inversion alone cannot give the $\psi^{1/4}$ in (5). The particle interpretation motivates the kinetic terms. A derivation of the dynamics also needs a choice of time and an action.
+
+[Run the equation checks and the spherical shell example](notebooks/hamiltonian-check.ipynb) · [Derive the particle Hamiltonian](docs/model.md#particle-action) · [Read the paper alongside my source notes](further/sources.md#normalization)
 
 ## Why did the curves come apart below r = 1?
 
@@ -98,7 +114,7 @@ For a Pauli string $P$, $c_P=2^{-q}\operatorname{Tr}(PK)$. At $q=4$ the [eight n
 
 For the spatial kinetic energy I get $H_\Sigma=\psi^{-4}p^2/(2m)$ with $\psi=1+M/(2\rho)$. In the 2022 code I used the fourth root from the paper. Keeping the same momentum grid, at $M=5$, $m=1$ and $\rho=1$ I find **0.00130845**. Eq. 5 gives **0.13428172** and Eq. 12 gives **0.26856345**. They already differ before the optimizer runs. The energy at infinity has an extra redshift factor and includes rest mass.
 
-I then let the wavefunction extend between two walls outside the horizon. With 16 radial sites I get 0.00788423 from a two-mode VQE and 0.00788418 by diagonalization. Refining this new problem to 1,024 points gives 0.00790568. The chosen walls set the scale.
+I then let the wavefunction extend between two walls outside the horizon. With 16 radial sites I get 0.00788423 from a two-mode VQE and 0.00788418 by diagonalization. I kept the same walls at $R/M=2.5$ and $6$ and repeated the calculation on [three grids](notebooks/hamiltonian-check.ipynb) uniform in proper distance, areal radius and isotropic radius. At 1,024 interior sites all three give 0.00790568 to eight decimal places. The walls set the energy scale.
 
 [Compare the curves](https://tihulu.github.io/400-Project-METU/#hamiltonian) · [Derivation](further/hamiltonian.md) · [Executed notebook](notebooks/hamiltonian.ipynb) · [100 radii](further/hamiltonian.csv) · [Grid convergence](further/shell.csv)
 
@@ -121,7 +137,7 @@ With an independent 4,096-shot readout, eight of those ten Rotosolve results wer
 
 ## Reproduce the results
 
-Use the full repository and Python 3.12. I saved the plots and tables in [all five notebooks](notebooks/README.md). These commands open the radius study on Linux or macOS.
+Use the full repository and Python 3.12. I saved the plots and tables in [the notebooks](notebooks/README.md). These commands open the radius study on Linux or macOS.
 
 ```bash
 git clone https://github.com/Tihulu/400-Project-METU.git

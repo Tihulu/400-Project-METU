@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="LANG"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>«Schwarzschild, VQE and the two energy curves|Schwarzschild, VQE ve iki enerji eğrisi» · «METU Physics 400|ODTÜ Fizik 400»</title>
-<meta name="description" content="«I revisited my 2022 Schwarzschild VQE experiment to find out why two estimates of the same energy diverged at small radii. By Çağıl Benibol.|2022’de Schwarzschild geometrisi için yaptığım VQE hesabına geri döndüm. Küçük yarıçaplarda iki enerji eğrisi neden ayrılıyor? Çağıl Benibol.»">
+<title>«A test particle near a black hole · VQE|Kara delik yakınında bir deneme parçacığı · VQE» · «METU Physics 400|ODTÜ Fizik 400»</title>
+<meta name="description" content="«My PHYS 400 experiment on the lowest kinetic energy of a test particle in a Schwarzschild-inspired model. Check the paper and repeat the radius scan. Çağıl Benibol.|Schwarzschild geometrisinden esinlenen bir modelde deneme parçacığının en düşük kinetik enerjisini VQE ile hesapladım. Makaledeki denklemleri sınayıp yarıçap taramasını tekrarla. Çağıl Benibol.»">
 <meta name="theme-color" content="#070a10"><link rel="icon" href="orbit.svg">
 <link rel="stylesheet" href="type.css"><link rel="stylesheet" href="math.css"><link rel="stylesheet" href="lab.css">
 <script defer src="lab-data.js"></script><script defer src="lab.js"></script></head>
@@ -20,8 +20,8 @@
 <div class="sky"><img id="hole" src="schwarzschild.webp" fetchpriority="high" alt="«Illustration of light bending around a dark central shadow and a bright accretion disk.|Karanlık merkez çevresinde bükülen ışığın ve parlak yığılma diskinin temsili görünümü.»"></div>
 <div class="wrap lead">
 <div class="eyebrow"><span></span>«Schwarzschild geometry|Schwarzschild geometrisi» &nbsp; / &nbsp; VQE</div>
-<h1>«A black hole,<br><em>two curves</em>|Bir kara delik,<br><em>iki eğri</em>»</h1>
-<p>«I used four qubits to estimate the ground energy of a particle model. What does that number tell me about a black hole, and why did my two curves disagree?|Dört kübitle bir parçacık modelinin en düşük enerjisini hesapladım. Bu sayı bana kara delikle ilgili ne söylüyor? İki eğrim neden birbirini tutmadı?»</p>
+<h1>«A particle near<br><em>a black hole</em>|Kara deliğin<br>yakınında<br><em>bir parçacık</em>»</h1>
+<p>«How does a test particle’s lowest kinetic energy change with radius? In 2022 I compared a four-qubit estimate with a matrix calculation. Why did the curves disagree?|Bir deneme parçacığının en düşük kinetik enerjisi yarıçapla nasıl değişir? 2022’de dört kübitle bulduğum enerjiyi matrisin en küçük özdeğeriyle karşılaştırdım. Eğriler neden ayrıldı?»</p>
 <div class="heroactions"><a class="btn primary" href="#paper">ICON(book)«What I measured|Neyi ölçtüm?»</a><button type="button" class="btn" id="present">ICON(play)«Presentation|Sunum»</button></div>
 <p class="author">Çağıl Benibol <span>·</span> «Middle East Technical University|Orta Doğu Teknik Üniversitesi»</p>
 </div></div>
@@ -36,16 +36,16 @@
 <div class="modelbody">
 <div><div class="eyebrow">«The question on slide 3|3. slayttaki soru»</div>
 <h2>«Was I getting closer to the horizon?|Ufka yaklaşıyor muydum?»</h2>
-<p>«I started this project wondering whether a black hole could destroy quantum information. I chose a calculation I could check in two ways. How close could a variational quantum eigensolver get to the lowest energy of a discrete kinetic model inspired by a free test particle?|Bu projeye bir kara deliğin kuantum bilgisini yok edip edemeyeceğini merak ederek başladım. İki yoldan sınayabileceğim bir hesap seçtim. Serbest bir deneme parçacığından esinlenerek kurduğum kinetik enerji modelinin en küçük özdeğerine varyasyonel kuantum özdeğer çözücüsüyle ne kadar yaklaşabilirdim?»</p>
+<p>«My talk opened with a question about information loss. The experiment itself was a static calculation. I held the source mass M fixed and varied r. At each point a variational quantum eigensolver (VQE) searched for the minimum of a finite kinetic operator.|Sunuma bilgi kaybıyla ilgili bir soruyla başlamıştım. Deneyde statik bir hesap yaptım. Kaynak kütlesini M’de sabit tutup r’yi değiştirdim. Her noktada varyasyonel kuantum özdeğer çözücüsüyle (VQE) sonlu bir kinetik enerji operatörünün minimumunu aradım.»</p>
 <div class="eq">[[tex:H(r)=\underbrace{\frac12\left(1+\frac{M}{2r}\right)^{1/4}}_{s(r,M)} K_q]]</div>
 <p>«I used r as a number outside the matrix. At fixed width every energy gets the same positive multiplier. The ground state stays put. If I read r as an isotropic radius ρ, the area of a sphere is 4πR², where|Kodda r’yi matrisin dışında bir sayı olarak kullandım. Kübit sayısını sabit tutunca bütün enerjiler aynı pozitif çarpanla değişiyor. Temel durum aynı kalıyor. r’yi izotropik yarıçap ρ olarak alırsam kürenin alanı 4πR² oluyor. İki yarıçap arasındaki bağıntı şöyle.»</p>
 <div class="eq">[[tex:R=\rho\left(1+\frac{M}{2\rho}\right)^2,\quad R_{\min}=2M]]</div>
 <p id="branch" aria-live="polite"></p>
 <div class="jumps"><button id="throat">«Go to ρ = M/2|ρ = M/2’ye git»</button><button id="peak">«Poster peak · r = 0.2|Poster tepesi · r = 0,2»</button></div>
 <details><summary>«Where did the fourth root come from?|Dördüncü dereceden kök nereden geldi?»</summary>
-<p>«I followed|Posterde» <a href="https://arxiv.org/pdf/2112.15508#page=2">Dhaulakhandi &amp; Behera, «Eq. 5|Denklem 5»</a>« on the poster. Slide 9 quotes a different Laplacian convention from Kohli. With p² = −ℏ²∇² I use the positive squared momentum from the code. Inverting the spatial metric produces the power −4. The fourth root is an additional model choice.|’i izledim. 9. slaytta Kohli’den aldığım Laplasyen ifadesinin işareti farklı. Kodda p² = −ℏ²∇² işaretiyle pozitif momentum karesini kullanıyorum. Uzaysal metriğin tersinde kuvvet −4. Dördüncü dereceden kök modele eklenen bir varsayım.»</p>
+<p>«I followed|Posterde» <a href="https://arxiv.org/pdf/2112.15508#page=2">Dhaulakhandi &amp; Behera, «Eq. 5|Denklem 5»</a>« on the poster. Slide 9 quotes a different Laplacian convention from Kohli. With p² = −ℏ²∇² I use the positive squared momentum from the code. Inverting the spatial metric produces the power −4. I keep the fourth root to reproduce the poster.|’i izledim. 9. slaytta Kohli’den aldığım Laplasyen ifadesinin işareti farklı. Kodda p² = −ℏ²∇² işaretiyle pozitif momentum karesini kullanıyorum. Uzaysal metriğin tersinde kuvvet −4. Posteri yeniden üretirken dördüncü dereceden kökü koruyorum.»</p>
 <p>«Slide 15 mentions five solar masses. The code only sets G = 1 and M = 5, so I report model units. On this slice the two branches meet at ρ = M/2. For M = 5 the step from 1 down to 0.2 increases R from 12.25 to 36.45. Neither branch traces an infalling observer inside the horizon.|15. slaytta beş Güneş kütlesinden söz ettim. Kodda yalnızca G = 1 ve M = 5 seçtiğim için sonuçları model biriminde veriyorum. İki dal ρ = M/2’de birleşiyor. M = 5 için 1’den 0,2’ye inince R değeri 12,25’ten 36,45’e yükseliyor. Bu kesitin iki dalı da ufuktan içeri düşen bir gözlemcinin yolunu vermiyor.»</p>
-<a href="ROOT_URLfurther/sources.SUFFIXmd">«My notes on the sources|Kaynaklara ilişkin notlarım»</a></details>
+<a href="#metriccheck">«Check the inverse|Ters metriği kontrol et» →</a> · <a href="ROOT_URLfurther/sources.SUFFIXmd">«My notes on the sources|Kaynaklara ilişkin notlarım»</a></details>
 </div>
 <div class="plot">
 <div class="flex spread"><h3>«Energy vs. radius|Enerji ve yarıçap»</h3><div id="widths" aria-label="«Qubits|Kübit sayısı»" role="group"><span>«Qubits|Kübit»</span>WIDTHS</div></div>
@@ -68,7 +68,7 @@ EXPERIMENTS
 <section id="notebooks" class="band"><div class="wrap">
 <div class="eyebrow">«Reproducibility|Yeniden üretilebilirlik»</div>
 <h2>«Run the experiments|Deneyleri çalıştır»</h2>
-<p class="intro">«Read the saved results on GitHub or run the notebooks locally. The radius study reads the archive and the results in the full repository. Once installed, all five notebooks work offline.|Kayıtlı sonuçları GitHub’da inceleyebilir veya defterleri kendi bilgisayarında çalıştırabilirsin. Yarıçap incelemesi depodaki arşiv ve veri dosyalarını kullanıyor. Kurulumdan sonra beş çalışma da çevrimdışı çalışıyor.»</p>
+<p class="intro">«Read the saved results on GitHub or run the notebooks locally. The radius study reads the archive and the results in the full repository. Once installed, the notebooks run offline.|Kayıtlı sonuçları GitHub’da inceleyebilir veya defterleri kendi bilgisayarında çalıştırabilirsin. Yarıçap incelemesi depodaki arşiv ve veri dosyalarını kullanıyor. Kurulumdan sonra defterler çevrimdışı çalışıyor.»</p>
 <div class="resources">RESOURCES</div>
 <details open><summary>«Set up a local experiment|Yerel deney ortamı»</summary>
 <p>«In a terminal with Git and Python 3.12, create a clean environment. In JupyterLab choose Kernel → Restart Kernel and Run All Cells.|Git ve Python 3.12 kurulu bir bilgisayarda terminali açıp temiz bir ortam oluştur. JupyterLab’de Kernel → Restart Kernel and Run All Cells seçeneğiyle tüm hücreleri çalıştır.»</p>
@@ -79,7 +79,7 @@ SETUP
 IBMSET
 <p>«Follow IBM’s|IBM’in» <a href="https://quantum.cloud.ibm.com/docs/en/guides/initialize-account">«account guide|hesap kılavuzunu»</a> «to configure access outside the notebook. Keep tokens out of shared code. Check your allocation and any charges before changing |izleyerek defterin dışında erişim ayarlarını yap. Erişim anahtarını paylaşılan koda yazma. Kota ve ücretleri kontrol ettikten sonra defterde »<code>SEND_TO_QPU</code> «in the notebook or|veya örnek betikte» <code>RUN_ON_QPU</code> «in the script to |değişkenini »<code>True</code>«.| yapabilirsin.»</p>
 </details>
-<div class="more"><a href="ROOT_URLdocs/model.SUFFIXmd">«Derivation and references|Türetim ve kaynaklar»</a><a href="REPO_URL/tree/main/reproduction/reference">«Reference data|Referans verileri»</a><a href="REPO_URL/tree/main/web">«Website source|Sitenin kaynak kodu»</a><a href="REPO_URL/blob/main/README.SUFFIXmd">«Repository guide|Depo rehberi»</a></div>
+<div class="more"><a href="ROOT_URLexamples/phys400/two-scripts.ipynb">«Both original scripts revisited (EN)|İki eski betiğin yeni çözümleri (EN)»</a><a href="ROOT_URLdocs/model.SUFFIXmd">«Derivation and references|Türetim ve kaynaklar»</a><a href="REPO_URL/tree/main/reproduction/reference">«Reference data|Referans verileri»</a><a href="REPO_URL/tree/main/web">«Website source|Sitenin kaynak kodu»</a><a href="REPO_URL/blob/main/README.SUFFIXmd">«Repository guide|Depo rehberi»</a></div>
 </div></section>
 </main>
 <footer><div class="wrap">

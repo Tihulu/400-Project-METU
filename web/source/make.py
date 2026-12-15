@@ -35,6 +35,7 @@ lessons=lessons.replace('BITLAB',bits)+'''<div class="flex spread guidepager"><b
 resources=''
 for i,(file,title,description) in enumerate([
 ('hamiltonian','«Deriving the Hamiltonian|Hamiltonyeni türetmek»','«Start with the action, test the printed equations and solve a radial problem using two grids and a four-qubit circuit.|Eylemden başla, makaledeki denklemleri sına ve radyal problemi iki ızgara ve dört kübitli bir devreyle çöz.»'),
+('hamiltonian-check','«Which Hamiltonian?|Hangi Hamiltonyen?»','«Rebuild Eqs. (5) and (11)–(12), remove the source mass and derive a particle Hamiltonian from the action. Try a radial wavefunction in a shell.|(5), (11) ve (12)’yi kur. Kütleyi sıfırlayıp eski döngüyü sına. Parçacık eyleminden Hamiltonyeni türet ve küresel kabukta bir dalga fonksiyonu dene.»'),
 ('radius-study','«Why the curve rises|Eğri neden yükseliyor?»','«I revisit the peak on slide 14, compare six optimization methods and calculate the outgoing spectrum of a scalar field.|14. slayttaki tepeyi yeniden inceliyorum. Altı optimizasyon yöntemini karşılaştırıp skaler alanın ışıma spektrumunu hesaplıyorum.»'),
 ('bases-to-device','«From bases to a device|Bazlardan kuantum işlemcisine»','«Position and momentum, Pauli traces, VQE and a measured circuit. Includes an optional IBM experiment.|Konum ve momentum, Pauli izleri, VQE ve ölçüm devresi. İsteğe bağlı bir IBM deneyi içerir.»'),
 ('variable-width','«Four to eight qubits|Dört kübitten sekiz kübite»','«Change the register width. Compare spectra, Pauli term counts and entanglement across a cut.|Kübit sayısını değiştir. Spektrumları, Pauli terimlerinin sayılarını ve iki alt sistem arasındaki dolanıklığı karşılaştır.»'),
@@ -48,12 +49,12 @@ def setup(ibm):
  script=pre+f"""python3.12 -m venv {v}
 source {v}/bin/activate
 python -m pip install -r notebooks/requirements{'-ibm' if ibm else ''}.txt
-python -m jupyterlab notebooks/bases-to-device.SUFFIXipynb"""
+python -m jupyterlab notebooks/{"bases-to-device" if ibm else "hamiltonian-check"}.SUFFIXipynb"""
  return '<div class="snippet"><div><span>Linux / macOS</span><button class="copy">ICON(copy)«Copy|Kopyala»</button></div><pre><code>'+script+'</code></pre></div>'
 widths=''.join('<button data-width="%d" aria-pressed="%s">%d</button>'%(q,str(q==4).lower(),q) for q in range(4,9))
 deck=[
 ('«A black hole, two curves|Bir kara delik, iki eğri»',
-'«I started with a question about information loss. What did I actually measure on my quantum circuit?|Bilgi kaybıyla ilgili bir soruyla yola çıktım. Peki kuantum devremde aslında ne ölçtüm?»',
+'«I used VQE to estimate a test particle’s lowest kinetic energy at fixed radii. Why did my circuit and my matrix disagree?|VQE ile bir deneme parçacığının en düşük kinetik enerjisini farklı yarıçaplarda hesapladım. Devrem ve matrisim neden farklı sonuç verdi?»',
 '<p class="byline">Çağıl Benibol · «METU Physics|ODTÜ Fizik» · 2022</p>'),
 ('«Start with a known answer|Önce çözümünü bildiğimiz bir sistem»',
 '«Keep the lowest 16 number states of one oscillator. Its ground energy is ½. Two independent copies give 256 states and ground energy 1.|Bir osilatörün en düşük 16 sayı durumunu alalım. Temel durum enerjisi ½ olur. İki bağımsız kopya için 256 durum elde ederiz ve temel durum enerjisi 1 olur.»',
@@ -62,7 +63,7 @@ r'[[tex:H_1=\tfrac12(Q^2+P^2),\quad H_2=H_1\otimes I+I\otimes H_1]]<p>«The 2022
 '«A single occupied position bin has equal probabilities in all four momentum bins. Transforming back recovers the initial amplitudes.|Tek bir konum noktasında yoğunlaşmış durumun dört momentum değerinde de olasılığı eşittir. Ters dönüşüm başlangıç genliklerini geri verir.»',
 r'[[tex:F_{jk}=\tfrac12 e^{2\pi i jk/4},\quad \psi_p=F\psi_x]][[tex:P_d=F^\dagger D F,\quad D=\sqrt{\pi/8}\,\mathrm{diag}(-2,-1,0,1)]]'),
 ('«Three overlapping pairs|Ortak kübitli üç çift»',
-'«Set B equal to the squared momentum matrix. On four qubits its three copies act on adjacent pairs. The radial coefficient is a model assumption.|B momentum matrisinin karesi olsun. Dört kübit üzerinde üç kopya, komşu çiftlere etki eder. Yarıçapa bağlı çarpan modelin bir varsayımıdır.»',
+'«Set B equal to the squared momentum matrix. On four qubits its three copies act on adjacent pairs. The inverse spatial metric contains ψ⁻⁴. The fourth root on my poster needs another argument.|B momentum matrisinin karesi olsun. Dört kübit üzerinde üç kopya, komşu çiftlere etki eder. Ters uzaysal metrikte ψ⁻⁴ var. Posterdeki dördüncü dereceden kök ayrıca gerekçelendirilmeli.»',
 r'[[tex:K=\tfrac12(B\otimes I_4+I_2\otimes B\otimes I_2+I_4\otimes B)]][[tex:H(r)=\tfrac12\left(1+\tfrac M{2r}\right)^{1/4}K=sK]]'),
 ('«Eight Pauli terms survive|Geriye sekiz Pauli terimi kalır»',
 '«Project K onto 256 Pauli strings. In the poster example the surviving strings contain only I and X, so one measurement setting suffices.|K operatörünü 256 Pauli dizgesine izdüşürelim. Posterdeki örnekte kalan terimlerde yalnızca I ve X var. Bu yüzden tek bir ölçüm bazı yeterlidir.»',
@@ -100,8 +101,8 @@ deck.insert(5,(
 r'[[tex:(\langle B_{32}\rangle,\langle B_{21}\rangle,\langle B_{10}\rangle)=(0,\pi/8,0)]][[tex:\min\langle K\rangle=\pi/16]]'))
 deck.insert(6,(
 '«What I borrowed from the paper|Makaleden ne aldım?»',
-'«My poster follows Eq. 5. The Pauli terms in Eq. 12 give twice its energy. The authors compared three circuits and used mass laws to plot temperature and power. I compared optimizers at one mass.|Posterim 5. denklemi izliyor. 12. denklemdeki Pauli terimlerinden iki kat enerji çıkıyor. Yazarlar üç devreyi karşılaştırıp kütle bağıntılarıyla sıcaklık ve güç grafikleri çizdiler. Ben tek kütlede optimizasyon yöntemlerini kıyasladım.»',
-r'[[tex:H_5=sK,\quad H_{12}=2sK]]<p>Dhaulakhandi &amp; Behera · arXiv:2112.15508</p>'))
+'«Eq. 5 in my poster has a half inside each kinetic term. Eq. 11 drops it. Eq. 12 expands Eq. 11 correctly. My circuit used those doubled coefficients. With the same momentum grid the minimizing state survives while the energy doubles.|Posterde kullandığım (5)’te her momentum karesi ikiye bölünüyor. (11)’de bu bölen yok. (12), (11)’in doğru açılımı. Devremde bu katsayıları kullandım. Aynı ızgarada temel durum korunuyor, enerji ikiye katlanıyor.»',
+r'[[tex:H_5^{(d)}=sK,\quad H_{11}=H_{12}=2sK]]<p>Dhaulakhandi &amp; Behera · arXiv:2112.15508</p>'))
 deck.append((
 '«Two masses, one matrix|İki kütle, bir matris»',
 '«If I double M and r together the register sees the same Hamiltonian. Yet the Hawking temperature at infinity halves. I need a separate physical input to go from the matrix to radiation.|M ve r’yi birlikte iki katına çıkarırsam yazmaçta aynı Hamiltonyen kalıyor. Oysa sonsuzdaki Hawking sıcaklığı yarıya iniyor. Matristen ışımaya geçmek için ayrı bir fiziksel bilgi gerekiyor.»',
@@ -118,7 +119,11 @@ deck.insert(8,(
 '«A wavefunction between two walls|İki duvar arasında dalga fonksiyonu»',
 '«I chose walls outside the horizon. For 16 radial sites a two-mode VQE gives 0.00788423 against 0.00788418 exactly. Refining the grid to 1,024 points raises the result to 0.00790568.|Duvarları ufkun dışında seçtim. 16 radyal noktada iki modlu VQE 0,00788423, kesin çözüm 0,00788418 veriyor. Izgarayı 1.024 noktaya sıklaştırınca sonuç 0,00790568 oluyor.»',
 r'[[tex:H_u=\frac1{2m}\left(-\partial_s^2+\frac{M}{R^3}\right),\quad 2.5<R/M<6]]'))
-slides=''
+deck.insert(7,(
+'«Would this happen in flat space?|Düz uzayda da olur mu?»',
+'«I set M to zero. At each radius I should get the same matrix. My loop multiplies the preceding matrix by ½ at every step. The energy falls even with no gravity and no optimizer.|M’yi sıfırladım. Her yarıçapta aynı matrisi elde etmeliyim. Döngüm her adımda bir önceki matrisi ½ ile çarpıyor. Kütleçekimi ve optimizasyon olmadan da enerji azalıyor.»',
+r'[[tex:s=\tfrac12,\quad E_i^{\rm loop}=2^{1-i}\tfrac{\pi}{16}]][[tex:0.19635\;\to\;0.09817\;\to\;0.04909]]'))
+slides='' 
 for i,(title,story,formula) in enumerate(deck):
  slides+='<article'+(' hidden' if i else ' class="first"')+'><h2>'+title+'</h2><p>'+story+'</p><div class="slideformula">'+formula+'</div></article>'
 s=src.joinpath('page.template').read_text()

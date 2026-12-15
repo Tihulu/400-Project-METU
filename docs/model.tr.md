@@ -1,10 +1,10 @@
-# Metrikten dört kübitlik Hamiltonyene
+# Deneme parçacığı modeli ve dört kübitli gösterimi
 
 [Projeye dön](../README.tr.md) · [English](model.md) · [Poster](../Project%20poster%20400.pdf) · [Sunum](../Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf)
 
 Artık [iki parçacık Hamiltonyenini de türetiyorum](../further/hamiltonian.tr.md) ve [iki ızgarayı karşılaştırıyorum](../notebooks/hamiltonian.tr.ipynb). Aşağıda dördüncü dereceden kök posterdeki seçimi gösteriyor.
 
-2022’deki sunuma tersinirlik sorusuyla başlamıştım. Schwarzschild uzayzamanının bir uzay kesitinde serbest bir parçacık alıp kuantum devresiyle ne hesaplayabileceğime baktım. Seçtiğim nicelik, farklı yarıçap değerleri için sonlu boyutlu bir Hamiltonyenin en küçük özdeğeriydi. Her noktada hesabı yeniden başlattım. Dolayısıyla bir noktadan öbürüne geçerken ufka düşen bir parçacığın durumunu izlemiyordum.
+2022’deki sunuma tersinirlik sorusuyla başlamıştım. Schwarzschild uzayzamanının bir uzay kesitinde serbest bir parçacık alıp kuantum devresiyle ne hesaplayabileceğime baktım. Seçtiğim nicelik, farklı yarıçap değerleri için sonlu boyutlu bir Hamiltonyenin en küçük özdeğeriydi. Referans matrisini her noktada baştan kurdum. Eski devre döngüsünde ise önceki çarpanları yanlışlıkla ileri taşıdım. Dolayısıyla bir noktadan öbürüne geçerken ufka düşen bir parçacığın durumunu izlemiyordum.
 
 3. slayttaki bir cümlemi de düzeltmem gerekiyor. [Kohli](https://arxiv.org/abs/1110.6204), kendi koordinatlarında dalga fonksiyonunun belirli koşullarda tekillikte sıfıra gitmesini tartışıyor ve geometrik yaklaşımın sınırını belirtiyor. Ben bu ifadeyi olay ufkuna taşımışım. Dalga fonksiyonunun bir noktada sıfır olması ya da iki enerji eğrisinin uyuşmaması, buharlaşma sırasında üniterliğin bozulduğunu göstermez. [Sunum ve posterdeki kaynaklara](../further/sources.tr.md) bu gözle yeniden baktım.
 
@@ -46,6 +46,35 @@ Posterdeki “3+0” ifadesi burada, zaman evrimi izlenmeden uzaysal bir kesit �
 
 Aşağıda $r$, kodda dışarıdan verilen tarama parametresi. Kod $G=1$ ve $M=5$ kullanıyor. Sunumda beş Güneş kütlesinden söz edilse de kodda Güneş kütlesinden model birimlerine veya enerjiden SI birimlerine dönüşüm bulunmuyor. Sayısal sonuçlar model birimlerinde veriliyor.
 
+<a name="particle-action"></a>
+
+### Parçacığın eyleminden hangi Hamiltonyen çıkıyor?
+
+Kara deliğin kütlesini $M$, deneme parçacığının durgun kütlesini $\mu>0$ ile gösteriyorum. $p^2=\delta^{ij}p_i p_j$ kanonik momentum bileşenlerinin karelerinin toplamı. İzotropik koordinatlara geçmek için açılarla birlikte radyal değişkeni de dönüştürmek gerekiyor. Statik dış bölgede $\rho>M/2$ için [çizgi elemanı](https://arxiv.org/pdf/gr-qc/9608050#page=4)
+
+$$
+ds^2=-\alpha^2dt^2+\gamma_{ij}dx^i dx^j,\qquad
+\alpha=\frac{1-M/(2\rho)}{1+M/(2\rho)},\qquad \gamma_{ij}=\psi^4\delta_{ij}.
+$$
+
+Koordinat zamanı $t$ ve $v^i=dx^i/dt$ ile çalışırsam göreli parçacık eylemi $S=-\mu\int d\tau$ olur. [Legendre dönüşümünü](https://arxiv.org/pdf/1508.06755#page=5) uyguladığımda
+
+$$
+L=-\mu\sqrt{\alpha^2-\gamma_{ij}v^iv^j},\qquad
+H_t=p_iv^i-L=\alpha\sqrt{\mu^2+\psi^{-4}p^2}
+$$
+
+elde ederim. Bu, $t$ zamanına eşlenik klasik enerjidir. Yerel momentum küçükken ilk terimler $\alpha\mu+\alpha\psi^{-4}p^2/(2\mu)$ olur. Durgun kütleden gelen terim konuma bağlıdır. Korunan enerji $E$ sabitken izinli bölgedeki Jacobi metriği de $(E^2/\alpha^2-\mu^2)\gamma_{ij}$ olur [Gibbons, (2.11)](https://arxiv.org/pdf/1508.06755#page=6).
+
+Uzaysal bir manifold üzerinde göreli olmayan bir parçacık seçmek ayrı bir problem. $L_{\rm sp}=\mu\gamma_{ij}\dot x^i\dot x^j/2$ ile başlarsam $H_{\rm sp}=\psi^{-4}p^2/(2\mu)$ bulurum. [Laplace–Beltrami sıralamasını](https://arxiv.org/pdf/hep-th/9602095#page=3) ve $\hbar=1$ seçimini kullanıp ek eğrilik terimi koymazsam uzaysal operatör skaler dalga fonksiyonu $f$ üzerine şöyle etki eder.
+
+$$
+\widehat H_{\rm sp} f=-\frac{1}{2\mu\psi^6}\nabla\cdot(\psi^2\nabla f),
+\qquad dV=\psi^6d^3x .
+$$
+
+Türev, konuma bağlı $\psi$ çarpanına da etki ediyor. Bu yüzden eski matrisin önündeki üssü değiştirmekle yetinemem. [Çalıştırılmış defterde](../notebooks/hamiltonian-check.tr.ipynb) aynı $2{,}5<R/M<6$ kabuğunda, bu kez izotropik yarıçapta eşit aralıklı üçüncü bir ızgara kullanarak, her iki sınırda sıfır olan bir radyal dalga fonksiyonunu ele aldım. Duvarların yeri ve operatör sıralaması benim seçimim. Böylece düz uzay limitini bildiğim bir özdeğer problemini sınayabildim. Posterde böyle duvarlar yoktu.
+
 ## 3. Ayrık operatörü kurmak
 
 12. slaytta ve [matrisleri kuran kodda](../hawkingrad.py#L22-L80) dört nokta kullanılıyor. $j,k=0,1,2,3$ için konum operatörü ve ayrık Fourier dönüşümü, momentum operatörünü belirliyor.
@@ -86,7 +115,7 @@ $$
 
 $(+,+),(+,-),(-,+),(-,-)$ işaret çiftleri için özdeğerler sırasıyla $\pi/2,0,\pi/8,\pi/8$. Yalnız $(+,-)$ çiftinde sıfır elde ediyorum. Komşu iki çiftin aynı anda bu işaretleri alması imkânsız. Temel durumda üç beklenen değer $(0,\pi/8,0)$ oluyor. $K$ içindeki yarım çarpanıyla $\pi/16$ kalıyor. Dört düzeyli üç bağımsız yazmaçta ise bütün momentumları aynı anda sıfır seçebilirim. [İşaretleri değiştirerek dene.](https://tihulu.github.io/400-Project-METU/tr.html#paper)
 
-Alıştığımız $p^2/(2m)$ gösteriminde deneme parçacığının kütlesini birim seçmiş oluyorum. Diğer kütle $M$ arka plan geometrisine ait. Modelde bir parçacık türü tanımlamadım veya ızgaraya fiziksel bir dalga boyu ölçeği vermedim. Dört kübitte hazırladığım deneme durumuyla sonlu bir kinetik enerji operatörünün minimumunu arıyorum. Bu değer, kaynağın enerjisinden de yayılan bir kuantanın $\hbar\omega$ enerjisinden de farklı. [Makale karşılaştırmasında](../further/sources.tr.md) ve [ayrı ışıma hesabında](../further/hawking.py) hangi girdileri kullandığımı açıkladım.
+Tek başına $K$’yı, parçacığın kütlesini birim aldığım bir kinetik enerji terimi olarak okuyorum. Ayrıca $s$ içinde de bir ½ olduğundan posterdeki ifade $M=0$ için $K/2$ veriyor. Diğer kütle $M$ arka plan geometrisine ait. Modelde bir parçacık türü tanımlamadım veya ızgaraya fiziksel bir dalga boyu ölçeği vermedim. Dört kübitte hazırladığım deneme durumuyla sonlu bir kinetik enerji operatörünün minimumunu arıyorum. Bu değer, kaynağın enerjisinden de yayılan bir kuantanın $\hbar\omega$ enerjisinden de farklı. [Makale karşılaştırmasında](../further/sources.tr.md) ve [ayrı ışıma hesabında](../further/hawking.py) hangi girdileri kullandığımı açıkladım.
 
 ## 4. Aynı problemi iki yoldan çözmek
 

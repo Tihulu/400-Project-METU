@@ -2,13 +2,14 @@
 
 [English](https://tihulu.github.io/400-Project-METU/) · [Türkçe](https://tihulu.github.io/400-Project-METU/tr.html) · [Presentation](https://tihulu.github.io/400-Project-METU/#presentation) · [Sunum](https://tihulu.github.io/400-Project-METU/tr.html#presentation) · [Executed notebooks](../notebooks/)
 
-I built this page around the two curves in my 2022 talk. The [19-slide presentation](https://tihulu.github.io/400-Project-METU/#presentation) supports arrow keys, swipes and Escape. The [original slides](../Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf) are still available.
+I built this page around the two curves in my 2022 talk. The [20-slide presentation](https://tihulu.github.io/400-Project-METU/#presentation) supports arrow keys, swipes and Escape. The [original slides](../Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf) are still available.
 
 | Panel | Where the values come from |
 | --- | --- |
 | [Hamiltonian from the action](https://tihulu.github.io/400-Project-METU/#hamiltonian) | [100 radii](../further/hamiltonian.csv) compare Eqs. 5 and 12 with the spatial coefficient. Expand the radial example to inspect [seven pairs of grid calculations](../further/shell.csv). The signed static chart is restricted to the selected exterior for the energy at infinity. |
 | [Model](https://tihulu.github.io/400-Project-METU/#model) | The browser multiplies the exact $K_q$ minima from the [width study](../notebooks/variable-width.ipynb) by the radial scale. The CSV spans 0.1 to 6.0 in steps of 0.05. |
 | [Paper and code](https://tihulu.github.io/400-Project-METU/#paper) | Use the four sign buttons to test which terms contribute to the energy. Compare two masses at a fixed radius or fixed radius-to-mass ratio. |
+| [Which Hamiltonian?](https://tihulu.github.io/400-Project-METU/#check) | Compare the independent reference, the Pauli sum applied once and the accumulated minimum. Start at either end of 39 radii or remove the source mass. The [worked notebook](../notebooks/hamiltonian-check.ipynb) checks the same three curves. |
 | [Hawking spectrum](https://tihulu.github.io/400-Project-METU/#hawking) | A new calculation for a massless scalar field using [30 sampled frequencies](../further/hawking.csv). The tab switches between number and energy spectra. |
 | [2022 results](https://tihulu.github.io/400-Project-METU/#runs) | Six saved plots up to 3.9. Their radius cursor is independent of the model above. [Pixel measurements](../further/radius_audit.csv) include a two-pixel tolerance for comparison. |
 | [Optimizers](https://tihulu.github.io/400-Project-METU/#optimizers) and [Lanczos](https://tihulu.github.io/400-Project-METU/#lanczos) | I ran 120 fits and 13 eigenvalue calculations locally. The browser reads the results embedded at build time. |
@@ -62,6 +63,8 @@ python web/source/verify.py
 Ana klasörde yukarıdaki yerel sunucu komutunu çalıştırıp [Türkçe sayfayı](http://127.0.0.1:8000/tr.html) aç. Kütle, yarıçap ve kübit sayısı üstteki enerji grafiğini belirler. Eski sonuçların sürgüsü bu ayarlardan bağımsızdır. Sunumda ok tuşlarını kullanabilir veya ekranı kaydırabilirsin. Esc sunumu kapatır. [Yeni deneyler](https://tihulu.github.io/400-Project-METU/tr.html#further) bölümünde [Hamiltonyenleri karşılaştırabilir](https://tihulu.github.io/400-Project-METU/tr.html#hamiltonian), altı optimizasyon yöntemini karşılaştırabilir, kübit sayısını 16’ya kadar artırabilir, saflığın zamanla değişimini ve dalganın ne kadarının ufka ulaştığını inceleyebilirsin. Sayfalara veriyi [hesaplama betiklerinin](../further/README.tr.md) ürettiği tablolardan aktardım.
 
 [Defter ortamında](../notebooks/README.tr.md) `python web/source/verify.py` komutu beş spektrumu yeniden hesaplar, görselleri özgün kayıtla ve sitedeki kodu betikle karşılaştırır. Kaynak şablonlarını değiştirirsen yukarıdaki yeniden üretim komutlarını sırayla çalıştır. [Makale karşılaştırmasında](https://tihulu.github.io/400-Project-METU/tr.html#paper) dört işareti değiştirerek hangi çiftin enerjiye katkı verdiğini, [spektrumda](https://tihulu.github.io/400-Project-METU/tr.html#hawking) parçacık sayısı ile enerji arasındaki farkı görebilirsin. Kapaktaki yığılma diski temsili bir görselleştirmedir.
+
+[Sıfır kütle deneyinde](https://tihulu.github.io/400-Project-METU/tr.html#check) 39 yarıçapı iki yönde de tarayabilirsin. [Defterde](../notebooks/hamiltonian-check.tr.ipynb) aynı deneyi NumPy ile tekrarlayıp deneme parçacığının eyleminden Hamiltonyene nasıl geçildiğini inceleyebilirsin.
 
 ## Licensing
 

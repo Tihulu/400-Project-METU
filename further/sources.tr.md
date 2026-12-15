@@ -27,13 +27,25 @@ Burada $G=1$. [Kodda](../hawkingrad.py#L32-L63) dört noktalı bir ızgara ve $I
 
 Denklem (5)’te her momentum bileşeninin karesi **köşeli parantezin içinde** ikiye bölünüyor. Denklem (11)’de bu bölenler yok. Örneğin Denklem (12)’de parantez içindeki birim matris terimlerinin katsayıları toplamı $9\pi/16$ ediyor. Bu, [$K$’daki katsayının](../reproduction/reference/pauli.csv) iki katı. Üstelik döngüde her adımda operatörün üzerine ölçeklenmiş hâlini yazmışım. Tablodaki sayılar üç operatörün de en küçük özdeğerlerini gösteriyor. Bu değerler optimizasyonun başarısından bağımsız.
 
+<a name="normalization"></a>
+
+### Hangi farkı hata olarak adlandırabilirim?
+
+Momentum tanımını, kübit yerleşimini ve enerji birimini aynı tuttuğumda [arXiv:2112.15508v1](https://arxiv.org/abs/2112.15508v1) içinde (5)’ten (11)’e geçişte bir normalizasyon tutarsızlığı var. (8)’deki Fourier matrisi (10)’daki momentumu veriyor. (12)’deki on iki terim birleşince sekiz terim kalıyor ve (11) elde ediliyor. $s$ çarpanından önce boyuta bölünmüş iz $9\pi/32$’den $9\pi/16$’ya çıkıyor. Üniter bir baz değişimi izi değiştiremez. İki kat fark temel durum uzayını koruyor, her enerji aralığını ikiye katlıyor. Enerji birimi değiştirilseydi bu çarpan açıklanabilirdi. Bu adımda böyle bir dönüşüm göremedim.
+
+$x=r/(GM)=10$ için (5)’ten 0,099380, (12)’den 0,198759 elde ettim. [Şekil 4(b)](https://arxiv.org/pdf/2112.15508#page=6) sağ uçta yaklaşık 0,10’luk kırmızı referans ve 0,20 civarında mavi tahminler gösteriyor. Benim posterimde renkler ters. Bu yaklaşık uyumdan yazarların her çalıştırmada hangi operatörü kullandığını kesin olarak çıkaramam.
+
+Kendi döngümde en açık sınamayı $M=0$ veriyor. Fiziksel girdi aynıysa matris değişmemeli. Oysa $i=1$’den başlayınca $i$. adımın matrisi $2^{1-i}K$ oluyor. [Sıfır kütle deneyi](https://tihulu.github.io/400-Project-METU/tr.html#check) bu kod hatasını optimizasyona gerek kalmadan gösteriyor.
+
+**Dördüncü dereceden kök** ayrı bir sorun. Makalenin atıf yaptığı [Kohli’de (8)–(11)](https://arxiv.org/pdf/1110.6204#page=3) ifadelerine baktım. (10)’da Laplasyenin önünde $\psi^{1/4}$ yazıyor. Laplasyeni yalnız bıraktığımda karşı tarafa $\psi^{-1/4}$ geçmesi gerekirken (11)’de $\psi^4$ yazılmış. Metrik imzasını değiştirmek bu uyuşmazlığı gidermez. [Parçacık eyleminden](../docs/model.tr.md#particle-action) yola çıkarak iki farklı modelde hangi ters metriğin, saatin ve kütlenin hesaba girdiğini gösterdim. [Posteri yeniden üretirken](../notebooks/hamiltonian-check.tr.ipynb) özgün ölçeği korudum.
+
 ## Makaleden ne aldım, kendim neyi sınadım?
 
 Çıkış noktam Dhaulakhandi ve Behera’nın [*Quantum Simulation of Hawking Radiation Using VQE Algorithm on IBM Quantum Computer*](https://arxiv.org/abs/2112.15508) başlıklı ön baskısıydı. Posterde bu çalışmadaki enerji hesabını yeniden kurup bağımsız bir yoldan kontrol etmek istedim. Dördüncü dereceden kök, ızgara ve dört kübitli operatör makalede var. Benim inceleyebildiğim kısım, kullandığım iki operatörün ne kadar uyuştuğu, optimizasyon yönteminin sonucu nasıl etkilediği ve bu enerjiden hangi fiziksel sonuçları çıkarabileceğim.
 
 | Soru | Dhaulakhandi ve Behera | 2022’deki hesabım |
 | --- | --- | --- |
-| Devrede neyi en aza indirdik? | 12. denklemde momentum karelerinden kurulan dört kübitli operatörün beklenen değerini | Aynı Pauli terimlerinden başladım. Döngümde ayrıca her adımın çarpanı bir sonrakine taşındı. |
+| Devrede neyi en aza indirdik? | Ön baskıda (12) ile verilen dört kübitli operatörün beklenen değeri | Aynı Pauli terimlerinden başladım. Döngümde ayrıca her adımın çarpanı bir sonrakine taşındı. |
 | Neyi değiştirdik? | SPSA ile üç deneme devresi, kara delik kütlesi ve uzaklık | Posterde $M=5$ alıp $R_y$ ve CZ kapılı devrede SLSQP ile SPSA’yı karşılaştırdım. Betikte başka bir devre de denedim. |
 | Yatay eksen neydi? | [Şekil 4b](https://arxiv.org/pdf/2112.15508#page=6) üzerinde $GM$ cinsinden uzaklık | Doğrudan `r` sayısı. $M=5$ ve $G=1$ için birimler uyumluysa `r=1`, 0,2 oranına karşılık geliyor. |
 | Ne elde ettik? | Enerji tahminleri, ardından eğri uyumuyla ve kütleye bağlı bilinen bağıntılarla sıcaklık ve güç grafikleri | Matrisin minimumu, varyasyonel tahmin ve bir tarama için eğri uyumu. Önce harmonik osilatörün bilinen spektrumuyla hesabı sınadım. |

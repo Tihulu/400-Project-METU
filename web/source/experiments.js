@@ -84,6 +84,50 @@
   for (const btn of $('pairbits').querySelectorAll('button')){
     btn.onclick=()=>{signs[+btn.dataset.pair]*=-1;pairs();};
   }
+  function checkScan(){
+    const m=$('nomass').checked?0:5, reverse=$('backscan').checked;
+    const i=slide('checkr')-1, r=(i+1)/10, step=reverse?39-i:i+1;
+    const exact=[], twice=[], history=[];
+    let running=Math.PI/8;
+    for(let n=0;n<39;n++){
+      const index=reverse?38-n:n, u=(index+1)/10;
+      const s=.5*(1+m/(2*u))**.25;
+      exact[index]=s*Math.PI/16;
+      twice[index]=s*Math.PI/8;
+      running*=s;
+      history[index]=running;
+    }
+    const names=[t('Eq. 5','Denklem 5'),t('Eq. 12, applied once','Denklem 12, tek adım'),t('My 2022 loop','2022 döngüm')];
+    const colors=['#90c4fc','#87d9cd','#ffbf7e'], data=[exact,twice,history];
+    const format=v=>v<1e-5?scientific(v):number(v,8);
+    const top=m===0 ? .20 : .50, x=k=>47+408*k/38, y=z=>197-170*z/top;
+    let svg='';
+    const ticks=m===0 ? 4 : 5;
+    for(let n=0;n<=ticks;n++){
+      const v=n*top/ticks;
+      svg+=line(47,y(v),455,y(v))+label(39,y(v)+5,number(v,2),'end');
+    }
+    for(const k of [0,9,19,29,38])svg+=label(x(k),219,number((k+1)/10,1));
+    svg+=label(16,14,'E')+label(473,219,'r')+line(x(i),19,x(i),197,'#bec9d8');
+    data.forEach((values,j)=>{
+      const points=values.map((z,k)=>x(k)+','+y(z)).join(' ');
+      svg+='<polyline stroke="'+colors[j]+'" stroke-width="2.6" '+(j===1?'stroke-dasharray="6 4" ':'')+'fill="none" points="'+points+'"/>';
+      svg+='<circle cx="'+x(i)+'" cy="'+y(values[i])+'" r="'+(6-j)+'" fill="'+colors[j]+'" stroke="#121a25" stroke-width="1.3"/>';
+    });
+    $('checkplot').innerHTML=svg;
+    $('checkplot').setAttribute('aria-label',t('Energy against radius. ','Yarıçapa göre enerji. ')+names.map((a,j)=>a+' '+format(data[j][i])).join(', '));
+    $('checkrv').textContent=number(r,1);
+    $('checkr').setAttribute('aria-valuetext',number(r,1));
+    stats('checkvals',names.map((name,j)=>[name,format(data[j][i])]));
+    $('checkpath').textContent='M = '+m+' · '+t('Step ','Adım ')+step+'/39 · '+number(reverse?3.9:.1,1)+' → '+number(r,1)+' · '+t('Model units. Each orange point includes every factor up to that step.','Model birimleri. Her turuncu nokta o adıma kadarki tüm çarpanları içeriyor.');
+  }
+  $('checkr').oninput=$('nomass').onchange=$('backscan').onchange=checkScan;
+  $('checkreset').onclick=()=>{
+    $('nomass').checked=$('backscan').checked=false;
+    $('checkr').value=10;
+    checkScan();
+  };
+  checkScan();
   function compare(){
     const ratio=slide('ratio'), both=$('both').checked;
     $('ratiov').textContent=number(ratio,1);

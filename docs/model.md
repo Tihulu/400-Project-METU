@@ -1,10 +1,10 @@
-# From the metric to a four-qubit Hamiltonian
+# The test-particle model and its four-qubit implementation
 
 [Project overview](../README.md) · [Türkçe](model.tr.md) · [Poster](../Project%20poster%20400.pdf) · [Slides](../Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf)
 
 I now [derive both particle Hamiltonians](../further/hamiltonian.md) and [test the two grids](../notebooks/hamiltonian.ipynb). The fourth root below identifies the poster convention.
 
-I opened my 2022 talk with a question about reversibility. I wanted to see how far I could get with a quantum circuit and a free particle on a spatial slice of Schwarzschild spacetime. The observable I chose was the lowest eigenvalue of a finite Hamiltonian at a series of radii. That choice matters. Each estimate starts a new calculation. There is no state falling through the horizon from one point to the next.
+I opened my 2022 talk with a question about reversibility. I wanted to see how far I could get with a quantum circuit and a free particle on a spatial slice of Schwarzschild spacetime. The observable I chose was the lowest eigenvalue of a finite Hamiltonian at a series of radii. That choice matters. The reference matrix is built afresh at each radius. My old circuit loop accidentally carried the last scaling factor forward. There is no state falling through the horizon from one point to the next.
 
 I also need to correct a sentence on slide 3. [Kohli](https://arxiv.org/abs/1110.6204) discusses a conditional zero of the wavefunction at the singularity in his coordinates and qualifies the geometric argument. I had placed that zero at the horizon. Neither a node nor a disagreement between two energy curves tests the unitarity of evaporation. I went back through [the slide and poster references](../further/sources.md) to check which statements survive the calculation.
 
@@ -46,6 +46,35 @@ The poster's “3+0” refers here to a calculation on a spatial slice with no t
 
 To match the code, use $r$ for the external scan parameter, $G=1$ and $M=5$. The presentation mentions five solar masses. The code supplies no conversion from solar masses or mapping of the energy scale to SI units. All values here are in model units.
 
+<a name="particle-action"></a>
+
+### What follows from a particle action?
+
+I now distinguish the source mass $M$ from a probe of rest mass $\mu>0$. Write $p^2=\delta^{ij}p_i p_j$ for the Euclidean square of its canonical momentum. The transformation to isotropic coordinates requires changing the radial variable as well as the angles. In the static exterior $\rho>M/2$, the [line element](https://arxiv.org/pdf/gr-qc/9608050#page=4) is
+
+$$
+ds^2=-\alpha^2dt^2+\gamma_{ij}dx^i dx^j,\qquad
+\alpha=\frac{1-M/(2\rho)}{1+M/(2\rho)},\qquad \gamma_{ij}=\psi^4\delta_{ij}.
+$$
+
+With coordinate time $t$ and $v^i=dx^i/dt$, the relativistic action $S=-\mu\int d\tau$ gives the following [Legendre transform](https://arxiv.org/pdf/1508.06755#page=5).
+
+$$
+L=-\mu\sqrt{\alpha^2-\gamma_{ij}v^iv^j},\qquad
+H_t=p_iv^i-L=\alpha\sqrt{\mu^2+\psi^{-4}p^2}.
+$$
+
+This is the classical energy conjugate to $t$. Even at small local momentum its leading terms are $\alpha\mu+\alpha\psi^{-4}p^2/(2\mu)$. The rest term varies with position. At fixed energy $E$ the corresponding Jacobi metric in the allowed region is $(E^2/\alpha^2-\mu^2)\gamma_{ij}$ [Gibbons, Eq. (2.11)](https://arxiv.org/pdf/1508.06755#page=6).
+
+A different question is to put a nonrelativistic particle on the spatial manifold, with $L_{\rm sp}=\mu\gamma_{ij}\dot x^i\dot x^j/2$. This gives $H_{\rm sp}=\psi^{-4}p^2/(2\mu)$. With [Laplace–Beltrami ordering](https://arxiv.org/pdf/hep-th/9602095#page=3), no extra curvature coupling and $\hbar=1$, the spatial operator acts on a scalar wavefunction $f$ as
+
+$$
+\widehat H_{\rm sp} f=-\frac{1}{2\mu\psi^6}\nabla\cdot(\psi^2\nabla f),
+\qquad dV=\psi^6d^3x .
+$$
+
+Here $\psi$ depends on position inside the derivative. This is why changing only the power on the front of the old matrix would be insufficient. The [executed calculation](../notebooks/hamiltonian-check.ipynb) solves a separate radial example between the same two walls at $R/M=2.5$ and $R/M=6$ on a third grid uniform in isotropic radius with zero values at both ends. The walls and the ordering are explicit choices. They give a checkable eigenvalue problem, with a known flat-space limit. The poster did not impose these walls.
+
 ## 3. Build the discrete operator
 
 Slide 12 and [the matrix construction](../hawkingrad.py#L22-L80) use four grid points. For $j,k=0,1,2,3$,
@@ -86,7 +115,7 @@ $$
 
 For signs $(+,+),(+,-),(-,+),(-,-)$, the four eigenvalues in that order are $\pi/2,0,\pi/8,\pi/8$. The only zero requires $(+,-)$. Two neighboring pairs cannot both have this pattern. In the ground state the three expectations are $(0,\pi/8,0)$ and the half in $K$ gives $\pi/16$. On three independent four-level registers the all-zero momentum choice is allowed. [Change the signs](https://tihulu.github.io/400-Project-METU/#paper) to test this.
 
-In the familiar $p^2/(2m)$ notation I have set the probe mass to one. The other mass $M$ belongs to the background. Nothing in the model specifies a particle species or calibrates the grid to physical wavelengths. The four-qubit state is a trial state for this finite kinetic operator. Its ground energy is distinct from the energy of the source and from the energy $\hbar\omega$ of an emitted quantum. [My comparison with the paper](../further/sources.md) and the [separate radiation calculation](../further/hawking.py) spell out the inputs each requires.
+I read $K$ by itself as a kinetic term in units with probe mass one. The extra scale $s$ also includes a half, so at $M=0$ the poster prescription gives $K/2$. The other mass $M$ belongs to the background. Nothing in the model specifies a particle species or calibrates the grid to physical wavelengths. The four-qubit state is a trial state for this finite kinetic operator. Its ground energy is distinct from the energy of the source and from the energy $\hbar\omega$ of an emitted quantum. [My comparison with the paper](../further/sources.md) and the [separate radiation calculation](../further/hawking.py) spell out the inputs each requires.
 
 ## 4. Solve the same problem two ways
 

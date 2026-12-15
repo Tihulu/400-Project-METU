@@ -1,10 +1,11 @@
 <section id="paper" class="band"><div class="wrap">
 <div class="eyebrow">«Reading the paper with my code open|Makaleyi kodumla karşılaştırırken»</div>
 <h2>«Whose energy did I calculate?|Neyin enerjisini hesapladım?»</h2>
-<p class="intro">«The black hole enters my calculation through the mass M. What I can vary on the circuit is a state with sixteen amplitudes. I wanted to know how low I could bring its kinetic energy and how close the circuit could get to the answer from the matrix.|Kara delik hesaba M kütlesiyle giriyor. Devrede değiştirebildiğim şey ise on altı genlikli bir kuantum durumu. Bu durumun kinetik enerjisini ne kadar düşürebileceğimi ve devreyle matristen bulduğum sonuca ne kadar yaklaşabileceğimi merak ettim.»</p>
+<p class="intro">«The circuit stores sixteen amplitudes for a test particle in a simplified kinetic model. M describes the black hole and r is a number I choose before each run. I estimated the lowest energy of that register. The 2022 experiment had no outgoing field modes to count. I added a <a href="#hawking">separate Hawking spectrum</a> later.|Devredeki on altı genlik, basitleştirilmiş bir kinetik enerji modelindeki deneme parçacığına ait. M kara deliğin kütlesi, r ise her çalıştırmadan önce seçtiğim bir sayı. Hesapladığım nicelik bu yazmacın en düşük enerjisi. 2022 deneyinde dışarı yayılan parçacıkları sayabileceğim alan modları yoktu. <a href="#hawking">Hawking spektrumunu</a> daha sonra ayrı bir hesap olarak ekledim.»</p>
+<a href="#check">«Why the two curves differ|İki eğri neden ayrılıyor?» ↓</a>
 <div class="labpair">
 <div><h3>«Where the energy sits|Enerji hangi terimden geliyor?»</h3>
-<p>«I borrowed a model for a free particle from|Serbest parçacık için kullandığım modeli» <a href="https://arxiv.org/pdf/2112.15508#page=2">Dhaulakhandi &amp; Behera</a>« (2021). Each squared momentum acts on a pair of qubits. The pair needs signs (+, −) in the X basis to reach zero. The middle pair shares a qubit with each neighbor. Try to make all three pairs read (+, −).|’nın 2021 tarihli çalışmasından aldım. Her momentum karesi bir kübit çiftine etki ediyor. Bir çiftin enerjisinin sıfır olması için X bazında (+, −) okumam gerekiyor. Ortadaki çift iki komşusuyla da birer kübiti paylaşıyor. Üçünü birden (+, −) yapmayı dene.»</p>
+<p>«I took the kinetic operator from|Kinetik enerji operatörünü» <a href="https://arxiv.org/pdf/2112.15508#page=2">Dhaulakhandi &amp; Behera</a>« (2021). Each squared momentum acts on a pair of qubits. The pair needs signs (+, −) in the X basis to reach zero. The middle pair shares a qubit with each neighbor. Try to make all three pairs read (+, −).|’nın 2021 tarihli çalışmasından aldım. Her momentum karesi bir kübit çiftine etki ediyor. Bir çiftin enerjisinin sıfır olması için X bazında (+, −) okumam gerekiyor. Ortadaki çift iki komşusuyla da birer kübiti paylaşıyor. Üçünü birden (+, −) yapmayı dene.»</p>
 <div class="eq">[[tex:K=\tfrac12(B_{32}+B_{21}+B_{10}),\qquad B=P_d^2]]</div>
 <p>«In the minimizing state (+, −, +, −), the two outer contributions vanish and the middle one is π/8. Half the sum gives π/16. Giving each axis its own two qubits lets all three contributions vanish. This tells me how much the encoding matters.|En düşük enerjili durumda (+, −, +, −) iki dış terim sıfır, ortadaki ise π/8 oluyor. Toplamın yarısı π/16. Her eksene ayrı iki kübit verirsem üçü birden sıfıra inebiliyor. Demek ki sonucu yorumlarken kodlamayı da hesaba katmalıyım.»</p></div>
 <div class="bench"><div class="flex spread"><h4>«Try the four signs|Dört işareti değiştir»</h4><button id="pairmin">«Ground state|Temel durum»</button></div>
@@ -13,6 +14,37 @@
 <div id="paircost" aria-live="polite"></div>
 <dl id="pairread"></dl>
 <p class="caption">«The same four-qubit operator as on the poster, before applying s. The bit string runs from q₃ to q₀. A Hadamard maps + to 0 and − to 1.|Posterdeki dört kübitli operatör, s çarpanını henüz uygulamadım. Soldan sağa q₃, q₂, q₁, q₀. Hadamard kapısından sonra + işaretini 0, − işaretini 1 okuyorum.»</p></div>
+</div>
+<div class="labpair" id="check">
+<div><h3>«Where did the second half go?|İkinci ½ nereye gitti?»</h3>
+<p>«In the paper’s Eq. (5) the factor ½ appears twice. One is part of the radial scale s. The other divides each squared momentum inside K. In Eq. (11) the inner halves disappear. Expanding Eq. (11) gives exactly the Pauli terms in (12).|Makalenin (5) numaralı denkleminde ½ iki yerde karşımıza çıkıyor. Biri radyal çarpan s’nin içinde, diğeri K’daki her momentum karesinin önünde. (11)’e geçerken içteki ½’ler kayboluyor. (11)’i Pauli bazına açınca (12)’yi tam olarak elde ediyorum.»</p>
+<div class="eq">[[tex:H_5^{(d)}=sK,\qquad H_{11}=H_{12}=2sK]]</div>
+<p>«The same momentum matrix and qubit pairs give the same minimizing state, but all 16 energies double. My blue curve used (5). My circuit started with the coefficients in (12). A change of basis preserves the trace. Here the trace doubles.|Aynı momentum matrisi ve kübit çiftleriyle temel durum aynı kalıyor ama 16 enerjinin hepsi iki katına çıkıyor. Mavi eğride (5)’i kullandım. Devrede (12)’nin katsayılarıyla başladım. Baz değişiminde iz korunur. Burada iz ikiye katlanıyor.»</p>
+<h4>«A test with no black hole|Kara deliği kaldırırsam»</h4>
+<p>«My loop also reused the preceding matrix. Set M to zero. Each fresh estimate stays constant, yet the orange curve halves at every step. Reverse the order and watch which end of the plot changes. No optimizer runs here.|Döngümde ayrıca bir önceki matrisi yeniden kullandım. M’yi sıfırla. Baştan kurulan iki matrisin de minimumu sabitken turuncu eğri her adımda yarıya iniyor. Taramayı tersine çevirip grafiğin hangi ucunun değiştiğine bak. Bu deneyde optimizasyon yok.»</p>
+<div class="eq">[[tex:E_i^{\mathrm{loop}}=\tfrac{\pi}{8}\prod_{j=1}^i s_j]]</div>
+<a href="ROOT_URLnotebooks/hamiltonian-check.SUFFIXipynb">«Check all eight coefficients in Jupyter|Sekiz katsayıyı Jupyter’da kontrol et» →</a>
+</div>
+<div class="bench">
+<div class="flex spread"><h4>«Four qubits · Exact minima|Dört kübit · Kesin minimumlar»</h4><button id="checkreset">«Poster · r = 1|Poster · r = 1»</button></div>
+<div class="checkopts"><label for="nomass"><input id="nomass" type="checkbox" checked>«Zero mass · M = 0|Kütleyi sıfırla · M = 0»</label><label for="backscan"><input id="backscan" type="checkbox">«Reverse scan|Tersine tara»</label></div>
+<div class="flex spread"><label for="checkr">«Radius|Yarıçap» · r</label><output id="checkrv"></output></div>
+<input type="range" min="1" max="39" step="1" value="3" id="checkr">
+<svg id="checkplot" class="studyplot" viewBox="0 0 480 233" role="img"></svg>
+<dl id="checkvals" aria-live="polite"></dl>
+<p class="caption" id="checkpath"></p>
+</div>
+</div>
+<div id="metriccheck">
+<h3>«Does the fourth root follow from the metric?|Dördüncü dereceden kök metrikten çıkıyor mu?»</h3>
+<p>«I kept the paper’s fourth root to reproduce the poster. Multiplying the spatial metric by its inverse should give the identity. With ψ = 1 + M/(2ρ), this fixes the inverse power at −4. The step from Eq. (4) to (5) needs another argument.|Posteri yeniden üretirken makaledeki dördüncü dereceden kökü korudum. Uzaysal metriği tersiyle çarptığımda birim matrisi elde etmeliyim. ψ = 1 + M/(2ρ) için bu koşul ters metrikteki kuvveti −4 olarak belirliyor. (4)’ten (5)’e geçiş için başka bir gerekçe gerekiyor.»</p>
+<div class="eq">[[tex:\gamma_{ij}=\psi^4\delta_{ij},\quad\gamma^{ij}=\psi^{-4}\delta^{ij}]]</div>
+<details><summary>«Start from the particle action|Parçacığın eyleminden başlayalım»</summary>
+<p>«Take a particle of mass μ in the static exterior, with G = c = 1 and ρ &gt; M/2. For the coordinate time t the action is −μ∫dτ. Defining α as the ratio of a stationary clock’s proper time to dt gives|Statik dış bölgede μ kütleli bir parçacık seçelim. G = c = 1 ve ρ &gt; M/2 olsun. Eylem −μ∫dτ. Sabit konumdaki bir saatin öz zaman artışının dt’ye oranına α dersek koordinat zamanı t için şu sonucu elde ederiz.»</p>
+<div class="eq">[[tex:\begin{aligned}\alpha&=\frac{1-M/(2\rho)}{1+M/(2\rho)}\\L&=-\mu\sqrt{\alpha^2-\gamma_{ij}v^iv^j}\\H_t&=\alpha\sqrt{\mu^2+\psi^{-4}p^2}.\end{aligned}]]</div>
+<p>«Here p² is the Euclidean sum of squared canonical momenta. This classical energy contains the rest mass and the clock factor. For a spatial quantum problem I also need a measure, an operator ordering and boundary conditions. Inside a shell with walls at R/M = 2.5 and 6, I get 0.00790568 on three independent grids at 1,024 interior points.|Burada p² kanonik momentum bileşenlerinin karelerinin toplamı. Bu klasik enerjide durgun kütle ve saat çarpanı da var. Uzaysal kuantum problemi için integrasyon ölçüsünü, operatör sıralamasını ve sınır koşullarını da seçmem gerekiyor. Sınırları R/M = 2,5 ve 6 olan bir küresel kabukta 1.024 iç noktayla üç farklı ızgarada da 0,00790568 buldum.»</p>
+<div class="more"><a href="https://arxiv.org/pdf/1508.06755#page=5">Gibbons · «Derivation|Türetim»</a><a href="ROOT_URLnotebooks/hamiltonian-check.SUFFIXipynb">«Run the shell experiment|Kabuk deneyini çalıştır»</a></div>
+</details>
 </div>
 <div class="labpair">
 <div><h3>«Can the energy tell me the temperature?|Enerjiden sıcaklığı bulabilir miyim?»</h3>

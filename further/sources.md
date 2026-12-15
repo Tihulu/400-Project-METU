@@ -27,13 +27,25 @@ Here $G=1$. The [script](../hawkingrad.py#L32-L63) uses a four-point grid and $I
 
 Eq. (5) divides each squared momentum by two **inside** the brackets. Eq. (11) drops those divisors. For example, the identity coefficient inside Eq. (12) adds to $9\pi/16$, twice the [coefficient in $K$](../reproduction/reference/pauli.csv). The loop then overwrites the operator at each step. The table gives exact eigenvalues of these three constructions, independent of optimizer performance.
 
+<a name="normalization"></a>
+
+### Which part can I call an error?
+
+With a common momentum convention, tensor embedding and energy unit, the change from (5) to (11) in [arXiv:2112.15508v1](https://arxiv.org/abs/2112.15508v1) is a normalization inconsistency. The Fourier matrix in (8) reproduces the momentum in (10). The twelve terms in (12) combine to eight and agree with (11). The normalized trace doubles from $9\pi/32$ to $9\pi/16$ before applying $s$. A unitary change of basis cannot do that. The factor of two preserves the ground space and doubles every gap. A new energy unit could absorb it, but I found no conversion at this step.
+
+With $x=r/(GM)=10$, I obtain 0.099380 from (5) and 0.198759 from (12). The right edge of [Fig. 4(b)](https://arxiv.org/pdf/2112.15508#page=6) shows a red reference around 0.10 and blue estimates around 0.20. The colors are reversed on my poster. This rough agreement cannot establish which operator the authors used in each run.
+
+In my own loop the clearest control is $M=0$. Repeating an unchanged physical input should leave the matrix unchanged. Instead, the $i$th iteration gives $2^{1-i}K$ starting at $i=1$. The [zero-mass control](https://tihulu.github.io/400-Project-METU/#check) isolates this programming error without any variational optimization.
+
+The **fourth root** raises a separate question. In [Kohli, Eqs. (8)–(11)](https://arxiv.org/pdf/1110.6204#page=3), the cited earlier source, (10) prints $\psi^{1/4}$ multiplying the Laplacian. Isolating it would give $\psi^{-1/4}$ on the other side. Equation (11) prints $\psi^4$. The mismatch is independent of the metric signature. The [particle action](../docs/model.md#particle-action) explains which inverse, clock and mass enter two conventional models. I retain the original scale when [checking the poster](../notebooks/hamiltonian-check.ipynb).
+
 ## What I adopted and what I tested
 
 I used the preprint [*Quantum Simulation of Hawking Radiation Using VQE Algorithm on IBM Quantum Computer*](https://arxiv.org/abs/2112.15508) as my starting point. My poster was an attempt to reproduce the energy calculation and check it independently. The fourth-root scaling, the grid and the four-qubit operator all appear in the preprint. What I can add is a test of the actual operators, the effect of the optimizer and the limits of the physical interpretation.
 
 | Question | Dhaulakhandi & Behera | My 2022 experiment |
 | --- | --- | --- |
-| What did the circuit minimize? | Eq. 12, an operator on four qubits built from squared momenta | Those same initial Pauli terms. My loop then carried each previous multiplier forward. |
+| What did the circuit minimize? | The preprint specifies Eq. (12), built from squared momenta on four qubits | Those same initial Pauli terms. My loop then carried each previous multiplier forward. |
 | What was varied? | Three trial circuits with SPSA, black-hole mass and distance | With $M=5$ I compared SLSQP and SPSA on a circuit of $R_y$ rotations and CZ gates. I also tried a second circuit in the script. |
 | What was on the horizontal axis? | Distance labeled in units of $GM$ in [Fig. 4b](https://arxiv.org/pdf/2112.15508#page=6) | The numerical value `r`. At $M=5$ and $G=1$, `r=1` corresponds to a ratio 0.2 if both parameters have compatible units. |
 | What came out? | Energy estimates, then fitted curves and temperature and power plots using known mass dependences | A matrix minimum, a variational estimate and a fit to one scan. The oscillator gave me a known spectrum to check first. |
