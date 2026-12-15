@@ -4,8 +4,8 @@
 <title>Variational Quantum Estimation of the Ground-State Energy of a Test Particle in a Schwarzschild-Inspired Geometry</title>
 <meta name="description" content="Schwarzschild geometrisinden esinlenen bir modelde deneme parçacığının en düşük kinetik enerjisini VQE ile hesapladım. Makaledeki denklemleri sınayıp yarıçap taramasını tekrarla. Çağıl Benibol.">
 <meta name="theme-color" content="#070a10"><link rel="icon" href="orbit.svg">
-<link rel="stylesheet" href="type.css?v=78976a05f248b20d"><link rel="stylesheet" href="math.css?v=b7a8cd5fca2d63a3"><link rel="stylesheet" href="lab.css?v=eb6ff18b0983b084">
-<script defer src="lab-data.js?v=f01ac2cd75e6b0c1"></script><script defer src="lab.js?v=a0584a368b5da5e3"></script></head>
+<link rel="stylesheet" href="type.css?v=78976a05f248b20d"><link rel="stylesheet" href="math.css?v=b7a8cd5fca2d63a3"><link rel="stylesheet" href="lab.css?v=87f4a37bfc7c85c5">
+<script defer src="lab-data.js?v=f01ac2cd75e6b0c1"></script><script defer src="lab.js?v=9d92063d71c04138"></script></head>
 <body>
 <a class="skip" href="#model">Modele geç</a>
 <header><div class="wrap bar">
@@ -24,7 +24,7 @@
 <p>Eğri uzay, iki duvar arasındaki parçacığın enerjisini ne kadar değiştirir? Dört kübitle Qiskit Aer’de 3.840 yerel VQE denemesi yaptım. <a href="#presentation-shell">Ölçümler hangi farkı gösterebildi? ↗</a></p>
 <div class="heroactions"><a class="btn primary" href="lab/tr.html"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M6 15l4-4 3 2 6-7"/></svg>Yeni VQE deneyleri</a><a class="btn" href="#paper"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2Zm0 0v15"/></svg>Neyi ölçtüm?</a><button type="button" class="btn" id="present"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4q0-1 1-.5L20 11.4q.8.6 0 1.2L7 20.5q-1 .5-1-.5Z"/></svg>Sunum</button><a class="btn" href="#hawking-lab">Hawking deneyleri</a></div>
 <p class="author">Çağıl Benibol <span>·</span> Orta Doğu Teknik Üniversitesi</p>
-<div class="hero-labs"><a class="ms-jump" href="#measurements">Önceki VQE taramaları ↓</a><a class="ms-jump" href="#particle-lab">Parçacık hesabı ↓</a><a class="ms-jump" href="#sky-lab">EGRET ile karşılaştır ↓</a><a class="ms-jump" href="#quantum-bridge">Kuantum işlemcisinde çalıştır ↓</a></div>
+<div class="hero-labs"><a class="ms-jump" href="#measurements">Önceki VQE taramaları ↓</a><a class="ms-jump" href="#particle-lab">Parçacık hesabı ↓</a><a class="ms-jump" href="#sky-lab">EGRET ile karşılaştır ↓</a><a class="ms-jump" href="observatory/tr.html">Çok dalga boylu gözlemevi ↗</a><a class="ms-jump" href="#quantum-bridge">Kuantum işlemcisinde çalıştır ↓</a></div>
 </div></div>
 <section id="model" class="wrap">
 <div class="lab">
@@ -1284,6 +1284,7 @@ c-1 5-5 9-11 9h-2L532 67 19 159h-2c-5 0-9-4-11-9l-5-22c-1-6 2-12 8-13z"/></svg><
 <label>Kara delik kütlesi (kg) <input id="sk-mass" value="2e12" type="number" step="any" min="1" max="1e50"></label>
 <button id="sk-reset"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5v6h6M3.3 10a9 9 0 1 1 2.2 8"/></svg>Sıfırla</button>
 </div>
+<div class="sk-multi"><span>Bu kütleyi radyo, gama ışını ve kütleçekimsel mikro merceklenme verileriyle karşılaştır.</span><a id="sk-observatory" href="observatory/tr.html">Gözlemevini aç ↗</a></div>
 <div class="sk-temps" aria-live="polite">
 <div>Hawking sıcaklığı <b id="sk-temp"></b></div>
 <div>Isıl enerji kT <b id="sk-kt"></b></div>
