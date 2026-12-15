@@ -2076,7 +2076,7 @@ const study={"targets":[[0,1,0,0.09817477042468095,0.0992293822163524],[0,1,1,0.
   const pi=Math.PI, c=299792458, G=6.67430e-11, e=1.602176634e-19;
   const hbar=6.62607015e-34/(2*pi*e*1e6), k=1.380649e-23/(e*1e6); // MeV s, MeV/K
   const H0=67400/3.0856775814913673e22, om=.315, ol=1-om, rho=.265*3*H0**2/(8*pi*G);
-  const star=10*1.3271244e20/G, limit=100/(8*pi);
+  const star=10*1.3271244e20/G,ceiling=1e9*star, limit=100/(8*pi);
   const data=study.egret, grid=study.photons;
   const ideal=study.flux.map(d=>[d.w,Math.log(d.n_vqe)]);
   const sampled=study.fieldShots.filter(d=>d.shots===4096&&!d.error).map(d=>[d.w,d.mean]);
@@ -2195,14 +2195,23 @@ const study={"targets":[[0,1,0,0.09817477042468095,0.0992293822163524],[0,1,1,0.
       if(major&&x>=18&&x<=width-18)drawing+=textAt(x,67,power(i));
     }
     const labelX=Math.max(24,Math.min(width-24,dot));
+    const bands=[[250e3*h*1e6,9.18e6*h*1e6,80,'RAE-2'],[.514e6,8e6,100,'SPI'],[.8e6,30e6,80,'COMPTEL']];
+    for(const [lo,hi,y,name] of bands){
+      const x=X(Math.log10(lo)), end=X(Math.log10(hi));
+      const right=name==='RAE-2',offset=(end+x)/2;
+      const y1=right&&width<390?119:y;
+      drawing+='<path d="M'+offset+' 40V'+y1+'" stroke="#315361" stroke-dasharray="2 3"/>'+
+        '<path d="M'+x+' '+y1+'H'+end+'" stroke="'+blue+'" stroke-width="4"/>'+
+        textAt(right?end+6:x-6,y1+4,name,blue,right?'start':'end');
+    }
     drawing+='<rect x="'+start+'" y="33" width="'+(stop-start)+'" height="12" rx="3" fill="#357684"/>'+
       '<rect x="'+a+'" y="33" width="'+(b-a)+'" height="12" fill="'+blue+'"/>'+
       '<path d="M'+dot+' 22V39" stroke="'+gold+'" stroke-width="2"/>'+
       '<circle cx="'+dot+'" cy="39" r="5.5" fill="'+gold+'" stroke="#0a141c" stroke-width="1.5"/>'+
       textAt(labelX,15,t('Peak','Tepe'),gold)+
-      textAt(0,91,t('Energy · eV (log)','Enerji · eV (log)'),'#b4c6d6','start')+
-      textAt(width,91,width>310?'▰ EGRET · 30 MeV – 10 GeV':'▰ EGRET',blue,'end');
-    svg.setAttribute('viewBox','0 0 '+width+' 100');
+      textAt(0,143,t('Energy · eV (log)','Enerji · eV (log)'),'#b4c6d6','start')+
+      textAt(width,143,width>310?'▰ EGRET · 30 MeV – 10 GeV':'▰ EGRET',blue,'end');
+    svg.setAttribute('viewBox','0 0 '+width+' 150');
     svg.innerHTML=drawing;
   }
   function explain(m,kt,d){
@@ -2215,7 +2224,9 @@ const study={"targets":[[0,1,0,0.09817477042468095,0.0992293822163524],[0,1,1,0.
         label(d)+' bandının alt sınırı, tepe enerjisinin '+format(ratio)+' katı.') :
       peakX*kt<=d.hi ? t('The peak falls in the '+label(d)+' band.', 'Tepe '+label(d)+' bandında.') :
       t('The peak is above the '+label(d)+' band.', 'Tepe '+label(d)+' bandının üzerinde.');
-    const note=!live&&30/kt>100 ?
+    const note=m>=star/10 ? t('The EGRET points below are background measurements only. The button changes the source mass to try the gamma-ray calculation.',
+      'Aşağıdaki EGRET noktaları bu kütlede yalnızca arka planı gösteriyor. Gama ışını hesabını denemek için düğmeyle kaynak kütlesini değiştirebilirsin.') :
+      !live&&30/kt>100 ?
       t('EGRET cannot see this peak. Lower the mass to move it to the right, or try a population of much smaller black holes.',
         'Bu tepe EGRET’in ölçüm aralığının dışında. Kütleyi azaltarak tepeyi sağa kaydırabilir ya da çok daha küçük kara deliklerden oluşan bir topluluğu deneyebilirsin.') :
       !live ? t('The blue lines below show the sky background. I model populations only for 10¹²–10¹⁴ kg.',
@@ -2228,15 +2239,14 @@ const study={"targets":[[0,1,0,0.09817477042468095,0.0992293822163524],[0,1,1,0.
     const logMass=Math.log10(m);
     if(document.activeElement!==$('sweep')||logMass<+$('sweep').min||logMass>+$('sweep').max+1e-10){
       $('sweep').min=Math.min(12,Math.floor(logMass));
-      $('sweep').max=m>star*(1+1e-10)?Math.ceil(logMass):Math.log10(star);
+      $('sweep').max=m>ceiling*(1+1e-10)?Math.ceil(logMass):Math.log10(ceiling);
     }
     $('sweep').value=logMass;
-    const solar=Math.abs(m/star-1)<1e-10;
-    const readout=solar?'10 M☉':scientific(m)+' kg';
+    const readout=m>=.001*star?scientific(10*m/star)+' M☉':scientific(m)+' kg';
     txt('sweep-label',readout);
     $('sweep').setAttribute('aria-valuetext',readout);
     $('sweep').nextElementSibling.firstElementChild.textContent=power(+$('sweep').min)+' kg';
-    $('sweep').nextElementSibling.lastElementChild.textContent=+$('sweep').max>Math.log10(star)?power(+$('sweep').max)+' kg':'10 M☉';
+    $('sweep').nextElementSibling.lastElementChild.textContent=+$('sweep').max>Math.log10(ceiling)?power(+$('sweep').max)+' kg':'10¹⁰ M☉';
     ruler();
   }
   let cacheKey='',cache=[],rows=[],active=0,match=0,live=false;
@@ -2277,14 +2287,26 @@ const study={"targets":[[0,1,0,0.09817477042468095,0.0992293822163524],[0,1,1,0.
   function update(){
     const m=+$('mass').value, z=+$('z').value, f=10**(+$('f').value), all=$('fit').value==='all';
     const valid=$('mass').validity.valid&&m>0;
-    $('observatory').href=(tr?'observatory/tr.html':'observatory/index.html')+
+    const transfer=document.getElementById('st-transfer');
+    $('observatory').href=(transfer?'../':'')+(tr?'observatory/tr.html':'observatory/index.html')+
       (valid?'?'+new URLSearchParams({mass:String(m),fraction:String(f),z:String(z)}):'');
     live=valid&&m>=1e12&&m<=1e14;
     window.dispatchEvent(new CustomEvent('skymass',{detail:{kg:valid?m:null}}));
     const kt=thermalMass/m;
     txt('temp',valid?format(kt/k)+' K':'—');
     txt('kt',valid?format(kt)+' MeV':'—');
-    txt('scale',valid?format(30/kt):'—');
+    const large=valid&&m>=Stellar.solar*(1-1e-9);
+    txt('scale-name',large?'T(CMB) / T(H)':'30 MeV / kT');
+    txt('scale',valid?format(large?2.72548*k/kt:30/kt):'—');
+    if(document.activeElement!==$('suns'))$('suns').value=valid?Number((m/Stellar.solar).toPrecision(10)):'';
+    // The full lab keeps its shell independent until the reader transfers a mass.
+    if(transfer){
+      transfer.hidden=!large || m>1e19*Stellar.solar;
+      document.getElementById('st-ten').hidden=!transfer.hidden;
+    }else Stellar.draw(valid?m:0);
+    document.querySelectorAll('#sky-lab [data-star]').forEach(b=>{
+      b.setAttribute('aria-pressed',String(large&&Math.abs(m/(+b.dataset.star*Stellar.solar)-1)<1e-8));
+    });
     $('live').dataset.view=live?'population':'observations';
     for(const node of $('live').querySelectorAll('[data-sk-model]'))node.hidden=!live;
     $('source').hidden=!valid;
@@ -2353,6 +2375,7 @@ const study={"targets":[[0,1,0,0.09817477042468095,0.0992293822163524],[0,1,1,0.
       if(value===defaults[key])url.searchParams.delete(key);
       else url.searchParams.set(key,value);
     }
+    Stellar.params(url.searchParams);
     if(!url.hash&&box.contains(document.activeElement))url.hash='sky-lab';
     if(location.protocol!=='file:'&&url.href!==location.href)history.replaceState(history.state,'',url);
     window.dispatchEvent(new CustomEvent('skysettings',{detail:url.search}));
@@ -2366,6 +2389,13 @@ const study={"targets":[[0,1,0,0.09817477042468095,0.0992293822163524],[0,1,1,0.
     update();
     if(save)saveState();
   }
+  window.addEventListener('stellarsettings',saveState);
+  for(const b of document.querySelectorAll('#sky-lab [data-star]'))b.onclick=()=>setMass(+b.dataset.star*Stellar.solar);
+  $('suns').oninput=()=>{
+    if(+$('suns').value>0)setMass(+$('suns').value*Stellar.solar);
+    else{$('mass').value='';update();}
+  };
+  $('suns').onchange=saveState;
   $('star').onclick=()=>setMass(star);
   $('hot').onclick=()=>setMass(1e12);
   $('default').onclick=()=>setMass(2e12);
@@ -2376,7 +2406,7 @@ const study={"targets":[[0,1,0,0.09817477042468095,0.0992293822163524],[0,1,1,0.
   };
   $('sweep').oninput=()=>{
     const logMass=+$('sweep').value;
-    const m=Math.abs(logMass-Math.log10(star))<1e-10?star:Number((10**logMass).toPrecision(10));
+    const m=Math.abs(logMass-Math.log10(ceiling))<1e-10?ceiling:Number((10**logMass).toPrecision(10));
     setMass(m,false);
   };
   $('m').oninput=()=>setMass(Number((10**(+$('m').value)).toPrecision(9)),false);
@@ -2389,6 +2419,7 @@ const study={"targets":[[0,1,0,0.09817477042468095,0.0992293822163524],[0,1,1,0.
     saveState();
   };
   $('reset').onclick=()=>{
+    if(!document.getElementById('st-transfer'))Stellar.reset();
     axis='auto';$('fit').value='region';$('f').value=-7;$('bin').value=0;$('z').value=5;setMass(2e12);
   };
   $('equal').onclick=()=>{if(match>=1e-12&&match<=1){$('f').value=Math.log10(match);update();saveState();}};

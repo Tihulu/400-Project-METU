@@ -35,6 +35,37 @@
   for(let i=0;i<32;i++) $('trial').add(new Option((i+1)+' / 32',i));
   $('trial').value = integer('run',31,0);
   const language = new URL($('lang').href);
+  const selectedKg=+q.get('mass'), initialSolar=selectedKg/Stellar.solar;
+  const startingMass=initialSolar>=1-1e-9&&initialSolar<=1e19?Number(initialSolar.toPrecision(10)):10;
+  $('st-suns').value=startingMass;
+  function showStars(){
+    const m=+$('st-suns').value;
+    $('st-invalid').hidden=m>=1&&m<=1e19;
+    $('st-send').hidden=!$('st-invalid').hidden;
+    $('st-samples').value=$('shots').value;
+    if($('st-invalid').hidden){
+      if(document.activeElement!==$('st-sweep'))$('st-sweep').max=Math.max(10,Math.ceil(Math.log10(m)));
+      $('st-sweep').value=Math.log10(m);
+      $('st-max').textContent=+$('st-sweep').max===10?'10¹⁰ M☉':'1e'+$('st-sweep').max+' M☉';
+    }
+    Stellar.draw($('st-invalid').hidden?m*Stellar.solar:0,current,sourceName());
+  }
+  for(const b of document.querySelectorAll('#observations [data-star]'))b.onclick=()=>{
+    $('st-suns').value=b.dataset.star;showStars();updateLink();
+  };
+  $('st-send').onclick=()=>{
+    window.dispatchEvent(new CustomEvent('particlemass',{detail:{kg:+$('st-suns').value*Stellar.solar}}));
+  };
+  $('st-transfer').onclick=()=>{
+    if($('st-transfer').hidden)return;
+    $('st-suns').value=Number((+$('sk-mass').value/Stellar.solar).toPrecision(10));
+    showStars();updateLink();
+  };
+  $('st-suns').oninput=()=>{showStars();updateLink();};
+  $('st-sweep').oninput=()=>{$('st-suns').value=Number((10**+$('st-sweep').value).toPrecision(10));showStars();updateLink();};
+  $('st-samples').onchange=()=>{$('shots').value=$('st-samples').value;sweep();};
+  $('st-wall').oninput=e=>{index=+e.target.value;sweep();};
+  window.addEventListener('stellarsettings',updateLink);
   function linkTo(destination,hash) {
     const target = new URL(destination);
     target.search = new URLSearchParams({i:index,s:$('shots').value,view:mode,run:$('trial').value,c:controlIndex});
@@ -43,6 +74,8 @@
     if(live!==null) target.searchParams.set('seed',live);
     if(!zoomed) target.searchParams.set('zoom','full');
     if(manual!==null) target.searchParams.set('theta',manual);
+    if($('st-invalid').hidden&&+$('st-suns').value!==10)target.searchParams.set('mass',String(+$('st-suns').value*Stellar.solar));
+    Stellar.params(target.searchParams);
     target.hash = hash;
     return (window.labParams?window.labParams(target):target).href;
   }
@@ -104,6 +137,7 @@
     current=rows[index];
     const r=current;
     shell(r);
+    showStars();
     window.dispatchEvent(new Event('shellchange'));
     const stat=mode==='energy'?n(r.median,10):mode==='shift'?sci(r.median-r.flat):pct(100*(r.median/r.exact-1),6);
     set('selection',sourceName()+' · '+t('32 saved runs. ','32 kayıtlı deneme. ')+
@@ -294,6 +328,7 @@
     $('backend').value=backend; $('shots').value=shots; $('trial').value=0;
     step=3; live=null; manual=null; zoomed=true; mode='energy'; index=0;
     if(all) {
+      Stellar.reset();$('st-suns').value=10;
       controlIndex=25;calibration();
       for(const details of document.querySelectorAll('details')) details.open=false;
     }

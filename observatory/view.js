@@ -70,6 +70,7 @@
       u.searchParams.set(k,logs.has(k)?Number((10**+$(k).value).toPrecision(12)):$(k).value);
     }
     u.searchParams.set('point',$('point').value);
+    Stellar.params(u.searchParams);
     return u;
   }
   function links(commit=false){
@@ -127,7 +128,8 @@
     let msg=place.match.length? t('The peak falls within ','Tepe şu aralıkta · ')+place.match.map(i=>O.names[i]).join(t(' and ',' ve '))+'.':
       t('No listed instrument covers the peak. The closest band is ','Tepe listelenen aygıtların dışında. En yakın aralık ')+O.names[place.nearest]+'.';
     if(!inRange&&s.instrument!=='auto')msg+=t(' Showing your selection.',' Seçtiğin veri gösteriliyor.');
-    if(!place.match.length&&O.limits(s.mass))msg+=t(' See the independent OGLE limit below.',' Aşağıda bağımsız OGLE sınırını görebilirsin.');
+    if(s.mass>=Stellar.solar&&s.instrument==='auto')msg=t('No photon band here reaches the peak. Check the plasma threshold and gravity first.','Bu foton bantlarının hiçbiri tepeye ulaşmıyor. Önce plazma eşiğini ve kütleçekimi verilerini incele.');
+    else if(!place.match.length&&O.limits(s.mass))msg+=t(' See the independent OGLE limit below.',' Aşağıda bağımsız OGLE sınırını görebilirsin.');
     text('selection',msg);hide('match',inRange&&(id==='radio'||(s.mass>=1e12&&s.mass<=1e14)));
     text('match',t('Try ','Örnek · ')+name+' →');
     text('obs-title',name+' · '+titles[id]);text('obs-intro',intros[id]);
@@ -322,9 +324,11 @@
     s={mass:m,dist:10**+$('dist').value,beam:10**+$('beam').value,frac:10**+$('fraction').value,z:+$('z').value,
       column:+$('column').value,shots:+$('shots').value,instrument:$('instrument').value};
     const p=O.peak(m);
+    Stellar.draw(m);
+    if(m<Stellar.solar)for(const b of document.querySelectorAll('[data-star]'))b.setAttribute('aria-pressed','false');
     if(!sliding){
       $('sweep').min=min(12,Math.floor(log10(m)));
-      $('sweep').max=max(32,Math.ceil(log10(m)));
+      $('sweep').max=max(41,Math.ceil(log10(m)));
     }
     $('sweep').value=log10(m);
     text('min-m',pow(+$('sweep').min)+' kg');text('max-m',pow(+$('sweep').max)+' kg');
@@ -341,6 +345,11 @@
   function select(index){
     chosen=index;update(true);
   }
+  window.addEventListener('stellarsettings',()=>links(true));
+  for(const b of document.querySelectorAll('[data-star]'))b.onclick=()=>{
+    $('mass').value=String(+b.dataset.star*Stellar.solar);
+    $('instrument').value='auto';chosen=null;update(true);
+  };
   $('sweep').oninput=()=>{$('mass').value=Number((10**+$('sweep').value).toPrecision(11));chosen=null;update(false,true);};
   $('sweep').onchange=()=>links(true);
   for(const k of controls){
@@ -358,6 +367,7 @@
   $('lens-example').onclick=()=>{preset('radio');$('ogle').scrollIntoView();};
   for(const button of document.querySelectorAll('[data-preset]'))button.onclick=()=>preset(button.dataset.preset);
   $('reset').onclick=()=>{
+    Stellar.reset();
     for(const k of controls)$(k).value=defaults[k];
     chosen=null;update(true);
   };
