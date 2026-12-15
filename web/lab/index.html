@@ -2,14 +2,14 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A quantum particle outside a black hole · METU PHYS 400</title>
-<meta name="description" content="Measure the ground energy in a Schwarzschild shell with four qubits. Explore 3,840 simulated VQE fits alongside exact diagonalization.">
+<meta name="description" content="Measure the ground energy in a Schwarzschild shell with four qubits. Explore 3,840 Qiskit Aer fits alongside exact diagonalization.">
 <link rel="icon" href="../orbit.svg"><link rel="stylesheet" href="../type.css?v=78976a05f248b20d"><link rel="stylesheet" href="../math.css?v=b7a8cd5fca2d63a3">
-<link rel="stylesheet" href="study.css?v=1453a9d49650d682"><script defer src="tables.js?v=c6845ba5b3ad1e20"></script><script defer src="physics.js?v=c895284877be1ad4"></script><script defer src="charts.js?v=246a29e4325afbaa"></script><script defer src="study.js?v=8e5d226d079543f1"></script>
+<link rel="stylesheet" href="study.css?v=fc906e6a4fb0123a"><script defer src="tables.js?v=c6845ba5b3ad1e20"></script><script defer src="aer.js?v=fa46bcd372cad033"></script><script defer src="physics.js?v=b83d366546bc7403"></script><script defer src="charts.js?v=246a29e4325afbaa"></script><script defer src="study.js?v=9c652490fb8be42b"></script>
 </head><body>
 <header><div class="wrap bar">
 <a class="brand" href="#top"><img src="../orbit.svg" width="36" height="36" alt=""> <b>METU</b> <span>Physics Graduate Project</span></a>
-<nav><a href="#geometry">Physics</a><a href="#circuit">Circuit</a><a href="#results">Results</a><a href="#reproduce">Code</a></nav>
-<div class="tools"><a class="lang" id="lang" href="tr.html" lang="tr">Türkçe</a><a class="pdf" href="report.pdf?v=b2651e79bd241db7">Report ↓</a></div>
+<nav><a href="#geometry">Physics</a><a href="#circuit">Circuit</a><a href="#results">Results</a><a href="#discussion">Discussion</a><a href="#reproduce">Code</a></nav>
+<div class="tools"><a class="lang" id="lang" href="tr.html" lang="tr">Türkçe</a><a class="pdf" href="report.pdf?v=8a8afb32e37a063e">Report ↓</a></div>
 </div></header>
 <main id="top">
 <div class="mast"><div class="wrap hero">
@@ -25,15 +25,16 @@
 <figcaption><label for="wall">Inner wall &nbsp; Rᵢₙ / M</label><output id="wall-val" for="wall"></output></figcaption>
 <input type="range" min="0" max="39" step="1" value="0" id="wall">
 <div class="limits"><span>Near the horizon</span><span>Farther out</span></div>
+<small>The drawing scales with the outer wall. The 16 rings are equally spaced in proper distance s. Their spacing in R changes.</small>
 </figure>
 </div></div>
 <div class="wrap summary">
 <div><small>Spatial grid</small><b>16 sites · 4 qubits</b></div>
 <div><small>Inner radii</small><b>40</b></div>
-<div><small>VQE fits · Qiskit</small><b>3,840 local simulations</b></div>
+<div><small>VQE fits · Qiskit Aer</small><b>3,840 local simulations</b></div>
 <div><small>Shift from flat space</small><b id="hero-shift"></b></div>
 </div>
-<noscript><div class="wrap">For the interactive plots enable JavaScript or open the <a href="report.pdf?v=b2651e79bd241db7">illustrated report</a>.</div></noscript>
+<noscript><div class="wrap">For the interactive plots enable JavaScript or open the <a href="report.pdf?v=8a8afb32e37a063e">illustrated report</a>.</div></noscript>
 <section class="wrap split" id="geometry">
 <div class="intro"><div class="over">01 &nbsp; / &nbsp; Geometry</div>
 <h2>What do I hold fixed?</h2>
@@ -114,11 +115,22 @@ h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span
 </svg>
 <p class="minor">DST-I is a discrete sine transform. In the simulator I use a dense unitary. A device would need a decomposition into native gates. Reading q₃q₂q₁q₀ = 0101 gives integer 5 and therefore site j = 6.</p>
 <details><summary>Show the Qiskit circuit</summary>
-<pre><code>from experiment import circuit
-qc = circuit(theta=0.1)
-qc.measure_all()
-print(qc.draw("text"))</code></pre>
-<a href="https://github.com/Tihulu/400-Project-METU/blob/main/lab/experiment.py">experiment.py ↗</a></details>
+<p>Run this in the lab directory. The first job illustrates the measurement at θ = 0. The second runs the whole first trial, including the independent final measurement.</p>
+<pre><code>from qiskit_aer import AerSimulator
+from measured import circuit, batch, batch_seed
+
+x, shots = 2.2, 4096
+qc = circuit(0.0)   # includes measure_all()
+sim = AerSimulator(method="statevector", max_parallel_threads=1)
+res = sim.run(qc, shots=shots,
+              seed_simulator=batch_seed(x, shots, 0)).result()
+print(qc.draw("text"))
+print(res.get_counts())
+
+trial = batch(x, shots, repeats=1)[0]
+assert sum(trial[f"c{j}"] for j in range(16)) == shots
+print(trial["theta"], trial["energy"])</code></pre>
+<a href="https://github.com/Tihulu/400-Project-METU/blob/main/lab/measured.py">measured.py ↗</a> · <a href="https://github.com/Tihulu/400-Project-METU/blob/main/lab/experiment.py">experiment.py ↗</a></details>
 </div></section>
 <section class="wrap split" id="fit">
 <div class="intro"><div class="over">03 &nbsp; / &nbsp; Variational fit</div>
@@ -160,6 +172,7 @@ c-1 5-5 9-11 9h-2L532 67 19 159h-2c-5 0-9-4-11-9l-5-22c-1-6 2-12 8-13z"/></svg><
 </dl>
 </aside>
 </div>
+<p class="note" role="status" id="preview"></p>
 <p class="minor">Choose the first mode, then return to the fitted angle. The circuit can spend a little kinetic energy to move probability toward the outer wall, where V is smaller. Toggle the zoom to see the three training points. The orange curve predicts a minimum. The energy I report comes from an independent measurement there.</p>
 <details><summary>Reconstruct the fitted curve</summary>
 <div class="math"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>C</mi><mo>=</mo><mo stretchy="false">(</mo><msub><mover accent="true"><mi>E</mi><mo stretchy="true">^</mo></mover><mo>+</mo></msub><mo>+</mo><msub><mover accent="true"><mi>E</mi><mo stretchy="true">^</mo></mover><mo>−</mo></msub><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mn>2</mn><mo separator="true">,</mo><mspace width="1em"/><mi>A</mi><mo>=</mo><msub><mover accent="true"><mi>E</mi><mo stretchy="true">^</mo></mover><mn>0</mn></msub><mo>−</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">C=(\widehat E_++\widehat E_-)/2,\quad A=\widehat E_0-C</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.07153em;">C</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.1733em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord"><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.9233em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.05764em;">E</span></span><span class="svg-align" style="width:calc(100% - 0.1667em);margin-left:0.1667em;top:-3.6833em;"><span class="pstrut" style="height:3em;"></span><span style="height:0.24em;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="0.24em" viewBox="0 0 1062 239" preserveAspectRatio="none"><path d="M529 0h5l519 115c5 1 9 5 9 10 0 1-1 2-1 3l-4 22
@@ -170,7 +183,7 @@ c-1 5-5 9-11 9h-2L532 67 19 159h-2c-5 0-9-4-11-9l-5-22c-1-6 2-12 8-13z"/></svg><
 c-1 5-5 9-11 9h-2L532 67 19 159h-2c-5 0-9-4-11-9l-5-22c-1-6 2-12 8-13z"/></svg></span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2583em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">+</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.1733em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.9233em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.05764em;">E</span></span><span class="svg-align" style="width:calc(100% - 0.1667em);margin-left:0.1667em;top:-3.6833em;"><span class="pstrut" style="height:3em;"></span><span style="height:0.24em;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="0.24em" viewBox="0 0 1062 239" preserveAspectRatio="none"><path d="M529 0h5l519 115c5 1 9 5 9 10 0 1-1 2-1 3l-4 22
 c-1 5-5 9-11 9h-2L532 67 19 159h-2c-5 0-9-4-11-9l-5-22c-1-6 2-12 8-13z"/></svg></span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2583em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">−</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mord">/2</span></span></span></span></span></div>
 <p id="parameters"></p></details>
-<div class="endrow"><a href="#counts">Change the run and see the final counts ↓</a><a href="#results">Change the radius or shots ↓</a></div>
+<div class="endrow"><button id="share-fit" class="link">Copy this angle ↗</button><a href="#counts">Change the run and see the final counts ↓</a><a href="#results">Change the radius or shots ↓</a></div>
 </div>
 <div class="data-band">
 <section class="wrap" id="results">
@@ -179,6 +192,7 @@ c-1 5-5 9-11 9h-2L532 67 19 159h-2c-5 0-9-4-11-9l-5-22c-1-6 2-12 8-13z"/></svg><
 <p class="wide">Start at the inner edge of the scan. Switch to the error view to separate curves that look identical. Every orange dot is the median of 32 independently trained circuits at that radius.</p>
 <div class="sheet">
 <div class="options">
+<label>Data <select id="backend"><option value="aer">Qiskit Aer</option><option value="numpy">Statevector + NumPy</option></select></label>
 <div class="switch" role="group" aria-label="Vertical axis"><button data-mode="energy" aria-pressed="true">Energy</button><button data-mode="shift" aria-pressed="false">Curvature shift</button><button data-mode="error" aria-pressed="false">Error</button></div>
 <label>Shots per batch <select id="shots"><option>256</option><option>1024</option><option selected>4096</option></select></label>
 </div>
@@ -188,7 +202,7 @@ c-1 5-5 9-11 9h-2L532 67 19 159h-2c-5 0-9-4-11-9l-5-22c-1-6 2-12 8-13z"/></svg><
 <svg id="scan" role="img" aria-label="Energy versus inner radius. Select a point or use the slider."></svg>
 <div class="row"><label for="radius">Inner wall &nbsp; Rᵢₙ / M</label><output id="radius-val" for="radius"></output></div>
 <input id="radius" type="range" min="0" max="39" step="1" value="0">
-<p class="minor" id="plot-note"></p>
+<p class="minor" id="plot-note"></p><p class="note" id="selection"></p>
 </div>
 <aside aria-live="polite">
 <small>Energy · model units</small>
@@ -201,33 +215,38 @@ c-1 5-5 9-11 9h-2L532 67 19 159h-2c-5 0-9-4-11-9l-5-22c-1-6 2-12 8-13z"/></svg><
 <p class="minor" id="spread"></p>
 </aside>
 </div>
-<p class="minor">The report opens with 1,024 shots per batch. The notebook and this page start at 4,096. All three budgets come from independent fits with ideal gates and finite sampling.</p><div class="endrow"><a href="#counts">Inspect one run ↓</a><button id="sweep-csv" class="link">Download this scan · CSV ↓</button><button id="share" class="link">Copy link ↗</button><span id="feedback" role="status"></span></div>
+<p class="minor">I ran the scan twice with the same circuits. Aer simulated the measurement instructions. In the other scan, NumPy sampled the probabilities from Qiskit’s statevector. Each scan has 3,840 fits. Both assume ideal gates and no device noise.</p>
+<div class="presets"><span>Reproduce a figure</span><button id="main-case">Aer · 4,096 shots</button><button id="paper-case">Report p. 1 · NumPy · 1,024</button><button class="link" id="reset-all">Reset lab ↺</button></div>
+<div class="endrow"><a href="#counts">Inspect one run ↓</a><button id="sweep-csv" class="link">Download this scan · CSV ↓</button><button id="share" class="link">Copy link ↗</button><span id="feedback" role="status"></span></div>
 </div>
 </section>
 <section class="wrap" id="counts">
 <div class="over">05 &nbsp; / &nbsp; Inside one run</div>
 <h2>What did the qubits measure?</h2>
-<p class="wide">The blue bars count the sites found in the last measurement batch. The pale line predicts those counts from the fitted angle. Select a different saved trial, or fit a new angle in your browser.</p>
+<p class="wide">The blue bars show counts from one circuit. The line gives the expectation at that angle. Follow the first three measurements to the fitted angle θ*, then check the independent fourth result. A new browser run leaves the saved scan unchanged.</p>
 <div class="sheet">
 <div class="options controls">
 <label>Saved run <select id="trial"></select></label>
 <button class="primary" id="rerun">Run VQE in browser ↻</button>
 <button id="restore" class="link">Restore saved run</button>
 </div>
-<div id="origin" role="status"></div><a href="#landscape" class="minor">Inspect this fit and vary θ ↑</a>
+<div id="origin" role="status"></div><a href="#landscape" class="minor" id="inspect-fit">Inspect this fit and vary θ ↑</a>
 <div class="plot-grid">
-<div class="plot"><svg id="hist" role="img" aria-label="Final batch counts at 16 sites"></svg>
+<div class="plot"><div id="stages" class="stages" role="group" aria-label="Measurement batch">
+<button data-step="0">1 · 0</button><button data-step="1">2 · +π/2</button><button data-step="2">3 · −π/2</button><button data-step="3">4 · θ*</button>
+</div><p class="minor" id="batch-info"></p><svg id="hist" role="img" aria-label="Counts at 16 sites for the selected angle"></svg>
 <p id="prob-info" class="minor"></p>
-<details><summary>Read the 16 bit strings</summary>
+<details><summary>Inspect all 16 four-bit outcomes</summary>
 <div class="scroll"><table><thead><tr><th>q₃q₂q₁q₀</th><th>j</th><th>Rⱼ</th><th>Vⱼ</th><th>Cⱼ</th></tr></thead><tbody id="counts-table"></tbody></table></div></details>
 </div>
-<aside><small>One fitted state</small><dl class="numbers">
-<div><dt>θ* · rad</dt><dd id="angle"></dd></div>
+<aside><small id="batch-name"></small><dl class="numbers">
+<div><dt>θ · rad</dt><dd id="angle"></dd></div>
 <div><dt>Analytic kinetic term</dt><dd id="kinetic"></dd></div>
 <div><dt>From counts · Σ CⱼVⱼ / S</dt><dd id="potential"></dd></div>
 <div><dt>Estimated total</dt><dd id="total"></dd></div></dl>
 <p class="minor" id="one-error"></p></aside></div>
-<div class="endrow"><button id="one-csv" class="link">Download this run · CSV ↓</button><a href="#results">Change the radius or shots ↑</a></div>
+<p id="run-interpretation" class="note"></p>
+<div class="endrow"><button class="link" id="share-run">Share this readout ↗</button><button id="one-csv" class="link">Download this run · CSV ↓</button><a href="#results">Change the radius or shots ↑</a></div>
 </div>
 <div class="stat-note"><h3>Can the sampled energy fall below the ground state?</h3>
 <p id="below"></p><p>The variational bound applies to the exact expectation of a normalized state. A finite sample fluctuates on either side of that expectation. The shaded region is the spread of runs, not a confidence interval for the exact eigenvalue.</p></div>
@@ -239,6 +258,7 @@ c-1 5-5 9-11 9h-2L532 67 19 159h-2c-5 0-9-4-11-9l-5-22c-1-6 2-12 8-13z"/></svg><
 <p>I separate the grid spacing, the restriction to two modes and the randomness of the readout. A bigger shot budget only tackles the last of these.</p>
 <p id="errors-at" class="minor"></p>
 <dl class="lines" id="error-list"></dl>
+<p class="minor">RMSE compares all 32 final estimates with the exact grid minimum. It includes both the restriction to two modes and noise during training and readout. The three numbers above do not add up.</p>
 <a href="#results">Choose another radius ↑</a></div>
 <div class="proof">
 <h3>What changes with the geometry?</h3>
@@ -249,8 +269,37 @@ c-1 5-5 9-11 9h-2L532 67 19 159h-2c-5 0-9-4-11-9l-5-22c-1-6 2-12 8-13z"/></svg><
 <p id="saving"></p>
 <p class="minor">These standard errors refer to the final readout at the same ideal angle. The separate-Pauli estimate assumes optimal fractional allocation and no grouping. The position estimate uses analytic kinetic energy. Neither includes gate errors or training cost. The two-mode problem also has a fast classical solution.</p>
 </div></section>
+<section class="wrap" id="discussion">
+<div class="over">07 &nbsp; / &nbsp; Discussion</div>
+<h2>What do the measurements resolve?</h2>
+<p class="wide">Two small numbers answer different questions. Moving the walls changes the physics. Changing the angle tells me how much the variational circuit improves on the first standing wave.</p>
+<div class="sheet">
+<div class="options"><strong id="discussion-at"></strong><a href="#results">Select another point ↑</a></div>
+<div class="compare">
+<div><small>Curvature shift · E₁₆ − λ₁</small><b id="curvature"></b></div>
+<div><small>Gain from mode 2 · E(0) − E*</small><b id="mode-gain"></b></div>
+<div><small>One readout · standard error</small><b id="read-se"></b></div>
+</div>
+<p id="discussion-findings"></p>
+<p class="minor">E* is the ideal minimum in two modes. I use the predicted sampling error at that angle for one batch as a scale. A difference of two independent measurements carries uncertainty from both. These ratios are descriptive.</p>
+<div class="scroll"><table class="comparison"><thead><tr><th>Source</th><th>Mean · 32 runs</th><th>Median</th><th>RMSE</th><th>Below E₁₆</th></tr></thead><tbody id="comparison"></tbody></table></div>
+<p class="minor" id="independence"></p>
+<details><summary>Does a larger sample always move the median closer?</summary>
+<p>In the Aer scan, increasing S from 256 to 1,024 to 4,096 reduced RMSE at every step for all 40 radii. The median moved closer at both steps for only 20 radii. At the nearest wall its absolute error first rose from 0.61 to 2.06, then fell to 0.45, all in millionths of a model energy unit. A single median is a noisy way to compare shot budgets.</p>
+<p>Across all radii the Aer RMSE fell from 4.53 to 2.28 to 1.19 in the same units. This is close to the halving expected each time the number of independent shots quadruples.</p>
+</details>
+</div>
+<div class="reading">
+<div><h3>Does the angle matter?</h3>
+<p id="mode-s"></p>
+<p>At the inner edge the positive contribution varies most steeply. A small shift outward lowers the potential term enough to offset the extra kinetic energy of the second mode. Far away the first sine is already a very good approximation.</p></div>
+<div><h3>How far does agreement go?</h3>
+<p>Both simulations share the grid, trial state and analytic kinetic term. Their agreement checks the measurement and bookkeeping. The 512-site calculation probes the grid choice. Neither check establishes a quantum speedup or a sensitivity to hardware noise.</p>
+<p>The walls keep the particle confined. This energy belongs to a spatial kinetic operator. To infer an energy at infinity or a Hawking flux I would have to change the physical model.</p></div>
+</div></section>
+
 <section class="wrap split" id="control">
-<div class="intro"><div class="over">07 &nbsp; / &nbsp; Independent check</div>
+<div class="intro"><div class="over">08 &nbsp; / &nbsp; Independent check</div>
 <h2>When is one fit enough?</h2>
 <p>Here I switch to a different four-qubit test. The external parameter r multiplies the same kinetic matrix K by a positive number. It does not move the walls of the previous experiment.</p>
 <div class="math"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>H</mi><mo stretchy="false">(</mo><mi>r</mi><mo stretchy="false">)</mo><mo>=</mo><mi>s</mi><mo stretchy="false">(</mo><mi>r</mi><mo stretchy="false">)</mo><mi>K</mi><mo separator="true">,</mo><mspace width="1em"/><mi>s</mi><mo stretchy="false">(</mo><mi>r</mi><mo stretchy="false">)</mo><mo>=</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><msup><mrow><mo fence="true">(</mo><mn>1</mn><mo>+</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>5</mn><mrow><mn>2</mn><mi>r</mi></mrow></mfrac></mstyle><mo fence="true">)</mo></mrow><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>4</mn></mrow></msup></mrow><annotation encoding="application/x-tex">H(r)=s(r)K,\quad s(r)=\tfrac12\left(1+\tfrac5{2r}\right)^{1/4}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.08125em;">H</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.02778em;">r</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">s</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.02778em;">r</span><span class="mclose">)</span><span class="mord mathnormal" style="margin-right:0.07153em;">K</span><span class="mpunct">,</span><span class="mspace" style="margin-right:1em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">s</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.02778em;">r</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.4779em;vertical-align:-0.35em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8451em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size1">(</span></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8451em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span><span class="mord mathnormal mtight" style="margin-right:0.02778em;">r</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">5</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size1">)</span></span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:1.1279em;"><span style="top:-3.3029em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1/4</span></span></span></span></span></span></span></span></span></span></span></span></span>
@@ -273,10 +322,10 @@ c-1 5-5 9-11 9h-2L532 67 19 159h-2c-5 0-9-4-11-9l-5-22c-1-6 2-12 8-13z"/></svg><
 <a href="https://github.com/Tihulu/400-Project-METU/blob/main/lab/control.py">control.py ↗</a>　<a href="https://github.com/Tihulu/400-Project-METU/blob/main/lab/control.csv">control.csv ↗</a>
 </div></section>
 <section class="wrap" id="reproduce">
-<div class="over">08 &nbsp; / &nbsp; Reproducibility</div>
+<div class="over">09 &nbsp; / &nbsp; Reproducibility</div>
 <h2>Rebuild the experiment</h2>
 <div class="downloads">
-<a href="report.pdf?v=b2651e79bd241db7"><strong>Read the report ↓</strong>PDF · Theory and results</a>
+<a href="report.pdf?v=8a8afb32e37a063e"><strong>Read the report ↓</strong>PDF · Theory and results</a>
 <a href="https://github.com/Tihulu/400-Project-METU/blob/main/lab/walkthrough.ipynb"><strong>Open the notebook ↗</strong>Jupyter · Executed cells</a>
 <a href="https://github.com/Tihulu/400-Project-METU/tree/main/lab"><strong>Get the code and data ↗</strong>Python · Qiskit · CSV</a>
 </div>
@@ -285,11 +334,13 @@ c-1 5-5 9-11 9h-2L532 67 19 159h-2c-5 0-9-4-11-9l-5-22c-1-6 2-12 8-13z"/></svg><
 source .venv/bin/activate
 python -m pip install -r lab/requirements.txt
 python lab/experiment.py --out results
+python lab/measured.py --out results
 python lab/control.py --out results/control.csv
-python -m unittest -v lab.test_experiment
+python -m unittest -v lab.test_experiment lab.test_measured
 python -m jupyter lab lab/walkthrough.ipynb</pre></div>
 <p class="minor">On Windows PowerShell, use py -3.12 for the first command and activate with .\.venv\Scripts\Activate.ps1. The browser uses its own seeded sampler. Only browser runs share that random sequence. All simulations assume ideal gates. No hardware job is submitted.</p>
-<div class="endrow"><a href="https://github.com/Tihulu/400-Project-METU/blob/main/lab/experiment.py">experiment.py</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/lab/results.csv">results.csv</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/lab/runs.csv">runs.csv</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/lab/test_experiment.py">test_experiment.py</a></div>
+<p class="minor">The tests and notebook read the bundled CSV files in lab/. The commands above keep fresh outputs in results/. In measured.csv, columns z, p, m and c hold the counts for 0, +π/2, −π/2 and θ*. The seed column identifies a repeat, and batch_seed in measured.py determines the Aer seeds.</p>
+<div class="endrow"><a href="https://github.com/Tihulu/400-Project-METU/blob/main/lab/measured.py">measured.py</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/lab/measured-summary.csv">measured-summary.csv</a><a href="https://raw.githubusercontent.com/Tihulu/400-Project-METU/main/lab/measured.csv">measured.csv</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/lab/test_measured.py">test_measured.py</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/lab/experiment.py">experiment.py</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/lab/results.csv">results.csv</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/lab/runs.csv">runs.csv</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/lab/test_experiment.py">test_experiment.py</a></div>
 <details><summary>Reading and methods</summary>
 <ul>
 <li><a href="https://sites.science.oregonstate.edu/physics/coursewikis/GGR/book/ggr/schwobs.html">Dray · The Geometry of General Relativity</a> — Proper distance for static observers.</li>

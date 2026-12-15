@@ -10,13 +10,15 @@ function table(file, length, compact=false) {
   if(lines.length !== length) throw Error('Check row count in '+file)
   return lines.map(line => {
     const row=line.split(',').map(Number)
-    if(compact && (names.length!==24 || names[21]!=='probe_zero')) throw Error('Rebuild runs.csv with all three probe energies')
+    if(compact && (names.length!==(file==='measured.csv'?72:24) || names[21]!=='probe_zero')) throw Error('Rebuild runs.csv with all three probe energies')
     if(row.length !== names.length || !row.every(Number.isFinite)) throw Error('Invalid row in '+file)
     return compact ? row : Object.fromEntries(names.map((name,i)=>[name,row[i]]))
   })
 }
 const tables={summary:table('results.csv',120),runs:table('runs.csv',3840,true),control:table('control.csv',39)}
 fs.writeFileSync(out+'tables.js','window.tables='+JSON.stringify(tables)+';\n')
+const measured={summary:table('measured-summary.csv',120),runs:table('measured.csv',3840,true)}
+fs.writeFileSync(out+'aer.js','window.measured='+JSON.stringify(measured)+';\n')
 for(const lang of ['en','tr']){
   const tr = lang==='tr', suffix=tr?'tr.':''
   const pdf='report.'+suffix+'pdf'

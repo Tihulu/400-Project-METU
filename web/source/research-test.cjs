@@ -47,3 +47,54 @@ for (const x of [0,2,NaN,Infinity,-5])assert.throws(()=>geometry(x),RangeError);
 for (const seed of [-1,.1,Infinity,NaN,4294967296])assert.throws(()=>simulate(2.2,256,seed),RangeError);
 for (const shots of [0,-1,.1,Infinity,NaN])assert.throws(()=>simulate(2.2,shots,0),RangeError);
 console.log(results.length, 'summaries and',runs.length,'runs verified',errors);
+
+// Rebuild all four Aer energies from the 64 counts in each run, then check
+// that the reader sees exactly the summary statistics of those readouts.
+require('../lab/aer.js');
+const aer=window.measured;
+assert.equal(aer.runs.length,3840);
+assert.equal(aer.summary.length,120);
+const bySetting = new Map();
+for (const row of aer.runs) {
+  const [x,shots,index,theta,estimate]=row;
+  const {V}=geometry(x);
+  assert.equal(row.length,72);
+  for (const [k,start] of [24,40,56,5].entries()) {
+    const counts=row.slice(start,start+16);
+    assert.ok(counts.every(c=>Number.isInteger(c)&&c>=0));
+    assert.equal(sum(counts),shots);
+    const angle=[0,π/2,-π/2,theta][k];
+    close(inspect(x,angle).T+dot(counts,V)/shots, k===3?estimate:row[21+k],1e-14,'Aer readout');
+  }
+  const [e0,ep,em]=row.slice(21,24);
+  close(Math.atan2(em-ep,ep+em-2*e0),theta,1e-13,'Aer fit');
+  const key=x+'/'+shots;
+  if (!bySetting.has(key)) bySetting.set(key,[]);
+  const group=bySetting.get(key);
+  assert.equal(index,group.length);
+  group.push(estimate);
+}
+for (const [index,r] of aer.summary.entries()) {
+  for (const field of ['x','shots','flat','exact','theta','ideal','refined','position_se']) {
+    close(r[field],results[index][field],1e-14,field);
+  }
+  const group=bySetting.get(r.x+'/'+r.shots).sort((a,b)=>a-b);
+  assert.equal(group.length,32);
+  for (const [name,fraction] of [['p10',.1],['median',.5],['p90',.9]]) {
+    const i=31*fraction, k=Math.floor(i);
+    close(r[name],group[k]+(i-k)*(group[k+1]-group[k]),1e-14,name);
+  }
+  close(r.mean,sum(group)/32,1e-14,'mean');
+  close(r.rmse,Math.sqrt(sum(group.map(e=>(e-r.exact)**2))/32),1e-14,'rmse');
+  assert.equal(r.below,group.filter(e=>e<r.exact).length);
+}
+let lowerRMSE=0,closerMedian=0;
+for(let i=0;i<120;i+=3){
+  const [a,b,c]=aer.summary.slice(i,i+3);
+  assert.ok(a.x===b.x && b.x===c.x && a.shots<b.shots && b.shots<c.shots);
+  if(a.rmse>b.rmse && b.rmse>c.rmse) lowerRMSE++;
+  const abs=r=>Math.abs(r.median-r.exact);
+  if(abs(a)>abs(b) && abs(b)>abs(c)) closerMedian++;
+}
+assert.deepEqual([lowerRMSE,closerMedian],[40,20]);
+console.log('Aer: 15360 histograms, 3840 fitted angles, 120 summary rows and shot trends verified.');

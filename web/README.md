@@ -6,9 +6,13 @@
 
 **[VQE lab](https://tihulu.github.io/400-Project-METU/lab/) · [VQE laboratuvarı](https://tihulu.github.io/400-Project-METU/lab/tr.html)**
 
+[Slides 49–50](https://tihulu.github.io/400-Project-METU/#presentation-shell) present the fixed-width shell and the limit set by readout noise. [Compare the two samplers](https://tihulu.github.io/400-Project-METU/lab/#discussion) or [inspect the four measured histograms](https://tihulu.github.io/400-Project-METU/lab/?backend=aer&s=4096&batch=0#counts). In the nearest shell the geometry shifts the energy by about 155 single-readout standard errors. Mixing in the second sine mode gains less than half of one. These scales refer to 4,096 simulated shots at the ideal angle.
+
 The [radial experiment](../lab/) has its own pages and plots. After installing the site dependencies, run `node web/source/research.cjs` from the repository root to rebuild both pages, copy the reports and embed the simulation tables. Run `node web/source/research-test.cjs` to check the browser calculations and every saved histogram against the embedded data. Publish the entire `web/lab/` directory alongside the main site. It uses the parent directory’s fonts, equations stylesheet and icon.
 
-I built this page around the two curves in my 2022 talk. The [48-slide presentation](https://tihulu.github.io/400-Project-METU/#presentation) supports arrow keys, swipes and Escape. The [original slides](../Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf) are still available.
+For a local browser test, use a Python environment with Playwright, install Chromium with `python -m playwright install chromium`, then run [check-lab.py](source/check-lab.py) via `python web/source/check-lab.py`. The test serves the static site on the loopback interface and checks the slide links, saved histograms, charts, language switch, manual angle, browser replay, CSV downloads and reset in both languages.
+
+I built this page around the two curves in my 2022 talk. The [50-slide presentation](https://tihulu.github.io/400-Project-METU/#presentation) supports arrow keys, swipes and Escape. The [original slides](../Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf) are still available.
 
 | Panel | Where the values come from |
 | --- | --- |
@@ -49,7 +53,7 @@ Qiskit’s `StatevectorSampler` samples locally. Import `counts.json` into the s
 
 ## GitHub Pages
 
-The public site is served from the root of [`gh-pages`](https://github.com/Tihulu/400-Project-METU/tree/gh-pages). I keep the editable sources here on `main`. For a new release, build and verify locally, then publish the twelve runtime files listed below at the root of `gh-pages` alongside `.nojekyll`. Keep the existing branch history. Both languages use paths relative to this project, including [tr.html](https://tihulu.github.io/400-Project-METU/tr.html#paper).
+The public site is served from the root of [`gh-pages`](https://github.com/Tihulu/400-Project-METU/tree/gh-pages). I keep the editable sources here on `main`. For a new release, build and verify locally, then publish the entire web/lab/ subdirectory plus the twelve runtime files listed below at the root of `gh-pages` alongside `.nojekyll`. Keep the existing branch history. Both languages use paths relative to this project, including [tr.html](https://tihulu.github.io/400-Project-METU/tr.html#paper).
 
 ```text
 index.html  tr.html  lab.js  lab-data.js  lab.css  math.css  type.css
@@ -84,6 +88,8 @@ npm ci --prefix web/source --ignore-scripts
 python web/source/figures.py
 python web/source/make.py
 node web/source/bundle.cjs
+node web/source/research.cjs
+node web/source/research-test.cjs
 python web/source/verify.py
 ```
 
@@ -92,6 +98,8 @@ python web/source/verify.py
 - [render_hero.py](source/render_hero.py) integrates Schwarzschild null geodesics for the header illustration. Disk emission, colors, glow and stars are stylized. The image is independent of the VQE output. To render a new copy with about 1 GiB of RAM, run `python web/source/render_hero.py my-render.webp`.
 
 ## Türkçe kullanım
+
+[49 ve 50. slaytlarda](https://tihulu.github.io/400-Project-METU/tr.html#presentation-shell) öz genişliği sabit kabuğu ve ölçüm hatasını ele aldım. [İlk üç ölçüm dizisinden](https://tihulu.github.io/400-Project-METU/lab/tr.html?backend=aer&s=4096&batch=0#counts) elde edilen açıyla dördüncü ölçümü karşılaştır. [Tartışmada](https://tihulu.github.io/400-Project-METU/lab/tr.html#discussion) geometri etkisinin neden kolayca seçildiğini, ikinci modu eklemenin sağladığı iyileşmeyi ölçmenin neden daha zor olduğunu gösteriyorum.
 
 [Beş hedefi karşılaştır](https://tihulu.github.io/400-Project-METU/tr.html#check) · [41–42. slaytlar](https://tihulu.github.io/400-Project-METU/tr.html#presentation-targets) · [Defter](../notebooks/radial-targets.tr.ipynb)
 

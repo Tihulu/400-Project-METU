@@ -263,7 +263,23 @@ r'[[tex:E_k=\alpha\sqrt{m^2c^4+(cp_{\hat r}+khc/B)^2+c^2p_\perp^2}]][[tex:\wideh
 '«I encode one thermal mode with three entangled pairs. Reading one side gives a number from 0 to 7. I can set the angles directly or train them with VQE. I still need the classical photon transmission W to obtain a spectrum.|Bir ısıl modu üç dolanık çiftle kodluyorum. Bir tarafı okuyunca 0 ile 7 arasında bir sayı elde ediyorum. Açıları doğrudan ayarlayabilir ya da VQE ile öğrenebilirim. Spektrumu elde etmek için klasik foton geçiş hesabı W de gerekiyor.»',
 r'[[tex:q=e^{-8\pi w},\quad \theta_j=2\arctan(q^{2^j/2})]][[tex:\widehat n=\sum_{n=0}^7n\,C_n/S,\qquad \widehat Q_\gamma=\frac{W(w)}{\pi\hbar}\widehat n]]<p class="cite">«The two new circuits accept counts from Qiskit or IBM Quantum. The browser starts with a simulation.|İki yeni devreye Qiskit veya IBM Quantum sayımlarını yükleyebilirsin. Tarayıcıda önce benzetim çalışıyor.»</p>'),
 ])
+deck.extend([
+('«How much does the geometry change the energy?|Geometri enerjiyi ne kadar değiştiriyor?»',
+'«I move two spherical walls together, keeping a proper width of 20. The spinless particle occupies the lowest radial state on a fixed Schwarzschild spatial slice. I compare it with a flat box on the same 16 sites.|İki küresel duvarı aralarındaki öz uzaklığı 20’de tutarak birlikte hareket ettiriyorum. Sabit Schwarzschild uzay kesitinde spinsiz parçacığın en düşük radyal durumunu aynı 16 noktadaki düz kutuyla karşılaştırıyorum.»',
+r'''[[tex:H_\Sigma u=\frac{1}{2m}\left(-u''+\frac{M}{R(s)^3}u\right)]]
+[[tex:M=5,\quad m=1,\quad u(0)=u(20)=0]]
+<p class="cite">«Relative to the flat ground energy, I find +5.70% at Rᵢₙ/M = 2.2 and +0.10% at 10.|Düz kutunun temel durumuna göre Rᵢₙ/M = 2,2 için %5,70, 10 için %0,10 artış buldum.»</p>
+<p class="cite"><a href="https://tihulu.github.io/400-Project-METU/lab/«index.html|tr.html»#geometry">«Derive the Hamiltonian|Hamiltonyeni türet» ↗</a></p>''','presentation-shell'),
+('«Which difference can I resolve in one run?|Tek denemede hangi farkı görebilirim?»',
+'«At Rᵢₙ/M = 2.2 I used three circuits to fit an angle, then one to measure it. With 4,096 shots per setting in Qiskit Aer, the median of 32 trials is 0.013002646. The grid minimum is 0.013003094.|Rᵢₙ/M = 2,2 için üç devreyle açıyı seçtim ve dördüncü devreyle enerjiyi ölçtüm. Qiskit Aer’de ayar başına 4.096 ölçümle 32 denemenin ortancası 0,013002646. Izgaradaki minimum 0,013003094.»',
+r'''[[tex:E_{16}-E_{\rm flat}\simeq 701.16\times10^{-6}]]
+[[tex:E(0)-E(\theta_{\rm ideal})\simeq 2.16\times10^{-6}]]
+<p class="cite">«One readout has a standard error of 4.52 × 10⁻⁶ at the ideal angle. The curvature effect stands out. The gain from the second mode is smaller than the sampling error.|İdeal açıda tek okumanın standart hatası 4,52 × 10⁻⁶. Eğriliğin etkisi açıkça seçiliyor. İkinci modun katkısı örnekleme hatasından küçük.»</p>
+<p class="cite"><a href="https://tihulu.github.io/400-Project-METU/lab/«index.html|tr.html»#discussion">«Compare both local simulations|İki yerel benzetimi karşılaştır» ↗</a></p>''','presentation-discussion')
+])
 roles = {
+ 49:'«Test particle · Spatial kinetic energy|Deneme parçacığı · Uzaysal kinetik enerji»',
+ 50:'«Discussion · Four-qubit Aer measurements|Tartışma · Dört kübitli Aer ölçümleri»',
  47:'«Wave packet · Inverse QFT|Dalga paketi · Ters QFT»',
  48:'«Hawking mode · Counting|Hawking modu · Sayım»',
  43:'«Schwarzschild exterior · Energy|Schwarzschild dış bölgesi · Enerji»',

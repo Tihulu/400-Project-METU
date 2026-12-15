@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 """Typeset both reports from the local data. Run python report.py after the scan.
 
-Dependencies: numpy, matplotlib and reportlab. No network or system fonts.
+Use lab/requirements.txt. No network or system fonts.
 """
 import csv
 from pathlib import Path
@@ -15,6 +15,11 @@ from reportlab.lib.pagesizes import A4
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen.canvas import Canvas
+
+if __package__:
+    from .experiment import kinetic, matrix, potential, sine
+else:
+    from experiment import kinetic, matrix, potential, sine
 
 ROOT = Path(__file__).resolve().parent
 W, H = A4
@@ -48,6 +53,40 @@ def flat(n):
     return 2*((n+1)/20)**2*np.sin(np.pi/(2*(n+1)))**2
 
 
+def audit(rows, point):
+    """Split the errors after the fit, without feeding an eigenvalue to VQE.
+
+    The full 16-site solver, the 2-mode solver, and readout at the fitted
+    angle answer distinct questions. All RMS values are across the same runs.
+    """
+    group = [r for r in rows if (r['x'], r['shots']) == (point['x'], point['shots'])]
+    assert len(group) == point['repeats'] == 32
+    assert sorted(r['seed'] for r in group) == list(range(32))
+    for r in group:
+        for prefix in 'zpmc':
+            assert sum(r[prefix + str(i)] for i in range(16)) == point['shots']
+    states = sine()[:, :2]
+    two = states.T @ matrix(point['x']) @ states
+    angles = np.array([r['theta'] for r in group])
+    samples = np.array([r['energy'] for r in group])
+    coeffs = np.stack([np.cos(angles / 2), np.sin(angles / 2)], axis=1)
+    means = np.sum((coeffs @ two) * coeffs, axis=1)
+    eigenvalues, vectors = np.linalg.eigh(two)
+    best = eigenvalues[0]
+    # Proper distance from the inner wall, on the same L=20 grid as the fit.
+    s = np.arange(1, 17) * 20 / 17
+    centroid = s @ (states @ vectors[:, 0])**2
+    readout = samples - means
+    training = means - best
+    bias = best - point['exact']
+    np.testing.assert_allclose(readout + training + bias, samples - point['exact'], atol=1e-14)
+    np.testing.assert_allclose(best, point['ideal'], atol=1e-14)
+    np.testing.assert_allclose(np.percentile(samples, [10, 50, 90]),
+                               [point[k] for k in ('p10', 'median', 'p90')], atol=1e-14)
+    rms = lambda values: np.sqrt(np.mean(values**2))
+    return rms(readout), rms(training), bias, two[0, 0] - best, centroid
+
+
 def report(tr):
     def t(en, native):
         return native if tr else en
@@ -63,6 +102,10 @@ def report(tr):
     data=[d for d in rows if d['shots']==1024]
     first=data[0]
     ctl=load('control.csv')
+    aer=load('measured-summary.csv')
+    counts=load('measured.csv')
+    default=next(r for r in aer if r['x']==2.2 and r['shots']==4096)
+    readout,training,bias,gain,centroid=audit(counts,default)
     assert len(data)==40 and len(ctl)==39
     pdf=Canvas(str(ROOT/t('report.pdf','report.tr.pdf')),pagesize=A4,
                invariant=1,pageCompression=1)
@@ -70,6 +113,8 @@ def report(tr):
     pdf.setTitle(t('Ground-state energy in a Schwarzschild shell',
                    'Schwarzschild geometrisinde temel durum enerjisi'))
     web=WEB+t('','tr.html')
+    numpy_url=web+'?backend=numpy&s=1024#results'
+    aer_url=web+'?backend=aer&s=4096#results'
 
     def label(x,y,string,size=10,font=TEXT,color=INK,align='left',url=None):
         width=pdfmetrics.stringWidth(string,font,size)
@@ -133,9 +178,10 @@ def report(tr):
         label(L,77,'0'+str(i)+'    /    '+section,9,BOLD,RUST)
         label(L,113,title,23,TITLE)
         rule(L,792,R,792)
-        label(L,811,t('Interactive experiment','Etkileşimli deney'),8.7,BOLD,MINT,url=web)
-        label(L+161,811,t('Code and measurements','Kod ve ölçümler'),8.7,BOLD,MINT,url=GIT)
-        label(R,811,'0'+str(i)+'    /    05',8.5,MONO,GRAY,'right')
+        label(L,811,'NumPy · 1024 ↗',8.7,BOLD,MINT,url=numpy_url)
+        label(L+112,811,'Aer · 4096 ↗',8.7,BOLD,MINT,url=aer_url)
+        label(L+210,811,t('Code and measurements ↗','Kod ve ölçümler ↗'),8.7,BOLD,MINT,url=GIT)
+        label(R,811,'0'+str(i)+'    /    07',8.5,MONO,GRAY,'right')
 
     def heading(y,string):
         label(L,y,string,12,BOLD,MINT)
@@ -192,8 +238,8 @@ def report(tr):
         pdf.setFillColor(HexColor(WHITE))
         pdf.setLineWidth(1.45)
         pdf.circle(x,H-y('median'),2.45,stroke=1,fill=1)
-    para(501,t('Four-qubit variational quantum eigensolver (VQE) in a local Qiskit simulation. Each point summarizes 32 independent fits with 1,024 shots per circuit. The spread is smaller than the markers. Page 4 shows the individual errors.',
-               'Dört kübitli varyasyonel kuantum özdeğer çözücüsünü (VQE) Qiskit ile yerel olarak benzettim. Her nokta devre başına 1.024 ölçümlü 32 bağımsız denemeyi özetliyor. Saçılım simgelerden küçük. Tek tek hataları 4. sayfada gösteriyorum.'),size=9.4,leading=13.6,color=GRAY,limit=536)
+    para(501,t('Each point summarizes 32 four-qubit variational quantum eigensolver (VQE) fits. Here NumPy draws 1,024 samples per circuit from Qiskit probabilities. Page 4 resolves the errors. Pages 5–6 compare measured Aer circuits and explain what the fits tell us.',
+               'Her nokta dört kübitli varyasyonel kuantum özdeğer çözücüsünün (VQE) 32 denemesini özetliyor. Burada NumPy ile Qiskit olasılıklarından devre başına 1.024 örnek çektim. Hatalar 4. sayfada. Aer devrelerinin ölçümlerini ve sonuçları 5. ve 6. sayfalarda ele aldım.'),size=9.4,leading=13.6,color=GRAY,limit=536)
     table(548,[t('Inner R/M','İç R/M'),t('Exact E','Kesin E'),t('VQE median E','VQE ortanca E'),t('Exact ΔE × 10⁶','Kesin ΔE × 10⁶')],
           [[num(r['x'],1),num(r['exact'],9),num(r['median'],9),num((r['exact']-r['flat'])*1e6,2)] for r in data if r['x'] in (2.2,3,5,10)],[9,193,338,D-10],22)
     shift=lambda r:r['exact']-r['flat']
@@ -228,7 +274,7 @@ def report(tr):
 
     runs=load('runs.csv')
     example=next(r for r in runs if r['x']==2.2 and r['shots']==1024 and r['seed']==0)
-    page(3,t('CIRCUIT','DEVRE'),t('One angle, four batches','Tek açı, dört ölçüm grubu'))
+    page(3,t('CIRCUIT   ·   NumPy','DEVRE   ·   NumPy'),t('One angle, four batches','Tek açı, dört ölçüm grubu'))
     heading(149,t('4    Prepare two sine modes','4    İki sinüs modunu hazırla'))
     para(171,t('The flat problem has sine eigenmodes. I mix the lowest two with a rotation about y on qubit 0, then apply the discrete sine transform S to all four qubits. Its columns vanish at the walls when extended to j = 0 and j = N + 1.',
                'Düz uzaydaki kutunun özmodları sinüs fonksiyonları. İlk ikisini 0. kübitte y ekseni etrafında bir dönüşle karıştırıyorum. Dört kübite ayrık sinüs dönüşümü S uygulanınca konum bazına geçiyorum. Modlar j = 0 ve j = N + 1 duvarlarında sıfır oluyor.'),limit=205)
@@ -260,7 +306,7 @@ def report(tr):
                f'İç duvardan dışarıya doğru her j konumundaki sayımlar. θ = {angle} radyan için E = {energy} buldum. Her biri 16 sayım değeri içeren 3.840 denemenin hepsi runs.csv dosyasında.'),size=9.6,leading=14,color=GRAY,limit=768)
     pdf.showPage()
 
-    page(4,t('UNCERTAINTY','BELİRSİZLİK'),t('How close is the fit?','Sonuç ne kadar yakın?'))
+    page(4,t('UNCERTAINTY   ·   NumPy','BELİRSİZLİK   ·   NumPy'),t('How close is the fit?','Sonuç ne kadar yakın?'))
     heading(148,t('7    Compare all 32 repeats at x = 2.2','7    x = 2,2 için 32 denemenin hepsini karşılaştır'))
     exact=first['exact']
     label(L,172,t('Residual × 10⁶   /   sampled energy minus matrix minimum',
@@ -298,9 +344,103 @@ def report(tr):
            f'İdeal açıda ve B = 1024 için beklenen standart hata konum ölçümünde {pos} × 10⁻⁶. Ölçümleri gruplanmamış Pauli terimlerine en iyi kesirli oranlarda dağıtınca {paul}. Eğitim ve devre maliyeti bu kıyasa dahil değil. Yoğun matrisi yerel olarak benzettim. İki modlu problem klasik olarak da kolayca çözülür. Veriler gerçek cihazdan gelmiyor ve hızlanma göstermiyor.'))
     pdf.showPage()
 
-    page(5,t('CONTROL AND REPRODUCTION','KONTROL VE TEKRAR'),
+    page(5,t('SIMULATOR CHECK   ·   Aer','BENZETİM KONTROLÜ   ·   Aer'),
+         t('Where do the counts come from?','Sayımlar nereden geliyor?'))
+    heading(148,t('8    Run the four circuits with explicit measurements',
+                  '8    Dört devreyi ölçüm kapılarıyla çalıştır'))
+    para(171,t('I added measure_all() after the sine transform and repeated the scan in Qiskit AerSimulator. I used three batches to fit the angle and one for the final energy. At 4,096 shots per batch each fit costs 16,384 shots. Both simulations use ideal gates on a local CPU.',
+               'Sinüs dönüşümünden sonra measure_all() ekleyip taramayı Qiskit AerSimulator ile tekrarladım. Açıyı üç gruptan, enerjiyi dördüncüden buldum. Grup başına 4.096 ölçümle bir deneme 16.384 ölçüm gerektiriyor. İki benzetimde de yerel işlemcide ideal kapılar kullandım.'),size=10,leading=14,limit=216)
+    sample=next(r for r in counts if r['x']==2.2 and r['shots']==4096 and r['seed']==0)
+    angle=sample['theta']
+    kinetic_value=kinetic(angle)
+    geometric_value=potential(sample['x']) @ [sample['c'+str(i)] for i in range(16)] / sample['shots']
+    np.testing.assert_allclose(kinetic_value+geometric_value,sample['energy'],atol=1e-14)
+    expected=sample['shots']*(sine()[:,:2] @ [np.cos(angle/2),np.sin(angle/2)])**2
+    label(L,239,t('Aer final counts   /   x = 2.2, B = 4096, repeat 0',
+                  'Aer son sayımları   /   x = 2,2, B = 4096, tekrar 0'),9.3,BOLD,MINT)
+    rule(R-115,235,R-101,235,RUST,1.8)
+    label(R-94,239,t('Expected counts','Beklenen sayım'),9.3,TEXT,INK)
+    a=L+28
+    step=(R-a)/16
+    for v in (0,150,300,450):
+        y=376-v*.225
+        rule(a,y,R,y)
+        label(a-8,y+3,str(v),8.5,TEXT,GRAY,'right')
+    for i,mu in enumerate(expected):
+        h=.225*sample['c'+str(i)]
+        x=a+(i+.5)*step
+        block(x-8,376-h,16,h,MINT)
+        y=376-.225*mu
+        rule(x-11,y,x+11,y,RUST,2.1)
+        label(x,392,str(i+1),8.5,TEXT,GRAY,'center')
+    angle=num(angle,6)
+    energy=num(sample['energy'],9)
+    para(416,t(f'For θ = {angle} rad I estimated E = {energy}. The bars give the counts at each site j. Orange marks show the prediction B × |uⱼ|² at that angle. In measured.csv the prefixes z, p, m and c identify the three probes and the final counts.',
+               f'θ = {angle} radyanda E = {energy} buldum. Sütunlar her j konumundaki sayımı, turuncu çizgiler beklenen B × |uⱼ|² değerlerini gösteriyor. measured.csv dosyasında z, p, m ilk üç grubun, c son grubun sütunlarını işaretliyor.'),size=9.4,leading=13.5,color=GRAY,limit=445)
+    heading(478,t('Compare at the same shot count','Aynı sayıda ölçümle karşılaştır'))
+    label(L,498,t('32 fits per row at x = 2.2   /   matrix minimum = ','Her satırda 32 deneme, x = 2,2   /   matrisin minimumu = ')+num(exact,9),9.2,TEXT,GRAY)
+    matched=[(name,next(r for r in source if r['x']==2.2 and r['shots']==b))
+             for b in (1024,4096) for name,source in (('NumPy',rows),('Aer',aer))]
+    table(512,[t('Sampler','Yöntem'),'B','P10',t('Median','Ortanca'),'P90','RMSE × 10⁶'],
+          [[name,str(int(d['shots'])),*[num(d[k],9) for k in ('p10','median','p90')],num(d['rmse']*1e6,2)]
+           for name,d in matched],[9,104,202,303,402,D-10],22)
+    delta=num(1e6*abs(default['median']-matched[2][1]['median']),2)
+    total=num(default['position_se']*1e6,2)
+    para(651,t(f'At B = 4096 the medians differ by {delta} × 10⁻⁶. For scale, the expected standard error of one readout at the ideal angle is {total} × 10⁻⁶. At any given angle both methods sample the same probabilities. Differences over 32 repeats are consistent with sampling fluctuations.',
+               f'B = 4096 için ortancalar arasındaki fark {delta} × 10⁻⁶. İdeal açıda tek okumanın beklenen standart hatası {total} × 10⁻⁶. İki yöntem de verilen bir açıda aynı olasılıklardan örnek çekiyor. 32 tekrarda görülen farklar örnekleme dalgalanmalarıyla uyumlu.'),size=10,leading=14,limit=695)
+    label(L,724,t('Reconstruct repeat 0   /   kinetic energy + sampled geometric term',
+                  'İlk denemenin hesabı   /   kinetik enerji + sayımlardan bulunan geometri terimi'),10,BOLD,MINT)
+    formula(754,r'\widehat E = '+num(kinetic_value,10)+r' + '+num(geometric_value,10)+r' \simeq '+energy,12.5)
+    pdf.showPage()
+
+    page(6,t('DISCUSSION   ·   Aer','TARTIŞMA   ·   Aer'),
+         t('What did the optimizer gain?','Optimizasyon ne kazandırdı?'))
+    heading(148,t('9    Compare the improvement with the uncertainty',
+                  '9    Enerjideki düşüşü belirsizlikle karşılaştır'))
+    gain_fraction=pc(100*gain/(gain+bias),1)
+    extent=num(1e6*shift(first),1)
+    profit=num(1e6*gain,2)
+    para(172,t(f'At x = 2.2 the geometric shift is {extent} × 10⁻⁶. Adding the second sine mode moves the mean position outward from s = 10 to {num(centroid)}. The optimal energy falls by {profit} × 10⁻⁶, capturing {gain_fraction} of the possible improvement over the first mode on this grid.',
+               f'x = 2,2 için geometrik kayma {extent} × 10⁻⁶. İkinci sinüs modunu eklediğimde ortalama konum dışarıya, s = 10’dan {num(centroid)}’e kayıyor. En düşük enerji {profit} × 10⁻⁶ azalıyor. Bu, ilk moda göre ızgarada mümkün olan iyileşmenin {gain_fraction}’una karşılık geliyor.'),limit=219)
+    heading(247,t('Which part of a run contributes the error?','Hata hangi aşamadan geliyor?'))
+    para(270,t('After each Aer run I computed the exact expectation E(θ) at the fitted angle. I also diagonalized the two-mode matrix to get its best possible energy E₂. This splits a measured residual into three terms.',
+               'Her Aer denemesinden sonra bulunan açıda tam beklenen değeri E(θ) hesapladım. İki modlu matrisi köşegenleştirerek bu uzaydaki en düşük enerji E₂ değerini buldum. Böylece ölçümün referanstan farkını üç terime ayırdım.'),limit=303)
+    formula(333,r'\widehat E-E_{0,16}=[\widehat E-E(\theta)]+[E(\theta)-E_2]+[E_2-E_{0,16}]',13.5)
+    label(L,370,t('Magnitude in model units   /   logarithmic scale, x = 2.2, B = 4096',
+                  'Model biriminde büyüklük   /   logaritmik ölçek, x = 2,2, B = 4096'),9.2,BOLD,GRAY)
+    left,right=L+151,R-79
+    X=lambda v:left+(np.log10(v)+10)*(right-left)/7
+    sup=str.maketrans('0123456789-','⁰¹²³⁴⁵⁶⁷⁸⁹⁻')
+    for power in range(-10,-2):
+        x=X(10.**power)
+        rule(x,387,x,526)
+        label(x,543,'10'+str(power).translate(sup),8.5,TEXT,GRAY,'center')
+    items=[(t('Readout RMS','Son ölçüm RMS'),readout,RUST),
+           (t('Angle fit RMS','Açı kestirimi RMS'),training,RUST),
+           (t('Two-mode bias','İki modla sınırlama'),bias,RUST),
+           (t('Gain over mode 1','İlk moda göre kazanç'),gain,MINT),
+           (t('Geometric shift','Geometrik kayma'),shift(first),MINT)]
+    for i,(name,value,color) in enumerate(items):
+        y=399+i*28
+        label(L,y+3,name,9.3,TEXT,INK)
+        x=X(value)
+        rule(left,y,x,y,color,1.8)
+        pdf.setFillColor(HexColor(color))
+        pdf.circle(x,H-y,3.35,fill=1,stroke=0)
+        power=int(np.floor(np.log10(value)))
+        label(R,y+3,num(value/10**power,2)+' × 10'+str(power).translate(sup),9.5,BOLD,color,'right')
+    para(567,t('The orange rows follow the equation in order. RMS is the root mean square across 32 runs. The third term is constant. The magnitudes do not add directly. The green rows give the sizes of the two effects I want to resolve.',
+               'Turuncu satırlar denklemdeki sırayı izliyor. RMS, 32 denemede karelerin ortalamasının karekökü. Üçüncü terim sabit. Bu büyüklükler doğrudan toplanamaz. Yeşil satırlar ayırt etmek istediğim iki etkinin büyüklüğünü gösteriyor.'),size=9.4,leading=13.5,color=GRAY,limit=598)
+    para(626,t('One readout resolves the geometric shift easily. Its typical error exceeds the entire gain from the second mode. For that smaller effect I would spend additional shots at the final angle before adding more trial parameters.',
+               'Tek okumada geometrik kayma açıkça seçiliyor. Son ölçümdeki tipik hata, ikinci modun sağladığı kazancı aşıyor. Bu küçük farkı görmek için yeni parametreler eklemeden önce son açıdaki ölçüm sayısını artırırdım.'),limit=662)
+    note(687,86,t('What this energy describes','Fiziksel yorumun sınırı'),
+         t('The energy belongs to a standing wave in a box of fixed proper width. Each point describes a different stationary box. The model omits infall and radiation. The energy trend alone tells us nothing about a breakdown of quantum mechanics near the horizon.',
+           'Enerji, öz genişliği sabit bir kutudaki duran dalgaya ait. Her nokta farklı konumda duran bir kutuyu temsil ediyor. Serbest düşüş ve ışıma bu modelin dışında. Eğriden ufuk yakınında kuantum mekaniğinin geçerliliğini yitirdiği sonucu çıkarılamaz.'))
+    pdf.showPage()
+
+    page(7,t('CONTROL AND REPRODUCTION','KONTROL VE TEKRAR'),
          t('When one fit is enough','Tek deneme ne zaman yeterli?'))
-    heading(149,t('8    Check a separate, commuting model','8    Ayrı bir modelle yöntemi sına'))
+    heading(149,t('10    Check a separate, commuting model','10    Ayrı bir modelle yöntemi sına'))
     para(171,t('Here r is a scale parameter in model units. The Pauli terms in K commute and share the X basis. A positive scale changes each eigenvalue by the same factor and leaves the eigenvectors fixed.',
                'Burada r bir ölçek parametresi. K içindeki Pauli terimlerinin hepsi X bazında köşegen. Pozitif bir ölçek, özdeğerleri aynı oranda değiştirirken özvektörleri sabit bırakıyor.'),limit=205)
     formula(230,r'H(r)=s(r)K,\qquad s(r)=\dfrac{1}{2}\left(1+\dfrac{M}{2r}\right)^{1/4},\qquad E_0(r)=s(r)\,\dfrac{\pi}{16}')
@@ -325,13 +465,14 @@ def report(tr):
                f'39 yarıçapta bağımsız denemelerin ortalama mutlak bağıl hatası {p} çıktı. Sonra her tekrarda K için tek çözüm alıp ölçekledim. 32 eşleştirilmiş tekrarda bir Rotosolve turu ortalamada {q} yüksek çıktı. Her dönüşte yalnız ±π/2 açılarını sınayınca 32 tekrarda da yuvarlama payıyla tam enerjiye ulaştım.'),size=10,leading=14.5,limit=528)
     para(548,t('In this model each angle enters through its sine alone. The shortcut costs 9,216 shots per curve with B = 1024. Points on a reused curve share the same estimate. In the shell, changing x reshapes the diagonal and I fit each location independently.',
                'Bu modelde her açının yalnızca sinüsü önemli. B = 1024 için eğrinin tamamına 9.216 ölçüm yetiyor. Eğrideki noktalar aynı kestirime dayanıyor. Kabukta ise x değişince köşegenin biçimi değişiyor. Her konumda yeniden çözüm arıyorum.'),size=9.6,leading=14,color=GRAY,limit=581)
-    heading(612,t('9    Reproduce the figures','9    Grafikleri yeniden üret'))
+    heading(612,t('11    Reproduce the figures','11    Grafikleri yeniden üret'))
     labnote=t('walkthrough.ipynb','walkthrough.tr.ipynb')
     para(634,t(f'Use a fresh Python 3.12 environment in lab/. The commands rebuild the local CSVs and both PDFs. Open {labnote} to inspect the steps.',
                f'lab/ dizininde yeni bir Python 3.12 ortamı kullan. Komutlar yerel CSV ve PDF dosyalarını yeniden oluşturur. Adımlar için {labnote} defterini aç.'),size=9.6,leading=14,limit=650)
-    block(L,663,D,73,SOFT)
-    for i,cmd in enumerate(('python -m pip install -r requirements.txt','python experiment.py --out .','python control.py --out control.csv','python report.py')):
-        label(L+14,679+i*15,cmd,9.5,MONO,INK)
+    block(L,661,D,80,SOFT)
+    for i,cmd in enumerate(('python -m pip install -r requirements.txt','python experiment.py --out .',
+                            'python measured.py --out .','python control.py --out control.csv','python report.py')):
+        label(L+14,675+i*14,cmd,9.5,MONO,INK)
     label(L,760,t('Methods','Yöntemler'),8.5,BOLD,GRAY)
     label(L+75,760,'Peruzzo et al. · VQE (2014)',8.5,BOLD,MINT,url='https://arxiv.org/abs/1304.3061')
     label(L+255,760,'Ostaszewski et al. · Rotosolve (2021)',8.5,BOLD,MINT,url='https://arxiv.org/abs/1905.09692')

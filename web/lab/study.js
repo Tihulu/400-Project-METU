@@ -10,7 +10,9 @@
   const dl = (id, fields) => {
     $(id).innerHTML = fields.map(([key,value])=>'<div><dt>'+key+'</dt><dd>'+value+'</dd></div>').join('');
   };
-  const {summary,runs,control} = window.tables;
+  const {control} = window.tables;
+  const source=()=>$('backend').value==='aer'?window.measured:window.tables;
+  const sourceName=()=>$('backend').value==='aer'?'Qiskit Aer':'Statevector + NumPy';
   const {simulate,geometry,inspect} = window.ShellLab;
   const chart = window.Charts, url = new URL(location.href), q = url.searchParams;
   function integer(name,max,fallback) {
@@ -21,7 +23,14 @@
   let index = integer('i',39,0), controlIndex = integer('c',38,25);
   let mode = ['energy','shift','error'].includes(q.get('view')) ? q.get('view') : 'energy';
   let live = integer('seed',0xffffffff,null);
-  let rows, current, single;
+  let rows, current, single, step=integer('batch',3,3);
+  // Links generated before the Aer scan contained i, s, view, run and c.
+  const legacy=!q.has('backend') && ['i','s','view','run','c'].every(key=>q.has(key));
+  $('backend').value = q.get('backend')==='numpy'||legacy?'numpy':'aer';
+  let zoomed=q.get('zoom')!=='full';
+  const requested=Number(q.get('theta'));
+  let manual=q.has('theta')&&Number.isFinite(requested)&&Math.abs(requested)<=Math.PI?requested:null;
+  if(Math.abs(manual)>.04) zoomed=false;
   $('shots').value = ['256','1024','4096'].includes(q.get('s')) ? q.get('s') : '4096';
   for(let i=0;i<32;i++) $('trial').add(new Option((i+1)+' / 32',i));
   $('trial').value = integer('run',31,0);
@@ -29,12 +38,19 @@
   function linkTo(destination,hash) {
     const target = new URL(destination);
     target.search = new URLSearchParams({i:index,s:$('shots').value,view:mode,run:$('trial').value,c:controlIndex});
+    target.searchParams.set('backend',$('backend').value);
+    target.searchParams.set('batch',step);
     if(live!==null) target.searchParams.set('seed',live);
+    if(!zoomed) target.searchParams.set('zoom','full');
+    if(manual!==null) target.searchParams.set('theta',manual);
     target.hash = hash;
     return target.href;
   }
   function updateLink() {
     $('lang').href = linkTo(language,location.hash);
+    const dest=linkTo(url,location.hash);
+    // Keep refresh and the address bar in step. Local file URLs can disallow this.
+    if(location.protocol!=='file:' && location.href!==dest) history.replaceState(null,'',dest);
     set('feedback','');
   }
   window.addEventListener('hashchange',updateLink);
@@ -82,11 +98,15 @@
   $('z-gates').innerHTML = [25,66,107,148].map(y=>
     `<g transform="translate(435 ${y})"><rect x="-24" y="-16" width="48" height="32" fill="#132836" stroke="#91b4ca" rx="5"/><path d="M-13 6A13 13 0 0 1 13 6M0 6L9 -10" stroke="#c4e7fd" stroke-width="1.8" fill="none"/></g>`).join('');
   function sweep() {
-    rows=summary.filter(row=>row.shots===+$('shots').value);
-    if(current!==rows[index]) manual=null;
+    rows=source().summary.filter(row=>row.shots===+$('shots').value);
+    if(current && current!==rows[index]) {manual=null;step=3;}
     current=rows[index];
     const r=current;
     shell(r);
+    const stat=mode==='energy'?n(r.median,10):mode==='shift'?sci(r.median-r.flat):pct(100*(r.median/r.exact-1),6);
+    set('selection',sourceName()+' · '+t('32 saved runs. ','32 kayıtlı deneme. ')+
+      [t('Median energy','Ortanca enerji'),t('Median shift','Ortanca enerji farkı'),t('Median signed error','Ortanca işaretli hata')][['energy','shift','error'].indexOf(mode)]+' = '+stat+'. '+
+      (live===null?'':t('The browser trial appears separately below.','Tarayıcıdaki tek deneme aşağıda ayrı gösteriliyor.')));
     const notes={
       energy:t('The line is the lowest eigenvalue of the 16-site matrix. Select Error to magnify the gap.',
         'Çizgi 16 noktalı matrisin en küçük özdeğeri. Farkı büyütmek için Hata’yı seç.'),
@@ -115,11 +135,12 @@
         'Daha ince ızgarayla yakınsamayı sınıyorum. Bu çözüm de bir miktar ayrıklaştırma hatası içeriyor.'));
     set('saving',t(`With ${r.shots} shots, measuring the Pauli terms separately gives a predicted standard error of ${sci(r.pauli_se)}. Sampling position gives ${sci(r.position_se)}.`,
       `${r.shots} ölçümde Pauli terimlerini ayrı ayrı okursam beklenen standart hata ${sci(r.pauli_se)}. Konumu örneklediğimde bu değer ${sci(r.position_se)} oluyor.`));
+    discussion();
     run();
   }
   // Reconstruct the training curve from measured data. Only the cyan overlay
   // uses unsampled probabilities. Neither curve supplies the fourth readout.
-  let zoomed=true, manual=null;
+
   function landscape(){
     const {x,shots}=current;
     const theta=manual??single.theta;
@@ -127,7 +148,7 @@
     const C=(ep+em)/2,A=e0-C,B=(ep-em)/2;
     const fit=a=>C+A*Math.cos(a)+B*Math.sin(a);
     const {T,V,energy}=inspect(x,theta);
-    set('cost-meta','Rᵢₙ/M = '+n(x)+' · S = '+shots+' · '+(live===null?t('Run ','Deneme ')+(+$('trial').value+1):t('Browser','Tarayıcı')));
+    set('cost-meta',(live===null?sourceName()+' · ':'')+'Rᵢₙ/M = '+n(x)+' · S = '+shots+' · '+(live===null?t('Run ','Deneme ')+(+$('trial').value+1):t('Browser','Tarayıcı')));
     set('rot-val',n(theta,8));
     set('rot-t',n(T,10)); set('rot-v',n(V,10)); set('rot-e',n(energy,10)); set('rot-fit',n(fit(theta),10));
     set('parameters','Ê(0) = '+n(e0,9)+' · Ê(π/2) = '+n(ep,9)+' · Ê(−π/2) = '+n(em,9)+
@@ -156,7 +177,11 @@
       +dot(theta,energy,teal)+dot(theta,fit(theta),warm);
     svg.setAttribute('viewBox','0 0 '+w+' 254');
     svg.innerHTML=`<g font-size="${w<410?10.5:12}" fill="#b7cbd8"><text y="15" x="0">${t('Energy','Enerji')}</text>${drawing}</g>`;
+    set('zoom',zoomed?t('Show all three angles','Üç açıyı da göster'):t('Zoom to minimum','Minimuma yaklaş'));
     $('zoom').setAttribute('aria-pressed',zoomed);
+    set('preview',(manual===null?t('Fitted angle. ','Uyumdan bulunan açı. '):t('Manual preview. The fourth batch stays at θ*. ','Serbest açı önizlemesi. Son ölçüm θ* açısında kalıyor. '))+
+      'θ* = '+n(single.theta,8)+' rad · '+t('Independent estimate','Bağımsız ölçüm')+' = '+n(single.energy,10));
+    updateLink();
     $('rotation').value=Math.round(theta/span*1000);
     $('rotation').setAttribute('aria-valuetext',n(theta,8)+' rad');
     $('rotation').oninput=e=>{manual=+e.target.value*span/1000;landscape();};
@@ -166,32 +191,80 @@
   $('mode-one').onclick=()=>{manual=0;landscape();};
   $('use-fit').onclick=()=>{manual=null;landscape();};
   $('use-ideal').onclick=()=>{manual=current.theta;landscape();};
+  function discussion(){
+    const r=current, delta=r.exact-r.flat, gain=inspect(r.x,0).energy-r.ideal;
+    const pos=inspect(r.x,r.theta).p.reduce((sum,p,i)=>sum+p*(i+1)*20/17,0);
+    const se=r.position_se;
+    set('discussion-at','Rᵢₙ/M = '+n(r.x)+' · S = '+r.shots);
+    set('curvature',sci(delta));set('mode-gain',sci(gain));set('read-se',sci(se));
+    const scale=ratio=>n(ratio,ratio>=10?1:ratio>=.1?2:4);
+    set('discussion-findings',t(
+      'Here the curvature shift is '+scale(delta/se)+' times the standard error of one readout. The extra gain from mixing two modes is only '+scale(gain/se)+' times that error. One batch can show the shift clearly while leaving the benefit of the second mode unresolved.',
+      'Bu konumda eğriliğin etkisi tek okumanın standart hatasının '+scale(delta/se)+' katı. İkinci modu karıştırarak elde ettiğim enerji düşüşü ise aynı hatanın '+scale(gain/se)+' katı. Tek bir ölçüm dizisinde eğriliğin etkisini açıkça görebilsem de ikinci modun sağladığı iyileşmeyi ayırt etmek güç.'));
+    set('mode-s',t(
+      'At this radius, the first sine has mean proper position ⟨s⟩ = 10. The ideal two-mode fit moves that mean to '+n(pos,6)+', toward the outer wall at s = 20.',
+      'Bu konumda ilk sinüs modunda ortalama öz konum ⟨s⟩ = 10. İki modlu ideal çözümde ortalama '+n(pos,6)+' oluyor. Parçacığın bulunma olasılığı s = 20’deki dış duvara doğru kayıyor.'));
+    const find=tab=>tab.summary.find(v=>v.x===r.x&&v.shots===r.shots);
+    const a=find(window.measured), b=find(window.tables);
+    $('comparison').innerHTML=[['Aer',a],['NumPy',b]].map(([name,v])=>
+      '<tr'+(v===r?' class="chosen"':'')+'><th scope="row">'+name+'</th><td>'+n(v.mean,10)+'</td><td>'+n(v.median,10)+'</td><td>'+sci(v.rmse)+'</td><td>'+v.below+'/32</td></tr>').join('');
+    const distance=Math.abs(a.mean-b.mean), noise=se*Math.sqrt(2/r.repeats);
+    set('independence',t(
+      'The two 32-run means differ by '+sci(distance)+'. For independent batches at the ideal angle I would expect a standard error of '+sci(noise)+' for their difference. This estimate ignores angle fluctuations. Across the 120 comparisons, the largest difference was 2.35 times that scale.',
+      'İki yöntemin 32 denemelik ortalamaları arasındaki fark '+sci(distance)+'. İdeal açıda bağımsız örnekler için bu farkın beklenen standart hatası '+sci(noise)+'. Bu yaklaşık hesap açıdaki dalgalanmayı dışarıda tutuyor. 120 karşılaştırmada en büyük fark bu ölçeğin 2,35 katıydı.'));
+  }
   function run(){
-    const {x,shots,exact} = current;
+    const {x,shots}=current;
     const seed=+$('trial').value;
     if(live===null){
-      const record=runs.find(row=>row[0]===x && row[1]===shots && row[2]===seed);
-      single={theta:record[3],energy:record[4],counts:record.slice(5,21),probes:record.slice(21)};
+      const record=source().runs.find(row=>row[0]===x && row[1]===shots && row[2]===seed);
+      single={theta:record[3],energy:record[4],counts:record.slice(5,21),probes:record.slice(21,24),
+        training:record.length===72?[24,40,56].map(offset=>record.slice(offset,offset+16)):null};
     }else single=simulate(x,shots,live);
-    const {theta,counts,energy,probes} = single;
-    landscape();
-    const {R,V} = geometry(x);
-    const {T,p} = inspect(x,theta);
-    const potential=counts.reduce((sum,c,j)=>sum+c*V[j],0)/shots;
+    if(!single.training) step=3;
     $('restore').disabled=live===null;
-    const origin=live===null ? t('Saved · Qiskit Statevector + NumPy','Kayıt · Qiskit Statevector + NumPy') :
-                              t('New browser simulation','Yeni tarayıcı benzetimi');
-    set('origin',origin+' · '+t('Seed ','Tohum ')+(live??seed)+' · Rᵢₙ/M = '+n(x)+' · 4 × '+shots+' = '+(4*shots)+t(' shots',' ölçüm'));
-    set('angle',n(theta,8));
-    set('kinetic',n(T,10));
-    set('potential',n(potential,10));
-    set('total',n(energy,10));
-    set('one-error','Ê − E₁₆ = '+sci(energy-exact)+'  ('+pct(100*(energy/exact-1),5)+')');
+    const origin=live===null ? t('Saved','Kayıt')+' · '+sourceName()+' · '+t('Run ','Deneme ')+(seed+1)+'/32' :
+      t('New browser simulation · seed ','Yeni tarayıcı benzetimi · tohum ')+live;
+    set('origin',origin+' · Rᵢₙ/M = '+n(x)+' · 4 × '+shots+' = '+(4*shots)+t(' shots',' ölçüm'));
+    landscape();
+    readout();
+  }
+  function readout(){
+    const {x,shots,exact,ideal}=current;
+    const final=step===3;
+    const angle=final?single.theta:[0,Math.PI/2,-Math.PI/2][step];
+    const counts=final?single.counts:single.training[step];
+    const energy=final?single.energy:single.probes[step];
+    const {R,V}=geometry(x);
+    const {T,p,energy:expected}=inspect(x,angle);
+    const potential=counts.reduce((sum,c,j)=>sum+c*V[j],0)/shots;
+    for(const button of document.querySelectorAll('[data-step]')){
+      button.setAttribute('aria-pressed',+button.dataset.step===step);
+      button.disabled=!single.training && +button.dataset.step!==3;
+    }
+    const label=final?t('Independent readout','Bağımsız son ölçüm'):t('Training','Eğitim');
+    set('batch-name',(step+1)+' / 4 · '+label);
+    set('batch-info',!single.training?
+      t('This NumPy archive retains three training energies and only the final histogram. Choose Aer to see all four histograms.',
+        'NumPy kaydında üç eğitim enerjisi ve yalnızca son histogram var. Dört histogramı da görmek için Aer’i seç.'):
+      final?t('Fourth batch at the fitted angle. These counts give the reported energy.',
+        'Bulunan açıda dördüncü ölçüm dizisi. Raporlanan enerji bu sayımlardan geliyor.'):
+      t('These counts set one point on the fitted curve. Select 4 to return to the reported energy.',
+        'Bu sayımlar uyum eğrisinde bir nokta belirliyor. Raporlanan enerjiye dönmek için 4’ü seç.'));
+    set('angle',n(angle,8));
+    set('kinetic',n(T,10)); set('potential',n(potential,10)); set('total',n(energy,10));
+    set('one-error',final?'Ê − E₁₆ = '+sci(energy-exact)+'  ('+pct(100*(energy/exact-1),5)+')':
+      'Ê − ⟨H⟩ = '+sci(energy-expected));
     $('counts-table').innerHTML=counts.map((c,i)=>
       `<tr><td>${i.toString(2).padStart(4,'0')}</td><td>${i+1}</td><td>${n(R[i],4)}</td><td>${n(V[i],9)}</td><td>${c}</td></tr>`).join('');
     chart.hist(counts,p,tr);
-    set('prob-info',
-      t('Training batches','Eğitim dizileri')+' · '+['0','+π/2','−π/2'].map((a,i)=>'Ê('+a+') = '+n(probes[i],8)).join('  ·  '));
+    set('prob-info',t('Training batches','Eğitim dizileri')+' · '+['0','+π/2','−π/2'].map((a,i)=>'Ê('+a+') = '+n(single.probes[i],8)).join('  ·  '));
+    const gap=sci(expected-exact),opt=sci(Math.max(0,expected-ideal)),err=sci(energy-expected);
+    set('run-interpretation',final?t(
+      'At θ* the expectation is '+n(expected,11)+', above the grid minimum by '+gap+'. Of this, '+opt+' comes from missing the best two-mode angle. Sampling the final batch changes the estimate by '+err+'. '+(energy<exact?'That fluctuation takes the estimate below the grid minimum.':'The estimate stays above the grid minimum.'),
+      'θ* açısında beklenen enerji '+n(expected,11)+'. Izgara minimumundan '+gap+' kadar yüksek. Bunun '+opt+' kadarı en iyi iki modlu açıdan sapmaya bağlı. Son okumanın örnekleme katkısı '+err+'. '+(energy<exact?'Bu dalgalanma tahmini ızgara minimumunun altına indirdi.':'Tahmin ızgara minimumunun üzerinde kaldı.')):
+      t('The expectation at this training angle is '+n(expected,10)+'. Sampling shifts the point by '+err+'. The three training energies give θ* = '+n(single.theta,8)+' rad.',
+        'Bu eğitim açısındaki beklenen enerji '+n(expected,10)+'. Örneklemenin getirdiği fark '+err+'. Üç eğitim enerjisinden θ* = '+n(single.theta,8)+' rad buluyorum.'));
     updateLink();
   }
   function calibration(){
@@ -211,8 +284,23 @@
   for(const id of ['radius','wall']) $(id).oninput=e=>{index=+e.target.value;sweep();};
   for(const button of document.querySelectorAll('[data-mode]')) button.onclick=()=>{mode=button.dataset.mode;sweep();};
   $('shots').onchange=sweep;
-  $('trial').onchange=$('restore').onclick=()=>{live=null;manual=null;run();};
-  $('rerun').onclick=()=>{live=crypto.getRandomValues(new Uint32Array(1))[0];manual=null;run();};
+  $('backend').onchange=()=>{live=null;step=3;manual=null;sweep();};
+  function preset(backend,shots,all=false) {
+    $('backend').value=backend; $('shots').value=shots; $('trial').value=0;
+    step=3; live=null; manual=null; zoomed=true; mode='energy'; index=0;
+    if(all) {
+      controlIndex=25;calibration();
+      for(const details of document.querySelectorAll('details')) details.open=false;
+    }
+    sweep();
+  }
+  $('main-case').onclick=()=>preset('aer',4096);
+  $('paper-case').onclick=()=>preset('numpy',1024);
+  $('reset-all').onclick=()=>preset('aer',4096,true);
+  $('inspect-fit').onclick=()=>{manual=null;zoomed=true;landscape();};
+  for(const button of document.querySelectorAll('[data-step]')) button.onclick=()=>{step=+button.dataset.step;readout();};
+  $('trial').onchange=$('restore').onclick=()=>{live=null;manual=null;step=3;sweep();};
+  $('rerun').onclick=()=>{live=crypto.getRandomValues(new Uint32Array(1))[0];manual=null;step=3;sweep();};
   $('cr').oninput=e=>{controlIndex=+e.target.value;calibration();};
   function download(filename,data) {
     const link=document.createElement('a');
@@ -223,15 +311,17 @@
     link.remove();
     setTimeout(()=>URL.revokeObjectURL(link.href),3000);
   }
-  $('sweep-csv').onclick=()=>download('shell-'+current.shots+'.csv',[Object.keys(rows[0]),...rows.map(Object.values)]);
+  $('sweep-csv').onclick=()=>download('shell-'+$('backend').value+'-'+current.shots+'.csv',
+    [['source',...Object.keys(rows[0])],...rows.map(row=>[$('backend').value,...Object.values(row)])]);
   $('one-csv').onclick=()=>{
     const {x,shots}=current;
-    const {theta,counts,energy}=single;
+    const {theta,counts,energy,training}=single;
     const {R,V}=geometry(x), {p,T}=inspect(x,theta);
-    const seed=live??+$('trial').value, tag=live===null?'Qiskit-NumPy':'browser';
-    download(`shell-${x}-${shots}-${tag}-${seed}.csv`,[
-      ['source','seed','Rin_over_M','shots_per_batch','theta_rad','outcome_q3_to_q0','site','R','V','count','expected_count','T','energy','exact','probe_zero','probe_plus','probe_minus'],
-      ...counts.map((c,i)=>[tag,seed,x,shots,theta,i.toString(2).padStart(4,'0'),i+1,R[i],V[i],c,p[i]*shots,T,energy,current.exact,...single.probes])]);
+    const key=live??+$('trial').value, tag=live===null?$('backend').value:'browser';
+    const extra=training?['count_zero','count_plus','count_minus']:[];
+    download('shell-'+x+'-'+shots+'-'+tag+'-'+key+'.csv',[
+      ['source',live===null?'repeat_index':'browser_seed','Rin_over_M','shots_per_batch','theta_rad','outcome_q3_to_q0','site','R','V','count','expected_count','T','energy','exact','probe_zero','probe_plus','probe_minus',...extra],
+      ...counts.map((c,i)=>[tag,key,x,shots,theta,i.toString(2).padStart(4,'0'),i+1,R[i],V[i],c,p[i]*shots,T,energy,current.exact,...single.probes,...(training||[]).map(batch=>batch[i])])]);
   };
   async function copy(value,button) {
     try {
@@ -242,7 +332,9 @@
       setTimeout(()=>{button.textContent=original;button.disabled=false;},1600);
     }catch{window.prompt(t('Copy this text','Bu metni kopyala'),value);}
   }
-  $('share').onclick=()=>copy(linkTo(url,live===null?'results':'counts'),$('share'));
+  $('share').onclick=()=>copy(linkTo(url,manual!==null?'landscape':live===null?'results':'counts'),$('share'));
+  $('share-fit').onclick=()=>copy(linkTo(url,'landscape'),$('share-fit'));
+  $('share-run').onclick=()=>copy(linkTo(url,'counts'),$('share-run'));
   $('copy').onclick=()=>copy($('commands').textContent,$('copy'));
   let frame;
   window.addEventListener('resize',()=>{

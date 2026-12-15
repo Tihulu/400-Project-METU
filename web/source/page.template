@@ -19,12 +19,12 @@
 <div class="mast">
 <div class="sky"><img id="hole" src="schwarzschild.webp" fetchpriority="high" alt="«Illustration of light bending around a dark central shadow and a bright accretion disk.|Karanlık merkez çevresinde bükülen ışığın ve parlak yığılma diskinin temsili görünümü.»"></div>
 <div class="wrap lead">
-<div class="eyebrow"><span></span>«PHYS 400 · Undergraduate project|Fizik 400 · Lisans bitirme projesi» &nbsp; / &nbsp; 2022</div>
+<div class="eyebrow"><span></span>«PHYS 400 · Undergraduate project and follow-up|Fizik 400 · Lisans bitirme projesi ve devamı»</div>
 <h1 lang="en">Variational Quantum Estimation of the <span class="term">Ground-State</span> Energy of a Test Particle in a <em><span class="term">Schwarzschild-Inspired</span> Geometry</em></h1>
-<p>«How does a test particle’s lowest kinetic energy change with radius? In 2022 I compared a four-qubit estimate with a matrix calculation. <a href="#check">Why did the curves disagree? ↓</a>|Bir deneme parçacığının en düşük kinetik enerjisi yarıçapla nasıl değişir? 2022’de dört kübitle bulduğum enerjiyi matrisin en küçük özdeğeriyle karşılaştırdım. <a href="#check">Eğriler neden ayrıldı? ↓</a>»</p>
+<p>«How much does curved space change the energy of a confined particle? I tested this with four qubits and 3,840 local Qiskit Aer fits. <a href="#presentation-shell">What did the measurements resolve? ↗</a>|Eğri uzay, iki duvar arasındaki parçacığın enerjisini ne kadar değiştirir? Dört kübitle Qiskit Aer’de 3.840 yerel VQE denemesi yaptım. <a href="#presentation-shell">Ölçümler hangi farkı gösterebildi? ↗</a>»</p>
 <div class="heroactions"><a class="btn primary" href="lab/«index.html|tr.html»">ICON(chart)«New VQE lab|Yeni VQE deneyleri»</a><a class="btn" href="#paper">ICON(book)«What I measured|Neyi ölçtüm?»</a><button type="button" class="btn" id="present">ICON(play)«Presentation|Sunum»</button><a class="btn" href="#hawking-lab">«Hawking lab|Hawking deneyleri»</a></div>
 <p class="author">Çağıl Benibol <span>·</span> «Middle East Technical University|Orta Doğu Teknik Üniversitesi»</p>
-<div class="hero-labs"><a class="ms-jump" href="#measurements">«Run the VQE simulation|VQE benzetimini çalıştır» ↓</a><a class="ms-jump" href="#particle-lab">«Particle calculator|Parçacık hesabı» ↓</a><a class="ms-jump" href="#sky-lab">«Compare with EGRET|EGRET ile karşılaştır» ↓</a><a class="ms-jump" href="#quantum-bridge">«Run on a QPU|Kuantum işlemcisinde çalıştır» ↓</a></div>
+<div class="hero-labs"><a class="ms-jump" href="#measurements">«Earlier VQE scans|Önceki VQE taramaları» ↓</a><a class="ms-jump" href="#particle-lab">«Particle calculator|Parçacık hesabı» ↓</a><a class="ms-jump" href="#sky-lab">«Compare with EGRET|EGRET ile karşılaştır» ↓</a><a class="ms-jump" href="#quantum-bridge">«Run on a QPU|Kuantum işlemcisinde çalıştır» ↓</a></div>
 </div></div>
 <section id="model" class="wrap">
 <div class="lab">

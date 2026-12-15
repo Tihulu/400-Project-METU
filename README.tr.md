@@ -2,12 +2,49 @@
 
 *Schwarzschild geometrisinden esinlenen bir modelde deneme parçacığının temel durum enerjisinin varyasyonel kuantum yöntemiyle kestirimi*
 
-**[Yeni VQE laboratuvarını aç](https://tihulu.github.io/400-Project-METU/lab/tr.html)** · [Rapor](lab/report.tr.pdf) · [Çalıştırılmış Jupyter defteri](lab/walkthrough.tr.ipynb) · [Kod ve veriler](lab/README.tr.md)
+[English](README.md) · **[VQE laboratuvarını aç](https://tihulu.github.io/400-Project-METU/lab/tr.html)** · [Yedi sayfalık rapor](lab/report.tr.pdf) · [Çalıştırılmış Jupyter defteri](lab/walkthrough.tr.ipynb) · [Kod ve veriler](lab/README.tr.md)
 
-İki küresel duvar arasındaki öz uzaklığı sabit tutup duvarları kara delikten uzaklaştırıyorum. Parçacığın temel durum enerjisini aynı ızgarada iki yoldan hesaplıyorum. [Eğrileri karşılaştır](https://tihulu.github.io/400-Project-METU/lab/tr.html#results) veya [tek bir VQE denemesinin sayımlarını incele](https://tihulu.github.io/400-Project-METU/lab/tr.html#counts).
+## İki küresel duvar arasındaki parçacık
+
+Dört kübitle ne kadar küçük bir enerji farkını ayırt edebilirim? Bunu sınamak için spinsiz bir deneme parçacığını Schwarzschild kara deliğinin dışında iki küresel duvar arasına hapsettim. Duvarları kara delikten uzaklaştırırken aralarındaki öz uzaklığı sabit tuttum. Böylece kutunun genişlemesinden kaynaklanabilecek enerji değişimini devreden çıkardım.
+
+Schwarzschild zamanının sabit olduğu bir uzay kesitinde kinetik enerji operatörü olarak $-\Delta_\Sigma/(2m)$ seçtim. Açısal momentum sıfırken $u=R\psi$ dönüşümüyle şu denklemi elde ediyorum.
+
+$$
+H_\Sigma u=\frac{1}{2m}\left(-\frac{d^2u}{ds^2}+\frac{M}{R(s)^3}u\right),
+\qquad u(0)=u(L)=0,\qquad \frac{dR}{ds}=\sqrt{1-\frac{2M}{R}}.
+$$
+
+Burada $s$ iç duvardan itibaren ölçülen öz uzaklık, $R$ alansal yarıçap ve $L=20$ kutunun öz genişliği. $G=c=\hbar=1$ birimlerinde $M=5$ ve $m=1$ aldım. Pozitif terim kara deliğin yakınında daha büyük. 16 noktalı ızgarada en yakın konumun temel durum enerjisi **düz kutudakinden %5,70 yüksek**. En uzak konumda bu fark **%0,10**. Bu hesap uzay kesitinde hapsedilmiş parçacığa ait. Serbest düşen parçacığın enerjisini ve Hawking spektrumunu ayrı ele aldım.
+
+### Devreden sonuca
+
+1. [Matrisi türetip](https://tihulu.github.io/400-Project-METU/lab/tr.html#geometry) karşılaştırma için köşegenleştiriyorum. Bu sonucu en iyi açıyı arayan algoritmaya vermiyorum.
+2. İlk iki duran dalgayı karıştıran [açıyı buluyorum](https://tihulu.github.io/400-Project-METU/lab/tr.html#landscape). Düz kutunun kinetik enerjisini analitik olarak, konuma bağlı katkıyı ise ölçülen bit dizilerinden hesaplıyorum.
+3. [Dört histogramı sırayla incele](https://tihulu.github.io/400-Project-METU/lab/tr.html?backend=aer&s=4096&batch=0#counts). $0,+\pi/2,-\pi/2$ açılarında aldığım üç ölçüm dizisiyle en iyi açıyı seçiyorum. Bağımsız bir dördüncü ölçüm dizisiyle enerjiyi buluyorum. En yakın konumdaki ilk denemede **0,013004111** çıktı. Grafikteki turuncu nokta ise 32 denemenin ortancası.
+
+[Qiskit Aer](lab/measured.py) ile yerel olarak **3.840 dört kübitli VQE denemesi** yaptım. Ölçüm komutları içeren 15.360 devrede toplam 27.525.120 ölçüm benzettim. [İkinci bir taramada](lab/experiment.py) Qiskit durum vektöründen hesapladığım olasılıkları NumPy ile örnekledim. İki hesapta da kapıları ideal aldım. IBM donanımına iş göndermedim.
+
+| İç yarıçap / M | Izgara minimumu | İdeal iki modlu VQE | Aer ortancası | Aer 10.–90. yüzdelikler |
+|---:|---:|---:|---:|---:|
+| 2,2 | 0,013003094 | 0,013003141 | 0,013002646 | 0,012996525–0,013007442 |
+| 3 | 0,012568736 | 0,012568743 | 0,012568265 | 0,012566633–0,012569951 |
+| 5 | 0,012374397 | 0,012374397 | 0,012374469 | 0,012374065–0,012374736 |
+| 10 | 0,012314312 | 0,012314312 | 0,012314311 | 0,012314282–0,012314332 |
+
+Enerjiler model biriminde. Her satırda ayar başına 4.096 ölçüm var. [Hata grafiği](https://tihulu.github.io/400-Project-METU/lab/tr.html?backend=aer&s=4096&view=error#results) · [Özet](lab/measured-summary.csv) · [Ham sayımlar](lab/measured.csv) · [49 ve 50. slaytlar](https://tihulu.github.io/400-Project-METU/tr.html#presentation-shell)
+
+### Eğrilerin bu kadar yakın olması ne anlatıyor?
+
+$R_{\rm in}/M=2{,}2$ konumunda geometri, düz kutuya göre enerjiyi $701{,}16\times10^{-6}$ artırıyor. İkinci sinüs modunu eklemek ise yalnızca ilk modu kullanmaya göre en düşük enerjiyi $2{,}16\times10^{-6}$ azaltıyor. İdeal açıda 4.096 ölçümlük tek dizinin standart hatası $4{,}52\times10^{-6}$. **Geometrinin etkisini açıkça görebiliyorum. Açıyı optimize etmenin getirdiği iyileşmeyi ölçmek daha zor.**
+
+Ayar başına ölçüm sayısını 256’dan 1.024’e ve sonra 4.096’ya yükselttim. Aer için 40 yarıçap üzerinden hesapladığım hata kareleri ortalamasının karekökü sırasıyla $4{,}53$, $2{,}28$ ve $1{,}19$ oldu. Değerler enerji biriminin milyonda biri cinsinden. Ortanca yalnızca 20 konumda her iki adımda da kesin sonuca yaklaştı. Bu yüzden denemelerin dağılımını ızgara minimumuyla, 16 noktalı çözümü de 512 noktalı hesapla karşılaştırıyorum. Bu boyuttaki problemi klasik bilgisayarda da hızla çözebiliyorum. [Tartışmayı oku](https://tihulu.github.io/400-Project-METU/lab/tr.html#discussion) · [Deneyi tekrarla](lab/README.tr.md#5-deneyi-yeniden-çalıştır)
+
+## Proje rehberi ve önceki hesaplar
+
 
 **Proje sitesi · [https://tihulu.github.io/400-Project-METU/tr.html](https://tihulu.github.io/400-Project-METU/tr.html)**  
-[English](README.md) · [48 slaytlık sunum](https://tihulu.github.io/400-Project-METU/tr.html#presentation) · [Denklemler](https://tihulu.github.io/400-Project-METU/tr.html#equations) · [Hangi benzetim?](#simulation-map) · [Beş hedef](#radial-targets) · [39 yarıçapta düzeltme](https://tihulu.github.io/400-Project-METU/tr.html#normalization) · [2022 sonuçları](https://tihulu.github.io/400-Project-METU/tr.html#runs) · [VQE ölçümleri](https://tihulu.github.io/400-Project-METU/tr.html#measurements) · [Hawking deneyleri](https://tihulu.github.io/400-Project-METU/tr.html#hawking-lab) · [Kurulum](#sonuçları-yeniden-üret) · [Arşiv](#2022-arşivi)
+[English](README.md) · [50 slaytlık sunum](https://tihulu.github.io/400-Project-METU/tr.html#presentation) · [Denklemler](https://tihulu.github.io/400-Project-METU/tr.html#equations) · [Hangi benzetim?](#simulation-map) · [Beş hedef](#radial-targets) · [39 yarıçapta düzeltme](https://tihulu.github.io/400-Project-METU/tr.html#normalization) · [2022 sonuçları](https://tihulu.github.io/400-Project-METU/tr.html#runs) · [VQE ölçümleri](https://tihulu.github.io/400-Project-METU/tr.html#measurements) · [Hawking deneyleri](https://tihulu.github.io/400-Project-METU/tr.html#hawking-lab) · [Kurulum](#sonuçları-yeniden-üret) · [Arşiv](#2022-arşivi)
 
 **Çağıl Benibol** · Orta Doğu Teknik Üniversitesi, Fizik Bölümü · PHYS 400 · 2022  
 Proje danışmanı · Dr. Osman Barış Malcıoğlu
@@ -16,7 +53,7 @@ Proje danışmanı · Dr. Osman Barış Malcıoğlu
 
 Posterdeki dört kübit, on altı genlikli bir kuantum durumunu temsil ediyor. Her çalıştırmadan önce yarıçapı ben veriyorum. Grafikteki her nokta ayrı bir statik hesap. Düşey eksende gösterdiğim enerji bu şekilde modellediğim parçacığa ait. İki eğri uyuşmayınca denklemlere ve koduma geri döndüm.
 
-**Başlamak için [iki örneği birlikte çalıştırdığım defteri](examples/phys400/two-scripts.ipynb) öneririm.** Yarıçapı önce $1$, sonra $0{,}1$ ve tekrar $1$ seçtim. İlk ve son hesapta aynı enerjiyi buldum, **0,134281723**. [Betikleri çalıştırabilir](examples/phys400/README.md), [Hamiltonyeni eylemden türetebilir](notebooks/hamiltonian.tr.ipynb) ya da [konum bazından ölçüme kadar devreyi kurabilirsin](notebooks/bases-to-device.tr.ipynb).
+**Önceki modeller için [iki örneği birlikte çalıştırdığım defteri](examples/phys400/two-scripts.ipynb) öneririm.** Yarıçapı önce $1$, sonra $0{,}1$ ve tekrar $1$ seçtim. İlk ve son hesapta aynı enerjiyi buldum, **0,134281723**. [Betikleri çalıştırabilir](examples/phys400/README.md), [Hamiltonyeni eylemden türetebilir](notebooks/hamiltonian.tr.ipynb) ya da [konum bazından ölçüme kadar devreyi kurabilirsin](notebooks/bases-to-device.tr.ipynb).
 
 > [!WARNING]
 > Eski betikleri karşılaştırma için sakladım. [hawkingrad.py](hawkingrad.py#L75-L89) içinde devreye referans operatörünün iki katını vermişim. Üstelik [her yarıçapın çarpanı bir sonraki adıma taşınıyor](hawkingrad.py#L115-L121). [runhamiltonian.py](runhamiltonian.py) içinde ise osilatörün Pauli izlerini doğrudan kullanmışım. İzleri $2^4=16$ ile bölünce minimum $8$’den $1/2$’ye iniyor. Yeni deneyler için [düzeltilmiş yarıçap taramasını](examples/phys400/hawkingrad.py) ve [osilatör örneğini](examples/phys400/runhamiltonian.py) kullan.
@@ -25,7 +62,7 @@ Posterdeki dört kübit, on altı genlikli bir kuantum durumunu temsil ediyor. H
 
 Örneğin $M=5$ ve $r=1$ için posterdeki modelde **0,134282** buluyorum. Bu sayı model biriminde. Temel durumda üç momentum karesinin katkısı sırasıyla $0,\pi/8,0$. Ortadaki terim iki komşusuyla da kübit paylaştığı için onlar sıfırken kendisi sıfıra inemiyor. [Dört işareti değiştirerek deneyebilirsin.](https://tihulu.github.io/400-Project-METU/tr.html#paper) Üç eksene ayrı yazmaçlar verince minimum sıfıra düşüyor. Kodlama seçiminin fiziksel yorumu nasıl etkilediğini en iyi bu örnekte görebiliyorum.
 
-**İki yeni deney.** [Elektronu sabit tutup sonra serbest bırak](https://tihulu.github.io/400-Project-METU/tr.html#particle-lab). Aynı yarıçapta farklı enerjiler bulacaksın. Ardından kara deliğin kütlesini [EGRET karşılaştırmasına aktar](https://tihulu.github.io/400-Project-METU/tr.html#sky-lab). Yıldız kütlesinden ilksel kara deliklere geçince hangi fotonlar gözlem bandına giriyor? [Seçtiğin devreyi Qiskit ile çalıştır](#kuantum-işlemcisinde-ne-çalıştırabilirim).
+**İlgili deneyler.** [Elektronu sabit tutup sonra serbest bırak](https://tihulu.github.io/400-Project-METU/tr.html#particle-lab). Aynı yarıçapta farklı enerjiler bulacaksın. Ardından kara deliğin kütlesini [EGRET karşılaştırmasına aktar](https://tihulu.github.io/400-Project-METU/tr.html#sky-lab). Yıldız kütlesinden ilksel kara deliklere geçince hangi fotonlar gözlem bandına giriyor? [Seçtiğin devreyi Qiskit ile çalıştır](#kuantum-işlemcisinde-ne-çalıştırabilirim).
 
 ## Makaleden ne aldım, ben ne yaptım?
 

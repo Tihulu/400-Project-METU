@@ -1,11 +1,48 @@
 # Variational Quantum Estimation of the Ground-State Energy of a Test Particle in a Schwarzschild-Inspired Geometry
 
-**[Open the new VQE lab](https://tihulu.github.io/400-Project-METU/lab/)** · [Report](lab/report.pdf) · [Executed notebook](lab/walkthrough.ipynb) · [Code and data](lab/README.md)
+[Türkçe](README.tr.md) · **[Open the VQE lab](https://tihulu.github.io/400-Project-METU/lab/)** · [Seven-page report](lab/report.pdf) · [Executed notebook](lab/walkthrough.ipynb) · [Code and data](lab/README.md)
 
-I move two spherical walls away from a black hole while keeping the proper distance between them fixed. I calculate the particle’s ground-state energy in two ways on the same grid. [Compare the curves](https://tihulu.github.io/400-Project-METU/lab/#results) or [inspect the counts from a single VQE run](https://tihulu.github.io/400-Project-METU/lab/#counts).
+## A particle between two spherical walls
+
+How much of a change in energy can I actually resolve with four qubits? I placed a spinless test particle between two spherical walls outside a Schwarzschild black hole. I kept the proper distance between them fixed and moved the pair outward. This keeps the size of the box from explaining the change in energy.
+
+On a constant Schwarzschild time slice I use the spatial kinetic operator $-\Delta_\Sigma/(2m)$. For zero angular momentum, $u=R\psi$ gives
+
+$$
+H_\Sigma u=\frac{1}{2m}\left(-\frac{d^2u}{ds^2}+\frac{M}{R(s)^3}u\right),
+\qquad u(0)=u(L)=0,\qquad \frac{dR}{ds}=\sqrt{1-\frac{2M}{R}}.
+$$
+
+Here $s$ measures proper distance from the inner wall, $R$ is the areal radius and $L=20$. I set $M=5$, $m=1$ and $G=c=\hbar=1$. The positive term is strongest close to the black hole. At the nearest wall the ground energy is **5.70% above the flat box** on the same 16-site grid. At the far end of the scan the excess is **0.10%**. This calculation concerns confinement on a spatial slice. The energy of a freely falling particle and the Hawking spectrum are separate calculations.
+
+### From the circuit to the result
+
+1. [Derive the matrix](https://tihulu.github.io/400-Project-METU/lab/#geometry) and diagonalize it for a reference. The optimizer never sees that answer.
+2. [Fit the angle](https://tihulu.github.io/400-Project-METU/lab/#landscape) mixing the first two standing waves. I evaluate the flat kinetic energy analytically and estimate the position-dependent term from the measured bit strings.
+3. [Step through the four histograms](https://tihulu.github.io/400-Project-METU/lab/?backend=aer&s=4096&batch=0#counts). Three batches at $0,+\pi/2,-\pi/2$ determine the angle. A fourth, independent batch gives the reported energy. At the nearest wall the first run gives **0.013004111**. The orange point in the scan is the median of 32 runs.
+
+I ran **3,840 four-qubit VQE fits** locally with [Qiskit Aer](lab/measured.py). The 15,360 circuits contain explicit measurements and produced 27,525,120 simulated shots. I also ran a [separate check](lab/experiment.py) using NumPy to sample Qiskit statevector probabilities. Both use ideal gates. No IBM hardware jobs were submitted.
+
+| Inner radius / M | Grid minimum | Ideal two-mode VQE | Aer median | Aer 10th–90th percentiles |
+|---:|---:|---:|---:|---:|
+| 2.2 | 0.013003094 | 0.013003141 | 0.013002646 | 0.012996525–0.013007442 |
+| 3 | 0.012568736 | 0.012568743 | 0.012568265 | 0.012566633–0.012569951 |
+| 5 | 0.012374397 | 0.012374397 | 0.012374469 | 0.012374065–0.012374736 |
+| 10 | 0.012314312 | 0.012314312 | 0.012314311 | 0.012314282–0.012314332 |
+
+Energies are in model units. Each row uses 4,096 shots per setting. [Explore the scan](https://tihulu.github.io/400-Project-METU/lab/?backend=aer&s=4096&view=error#results) · [Summary](lab/measured-summary.csv) · [Raw counts](lab/measured.csv) · [Slides 49–50](https://tihulu.github.io/400-Project-METU/#presentation-shell)
+
+### What the close agreement tells me
+
+At $R_{\rm in}/M=2.2$ the geometry raises the energy by $701.16\times10^{-6}$ compared with the flat grid. The second sine mode lowers the best trial energy by just $2.16\times10^{-6}$ relative to the first mode alone. One 4,096-shot readout at the ideal angle has a standard error of $4.52\times10^{-6}$. **I can see the effect of geometry easily. Resolving the improvement from optimizing the angle takes more care.**
+
+Across 40 radii the Aer root mean square error fell from $4.53$ to $2.28$ to $1.19$ in units of $10^{-6}$ as I raised the shots per setting from 256 to 1,024 to 4,096. The median moved closer at both steps at only 20 radii. I compare the full distribution with the exact grid minimum, and the 16-site result with a 512-site calculation. This small problem also has a fast classical solution. [Read the discussion](https://tihulu.github.io/400-Project-METU/lab/#discussion) · [Reproduce the experiment](lab/README.md#5-reproduce-the-calculation)
+
+## Project guide and earlier calculations
+
 
 **Project website · [https://tihulu.github.io/400-Project-METU/](https://tihulu.github.io/400-Project-METU/)**  
-[Türkçe](README.tr.md) · [48-slide presentation](https://tihulu.github.io/400-Project-METU/#presentation) · [Equations](https://tihulu.github.io/400-Project-METU/#equations) · [Which simulation?](#simulation-map) · [Five targets](#radial-targets) · [39-radius check](https://tihulu.github.io/400-Project-METU/#normalization) · [2022 results](https://tihulu.github.io/400-Project-METU/#runs) · [VQE measurements](https://tihulu.github.io/400-Project-METU/#measurements) · [Hawking lab](https://tihulu.github.io/400-Project-METU/#hawking-lab) · [Reproduce the results](#reproduce-the-results) · [Archive](#the-2022-archive)
+[Türkçe](README.tr.md) · [50-slide presentation](https://tihulu.github.io/400-Project-METU/#presentation) · [Equations](https://tihulu.github.io/400-Project-METU/#equations) · [Which simulation?](#simulation-map) · [Five targets](#radial-targets) · [39-radius check](https://tihulu.github.io/400-Project-METU/#normalization) · [2022 results](https://tihulu.github.io/400-Project-METU/#runs) · [VQE measurements](https://tihulu.github.io/400-Project-METU/#measurements) · [Hawking lab](https://tihulu.github.io/400-Project-METU/#hawking-lab) · [Reproduce the results](#reproduce-the-results) · [Archive](#the-2022-archive)
 
 **Çağıl Benibol** · Department of Physics, Middle East Technical University · PHYS 400 · 2022  
 Project advisor · Dr. Osman Barış Malcıoğlu
@@ -14,7 +51,7 @@ Project advisor · Dr. Osman Barış Malcıoğlu
 
 The four qubits on my poster encode a state with sixteen amplitudes. The radius is a number I supply before each run. Each point is a separate, static calculation. The vertical axis measures the energy of the encoded particle model. The curves disagreed, and going back through the equations helped me understand why.
 
-**Start with [the two working examples](examples/phys400/two-scripts.ipynb).** To check the radial calculation I visit $r=1$, then $0.1$, then $1$ again. Both visits to $1$ give **0.134281723**. You can [run the scripts](examples/phys400/README.md), [derive the Hamiltonian](notebooks/hamiltonian.ipynb) or [follow the circuit from position space to a measurement](notebooks/bases-to-device.ipynb).
+**For the original models, see [the two working examples](examples/phys400/two-scripts.ipynb).** To check the radial calculation I visit $r=1$, then $0.1$, then $1$ again. Both visits to $1$ give **0.134281723**. You can [run the scripts](examples/phys400/README.md), [derive the Hamiltonian](notebooks/hamiltonian.ipynb) or [follow the circuit from position space to a measurement](notebooks/bases-to-device.ipynb).
 
 > [!WARNING]
 > I kept the original scripts for comparison. In [hawkingrad.py](hawkingrad.py#L75-L89) I gave the circuit twice the reference operator and [carried each multiplier into the next step](hawkingrad.py#L115-L121). In [runhamiltonian.py](runhamiltonian.py) I used raw Pauli traces for the oscillator. Dividing by $2^4=16$ changes the minimum from $8$ to $1/2$. For new runs use [the corrected radial scan](examples/phys400/hawkingrad.py) and [the corrected oscillator](examples/phys400/runhamiltonian.py).
@@ -23,7 +60,7 @@ The four qubits on my poster encode a state with sixteen amplitudes. The radius 
 
 For example, at $M=5$, $r=1$, the poster model gives **0.134282 in model units**. The ground state has three squared-momentum contributions, $0,\pi/8,0$. The middle one cannot vanish while both neighbors are zero because they share qubits. [Try changing the four signs](https://tihulu.github.io/400-Project-METU/#paper). With three independent registers the minimum drops to zero. This is the part of the result I find most useful for understanding the encoding.
 
-**Two new experiments.** [Hold an electron still, then let one fall past](https://tihulu.github.io/400-Project-METU/#particle-lab). The two have different energies at the same radius. [Carry the black hole mass into the EGRET comparison](https://tihulu.github.io/400-Project-METU/#sky-lab). Which photons enter the observed bands when I switch from a stellar mass to a primordial black hole? [Run either circuit with Qiskit](#what-can-i-run-on-a-quantum-processor).
+**Related experiments.** [Hold an electron still, then let one fall past](https://tihulu.github.io/400-Project-METU/#particle-lab). The two have different energies at the same radius. [Carry the black hole mass into the EGRET comparison](https://tihulu.github.io/400-Project-METU/#sky-lab). Which photons enter the observed bands when I switch from a stellar mass to a primordial black hole? [Run either circuit with Qiskit](#what-can-i-run-on-a-quantum-processor).
 
 ## What I took from the paper
 

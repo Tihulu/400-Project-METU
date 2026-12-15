@@ -71,7 +71,8 @@ for page in ["index.html", "tr.html"]:
     assert {"normalization", "norm-r", "norm-vqe", "presentation-normalization"} <= parser.ids
     assert {'quantum-bridge','packet-lab','qsky-panel','qp-counts','pt-fallback',
             'presentation-circuits','pt-hold-label'} <= parser.ids
-    assert parser.slides == 48 and parser.radii == [0.2, 1.0, 5.0]
+    assert {'presentation-shell', 'presentation-discussion'} <= parser.ids
+    assert parser.slides == 50 and parser.radii == [0.2, 1.0, 5.0]
     assert {'sampling','thermal-vqe','pairfreq','sqtable','pairrun'} <= parser.ids
     assert {'hawking-lab','presentation-hawking','hl-ray','hl-fit','hl-pair','hl-wave'} <= parser.ids
     assert {'particle-lab','sky-lab','pt-H','pt-transfer','sk-chart','sk-ratio',

@@ -2,6 +2,7 @@
 numpy==2.3.5
 scipy==1.17.0
 qiskit==2.6.3
+qiskit-aer==0.18.4
 matplotlib==3.10.8
 matplotlib-inline==0.2.2
 pylatexenc==2.10
