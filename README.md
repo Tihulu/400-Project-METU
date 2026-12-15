@@ -1,5 +1,9 @@
 # Variational Quantum Estimation of the Ground-State Energy of a Test Particle in a Schwarzschild-Inspired Geometry
 
+**[Open the new VQE lab](https://tihulu.github.io/400-Project-METU/lab/)** · [Report](lab/report.pdf) · [Executed notebook](lab/walkthrough.ipynb) · [Code and data](lab/README.md)
+
+I move two spherical walls away from a black hole while keeping the proper distance between them fixed. I calculate the particle’s ground-state energy in two ways on the same grid. [Compare the curves](https://tihulu.github.io/400-Project-METU/lab/#results) or [inspect the counts from a single VQE run](https://tihulu.github.io/400-Project-METU/lab/#counts).
+
 **Project website · [https://tihulu.github.io/400-Project-METU/](https://tihulu.github.io/400-Project-METU/)**  
 [Türkçe](README.tr.md) · [48-slide presentation](https://tihulu.github.io/400-Project-METU/#presentation) · [Equations](https://tihulu.github.io/400-Project-METU/#equations) · [Which simulation?](#simulation-map) · [Five targets](#radial-targets) · [39-radius check](https://tihulu.github.io/400-Project-METU/#normalization) · [2022 results](https://tihulu.github.io/400-Project-METU/#runs) · [VQE measurements](https://tihulu.github.io/400-Project-METU/#measurements) · [Hawking lab](https://tihulu.github.io/400-Project-METU/#hawking-lab) · [Reproduce the results](#reproduce-the-results) · [Archive](#the-2022-archive)
 

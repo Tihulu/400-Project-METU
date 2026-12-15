@@ -2,6 +2,10 @@
 
 *Schwarzschild geometrisinden esinlenen bir modelde deneme parçacığının temel durum enerjisinin varyasyonel kuantum yöntemiyle kestirimi*
 
+**[Yeni VQE laboratuvarını aç](https://tihulu.github.io/400-Project-METU/lab/tr.html)** · [Rapor](lab/report.tr.pdf) · [Çalıştırılmış Jupyter defteri](lab/walkthrough.tr.ipynb) · [Kod ve veriler](lab/README.tr.md)
+
+İki küresel duvar arasındaki öz uzaklığı sabit tutup duvarları kara delikten uzaklaştırıyorum. Parçacığın temel durum enerjisini aynı ızgarada iki yoldan hesaplıyorum. [Eğrileri karşılaştır](https://tihulu.github.io/400-Project-METU/lab/tr.html#results) veya [tek bir VQE denemesinin sayımlarını incele](https://tihulu.github.io/400-Project-METU/lab/tr.html#counts).
+
 **Proje sitesi · [https://tihulu.github.io/400-Project-METU/tr.html](https://tihulu.github.io/400-Project-METU/tr.html)**  
 [English](README.md) · [48 slaytlık sunum](https://tihulu.github.io/400-Project-METU/tr.html#presentation) · [Denklemler](https://tihulu.github.io/400-Project-METU/tr.html#equations) · [Hangi benzetim?](#simulation-map) · [Beş hedef](#radial-targets) · [39 yarıçapta düzeltme](https://tihulu.github.io/400-Project-METU/tr.html#normalization) · [2022 sonuçları](https://tihulu.github.io/400-Project-METU/tr.html#runs) · [VQE ölçümleri](https://tihulu.github.io/400-Project-METU/tr.html#measurements) · [Hawking deneyleri](https://tihulu.github.io/400-Project-METU/tr.html#hawking-lab) · [Kurulum](#sonuçları-yeniden-üret) · [Arşiv](#2022-arşivi)
 

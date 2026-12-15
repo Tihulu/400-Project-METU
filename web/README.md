@@ -4,6 +4,10 @@
 
 [English](https://tihulu.github.io/400-Project-METU/) · [Türkçe](https://tihulu.github.io/400-Project-METU/tr.html) · [Presentation](https://tihulu.github.io/400-Project-METU/#presentation) · [Sunum](https://tihulu.github.io/400-Project-METU/tr.html#presentation) · [Executed notebooks](../notebooks/)
 
+**[VQE lab](https://tihulu.github.io/400-Project-METU/lab/) · [VQE laboratuvarı](https://tihulu.github.io/400-Project-METU/lab/tr.html)**
+
+The [radial experiment](../lab/) has its own pages and plots. After installing the site dependencies, run `node web/source/research.cjs` from the repository root to rebuild both pages, copy the reports and embed the simulation tables. Run `node web/source/research-test.cjs` to check the browser calculations and every saved histogram against the embedded data. Publish the entire `web/lab/` directory alongside the main site. It uses the parent directory’s fonts, equations stylesheet and icon.
+
 I built this page around the two curves in my 2022 talk. The [48-slide presentation](https://tihulu.github.io/400-Project-METU/#presentation) supports arrow keys, swipes and Escape. The [original slides](../Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf) are still available.
 
 | Panel | Where the values come from |
