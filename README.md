@@ -1,85 +1,100 @@
-# Quantum ground states in a Schwarzschild-inspired model
+# VQE in Schwarzschild geometry · What happened below r = 1?
 
-**[Türkçe](README.tr.md)** · **[Interactive experiment](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/)** · [Presentation](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/#presentation) · [Executed notebook](notebooks/bases-to-device.ipynb) · [2022 archive](#the-2022-archive) · [Run locally](#reproduce-the-results)
+**[Türkçe](README.tr.md)** · [Interactive experiment](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/) · [13-slide talk](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/#presentation) · [Executed notebook](notebooks/radius-study.ipynb) · [Run locally](#reproduce-the-results) · [2022 archive](#the-2022-archive)
 
 **Çağıl Benibol** · Department of Physics, Middle East Technical University · PHYS 400 · 2022  
 Project advisor · Dr. Osman Barış Malcıoğlu
 
-**What changes when the radius changes?** In this model, all energies move together and the ground state stays the same. The 2022 project tested a variational quantum eigensolver (VQE) on a harmonic oscillator, then applied it to a finite Hamiltonian inspired by Schwarzschild geometry. The original plots raise a second question. Why did two scans return different energies at the *same* radius?
+On slide 3 of my [original talk](Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf) I asked whether quantum mechanics is reversible and whether a black hole can destroy information. By slide 15 I had a much more immediate question. **Why were the red points so high below $r=1$?**
 
-You can investigate both questions here. The original code, notebooks, [poster](Project%20poster%20400.pdf) and [18 slides](Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf) are preserved. The new, executed notebooks separate the physical assumptions, the qubit encoding and the numerical tests.
+I had started with a harmonic oscillator because I knew what the answer should be. Once I could calculate a ground energy, I tried a free particle on a spatial slice of Schwarzschild spacetime. I plotted the lowest eigenvalue of my matrix in blue and the estimate from a variational quantum eigensolver (VQE) in red. These are the two plots I put on the [poster](Project%20poster%20400.pdf). Look at the vertical scales.
 
-<a name="work-through-the-calculation-in-jupyter"></a>
+| SLSQP · Aer | SPSA · Aer |
+| :---: | :---: |
+| ![SLSQP peaks near 1.84 at radius 0.2](reproduction/reference/archive-slsqp.png) | ![SPSA on a different vertical scale](reproduction/reference/archive-spsa.png) |
 
-## Choose a starting point
+[Move the cursor over the original plots](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/#runs) or [repeat the calculation in Jupyter](notebooks/radius-study.ipynb).
 
-| To explore | Open |
-| --- | --- |
-| Change mass, radius and the number of qubits. Download the curve as CSV. | [Interactive model](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/#model) · [Eight-slide talk](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/#presentation) |
-| Work from a position amplitude through a Fourier transform to a measured energy. | **[From bases to a device](notebooks/bases-to-device.ipynb)** · [Seven lessons with Python](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/#guide) · [Runnable script](web/vqe_example.py) |
-| Find out why a change of relative phase can leave position probabilities unchanged. | [Position and momentum](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/#step-2) · [Try all 16 X-basis outcomes](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/#step-4) |
-| Change the encoding and compare entanglement, spectra and VQE. | [Four to eight qubits](notebooks/variable-width.ipynb) · [Notebook index](notebooks/README.md) |
-| Repeat the poster calculation and compare SLSQP with SPSA. | [Poster walkthrough](notebooks/VQE.ipynb) · [Original plots with a radius cursor](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/#runs) |
-| Inspect the assumptions or reuse the code. | [Derivation and references](docs/model.md) · [Python implementation](reproduction/) · [Website source and build](web/) |
+<a name="reading-the-2022-plots"></a>
+
+## What happened at 0.2?
+
+I went back to [the notebook](hawkingradipytsim.ipynb) and followed one iteration at a time. I had given the two calculations different Hamiltonians.
+
+| At $M=5$, $r=0.2$, starting at 0.1 | Energy in model units |
+| --- | ---: |
+| Blue reference, matrix built afresh | 0.188184 |
+| Minimum after inserting the [Pauli coefficients I used](hawkingrad.py#L82-L89) | 0.376369 |
+| Minimum after carrying the previous scale through [the loop](hawkingrad.py#L115-L121) | 0.424939 |
+| Red SLSQP point on Aer, read from the image | ≈ 1.84 |
+| After optimizing again with a statevector, read from the companion image | ≈ 0.427 |
+
+My coefficients started at twice the reference value. Then I multiplied the previous operator by the next scale factor. This is why even the **starting radius** mattered. At $r=1$ the minimum of the loop is 0.044639 if I start at 0.1, and 0.268563 if I start at 1. The blue curve gives 0.134282 in both cases.
+
+That still leaves a factor of 4.33 between the Aer point and its own minimum at 0.2. In a new test I held the random draws fixed. The tiny angle changes SLSQP used to estimate a slope left every measured histogram unchanged. It stopped after 17 energy calls at 1.837. This matches eight of the first nine points after rescaling, but misses the first one. I have the six images and no complete iteration log. I can reproduce a way to get that peak, with [limits on what I can infer from the pixels](further/README.md).
 
 <a name="what-the-model-predicts"></a>
 
-## The physics and the encoding
+## Was I approaching the horizon?
 
-The oscillator provides a known answer. In units where $\hbar=m=\omega=1$, the truncated operators give $H_1=(P^2+Q^2)/2$ with ground energy $1/2$. Two independent copies give $H_2=H_1\otimes I+I\otimes H_1$ with minimum $1$. The original notebook diagonalizes this $256\times256$ matrix classically. Its 256 basis states would fit on eight qubits.
-
-For the radial problem the code uses a different representation. On an $n$-point grid the positive-sign Fourier transform takes position amplitudes to momentum amplitudes. The diagonal grid operator acts in momentum space. Transforming back gives its position-basis matrix.
+I used $r$ as an input to a single number multiplying a fixed matrix. With $G=1$ the [poster prescription](https://arxiv.org/pdf/2112.15508#page=2) gives
 
 $$
-F_{jk}=\frac{e^{2\pi i jk/n}}{\sqrt n},\qquad
-D_{jj}=\sqrt{\frac{\pi}{2n}}\left(j-\frac n2\right).
+H(r,M)=s(r,M)K,\qquad s(r,M)=\frac12\left(1+\frac{M}{2r}\right)^{1/4},
+\qquad E_0(r,M)=s(r,M)\frac{\pi}{16}
 $$
 
-$$
-\psi_p=F\psi_x,\quad P_d=F^\dagger D F.
-$$
+for the four-qubit example. The fourth root is an assumption of this model. I use $M=5$ in code units. The code has no conversion from the five solar masses I mentioned in my talk. As $r$ decreases the energy grows smoothly, eventually as $r^{-1/4}$. The eigenvectors stay the same. Nothing special happens at 1.
 
-Put $B=P_d^2$. The [original construction](hawkingrad.py#L22-L80) uses three overlapping tensor factors. In the poster example $n=4$ and the three copies of $B$ act on adjacent qubit pairs. The new width study keeps the identity factors fixed and sets $n=2^{q-2}$ for $q$ logical qubits.
+There is a second catch. If I interpret $r$ as the isotropic radius $\rho$, the sphere has area $4\pi R^2$ with
 
 $$
-K_q=\frac12\left(B\otimes I_4+I_2\otimes B\otimes I_2+I_4\otimes B\right).
+R=\rho\left(1+\frac{M}{2\rho}\right)^2.
 $$
 
-$$
-H(r,M)=s(r,M)K_q,\qquad
-s(r,M)=\frac12\left(1+\frac{M}{2r}\right)^{1/4}.
-$$
+At $M=5$ the [two branches](https://arxiv.org/pdf/gr-qc/9608050#page=4) meet at $\rho=2.5$, where $R=10$. **Going from 1 down to 0.2 takes $R$ from 12.25 up to 36.45.** On this branch I am moving away from the throat. [Try changing the mass](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/#model).
 
-In geometrized units the isotropic radius $\rho$ and areal radius $R$ satisfy $R=\rho(1+M/(2\rho))^2$. The fourth root in $s$ is a [model assumption, Eq. 5](https://arxiv.org/pdf/2112.15508#page=2). The slider uses $\rho=r$ to display the geometry alongside the model. The static eigenvalues are in model units. Inferring Hawking emission, information loss or an interior trajectory would require additional physics.
+I had also put a zero of the wavefunction at the horizon in my abstract. [The cited argument](https://arxiv.org/abs/1110.6204) concerns the singularity under specific assumptions. The energy scan follows neither a falling state nor emitted radiation. It gives me no evidence for information loss or a breakdown of quantum mechanics. I wrote up the [corrections alongside the original sources](further/sources.md).
 
-Since $s>0$, the same minimizing state works at every radius for fixed $q$. Varying $q$ changes the grid and the operator. **Four qubits are the poster example.** The new simulations cover 4–8 qubits. The number of nonzero Pauli terms grows from 8 to 568, and the five-qubit ground state already exhibits entanglement across the middle cut.
+<a name="work-through-the-calculation-in-jupyter"></a>
 
-### From the Hamiltonian to counts
+## How I encoded the particle
 
-The trace inner product gives the coefficient of each Pauli string. VQE adjusts rotation angles to minimize the corresponding expectation value.
+I Fourier transform position amplitudes into the momentum basis, apply the diagonal grid $D$, and transform back. With $B=P_d^2$ and $I=I_2$ my [original construction](hawkingrad.py#L22-L80) is
 
 $$
-K_q=\sum_{P\in\{I,X,Y,Z\}^{\otimes q}} c_P P,\qquad c_P=2^{-q}\operatorname{Tr}(P K_q).
+F_{jk}=\tfrac12 e^{2\pi i jk/4},\quad D_{jj}=\sqrt{\pi/8}(j-2),\quad P_d=F^\dagger D F,\quad j,k=0,\ldots,3.
 $$
 
 $$
-E(\theta)=s\sum_P c_P\langle\psi(\theta)|P|\psi(\theta)\rangle.
+K=\tfrac12(B\otimes I\otimes I + I\otimes B\otimes I + I\otimes I\otimes B).
 $$
 
-For $q=4$, the [eight nonzero terms](reproduction/reference/pauli.csv) contain only $I$ and $X$. Hadamards before measurement make a single setting sufficient. In Qiskit order $q_3q_2q_1q_0$, the ground state $|{+}{-}{+}{-}\rangle$ produces `0101`. Each measured 1 on an $X$ factor contributes a minus sign. Average the signed sums over all shots and multiply by $s$.
+Each copy of $B$ spans **two qubits**. Adjacent pairs overlap. Giving three independent four-point axes their own registers takes six qubits and lets all three momenta vanish together. In that case the minimum is zero. The nonzero minimum on the poster depends on how I encoded the problem.
 
-| Checkpoint | Result |
-| --- | ---: |
-| Exact $E_0(K_4)$ | $\pi/16 \simeq 0.196349541$ |
-| Exact $E_0(H)$ at $M=5$, $r=1$ | 0.134281723 |
-| New noiseless VQE · SLSQP at the same point | 0.134281723 |
-| Seeded ideal sampler for the optimized circuit | 4,096 of 4,096 outcomes were `0101` |
+For a Pauli string $P$, $c_P=2^{-q}\operatorname{Tr}(PK)$. At $q=4$ the [eight nonzero terms](reproduction/reference/pauli.csv) contain only $I$ and $X$. I can check all 16 sign patterns by hand. The minimizing state $\lvert{+}{-}{+}{-}\rangle$ reads `0101` after Hadamards in Qiskit order. This also gives me a way to test a circuit without an optimizer.
 
-This product-state solution provides a direct check on VQE. The new notebook also tests the compiled circuit with an asymmetric state that distinguishes all 24 permutations of the readout bits.
+[From position and momentum to IBM Quantum](notebooks/bases-to-device.ipynb) · [Seven examples with Python](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/#guide) · [Full derivation](docs/model.md)
+
+## Further work
+
+I ran [six optimizers](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/#optimizers) with the same ten starts and a limit of 768 energy evaluations per fit. With exact expectations, SLSQP had the smallest median error. With 1,024 fresh shots per evaluation, Rotosolve did best on this circuit. Here I scored the returned angles exactly against $\pi/16$.
+
+| Sampled training | Median energy error | Within 1% |
+| --- | ---: | ---: |
+| SLSQP | 0.58758 | 0/10 |
+| SPSA | 0.01315 | 3/10 |
+| Rotosolve | 0.00104 | 10/10 |
+
+With an independent 4,096-shot readout, eight of those ten Rotosolve results were within 1%. [All six methods, seeds and data](further/README.md) include parameter-shift gradients, COBYLA and the extra acceptance test I tried.
+
+- **[Larger registers](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/#lanczos)** · I extended the [4–8 qubit study](notebooks/variable-width.ipynb) to 16 logical qubits with FFTs and Lanczos on a CPU. Each width changes the operator.
+- **[Reversibility](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/#purity)** · After evolving four qubits I can see the purity of two fall to ½ and still recover the full initial state by reversing the evolution.
+- **[At the horizon](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/#waves)** · In a separate classical scalar wave calculation I can ask how much incident flux reaches the horizon. At $M\omega=0.30$ it falls from 99.36% for $\ell=0$ to 0.15% for $\ell=2$. This tests scattering. Hawking emission would require a quantum field calculation.
 
 ## Reproduce the results
 
-Use Git and Python 3.12. The following commands start a fresh environment on Linux or macOS. If you have a checkout, start in its root and skip the first two commands.
+Use the full repository and Python 3.12. I saved the plots and tables in [all four notebooks](notebooks/README.md). These commands open the radius study on Linux or macOS.
 
 ```bash
 git clone https://github.com/Tihulu/400-Project-METU.git
@@ -87,57 +102,32 @@ cd 400-Project-METU
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r notebooks/requirements.txt
-python -m jupyterlab notebooks/bases-to-device.ipynb
+python -m jupyterlab notebooks/radius-study.ipynb
 ```
 
-On Windows PowerShell, create the environment with `py -3.12 -m venv .venv` and activate it with `.\.venv\Scripts\Activate.ps1`. Choose **Kernel → Restart Kernel and Run All Cells** in JupyterLab. After installation, the default path runs locally without an account. Each of the 21 code cells follows its mathematical explanation. The saved figures and tables are available without rerunning anything.
-
-For a terminal run, use the same environment in the repository root. The final command verifies the website’s cached minima, original figures and Python examples.
-
-```bash
-python web/vqe_example.py
-python reproduction/test_model.py -v
-python reproduction/run.py
-python web/source/verify.py
-```
+In PowerShell use `py -3.12 -m venv .venv` and `.\.venv\Scripts\Activate.ps1`. In JupyterLab choose **Kernel → Restart Kernel and Run All Cells**. After installation the default runs are offline. The radius notebook recomputes selected cases and reads the full sweeps from CSV.
 
 <a name="check-your-results"></a>
 
-The six tests cover the oscillator, Pauli coefficients, spectrum and scan. The comparison writes to `reproduction/output/`. Check the [39 radii](reproduction/reference/radius.csv), [evaluation history](reproduction/reference/evaluations.csv) and [reference figures](reproduction/reference/). The [CPU-only package list](reproduction/requirements.txt) suffices for the reproduction scripts alone.
+```bash
+python reproduction/test_model.py -v
+python reproduction/run.py
+python web/vqe_example.py
+python further/optimizers.py --check
+python web/source/verify.py
+```
 
-![Exact radial energies under three scaling rules and convergence of the two optimizers on a fixed operator](reproduction/reference/comparison-en.svg)
+Compare the output with [39 reference radii](reproduction/reference/radius.csv) and [the two noiseless fits](reproduction/reference/comparison-en.svg). [Regenerate the four new tables](further/README.md#reproduce-the-four-calculations) or [build the site](web/README.md). The [optional IBM setup](notebooks/README.md#ibm) keeps `SEND_TO_QPU = False` by default. Check your quota and costs before enabling it.
 
-**A** compares the minima for a fresh matrix, doubled coefficients and the cumulative loop. **B** tracks the best energy error on $K_4$ during a new noiseless comparison. Starting at the same 16 angles (seed 50), SLSQP reached 0.196349541 in 561 energy evaluations and SPSA reached 0.197972053 in 2,051, including calibration. Optimization paths and final digits can vary across platforms.
-
-### Optional IBM Quantum run
-
-[Section 9 of the notebook](notebooks/bases-to-device.ipynb) compiles and checks the measured circuit offline. The optional [IBM environment](notebooks/README.md#ibm) uses a separate dependency set. Configure your account outside the notebook and check usage limits and costs before enabling `SEND_TO_QPU`. Only the fitted circuit is submitted. Retain the backend, job ID, layout, counts and shot count. The examples on this page used local simulation.
-
-<a name="reading-the-2022-plots"></a>
 <a name="explore-the-project"></a>
 
 ## The 2022 archive
 
-**[Poster](Project%20poster%20400.pdf) · [Original presentation](Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf) · [File-by-file guide](docs/model.md#archive-guide) · [Six scans and fit](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/#runs)**
+[Poster](Project%20poster%20400.pdf) · [18 slides](Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf) · [Oscillator notebook](workingcopyofharmonicosc.ipynb) · [Radial notebook](hawkingradipytsim.ipynb) · [Pauli tutorial](Qiskit-Pauli_decomposing.ipynb) · [Scripts and other files](docs/model.md#archive-guide) · [Poster walkthrough](notebooks/VQE.ipynb)
 
-In the [oscillator notebook](workingcopyofharmonicosc.ipynb), Aer returned 0.8623046875 with SPSA and 7.7734375 with SLSQP. Evaluating the latter angles ideally gives about 7.71793. **Reoptimizing** from those angles on a statevector produced 0.500000093 after 282 evaluations. This distinction matters when comparing sampled and exact expectations.
+In the oscillator notebook, Aer with SLSQP gave 7.77344. After reoptimizing from those angles on a statevector I got 0.500000093. The 256-state oscillator spectrum there came from NumPy. I can identify simulator runs in the saved notebooks. I could not verify a physical processor or its qubit count from those records.
 
-In the [radial notebook](hawkingradipytsim.ipynb), the blue reference starts from `HmtrxP` at each radius. The VQE operator `Hp` begins at twice that matrix and each iteration reuses the already scaled operator. In a fresh forward pass its exact minimum at step $j$ is therefore $(\pi/8)\prod_{i=1}^{j}s_i$. The two SLSQP statevector plots provide a check at $r=1$.
-
-| First radius | Red point read from the saved image | Predicted loop minimum | Fresh reference |
-| ---: | ---: | ---: | ---: |
-| 0.1 | ≈ 0.0445 | 0.044639 | 0.134282 |
-| 1.0 | ≈ 0.269 | 0.268563 | 0.134282 |
-
-The loop explains the dependence on the starting point. The variational bound compares energies for the **same operator**. Pixel readings are approximate. See the [archived sweep and the fit on slide 15](docs/model.md#the-archived-sweep).
-
-| SLSQP · Aer | SPSA · Aer |
-| :---: | :---: |
-| ![SLSQP estimates with a high peak at small radius](reproduction/reference/archive-slsqp.png) | ![SPSA estimates approaching zero](reproduction/reference/archive-spsa.png) |
-
-These two saved **Aer** plots have different vertical scales. The archived jobs identifiable from the notebooks use simulators. The available records do not establish which physical processor or how many physical qubits may have been used in other experiments.
-
-For the original implementations, see the [Pauli decomposition notebook](Qiskit-Pauli_decomposing.ipynb), [trace calculation](harmonicoscilatordeneme.py), [Pauli coefficients in the VQE script](runhamiltonian.py#L26-L45) and [alternative circuit](hawkingrad.py). The presentation credits Osman Barış Malcıoğlu for supervision, Sadi Turgut for help with the Pauli decomposition and Bayram Tekin for discussions on energy eigenvalues.
+I thank Osman Barış Malcıoğlu for advising this project, Sadi Turgut for help with the Pauli decomposition and Bayram Tekin for our discussions of energy eigenvalues.
 
 ## License
 

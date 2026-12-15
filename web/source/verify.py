@@ -90,3 +90,30 @@ for key, item in {**plots, "5": {"b64": fit}}.items():
                if "image/png" in o.get("data", {}))
     assert base64.b64decode(item["b64"]) == base64.b64decode("".join(raw))
 print("Six original scans and the curve fit match the archived PNGs.")
+
+# Compare values served to the interactive panels with the published tables.
+import csv
+
+
+def read_table(stem):
+    with (repo / 'further' / (stem + '.csv')).open(encoding='utf-8') as fp:
+        return list(csv.DictReader(fp))
+
+
+study = json.loads(js.splitlines()[0].split('=', 1)[1].removesuffix(';'))
+assert len(study['waves']) == 90 and len(study['fits']) == 120
+assert len(study['sizes']) == 13
+for point, row in zip(study['waves'], read_table('scattering'), strict=True):
+    assert point == [float(row[k]) for k in ('w', 'ell', 'T', 'R')]
+    assert abs(sum(point[2:])-1) < 1e-10
+    assert point[2] >= float(row['bound']) - 1e-12
+for point, row in zip(study['sizes'], read_table('lanczos'), strict=True):
+    assert point == [float(row[k]) for k in ('dimension', 'energy', 'residual', 'matvecs')]
+    assert point[0] == 2**int(row['q'])
+runs = [d for d in read_table('optimizers') if d['mode'] != 'analytic']
+for point, row in zip(study['fits'], runs, strict=True):
+    assert point == [row['mode'], row['method'], float(row['exact_gap']), float(row['heldout_energy'])]
+rot = [r for r in study['fits'] if r[:2] == ['sampled', 'Rotosolve']]
+assert len(rot) == 10 and all(r[2] <= np.pi/1600 for r in rot)
+assert sum(abs(r[3] - np.pi/16) <= np.pi/1600 for r in rot) == 8
+print('13 widths, 120 optimizations and 90 scattering results match the reference tables.')

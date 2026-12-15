@@ -1,10 +1,11 @@
 <section class="wrap" id="runs">
 <div class="eyebrow">«2022 results|2022 sonuçları»</div>
-<h2>«One radius, two energies|Aynı yarıçapta iki farklı enerji»</h2>
-<p class="intro">«Both scans pass through r = 1. The first gets there after nine steps. The second starts there. The blue reference stays fixed, yet the red estimates differ by a factor of six. What did the circuit actually minimize?|İki tarama da r = 1 noktasından geçiyor. İlki buraya dokuz adım sonra ulaşıyor, ikincisi buradan başlıyor. Mavi referans sabitken kırmızı değerler arasında altı kat fark var. Devre hangi enerjiyi en aza indirdi?»</p>
+<h2>«The peak at r = 0.2|r = 0,2’deki tepe»</h2>
+<p class="intro">«On slide 15 I flagged the points below r = 1. I went back to the six plots saved in the notebook and read off the markers. In the first Aer scan, SLSQP reaches about 1.84 at r = 0.2. The blue curve gives 0.188. I needed two checks to account for the difference.|15. slaytta r = 1’in altındaki sapmaya dikkat çekmiştim. Defterde kalan altı grafiğe dönüp noktaları tek tek okudum. İlk Aer taramasında SLSQP, r = 0,2’de yaklaşık 1,84 veriyor. Mavi eğride aynı noktada 0,188 var. Farkı anlamak için iki ayrı hesabı kontrol ettim.»</p>
 
 <div class="ar-presets" role="group" aria-label="«Jump to an observation|Örnek bir gözleme git»">
-<button type="button" data-archive="3" aria-pressed="true">«Start at 0.1|0,1’den başla»</button>
+<button type="button" data-archive="4" aria-pressed="true">«Aer peak · 0.2|Aer tepesi · 0,2»</button>
+<button type="button" data-archive="3" aria-pressed="false">«Start at 0.1|0,1’den başla»</button>
 <button type="button" data-archive="6" aria-pressed="false">«Start at 1.0|1,0’dan başla»</button>
 <button type="button" data-archive="9" aria-pressed="false">«SPSA at r = 0.3|r = 0,3’te SPSA»</button>
 </div>
@@ -22,29 +23,34 @@
 <select id="ar-source">
 <option value="3">SLSQP · «Statevector · 0.1–3.9|Durum vektörü · 0,1–3,9»</option>
 <option value="6">SLSQP · «Statevector · 1.0–3.9|Durum vektörü · 1,0–3,9»</option>
-<option value="4">SLSQP · Aer · «0.1–3.9|0,1–3,9»</option>
+<option value="4" selected>SLSQP · Aer · «0.1–3.9|0,1–3,9»</option>
 <option value="7">SLSQP · Aer · «1.0–3.9|1,0–3,9»</option>
 <option value="10">SPSA · Aer · «0.1–3.9|0,1–3,9»</option>
 <option value="9">SPSA · «Statevector · 0.1–3.9|Durum vektörü · 0,1–3,9»</option>
 </select>
-<div class="flex spread"><label for="ar-radius">«Radius|Yarıçap» <i>r</i></label><output id="ar-position" for="ar-radius">«1.0|1,0»</output></div>
-<input type="range" min="0.1" max="3.9" step="0.1" value="1" id="ar-radius">
+<div class="flex spread"><label for="ar-radius">«Radius|Yarıçap» <i>r</i></label><output id="ar-position" for="ar-radius">«0.2|0,2»</output></div>
+<input type="range" min="0.1" max="3.9" step="0.1" value="0.2" id="ar-radius">
 <dl aria-live="polite" aria-atomic="true">
-<div class="ar-red"><dt>«Red · From the image|Kırmızı · Grafikten okunan»</dt><dd id="ar-red">«≈ 0.0445|≈ 0,0445»</dd></div>
-<div class="ar-blue"><dt>«Blue · Recalculated reference|Mavi · Yeniden hesaplanan referans»</dt><dd id="ar-blue">«0.134282|0,134282»</dd></div>
-<div><dt>«Doubled coefficients only|Yalnızca katsayılar iki katına çıkarsa»</dt><dd id="ar-double">«0.268563|0,268563»</dd></div>
-<div class="ar-gold"><dt>«Exact minimum of the loop|Döngüdeki kesin minimum»</dt><dd id="ar-loop">«0.044639|0,044639»</dd></div>
-</dl>
+<div class="ar-red"><dt>«Red · From the image|Kırmızı · Grafikten okunan»</dt><dd id="ar-red">«≈ 1.84|≈ 1,84»</dd></div>
+<div class="ar-blue"><dt>«Blue · Recalculated reference|Mavi · Yeniden hesaplanan referans»</dt><dd id="ar-blue">«0.188184|0,188184»</dd></div>
+<div><dt>«Doubled coefficients only|Yalnızca katsayılar iki katına çıkarsa»</dt><dd id="ar-double">«0.376369|0,376369»</dd></div>
+<div class="ar-gold"><dt>«Exact minimum of the loop|Döngüdeki kesin minimum»</dt><dd id="ar-loop">«0.424939|0,424939»</dd></div>
+<div><dt>«Red / loop minimum|Kırmızı / döngü minimumu»</dt><dd id="ar-ratio"></dd></div></dl>
 <p class="caption">«Four qubits · M = 5 · The archive uses simulator runs with fixed settings.|Dört kübit · M = 5 · Arşivdeki benzetimlerin ayarları sabit.»</p>
 </div>
 </div>
 <p class="ar-finding" id="ar-note"></p>
 
-<h3>«Where the factor of six comes from|Altı kat farkın kaynağı»</h3>
+<div class="ar-breakdown"><h3>«1. Was I solving the same Hamiltonian?|1. Aynı Hamiltonyeni mi çözüyordum?»</h3>
 <p>«The blue reference starts from the same matrix K at each radius. The eight Pauli coefficients used by VQE give 2K. Then the line|Mavi referans her yarıçapta aynı K matrisinden başlıyor. VQE’ye verilen sekiz Pauli katsayısı 2K operatörünü oluşturuyor. Ardından» <code>Hp = Hmtrxcm</code> «carries the scaled operator into the next iteration. All earlier factors stay in the product.|satırı ölçeklenen operatörü bir sonraki adıma taşıyor. Önceki bütün çarpanlar sonuçta kalıyor.»</p>
 <div class="eq">[[tex:E_{\mathrm{ref}}(r_i)=\frac{\pi}{16}s(r_i),\qquad E_{\mathrm{loop}}(r_i)=\frac{\pi}{8}\prod_{j=1}^{i}s(r_j)]]</div>
 <p>«At r = 1 the two loop minima are 0.044639 and 0.268563. Their ratio is 6.016. In the two SLSQP statevector graphs, all 69 red marker centers agree with the loop prediction to within one pixel. A red point below the blue curve is possible because the variational bound compares energies of the same operator.|r = 1 noktasında döngünün iki ayrı minimumu 0,044639 ve 0,268563. Oranları 6,016. SLSQP’nin iki durum vektörü grafiğindeki toplam 69 kırmızı işaretin merkezi, döngü hesabıyla bir pikselden az farkla uyuşuyor. Varyasyon ilkesi aynı operatörün enerjilerini karşılaştırır. Burada iki farklı operatör kullanıldığı için kırmızı noktalar mavi eğrinin altına inebiliyor.»</p>
 
+<h3>«2. How close did the optimizer get?|2. Optimizasyon minimuma ne kadar yaklaştı?»</h3>
+<p>«At r = 0.2 the loop minimum is 0.425. The red point is still 4.33 times that value. Dividing out the accumulated scale leaves roughly 0.85 for K, well above π/16. In the companion statevector run I optimized again and obtained about 0.427 on the scaled operator.|r = 0,2’de döngünün minimumu 0,425. Kırmızı nokta bunun da 4,33 katı. Birikmiş çarpanları çıkarınca K için yaklaşık 0,85 kalıyor. Bu değer π/16’nın epey üstünde. Aynı noktada durum vektörüyle yeniden optimizasyon yaptığımda ölçekli operatörde yaklaşık 0,427 elde ettim.»</p>
+<p>«I tried keeping the same 1,024 random draws at nearby angles. The true gradient had norm 0.689, but all 16 tiny changes SLSQP tested gave identical counts. The new fit stopped after 17 calls at 1.837. That reproduces the peak within a pixel. The first point misses by 29 pixels. I don’t have the old radial angle history, so this is a possible mechanism.|Yakın açılarda aynı 1.024 rastgele sayıyı kullanmayı denedim. Gerçek gradyanın normu 0,689 olmasına rağmen SLSQP’nin denediği 16 küçük açı değişiminin tamamı aynı sayımları verdi. Yeni hesap 17 çağrı sonunda 1,837’de durdu. Tepeyi bir piksel içinde yakalarken ilk noktayı 29 piksel kaçırdım. Eski yarıçap taramasının açı geçmişi olmadığı için bunu olası bir açıklama olarak görüyorum.»</p>
+<p>«Of the 36 points below r = 1, 26 lie within two pixels of the loop minimum. Nine Aer–SLSQP points and one SPSA statevector point sit higher. The blue line is the lowest eigenvalue of one finite matrix. None of these plots tracks a falling particle, radiation or a disappearing wavefunction.|r = 1’in altındaki 36 noktadan 26’sı döngü minimumuna en fazla iki piksel uzaklıkta. Dokuz Aer–SLSQP noktasıyla bir SPSA durum vektörü noktası daha yukarıda kalıyor. Mavi çizgi sonlu bir matrisin en küçük özdeğeri. Bu grafiklerde düşen bir parçacığı, ışınımı veya kaybolan bir dalga fonksiyonunu izlemedim.»</p>
+<a href="ROOT_URLnotebooks/radius-study.SUFFIXipynb">«Repeat the peak experiment|Tepeyi yeniden hesapla»</a> · <a href="ROOT_URLfurther/radius_audit.csv">«216 marker positions|216 işaretin konumları»</a></div>
 <details>
 <summary>«How precise are the graph readings?|Grafiklerden ne kadar hassas değer okuyabiliriz?»</summary>
 <p>«The notebook stores the radial results as images. The vertical tick marks give energy per pixel. The known grid and blue points locate each radius. Red intensity locates the centers of the VQE markers. Readings are suppressed when the markers overlap too much or fall within two pixels of zero. The pixel scale describes image resolution. Estimating statistical uncertainty would require separate measurement data.|Defter yarıçap sonuçlarını görsel olarak saklıyor. Düşey eksen çizgilerinden piksel başına enerji, bilinen tarama aralığı ve mavi noktalardan her yarıçapın konumu hesaplandı. Kırmızı işaretlerin merkezi renk yoğunluğuyla bulundu. İşaretler fazla örtüştüğünde ve sıfıra iki pikselden yakın olduğunda sayısal değer gösterilmiyor. Piksel ölçeği görüntünün çözünürlüğünü belirtir. İstatistiksel belirsizlik için ayrı ölçüm bilgisi gerekir.»</p>

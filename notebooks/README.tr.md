@@ -1,12 +1,13 @@
-# Osilatör ve Schwarzschild geometrisinden esinlenen Hamiltonyenler için VQE
+# Kara delik, yarıçap ve VQE üzerine dört defter
 
 **[English](README.md)** · [2022 posteri](../Project%20poster%20400.pdf) · [Sunum](../Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf) · [Kuramsal açıklama](../docs/model.tr.md)
 
-**Posterde dört kübit örnek olarak kullanılıyor.** Gereken kübit sayısını problemin kodlanışı belirler. 2022 projesinde 16 durumlu bir osilatör ve 256 durumlu iki boyutlu bir sistem incelenmişti. Bu defterlerde her ikisini de deneyebilir, kübit sayısını artırınca yarıçap modelinin yapısının nasıl değiştiğini görebilirsin.
+2022’deki grafiğe bakıp kırmızı noktaların neden yukarı fırladığını merak ediyorsan ilk defteri aç. O grafiği üreten devreyi sıfırdan kurmak için ikinci deftere geç. Posterde dört kübit kullandım. Üçüncü defterde daha geniş yazmaçlarla aynı fikri denedim.
 
 | Nereden başlamalı? | Neler deneyebilirsin? |
 |---|---|
-| **[İlk defter · Bazlardan işlemciye](bases-to-device.tr.ipynb)** | Fourier matrisini ve Pauli katsayılarını hesapla. Ölçüm sayılarından enerjiyi bul. Tüm hesabı çevrimdışı çalıştırıp isteğe bağlı IBM kodunu incele. |
+| **[Yarıçap 1’in altına inince](radius-study.tr.ipynb)** | Arşivdeki altı grafiği denetle, altı yöntemi karşılaştır. Lanczos ile matrisi kurmadan çöz. Sonra tersinirliğe ve Schwarzschild geometrisinde dalga saçılmasına bak. |
+| **[Bazlardan işlemciye](bases-to-device.tr.ipynb)** | Fourier matrisini ve Pauli katsayılarını hesapla. Ölçüm sayılarından enerjiyi bul. Tüm hesabı çevrimdışı çalıştırıp isteğe bağlı IBM kodunu incele. |
 | **[Değişken kübit sayısıyla VQE](variable-width.tr.ipynb)** | 4, 5, 6, 7 ve 8 kübitli devreleri çalıştır. Sekiz kübit kullanan iki farklı Hamiltonyeni karşılaştır, dolanıklığı incele, kübit sayısını ve yarıçapı kendin seç. |
 | [Posterdeki örnek](VQE.tr.ipynb) | Dört kübitli çözümü adım adım türet. SLSQP ve SPSA yöntemlerini, 39 yarıçapı ve arşiv grafiklerindeki kesişmeyi incele. |
 
@@ -14,12 +15,16 @@
 
 [Etkileşimli rehber](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/tr#guide) · [Kısa Python örneği](../web/vqe_example.py) · [Arşiv taramalarını karşılaştır](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/tr#runs)
 
-Üç defterde de çıktılar kayıtlı. **[Bazlardan işlemciye](bases-to-device.tr.ipynb)** defterinde her kod hücresinden önce uyguladığı denklem var. 1–3. bölümlerde osilatör ve ayrık Fourier ızgarası, 4–6. bölümlerde Pauli ayrışımı ve kesin çözüm, 7–9. bölümlerde devre optimizasyonu ve ölçüm, 10. bölümde yarıçap taraması inceleniyor. 3. bölüme geçmeden önce [tarayıcıda bağıl fazı değiştir](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/tr#step-2).
+Dördünün de çıktıları kayıtlı. **Yarıçap incelemesi için deponun tamamını indir.** Özgün yarıçap defterindeki görselleri okuyup [dört hesaplama betiğini](../further/README.tr.md) içe aktarıyorum. Seçtiğim örnekleri defterde yeniden hesaplıyorum. Taramaların tamamını CSV dosyalarından okuyorum. 120 optimizasyonu, 13 farklı kübit sayısıyla yaptığım hesabı ve 90 saçılma hesabını tekrarlamak için aynı klasördeki komutları kullanabilirsin.
+
+**[Bazlardan işlemciye](bases-to-device.tr.ipynb)** defterinde her kod hücresinden önce uyguladığı denklem var. 1–3. bölümlerde osilatör ve ayrık Fourier ızgarası, 4–6. bölümlerde Pauli ayrışımı ve kesin çözüm, 7–9. bölümlerde devre optimizasyonu ve ölçüm, 10. bölümde yarıçap taraması inceleniyor. 3. bölüme geçmeden önce [tarayıcıda bağıl fazı değiştir](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/tr#step-2).
 
 Depo kökünde etkinleştirilmiş bir Python 3.12 ortamında şu komutları çalıştır.
 
 ```bash
 python -m pip install -r notebooks/requirements.txt
+python -m jupyterlab notebooks/radius-study.tr.ipynb
+# veya
 python -m jupyterlab notebooks/bases-to-device.tr.ipynb
 ```
 
@@ -42,7 +47,7 @@ python -m jupyterlab notebooks/bases-to-device.tr.ipynb
 
 ## Kübit sayısı artınca ne değişiyor?
 
-Yeni deneyde [yarıçap betiğindeki](../hawkingrad.py#L32-L63) ortak kübit kullanan tensör çarpımlarını koruyup Fourier ızgarasına $n=2^{q-2}$ nokta yerleştiriyoruz. Elde edilen matrislerin satır sayısı $4n=2^q$. Bu, örneği daha fazla kübite genişletmenin olası yollarından biri. Hem ızgara hem de momentum terimlerinin kaç kübiti ortak kullandığı değişiyor.
+Yeni deneyde [yarıçap betiğindeki](../hawkingrad.py#L32-L63) ortak kübit kullanan tensör çarpımlarını koruyup Fourier ızgarasına $n=2^{q-2}$ nokta yerleştirdim. Elde edilen matrislerin satır sayısı $4n=2^q$. Bu, örneği daha fazla kübite genişletmenin olası yollarından biri. Hem ızgara hem de momentum terimlerinin kaç kübiti ortak kullandığı değişiyor.
 
 | Mantıksal kübit $q$ | Izgara noktası $n$ | Sıfırdan farklı Pauli terimi | Kesin $E_0(K_q)$ | Ortadan ikiye ayırınca Schmidt rankı |
 |---:|---:|---:|---:|---:|
@@ -52,7 +57,7 @@ Yeni deneyde [yarıçap betiğindeki](../hawkingrad.py#L32-L63) ortak kübit kul
 | 7 | 32 | 190 | 1,646325 | 4 |
 | 8 | 64 | 568 | 3,285342 | 8 |
 
-Dört kübitli temel durum, tek kübit durumlarının çarpımı olarak yazılabilir. Beş kübitli örnekte iki grup arasında dolanıklık var. Kübit sayısını sabit tuttuğumuzda yarıçap hâlâ tüm operatörü pozitif bir katsayıyla çarpıyor. Böylece aynı varyasyonel durumu bütün tarama boyunca kullanabiliyoruz. Tablodaki enerjiler **yarıçap çarpanı uygulanmadan önceki** değerlerdir. Her satır farklı bir operatörü gösteriyor.
+Dört kübitli temel durum, tek kübit durumlarının çarpımı olarak yazılabilir. Beş kübitli örnekte iki grup arasında dolanıklık var. Kübit sayısını sabit tuttuğumda yarıçap hâlâ tüm operatörü pozitif bir katsayıyla çarpıyor. Böylece aynı varyasyonel durumu bütün tarama boyunca kullanabiliyorum. Tablodaki enerjiler **yarıçap çarpanı uygulanmadan önceki** değerlerdir. Her satır farklı bir operatörü gösteriyor.
 
 ## Hangi sonuçlar arşivden geliyor?
 

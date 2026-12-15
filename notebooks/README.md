@@ -1,12 +1,13 @@
-# VQE for oscillator and Schwarzschild-inspired Hamiltonians
+# Four notebooks on black holes, radius and VQE
 
 **[Türkçe](README.tr.md)** · [2022 poster](../Project%20poster%20400.pdf) · [Slides](../Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf) · [Theory](../docs/model.md)
 
-**Four qubits are the worked example on the poster.** The number of qubits is determined by the encoding. The 2022 project already considered a 16-state oscillator and a two-dimensional, 256-state system. Here you can try both and see why increasing the number of qubits changes the structure of the radial problem.
+If the spike in my 2022 plot brought you here, start with the first notebook. To build the circuit behind the plot, open the second. I used four qubits on the poster. In the third notebook I tried wider registers.
 
 | Start here | What to try |
 |---|---|
-| **[Start here · From bases to a device](bases-to-device.ipynb)** | Derive the Fourier matrix, project onto Pauli strings and recover an energy from counts. Run the entire example offline and inspect the optional IBM code. |
+| **[What happened below r = 1?](radius-study.ipynb)** | Check the six archived scans, compare six optimization methods and solve with Lanczos. Then test reversibility and scatter a scalar wave in Schwarzschild spacetime. |
+| **[From bases to a device](bases-to-device.ipynb)** | Derive the Fourier matrix, project onto Pauli strings and recover an energy from counts. Run the entire example offline and inspect the optional IBM code. |
 | **[Variable-width VQE](variable-width.ipynb)** | Run 4, 5, 6, 7 and 8 qubits. Compare two different eight-qubit Hamiltonians, examine entanglement and choose your own width and radius. |
 | [The poster example](VQE.ipynb) | Work through the four-qubit derivation, SLSQP and SPSA, 39 radii and the crossing in the archived plots. |
 
@@ -14,12 +15,16 @@
 
 [Interactive guide](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/#guide) · [Short Python example](../web/vqe_example.py) · [Compare the saved scans](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/#runs)
 
-The three notebooks include saved outputs. In **[From bases to a device](bases-to-device.ipynb)**, each code cell follows the equation it implements. Sections 1–3 compare the oscillator with the discrete Fourier grid, 4–6 build and solve the Pauli operator, 7–9 train and measure the circuit, and 10 tests the radius sweep. Try changing the relative phase [in your browser](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/#step-2) before opening section 3.
+I saved the figures and outputs in all four notebooks. **Keep the full checkout for the radius study.** It reads the original radial notebook and imports the [four analysis scripts](../further/README.md). I rerun selected cases inside Jupyter and load the complete tables from CSV. To repeat all 120 optimizations, 13 widths and 90 scattering calculations use the commands in that directory.
+
+ In **[From bases to a device](bases-to-device.ipynb)**, each code cell follows the equation it implements. Sections 1–3 compare the oscillator with the discrete Fourier grid, 4–6 build and solve the Pauli operator, 7–9 train and measure the circuit, and 10 tests the radius sweep. Try changing the relative phase [in your browser](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/#step-2) before opening section 3.
 
 From the repository root in an activated Python 3.12 environment, run
 
 ```bash
 python -m pip install -r notebooks/requirements.txt
+python -m jupyterlab notebooks/radius-study.ipynb
+# or
 python -m jupyterlab notebooks/bases-to-device.ipynb
 ```
 

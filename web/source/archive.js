@@ -43,6 +43,7 @@
     get("blue").textContent = energy(ref);
     get("double").textContent = energy(2 * ref);
     get("loop").textContent = energy(loop);
+    get("ratio").textContent= y===null || low ? '—' : '≈ '+num(observed/loop,2)+'×';
     let note;
     if (k === 3 || k === 6) {
       note = i === 10
@@ -69,14 +70,14 @@
       " Görselin çözünürlüğü bu kırmızı değeri sıfırdan ayırmaya yetmiyor.");
     get("note").textContent = note;
     presets.forEach(button => button.setAttribute("aria-pressed",
-      String(+button.dataset.archive === k && i === (k === 9 ? 3 : 10))));
+      String(+button.dataset.archive === k && i === (k === 9 ? 3 : k === 4 ? 2 : 10))));
   }
   slider.addEventListener("input", show);
   source.addEventListener("change", show);
   presets.forEach(button => button.addEventListener("click", () => {
     source.value = button.dataset.archive;
     slider.min = "0.1";
-    slider.value = source.value === "9" ? "0.3" : "1";
+    slider.value = source.value === "9" ? "0.3" : source.value === "4" ? "0.2" : "1";
     show();
   }));
   function sample(event) {

@@ -2,7 +2,11 @@
 
 [Project overview](../README.md) · [Türkçe](model.tr.md) · [Poster](../Project%20poster%20400.pdf) · [Slides](../Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf)
 
-The 2022 project asked how a quantum circuit could estimate the lowest energy of a discrete model inspired by a static black hole. The oscillator experiments, the radial scan and the fit are part of the original work. The exact solution in the $X$ basis and the controlled comparison below are retrospective checks.
+I opened my 2022 talk with a question about reversibility. I wanted to see how far I could get with a quantum circuit and a free particle on a spatial slice of Schwarzschild spacetime. The observable I chose was the lowest eigenvalue of a finite Hamiltonian at a series of radii. That choice matters. Each estimate starts a new calculation. There is no state falling through the horizon from one point to the next.
+
+I also need to correct a sentence on slide 3. [Kohli](https://arxiv.org/abs/1110.6204) discusses a conditional zero of the wavefunction at the singularity in his coordinates and qualifies the geometric argument. I had placed that zero at the horizon. Neither a node nor a disagreement between two energy curves tests the unitarity of evaporation. I went back through [the slide and poster references](../further/sources.md) to check which statements survive the calculation.
+
+[Examine the six scans](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/#runs) · [Run my follow-up notebook](../notebooks/radius-study.ipynb) · [Results and methods](../further/README.md)
 
 ## 1. Start with a known spectrum
 
@@ -62,6 +66,14 @@ $$
 
 Each copy of $B$ spans **two** qubits. The pairs are (1,2), (2,3) and (3,4), numbered from the left. Three independent four-point axes would require $4^3=64$ states and six qubits. The [reconstruction](../reproduction/model.py) preserves the four-qubit encoding used in the project.
 
+A useful check is to compare the two isotropic coordinates that give the same sphere area. For $r=\rho$ I get
+
+$$
+\frac{dR}{d\rho}=1-\frac{M^2}{4\rho^2},\qquad R(\rho)=R\left(\frac{M^2}{4\rho}\right).
+$$
+
+At $M=5$, $R(1)=R(6.25)=12.25$, yet the two model energies are 0.134282 and 0.106790. The scale I used depends on the branch. It cannot be interpreted as a function of sphere area alone. Below $\rho=2.5$ reducing $\rho$ increases $R$. At $\rho=0.2$ the areal radius is already 36.45. Meanwhile $E_0(r)$ grows smoothly as $r$ decreases, approaching a multiple of $r^{-1/4}$ for $r\ll M$. Neither expression singles out 1.
+
 ## 4. Solve the same problem two ways
 
 **Pauli expansion.** Slide 13 introduces the change of basis. Orthogonality under the trace gives the coefficient of each four-qubit Pauli string $S$ as $c_S=\operatorname{Tr}(SK)/16$. Of 256 possible strings, [eight survive](../reproduction/reference/pauli.csv). The subscripts 1 through 4 below count from the left, matching the printed Qiskit order $q_3q_2q_1q_0$.
@@ -78,7 +90,7 @@ $$
 E(\theta)=\langle\psi(\theta)|K|\psi(\theta)\rangle\geq E_0(K).
 $$
 
-The new [Qiskit run](../reproduction/run.py) uses four layers of $R_y$ rotations separated by three layers of CZ gates connecting every pair. SLSQP uses local gradient information. SPSA probes two opposite random perturbations at a time. Both start from the same seeded angles and allow 1,000 iterations. SLSQP uses a function tolerance of $10^{-12}$. SPSA uses automatic calibration. Expectations come from a statevector with no shot noise. Panel B tracks the smallest error among all evaluations so far, including trial points. The table in the README reports the energy evaluated at the returned parameters.
+The new [Qiskit run](../reproduction/run.py) uses four layers of $R_y$ rotations separated by three layers of CZ gates connecting every pair. SLSQP uses local gradient information. SPSA probes two opposite random perturbations at a time. Both start from the same seeded angles and allow 1,000 iterations. SLSQP uses a function tolerance of $10^{-12}$. SPSA uses automatic calibration. Expectations come from a statevector with no shot noise. [Panel B](../reproduction/reference/comparison-en.svg) tracks the smallest error among all evaluations so far, including trial points. The [new benchmark](../further/README.md) uses a separate call budget and also tests finite sampling.
 
 Since $s(r)>0$, multiplying the objective by $s(r)$ preserves its minimizers. Each fitted state is reused at all radii. The script checks the analytic prediction against 39 independent Hermitian diagonalizations to absolute tolerance $10^{-12}$.
 
@@ -96,6 +108,10 @@ The [poster](../Project%20poster%20400.pdf) and the notebook's dense reference u
 The three columns give **exact minima** calculated directly from the operators. A useful experiment is to reverse the grid in [the sweep test](../reproduction/test_model.py). At a given radius only the cumulative result changes. As $r$ grows, the poster prediction approaches $\pi/32$.
 
 **The fit on slide 15.** The notebook fits the Aer SLSQP points to $E=a(b+c/r)^{1/4}$, reporting roughly $a=0.808$, $b=-0.065$, $c=0.255$. Taking the fourth power gives $E^4=a^4b+a^4c/r$. Only two parameter combinations can be identified. The fitted curve also loses its real domain near $r=3.9$ and the notebook records an invalid-power warning. The fit describes one archived run and should not be extrapolated as a physical law.
+
+**What remains after correcting the scale?** At $r=0.2$ the first Aer SLSQP marker is about 1.84. The loop minimum is 0.424939. Reoptimizing with a statevector gave roughly 0.427 in the archived image. My [fixed-sample experiment](../further/README.md) found a way to reproduce the peak. With those draws, all 16 finite differences were zero even though the exact gradient norm was 0.689. The first point of the old scan disagrees with this reconstruction. The original step history is missing.
+
+To ask about reversibility I [evolved four qubits](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/#purity) and compared the purity of two of them with the return probability of all four. For [scattering](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/#waves) I solved a separate classical wave equation. Neither calculation contains a quantum radiation state or a changing black-hole mass.
 
 ## Archive guide
 

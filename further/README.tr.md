@@ -1,0 +1,87 @@
+# Yarıçap 1’in altına inince enerji neden yükseldi?
+
+[English](README.md) · [Proje](../README.tr.md) · [Adım adım Jupyter defteri](../notebooks/radius-study.tr.ipynb) · [Kaynaklarım ve slaytlara ilişkin düzeltmelerim](sources.tr.md)
+
+[2022’deki sunumumun](../Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf) 15. slaytında özellikle küçük yarıçaplardaki sapmalara dikkat çekmiştim. Grafiğe yeniden baktığımda üç ayrı etki görüyorum. **Mavi ve kırmızı eğriler için farklı operatörler kullanmışım. Kırmızı eğri tarama sırasına bağlı. Bazı deneme durumlarının enerjisi de kendi operatörlerinin alt sınırının epey üzerinde kalmış.** Posterdeki modelde $r=1$ noktasında bir eşik yok. $r$ değerini [izotropik koordinat](https://arxiv.org/pdf/gr-qc/9608050#page=4) olarak yorumlasam bile bu taramada boğaz $r=M/2=2{,}5$ noktasında.
+
+## 1 · Arşivdeki altı grafikten ne okuyabiliyorum?
+
+Dört kübitli örnekte $H(r)=s(r)K$ yazıyorum. Ölçek çarpanını [Dhaulakhandi ve Behera’nın 5. denkleminden](https://arxiv.org/pdf/2112.15508#page=2) aldım. Kinetik enerji operatörü $K$’nin sekiz Pauli terimi de $X$ bazında köşegen. Olası 16 işaret dizisini taradığımda en küçük özdeğeri $|{+}{-}{+}{-}\rangle$ durumu için $k_0=\pi/16$ buluyorum. Model birimlerinde $M=5$ alırsam [mavi referansı](../hawkingrad.py#L164-L170) ve [VQE döngüsünde](../hawkingrad.py#L115-L121) ulaşılabilecek en düşük enerjiyi ayrı ayrı yazabilirim.
+
+$$
+s_i=\frac12\left(1+\frac{5}{2r_i}\right)^{1/4},\qquad
+E_i^{\text{mavi}}=s_i k_0,\qquad
+E_i^{\text{döngü}}=2k_0\prod_{j=1}^i s_j .
+$$
+
+[Başlangıçta kullandığım katsayılar](../hawkingrad.py#L82-L89) $2K$ operatörünü veriyor. Her adımda ölçeklenmiş operatörü yeniden `Hp` değişkenine yazınca önceki çarpanlar birikiyor. $r=1$ için mavi eğrinin değeri **0,134282**. Döngünün en küçük enerjisi ise 0,1’den başlayıp 0,1’er ilerlersem **0,044639**, doğrudan 1’den başlarsam **0,268563** oluyor. Varyasyon ilkesi her operatör için ayrı ayrı geçerli.
+
+[Özgün defterdeki](../hawkingradipytsim.ipynb) PNG görsellerinin düşey ölçeklerini ayrı ayrı belirledim. [Grafikleri okuyan kod](radius_audit.py) kırmızı işaretlerin yüksekliklerini ölçmeden önce her görselin SHA-256 özetini denetliyor. [216 konumun](radius_audit.csv) 79’unda enerji okunabiliyor. İşaretlerin üst üste geldiği veya çözünürlüğün yetmediği yerlerde `red` sütununu boş bıraktım. İki pikseli her grafiğin kendi ölçeğinde bir uzaklık ölçütü olarak kullandım. Bu ölçüt istatistiksel belirsizlik vermiyor.
+
+| $r<1$ bölgesini kapsayan dört tarama | Döngü minimumuna uzaklık en fazla iki piksel | Minimumun iki pikselden fazla üzerinde |
+| --- | ---: | ---: |
+| SLSQP · Aer | 0 | 9 |
+| SLSQP · durum vektörüyle iyileştirme | 9 | 0 |
+| SPSA · Aer | 9 | 0 |
+| SPSA · durum vektörüyle iyileştirme | 8 | 1 |
+
+$r=0{,}2$ için SLSQP’nin Aer grafiğinden yaklaşık **1,84** okuyorum. Mavi eğri 0,188 değerini veriyor. Döngüdeki operatörün spektrumu 0,425–5,099 aralığında. Arşivdeki eğri uyumunun öngörüsü ise 0,848. $E=a(b+c/r)^{1/4}$ ifadesinin dördüncü kuvvetini alınca yalnızca $a^4b$ ve $a^4c$ birleşimlerini belirleyebildiğim görülüyor. $r=0{,}3$ noktasında SPSA’nın durum vektörüyle iyileştirilmiş sonucu yaklaşık 0,744. Bu, ilk uyarılmış düzeyin enerjisine (0,743) çok yakın. Tek bir beklenen değer, durumu belirlememe yetmiyor.
+
+**Algoritma başlangıç noktasının yakınında kalmış olabilir mi?** Tohum değeri 50, başlangıç açıları $[-2\pi,2\pi]$ aralığında olan bir devreyi $X$ bazında 1.024 kez ölçerek bu olasılığı sınadım. Her açıyı sırayla $2^{-26}$ kadar değiştirip aynı rastgele sayıları kullandığımda 16 denemenin hiçbirinde sayımlar değişmedi. Oysa kesin gradyanın normu 0,689’du. Başlangıçtaki enerji kestirimini döngü çarpanlarıyla ölçekleyince 0,2–0,9 arasındaki sekiz SLSQP Aer noktasıyla fark en çok 0,57 piksel çıktı. İlk noktada fark 29,2 pikseldi. Örnekleyici, [osilatör defterinde](../workingcopyofharmonicosc.ipynb) kayıtlı iki histogramı da yeniden üretti. Yarıçap grafiklerinden eski çalıştırmanın açılarını, ölçüm sayısını veya optimizasyon adımlarını kesinleştiremiyorum.
+
+## 2 · Her adımda yeni ölçümler alırsam hangi yöntem daha iyi çalışıyor?
+
+[Yeni benzetimde](optimizers.py) altı yöntemi aynı on başlangıçtan çalıştırdım. 50–59 arasındaki her tohum için 16 açıyı $[-\pi,\pi]$ aralığından seçtim. Kalibrasyon dahil her çalıştırmaya en fazla 768 enerji hesabı ayırdım. Her hesapta ya kesin beklenen değeri ya da 1.024 yeni ölçümü kullandım. Son açıların enerjisini hem kesin olarak hem de bağımsız 4.096 ölçümle değerlendirdim. [121 satırlık tabloda](optimizers.csv) 120 optimizasyon ve analitik olarak hazırlanan bir çarpım durumu var. Aşağıdaki değerler, on başlangıç için enerji farkının ($\langle K\rangle-k_0$) ortancası. Farkı her iki durumda da kesin beklenen değerle hesapladım.
+
+| Yöntem | Kesin değerle optimizasyon | Ölçümle optimizasyon | Ölçümle bağıl hata ≤ %1 |
+| --- | ---: | ---: | ---: |
+| SLSQP | 9,93e−10 | 0,588 | 0/10 |
+| Shift-SLSQP | 6,30e−5 | 0,00331 | 2/10 |
+| COBYLA | 1,84e−6 | 0,162 | 0/10 |
+| SPSA | 0,0169 | 0,0132 | 3/10 |
+| Rotosolve | 0,000107 | 0,00104 | 10/10 |
+| Checked-Rotosolve | 0,000107 | 0,00885 | 1/10 |
+
+Her açı tek bir $R_y$ kapısında yer alıyor. Diğer açıları sabit tutunca enerji $E(\delta)=C+A\cos\delta+B\sin\delta$ biçimini alıyor. [Parametre kaydırma yöntemi](https://arxiv.org/abs/1811.11184) türevi $B=[E(\pi/2)-E(-\pi/2)]/2$ olarak veriyor. [Rotosolve](https://arxiv.org/abs/1905.09692) minimumu bulmak için ayrıca $E(0)$ değerini kullanıyor. Denediğim ek kontrolde her aday için iki ölçüm kümesi daha aldım. Yalnızca beklenen kazanç birleşik standart hatayı aşarsa açıyı değiştirdim. Aynı bütçeyle 256 yerine 153 aday sınayabildim ve ortanca hata arttı. Bu sonuçlar tek bir devreye ve belirli bir hesap bütçesine ait. Benzetimde donanım hatası yok.
+
+## 3 · Kodlamayı değiştirirsem ne olur?
+
+Poster örneğinde [momentumun karesini](../docs/model.tr.md) temsil eden $B=P_d^2$ matrisini ortak kübit kullanan üç çifte yerleştirdim. Dörder noktalı üç eksene bağımsız yazmaçlar ayırırsam altı kübit gerekir. Üç eksenin de momentumu aynı anda sıfır olabildiğinden **en düşük enerji sıfıra iner**. [Kübit sayısı deneyinde](../notebooks/variable-width.tr.ipynb) ise örtüşen yerleşimi koruyarak ızgaradaki nokta sayısını $n=2^{q-2}$ olarak seçtim.
+
+Her kübit sayısı farklı bir matris verdiğinden, enerjilerin artması tek başına sürekli bir limite yakınsamayı göstermez. Bu hesabı [Lanczos yöntemiyle](https://doi.org/10.6028/jres.045.026) genişlettim. Burada $F$ ayrık Fourier dönüşümü, $D$ ise momentum değerlerini içeren köşegen matris. [Kodda](lanczos.py) $Bv=F^\dagger D^2Fv$ işlemini $(1,n,4)$, $(2,n,2)$ ve $(4,n,1)$ biçimindeki dizilerin orta ekseninde üniter hızlı Fourier dönüşümleriyle uyguluyorum. Üç sonucun toplamının yarısı $K_qv$ değerini veriyor. 16 kübit için yoğun gerçel matrisi saklamak 32 GiB, tek vektörü saklamak 512 KiB gerektiriyor. [SciPy](https://docs.scipy.org/doc/scipy/reference/generated/scipy.sparse.linalg.eigsh.html) bu vektörlerden birkaçını tuttuğu için bellek ihtiyacı hâlâ $q$ ile üstel artıyor.
+
+[13 farklı kübit sayısında](lanczos.csv) ikişer başlangıç vektörü denedim. $B$ matrisinin köşegenlerini analitik olarak hesaplayıp özdeğer denklemini bağımsız olarak denetledim. En büyük bağıl artık $\lVert K_qv-Ev\rVert_2/|E|$ için $5{,}95\times10^{-14}$ buldum. 4–8 kübit aralığında doğrudan köşegenleştirmeyle fark en çok $1{,}47\times10^{-14}$ oldu. 16 kübit için CPU üzerinde operatörü 217 kez uygulayarak $E=841{,}235238$ elde ettim. Artığın küçük olması bir özdeğere yakınlığı gösteriyor. Tek başına daha düşük bir düzey bulunmadığını kanıtlamıyor.
+
+## 4 · Bilgi ve dalgalar hakkında ne öğrenebilirim?
+
+[Defterde](../notebooks/radius-study.tr.ipynb) boyutsuz zaman değişkeni olarak $\tau=st$ seçtim. $|0000\rangle$ durumuna $U=e^{-i\tau K}$ evrimini uygulayıp sağdaki iki kübit üzerinden kısmi iz alıyorum. İki çifti birbirine bağlayan tek bir $XX$ etkileşimi var. Soldaki çiftin saflığı $\operatorname{Tr}(\rho_A^2)=1-\tfrac12\sin^2(\pi\tau/8)$. Bu değer $\tau=4$ anında ½’ye düşüyor. Yine de dört kübite birden $U^\dagger$ uygulayınca başlangıç durumuna kesin olarak dönüyorum. Kübitleri ikiye ayırırken olay ufkuna göre bir konum tanımlamadım.
+
+Ufuk yakınındaki bir dalgayı incelemek için ayrı bir hesapta Schwarzschild kara deliğinin dışında [klasik kütlesiz skaler alan denklemini](scattering.py) çözüyorum. Burada $y=R/M>2$ tanımında alan yarıçapı $R$ kullanılıyor. $x=y+2\log(y/2-1)$ ve $w=M\omega$ alındığında, açısal momentum kuantum sayısı $\ell$ olan dalga için denklem şöyle yazılabilir.
+
+$$
+\frac{d^2u}{dx^2}+
+\left[w^2-\left(1-\frac2y\right)
+\left(\frac{\ell(\ell+1)}{y^2}+\frac2{y^3}\right)\right]u=0.
+$$
+
+Ufuk yakınında içeri doğru giden dalganın genliğini bir alıyorum. [Uzak bölgede çözümü](https://arxiv.org/abs/1308.0018) gelen ve yansıyan dalgalarla eşleştirerek $A$ ve $B_{\rm out}$ genliklerini buluyorum. Geçen akının payı $T=1/|A|^2$, yansıyanınki $\mathcal R=|B_{\rm out}/A|^2$. $w=0{,}2$ için açısal momentum engeli yükseldikçe geçen akının payı azalıyor. $\ell=0,1,2$ için sırasıyla 0,909, 0,0344 ve 0,0000230 buldum.
+
+[90 kipin](scattering.csv) tamamı $T\geq\operatorname{sech}^2[(2\ell(\ell+1)+1)/(8w)]$ [alt sınırını](https://arxiv.org/pdf/0806.2209#page=2) sağladı. Akı dengesindeki $|T+\mathcal R-1|$ sapmasının en büyük değeri $2{,}29\times10^{-12}$ oldu. İki sınırı da kaydırdığımda $T$ en fazla $2{,}36\times10^{-12}$ değişti. $w=10^{-5}$ için $T_0/(16w^2)=1{,}000063$ sonucu [düşük frekans limitiyle](https://arxiv.org/pdf/hep-th/9609052#page=2) uyumlu. Bu kontroller klasik saçılma hesabını sınar. Buradan ısıl ışıma veya kara delikte bilgi kaybı sonucu çıkaramam.
+
+## Dört hesabı yeniden çalıştırma
+
+Deponun ana klasöründe [Python 3.12 ortamını](../notebooks/README.tr.md) etkinleştirip aşağıdaki komutları Bash’te çalıştır. Defter, depodaki CSV dosyalarını okur ve seçilen hesapları tekrarlar. Betikler dört tablonun tamamını ayrı bir klasörde yeniden üretir.
+
+```bash
+python -m pip install -r notebooks/requirements.txt
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+mkdir -p results
+python further/radius_audit.py --out results/radius_audit.csv
+python further/optimizers.py --check
+python further/optimizers.py --out results/optimizers.csv
+python further/lanczos.py --max-q 16 --out results/lanczos.csv
+python further/scattering.py --out results/scattering.csv
+python -m jupyterlab notebooks/radius-study.tr.ipynb
+```
+
+`--check` seçeneği, kayıtlı optimizasyon sonuçlarındaki açıları, olasılıkları, sayımları ve enerjileri Qiskit ve Fourier matrisiyle denetler. Ürettiğin dört tablonun satır sayılarını (216, 121, 13, 90), enerjilerini ve artıklarını buradaki dosyalarla karşılaştırabilirsin. Son basamaklar ve optimizasyonun izlediği yol platforma göre değişebilir.

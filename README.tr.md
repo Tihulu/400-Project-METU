@@ -1,85 +1,100 @@
-# Schwarzschild geometrisinden esinlenen bir modelde kuantum temel durumları
+# Schwarzschild geometrisinde VQE · Yarıçap 1’in altına inince ne oldu?
 
-**[English](README.md)** · **[Etkileşimli deney](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/tr)** · [Sunum](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/tr#presentation) · [Çalıştırılmış Jupyter defteri](notebooks/bases-to-device.tr.ipynb) · [2022 arşivi](#2022-arşivi) · [Yerel kurulum](#sonuçları-yeniden-üret)
+**[English](README.md)** · [Etkileşimli deney](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/tr) · [13 slaytlık sunum](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/tr#presentation) · [Çalıştırılmış defter](notebooks/radius-study.tr.ipynb) · [Kurulum](#sonuçları-yeniden-üret) · [2022 arşivi](#2022-arşivi)
 
 **Çağıl Benibol** · Orta Doğu Teknik Üniversitesi, Fizik Bölümü · PHYS 400 · 2022  
 Proje danışmanı · Dr. Osman Barış Malcıoğlu
 
-**Yarıçap değişince kuantum durumuna ne olur?** Bu modelde tüm enerjiler aynı oranda değişirken temel durum aynı kalıyor. 2022’deki projede varyasyonel kuantum özdeğer çözücüsü (VQE) önce harmonik osilatör üzerinde sınandı. Ardından Schwarzschild geometrisinden esinlenen sonlu boyutlu bir Hamiltonyene uygulandı. Özgün grafiklerde ikinci bir soru ortaya çıkıyor. İki tarama *aynı* yarıçapta neden farklı enerjiler verdi?
+[2022’deki sunumumun](Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf) üçüncü slaytında iki soru sormuştum. Kuantum mekaniği tersinir mi? Bir kara delik bilgiyi yok edebilir mi? 15. slayta geldiğimde önümde çok daha somut bir soru vardı. **$r=1$’in altında kırmızı noktalar neden bu kadar yukarı çıkıyordu?**
 
-Bu depoda iki soruyu da inceleyebilirsin. Özgün kodlar, defterler, [poster](Project%20poster%20400.pdf) ve [18 slaytlık sunum](Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf) korunuyor. Yeni defterler fiziksel varsayımları, kübitlere kodlama adımlarını ve sayısal sınamaları ayrı ayrı gösteriyor.
+Cevabını bildiğim bir problemle, harmonik osilatörle başladım. Temel durum enerjisini hesaplayabildikten sonra Schwarzschild uzayzamanının bir uzay kesitinde serbest bir parçacığı ele aldım. Kurduğum matrisin en küçük özdeğerini maviyle, varyasyonel kuantum özdeğer çözücüsünden (VQE) aldığım sonucu kırmızıyla çizdim. [Postere](Project%20poster%20400.pdf) koyduğum iki grafik aşağıda. Yan yana bakarken düşey eksenlerin ölçeğine dikkat et.
 
-<a name="jupyter-ile-adım-adım-hesap"></a>
+| SLSQP · Aer | SPSA · Aer |
+| :---: | :---: |
+| ![SLSQP eğrisinde 0,2 yarıçapında yaklaşık 1,84’e ulaşan tepe](reproduction/reference/archive-slsqp.png) | ![Farklı düşey ölçekte SPSA sonuçları](reproduction/reference/archive-spsa.png) |
 
-## Nereden başlamalı?
+[Eski grafiklerde bir nokta seç](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/tr#runs) · [Hesabı Jupyter’de tekrarla](notebooks/radius-study.tr.ipynb)
 
-| Ne yapmak istiyorsun? | İlgili kaynak |
-| --- | --- |
-| Kütleyi, yarıçapı ve kübit sayısını değiştirip eğriyi CSV olarak indir. | [Etkileşimli model](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/tr#model) · [Sekiz slaytlık sunum](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/tr#presentation) |
-| Konum genliklerinden Fourier dönüşümüne, oradan ölçülen enerjiye geç. | **[Bazlardan işlemciye](notebooks/bases-to-device.tr.ipynb)** · [Python örnekli yedi ders](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/tr#guide) · [Çalışan betik](web/vqe_example.py) |
-| Bağıl faz değişirken konum olasılıklarının nasıl aynı kalabildiğini incele. | [Konum ve momentum](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/tr#step-2) · [X bazındaki 16 sonucu dene](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/tr#step-4) |
-| Kodlamayı değiştirip dolanıklığı, spektrumları ve VQE sonuçlarını karşılaştır. | [4–8 kübit deneyleri](notebooks/variable-width.tr.ipynb) · [Defter rehberi](notebooks/README.tr.md) |
-| Posterdeki hesabı tekrarla, SLSQP ve SPSA’yı karşılaştır. | [Poster örneği](notebooks/VQE.tr.ipynb) · [Yarıçap seçerek özgün grafikleri incele](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/tr#runs) |
-| Varsayımları incele veya kodu kendi çalışmanda kullan. | [Türetim ve kaynaklar](docs/model.tr.md) · [Python kodu](reproduction/) · [Sitenin kaynakları ve kurulumu](web/) |
+<a name="2022-grafiklerini-okumak"></a>
+
+## 0,2’de ne oldu?
+
+[Eski defterime](hawkingradipytsim.ipynb) dönüp döngüyü adım adım izleyince iki hesapta farklı Hamiltonyenler kullandığımı gördüm.
+
+| $M=5$ ve $r=0{,}2$ için, taramaya 0,1’den başlarsam | Model birimlerinde enerji |
+| --- | ---: |
+| Her adımda baştan kurduğum matrisin minimumu, mavi eğri | 0,188184 |
+| [Koda yazdığım Pauli katsayılarıyla](hawkingrad.py#L82-L89) elde edilen minimum | 0,376369 |
+| [Döngüde](hawkingrad.py#L115-L121) önceki çarpanı da taşıyınca elde edilen minimum | 0,424939 |
+| Grafikten okuduğum kırmızı SLSQP noktası, Aer | ≈ 1,84 |
+| Durum vektörüyle yeniden optimizasyon yaptığım grafikteki nokta | ≈ 0,427 |
+
+Başlangıçta Pauli katsayılarını referansın iki katı almışım. Sonraki her adımda yeni çarpanı bir önceki adımın operatörüne uygulamışım. Bu yüzden **taramaya nereden başladığım** bile sonucu değiştiriyor. Örneğin $r=1$’de döngünün minimumu, 0,1’den gelirsem 0,044639, doğrudan 1’den başlarsam 0,268563. Mavi eğride her ikisi için de 0,134282 buluyorum.
+
+Yine de 0,2’deki kırmızı nokta kendi minimumunun 4,33 katı. Bunu araştırmak için yeni bir denemede örnekleme sırasında kullanılan rastgele sayıları sabit tuttum. SLSQP’nin eğimi hesaplamak için açılarda yaptığı küçük değişiklikler 16 açının hiçbirinde ölçüm sayılarını değiştirmedi. Algoritma 17 enerji hesabından sonra 1,837’de durdu. Aynı tahmini döngüdeki çarpanlarla ölçekleyince ilk dokuz noktanın sekiziyle uyuştu. İlk nokta tutmadı. Elimde altı grafik var, özgün çalıştırmanın ara adımları yok. [Görsellerden ne kadarını çıkarabildiğimi](further/README.tr.md) ayrıca yazdım.
 
 <a name="model-ne-öngörüyor"></a>
 
-## Fiziksel model ve kübitlere kodlama
+## Peki ufka yaklaşıyor muydum?
 
-Harmonik osilatörde çözümü önceden biliyoruz. $\hbar=m=\omega=1$ birimlerinde, sonlu boyutlu bazda kurulan operatörlerle $H_1=(P^2+Q^2)/2$ için temel durum enerjisi $1/2$ bulunur. İki bağımsız kopya için $H_2=H_1\otimes I+I\otimes H_1$ olur ve en düşük enerji $1$ çıkar. Özgün defterdeki $256\times256$ boyutlu matris klasik olarak köşegenleştiriliyor. Bu sistemin 256 baz durumu sekiz kübite sığar.
-
-Yarıçapa bağlı problemde farklı bir gösterim kullanılıyor. $n$ noktalı ızgarada, üstelinde artı işareti bulunan Fourier dönüşümü konum genliklerini momentum genliklerine çeviriyor. Momentum bazında köşegen olan operatörü konum bazında yazmak için ters dönüşümü kullanıyoruz.
+Kodda $r$’yi dışarıdan veriyorum. Yarıçap, sabit bir matrisi çarpan tek bir sayının içinde geçiyor. [Posterde kullandığım modele](https://arxiv.org/pdf/2112.15508#page=2) göre $G=1$ aldığımda dört kübitli örnekte
 
 $$
-F_{jk}=\frac{e^{2\pi i jk/n}}{\sqrt n},\qquad
-D_{jj}=\sqrt{\frac{\pi}{2n}}\left(j-\frac n2\right).
+H(r,M)=s(r,M)K,\qquad s(r,M)=\frac12\left(1+\frac{M}{2r}\right)^{1/4},
+\qquad E_0(r,M)=s(r,M)\frac{\pi}{16}.
 $$
 
-$$
-\psi_p=F\psi_x,\quad P_d=F^\dagger D F.
-$$
+Dördüncü dereceden kök bu modelin bir varsayımı. Sunumda beş Güneş kütlesinden söz etmiştim. Kodda bu dönüşümü yapmadan model birimlerinde $M=5$ almışım. $r$ azaldıkça enerji düzgün biçimde artıyor. Küçük $r$ limitinde artış $r^{-1/4}$ ile orantılı. Özvektörler değişmiyor. 1’de özel bir eşik yok.
 
-$B=P_d^2$ olsun. [Özgün koddaki](hawkingrad.py#L22-L80) üç terim bazı kübitleri ortak kullanıyor. Posterdeki $n=4$ örneğinde $B$ matrisinin üç kopyası komşu kübit çiftlerine etki ediyor. Yeni deneyde birim matrislerin boyutlarını sabit tutup $q$ mantıksal kübit için $n=2^{q-2}$ seçiyoruz.
+Bir de hangi yarıçaptan söz ettiğimiz var. $r$’yi izotropik koordinat $\rho$ olarak yorumlarsam kürenin alanı $4\pi R^2$ oluyor. Burada
 
 $$
-K_q=\frac12\left(B\otimes I_4+I_2\otimes B\otimes I_2+I_4\otimes B\right).
+R=\rho\left(1+\frac{M}{2\rho}\right)^2.
 $$
 
-$$
-H(r,M)=s(r,M)K_q,\qquad
-s(r,M)=\frac12\left(1+\frac{M}{2r}\right)^{1/4}.
-$$
+$M=5$ için [iki dal](https://arxiv.org/pdf/gr-qc/9608050#page=4) $\rho=2{,}5$ ve $R=10$’da birleşiyor. **1’den 0,2’ye indiğimde alan yarıçapı 12,25’ten 36,45’e çıkıyor.** Yani bu dalda boğazdan uzaklaşıyorum. [Kütleyi değiştirip deneyebilirsin.](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/tr#model)
 
-Geometrik birimlerde izotropik yarıçap $\rho$ ile kürenin alanını belirleyen yarıçap $R$ arasında $R=\rho(1+M/(2\rho))^2$ ilişkisi vardır. $s$ içindeki dördüncü dereceden kök bir [model varsayımıdır, Denklem 5](https://arxiv.org/pdf/2112.15508#page=2). Sitede geometriyi enerji hesabıyla birlikte göstermek için $\rho=r$ seçiliyor. Statik özdeğerler model birimlerindedir. Hawking ışıması, bilgi kaybı veya olay ufkunun içindeki hareket hakkında sonuç çıkarmak için ek fizik gerekir.
+Sunumun özetinde dalga fonksiyonunun olay ufkunda sıfırlandığını yazmıştım. [Atıf verdiğim çalışmada](https://arxiv.org/abs/1110.6204) belirli varsayımlar altında tekillikteki davranış tartışılıyor. Benim enerji taramamda içeri düşen bir durumun ya da yayılan ışınımın zaman içindeki gelişimini izlemiyorum. Bu sonuçlardan bilginin kaybolduğu ya da kuantum mekaniğinin geçerliliğini yitirdiği sonucunu çıkaramam. [Düzeltmeleri sunumdaki ve posterdeki kaynaklarla birlikte](further/sources.tr.md) derledim.
 
-$s>0$ olduğundan sabit $q$ için her yarıçapta aynı durum enerjiyi en aza indirir. $q$ değişince ızgara ve operatör de değişir. **Dört kübit posterdeki örnektir.** Yeni benzetimler 4–8 kübiti kapsıyor. Sıfırdan farklı Pauli terimlerinin sayısı 8’den 568’e çıkıyor. Beş kübitlik sistemi ortadan ikiye ayırdığımızda bile temel durumda iki bölüm arasında dolanıklık görüyoruz.
+<a name="jupyter-ile-adım-adım-hesap"></a>
 
-### Hamiltonyenden ölçüm sayılarına
+## Parçacığı kübitlere nasıl kodladım?
 
-İz iç çarpımı her Pauli dizgesinin katsayısını verir. VQE, beklenen enerjiyi en aza indirmek için devredeki dönme açılarını ayarlar.
+Konum bazındaki genlikleri Fourier dönüşümüyle momentum bazına taşıyorum. Köşegen $D$ matrisini uygulayıp geri dönüyorum. $B=P_d^2$ ve $I=I_2$ dersem [kodda kurduğum operatörü](hawkingrad.py#L22-L80) şöyle yazabilirim.
 
 $$
-K_q=\sum_{P\in\{I,X,Y,Z\}^{\otimes q}} c_P P,\qquad c_P=2^{-q}\operatorname{Tr}(P K_q).
+F_{jk}=\tfrac12 e^{2\pi i jk/4},\quad D_{jj}=\sqrt{\pi/8}(j-2),\quad P_d=F^\dagger D F,\quad j,k=0,\ldots,3.
 $$
 
 $$
-E(\theta)=s\sum_P c_P\langle\psi(\theta)|P|\psi(\theta)\rangle.
+K=\tfrac12(B\otimes I\otimes I + I\otimes B\otimes I + I\otimes I\otimes B).
 $$
 
-$q=4$ için [sıfırdan farklı sekiz terimde](reproduction/reference/pauli.csv) yalnızca $I$ ve $X$ bulunur. Ölçümden önce Hadamard kapıları uygulayınca tek bir ölçüm bazı yeterli olur. Qiskit’in $q_3q_2q_1q_0$ sıralamasında $|{+}{-}{+}{-}\rangle$ temel durumu `0101` verir. Bir terimde $X$ olan konumda ölçülen her 1, o terimin işaretini değiştirir. İşaretli toplamların tüm ölçümler üzerinden ortalamasını alıp $s$ ile çarparak enerjiyi buluruz.
+Her $B$ **iki kübite** etki ediyor. Komşu çiftler birer kübiti paylaşıyor. Dörder noktalı üç bağımsız eksene ayrı yazmaçlar verirsem altı kübit gerekiyor. Bu kez üç momentum da aynı anda sıfır olabiliyor ve en düşük enerji sıfıra iniyor. Posterde bulduğum sıfırdan büyük alt sınır, problemi nasıl kodladığıma bağlı.
 
-| Denetim | Sonuç |
-| --- | ---: |
-| Kesin $E_0(K_4)$ | $\pi/16 \simeq 0{,}196349541$ |
-| $M=5$, $r=1$ için kesin $E_0(H)$ | 0,134281723 |
-| Aynı noktada yeni gürültüsüz VQE · SLSQP | 0,134281723 |
-| En iyi açılarla ideal simülatörde yapılan ölçümler | 4.096 ölçümün 4.096’sında `0101` |
+Bir $P$ Pauli dizisinin katsayısı $c_P=2^{-q}\operatorname{Tr}(PK)$. Dört kübit için [geriye kalan sekiz terimde](reproduction/reference/pauli.csv) yalnızca $I$ ve $X$ var. Olası 16 işaret dizisini elle bile kontrol edebilirim. En düşük enerjiyi veren $\lvert{+}{-}{+}{-}\rangle$ durumuna Hadamard kapılarını uygulayıp ölçersem Qiskit sırasıyla `0101` okurum. Bu sonuçla devreyi optimizasyona gerek kalmadan da sınayabilirim.
 
-Bu çarpım durumu VQE sonucunu doğrudan denetleme imkânı veriyor. Yeni defter, derlenmiş devredeki ölçüm bitlerinin 24 olası sıralamasını birbirinden ayırt edebilen asimetrik bir durumla ek bir sınama yapıyor.
+[Konum ve momentumdan IBM Quantum’a](notebooks/bases-to-device.tr.ipynb) · [Python ile yedi adım](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/tr#guide) · [Ayrıntılı türetim](docs/model.tr.md)
+
+## Posterden sonra ne denedim?
+
+[Altı yönteme](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/tr#optimizers) aynı on başlangıç noktasını verdim. Her denemede en fazla 768 enerji hesabına izin verdim. Kesin beklenen değerlerle en küçük ortanca hata SLSQP’deydi. Her adımda 1.024 yeni ölçüm aldığımda bu devrede en iyi sonucu Rotosolve verdi. Aşağıdaki tabloda her yöntemin bulduğu son açılardaki enerjiyi kesin olarak hesaplayıp $\pi/16$ ile karşılaştırdım.
+
+| Ölçümle optimizasyon | Ortanca enerji hatası | %1 içinde kalan |
+| --- | ---: | ---: |
+| SLSQP | 0,58758 | 0/10 |
+| SPSA | 0,01315 | 3/10 |
+| Rotosolve | 0,00104 | 10/10 |
+
+Son devreleri 4.096 bağımsız ölçümle tekrar değerlendirdiğimde on Rotosolve sonucunun sekizi %1 içinde kaldı. Parametre kaydırma, COBYLA ve Rotosolve için denediğim ek kabul kontrolünü de [tüm sonuçlarla birlikte](further/README.tr.md) paylaştım.
+
+- **[Daha fazla kübit](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/tr#lanczos)** · [4–8 kübitlik hesabı](notebooks/variable-width.tr.ipynb) hızlı Fourier dönüşümü ve Lanczos yöntemiyle klasik bilgisayarda 16 mantıksal kübite genişlettim. Kübit sayısıyla birlikte operatör de değişiyor.
+- **[Tersinirlik](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/tr#purity)** · Dört kübitin ikisine bakınca saflığın ½’ye düştüğünü görebiliyorum. Dördünün evrimini birlikte tersine çevirince başlangıç durumunu geri alıyorum.
+- **[Ufka ulaşan dalga](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/tr#waves)** · Ayrı bir klasik skaler dalga hesabında gelen akının ne kadarının ufka ulaştığını inceledim. $M\omega=0{,}30$ için $\ell=0$ modunda %99,36 olan oran $\ell=2$ modunda %0,15’e düşüyor. Bu hesap saçılmayı gösteriyor. Hawking ışıması için alanı kuantum düzeyinde ele almak gerekir.
 
 ## Sonuçları yeniden üret
 
-Git ve Python 3.12 kullan. Linux ve macOS’ta aşağıdaki komutlarla temiz bir ortam oluşturabilirsin. Depoyu daha önce indirdiysen ana klasörden başla ve ilk iki komutu atla.
+[Dört defterin](notebooks/README.tr.md) de grafiklerini ve tablolarını kaydettim. Yeniden çalıştırmak için deponun tamamı ve Python 3.12 gerekiyor. Linux ve macOS’ta şu komutları kullanabilirsin.
 
 ```bash
 git clone https://github.com/Tihulu/400-Project-METU.git
@@ -87,57 +102,32 @@ cd 400-Project-METU
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r notebooks/requirements.txt
-python -m jupyterlab notebooks/bases-to-device.tr.ipynb
+python -m jupyterlab notebooks/radius-study.tr.ipynb
 ```
 
-Windows PowerShell’de ortamı `py -3.12 -m venv .venv` ile oluşturup `.\.venv\Scripts\Activate.ps1` ile etkinleştir. JupyterLab’de **Kernel → Restart Kernel and Run All Cells** seçeneğini kullan. Kurulumdan sonra varsayılan deney hesap açmadan, çevrimdışı çalışır. 21 kod hücresinin her birinden önce ilgili matematiksel açıklama var. Kayıtlı şekil ve tabloları defteri çalıştırmadan da inceleyebilirsin.
-
-Terminalden çalıştırmak için aynı ortamda deponun ana klasörüne geç. Son komut sitedeki enerji değerlerini, arşiv görsellerini ve Python örneklerini denetliyor.
-
-```bash
-python web/vqe_example.py
-python reproduction/test_model.py -v
-python reproduction/run.py
-python web/source/verify.py
-```
+PowerShell’de ortamı `py -3.12 -m venv .venv` ile oluşturup `.\.venv\Scripts\Activate.ps1` ile etkinleştir. JupyterLab’de **Kernel → Restart Kernel and Run All Cells** seçeneğini kullan. Kurulumdan sonra defterler çevrimdışı çalışıyor. Yarıçap defterinde seçtiğim örnekleri yeniden hesaplıyorum, taramaların tamamını CSV dosyalarından okuyorum.
 
 <a name="sonuçlarını-denetle"></a>
 
-Altı test osilatörü, Pauli katsayılarını, spektrumu ve taramayı denetler. Karşılaştırma çıktıları `reproduction/output/` klasörüne yazılır. [39 yarıçapı](reproduction/reference/radius.csv), [optimizasyon geçmişini](reproduction/reference/evaluations.csv) ve [referans şekillerini](reproduction/reference/) inceleyebilirsin. Yalnızca `reproduction/` betiklerini çalıştıracaksan [bu paket listesi](reproduction/requirements.txt) yeterli.
+```bash
+python reproduction/test_model.py -v
+python reproduction/run.py
+python web/vqe_example.py
+python further/optimizers.py --check
+python web/source/verify.py
+```
 
-![Üç ölçekleme kuralının verdiği kesin temel durum enerjileri ve iki algoritmanın sabit operatör üzerindeki yakınsaması](reproduction/reference/comparison-tr.svg)
+Çıktıyı [39 yarıçap için referans değerlerle](reproduction/reference/radius.csv) ve [iki gürültüsüz denemeyle](reproduction/reference/comparison-tr.svg) karşılaştırabilirsin. [Dört yeni tabloyu üretmek](further/README.tr.md#dört-hesabı-yeniden-çalıştırma) ve [siteyi derlemek](web/README.md) için komutları ilgili klasörlere koydum. [IBM Quantum örneğinde](notebooks/README.tr.md#ibm) `SEND_TO_QPU = False` bıraktım. Gerçek işlemciye iş göndermeden önce kotanı ve ücretleri kontrol et.
 
-**A** her adımda yeniden kurulan matrisin, iki kat katsayılı matrisin ve birikimli döngünün en küçük özdeğerlerini karşılaştırıyor. **B** yeni gürültüsüz benzetimde $K_4$ için o ana kadar bulunan en küçük enerji hatasını gösteriyor. Aynı 16 açıdan başlandığında (tohum 50) SLSQP 561 enerji hesabıyla 0,196349541’e, SPSA kalibrasyon dâhil 2.051 hesapla 0,197972053’e ulaştı. İzlenen yol ve son basamaklar platforma göre değişebilir.
-
-### İsteğe bağlı IBM Quantum deneyi
-
-[Defterin 9. bölümünde](notebooks/bases-to-device.tr.ipynb) ölçüm devresi çevrimdışı derlenip sınanıyor. [IBM ortamını](notebooks/README.tr.md#ibm) ayrı kur. Hesabını defter dışında yapılandır ve `SEND_TO_QPU` seçeneğini açmadan önce kotanı ve ücretleri kontrol et. İşlemciye yalnızca açıları önceden ayarlanmış devre gönderilir. İşlemci adını, iş kimliğini, kübit yerleşimini, ölçüm sayılarını ve toplam ölçüm sayısını sakla. Bu sayfadaki yeni sonuçlar yerel benzetimden elde edildi.
-
-<a name="2022-grafiklerini-okumak"></a>
 <a name="projede-yolunu-bul"></a>
 
 ## 2022 arşivi
 
-**[Poster](Project%20poster%20400.pdf) · [Özgün sunum](Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf) · [Dosya rehberi](docs/model.tr.md#dosya-rehberi) · [Altı tarama ve eğri uyumu](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/tr#runs)**
+[Poster](Project%20poster%20400.pdf) · [18 slayt](Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf) · [Osilatör defteri](workingcopyofharmonicosc.ipynb) · [Yarıçap defteri](hawkingradipytsim.ipynb) · [Pauli defteri](Qiskit-Pauli_decomposing.ipynb) · [Betikler ve diğer dosyalar](docs/model.tr.md#dosya-rehberi) · [Posterdeki örneğin çözümü](notebooks/VQE.tr.ipynb)
 
-[Osilatör defterinde](workingcopyofharmonicosc.ipynb) Aer, SPSA ile 0,8623046875 ve SLSQP ile 7,7734375 verdi. SLSQP’nin son açılarını sabit tutup ideal beklenen değeri hesaplarsak yaklaşık 7,71793 buluyoruz. Aynı açılardan başlayarak durum vektörüyle **yeniden optimizasyon** yapıldığında 282 enerji hesabının sonunda 0,500000093 elde edildi. Örnekleme ile kesin beklenen değerleri karşılaştırırken bu fark önemli.
+Osilatör defterinde SLSQP ile Aer’de 7,77344 elde ettim. O açılardan başlayıp durum vektörüyle yeniden optimizasyon yapınca 0,500000093 buldum. Aynı defterdeki 256 durumlu osilatörün spektrumunu NumPy ile hesapladım. Kayıtlı çalıştırmalarda simülatörleri doğrulayabildim. Bu kayıtlardan fiziksel işlemciyi veya bir donanım çalıştırmasında kullandığım kübit sayısını doğrulayamadım.
 
-[Yarıçap defterinde](hawkingradipytsim.ipynb) mavi referans her adımda `HmtrxP` ile başlıyor. VQE’ye verilen `Hp` ise bu matrisin iki katıyla başlıyor ve her adımda daha önce ölçeklenmiş operatörü yeniden kullanıyor. Baştan başlatılan ileri taramanın $j$. adımındaki kesin minimum bu yüzden $(\pi/8)\prod_{i=1}^{j}s_i$ oluyor. Durum vektörüyle yapılan iki SLSQP taramasını $r=1$ noktasında karşılaştırabiliriz.
-
-| İlk yarıçap | Kayıtlı grafikten okunan kırmızı nokta | Döngünün öngördüğü minimum | Her adımda yeniden kurulan referans |
-| ---: | ---: | ---: | ---: |
-| 0,1 | ≈ 0,0445 | 0,044639 | 0,134282 |
-| 1,0 | ≈ 0,269 | 0,268563 | 0,134282 |
-
-Başlangıç noktasına bağımlılığı döngü açıklıyor. Varyasyon ilkesi **aynı operatörün** enerjilerini karşılaştırırken geçerli. Görsellerden okunan değerler yaklaşık. [Özgün taramanın ve 15. slayttaki eğri uyumunun incelemesi](docs/model.tr.md#arşivdeki-tarama) hesap ayrıntılarını içeriyor.
-
-| SLSQP · Aer | SPSA · Aer |
-| :---: | :---: |
-| ![SLSQP tahminlerinin küçük yarıçaptaki yüksek tepesi](reproduction/reference/archive-slsqp.png) | ![Sıfıra yaklaşan SPSA tahminleri](reproduction/reference/archive-spsa.png) |
-
-Bu iki özgün **Aer** grafiğinde düşey eksenlerin ölçekleri farklı. Defterlerde kaydı doğrulanabilen çalıştırmalar simülatör kullanıyor. Başka deneylerde hangi fiziksel işlemcinin veya kaç fiziksel kübitin kullanıldığı bu kayıtlardan belirlenemiyor.
-
-Özgün uygulamalar için [Pauli ayrışımı defterine](Qiskit-Pauli_decomposing.ipynb), [iz hesabına](harmonicoscilatordeneme.py), [VQE betiğindeki Pauli katsayılarına](runhamiltonian.py#L26-L45) ve [alternatif devreye](hawkingrad.py) bakabilirsin. Sunumda Osman Barış Malcıoğlu’na danışmanlığı, Sadi Turgut’a Pauli ayrışımındaki desteği ve Bayram Tekin’e enerji özdeğerleri üzerine tartışmalar için teşekkür ediliyor.
+Proje danışmanım Osman Barış Malcıoğlu’na, Pauli ayrışımındaki yardımları için Sadi Turgut’a ve enerji özdeğerleri üzerine tartışmalarımız için Bayram Tekin’e teşekkür ederim.
 
 ## Lisans
 

@@ -1,0 +1,87 @@
+# Why did the energy rise below r = 1?
+
+[Türkçe](README.tr.md) · [Project](../README.md) · [Worked notebook](../notebooks/radius-study.ipynb) · [My sources and slide corrections](sources.md)
+
+On slide 15 of my [2022 presentation](../Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf), I drew attention to the deviations at small radii. I can now separate three contributions to that plot. **The blue and red calculations used different operators, the red calculation depended on scan order, and some trial states were far above the minimum of their own operator.** The poster model has no threshold at $r=1$. Even if I identify $r$ with the [isotropic coordinate](https://arxiv.org/pdf/gr-qc/9608050#page=4), the throat lies at $r=M/2=2.5$ for this scan.
+
+## 1 · What the six archived plots preserve
+
+In the four-qubit example I use $H(r)=s(r)K$, with the scale from [Dhaulakhandi and Behera, Eq. 5](https://arxiv.org/pdf/2112.15508#page=2). All eight Pauli terms of the kinetic operator $K$ share the $X$ basis. Checking the 16 sign choices gives $k_0=\pi/16$ for the state $|{+}{-}{+}{-}\rangle$. With $M=5$ in model units, the [blue reference](../hawkingrad.py#L164-L170) and the minimum available to the [VQE loop](../hawkingrad.py#L115-L121) are
+
+$$
+s_i=\frac12\left(1+\frac{5}{2r_i}\right)^{1/4},\qquad
+E_i^{\rm blue}=s_i k_0,\qquad
+E_i^{\rm loop}=2k_0\prod_{j=1}^i s_j .
+$$
+
+The [initial coefficients](../hawkingrad.py#L82-L89) represent $2K$. Writing the scaled operator back into `Hp` produces the product. At $r=1$ the blue minimum is **0.134282**. The loop minimum is **0.044639** after stepping up from 0.1 by tenths, or **0.268563** if I start at 1. The variational bound applies separately to each operator.
+
+I calibrated the vertical axis of each PNG in the [original notebook](../hawkingradipytsim.ipynb). The [extraction code](radius_audit.py) checks the image hashes before measuring red marker heights. Of [216 positions](radius_audit.csv), 79 are readable. The rest are blank in `red` because of overlap or insufficient resolution. I used a two-pixel tolerance to compare marker heights. The tolerance reflects image resolution alone.
+
+| Four scans covering $r<1$ | Within two pixels of loop minimum | More than two pixels above |
+| --- | ---: | ---: |
+| SLSQP · Aer | 0 | 9 |
+| SLSQP · statevector refinement | 9 | 0 |
+| SPSA · Aer | 9 | 0 |
+| SPSA · statevector refinement | 8 | 1 |
+
+At $r=0.2$ I read about **1.84** from SLSQP on Aer. The blue value is 0.188, the loop spectrum spans 0.425–5.099 and the archived fit predicts 0.848. The fit $E=a(b+c/r)^{1/4}$ determines only $a^4b$ and $a^4c$ after taking fourth powers. At $r=0.3$ the SPSA refinement gives about 0.744, close to the first excited energy 0.743. An expectation value alone cannot identify the state.
+
+**Could an optimizer have stayed near its starting point?** I tested a candidate initialization with seed 50, angles in $[-2\pi,2\pi]$ and 1,024 shared $X$-basis samples. Reusing the same random draws after a $2^{-26}$ shift left all 16 perturbed histograms unchanged, even though the exact gradient norm was 0.689. Scaling this starting estimate by the loop factors matches the eight SLSQP Aer points from 0.2 through 0.9 within 0.57 pixels. It misses the first point by 29.2 pixels. The sampler reproduces two saved [oscillator histograms](../workingcopyofharmonicosc.ipynb), but the radial images cannot establish the historical angles, shot count or optimization path.
+
+## 2 · Which optimizer handles fresh samples?
+
+In a [new simulation](optimizers.py), I used ten shared starts (seeds 50–59), 16 angles in $[-\pi,\pi]$ and at most 768 energy calls per fit, including calibration. Each call used an exact expectation or 1,024 fresh samples. I scored the returned angles exactly and with an independent 4,096-shot sample. The [121 rows](optimizers.csv) include the 120 fits and one analytic product state. The table reports the median exact gap $\langle K\rangle-k_0$ across starts.
+
+| Method | Exact training | Sampled training | Sampled fits within 1% of $k_0$ |
+| --- | ---: | ---: | ---: |
+| SLSQP | 9.93e−10 | 0.588 | 0/10 |
+| Shift-SLSQP | 6.30e−5 | 0.00331 | 2/10 |
+| COBYLA | 1.84e−6 | 0.162 | 0/10 |
+| SPSA | 0.0169 | 0.0132 | 3/10 |
+| Rotosolve | 0.000107 | 0.00104 | 10/10 |
+| Checked-Rotosolve | 0.000107 | 0.00885 | 1/10 |
+
+Each angle enters one $R_y$ gate. Holding the others fixed gives $E(\delta)=C+A\cos\delta+B\sin\delta$. [Parameter shift](https://arxiv.org/abs/1811.11184) gives the derivative $B=[E(\pi/2)-E(-\pi/2)]/2$. [Rotosolve](https://arxiv.org/abs/1905.09692) also uses $E(0)$ to locate the minimum. My checked variant spends two more calls per sampled update and accepts a move only if the estimated gain exceeds one combined standard error. That heuristic allows 153 proposals instead of 256. The median error increased under this budget. These results concern one circuit and a fixed budget. Device errors are absent.
+
+## 3 · What changes with the encoding?
+
+In the poster example I place the [squared momentum matrix](../docs/model.md) $B=P_d^2$ on three overlapping qubit pairs. Giving each four-point axis its own register takes six qubits. All three axes can then occupy zero momentum together, so **the minimum is zero**. The [width experiment](../notebooks/variable-width.ipynb) instead keeps the overlaps and sets $n=2^{q-2}$ grid points.
+
+Each width defines a different matrix, so rising energies alone cannot establish a continuum limit. I extended that calculation with [Lanczos](https://doi.org/10.6028/jres.045.026). With $F$ the discrete Fourier transform and $D$ the diagonal momentum grid, my [solver](lanczos.py) applies $Bv=F^\dagger D^2Fv$ with orthonormal FFTs along the middle axis of arrays shaped $(1,n,4)$, $(2,n,2)$ and $(4,n,1)$. Half their summed action gives $K_qv$. At $q=16$ a dense real matrix would take 32 GiB. One vector takes 512 KiB. [SciPy](https://docs.scipy.org/doc/scipy/reference/generated/scipy.sparse.linalg.eigsh.html) stores several such vectors, so memory still grows exponentially in $q$.
+
+Across [13 widths](lanczos.csv) I checked two starting vectors and evaluated the residual independently from the analytic diagonals of $B$. The largest relative residual $\lVert K_qv-Ev\rVert_2/|E|$ was $5.95\times10^{-14}$. At $q=4$ through 8, dense diagonalization agreed within $1.47\times10^{-14}$. At $q=16$ I obtained $E=841.235238$ in 217 operator calls on a CPU. A small residual establishes proximity to an eigenvalue. It cannot certify that no lower level exists.
+
+## 4 · What can I learn about information and waves?
+
+In the [notebook](../notebooks/radius-study.ipynb) I use dimensionless time $\tau=st$, evolve $|0000\rangle$ with $U=e^{-i\tau K}$ and trace out the right pair. Only one $XX$ interaction crosses this partition. The left pair has purity $\operatorname{Tr}(\rho_A^2)=1-\tfrac12\sin^2(\pi\tau/8)$. At $\tau=4$ it drops to ½, yet applying $U^\dagger$ to all four qubits returns the initial state with probability one. This partition has no assigned location relative to a horizon.
+
+To study a wave at the horizon, I separately solve the [classical massless scalar equation](scattering.py) outside a Schwarzschild black hole. Here $y=R/M>2$ uses the areal radius, $x=y+2\log(y/2-1)$ and $w=M\omega$. For angular momentum $\ell$,
+
+$$
+\frac{d^2u}{dx^2}+
+\left[w^2-\left(1-\frac2y\right)
+\left(\frac{\ell(\ell+1)}{y^2}+\frac2{y^3}\right)\right]u=0.
+$$
+
+I impose unit ingoing amplitude near the horizon and [match the two far-field waves](https://arxiv.org/abs/1308.0018) with incoming amplitude $A$ and reflected amplitude $B_{\rm out}$. The transmitted and reflected flux fractions are $T=1/|A|^2$ and $\mathcal R=|B_{\rm out}/A|^2$. At $w=0.2$, $T$ falls from 0.909 to 0.0344 to 0.0000230 for $\ell=0,1,2$ as the angular barrier grows.
+
+All [90 modes](scattering.csv) satisfy the [analytic lower bound](https://arxiv.org/pdf/0806.2209#page=2) $T\geq\operatorname{sech}^2[(2\ell(\ell+1)+1)/(8w)]$. The largest flux imbalance $|T+\mathcal R-1|$ was $2.29\times10^{-12}$. Moving both boundaries changed $T$ by at most $2.36\times10^{-12}$ in absolute terms. At $w=10^{-5}$, $T_0/(16w^2)=1.000063$, consistent with the [low-frequency limit](https://arxiv.org/pdf/hep-th/9609052#page=2). These tests check classical scattering. They cannot establish thermal emission or black-hole information loss.
+
+## Reproduce the four calculations
+
+From the repository root in an activated [Python 3.12 environment](../notebooks/README.md), run the following in Bash. The notebook reads the bundled CSVs and repeats selected calculations. The scripts below regenerate the complete tables separately.
+
+```bash
+python -m pip install -r notebooks/requirements.txt
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+mkdir -p results
+python further/radius_audit.py --out results/radius_audit.csv
+python further/optimizers.py --check
+python further/optimizers.py --out results/optimizers.csv
+python further/lanczos.py --max-q 16 --out results/lanczos.csv
+python further/scattering.py --out results/scattering.csv
+python -m jupyterlab notebooks/radius-study.ipynb
+```
+
+`--check` validates the bundled optimizer angles, probabilities, counts and energies against Qiskit and the Fourier matrix. Compare the four output tables with the files here by row count (216, 121, 13, 90), energies and residuals. The last digits and optimizer paths can vary across platforms.

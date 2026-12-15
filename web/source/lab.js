@@ -38,10 +38,10 @@
     const m=+mass.value, r=+radius.value, k=energy(r);
     for(const el of [mass,radius]) {
       el.style.setProperty('--progress', (el.value-el.min)/(el.max-el.min)*100+'%');
-      el.setAttribute('aria-valuetext',num(+el.value,1));
+      el.setAttribute('aria-valuetext',num(+el.value,el===radius?2:1));
     }
     for(const b of all('[data-width]')) b.setAttribute('aria-pressed',String(+b.dataset.width===q));
-    put('mv',num(m,1)); put('rv',num(r,1)); put('ev',num(k,6)); put('sv',num(scale(r),5));
+    put('mv',num(m,1)); put('rv',num(r,2)); put('ev',num(k,6)); put('sv',num(scale(r),5));
     put('areal',num(r*(1+m/(2*r))**2,3)); put('horizon',num(2*m,1));
     const lo=energy(6), hi=energy(.1), gap=hi-lo;
     const u=a=>5+114*(a-.1)/5.9, v=a=>5+42*(hi-energy(a))/gap;
@@ -66,15 +66,15 @@
   const move=e=>{
     const point=new DOMPoint(e.clientX,e.clientY).matrixTransform(curve.getScreenCTM().inverse());
     radius.value=String(.1+5.9*(point.x-57)/443);
-    draw();
+    radius.dispatchEvent(new Event('input'));
   };
   curve.onpointerdown=e=>{curve.setPointerCapture(e.pointerId);move(e);};
   curve.onpointermove=e=>{if(curve.hasPointerCapture(e.pointerId)) move(e);};
   $('#csv').onclick=()=>{
     const rows=['qubits,M,r,scale,E0_K,E0_H,areal_R_if_rho_equals_r,horizon_R'];
     const m=+mass.value;
-    for(let i=1;i<=60;i++){
-      const r=i/10;
+    for(let i=2;i<=120;i++){
+      const r=i/20;
       rows.push([q,m,r,scale(r),minima[q-4],energy(r),r*(1+m/(2*r))**2,2*m].join(','));
     }
     const a=document.createElement('a');
@@ -165,7 +165,7 @@
     slides.forEach((s,j)=>s.hidden=j!==i);
     $('#slides').scrollTop=0;
     $('#deck progress').value=i+1;
-    put('number','0'+(i+1)+' / 0'+slides.length);
+    put('number',String(i+1).padStart(2,'0')+' / '+slides.length);
     $('#prev').disabled=i===0;
     put('next',i===slides.length-1?t('Finish','Bitir'):t('Next','Sonraki'));
     dialog.classList.toggle('opening',i===0);

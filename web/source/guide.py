@@ -9,7 +9,7 @@ _STEPS = (
     (
         "Oscillator",
         "«Oscillator|Osilatör»",
-        "«Start with a known energy|Bildiğimiz bir enerjiyle başlayalım»",
+        "«My first check was the oscillator|İlk olarak osilatörü sınadım»",
         r"""
 <p>«In units where ℏ = m = ω = 1, the harmonic oscillator has energies n + ½. Use its first 16 levels to check the matrix calculation. The lowering operator a takes level n to level n − 1 with amplitude √n. That places its entries just above the diagonal.|ℏ = m = ω = 1 birimlerinde harmonik osilatörün enerjileri n + ½ biçimindedir. Matris hesabını ilk 16 düzeyle sınayalım. Alçaltma operatörü a, n düzeyini √n genliğiyle n − 1 düzeyine taşır. Bu nedenle elemanları ana köşegenin hemen üstünde yer alır.»</p>
 <div class="eq">[[tex:Q=\frac{a+a^\dagger}{\sqrt{2}},\qquad P=\frac{a-a^\dagger}{i\sqrt{2}}]]</div>
@@ -22,7 +22,7 @@ _STEPS = (
     (
         "Fourier",
         "«Fourier transform|Fourier dönüşümü»",
-        "«How does a position become a momentum distribution?|Konumdan momentum dağılımına nasıl geçilir?»",
+        "«One state, two bases|Bir durum, iki baz»",
         r"""
 <p>«For the radial model, switch to four grid points indexed by j = 0, 1, 2, 3. The Fourier matrix F converts position amplitudes into momentum amplitudes. Its columns have unit norm and are mutually orthogonal, so its inverse is its adjoint.|Yarıçapa bağlı model için j = 0, 1, 2, 3 ile numaralanan dört ızgara noktasına geçelim. Fourier matrisi F, konum genliklerini momentum genliklerine dönüştürür. Sütunları birim uzunlukta ve birbirine dik olduğundan tersi eşleniğinin devriğidir.»</p>
 <div class="eq">[[tex:F_{jk}=\tfrac12 e^{2\pi i jk/4},\qquad F^\dagger F=I_4]]</div>
@@ -35,11 +35,11 @@ _STEPS = (
     (
         "Hamiltonian",
         "«Hamiltonian|Hamiltonyen»",
-        "«Build the operator one pair at a time|Operatörü kübit çiftlerinden kuralım»",
+        "«Why I used four qubits|Neden dört kübit kullandım?»",
         r"""
 <p>«Momentum squared gives B = P<sub>d</sub>². Its four rows correspond to two qubits. Place it on the left, middle and right pairs of a four-qubit register. Each identity leaves the remaining qubits alone. The tensor product <code>np.kron</code> combines the factors.|Momentumun karesini alarak B = P<sub>d</sub>² matrisini buluruz. Dört satırı iki kübite karşılık gelir. B’yi dört kübitin soldaki, ortadaki ve sağdaki çiftlerine sırayla yerleştirelim. Birim matrisler diğer kübitleri olduğu gibi bırakır. Çarpanları <code>np.kron</code> ile tensör çarpımında birleştiririz.»</p>
 <div class="eq">[[tex:\begin{aligned}2K={}&B\otimes I_2\otimes I_2\\&+I_2\otimes B\otimes I_2\\&+I_2\otimes I_2\otimes B\end{aligned}]]</div>
-<p>«Adjacent pairs share a qubit. Three independent four-point axes would instead require six qubits. In the slider experiment the two identity factors stay fixed, so an N-point Fourier grid gives a matrix of dimension 4N and uses q = 2 + log₂ N qubits for N a power of two.|Yan yana gelen çiftler bir kübiti ortak kullanır. Dörder noktalı üç bağımsız eksen için altı kübit gerekirdi. Sürgülü deneyde iki birim matris sabit kalır. Bu yüzden N noktalı Fourier ızgarası 4N boyutlu bir matris verir. N ikinin bir kuvveti olduğunda q = 2 + log₂ N kübit gerekir.»</p>
+<p>«I used the two middle qubits more than once. With three independent axes I would need six qubits, and all three momenta could be zero at once. I checked this in the <a href="ROOT_URLnotebooks/radius-study.ipynb">new calculation</a>. The positive floor π/16 depends on this encoding.|Ortadaki iki kübiti birden fazla kez kullandım. Üç bağımsız eksen için altı kübit gerekirdi. O durumda üç momentum da aynı anda sıfır olabiliyor. Bunu <a href="ROOT_URLnotebooks/radius-study.tr.ipynb">yeni hesapta</a> sınadım. π/16 alt sınırı seçtiğim kodlamaya bağlı.»</p>
 <div class="eq">[[tex:H=sK,\quad s=\tfrac12\left(1+\frac{M}{2r}\right)^{1/4}]]</div>
 <p>«The positive factor s scales every eigenvalue and preserves their order. We can diagonalize K once and multiply its lowest eigenvalue by s.|Pozitif s çarpanı tüm özdeğerleri aynı oranda ölçekler ve sıralarını korur. K matrisini bir kez köşegenleştirip en küçük özdeğeri s ile çarpmak yeterli.»</p>
 """,
@@ -48,7 +48,7 @@ _STEPS = (
     (
         "Pauli",
         "«Pauli terms|Pauli terimleri»",
-        "«Find the energy from four signs|Dört işaretten enerjiyi bulalım»",
+        "«Four signs determine the energy|Enerjiyi belirleyen dört işaret»",
         r"""
 <p>«Choose I, X, Y or Z at each qubit. The 256 possible products form an orthogonal basis for four-qubit operators. Multiplying K by a product S and taking the trace isolates its coefficient. Divide by the dimension because the trace of S² is 16.|Her kübit için I, X, Y veya Z seç. Olası 256 çarpım dört kübitli operatörler için dik bir baz oluşturur. K’yi bir S çarpımıyla çarpıp izini aldığımızda o terimin katsayısını ayırırız. S² matrisinin izi 16 olduğu için sonucu bu boyuta böleriz.»</p>
 <div class="eq">[[tex:K=\sum_S c_S S,\qquad c_S=\frac{\operatorname{Tr}(SK)}{16}]]</div>

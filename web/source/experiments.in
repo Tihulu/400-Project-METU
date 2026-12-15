@@ -1,0 +1,62 @@
+<section class="band" id="further"><div class="wrap">
+<div class="eyebrow">«Further work|Yeni deneyler»</div>
+<h2>«What I changed after the poster|Posterden sonra neyi değiştirdim?»</h2>
+<p class="intro">«First I made the optimizers solve the same problem. Then I went back to the question on slide 3. What would it take to see a quantum state return, or to measure how much of a wave reaches the horizon?|Önce bütün algoritmalara aynı problemi verdim. Sonra 3. slayttaki soruya döndüm. Bir kuantum durumunun başa dönüp dönmediğini görmek ya da bir dalganın ne kadarının ufka ulaştığını ölçmek için nasıl bir hesap gerekir?»</p>
+<div id="labswitch" role="group" aria-label="«Experiment|Deney»">
+<button data-lab="optimizers" aria-pressed="true">«Optimizers|Optimizasyon»</button>
+<button data-lab="lanczos" aria-pressed="false">«Beyond VQE|VQE dışında»</button>
+<button data-lab="purity" aria-pressed="false">«Reversibility|Tersinirlik»</button>
+<button data-lab="waves" aria-pressed="false">«Scattering|Saçılma»</button>
+</div>
+<article id="optimizers" class="labpair">
+<div><h3>«Which optimizer can I trust with 1,024 shots?|1.024 ölçümle hangi yöntem daha iyi çalışıyor?»</h3>
+<p>«I kept the same four layers of Y rotations and three layers of CZ gates. I gave each method the same ten starting points and at most 768 energy calls per fit. Each row shows ten fits. Each dot is the absolute error in the energy of K for one fit.|Dört Y dönme katmanını ve aralarındaki üç CZ katmanını korudum. Altı yönteme de aynı on başlangıç noktasını verdim. Her denemede en fazla 768 enerji hesabına izin verdim. Her satırda on deneme var. Her nokta bir denemede K için bulduğum enerjinin mutlak hatasını gösteriyor.»</p>
+<div class="eq">[[tex:\varepsilon=\left|E_{\rm final}(K)-\pi/16\right|]]</div>
+<p id="winner"></p>
+<details><summary>«Why three calls per angle?|Neden her açı için üç hesap?»</summary>
+<p>«Each angle occurs once. If I vary just one by δ, the exact energy has one frequency. Rotosolve measures this curve at 0 and ±π/2 and moves to its minimum. The checked variant spends two more calls on a fresh comparison. That left fewer updates and hurt performance here.|Her açı devrede bir kez geçiyor. Tek bir açıyı δ kadar kaydırınca enerji tek frekanslı bir sinüs eğrisi çiziyor. Rotosolve, 0 ve ±π/2 noktalarındaki değerlerden minimumu buluyor. Ek denetimli sürüm iki ölçüm grubunu daha karşılaştırmaya ayırıyor. Bu deneyde açıları daha az güncelleyebildi ve daha kötü sonuç verdi.»</p>
+<div class="eq">[[tex:f(\delta)=C+A\cos\delta+B\sin\delta]]</div>
+<p><a href="https://arxiv.org/abs/1905.09692">Rotosolve</a> · <a href="https://arxiv.org/abs/1811.11184">«Parameter shift|Parametre kaydırma»</a></p></details></div>
+<div class="bench"><label for="noise">«Training and scoring|Eğitim ve değerlendirme»</label>
+<select id="noise"><option value="sampled">«1,024 shots · exact score|1.024 ölçüm · kesin enerji»</option><option value="ideal">«Exact means · exact score|Kesin ortalama · kesin enerji»</option><option value="held">«1,024 shots · 4,096 new shots|1.024 ölçüm · 4.096 yeni ölçüm»</option></select>
+<div id="dots"></div>
+<p class="caption">«Energy error on a log scale. Left is better. The vertical line marks 1% of π/16. The last column counts fits within that tolerance. Independent sampling uses simulated X-basis outcomes without device noise. The 2022 Aer plots are above.|Logaritmik ölçekte enerji hatası. Sola gittikçe hata küçülüyor. Dikey çizgi π/16’nın %1’ini, son sütun bu sınır içindeki deneme sayısını gösteriyor. Yeni deneyde X bazı sonuçlarını aygıt gürültüsü olmadan bağımsız örnekledim. 2022’deki Aer grafikleri yukarıda.»</p>
+<a href="ROOT_URLfurther/optimizers.csv">«All 120 fits and the exact product state|120 deneme ve kesin çarpım durumu»</a></div>
+</article>
+<article id="lanczos" class="labpair" hidden>
+<div><h3>«When I can skip the circuit|Devreye ne zaman gerek kalmıyor?»</h3>
+<p>«With four qubits, all eight terms commute and contain only X and I. I can try the 16 sign patterns by hand. The lowest energy belongs to 0101 in the X basis. At five qubits the terms are more complicated, so I tried a different classical calculation.|Dört kübit için sekiz terim de birbiriyle değişmeli. Yalnızca X ve I içeriyorlar. 16 işaret dizilimini elle deneyebilirim. X bazında en düşük enerjiyi 0101 veriyor. Beş kübitten itibaren terimler karmaşıklaşıyor. Bu kez farklı bir klasik hesap denedim.»</p>
+<div class="eq">[[tex:Bv=F^\dagger[D^2(Fv)],\quad \varepsilon=\|K_qv-\lambda v\|_2]]</div>
+<p>«Lanczos uses the action of the matrix on a vector. Two fast Fourier transforms per block let me apply it without storing the dense matrix. A second calculation using the entries of the circulant blocks checks the residual.|Lanczos için matrisin bir vektöre nasıl etki ettiğini hesaplamak yeterli. Her blokta iki hızlı Fourier dönüşümü kullanınca yoğun matrisi belleğe almam gerekmiyor. Kalan hatayı dolaşımlı blokların elemanlarıyla ayrıca denetledim.»</p></div>
+<div class="bench"><div class="flex spread"><label for="dim">«Encoding width|Kodlanan kübit sayısı»</label><output id="qread"></output></div>
+<input type="range" min="4" max="16" step="1" value="16" id="dim">
+<dl id="solverstats"></dl>
+<p class="caption">«Saved CPU results. Changing the width changes the operator. The storage comparison counts real 64-bit entries in one dense matrix or one vector. The solver uses several vectors.|Klasik bilgisayarda aldığım sonuçlar. Kübit sayısıyla birlikte operatör de değişiyor. Bellek hesabında tek bir yoğun matris ve tek bir vektör için 64 bitlik gerçel sayılar kullandım. Çözücü birden çok vektör tutuyor.»</p>
+<a href="ROOT_URLfurther/lanczos.py">«Matrix-free solver|Matrisi oluşturmadan çözüm»</a></div></article>
+<article id="purity" class="labpair" hidden>
+<div><h3>«Can I get the initial state back?|Başlangıç durumuna dönebilir miyim?»</h3>
+<p>«I started four qubits at 0000, let K evolve them and looked at only the left two. At τ = 4 their purity drops to one half. I can still reverse all four qubits together and recover the state I started with.|Dört kübiti 0000 durumunda hazırladım. K ile evrim uygulayıp yalnızca soldaki iki kübite baktım. τ = 4 anında bu iki kübitin saflığı yarıya iniyor. Yine de dört kübitin evrimini birlikte tersine çevirip başlangıca dönebiliyorum.»</p>
+<div class="eq">[[tex:U=e^{-i\tau K},\quad \rho_A=\mathrm{Tr}_B(U|0000\rangle\langle0000|U^\dagger)]]</div>
+<p>«The missing information about the pair can reside in correlations. This partition has no assigned interior or exterior. An evaporating black hole would require a model of the radiation and its correlations with the remaining system.|İki kübite tek başına baktığımda göremediğim bilgi korelasyonlarda bulunabiliyor. Burada kübitlere ufkun içi ve dışı gibi bir anlam yüklemedim. Buharlaşan bir kara delik için ışınımı ve geride kalan sistemle korelasyonlarını da modellemek gerekir.»</p>
+<a href="https://arxiv.org/abs/1703.02143">«Marolf on the information problem|Marolf’un bilgi problemi incelemesi»</a></div>
+<div class="bench"><div class="flex spread"><label for="evolution">«Evolution time|Evrim süresi» · τ = st</label><output id="timevalue"></output></div>
+<input id="evolution" type="range" min="0" max="8" value="4" step=".1">
+<svg class="studyplot" id="pcurve" role="img" aria-label="«Two-qubit purity vs time|Zamana göre iki kübitin saflığı»" viewBox="0 0 480 235"></svg>
+<dl id="pureread"></dl>
+<p class="caption">«Only the central XX interaction crosses this cut. The gold curve is 1 − ½ sin²(πτ/8). The dashed blue line is the full-state purity.|Bu ayrımın iki tarafına da etki eden tek terim ortadaki XX etkileşimi. Altın rengi eğri 1 − ½ sin²(πτ/8) değerini, kesikli mavi çizgi tüm sistemin saflığını gösteriyor.»</p></div></article>
+<article id="waves" class="labpair" hidden>
+<div><h3>«How much of a wave reaches the horizon?|Dalganın ne kadarı ufka ulaşıyor?»</h3>
+<p>«For this question I replaced the static matrix with the wave equation for a massless scalar field outside a Schwarzschild black hole. I send a mode of frequency ω and angular momentum ℓ toward the black hole. Part of the incoming flux is reflected by the curvature potential.|Bu soruda statik matrisin yerine Schwarzschild kara deliğinin dışındaki kütlesiz skaler alanın dalga denklemini aldım. Kara deliğe doğru ω frekansında, açısal momentum sayısı ℓ olan bir dalga gönderiyorum. Eğrilikten kaynaklanan potansiyel, gelen akının bir bölümünü geri yansıtıyor.»</p>
+<div class="eq">[[tex:\frac{d^2u}{dx^2}+(w^2-U_\ell)u=0,\qquad w=M\omega]]</div>
+<div class="eq">[[tex:U_\ell=\left(1-\frac2y\right)\left(\frac{\ell(\ell+1)}{y^2}+\frac2{y^3}\right)]]</div>
+<p>«Here y = R/M and x = y + 2 ln(y/2 − 1). The transmitted fraction is a greybody factor. It filters a spectrum supplied by a separate emission calculation. No radiation is generated by this classical scattering experiment.|Burada y = R/M ve x = y + 2 ln(y/2 − 1). Geçiş oranı, gri cisim çarpanı olarak ışınım spektrumunu etkiliyor. Işımanın üretimi ayrı bir hesap gerektiriyor. Bu deneyde klasik bir dalganın saçılmasını çözdüm.»</p>
+<a href="ROOT_URLfurther/scattering.py">«Scattering calculation|Saçılma hesabı»</a></div>
+<div class="bench"><div class="flex spread"><label for="omega">«Frequency|Frekans» · Mω</label><output id="wv"></output></div>
+<input id="omega" type="range" min=".02" max=".6" step=".02" value=".30">
+<div class="flex spread"><label for="mode">«Angular mode|Açısal mod»</label><select id="mode"><option value="0">ℓ = 0</option><option value="1" selected>ℓ = 1</option><option value="2">ℓ = 2</option></select></div>
+<svg class="studyplot" id="wcurve" role="img" aria-label="«Transmission vs frequency|Frekansa göre geçiş»" viewBox="0 0 480 235"></svg>
+<dl id="waveread"></dl>
+<p class="caption">«The origin is the zero-frequency limit. I integrated the wave equation at the other points. I checked the flux balance, the effect of moving the boundaries and the analytic lower bound for all 90 cases.|Başlangıç noktası sıfır frekans limitini gösteriyor. Diğer noktalarda dalga denklemini sayısal olarak çözdüm. 90 durumun tamamında akı dengesini, sınırları kaydırmanın etkisini ve analitik alt sınırı denetledim.»</p></div>
+</article>
+<div class="more"><a href="ROOT_URLnotebooks/radius-study.SUFFIXipynb">«Research notebook|Araştırma defteri»</a><a href="ROOT_URLfurther/README.SUFFIXmd">«Methods and data|Yöntemler ve veriler»</a><a href="ROOT_URLfurther/sources.SUFFIXmd">«What the original papers say|Kaynaklara dönüş»</a></div>
+</div></section>

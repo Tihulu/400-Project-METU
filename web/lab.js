@@ -1,3 +1,4 @@
+const study={"sizes":[[16,0.1963495408493622,9.075107671364522e-16,16],[32,0.39133770390261874,1.205202178031781e-15,32],[64,0.7848340868430178,2.518924665010536e-15,73],[128,1.6463250644859033,2.1443723466572268e-14,127],[256,3.285341516702232,1.9545297857877863e-13,181],[512,6.57207321108031,3.224844459782788e-13,181],[1024,13.14426325305385,2.012940156526966e-13,199],[2048,26.288582549356168,9.018848594643792e-13,199],[4096,52.57719309025732,8.08175154385377e-13,199],[8192,105.15440017660387,4.043365852013076e-12,199],[16384,210.30880735308375,5.8837312037489016e-12,199],[32768,420.6176182069648,3.407331672080848e-12,217],[65536,841.2352381646401,1.209995396781016e-11,217]],"fits":[["ideal","SLSQP",1.96787031114809e-13,0.19634954084936207],["ideal","Shift-SLSQP",1.3297720996563456e-07,0.19634954084936207],["ideal","COBYLA",8.707766414151052e-05,0.19644541464860493],["ideal","SPSA",0.0002906945346650147,0.1969247836448192],["ideal","Rotosolve",0.0016824913260254648,0.1979314585368691],["ideal","Checked-Rotosolve",0.0016824913260254648,0.19855463823194766],["sampled","SLSQP",1.228725532942706,1.4160560148169326],["sampled","Shift-SLSQP",0.0002610336593442675,0.19649335154822636],["sampled","COBYLA",0.0713247419630596,0.2714187256565156],["sampled","SPSA",0.0005437078594870415,0.19750002644027634],["sampled","Rotosolve",0.001731767466753853,0.1984108275330834],["sampled","Checked-Rotosolve",0.0026781875152069035,0.19855463823194766],["ideal","SLSQP",3.5313328650143916e-09,0.19634954084936207],["ideal","Shift-SLSQP",0.0003453213137765698,0.19678097294595492],["ideal","COBYLA",1.7884247266453102e-07,0.19634954084936207],["ideal","SPSA",0.18639560470957867,0.3830637648748174],["ideal","Rotosolve",2.14855840469097e-06,0.19634954084936207],["ideal","Checked-Rotosolve",2.14855840469097e-06,0.19634954084936207],["sampled","SLSQP",0.640584259206087,0.8371700149885887],["sampled","Shift-SLSQP",0.0026813131609599583,0.19908194412778335],["sampled","COBYLA",0.11092059232295082,0.3062688516812925],["sampled","SPSA",0.0005299023009946446,0.19682890984557636],["sampled","Rotosolve",0.0007184763337814426,0.19697272054444062],["sampled","Checked-Rotosolve",0.19831125091697982,0.39509592667979543],["ideal","SLSQP",5.315192730392937e-14,0.19634954084936207],["ideal","Shift-SLSQP",3.946482100836146e-06,0.19634954084936207],["ideal","COBYLA",1.0710439944106032e-06,0.19634954084936207],["ideal","SPSA",0.00039747068850815026,0.1967809729459549],["ideal","Rotosolve",0.00012981494197397692,0.19649335154822634],["ideal","Checked-Rotosolve",0.00012981494197397692,0.1967330360463335],["sampled","SLSQP",0.7154350944835337,0.9184709967465277],["sampled","Shift-SLSQP",0.004848919017561043,0.20258133780014748],["sampled","COBYLA",0.23571338076419163,0.43104860139586515],["sampled","SPSA",0.005084048416326981,0.20238959020166175],["sampled","Rotosolve",0.0009796159955323125,0.19735621574141202],["sampled","Checked-Rotosolve",0.0005957382506843467,0.1969247836448192],["ideal","SLSQP",3.1108449149996886e-13,0.19634954084936207],["ideal","Shift-SLSQP",0.00011897240273209264,0.19649335154822636],["ideal","COBYLA",3.4307950789763675e-05,0.19649335154822636],["ideal","SPSA",0.1974760493454762,0.39428099938623123],["ideal","Rotosolve",8.259850926228829e-05,0.19634954084936207],["ideal","Checked-Rotosolve",8.259850926228829e-05,0.19634954084936207],["sampled","SLSQP",0.4423424834613322,0.6533799418400402],["sampled","Shift-SLSQP",0.002138675332346879,0.1987463858304334],["sampled","COBYLA",0.07698837975513168,0.27381557063758694],["sampled","SPSA",0.0018247381284285658,0.197356215741412],["sampled","Rotosolve",0.0007289429672782677,0.19702065744406205],["sampled","Checked-Rotosolve",0.008660923297638262,0.20665597426796872],["ideal","SLSQP",4.349576254725207e-13,0.19634954084936207],["ideal","Shift-SLSQP",1.1263449397530545e-05,0.19634954084936207],["ideal","COBYLA",0.00017705918025739953,0.19634954084936207],["ideal","SPSA",0.0024588330219845467,0.19941750242513337],["ideal","Rotosolve",9.501714620663293e-06,0.19634954084936207],["ideal","Checked-Rotosolve",9.501714620663293e-06,0.19634954084936207],["sampled","SLSQP",0.5490573814407298,0.7466172116037144],["sampled","Shift-SLSQP",0.002427539061981121,0.19879432273005482],["sampled","COBYLA",0.12240972765517871,0.3163835375014135],["sampled","SPSA",0.003408064296133634,0.19936956552551188],["sampled","Rotosolve",0.0011076920903769216,0.1975000264402763],["sampled","Checked-Rotosolve",0.013940829957372086,0.20742296466191154],["ideal","SLSQP",1.9862111955148976e-09,0.19634954084936207],["ideal","Shift-SLSQP",0.0005319889739180683,0.1967809729459549],["ideal","COBYLA",2.6061787953279847e-06,0.19634954084936207],["ideal","SPSA",0.19663568120909686,0.3928428923975884],["ideal","Rotosolve",0.0004463737564706083,0.1967809729459549],["ideal","Checked-Rotosolve",0.0004463737564706083,0.1971165312433049],["sampled","SLSQP",0.3511718632330809,0.5479187626729025],["sampled","Shift-SLSQP",0.933819662635079,1.129920660976639],["sampled","COBYLA",0.2013852346413385,0.39778039305859536],["sampled","SPSA",0.1969625271113209,0.3932263875945598],["sampled","Rotosolve",0.0007008266013412978,0.1969247836448192],["sampled","Checked-Rotosolve",0.006567007270917413,0.2027730853986332],["ideal","SLSQP",1.0033490038807713e-08,0.19634954084936207],["ideal","Shift-SLSQP",4.29471813745419e-06,0.19634954084936207],["ideal","COBYLA",1.7997697562832649e-07,0.19634954084936207],["ideal","SPSA",0.01397283301450189,0.20905281924904004],["ideal","Rotosolve",0.00017507781554282342,0.19644541464860493],["ideal","Checked-Rotosolve",0.00017507781554282342,0.1964454146486049],["sampled","SLSQP",0.950951019147869,1.1487598625278597],["sampled","Shift-SLSQP",0.009512234219864024,0.20449881378500454],["sampled","COBYLA",0.2167347752027668,0.4121614629450232],["sampled","SPSA",0.0212197627930579,0.21864019917332528],["sampled","Rotosolve",0.0003247259089322607,0.1967809729459549],["sampled","Checked-Rotosolve",0.029589935299777215,0.2267894721089678],["ideal","SLSQP",3.7405297458881215e-06,0.19634954084936207],["ideal","Shift-SLSQP",0.18928991622356728,0.38373488146951745],["ideal","COBYLA",1.024548839656525e-07,0.19634954084936207],["ideal","SPSA",0.019756947732147062,0.21571604829641827],["ideal","Rotosolve",0.00024315667096150295,0.1963974777489835],["ideal","Checked-Rotosolve",0.00024315667096150295,0.19668509914671206],["sampled","SLSQP",0.5422914494346767,0.7237992473839154],["sampled","Shift-SLSQP",0.192242616506403,0.38804920243544583],["sampled","COBYLA",0.09297588207856217,0.2907372962039504],["sampled","SPSA",0.024889049202935443,0.21983862166386092],["sampled","Rotosolve",0.0019141017712739905,0.19850670133232623],["sampled","Checked-Rotosolve",0.012683474425943586,0.2069915325653187],["ideal","SLSQP",1.4432899320127035e-13,0.19634954084936207],["ideal","Shift-SLSQP",9.365641596259522e-05,0.19634954084936207],["ideal","COBYLA",2.8201775942315876e-08,0.19634954084936207],["ideal","SPSA",0.006338823330928722,0.20229371640241892],["ideal","Rotosolve",6.673208109128637e-05,0.1964454146486049],["ideal","Checked-Rotosolve",6.673208109128637e-05,0.19634954084936207],["sampled","SLSQP",0.42561652689435214,0.6290279968323558],["sampled","Shift-SLSQP",0.0011872325534231232,0.19740415264103348],["sampled","COBYLA",0.20255636988731462,0.3975407085604882],["sampled","SPSA",0.06505431126579408,0.26063292324169474],["sampled","Rotosolve",0.0015495473741935217,0.19778764783800487],["sampled","Checked-Rotosolve",0.005730094020359039,0.20085560941377614],["ideal","SLSQP",4.858882154679112e-07,0.19634954084936207],["ideal","Shift-SLSQP",3.2420027008261965e-05,0.19634954084936207],["ideal","COBYLA",4.671537038075657e-05,0.19634954084936207],["ideal","SPSA",0.18943520976402872,0.38637141094869587],["ideal","Rotosolve",8.471432653819888e-05,0.1963974777489835],["ideal","Checked-Rotosolve",8.471432653819888e-05,0.1963974777489835],["sampled","SLSQP",0.6261023970792096,0.8264321494733892],["sampled","Shift-SLSQP",0.003934465328291281,0.20037624041756188],["sampled","COBYLA",0.28169732184743723,0.4814302828979842],["sampled","SPSA",0.19317239975325667,0.39039811051689566],["sampled","Rotosolve",0.001586524030335823,0.1977397109383834],["sampled","Checked-Rotosolve",0.009038691031866108,0.20838170265434006]],"waves":[[0.02,0,0.007404808473971412,0.992595191526037],[0.04,0,0.034933146816779954,0.9650668531832864],[0.06,0,0.09254104877660829,0.9074589512236202],[0.08,0,0.18915437401040655,0.8108456259901186],[0.1,0,0.32449159164035374,0.6755084083604006],[0.12,0,0.48212342938814917,0.5178765706118411],[0.14,0,0.6346497774189798,0.3653502225810541],[0.16,0,0.759666846866787,0.2403331531338497],[0.18,0,0.8496773566564033,0.15032264334472784],[0.2,0,0.9089377573446464,0.09106224265677021],[0.22,0,0.9458345768605902,0.05416542314082201],[0.24,0,0.9680809290201323,0.03191907098126042],[0.26,0,0.9812661083065884,0.01873389169478078],[0.28,0,0.9890164026164141,0.010983597384937817],[0.3,0,0.9935571094879949,0.006442890513343485],[0.32,0,0.9962158406587021,0.0037841593426330864],[0.34,0,0.9977738656133608,0.0022261343879949216],[0.36,0,0.9986882090969085,0.001311790904506545],[0.38,0,0.9992257263472195,0.0007742736543086037],[0.4,0,0.999542278427027,0.00045772157468044333],[0.42,0,0.999729020949871,0.00027097905206371876],[0.44,0,0.9998393629489423,0.00016063705301471112],[0.46,0,0.9999046586277819,9.534137401861956e-05],[0.48,0,0.9999433504745032,5.6649527177047065e-05],[0.5,0,0.9999663063492427,3.3693652380119744e-05],[0.52,0,0.9999799414875746,2.0058514027577153e-05],[0.54,0,0.9999880487268111,1.1951274777042822e-05],[0.56,0,0.9999928737014601,7.126300137458533e-06],[0.58,0,0.9999957477275613,4.252274055030351e-06],[0.6,0,0.999997461009318,2.5389923118292066e-06],[0.02,1,3.2863566214708743e-07,0.999999671364337],[0.04,1,6.270531875133584e-06,0.9999937294681256],[0.06,1,3.8924818146523635e-05,0.9999610751818544],[0.08,1,0.00015467736393917145,0.9998453226360596],[0.1,1,0.00048558927352473246,0.9995144107264812],[0.12,1,0.0013206952777589137,0.9986793047222602],[0.14,1,0.0032641394352806103,0.9967358605647448],[0.16,1,0.0075309174200055805,0.9924690825800496],[0.18,1,0.016467655685131068,0.9835323443149585],[0.2,1,0.03437005204005905,0.9656299479599907],[0.22,1,0.06845278964511746,0.9315472103548218],[0.24,1,0.12905296889794773,0.8709470311019936],[0.26,1,0.22664493438008024,0.7733550656200924],[0.28,1,0.36319862391177693,0.636801376088741],[0.3,1,0.5226442775791621,0.47735572242170665],[0.32,1,0.6750310301840992,0.3249689698170551],[0.34,1,0.7959580469747248,0.20404195302663755],[0.36,1,0.8789459677827224,0.12105403221876178],[0.38,1,0.9305957420285166,0.06940425797304851],[0.4,1,0.9609196403174629,0.03908035968413766],[0.42,1,0.9781702733278238,0.02182972667380118],[0.44,1,0.9878347391593716,0.012165260842263123],[0.46,1,0.9932159553907824,0.006784044610867732],[0.48,1,0.9962085692082265,0.0037914307934482244],[0.5,1,0.9978750018560499,0.0021249981456721596],[0.52,1,0.9988053016524308,0.0011946983493640617],[0.54,1,0.9993262364256202,0.0006737635763003759],[0.56,1,0.9996188785178636,0.0003811214842348423],[0.58,1,0.9997837971802421,0.00021620282203563238],[0.6,1,0.9998770215885348,0.0001229784137496327],[0.02,2,2.3306644331801937e-12,0.9999999999976692],[0.04,2,1.7684264912257731e-10,0.999999999823155],[0.06,2,2.450813583240509e-09,0.9999999975491851],[0.08,2,1.7157072927991283e-08,0.9999999828429239],[0.1,2,8.333214178064827e-08,0.9999999166678566],[0.12,2,3.230737294569028e-07,0.9999996769262712],[0.14,2,1.0764228471974395e-06,0.999998923577153],[0.16,2,3.2187646156453223e-06,0.9999967812353867],[0.18,2,8.87842346392482e-06,0.9999911215765309],[0.2,2,2.300855667689638e-05,0.9999769914433243],[0.22,2,5.674272915504189e-05,0.9999432572708467],[0.24,2,0.00013440477597120545,0.9998655952240197],[0.26,2,0.00030788025067837195,0.9996921197493237],[0.28,2,0.0006855815285393429,0.9993144184714635],[0.3,2,0.0014898499627581075,0.9985101500372671],[0.32,2,0.0031685743692467182,0.9968314256307867],[0.34,2,0.006606776796141349,0.9933932232038964],[0.36,2,0.013511667301223,0.9864883326988491],[0.38,2,0.027062070231609985,0.9729379297684578],[0.4,2,0.05283629310638938,0.9471637068936476],[0.42,2,0.09961015139133907,0.9003898486086138],[0.44,2,0.1784402800245019,0.8215597199750032],[0.46,2,0.29703024933748357,0.7029697506623355],[0.48,2,0.4490962724357065,0.5509037275649189],[0.5,2,0.6095079830405855,0.39049201696056396],[0.52,2,0.747978162462417,0.2520218375390164],[0.54,2,0.8486535435127945,0.15134645648882894],[0.56,2,0.9132838766022723,0.08671612339947982],[0.58,2,0.9516294551343737,0.04837054486745264],[0.6,2,0.9733799551165996,0.026620044885270634]]};
 // SPDX-License-Identifier: AGPL-3.0-only
 (() => {
   'use strict';
@@ -38,10 +39,10 @@
     const m=+mass.value, r=+radius.value, k=energy(r);
     for(const el of [mass,radius]) {
       el.style.setProperty('--progress', (el.value-el.min)/(el.max-el.min)*100+'%');
-      el.setAttribute('aria-valuetext',num(+el.value,1));
+      el.setAttribute('aria-valuetext',num(+el.value,el===radius?2:1));
     }
     for(const b of all('[data-width]')) b.setAttribute('aria-pressed',String(+b.dataset.width===q));
-    put('mv',num(m,1)); put('rv',num(r,1)); put('ev',num(k,6)); put('sv',num(scale(r),5));
+    put('mv',num(m,1)); put('rv',num(r,2)); put('ev',num(k,6)); put('sv',num(scale(r),5));
     put('areal',num(r*(1+m/(2*r))**2,3)); put('horizon',num(2*m,1));
     const lo=energy(6), hi=energy(.1), gap=hi-lo;
     const u=a=>5+114*(a-.1)/5.9, v=a=>5+42*(hi-energy(a))/gap;
@@ -66,15 +67,15 @@
   const move=e=>{
     const point=new DOMPoint(e.clientX,e.clientY).matrixTransform(curve.getScreenCTM().inverse());
     radius.value=String(.1+5.9*(point.x-57)/443);
-    draw();
+    radius.dispatchEvent(new Event('input'));
   };
   curve.onpointerdown=e=>{curve.setPointerCapture(e.pointerId);move(e);};
   curve.onpointermove=e=>{if(curve.hasPointerCapture(e.pointerId)) move(e);};
   $('#csv').onclick=()=>{
     const rows=['qubits,M,r,scale,E0_K,E0_H,areal_R_if_rho_equals_r,horizon_R'];
     const m=+mass.value;
-    for(let i=1;i<=60;i++){
-      const r=i/10;
+    for(let i=2;i<=120;i++){
+      const r=i/20;
       rows.push([q,m,r,scale(r),minima[q-4],energy(r),r*(1+m/(2*r))**2,2*m].join(','));
     }
     const a=document.createElement('a');
@@ -165,7 +166,7 @@
     slides.forEach((s,j)=>s.hidden=j!==i);
     $('#slides').scrollTop=0;
     $('#deck progress').value=i+1;
-    put('number','0'+(i+1)+' / 0'+slides.length);
+    put('number',String(i+1).padStart(2,'0')+' / '+slides.length);
     $('#prev').disabled=i===0;
     put('next',i===slides.length-1?t('Finish','Bitir'):t('Next','Sonraki'));
     dialog.classList.toggle('opening',i===0);
@@ -253,6 +254,7 @@
     get("blue").textContent = energy(ref);
     get("double").textContent = energy(2 * ref);
     get("loop").textContent = energy(loop);
+    get("ratio").textContent= y===null || low ? '—' : '≈ '+num(observed/loop,2)+'×';
     let note;
     if (k === 3 || k === 6) {
       note = i === 10
@@ -279,14 +281,14 @@
       " Görselin çözünürlüğü bu kırmızı değeri sıfırdan ayırmaya yetmiyor.");
     get("note").textContent = note;
     presets.forEach(button => button.setAttribute("aria-pressed",
-      String(+button.dataset.archive === k && i === (k === 9 ? 3 : 10))));
+      String(+button.dataset.archive === k && i === (k === 9 ? 3 : k === 4 ? 2 : 10))));
   }
   slider.addEventListener("input", show);
   source.addEventListener("change", show);
   presets.forEach(button => button.addEventListener("click", () => {
     source.value = button.dataset.archive;
     slider.min = "0.1";
-    slider.value = source.value === "9" ? "0.3" : "1";
+    slider.value = source.value === "9" ? "0.3" : source.value === "4" ? "0.2" : "1";
     show();
   }));
   function sample(event) {
@@ -309,4 +311,102 @@
     if (event.buttons && graph.hasPointerCapture(event.pointerId)) sample(event);
   });
   show();
+})();
+
+// SPDX-License-Identifier: AGPL-3.0-only
+;(()=>{
+  const $ = id=>document.getElementById(id);
+  const tr=document.documentElement.lang==='tr', t=(en,turkish)=>tr?turkish:en;
+  const number=(x,d=3)=>Number(x).toFixed(d).replace('.',tr?',':'.');
+  const scientific=x=>x.toExponential(2).replace('.',tr?',':'.');
+  const stats=(el,rows)=>$(el).innerHTML=rows.map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('');
+  const slide=(el)=>{const a=$(el);a.style.setProperty('--progress',100*(a.value-a.min)/(a.max-a.min)+'%');return +a.value;};
+  const line=(x1,y1,x2,y2,stroke='#333d49')=>'<line x1="'+x1+'" x2="'+x2+'" y1="'+y1+'" y2="'+y2+'" stroke="'+stroke+'"/>';
+  const label=(x,y,s,anchor='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'">'+s+'</text>';
+  const dot=(x,y,r=4)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#ffbf7e"/>';
+  function plot(id,data,i,lo,end){
+    let out='';
+    const x=k=>45+418*k/(data.length-1),y=z=>193-172*(z-lo)/(1-lo);
+    for(let j=0;j<=4;j++){
+      const v=lo+j*(1-lo)/4;
+      out+=line(45,y(v),463,y(v)) + label(37,y(v)+5,number(v,lo===0?2:3),'end');
+      out+=label(45+418*j/4,220,number(j*end/4,end===8?0:2));
+    }
+    out+='<polyline stroke="#ffbf7e" stroke-width="2.8" fill="none" points="'+data.map((d,k)=>x(k)+','+y(d)).join(' ')+'"/>';
+    if(lo>0)out+='<path d="M45 21H463" stroke="#90c4fc" stroke-width="2" stroke-dasharray="6 4"/>';
+    const px=x(i);
+    $(id).innerHTML=out+line(px,193,px,y(data[i]),'#ffd2a6')+dot(px,y(data[i]),5.5);
+  }
+  function noise(){
+    const mode=$('noise').value;
+    const groups=new Map();
+    const threshold=Math.PI/1600;
+    for(const [kind,name,exact,fresh] of study.fits){
+      if(kind!==(mode==='ideal'?'ideal':'sampled')) continue;
+      if(!groups.has(name))groups.set(name,[]);
+      groups.get(name).push(mode==='held'?Math.abs(fresh-Math.PI/16):exact);
+    }
+    const clean=mode==='ideal';
+    const min=clean?-14:-5;
+    const x=z=>8+(Math.max(Math.log10(Math.max(z,10**min)),min)-min)*282/(1-min);
+    let html='<div class="drow labelrow"><span>'+t('Method','Yöntem')+'</span><span>'+t('Absolute error','Mutlak hata')+'</span><span>≤1%</span></div>';
+    for(const [name,vals] of groups){
+      const ordered=vals.slice().sort((a,b)=>a-b);
+      const med=(ordered[4]+ordered[5])/2;
+      html+='<div class="drow"><span>'+name+'<small>'+t('Median ','Ortanca ')+(med<.0001?scientific(med):number(med,5))+'</small></span><svg aria-hidden="true" viewBox="0 0 300 48" preserveAspectRatio="none">'+line(8,24,290,24)+line(x(threshold),0,x(threshold),48,'#87d9cd')+vals.map((z,j)=>dot(x(z),9+j%4*10,3.8)).join('')+'</svg><b>'+vals.filter(z=>z<=threshold).length+'/10</b></div>';
+    }
+    $('dots').innerHTML=html+'<div class="drow limits"><i></i><div class="flex spread"><span>10'+(clean?'⁻¹⁴':'⁻⁵')+'</span><span>10¹</span></div></div>';
+    $('winner').textContent=clean?t('With exact expectations SLSQP had the smallest median error. Here it could resolve tiny angle changes.','Kesin beklenen değerlerle en küçük ortanca hata SLSQP’deydi. Bu koşulda çok küçük açı farklarının etkisini görebiliyordu.'):mode==='held'?t('I measured each fitted state again with 4,096 independent shots. Eight of the ten Rotosolve readouts were within 1%.','Her devreyi 4.096 yeni ölçümle yeniden değerlendirdim. On Rotosolve sonucunun sekizi %1 içinde kaldı.'):t('After training with shots, Rotosolve gave the smallest median error. All ten states were within 1% when scored exactly. This ranking belongs to this circuit and budget.','Ölçümlerle eğitimden sonra en küçük ortanca hatayı Rotosolve verdi. On durumun tamamının kesin enerjisi %1 sınırında kaldı. Bu sıralama kullandığım devre ve hesap bütçesi için geçerli.');
+  }
+  function width(){
+    const q=slide('dim'),[n,e,res,mv]=study.sizes[q-4];
+    $('qread').textContent=q;
+    const size=b=>b>=2**30?number(b/2**30,2)+' GiB':b>=2**20?number(b/2**20,2)+' MiB':b>=1024?number(b/1024,1)+' KiB':b+' B';
+    stats('solverstats',[[t('Dimension','Boyut'),n],['E₀(K)',number(e,9)],['ε',scientific(res)],[t('Matrix–vector products','Matris-vektör çarpımı'),mv],[t('Dense matrix','Yoğun matris'),size(8*n*n)],[t('One vector','Tek vektör'),size(8*n)]]);
+  }
+  function purity(){
+    const time=slide('evolution');
+    $('timevalue').textContent=number(time,1);
+    const y=Array.from({length:81},(_,k)=>1-.5*Math.sin(Math.PI*k/80)**2);
+    const i=Math.round(time*10);
+    plot('pcurve',y,i,.5,8);
+    stats('pureread',[[t('Left pair','Soldaki çift'),number(y[i],4)],[t('All four','Dört kübitin tamamı'),number(1,4)],[t('Return probability','Geri dönüş olasılığı'),'100%']]);
+  }
+  function wave(){
+    const w=slide('omega'),ell=+$('mode').value;
+    $('wv').textContent=number(w,2);
+    const data=study.waves.filter(r=>r[1]===ell);
+    const i=data.findIndex(r=>Math.abs(r[0]-w)<1e-6);
+    const [, ,T,R]=data[i];
+    const p=z=>z<.00001?scientific(z*100)+'%':number(z*100,4)+'%';
+    plot('wcurve',[0,...data.map(r=>r[2])],i+1,0,.60);
+    stats('waveread',[[t('Transmitted','Geçen'),p(T)],[t('Reflected','Yansıyan'),p(R)],['|T + R − 1|',scientific(Math.abs(T+R-1))]]);
+  }
+  function geo(){
+    const m=+$('mass').value,r=+$('radius').value, pair=m*m/(4*r);
+    const side=2*r<m?t('A smaller ρ takes me farther from the throat.','ρ küçüldükçe boğazdan uzaklaşıyorum.'):2*r===m?t('This is the minimum areal radius.','Alan yarıçapı burada en küçük değerinde.'):t('A smaller ρ takes me closer to the throat until ρ = M/2.','ρ azaldıkça M/2 değerine kadar boğaza yaklaşıyorum.');
+    $('branch').textContent=side+' '+t('At this mass','Bu kütlede')+' R('+number(r,2)+')'+(2*r===m?'':' = R('+number(pair,3)+')')+' = '+number(r*(1+m/(2*r))**2,3)+'.';
+  }
+  for(const [id,fn] of Object.entries({noise,dim:width,evolution:purity,mode:wave,omega:wave,mass:geo,radius:geo})) $(id).addEventListener('input',fn);
+  $('reset').addEventListener('click',geo);
+  $('throat').onclick=()=>{$('radius').value=+$('mass').value/2;$('radius').dispatchEvent(new Event('input'));};
+  $('peak').onclick=()=>{$('mass').value=5;$('radius').value=.2;document.querySelector('[data-width="4"]').click();geo();};
+  const switches=Array.from(document.querySelectorAll('[data-lab]'));
+  function choose(id){
+    for(const button of switches){
+      const on=button.dataset.lab===id;
+      button.setAttribute('aria-pressed',String(on));
+      $(button.dataset.lab).hidden=!on;
+    }
+  }
+  function route(){
+    const name=location.hash.slice(1);
+    if(switches.some(b=>b.dataset.lab===name)){
+      choose(name);
+      $('further').scrollIntoView();
+    }
+  }
+  switches.forEach(btn=>btn.onclick=()=>{choose(btn.dataset.lab);history.replaceState(null,'','#'+btn.dataset.lab);window.dispatchEvent(new Event('hashchange'));});
+  window.addEventListener('hashchange',route);
+  noise();width();purity();wave();geo();route();
 })();
