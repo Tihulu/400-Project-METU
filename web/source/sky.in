@@ -1,7 +1,7 @@
 <section class="band" id="sky-lab"><div class="wrap">
 <div class="eyebrow">«Hawking photons · EGRET · 30 MeV to 10 GeV|Hawking fotonları · EGRET · 30 MeV – 10 GeV»</div>
 <h2>«Would the photons show up in the sky?|Bu fotonları gökyüzünde görebilir miyiz?»</h2>
-<p class="intro">«Try the mass of a collapsed star first. Then try a much smaller primordial black hole. For the second experiment I let a whole population emit photons and count how many arrive in each energy band. EGRET measured gamma rays from many sources. The points below estimate what remains after fitting the Milky Way.|Önce yıldız kütleli bir kara deliği, sonra çok daha küçük bir ilksel kara deliği dene. İkinci deneyde aynı kütledeki birçok kara deliğin yaydığı fotonlardan her enerji aralığında bize kaç tane ulaştığını hesaplıyorum. EGRET pek çok kaynaktan gama ışınları ölçtü. Grafikteki gözlem değerleri, Samanyolu’nun katkısı modellendikten sonra geriye kalan ışınımın tahmini.»</p>
+<p class="intro">«Try the mass of a collapsed star first. Then try a much smaller primordial black hole. For the second experiment I let a whole population emit photons and count how many arrive in each energy band. I compare that prediction with data from <a href="https://heasarc.gsfc.nasa.gov/docs/cgro/cgro/egret.html">EGRET</a>, the Energetic Gamma Ray Experiment Telescope aboard NASA’s Compton Gamma Ray Observatory.|Önce yıldız kütleli bir kara deliği, sonra çok daha küçük bir ilksel kara deliği dene. İkinci deneyde aynı kütledeki birçok kara deliğin yaydığı fotonlardan her enerji aralığında bize kaç tane ulaştığını hesaplıyorum. Bu tahmini NASA’nın Compton Gama Işını Gözlemevi’ndeki <a href="https://heasarc.gsfc.nasa.gov/docs/cgro/cgro/egret.html">EGRET</a> teleskobunun (Energetic Gamma Ray Experiment Telescope) verileriyle karşılaştırıyorum.»</p>
 <div id="sk-fallback"><p>«If the interactive spectrum does not load, see the|Etkileşimli spektrum açılmazsa şuradan devam et» <a href="ROOT_URLnotebooks/sky.SUFFIXipynb">«executed comparison|çalıştırılmış karşılaştırma»</a>.</p></div>
 <div class="sk-box" hidden>
 <div class="sk-top">
@@ -25,17 +25,23 @@
 <label>«Observed energy band|Gözlenen enerji aralığı»<select id="sk-bin"></select></label>
 </div>
 <div class="sk-plot">
-<div class="sk-key"><span>━ «EGRET residual|EGRET artığı»</span><span>◆ «Primary photons|Birincil fotonlar»</span></div>
+<div class="sk-key" id="egret-background"><span>━ «EGRET · Extragalactic background|EGRET · Galaksi dışı arka plan»</span><span>◆ «Hawking model · Primary photons|Hawking modeli · Birincil fotonlar»</span></div>
+<p id="sk-meaning">«Each blue line shows the estimated gamma-ray intensity left in one energy band after accounting for the Milky Way’s emission. Many sources can contribute to this background. The orange diamonds show how much my black hole model predicts.|Her mavi çizgi, bir enerji bandında Samanyolu’nun modellenen katkısı çıkarıldıktan sonra kalan gama ışını şiddetinin tahminini gösteriyor. Bu arka plana birçok kaynak katkıda bulunabilir. Turuncu baklavalar kara delik modelimin öngördüğü katkıyı gösteriyor.»</p>
 <div class="sk-unit">«Photons per band|Bant başına foton» · cm⁻² s⁻¹ sr⁻¹</div>
-<svg id="sk-chart" role="img" aria-labelledby="sk-descr"></svg>
+<svg id="sk-chart" role="img" aria-labelledby="egret-background" aria-describedby="sk-meaning sk-descr"></svg>
 <div class="sk-axis">«Observed photon energy (MeV)|Gözlenen foton enerjisi (MeV)»</div>
 <p id="sk-descr">«Select a band on the plot or in the menu. Whiskers combine statistical and instrument errors in quadrature. Arrows mark predictions below the plot. A dash marks the numerical cutoff.|Grafikten ya da menüden bir bant seç. Hata çubuklarında istatistik ve aygıt hatalarını kareleri toplamının kareköküyle birleştirdim. Oklar grafiğin altında kalan değerleri, çizgiler sayısal kesimi gösteriyor.»</p>
+<details id="sk-fit-note"><summary>«How was the EGRET residual estimated?|EGRET verilerinden arka plan nasıl hesaplandı?»</summary>
+<p>«In each energy band, Strong, Moskalenko and Reimer compared the measured intensity in different sky directions with a model of Galactic emission. They fitted a straight line.|Strong, Moskalenko ve Reimer her enerji bandında, gökyüzünün farklı yönlerinde ölçülen şiddeti Samanyolu’nun gama ışını modeliyle karşılaştırıp verilere bir doğru uydurdu.»</p>
+<div class="eq">[[tex:I_{\rm EGRET}(\hat n)\simeq a\,I_{\rm MW}(\hat n)+B]]</div>
+<p>«The slope a rescales the Milky Way model. The intercept B is the intensity the fit predicts where the Galactic contribution would be zero. I plot B from <a href="https://arxiv.org/pdf/astro-ph/0405441#page=4">Table 2</a>. It includes the combined light of unresolved sources. It cannot tell us which photons, if any, came from black holes.|Eğim a, Samanyolu modelinin ölçeğini ayarlıyor. Doğrunun düşey ekseni kestiği B değeri, Samanyolu’nun katkısı sıfır olsaydı beklenen şiddet. Grafikte <a href="https://arxiv.org/pdf/astro-ph/0405441#page=4">Tablo 2</a>’deki B tahminlerini gösteriyorum. Tek tek ayırt edilemeyen kaynakların ışığı da bu değere dahil. Buradan hangi fotonların kara deliklerden geldiğini söyleyemeyiz.»</p>
+</details>
 </div>
 </div>
 <div class="sk-read" aria-live="polite">
-<div><span id="sk-energy"></span><strong id="sk-observed"></strong><small>«EGRET residual ± error|EGRET artığı ± hata»</small></div>
+<div><span id="sk-energy"></span><strong id="sk-observed"></strong><small>«EGRET background estimate ± uncertainty|EGRET arka plan tahmini ± belirsizlik»</small></div>
 <div><span>«Population model|Kara delik topluluğu»</span><strong id="sk-pred"></strong><small>«Primary photons only|Yalnız birincil fotonlar»</small></div>
-<div><span>«Model / EGRET|Model / EGRET»</span><strong id="sk-ratio"></strong><small id="sk-match"></small></div>
+<div><span>«Model / EGRET background|Model / EGRET arka planı»</span><strong id="sk-ratio"></strong><small id="sk-match"></small></div>
 </div>
 <div class="sk-tools"><button id="sk-equal">«Match this band|Bu bandı eşleştir»</button><button id="sk-export">«Download ten bands|On bandı indir» ↓ CSV</button></div>
 <p id="sk-hint"></p>
