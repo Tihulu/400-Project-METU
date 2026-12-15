@@ -1,3 +1,7 @@
+# Original contributions © 2022 Çağıl Benibol — AGPL-3.0-only (see LICENSE).
+# Modified for the project Hamiltonians from Qiskit’s “Advanced VQE usage”.
+# Qiskit portions © IBM 2017, 2021 — Apache-2.0 (see LICENSES/Apache-2.0.txt).
+
 import numpy as np
 import math as m
 import cmath as cm
