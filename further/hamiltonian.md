@@ -122,7 +122,7 @@ $$
 dV=\psi^6 d^3x .
 $$
 
-In the exterior let $ds=dR/\sqrt{1-2M/R}$ measure proper radial distance. The metric becomes $ds^2+R(s)^2d\Omega^2$ on the slice. For the s wave write $\Phi=u(s)Y_{00}/R(s)$. The norm reduces to $\int 
+In the exterior let $ds=dR/\sqrt{1-2M/R}$ measure proper radial distance. The metric becomes $ds^2+R(s)^2d\Omega^2$ on the slice. For the s wave write $\Phi=u(s)Y_{00}/R(s)$. The squared norm reduces to $\int \lvert u\rvert^2 ds$. Since $R'=\sqrt f$ and $R''=M/R^2$, the radial operator is
 
 $$
 \frac1{R^2}\frac{d}{ds}\left(R^2\frac{d}{ds}\frac{u}{R}\right)

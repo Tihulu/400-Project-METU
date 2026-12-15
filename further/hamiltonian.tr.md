@@ -122,7 +122,7 @@ $$
 dV=\psi^6 d^3x .
 $$
 
-u|^2 ds$. Since $R'=\sqrt f$ and $R''=M/R^2$, the radial operator is|Dış bölgede öz radyal uzaklığı $ds=dR/\sqrt{1-2M/R}$ ile ölçüyorum. Kesitte metrik $ds^2+R(s)^2d\Omega^2$ biçimine geliyor. Sıfır açısal momentum için $\Phi=u(s)Y_{00}/R(s)$ yazınca normun karesi $\int |u|^2 ds$ oluyor. $R'=\sqrt f$ ve $R''=M/R^2$ kullandığımda
+Dış bölgede öz radyal uzaklığı $ds=dR/\sqrt{1-2M/R}$ ile ölçüyorum. Kesitte metrik $ds^2+R(s)^2d\Omega^2$ biçimine geliyor. Sıfır açısal momentum için $\Phi=u(s)Y_{00}/R(s)$ yazınca normun karesi $\int \lvert u\rvert^2 ds$ oluyor. $R'=\sqrt f$ ve $R''=M/R^2$ kullandığımda
 
 $$
 \frac1{R^2}\frac{d}{ds}\left(R^2\frac{d}{ds}\frac{u}{R}\right)
