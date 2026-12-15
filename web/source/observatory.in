@@ -2,20 +2,21 @@
 <html lang="«en|tr»">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>«Multi-Wavelength Hawking Observatory|Çok Dalga Boylu Hawking Gözlemevi» · METU PHYS 400</title>
+<title>«Multi-Wavelength Hawking Observatory|Çok Dalga Boylu Hawking Gözlemevi» · Çağıl Benibol</title>
 <meta name="description" content="«Compare primary Hawking photons with radio and gamma-ray data and check independent OGLE microlensing limits.|Birincil Hawking fotonlarını radyo ve gama ışını gözlemleriyle karşılaştır, OGLE mikro merceklenme sınırlarını incele.»">
 <link rel="icon" href="../orbit.svg"><link rel="stylesheet" href="../type.css"><link rel="stylesheet" href="../math.css"><link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="../stellar.css"><script defer src="../stellar.js"></script><script defer src="data.js"></script><script defer src="physics.js"></script><script defer src="view.js"></script>
 </head>
 <body>
-<header><nav class="wrap"><a id="back" class="brand" href="../«index.html|tr.html»#sky-lab"><img src="../orbit.svg" alt="" width="42" height="42"><span><b>METU</b> Physics Graduate Project</span></a>
+<header><nav class="wrap"><a id="back" class="brand" href="../«index.html|tr.html»#sky-lab"><img src="../orbit.svg" alt="" width="42" height="42"><span><b>PHYS 400</b> · «Project guide|Proje rehberi»</span></a>
 <div class="links"><a href="#circuit">«Quantum circuit|Kuantum devresi»</a><a href="#ogle">OGLE</a><a href="#methods">«Methods|Yöntem»</a></div>
 <a id="language" lang="«tr|en»" href="«tr.html|index.html»">«Türkçe|English» ↗</a></nav></header>
 <main class="wrap">
 <div class="title">
-<div class="eyebrow">PHYS 400 <span></span> «Observational tests|Gözlemsel sınamalar»</div>
+<div class="eyebrow">«Follow-up to my 2022 METU project|2022 ODTÜ projemin devamı» <span></span> «Observational tests|Gözlemsel sınamalar»</div>
 <h1>«Multi-Wavelength Hawking Observatory|Çok Dalga Boylu Hawking Gözlemevi»</h1>
 <p>«Could we pick out Hawking photons against the sky? Move the mass slider to see which instrument covers the peak. Then compare the predicted signal with the measured background.|Hawking fotonlarını gökyüzü arka planından ayırt edebilir miyiz? Kütleyi değiştirip tepenin hangi teleskobun aralığına girdiğini izle. Sonra beklenen sinyali gözlemle karşılaştır.»</p>
+<small><strong>Çağıl Benibol</strong> · «Physics student at the University of Cologne|Köln Üniversitesi Fizik Bölümü öğrencisi»</small>
 </div>
 <noscript>«Enable JavaScript for the plots or use the|Grafikler için JavaScript’i aç veya şu defteri kullan» <a href="https://github.com/Tihulu/400-Project-METU/blob/main/notebooks/observatory.«ipynb|tr.ipynb»">Jupyter notebook</a>.</noscript>
 <section id="sky" class="console">
@@ -157,5 +158,5 @@ STELLAR_PANEL
 <div class="links-bottom"><a href="https://github.com/Tihulu/400-Project-METU/blob/main/notebooks/observatory.«ipynb|tr.ipynb»">«Executed notebook · EN|Çalıştırılmış defter · TR» ↗</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/further/observatory.py">Python ↗</a><a href="https://github.com/Tihulu/400-Project-METU/tree/main/further/observatory">«Data and sources|Veriler ve kaynaklar» ↗</a><a href="#sky">«Back to the controls|Ayarlara dön» ↑</a></div>
 </section>
 </main>
-<footer><div class="wrap">Çağıl Benibol · PHYS 400 <a href="https://github.com/Tihulu/400-Project-METU/tree/main/web/observatory">«Source code|Kaynak kod» · AGPL-3.0-only ↗</a></div></footer>
+<footer><div class="wrap"><span>«METU · PHYS 400 graduation project · 2022|ODTÜ · PHYS 400 bitirme projesi · 2022»</span> <a href="https://github.com/Tihulu/400-Project-METU/tree/main/web/observatory">«Source code|Kaynak kod» · AGPL-3.0-only ↗</a></div></footer>
 </body></html>

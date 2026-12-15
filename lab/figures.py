@@ -112,7 +112,7 @@ def overview(tr=False):
     fig,axes=plt.subplots(3,2,figsize=(13.5,13))
     fig.subplots_adjust(left=.094,right=.96,top=.835,bottom=.108,hspace=.67,wspace=.31)
     t=lambda en,tur:tur if tr else en
-    fig.text(.094,.963,'METU    /    PHYS 400                 ÇAĞIL BENİBOL                                        QISKIT AER    •    '+t('LOCAL SIMULATIONS','YEREL BENZETİMLER'),color=TEAL,size=11,weight='bold')
+    fig.text(.094,.963,t('ÇAĞIL BENİBOL    •    Physics student, University of Cologne          METU  /  PHYS 400  /  2022    •    Qiskit Aer', 'ÇAĞIL BENİBOL    •    Köln Üniversitesi Fizik Bölümü öğrencisi          ODTÜ  /  PHYS 400  /  2022    •    Qiskit Aer'),color=TEAL,size=11,weight='bold')
     fig.text(.094,.918,t('From a spherical shell to the gamma-ray sky','Küresel kabuktan gama ışını gökyüzüne'),size=24,weight='bold')
     fig.text(.094,.885,t('01–04   One particle in a fixed-width box.       05–06   A separate field calculation with a thermal input.','01–04   Sabit öz genişlikli kutuda bir parçacık.       05–06   Isıl girdi kullanan ayrı bir alan hesabı.'),color=GRAY,size=11)
     for i,a in enumerate(axes.flat):draw(i,a,tr)

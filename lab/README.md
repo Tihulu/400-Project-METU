@@ -1,6 +1,8 @@
 # A quantum particle outside a black hole
 
-**Çağıl Benibol · METU Physics · PHYS 400** · [Türkçe](README.tr.md)
+**Çağıl Benibol** · Physics student, [University of Cologne](https://physik.uni-koeln.de/en/) · [Türkçe](README.tr.md)
+
+This work builds on the PHYS 400 project I completed when I graduated from METU’s Department of Physics in 2022.
 
 | | Interactive lab | Illustrated report | Executed notebook |
 |---|---|---|---|

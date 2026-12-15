@@ -69,7 +69,7 @@ widths=''.join('<button data-width="%d" aria-pressed="%s">%d</button>'%(q,str(q=
 deck=[
 ('Variational Quantum Estimation of the Ground-State Energy of a Test Particle in a Schwarzschild-Inspired Geometry',
 '«I used VQE to estimate a test particle’s lowest kinetic energy at fixed radii. Why did my circuit and my matrix disagree?|VQE ile bir deneme parçacığının en düşük kinetik enerjisini farklı yarıçaplarda hesapladım. Devrem ve matrisim neden farklı sonuç verdi?»',
-'<p class="byline">Çağıl Benibol · «METU Physics|ODTÜ Fizik» · 2022</p>'),
+'<p class="byline">Çağıl Benibol · «Physics student, University of Cologne|Köln Üniversitesi Fizik Bölümü öğrencisi»<br>«METU · PHYS 400 graduation project · 2022|ODTÜ · PHYS 400 bitirme projesi · 2022»</p>'),
 ('«Start with a known answer|Önce çözümünü bildiğimiz bir sistem»',
 '«Keep the lowest 16 number states of one oscillator. Its ground energy is ½. Two independent copies give 256 states and ground energy 1.|Bir osilatörün en düşük 16 sayı durumunu alalım. Temel durum enerjisi ½ olur. İki bağımsız kopya için 256 durum elde ederiz ve temel durum enerjisi 1 olur.»',
 r'[[tex:H_1=\tfrac12(Q^2+P^2),\quad H_2=H_1\otimes I+I\otimes H_1]]<p>«The 2022 notebook diagonalizes the larger matrix classically. Encoding it would take eight qubits.|2022 defteri büyük matrisi klasik olarak köşegenleştiriyor. Bu matrisi kodlamak için sekiz kübit gerekir.»</p>'),

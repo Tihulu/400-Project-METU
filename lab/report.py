@@ -172,10 +172,18 @@ def report(tr):
     def page(i,section,title):
         pdf.bookmarkPage(str(i))
         pdf.addOutlineEntry(title,str(i))
-        label(L,35,'METU   /   PHYSICS GRADUATE PROJECT',8,BOLD,MINT)
-        label(R,35,'Çağıl Benibol',9,TEXT,GRAY,'right')
-        rule(L,47,R,47)
-        label(L,77,'0'+str(i)+'    /    '+section,9,BOLD,RUST)
+        top = 26 if i == 1 else 35
+        label(L,top,t('VQE   /   SCHWARZSCHILD SHELL','VQE   /   SCHWARZSCHILD KABUĞU'),8,BOLD,MINT)
+        label(R,top,'Çağıl Benibol',9,TEXT,GRAY,'right')
+        if i == 1:
+            label(L,42,t('I graduated from Middle East Technical University (METU) in 2022 with this PHYS 400 project.',
+                         '2022’de bu PHYS 400 projesiyle Orta Doğu Teknik Üniversitesi (ODTÜ) Fizik Bölümünden mezun oldum.'),
+                  9,TEXT,GRAY)
+            label(L,55,t('I continue the project while studying in the Department of Physics at the University of Cologne.',
+                         'Şimdi Köln Üniversitesi Fizik Bölümünde okuyorum ve projeyi geliştirmeye devam ediyorum.'),
+                  9,TEXT,GRAY)
+        rule(L,64 if i == 1 else 47,R,64 if i == 1 else 47)
+        label(L,81 if i == 1 else 77,'0'+str(i)+'    /    '+section,9,BOLD,RUST)
         label(L,113,title,23,TITLE)
         rule(L,792,R,792)
         label(L,811,'NumPy · 1024 ↗',8.7,BOLD,MINT,url=numpy_url)

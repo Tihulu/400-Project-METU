@@ -1,5 +1,8 @@
 # Why did the energy rise below r = 1?
 
+**Çağıl Benibol** · Physics student, [University of Cologne](https://physik.uni-koeln.de/en/)  
+This work builds on the PHYS 400 project I completed when I graduated from METU’s Department of Physics in 2022.
+
 [Türkçe](README.tr.md) · [Project](../README.md) · [Worked notebook](../notebooks/radius-study.ipynb) · [My sources and slide corrections](sources.md)
 
 **[New study at stellar masses](stellar.md)** · [Notebook](../notebooks/stellar.ipynb) · [Interactive experiment](https://tihulu.github.io/400-Project-METU/lab/#observations). I compare the scale of the shell measurement with uncertainty in an observed mass, test the orbit of Gaia BH3, and measure a separate thermal mode in [96 VQE fits and 96 controls](peak_vqe.csv).

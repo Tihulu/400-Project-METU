@@ -1,6 +1,8 @@
 # Variational Quantum Estimation of the Ground-State Energy of a Test Particle in a Schwarzschild-Inspired Geometry
 
-**METU Physics Graduate Project** · Interactive guide
+**Çağıl Benibol** · Physics student, [University of Cologne](https://physik.uni-koeln.de/en/)
+
+I graduated from METU in 2022 with this PHYS 400 project. The interactive guide follows that work from my original poster to the experiments I’ve added since.
 
 **[From the shell to observations](https://tihulu.github.io/400-Project-METU/lab/#observations) · [Kabuktan gözlemlere](https://tihulu.github.io/400-Project-METU/lab/tr.html#observations)**
 

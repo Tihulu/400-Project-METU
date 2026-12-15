@@ -1,14 +1,14 @@
 <!doctype html>
 <html lang="LANG"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VQE Lab · «A quantum particle outside a black hole|Kara deliğin dışında bir kuantum parçacığı» · METU PHYS 400</title>
+<title>VQE Lab · «A quantum particle outside a black hole|Kara deliğin dışında bir kuantum parçacığı» · Çağıl Benibol</title>
 <meta name="description" content="«Measure the ground energy in a Schwarzschild shell with four qubits. Explore 3,840 Qiskit Aer fits alongside exact diagonalization.|Schwarzschild geometrisinde bir parçacığın temel durum enerjisini dört kübitle hesapla. 3.840 Qiskit Aer denemesini doğrudan matris çözümüyle karşılaştır.»">
 <link rel="icon" href="../orbit.svg"><link rel="stylesheet" href="../type.css"><link rel="stylesheet" href="../math.css">
 <link rel="stylesheet" href="study.css"><link rel="stylesheet" href="extended.css"><link rel="stylesheet" href="course.css"><link rel="stylesheet" href="../stellar.css"><script defer src="../stellar.js"></script><script defer src="tables.js"></script><script defer src="aer.js"></script><script defer src="physics.js"></script><script defer src="charts.js"></script><script defer src="study.js"></script>
 <script defer src="extension.js"></script><script defer src="extended.js"></script><script defer src="course.js"></script>
 </head><body>
 <header><div class="wrap bar">
-<a class="brand" href="#top"><img src="../orbit.svg" width="36" height="36" alt=""> <b>METU</b> <span>VQE Lab</span></a>
+<a class="brand" href="#top"><img src="../orbit.svg" width="36" height="36" alt=""> <b>VQE</b> <span>Lab</span></a>
 <nav id="course-nav" aria-label="«Lab steps|Deney adımları»">
 <a id="prevStep" href="#top" aria-label="«Previous step|Önceki adım»">←</a>
 <select id="courseSteps" aria-label="«Go to a step|Bir adıma git»">STEP_OPTIONS</select>
@@ -18,11 +18,11 @@
 <main id="top">
 <div class="mast"><div class="wrap hero">
 <div class="lead">
-<div class="over">PHYS 400 &nbsp; / &nbsp; «VQE Lab · 19 steps|VQE Lab · 19 adım»</div>
+<div class="over">«From my 2022 METU project to the VQE lab · 19 steps|2022 ODTÜ projemden VQE laboratuvarına · 19 adım»</div>
 <h1>«A quantum particle <em>outside a black hole</em>|Kara deliğin dışında <em>bir kuantum parçacığı</em>»</h1>
 <p>«How much energy does an electron have near a black hole? First we have to say who measures it. I start with my poster, put a particle at a radius you choose, and compare the energy of a confined state with VQE. Then I follow Hawking photons to the sky measured by EGRET.|Kara deliğin yakınındaki bir elektronun enerjisi ne kadar? Önce kimin ölçtüğünü söylemek gerekiyor. Posterimden yola çıkıp seçtiğin uzaklığa bir parçacık yerleştiriyorum. Ardından bir kabuğa hapsettiğim parçacığın enerjisini VQE ile hesaplıyor, son bölümde Hawking fotonlarını EGRET verileriyle karşılaştırıyorum.»</p>
 <div class="actions"><a class="primary" href="#control">«Start with the poster|Posterle başla» ↓</a><a href="#particle-lab">«Try an electron or proton|Elektron veya proton seç» →</a><a href="#observations">«Set a measured mass|Gözlenen bir kütleyi seç» ↓</a></div>
-<small>Çağıl Benibol &nbsp; / &nbsp; «Middle East Technical University|Orta Doğu Teknik Üniversitesi»</small>
+<small><strong>Çağıl Benibol</strong> · «Physics student at the University of Cologne|Köln Üniversitesi Fizik Bölümü öğrencisi»<br>«METU · PHYS 400 graduation project · 2022|ODTÜ · PHYS 400 bitirme projesi · 2022»</small>
 </div>
 <figure class="annulus">
 <svg id="shell" viewBox="0 0 510 324" role="img" aria-label="«Cross section of the shell with two walls and the event horizon.|Kabuğun kesiti, iki duvar ve kara deliğin ufku.»"></svg>
@@ -368,5 +368,5 @@ python -m jupyter lab lab/walkthrough.SUFFIXipynb</pre></div>
 <li><a href="https://arxiv.org/abs/2112.15508">Dhaulakhandi &amp; Behera</a> — «Origin of the scale used only in the control.|Yalnızca kontrol deneyinde kullanılan ölçeğin kaynağı.»</li>
 </ul></details></section>
 </main>
-<footer><div class="wrap row"><span>Çağıl Benibol · METU PHYS 400</span><a href="../«index.html|tr.html»">«All project materials|Tüm proje belgeleri» ↗</a><a href="#top">«Back to top|Başa dön» ↑</a></div></footer>
+<footer><div class="wrap row"><span>Çağıl Benibol · <a href="https://physik.uni-koeln.de/en/">«University of Cologne · Department of Physics|Köln Üniversitesi · Fizik Bölümü»</a></span><a href="../«index.html|tr.html»">«All project materials|Tüm proje belgeleri» ↗</a><a href="#top">«Back to top|Başa dön» ↑</a></div></footer>
 </body></html>
