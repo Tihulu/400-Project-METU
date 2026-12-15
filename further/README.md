@@ -1,6 +1,6 @@
 # Why did the energy rise below r = 1?
 
-**Çağıl Benibol** · Physics student, [University of Cologne](https://physik.uni-koeln.de/en/)  
+**Çağıl Benibol** · MSc student in Physics, [University of Cologne](https://physik.uni-koeln.de/en/)  
 This work builds on the PHYS 400 project I completed when I graduated from METU’s Department of Physics in 2022.
 
 [Türkçe](README.tr.md) · [Project](../README.md) · [Worked notebook](../notebooks/radius-study.ipynb) · [My sources and slide corrections](sources.md)

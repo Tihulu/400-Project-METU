@@ -2,7 +2,7 @@
 
 **Çağıl Benibol**
 
-I graduated from Middle East Technical University (METU) in 2022 with this PHYS 400 project. I now study [physics at the University of Cologne](https://physik.uni-koeln.de/en/). My original question was about the energy of a test particle. I’ve since added the spherical shell model, Hawking radiation experiments and comparisons with astronomical observations.
+I graduated from Middle East Technical University (METU) in 2022 with this PHYS 400 project. I’m now pursuing an [MSc in Physics at the University of Cologne](https://physik.uni-koeln.de/en/). My original question was about the energy of a test particle. I’ve since added the spherical shell model, Hawking radiation experiments and comparisons with astronomical observations.
 
 [Türkçe](README.tr.md) · **[Open the VQE lab](https://tihulu.github.io/400-Project-METU/lab/)** · [Seven-page report](lab/report.pdf) · [Executed notebook](lab/walkthrough.ipynb) · [Code and data](lab/README.md) · **[Hawking Observatory](https://tihulu.github.io/400-Project-METU/observatory/)**
 

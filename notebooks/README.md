@@ -1,6 +1,6 @@
 # Variational Quantum Estimation of the Ground-State Energy of a Test Particle in a Schwarzschild-Inspired Geometry
 
-**Çağıl Benibol** · Physics student, [University of Cologne](https://physik.uni-koeln.de/en/)  
+**Çağıl Benibol** · MSc student in Physics, [University of Cologne](https://physik.uni-koeln.de/en/)  
 This work builds on the PHYS 400 project I completed when I graduated from METU’s Department of Physics in 2022.
 
 ## Experiments with saved results

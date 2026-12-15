@@ -1,6 +1,6 @@
 # Kara deliğin dışında bir kuantum parçacığı
 
-**Çağıl Benibol** · [Köln Üniversitesi Fizik Bölümü](https://physik.uni-koeln.de/en/) öğrencisi · [English](README.md)
+**Çağıl Benibol** · [Köln Üniversitesi](https://physik.uni-koeln.de/en/) · Fizik yüksek lisans öğrencisi · [English](README.md)
 
 Bu çalışma 2022’de ODTÜ Fizik Bölümünden mezun olurken hazırladığım PHYS 400 bitirme projesinin devamı.
 

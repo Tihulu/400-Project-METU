@@ -179,8 +179,8 @@ def report(tr):
             label(L,42,t('I graduated from Middle East Technical University (METU) in 2022 with this PHYS 400 project.',
                          '2022’de bu PHYS 400 projesiyle Orta Doğu Teknik Üniversitesi (ODTÜ) Fizik Bölümünden mezun oldum.'),
                   9,TEXT,GRAY)
-            label(L,55,t('I continue the project while studying in the Department of Physics at the University of Cologne.',
-                         'Şimdi Köln Üniversitesi Fizik Bölümünde okuyorum ve projeyi geliştirmeye devam ediyorum.'),
+            label(L,55,t('I’m now pursuing an MSc in Physics at the University of Cologne and continuing this work.',
+                         'Şimdi Köln Üniversitesi Fizik Bölümünde yüksek lisans yapıyorum. Projeyi geliştirmeyi sürdürüyorum.'),
                   9,TEXT,GRAY)
         rule(L,64 if i == 1 else 47,R,64 if i == 1 else 47)
         label(L,81 if i == 1 else 77,'0'+str(i)+'    /    '+section,9,BOLD,RUST)

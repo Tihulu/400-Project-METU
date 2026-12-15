@@ -2,7 +2,7 @@
 
 **Çağıl Benibol**
 
-2022’de bu PHYS 400 bitirme projesiyle Orta Doğu Teknik Üniversitesi Fizik Bölümünden mezun oldum. Şimdi [Köln Üniversitesi Fizik Bölümünde](https://physik.uni-koeln.de/en/) okuyorum. İlk çalışmada bir deneme parçacığının enerjisini hesaplamıştım. O zamandan beri projeye küresel kabuk modelini, Hawking ışıması deneylerini ve gözlemsel karşılaştırmaları ekledim.
+2022’de bu PHYS 400 bitirme projesiyle Orta Doğu Teknik Üniversitesi Fizik Bölümünden mezun oldum. Şimdi [Köln Üniversitesi Fizik Bölümünde](https://physik.uni-koeln.de/en/) yüksek lisans yapıyorum. İlk çalışmada bir deneme parçacığının enerjisini hesaplamıştım. O zamandan beri projeye küresel kabuk modelini, Hawking ışıması deneylerini ve gözlemsel karşılaştırmaları ekledim.
 
 *Schwarzschild geometrisinden esinlenen bir modelde deneme parçacığının temel durum enerjisinin varyasyonel kuantum yöntemiyle kestirimi*
 

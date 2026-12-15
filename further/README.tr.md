@@ -1,6 +1,6 @@
 # Yarıçap 1’in altına inince enerji neden yükseldi?
 
-**Çağıl Benibol** · [Köln Üniversitesi Fizik Bölümü](https://physik.uni-koeln.de/en/) öğrencisi  
+**Çağıl Benibol** · [Köln Üniversitesi](https://physik.uni-koeln.de/en/) · Fizik yüksek lisans öğrencisi  
 Bu çalışma 2022’de ODTÜ Fizik Bölümünden mezun olurken hazırladığım PHYS 400 bitirme projesinin devamı.
 
 [English](README.md) · [Proje](../README.tr.md) · [Adım adım Jupyter defteri](../notebooks/radius-study.tr.ipynb) · [Kaynaklarım ve slaytlara ilişkin düzeltmelerim](sources.tr.md)
