@@ -82,13 +82,14 @@
       return {counts, energy: T + dot(counts, V) / shots};
     }
     // Fit C + A cos(theta) + B sin(theta) using three noisy training energies.
-    const probes = [0, pi / 2, -pi / 2].map((t, i) => sample(t, i).energy);
+    const batches = [0, pi / 2, -pi / 2].map((t, i) => sample(t, i));
+    const probes = batches.map(b => b.energy), training = batches.map(b => b.counts);
     const A = probes[0] - (probes[1] + probes[2]) / 2;
     const B = (probes[1] - probes[2]) / 2;
     const theta = A || B ? Math.atan2(-B, -A) : 0;
     // The fourth batch is independent of the training samples.
     const {energy, counts} = sample(theta, 3);
-    return {theta, energy, counts, probes};
+    return {theta, energy, counts, probes, training};
   }
   window.ShellLab = Object.freeze({geometry, simulate, inspect});
 })();
