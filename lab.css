@@ -973,6 +973,11 @@ header nav{gap:clamp(14px,1.75vw,30px)}
 #sk-chart text{font:12px var(--sans);fill:#acbaca}
 #sk-chart g:hover rect{fill:#fff1}
 .sk-unit,.sk-axis,#sk-descr{font-size:13px}
+#sk-meaning{margin:0 0 15px;font-size:14px;color:#c5d3df;line-height:1.55}
+#sk-fit-note{margin-top:8px;font-size:14px}
+#sk-fit-note summary{color:#7bdbeb;padding:6px 0}
+#sk-fit-note p{font-size:14px;margin:6px 0 12px}
+#sk-fit-note .eq{overflow:auto}
 .sk-axis{text-align:center}
 .sk-box p{font-size:15px;margin:12px 0 0;max-width:940px}
 .sk-question{grid-template-columns:minmax(0,1.6fr) minmax(180px,1fr);margin:24px 0 0;padding:24px 0;border-top:1px solid #2c3948}
