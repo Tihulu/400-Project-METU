@@ -397,3 +397,23 @@
 #band-values>div{flex-wrap:wrap;gap:6px 15px}
 #bands .handoff{gap:9px}
 #bands select{margin:auto}
+
+/* SPDX-License-Identifier: AGPL-3.0-only */
+#diagnostics .handoff{gap:10px 14px}
+#diagnostics .handoff label{display:flex;flex-direction:column;gap:6px;max-width:100%;font-size:14px;color:var(--muted)}
+#diagnostics .handoff input,#diagnostics .handoff select{width:100%;max-width:100%;margin:0;padding:10px 12px;color:var(--ink);font:inherit;background:#0a1722;border-radius:8px;border:1px solid #456076;min-height:44px}
+#diagnostics .mo-inputs label{flex:1 1 190px}
+#diagnostics [aria-pressed=true]{border-color:#ffc283;color:#08121b;background:#ffc283}
+#diagnostics svg{display:block;width:100%;height:auto;margin:18px auto 0;background:#091621;border:1px solid var(--line);border-radius:8px;font:12px var(--sans);overflow:visible}
+#diagnostics p{overflow-wrap:anywhere}
+#diagnostics .mo-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:20px 0}
+#diagnostics .mo-metrics div{color:var(--muted);font-size:14px;border-top:1px solid #496375;padding-top:12px}
+#diagnostics .mo-metrics strong{color:var(--gold);display:block;font-size:clamp(16px,1.56vw,21px);line-height:1.55;margin-top:8px;overflow-wrap:anywhere}
+#diagnostics h3:not(:firmo-child){margin-block:28px 14px}
+#diagnostics .minor{margin-top:8px}
+#diagnostics li{overflow-wrap:anywhere}
+@media(max-width:750px){
+ #diagnostics .mo-metrics{grid-template-columns:1fr;gap:6px}
+ #diagnostics .mo-metrics strong{margin-top:0}
+ #diagnostics .handoff button{flex-grow:1}
+}

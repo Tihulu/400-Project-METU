@@ -49,6 +49,7 @@
       $('st-max').textContent=+$('st-sweep').max===10?'10¹⁰ M☉':'1e'+$('st-sweep').max+' M☉';
     }
     Stellar.draw($('st-invalid').hidden?m*Stellar.solar:0,current,sourceName());
+    window.dispatchEvent(new Event("labmass"));
   }
   for(const b of document.querySelectorAll('#observations [data-star]'))b.onclick=()=>{
     $('st-suns').value=b.dataset.star;showStars();updateLink();
