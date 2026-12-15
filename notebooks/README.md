@@ -1,6 +1,6 @@
 # Variational Quantum Estimation of the Ground-State Energy of a Test Particle in a Schwarzschild-Inspired Geometry
 
-## Eight experiments with saved results
+## Nine experiments with saved results
 
 **[Türkçe](README.tr.md)** · [2022 poster](../Project%20poster%20400.pdf) · [Slides](../Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf) · [Theory](../docs/model.md)
 
@@ -14,6 +14,7 @@ If the spike in my 2022 plot brought you here, start with the first notebook. To
 | [The poster example](VQE.ipynb) | Work through the four-qubit derivation, SLSQP and SPSA, 39 radii and the crossing in the archived plots. |
 | **[From the action to the Hamiltonian](hamiltonian.ipynb)** | Compare Eqs. 5 and 12 with the inverse metric. Try a four-qubit radial VQE. Keep the full checkout to read the original coefficients. |
 | **[Which Hamiltonian?](hamiltonian-check.ipynb)** | Compare Eqs. (5), (11) and (12), turn off the source mass and test the old loop. Start from the particle action and solve a separate eigenvalue problem in a spherical shell. |
+| **[Is dividing by two enough?](normalization.ipynb)** | Change the coefficients and the loop separately. Compare the four minima and run 39 independent VQE optimizations on the corrected Hamiltonian. |
 | **[Thermal occupation with VQE](hawking-vqe.ipynb)** | Prepare one scalar mode, sample its occupation and fold it with a transmission probability. See what changes when the register holds only eight levels. |
 | **[Four modes or sixteen positions?](modes.ipynb)** | Reconstruct the four-mode matrix on a simulator, then check how a missed site affects the energy in sample-based quantum diagonalization. |
 
@@ -35,7 +36,7 @@ $$
 
 [Interactive guide](https://tihulu.github.io/400-Project-METU/#guide) · [Short Python example](../web/vqe_example.py) · [Compare the saved scans](https://tihulu.github.io/400-Project-METU/#runs)
 
-I saved the figures and outputs in all eight notebooks. **Keep the full checkout, including the files in `further/`, for these experiments.** The radius study reads the original radial notebook and imports the [five analysis scripts](../further/README.md). I rerun selected cases inside Jupyter and load the complete tables from CSV. To repeat all 120 optimizations, 13 widths and 90 scattering calculations followed by a 30-point spectrum use the commands in that directory.
+I saved the figures and outputs in all nine notebooks. **Keep the full checkout, including the files in `further/`, for these experiments.** The radius study reads the original radial notebook and imports the [five analysis scripts](../further/README.md). I rerun selected cases inside Jupyter and load the complete tables from CSV. To repeat all 120 optimizations, 13 widths and 90 scattering calculations followed by a 30-point spectrum use the commands in that directory.
 
  In **[From bases to a device](bases-to-device.ipynb)**, each code cell follows the equation it implements. Sections 1–3 compare the oscillator with the discrete Fourier grid, 4–6 build and solve the Pauli operator, 7–9 train and measure the circuit, and 10 tests the radius sweep. Try changing the relative phase [in your browser](https://tihulu.github.io/400-Project-METU/#step-2) before opening section 3.
 

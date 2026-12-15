@@ -37,6 +37,7 @@ for i,(file,title,description) in enumerate([
 ('hawking-vqe','«Thermal occupation with VQE|VQE ile ısıl doluluk»','«Prepare one field mode on six qubits, count quanta and compare the emitted flux with the semiclassical spectrum.|Altı kübitte tek bir alan modu hazırla. Kuantaları sayıp akıyı yarı klasik spektrumla karşılaştır.»'),
 ('modes','«Four modes or sixteen positions?|Dört mod mu, on altı konum mu?»','«Use ten energy expectations to solve a shell problem. See why missing a single site matters in a sample.|On enerji beklenti değeriyle kabuk problemini çöz. Ölçümde tek bir konumu kaçırmanın etkisini incele.»'),
 ('hamiltonian','«Deriving the Hamiltonian|Hamiltonyeni türetmek»','«Start with the action, test the printed equations and solve a radial problem using two grids and a four-qubit circuit.|Eylemden başla, makaledeki denklemleri sına ve radyal problemi iki ızgara ve dört kübitli bir devreyle çöz.»'),
+('normalization','«Is dividing by two enough?|İkiye bölmek yeterli mi?»','«Change the coefficients and the loop separately, then run VQE at 39 radii.|Katsayıları ve döngüyü ayrı ayrı değiştir. Ardından 39 yarıçapta VQE çalıştır.»'),
 ('hamiltonian-check','«Which Hamiltonian?|Hangi Hamiltonyen?»','«Compare sK with 2sK, remove the source mass and derive a particle Hamiltonian from the action. Try a radial wavefunction in a shell.|sK ile 2sK’yi karşılaştır. Kütleyi sıfırlayıp eski döngüyü sına. Parçacık eyleminden Hamiltonyeni türet ve küresel kabukta bir dalga fonksiyonu dene.»'),
 ('radius-study','«Why the curve rises|Eğri neden yükseliyor?»','«I revisit the peak on slide 14 of my 2022 talk, compare six optimization methods and calculate the outgoing spectrum of a scalar field.|2022 sunumunun 14. slaytındaki tepeyi yeniden inceliyorum. Altı optimizasyon yöntemini karşılaştırıp skaler alanın ışıma spektrumunu hesaplıyorum.»'),
 ('bases-to-device','«From bases to a device|Bazlardan kuantum işlemcisine»','«Position and momentum, Pauli traces, VQE and a measured circuit. Includes an optional IBM experiment.|Konum ve momentum, Pauli izleri, VQE ve ölçüm devresi. İsteğe bağlı bir IBM deneyi içerir.»'),
@@ -168,9 +169,19 @@ r'[[tex:q=e^{-8\pi M\omega},\quad t_j=q^{2^j/2}]][[tex:|\phi_j\rangle=\frac{|00\
 r'[[tex:q=e^{-8\pi M\omega},\quad N_A=\sum_{j=0}^2 2^j\frac{I-Z_j}{2}]][[tex:\langle N_A\rangle=\frac{q}{1-q}-\frac{8q^8}{1-q^8}]][[tex:F_N^{(8)}=\frac{\langle N_A\rangle}{2\pi}\sum_{\ell=0}^2(2\ell+1)\Gamma_\ell]]')
 ])
 
+# The two new slides follow the zero-mass control.
+deck[18:18]=[
+('«Which half was missing?|Hangi ½ eksikti?»',
+'«I squared the momentum to get B. My matrix already divided the sum of three blocks by two. The eight Pauli coefficients in the circuit represented that full sum. I halved them once and kept the outer scale.|Momentumun karesini alıp B’yi buldum. Matriste üç bloğun toplamını zaten ikiye bölmüştüm. Devredeki sekiz Pauli katsayısı toplamın tamamını veriyordu. Katsayıları bir kez yarıya indirdim, dış çarpanı korudum.»',
+r'[[tex:B=P^2,\quad K=\frac{B_x+B_y+B_z}{2}]][[tex:H_p^{\rm old}=2K,\quad H_p^{\rm fixed}=\frac{H_p^{\rm old}}{2}=K]][[tex:H_i=s_i K,\quad s_i=\frac12\left(1+\frac{5}{2r_i}\right)^{1/4}]]',
+'presentation-normalization'),
+('«One radius, four answers|Bir yarıçap, dört sonuç»',
+'«I started at 0.1 and reached r = 1 in ten steps. Halving the coefficients fixed the first point. At later steps I also had to rebuild the operator or the earlier factors stayed in the product.|0,1’den başlayıp onuncu adımda r = 1’e geldim. Katsayıları yarıya indirmek ilk noktayı düzeltti. Sonraki adımlarda önceki çarpanları taşımamak için operatörü her seferinde baştan kurmam gerekti.»',
+r'<table class="norm-grid"><caption>«Exact minima at r = 1 · M = 5|r = 1 için kesin minimumlar · M = 5»</caption><thead><tr><th scope="col">«Pauli sum|Pauli toplamı»</th><th scope="col">«Carry over|Biriktir»</th><th scope="col">«Start fresh|Baştan kur»</th></tr></thead><tbody><tr><th scope="row">«Original|Eski» · 2K</th><td>«0.04463915|0,04463915»</td><td>«0.26856345|0,26856345»</td></tr><tr><th scope="row">«Halved|Yarısı» · K</th><td>«0.02231957|0,02231957»</td><td class="norm-answer">«0.13428172|0,13428172»</td></tr></tbody></table>[[tex:E_{\rm VQE}\simeq E_0=s_{10}\frac{\pi}{16}\simeq 0.13428172]]<p class="cite">«39 independent statevector runs · SLSQP · Maximum absolute error 4.59 × 10⁻¹³|39 bağımsız durum vektörü hesabı · SLSQP · En büyük mutlak hata 4,59 × 10⁻¹³»</p>')]
 slides=''
-for i,(title,story,formula) in enumerate(deck):
- slides+='<article'+(' hidden' if i else ' class="first"')+'><h2>'+title+'</h2><p>'+story+'</p><div class="slideformula">'+formula+'</div></article>'
+for i,(title,story,formula,*anchor) in enumerate(deck):
+ slide_id=f' id="{anchor[0]}"' if anchor else ''
+ slides+='<article'+slide_id+(' hidden' if i else ' class="first"')+'><h2>'+title+'</h2><p>'+story+'</p><div class="slideformula">'+formula+'</div></article>'
 s=src.joinpath('page.template').read_text()
 for key,value in dict(PAPER_SECTION=src.joinpath('paper.in').read_text(),EQUATION_WALK=src.joinpath('equations.in').read_text(),SLIDECOUNT=str(len(deck)),EXPERIMENTS=src.joinpath('experiments.in').read_text(),ARCHIVE=src.joinpath('archive.in').read_text(),WIDTHS=widths,TOPICS=topics,LESSONS=lessons,RESOURCES=resources,SETUP=setup(False),IBMSET=setup(True),SLIDES=slides,ROOT_URL=repo+'/blob/main/',REPO_URL=repo).items():s=s.replace(key,value)
 s=re.sub(r'ICON\((\w+)\)',icon,s)
@@ -187,6 +198,7 @@ def numeric_rows(name):
     return [{k: float(v) for k, v in row.items()} for row in rows(name)]
 
 data = {
+    'normalization': numeric_rows('PHYS400-39-radius.csv'),
     'pairs': numeric_rows('pair_vqe.csv'),
     'sampling': numeric_rows('modern.csv'),
     'hamiltonian': [[float(d[k]) if d[k] else None for k in ('rho','R','E5','E12','T_slice','E_inf')]

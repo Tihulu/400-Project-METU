@@ -513,3 +513,37 @@ header nav{gap:clamp(14px,1.75vw,30px)}
   .sky:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,transparent 28%,#070a1066 48%,#070a1078 53%,transparent 63%)}
   #top h1 em{text-shadow:0 2px 6px #070a10}
 }
+
+/* The four operator minima and the separate statevector estimate. */
+#checkvals div:nth-child(3) dt{color:#d8b2ff}
+#checkvals div:nth-child(3) dt:before{border-top-style:dotted}
+#normalization code{overflow-wrap:anywhere;font-size:.88em}
+#normalization .more{margin-top:22px;gap:10px 24px}
+#normalization .flex{flex-wrap:wrap}
+#normalization .bench .flex:first-child{margin-bottom:14px}
+#norm-r{width:100%;margin:12px 0}
+#normalization .jumps button{padding:7px 12px}
+#normalization .jumps button[aria-pressed=true]{color:#102123;background:#9bebd9;border-color:#9bebd9}
+.norm-grid{border-collapse:collapse;width:100%;font-size:16px;font-variant-numeric:tabular-nums;color:#f5f3ee}
+.norm-grid caption{color:#a9b5c5;text-align:left;font-size:.9em;padding:18px 0 5px}
+.norm-grid td,.norm-grid th{padding:10px 5px;text-align:right;border-bottom:1px solid #334051}
+.norm-grid th{color:#c3ceda;font-weight:500;font-size:.92em}
+.norm-grid th:first-child{text-align:left;padding-left:0}
+#norm-fixed{background:#123833;color:#9bebd9;font-weight:700}
+#norm-old{color:var(--gold)}
+#normalization .caption{line-height:1.55}
+#normalization .caption:last-child{margin-bottom:0}
+#norm-vqe dd{white-space:nowrap}
+#normalization .eq{font-size:clamp(14px,3.8vw,18px)}
+@media(max-width:600px){
+ .norm-grid{font-size:clamp(12px,3.55vw,16px)}
+ .norm-grid th,.norm-grid td{padding-inline:3px}
+ #normalization .jumps{gap:6px}
+ #normalization .jumps button{padding:8px 9px}
+ #norm-vqe dt,#norm-vqe dd{font-size:14px}
+}
+
+#slides .norm-grid{font-size:clamp(16px,1.58vw,25px);max-width:37em}
+#slides .norm-answer{color:#9bebd9;font-weight:700;background:#123833}
+#slides .norm-grid caption{padding-top:0}
+@media(max-width:600px){#slides .norm-grid{font-size:clamp(12px,3.55vw,16px)}}

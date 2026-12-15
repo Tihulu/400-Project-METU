@@ -3,7 +3,7 @@
 *Schwarzschild geometrisinden esinlenen bir modelde deneme parçacığının temel durum enerjisinin varyasyonel kuantum yöntemiyle kestirimi*
 
 **Proje sitesi · [https://tihulu.github.io/400-Project-METU/tr.html](https://tihulu.github.io/400-Project-METU/tr.html)**  
-[English](README.md) · [30 slaytlık sunum](https://tihulu.github.io/400-Project-METU/tr.html#presentation) · [Denklemler](https://tihulu.github.io/400-Project-METU/tr.html#equations) · [2022 sonuçları](https://tihulu.github.io/400-Project-METU/tr.html#runs) · [Hawking deneyi](https://tihulu.github.io/400-Project-METU/tr.html#thermal-vqe) · [Kurulum](#sonuçları-yeniden-üret) · [Arşiv](#2022-arşivi)
+[English](README.md) · [32 slaytlık sunum](https://tihulu.github.io/400-Project-METU/tr.html#presentation) · [Denklemler](https://tihulu.github.io/400-Project-METU/tr.html#equations) · [39 yarıçapta düzeltme](https://tihulu.github.io/400-Project-METU/tr.html#normalization) · [2022 sonuçları](https://tihulu.github.io/400-Project-METU/tr.html#runs) · [Hawking deneyi](https://tihulu.github.io/400-Project-METU/tr.html#thermal-vqe) · [Kurulum](#sonuçları-yeniden-üret) · [Arşiv](#2022-arşivi)
 
 **Çağıl Benibol** · Orta Doğu Teknik Üniversitesi, Fizik Bölümü · PHYS 400 · 2022  
 Proje danışmanı · Dr. Osman Barış Malcıoğlu
@@ -73,6 +73,36 @@ $M=5$, $r=1$ örneğinde $K$’nin minimumu $\pi/16$. Bunu $s$ ile çarpınca $H
 - **Fiziksel yorum.** $\gamma_{ij}=\psi^4\delta_{ij}$ ise tersinde $\psi^{-4}$ var. Yalnızca tersini alarak (5)’teki $\psi^{1/4}$ çarpanına ulaşamıyorum. Parçacık yorumu kinetik terimleri anlamlandırıyor. Dinamiği türetmek için hangi zamanı ve hangi eylemi kullandığımı da belirtmem gerekiyor.
 
 [Denklemleri sına ve küresel kabuk deneyini çalıştır](notebooks/hamiltonian-check.tr.ipynb) · [Parçacık eyleminden Hamiltonyene](docs/model.tr.md#particle-action) · [Makaleyi kodumla karşılaştır](further/sources.tr.md#normalization)
+
+### Pauli katsayılarını ikiye bölmek yeterli mi?
+
+$M=5$ ve dört kübitle taramaya $r=0{,}1$ noktasından başladım. Sekiz katsayıyı yarıya indirince ilk noktada doğru enerjiyi buldum. İkinci noktada eğriler yeniden ayrıldı. Nedenini görmek için katsayıları ve döngüyü ayrı ayrı değiştirdim.
+
+[Özgün kodda](hawkingrad.py#L59-L89) `Ppos2 = np.matmul(Ppos,Ppos)`, yani $B=P^2$. `HmtrxP` zaten $K=(B_x+B_y+B_z)/2$ değerini taşıyor. Bu yüzden yalnızca $2K$ veren etkin Pauli toplamını bir kez ikiye böldüm. $s_i$ içindeki dış çarpanı korudum. [Dosyanın sonunda](hawkingrad.py#L175-L184) katsayıların yarıya indirilmiş hâli de var. Bu satırlar üç tırnak arasında kaldığı için `Hp`’ye atanmıyordu.
+
+$$
+H_i=s_i\frac{H_p^{\rm eski}}{2}=s_iK,\qquad
+s_i=\frac12\left(1+\frac{5}{2r_i}\right)^{1/4}.
+$$
+
+| Operatörün kesin minimumu | $r=0{,}1$ | $r=0{,}2$ | $r=1$ |
+|---|---:|---:|---:|
+| Eski döngü | 0,44337707 | 0,42493908 | 0,04463915 |
+| Yalnızca katsayıları ikiye bölünce | 0,22168853 | 0,21246954 | 0,02231957 |
+| Yalnızca her adımda baştan kurunca | 0,44337707 | 0,37636856 | 0,26856345 |
+| **İki düzeltme birlikte** | **0,22168853** | **0,18818428** | **0,13428172** |
+
+Tablodaki değerleri dört operatörü köşegenleştirerek buldum. [2022’deki çalıştırmalar](https://tihulu.github.io/400-Project-METU/tr.html#runs) arşivde duruyor. Eski döngüde $s_i$ yerine $\prod_{j=1}^i s_j$ kalıyor. Katsayıları ikiye bölmek eğriyi her noktada yarıya indiriyor. Önceki yarıçapların etkisini kaldırmak için de her adımda sabit operatörden başlıyorum.
+
+```python
+Hp_fixed = 0.5 * Hp_old
+for r in RADII:
+    H_r = float(scale(r)) * Hp_fixed
+```
+
+Son satırdaki Hamiltonyenle **39 bağımsız VQE hesabı** yaptım. Her seferinde SLSQP’yi aynı açılardan başlattım. Gürültüsüz Qiskit durum vektörüyle toplam 25.761 enerji değerlendirmesinde, 39 sonucun doğrudan matris çözümünden en büyük mutlak sapması $4{,}59\times10^{-13}$ oldu.
+
+[39 yarıçapı karşılaştır](https://tihulu.github.io/400-Project-METU/tr.html#normalization) · [Sunumda 19 ve 20. slaytlar](https://tihulu.github.io/400-Project-METU/tr.html#presentation-normalization) · [Çalıştırılmış defter](notebooks/normalization.tr.ipynb) · [Python](further/hawkingrad_fixed.py) · [CSV](further/PHYS400-39-radius.csv) · [Tek dosyalık rapor](https://tihulu.github.io/400-Project-METU/PHYS400-Rapor.html)
 
 ## Yarıçap 1’in altına inince eğriler neden ayrıldı?
 
@@ -224,6 +254,7 @@ PowerShell’de ortamı `py -3.12 -m venv .venv` ile oluşturup `.\.venv\Scripts
 
 ```bash
 python examples/phys400/hawkingrad.py --mass 5 --radii 1 0.1 1
+python further/hawkingrad_fixed.py --source hawkingrad.py --out results
 python -m unittest discover -s examples/phys400
 python -m unittest discover -s further
 python reproduction/test_model.py -v

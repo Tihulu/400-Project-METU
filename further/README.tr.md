@@ -6,6 +6,25 @@
 
 [2022’deki sunumumun](../Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf) 15. slaytında özellikle küçük yarıçaplardaki sapmalara dikkat çekmiştim. Grafiğe yeniden baktığımda üç ayrı etki görüyorum. **Mavi ve kırmızı eğriler için farklı operatörler kullanmışım. Kırmızı eğri tarama sırasına bağlı. Bazı deneme durumlarının enerjisi de kendi operatörlerinin alt sınırının epey üzerinde kalmış.** Posterdeki modelde $r=1$ noktasında bir eşik yok. $r$ değerini [izotropik koordinat](https://arxiv.org/pdf/gr-qc/9608050#page=4) olarak yorumlasam bile bu taramada boğaz $r=M/2=2{,}5$ noktasında.
 
+## İki düzeltmeyi nasıl ayırdım?
+
+[Özgün betikte](../hawkingrad.py#L59-L89) $B=P^2$ ve $K=(B_x+B_y+B_z)/2$. Dört kübit için $k_0=\lambda_{\min}(K)=\pi/16$. $s_i=\tfrac12(1+5/(2r_i))^{1/4}$ alıp $r=0{,}1$ noktasından başlıyorum. $r=1$ onuncu adım.
+
+| Değişiklik | Kesin minimum | $r=1$ |
+|---|---|---:|
+| Özgün döngü | $2k_0\prod_{j=1}^i s_j$ | 0,04463915 |
+| Yalnızca Pauli katsayılarını yarıya indir | $k_0\prod_{j=1}^i s_j$ | 0,02231957 |
+| Yalnızca operatörü baştan kur | $2s_i k_0$ | 0,26856345 |
+| İkisini birlikte uygula | $s_i k_0$ | 0,13428172 |
+
+[Betik](hawkingrad_fixed.py) özgün dosyayı çalıştırmadan sekiz katsayıyı denetliyor. Yalnızca son satır için SLSQP ile gürültüsüz durum vektörü hesabı yaptım. [39 sonuçta](PHYS400-39-radius.csv) en büyük mutlak VQE hatası $4{,}59\times10^{-13}$. Depo kökünden çalıştırmak için
+
+```bash
+python further/hawkingrad_fixed.py --source hawkingrad.py --out results
+```
+
+[Karşılaştırma](https://tihulu.github.io/400-Project-METU/tr.html#normalization) · [Çalıştırılmış defter](../notebooks/normalization.tr.ipynb) · [İki slayt](https://tihulu.github.io/400-Project-METU/tr.html#presentation-normalization)
+
 ## 2022’de atladığım adım
 
 Önce Fourier matrisini ve sekiz Pauli terimini basılı denklemlerle karşılaştırdım. İki kat fark 5. denklemden 11’e geçerken ortaya çıkıyor. Bir adım daha geriye gidince ters metrikten −4 üssü geliyor. Uzay kesitinin ve zaman evriminin Hamiltonyenlerini ayrı ayrı türetip özgün ızgarada karşılaştırdım. Sonra radyal sınır değer problemini iki bağımsız koordinatta çözdüm. [Dört kübitli yeni VQE denemesinde](../notebooks/hamiltonian.tr.ipynb) bu kez dalga fonksiyonunun radyal biçimini değiştiriyorum.

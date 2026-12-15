@@ -49,6 +49,34 @@ M=0:\ E_i^{\mathrm{loop}}&=2^{1-i}\tfrac{\pi}{16}
 <p class="caption" id="checkpath"></p>
 </div>
 </div>
+<div class="labpair" id="normalization">
+<div>
+<h3>«Is dividing by two enough?|İkiye bölmek yeterli mi?»</h3>
+<p>«At r = 0.1, halving all eight Pauli coefficients gives the right energy. At the very next point, r = 0.2, I get 0.212470 instead of 0.188184. The first point had no previous radius to inherit.|r = 0,1’de sekiz Pauli katsayısını yarıya indirince doğru enerjiyi buluyorum. Bir sonraki noktada, r = 0,2’de, 0,188184 beklerken 0,212470 çıkıyor. İlk adımda önceki bir yarıçaptan taşınacak çarpan yoktu.»</p>
+<p>«In <a href="ROOT_URLhawkingrad.py#L59-L89">my code</a> I used <code>Ppos2 = np.matmul(Ppos,Ppos)</code>. I divided each of the three blocks by two in <code>HmtrxP</code>. My active Pauli sum was twice that matrix.|<a href="ROOT_URLhawkingrad.py#L59-L89">Kodumda</a> <code>Ppos2 = np.matmul(Ppos,Ppos)</code> ile momentumun karesini aldım. <code>HmtrxP</code> içinde üç bloğun her birini ikiye böldüm. Devreye verdiğim Pauli toplamı bu matrisin iki katıydı.»</p>
+<div class="eq">[[tex:B=P^2,\qquad K=\frac{B_x+B_y+B_z}{2}]]
+[[tex:H_p^{\rm old}=2K,\quad H_i=s_i\frac{H_p^{\rm old}}{2}=s_iK]]
+[[tex:s_i=\frac12\left(1+\frac{5}{2r_i}\right)^{1/4}]]</div>
+<p>«I halve the Pauli coefficients once. Then I start from that same operator at every radius. I keep both K and the outer ½ in the scale as they were.|Pauli katsayılarını bir kez yarıya indiriyorum. Her yarıçapta bu sabit operatörden başlıyorum. K matrisini ve s içindeki dış ½ çarpanını olduğu gibi bırakıyorum.»</p>
+<div class="more"><a href="#presentation-normalization">«See the two slides|İki slaytı aç» →</a><a href="ROOT_URLnotebooks/normalization.SUFFIXipynb">«Run the notebook|Defteri çalıştır»</a><a href="ROOT_URLfurther/hawkingrad_fixed.py">Python</a><a href="ROOT_URLfurther/PHYS400-39-radius.csv">«39 radii · CSV|39 yarıçap · CSV»</a><a href="PHYS400-Rapor.html">«Offline report (TR)|Çevrimdışı rapor»</a></div>
+</div>
+<div class="bench">
+<div class="flex spread"><h4>«Four exact minima|Dört kesin minimum»</h4><span class="caption">M = 5 · «4 qubits|4 kübit»</span></div>
+<div class="flex spread"><label for="norm-r">«Radius|Yarıçap» · r</label><output id="norm-rv" for="norm-r"></output></div>
+<input type="range" min="1" max="39" step="1" value="10" id="norm-r">
+<div class="jumps"><button data-norm="1">«0.1|0,1»</button><button data-norm="2">«0.2|0,2»</button><button data-norm="10">1</button><button data-norm="20">2</button><button data-norm="39">«3.9|3,9»</button></div>
+<table class="norm-grid" aria-live="polite">
+<caption id="norm-step"></caption>
+<thead><tr><th scope="col">«Pauli sum|Pauli toplamı»</th><th scope="col">«Carry over|Biriktir»</th><th scope="col">«Start fresh|Baştan kur»</th></tr></thead>
+<tbody><tr><th scope="row">«Original|Eski» · 2K</th><td id="norm-old"></td><td id="norm-reset"></td></tr>
+<tr><th scope="row">«Halved|Yarısı» · K</th><td id="norm-half"></td><td id="norm-fixed"></td></tr></tbody>
+</table>
+<p class="caption">«The left column multiplies all scales from 0.1 through r. The right uses only s(r). I reconstructed these minima from the operators. <a href="#runs">The original measurements</a> are in the archive.|Sol sütunda 0,1’den r’ye kadar tüm çarpanlar, sağda yalnızca s(r) var. Bu minimumları operatörlerden yeniden hesapladım. <a href="#runs">Eski çalıştırmalar</a> arşivde.»</p>
+<h4>«Check the corrected energy|Düzeltilmiş enerjiyi kontrol et»</h4>
+<dl id="norm-vqe" aria-live="polite"></dl>
+<p class="caption">«I ran SLSQP independently at 39 radii with the same initial angles and a noiseless Qiskit statevector. Across 25,761 energy evaluations the largest final absolute error was <strong>4.59 × 10⁻¹³</strong>.|Aynı başlangıç açılarıyla 39 yarıçapta SLSQP’yi ayrı ayrı çalıştırdım. Gürültüsüz Qiskit durum vektörüyle toplam 25.761 enerji hesabı yaptım. 39 sonucun en büyük mutlak hatası <strong>4,59 × 10⁻¹³</strong> oldu.»</p>
+</div>
+</div>
 <div id="metriccheck">
 <h3>«Does the fourth root follow from the metric?|Dördüncü dereceden kök metrikten çıkıyor mu?»</h3>
 <p>«I kept the paper’s fourth root to reproduce the poster. Multiplying the spatial metric by its inverse should give the identity. With ψ = 1 + M/(2ρ), this fixes the inverse power at −4. The step from Eq. (4) to (5) needs another argument.|Posteri yeniden üretirken makaledeki dördüncü dereceden kökü korudum. Uzaysal metriği tersiyle çarptığımda birim matrisi elde etmeliyim. ψ = 1 + M/(2ρ) için bu koşul ters metrikteki kuvveti −4 olarak belirliyor. (4)’ten (5)’e geçiş için başka bir gerekçe gerekiyor.»</p>

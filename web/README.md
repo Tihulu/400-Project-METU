@@ -4,7 +4,7 @@
 
 [English](https://tihulu.github.io/400-Project-METU/) · [Türkçe](https://tihulu.github.io/400-Project-METU/tr.html) · [Presentation](https://tihulu.github.io/400-Project-METU/#presentation) · [Sunum](https://tihulu.github.io/400-Project-METU/tr.html#presentation) · [Executed notebooks](../notebooks/)
 
-I built this page around the two curves in my 2022 talk. The [30-slide presentation](https://tihulu.github.io/400-Project-METU/#presentation) supports arrow keys, swipes and Escape. The [original slides](../Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf) are still available.
+I built this page around the two curves in my 2022 talk. The [32-slide presentation](https://tihulu.github.io/400-Project-METU/#presentation) supports arrow keys, swipes and Escape. The [original slides](../Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf) are still available.
 
 | Panel | Where the values come from |
 | --- | --- |
@@ -13,6 +13,7 @@ I built this page around the two curves in my 2022 talk. The [30-slide presentat
 | [Model](https://tihulu.github.io/400-Project-METU/#model) | The browser multiplies the exact $K_q$ minima from the [width study](../notebooks/variable-width.ipynb) by the radial scale. The CSV spans 0.1 to 6.0 in steps of 0.05. |
 | [Paper and code](https://tihulu.github.io/400-Project-METU/#paper) | Use the four sign buttons to test which terms contribute to the energy. Compare two masses at a fixed radius or fixed radius-to-mass ratio. |
 | [Which Hamiltonian?](https://tihulu.github.io/400-Project-METU/#check) | Compare the independent reference, the Pauli sum applied once and the accumulated minimum. Start at either end of 39 radii or remove the source mass. The [worked notebook](../notebooks/hamiltonian-check.ipynb) checks the same three curves. |
+| [Is dividing by two enough?](https://tihulu.github.io/400-Project-METU/#normalization) | Compare four exact minima and the [39 statevector estimates](../further/PHYS400-39-radius.csv) at fixed mass. [Slides 19–20](https://tihulu.github.io/400-Project-METU/#presentation-normalization) show the correction at $r=1$. The [standalone report](PHYS400-Rapor.html) contains the Turkish notebook, Python script and data for offline use. |
 | [Sampling](https://tihulu.github.io/400-Project-METU/#sampling) | [Nine shot budgets](../further/modern.csv) on the radial shell. [Rebuild the four-mode matrix](../notebooks/modes.ipynb). |
 | [Thermal VQE](https://tihulu.github.io/400-Project-METU/#thermal-vqe) | [Six-qubit data](../further/pair_vqe.csv) beside an analytic cutoff control. The slider picks one frequency. [Notebook](../notebooks/hawking-vqe.ipynb). |
 | [Hawking spectrum](https://tihulu.github.io/400-Project-METU/#hawking) | A new calculation for a massless scalar field using [30 sampled frequencies](../further/hawking.csv). The tab switches between number and energy spectra. |

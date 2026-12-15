@@ -6,6 +6,25 @@
 
 On slide 15 of my [2022 presentation](../Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf), I drew attention to the deviations at small radii. I can now separate three contributions to that plot. **The blue and red calculations used different operators, the red calculation depended on scan order, and some trial states were far above the minimum of their own operator.** The poster model has no threshold at $r=1$. Even if I identify $r$ with the [isotropic coordinate](https://arxiv.org/pdf/gr-qc/9608050#page=4), the throat lies at $r=M/2=2.5$ for this scan.
 
+## How I separated the two corrections
+
+In [the original script](../hawkingrad.py#L59-L89), $B=P^2$ and $K=(B_x+B_y+B_z)/2$. For four qubits $k_0=\lambda_{\min}(K)=\pi/16$. I take $s_i=\tfrac12(1+5/(2r_i))^{1/4}$ and start at $r=0.1$. The tenth step is $r=1$.
+
+| Change | Exact minimum | $r=1$ |
+|---|---|---:|
+| Original loop | $2k_0\prod_{j=1}^i s_j$ | 0.04463915 |
+| Halve Pauli coefficients only | $k_0\prod_{j=1}^i s_j$ | 0.02231957 |
+| Rebuild at each radius only | $2s_i k_0$ | 0.26856345 |
+| Both changes | $s_i k_0$ | 0.13428172 |
+
+[The script](hawkingrad_fixed.py) checks all eight coefficients without executing the archived file. I used noiseless statevector VQE with SLSQP for the final row only. The largest absolute VQE error across [39 radii](PHYS400-39-radius.csv) was $4.59\times10^{-13}$. Run this command from the repository root.
+
+```bash
+python further/hawkingrad_fixed.py --source hawkingrad.py --out results
+```
+
+[Explore the comparison](https://tihulu.github.io/400-Project-METU/#normalization) · [Executed notebook](../notebooks/normalization.ipynb) · [Two slides](https://tihulu.github.io/400-Project-METU/#presentation-normalization)
+
 ## The step I skipped in 2022
 
 I first checked the Fourier matrix and the eight Pauli terms against the printed equations. The factor of two enters between Eqs. 5 and 11. Going back one more step, the inverse metric brings in a power of −4. I derive the spatial and time Hamiltonians separately and compare them on the original grid. I then solve a radial boundary-value problem using two independent coordinates. The [four-qubit VQE](../notebooks/hamiltonian.ipynb) now varies the shape of the radial wavefunction.

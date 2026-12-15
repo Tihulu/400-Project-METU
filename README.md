@@ -1,7 +1,7 @@
 # Variational Quantum Estimation of the Ground-State Energy of a Test Particle in a Schwarzschild-Inspired Geometry
 
 **Project website · [https://tihulu.github.io/400-Project-METU/](https://tihulu.github.io/400-Project-METU/)**  
-[Türkçe](README.tr.md) · [30-slide presentation](https://tihulu.github.io/400-Project-METU/#presentation) · [Equations](https://tihulu.github.io/400-Project-METU/#equations) · [2022 results](https://tihulu.github.io/400-Project-METU/#runs) · [Hawking experiment](https://tihulu.github.io/400-Project-METU/#thermal-vqe) · [Reproduce the results](#reproduce-the-results) · [Archive](#the-2022-archive)
+[Türkçe](README.tr.md) · [32-slide presentation](https://tihulu.github.io/400-Project-METU/#presentation) · [Equations](https://tihulu.github.io/400-Project-METU/#equations) · [39-radius check](https://tihulu.github.io/400-Project-METU/#normalization) · [2022 results](https://tihulu.github.io/400-Project-METU/#runs) · [Hawking experiment](https://tihulu.github.io/400-Project-METU/#thermal-vqe) · [Reproduce the results](#reproduce-the-results) · [Archive](#the-2022-archive)
 
 **Çağıl Benibol** · Department of Physics, Middle East Technical University · PHYS 400 · 2022  
 Project advisor · Dr. Osman Barış Malcıoğlu
@@ -71,6 +71,36 @@ At $M=5$, $r=1$, the minimum of $K$ is $\pi/16$. Multiplication by $s$ gives **0
 - **The physics.** If $\gamma_{ij}=\psi^4\delta_{ij}$, its inverse contains $\psi^{-4}$. Inversion alone cannot give the $\psi^{1/4}$ in (5). The particle interpretation motivates the kinetic terms. A derivation of the dynamics also needs a choice of time and an action.
 
 [Run the equation checks and the spherical shell example](notebooks/hamiltonian-check.ipynb) · [Derive the particle Hamiltonian](docs/model.md#particle-action) · [Read the paper alongside my source notes](further/sources.md#normalization)
+
+### Is halving the Pauli coefficients enough?
+
+I started at $r=0.1$ with $M=5$ and four qubits. Halving the eight coefficients gave me the right energy at the first point. At the second point the curves split again. I changed the coefficients and the loop separately to see why.
+
+In [my original code](hawkingrad.py#L59-L89), `Ppos2 = np.matmul(Ppos,Ppos)` gives $B=P^2$. The dense matrix `HmtrxP` already contains $K=(B_x+B_y+B_z)/2$. I halved only the active Pauli sum, which represented $2K$, and kept the outer factor in $s_i$. [The halved coefficients](hawkingrad.py#L175-L184) were already in the file, inside a triple-quoted string that never set `Hp`.
+
+$$
+H_i=s_i\frac{H_p^{\rm old}}{2}=s_iK,\qquad
+s_i=\frac12\left(1+\frac{5}{2r_i}\right)^{1/4}.
+$$
+
+| Exact minimum of each operator | $r=0.1$ | $r=0.2$ | $r=1$ |
+|---|---:|---:|---:|
+| Original loop | 0.44337707 | 0.42493908 | 0.04463915 |
+| Halve the coefficients only | 0.22168853 | 0.21246954 | 0.02231957 |
+| Rebuild at every radius only | 0.44337707 | 0.37636856 | 0.26856345 |
+| **Both changes** | **0.22168853** | **0.18818428** | **0.13428172** |
+
+I diagonalized each operator to make this table. The [2022 runs](https://tihulu.github.io/400-Project-METU/#runs) remain in the archive. My old loop used $\prod_{j=1}^i s_j$ in place of $s_i$. Halving the coefficients halves every energy on the curve. To remove the influence of earlier radii I also have to start from the same unscaled operator every time.
+
+```python
+Hp_fixed = 0.5 * Hp_old
+for r in RADII:
+    H_r = float(scale(r)) * Hp_fixed
+```
+
+I ran **39 independent VQE optimizations** for the last row, starting SLSQP from the same angles each time. The noiseless Qiskit statevector runs took 25,761 energy evaluations. Across the 39 final estimates the largest absolute difference from dense diagonalization was $4.59\times10^{-13}$.
+
+[Compare all 39 radii](https://tihulu.github.io/400-Project-METU/#normalization) · [Slides 19 and 20](https://tihulu.github.io/400-Project-METU/#presentation-normalization) · [Executed notebook](notebooks/normalization.ipynb) · [Python](further/hawkingrad_fixed.py) · [CSV](further/PHYS400-39-radius.csv) · [Offline report in Turkish](https://tihulu.github.io/400-Project-METU/PHYS400-Rapor.html)
 
 ## Why did the curves come apart below r = 1?
 
@@ -222,6 +252,7 @@ In PowerShell use `py -3.12 -m venv .venv` and `.\.venv\Scripts\Activate.ps1`. I
 
 ```bash
 python examples/phys400/hawkingrad.py --mass 5 --radii 1 0.1 1
+python further/hawkingrad_fixed.py --source hawkingrad.py --out results
 python -m unittest discover -s examples/phys400
 python -m unittest discover -s further
 python reproduction/test_model.py -v

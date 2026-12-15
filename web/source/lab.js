@@ -181,14 +181,21 @@
     put('next',i===slides.length-1?t('Finish','Bitir'):t('Next','Sonraki'));
     dialog.classList.toggle('opening',i===0);
   }
-  function openDeck(){
-    if(!dialog.open){slide(0);dialog.showModal();document.body.classList.add('presenting');}
+  function openDeck(start=0){
+    slide(start);
+    if(!dialog.open){dialog.showModal();document.body.classList.add('presenting');}
   }
-  $('#present').onclick=openDeck;
+  $('#present').onclick=()=>openDeck();
   $('#close').onclick=()=>dialog.close();
   dialog.onclose=()=>{
     document.body.classList.remove('presenting');
-    if(location.hash==='#presentation')history.replaceState(null,'',location.pathname+location.search);
+    if(location.hash==='#presentation-normalization'){
+      history.replaceState(null,'',location.pathname+location.search+'#normalization');
+      $('#normalization').scrollIntoView();
+    }else if(location.hash==='#presentation'){
+      history.replaceState(null,'',location.pathname+location.search);
+    }
+    shareState();
   };
   $('#prev').onclick=()=>slide(i-1);
   $('#next').onclick=()=>i===slides.length-1?dialog.close():slide(i+1);
@@ -210,7 +217,10 @@
   function route(){
     const m=location.hash.match(/^#step-([1-7])$/);
     if(m)showStep(+m[1]-1,true);
-    if(location.hash==='#presentation')openDeck();
+    if(location.hash==='#presentation-normalization'){
+      openDeck(slides.findIndex(s=>s.id==='presentation-normalization'));
+    }else if(location.hash==='#presentation')openDeck();
+    else if(dialog.open)dialog.close();
     if(location.hash==='#hardware')$('#hardware').open=true;
     shareState();
   }

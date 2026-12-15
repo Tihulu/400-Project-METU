@@ -61,7 +61,8 @@ for page in ["index.html", "tr.html"]:
     parser.feed((web / page).read_text(encoding="utf-8"))
     parser.close()
     assert {"check", "nomass", "backscan", "equations", "eq-five", "eq-twelve", "eq-scale"} <= parser.ids
-    assert parser.slides == 30 and parser.radii == [0.2, 1.0, 5.0]
+    assert {"normalization", "norm-r", "norm-vqe", "presentation-normalization"} <= parser.ids
+    assert parser.slides == 32 and parser.radii == [0.2, 1.0, 5.0]
     assert {'sampling','thermal-vqe','pairfreq','sqtable','pairrun'} <= parser.ids
     assert parser.listings[:7] == blocks
     for target in parser.links:
@@ -180,3 +181,25 @@ for d in study['sampling']:
     assert d['sqd_dim'] <= d['active_dim'] <= min(16, 2+d['sqd_dim'])
     assert d['active_err'] <= d['sqd_err']+1e-14
 print("30 thermal circuit runs and 9 sampling budgets verified.")
+
+# Independent operator minima for the 2022 grid, then the new statevector estimates.
+norm = study['normalization']
+assert norm == [{k: float(v) for k,v in row.items()} for row in read_table('PHYS400-39-radius')]
+assert len(norm) == 39 and sum(d['evaluations'] for d in norm) == 25761
+history = 1.0
+for i, d in enumerate(norm, start=1):
+    assert d['r'] == i/10
+    k0 = np.pi/16
+    scale = 0.5*(1+2.5/d['r'])**0.25
+    history *= scale
+    assert_allclose([d[k] for k in ('s','old_loop','half_only','reset_only','fixed','dense')],
+                    [scale,2*k0*history,k0*history,2*k0*scale,k0*scale,k0*scale],
+                    rtol=3e-13, atol=0)
+    assert_allclose(abs(d['vqe']-d['dense']), d['abs_error'], rtol=0, atol=1e-15)
+    assert d['abs_error'] < 4.59e-13
+for page in ('index.html','tr.html'):
+    slide = (web/page).read_text(encoding='utf-8').split('id="presentation-normalization"')[1].split('</article>')[1]
+    for key in ('old_loop','half_only','reset_only','fixed'):
+        value = format(norm[9][key], '.8f')
+        assert (value.replace('.', ',') if page == 'tr.html' else value) in slide
+print('39 radii, four operator controls, VQE estimates and both slides verified.')

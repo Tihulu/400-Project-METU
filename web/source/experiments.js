@@ -97,8 +97,8 @@
       running*=s;
       history[index]=running;
     }
-    const names=[t('Eq. 5','Denklem 5'),t('Eq. 12, applied once','Denklem 12, tek adım'),t('My 2022 loop','2022 döngüm')];
-    const colors=['#90c4fc','#87d9cd','#ffbf7e'], data=[exact,twice,history];
+    const names=[t('Eq. 5','Denklem 5'),t('Eq. 12, applied once','Denklem 12, tek adım'),t('Halve only','Yalnızca /2'),t('My 2022 loop','2022 döngüm')];
+    const colors=['#90c4fc','#87d9cd','#d8b2ff','#ffbf7e'], data=[exact,twice,history.map(e=>e/2),history];
     const format=v=>v<1e-5?scientific(v):number(v,8);
     const top=m===0 ? .20 : .50, x=k=>47+408*k/38, y=z=>197-170*z/top;
     let svg='';
@@ -111,7 +111,7 @@
     svg+=label(16,14,'E')+label(473,219,'r')+line(x(i),19,x(i),197,'#bec9d8');
     data.forEach((values,j)=>{
       const points=values.map((z,k)=>x(k)+','+y(z)).join(' ');
-      svg+='<polyline stroke="'+colors[j]+'" stroke-width="2.6" '+(j===1?'stroke-dasharray="6 4" ':'')+'fill="none" points="'+points+'"/>';
+      svg+='<polyline stroke="'+colors[j]+'" stroke-width="2.6" '+(j===1?'stroke-dasharray="6 4" ':j===2?'stroke-dasharray="2 4" ':'')+'fill="none" points="'+points+'"/>';
       svg+='<circle cx="'+x(i)+'" cy="'+y(values[i])+'" r="'+(6-j)+'" fill="'+colors[j]+'" stroke="#121a25" stroke-width="1.3"/>';
     });
     $('checkplot').innerHTML=svg;
@@ -128,6 +128,30 @@
     checkScan();
   };
   checkScan();
+  // The saved VQE runs use M = 5 and the forward scan, independently of checkScan.
+  const normButtons = document.querySelectorAll('[data-norm]');
+  function readNormalization(step){
+    $('norm-r').value=step;
+    const d=study.normalization[slide('norm-r')-1];
+    const radius=number(d.r,1), energy=x=>x<1e-5?scientific(x):number(x,8);
+    $('norm-rv').textContent=radius;
+    $('norm-r').setAttribute('aria-valuetext',radius);
+    for(const button of normButtons)button.setAttribute('aria-pressed',String(+button.dataset.norm===step));
+    $('norm-step').textContent=t('Step ','Adım ')+step+'/39 · '+number(.1,1)+' → '+radius;
+    $('norm-old').textContent=energy(d.old_loop);
+    $('norm-half').textContent=energy(d.half_only);
+    $('norm-reset').textContent=energy(d.reset_only);
+    $('norm-fixed').textContent=energy(d.fixed);
+    stats('norm-vqe',[
+      [t('Dense matrix','Doğrudan matris'),number(d.dense,10)],
+      ['VQE · SLSQP',number(d.vqe,10)],
+      [t('Absolute error','Mutlak hata'),scientific(d.abs_error)],
+      [t('Energy evaluations','Enerji hesabı sayısı'),d.evaluations]
+    ]);
+  }
+  $('norm-r').oninput=e=>readNormalization(+e.target.value);
+  for(const button of normButtons)button.onclick=()=>readNormalization(+button.dataset.norm);
+  readNormalization(10);
   function compare(){
     const ratio=slide('ratio'), both=$('both').checked;
     $('ratiov').textContent=number(ratio,1);
