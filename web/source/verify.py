@@ -62,8 +62,9 @@ for page in ["index.html", "tr.html"]:
     parser.close()
     assert {"check", "nomass", "backscan", "equations", "eq-five", "eq-twelve", "eq-scale"} <= parser.ids
     assert {"normalization", "norm-r", "norm-vqe", "presentation-normalization"} <= parser.ids
-    assert parser.slides == 32 and parser.radii == [0.2, 1.0, 5.0]
+    assert parser.slides == 38 and parser.radii == [0.2, 1.0, 5.0]
     assert {'sampling','thermal-vqe','pairfreq','sqtable','pairrun'} <= parser.ids
+    assert {'hawking-lab','presentation-hawking','hl-ray','hl-fit','hl-pair','hl-wave'} <= parser.ids
     assert parser.listings[:7] == blocks
     for target in parser.links:
         if target.startswith("#"):
@@ -203,3 +204,37 @@ for page in ('index.html','tr.html'):
         value = format(norm[9][key], '.8f')
         assert (value.replace('.', ',') if page == 'tr.html' else value) in slide
 print('39 radii, four operator controls, VQE estimates and both slides verified.')
+
+# Reconcile every control in the Hawking lab with its saved calculation.
+for key, stem, size in (
+    ('ray', 'horizon_qft', 15), ('counts', 'horizon_counts', 10),
+    ('thermalOpt', 'thermal_optimizers', 45), ('squeeze', 'squeezing', 90),
+    ('packet', 'wave_packet', 30), ('flux', 'horizon_flux', 30)
+):
+    assert len(study[key]) == size
+    for d, row in zip(study[key], read_table(stem), strict=True):
+        assert d == {k: (v if k in ('case','method') else float(v) if v else None)
+                     for k, v in row.items()}
+for d in study['ray']:
+    assert_allclose(d['MT'], -d['w']/np.log(d['ratio']), rtol=2e-14)
+    assert d['fft_error'] < 1e-12
+    assert_allclose(d['n_vqe'], d['mean']-8/np.expm1(-8*d['log_ratio']), atol=2e-14)
+for d in study['counts']:
+    assert (d['median'] is None) == (d['missing'] == d['repeats'])
+    assert 0 <= d['empty_bins'] <= 53
+for w in (.02,.08,.12,.30,.60):
+    for budget in (3456,27648):
+        trials = [d for d in study['thermalOpt'] if d['w']==w and d['budget']==budget]
+        assert len(trials) == 4 and all(d['settings']*d['shots_per_setting']==budget for d in trials)
+        for key in ('fit_median','readout_median'):
+            assert min(trials, key=lambda d:d[key])['method']=='parallel'
+for d in study['squeeze']:
+    assert_allclose(d['n_exact'], 1/np.expm1(8*np.pi*d['w']), rtol=1e-12)
+for d in study['packet']:
+    assert_allclose(d['transmitted']+d['reflected'],1, atol=1e-8, rtol=0)
+for d, thermal in zip(study['flux'], study['thermal'], strict=True):
+    assert_allclose([d['w'], d['power_reference']], [thermal[0], thermal[3]], rtol=1e-10)
+    assert_allclose(d['power'], d['w']*d['n_vqe']*d['transmission_weight'])
+assert_allclose(np.trapezoid([d['power'] for d in study['flux']],
+                             x=[d['w'] for d in study['flux']]), 7.396671576e-5, rtol=1e-9, atol=0)
+print('Hawking lab verified across six tables, including the 30-frequency band power.')

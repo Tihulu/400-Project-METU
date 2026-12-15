@@ -4,7 +4,7 @@
 
 [English](https://tihulu.github.io/400-Project-METU/) · [Türkçe](https://tihulu.github.io/400-Project-METU/tr.html) · [Presentation](https://tihulu.github.io/400-Project-METU/#presentation) · [Sunum](https://tihulu.github.io/400-Project-METU/tr.html#presentation) · [Executed notebooks](../notebooks/)
 
-I built this page around the two curves in my 2022 talk. The [32-slide presentation](https://tihulu.github.io/400-Project-METU/#presentation) supports arrow keys, swipes and Escape. The [original slides](../Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf) are still available.
+I built this page around the two curves in my 2022 talk. The [38-slide presentation](https://tihulu.github.io/400-Project-METU/#presentation) supports arrow keys, swipes and Escape. The [original slides](../Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf) are still available.
 
 | Panel | Where the values come from |
 | --- | --- |
@@ -15,6 +15,7 @@ I built this page around the two curves in my 2022 talk. The [32-slide presentat
 | [Which Hamiltonian?](https://tihulu.github.io/400-Project-METU/#check) | Compare the independent reference, the Pauli sum applied once and the accumulated minimum. Start at either end of 39 radii or remove the source mass. The [worked notebook](../notebooks/hamiltonian-check.ipynb) checks the same three curves. |
 | [Is dividing by two enough?](https://tihulu.github.io/400-Project-METU/#normalization) | Compare four exact minima and the [39 statevector estimates](../further/PHYS400-39-radius.csv) at fixed mass. [Slides 19–20](https://tihulu.github.io/400-Project-METU/#presentation-normalization) show the correction at $r=1$. The [standalone report](PHYS400-Rapor.html) contains the Turkish notebook, Python script and data for offline use. |
 | [Sampling](https://tihulu.github.io/400-Project-METU/#sampling) | [Nine shot budgets](../further/modern.csv) on the radial shell. [Rebuild the four-mode matrix](../notebooks/modes.ipynb). |
+| [Hawking lab](https://tihulu.github.io/400-Project-METU/#hawking-lab) | Six saved tables connect the [inverse QFT](../notebooks/horizon-qft.ipynb) to the power spectrum, compare four [optimizers](../notebooks/thermal-optimizers.ipynb), evolve [pairs](../notebooks/squeezing.ipynb) and scatter a [wave packet](../notebooks/wave-packet.ipynb). The plots use local data. [Start at slide 33](https://tihulu.github.io/400-Project-METU/#presentation-hawking). |
 | [Thermal VQE](https://tihulu.github.io/400-Project-METU/#thermal-vqe) | [Six-qubit data](../further/pair_vqe.csv) beside an analytic cutoff control. The slider picks one frequency. [Notebook](../notebooks/hawking-vqe.ipynb). |
 | [Hawking spectrum](https://tihulu.github.io/400-Project-METU/#hawking) | A new calculation for a massless scalar field using [30 sampled frequencies](../further/hawking.csv). The tab switches between number and energy spectra. |
 | [2022 results](https://tihulu.github.io/400-Project-METU/#runs) | Six saved plots up to 3.9. Their radius cursor is independent of the model above. [Pixel measurements](../further/radius_audit.csv) include a two-pixel tolerance for comparison. |
@@ -65,6 +66,8 @@ python web/source/verify.py
 - [render_hero.py](source/render_hero.py) integrates Schwarzschild null geodesics for the header illustration. Disk emission, colors, glow and stars are stylized. The image is independent of the VQE output. To render a new copy with about 1 GiB of RAM, run `python web/source/render_hero.py my-render.webp`.
 
 ## Türkçe kullanım
+
+[Hawking deneylerinde](https://tihulu.github.io/400-Project-METU/tr.html#hawking-lab) önce frekansı değiştir. İdeal sıcaklığı sonlu sayımla karşılaştır, dört optimizasyon yöntemini dene ve dalga paketinin ne kadarının geçtiğine bak. [Sunumun bu kısmı](https://tihulu.github.io/400-Project-METU/tr.html#presentation-hawking) 33. slayttan başlıyor. [Verileri üretmek için](../further/README.tr.md#hawking-studies) altı tabloyu oluşturan komutları ekledim.
 
 [Denklemler](https://tihulu.github.io/400-Project-METU/tr.html#equations) bölümünde $s=\tfrac12(1+M/(2r))^{1/4}$ için $H_5=sK$ ve $H_{11}=H_{12}=2sK$ sonuçlarını üç yarıçapta dene. Altındaki başlıklar metriği, momentum matrisini, Pauli terimlerini ve varyasyon ilkesini aynı sayfada açar.
 

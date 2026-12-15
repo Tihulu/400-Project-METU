@@ -189,7 +189,10 @@
   $('#close').onclick=()=>dialog.close();
   dialog.onclose=()=>{
     document.body.classList.remove('presenting');
-    if(location.hash==='#presentation-normalization'){
+    if(location.hash==='#presentation-hawking'){
+      history.replaceState(null,'',location.pathname+location.search+'#hawking-lab');
+      $('#hawking-lab').scrollIntoView();
+    }else if(location.hash==='#presentation-normalization'){
       history.replaceState(null,'',location.pathname+location.search+'#normalization');
       $('#normalization').scrollIntoView();
     }else if(location.hash==='#presentation'){
@@ -217,8 +220,8 @@
   function route(){
     const m=location.hash.match(/^#step-([1-7])$/);
     if(m)showStep(+m[1]-1,true);
-    if(location.hash==='#presentation-normalization'){
-      openDeck(slides.findIndex(s=>s.id==='presentation-normalization'));
+    if(['#presentation-normalization','#presentation-hawking'].includes(location.hash)){
+      openDeck(slides.findIndex(s=>s.id===location.hash.slice(1)));
     }else if(location.hash==='#presentation')openDeck();
     else if(dialog.open)dialog.close();
     if(location.hash==='#hardware')$('#hardware').open=true;

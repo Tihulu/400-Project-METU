@@ -2,6 +2,7 @@
 <div class="eyebrow">«Further work|Yeni deneyler»</div>
 <h2>«What I changed after the poster|Posterden sonra neyi değiştirdim?»</h2>
 <p class="intro">«I went back to the metric on slide 9. Try the same radius with three different Hamiltonians, then see how the answer changes when I let the wavefunction extend across a region of space.|9. slayttaki metriğe döndüm. Aynı yarıçapı üç Hamiltonyenle dene. Sonra dalga fonksiyonunu uzayın bir bölgesine yaydığımda sonucun nasıl değiştiğine bak.»</p>
+<p><a href="#hawking-lab">«Four new Hawking experiments · QFT, VQE, pair creation and scattering|Dört yeni Hawking deneyi · QFT, VQE, çift üretimi ve saçılma» ↓</a></p>
 <div id="labswitch" role="group" aria-label="«Experiment|Deney»">
 <button data-lab="hamiltonian" aria-pressed="true">«Hamiltonian|Hamiltonyen»</button>
 <button data-lab="optimizers" aria-pressed="false">«Optimizers|Optimizasyon»</button>
@@ -127,6 +128,7 @@ T_0&=\tfrac{\pi}{16}\psi^{-4}
 <div class="eq">[[tex:N_A=\sum_{j=0}^2 2^j\frac{I-Z_j}{2}]]
 [[tex:F_N^{(8)}=\frac{\langle N_A\rangle}{2\pi}\sum_{\ell=0}^2(2\ell+1)\Gamma_\ell]]</div>
 <p>«The temperature sets the target state. This experiment checks how well a finite circuit represents it. The original ground energy never enters the flux.|Hazırlamak istediğim durumu sıcaklık belirliyor. Burada sonlu devrenin bu durumu ne kadar iyi temsil ettiğini sınadım. Özgün temel durum enerjisi akı hesabına girmiyor.»</p>
+<p><a href="#hawking-lab">«Can I estimate the temperature too?|Sıcaklığı da kestirebilir miyim?» →</a></p>
 <p><a href="ROOT_URLnotebooks/hawking-vqe.SUFFIXipynb">«Run the notebook|Defteri çalıştır»</a> · <a href="ROOT_URLfurther/pair_vqe.py">Python</a> · <a href="ROOT_URLfurther/pair_vqe.csv">CSV</a> · <a href="#hawking">«Full spectrum|Spektrum»</a></p>
 </div>
 <div class="bench">

@@ -1,6 +1,6 @@
 # Variational Quantum Estimation of the Ground-State Energy of a Test Particle in a Schwarzschild-Inspired Geometry
 
-## Kayıtlı sonuçlarıyla dokuz deney
+## Kayıtlı sonuçlarıyla on üç deney
 
 **[English](README.md)** · [2022 posteri](../Project%20poster%20400.pdf) · [Sunum](../Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf) · [Kuramsal açıklama](../docs/model.tr.md)
 
@@ -15,7 +15,6 @@
 | **[Eylemden Hamiltonyene](hamiltonian.tr.ipynb)** | 5 ve 12. denklemleri ters metrikle karşılaştır. Dört kübitli radyal VQE örneğini dene. Özgün katsayıları okumak için deponun tamamını indir. |
 | **[Hangi Hamiltonyen?](hamiltonian-check.tr.ipynb)** | Makalenin (5), (11) ve (12) numaralı denklemlerini karşılaştır. Eski döngüyü kütleyi sıfırlayarak sına. Parçacığın eyleminden başlayıp küresel kabukta ayrı bir özdeğer problemi çöz. |
 | **[İkiye bölmek yeterli mi?](normalization.tr.ipynb)** | Eski Pauli katsayılarını ve döngüyü ayrı ayrı değiştir. Dört minimumu karşılaştır, düzeltilmiş Hamiltonyenle 39 bağımsız VQE hesabı yap. |
-| **[VQE ile ısıl doluluk](hawking-vqe.tr.ipynb)** | Skaler alanın tek bir modunu hazırla. Doluluk sayısını ölçüp geçiş olasılığıyla birlikte akıyı hesapla. Yazmacı sekiz düzeyle sınırlamanın etkisini incele. |
 | **[Dört mod mu, on altı konum mu?](modes.tr.ipynb)** | Dört modlu matrisi benzetimde kur. Örneklemeye dayalı kuantum köşegenleştirmede tek bir eksik konumun enerjiyi nasıl değiştirdiğini incele. |
 
 **Denklemleri okurken.** Numaralar [Dhaulakhandi ve Behera’nın makalesinden](https://arxiv.org/pdf/2112.15508#page=2). $M$ kaynak kütlesi, $r$ yarıçap parametresi, $K$ dört kübitli kinetik enerji matrisi. 12. denklemdeki Pauli açılımı poster enerjisinin iki katını veriyor. 5. denklemdeki iç bölenler daha 11. denklemde kayboluyor.
@@ -32,11 +31,30 @@ $$
 
 **İki eski Python betiği için** ayrıca [İngilizce bir uygulama defteri](../examples/phys400/two-scripts.ipynb) hazırladım. 2022’de kullandığım Pauli katsayılarını doğrudan dosyalardan okuyup yeni hesaplarla karşılaştırıyorum. [Eski sürümler ve çalıştırma komutları](../examples/phys400/).
 
+## Uzaktaki gözlemciye kaç kuantum ulaşır?
+
+2022’de bir deneme parçacığının modeldeki en düşük enerjisini hesaplamıştım. Hawking ışımasıyla ilgili beş deneyde ise sabit Schwarzschild geometrisinde kütlesiz bir skaler alanı inceliyorum. Açısal frekansı $\omega$ olan tek bir mod için ortalama doluluk sayısını $\bar n$ ve eğrilik engelini aşma olasılığını $\Gamma_\ell$ bilmem gerekiyor. $G=c=\hbar=k_B=1$ birimlerinde yarı klasik kuram şu sonucu veriyor.
+
+$$
+\bar n(\omega)=\frac{1}{e^{8\pi M\omega}-1},\qquad
+\frac{d^2N_{\ell m}}{dt\,d\omega}=\frac{\Gamma_\ell(\omega)}{2\pi}\,\bar n(\omega).
+$$
+
+Önce altı kübitli VQE hesabını aç. Burada sıcaklığı $T_H=1/(8\pi M)$ olarak veriyorum, geçiş olasılıklarını da tablodan okuyorum. Diğer dört defterde bu iki girdinin nereden geldiğini ve devrede hangi adımların sonucu etkilediğini inceleyebilirsin.
+
+| Deney | Neler deneyebilirsin? |
+|---|---|
+| **[VQE ile ısıl doluluk](hawking-vqe.tr.ipynb)** | Skaler alanın tek bir modunu hazırla. Doluluk sayısını ölçüp geçiş olasılığıyla birlikte akıyı hesapla. Yazmacı sekiz düzeyle sınırlamanın etkisini incele. |
+| **[Isıl çarpan nereden geliyor?](horizon-qft.tr.ipynb)** | Dışarı giden bir ışını geriye doğru izle. Kuantum Fourier dönüşümüyle pozitif ve negatif frekansları ayır. Bulduğun ısıl oranı ikinci devredeki VQE hesabına aktar. |
+| **[Hangi optimizasyon yöntemini seçerdim?](thermal-optimizers.tr.ipynb)** | Seri ve paralel Rotosolve, gradyan inişi ve SPSA için aynı sayıda eğitim ölçümü kullan. Hataları, bilinen açılarla doğrudan hazırladığın devrenin hatasıyla karşılaştır. |
+| **[Vakumdan başlayınca](squeezing.tr.ipynb)** | İki boş moda sıkıştırma dönüşümü uygula. Doluluğu VQE sonucuyla karşılaştır. İki modda aynı sayıda kuantum ölçmenin dolanıklığı kanıtlamaya yetip yetmediğini sına. |
+| **[Dalga paketinin ne kadarı engeli geçer?](wave-packet.tr.ipynb)** | Yayılımın bir adımını altı kübitli devrede sına. Tüm evrimi klasik hızlı Fourier dönüşümüyle hesapla. Geçiş olasılığını paketin frekans dağılımına göre ağırlıklandırılmış ortalamayla karşılaştır. |
+
 ## Deneyleri incele veya yeniden çalıştır
 
 [Etkileşimli rehber](https://tihulu.github.io/400-Project-METU/tr.html#guide) · [Kısa Python örneği](../web/vqe_example.py) · [Arşiv taramalarını karşılaştır](https://tihulu.github.io/400-Project-METU/tr.html#runs)
 
-Dokuzunun da çıktıları kayıtlı. **Deneyler için `further/` klasörüyle birlikte deponun tamamını indir.** Yarıçap incelemesi özgün defterdeki görselleri okuyup [beş hesaplama betiğini](../further/README.tr.md) içe aktarıyorum. Seçtiğim örnekleri defterde yeniden hesaplıyorum. Taramaların tamamını CSV dosyalarından okuyorum. 120 optimizasyonu, 13 farklı kübit sayısıyla yaptığım hesabı ve 90 saçılma hesabından ürettiğim 30 noktalı spektrumu tekrarlamak için aynı klasördeki komutları kullanabilirsin.
+On üç defterin de çıktıları kayıtlı. **Deneyler için `further/` klasörüyle birlikte deponun tamamını indir.** Yarıçap incelemesinde özgün defterdeki görselleri okuyup [beş hesaplama betiğini](../further/README.tr.md) içe aktarıyorum. Seçtiğim örnekleri defterde yeniden hesaplıyorum. Taramaların tamamını CSV dosyalarından okuyorum. 120 optimizasyonu, 13 farklı kübit sayısıyla yaptığım hesabı ve 90 saçılma hesabından ürettiğim 30 noktalı spektrumu tekrarlamak için aynı klasördeki komutları kullanabilirsin.
 
 **[Bazlardan işlemciye](bases-to-device.tr.ipynb)** defterinde her kod hücresinden önce uyguladığı denklem var. 1–3. bölümlerde osilatör ve ayrık Fourier ızgarası, 4–6. bölümlerde Pauli ayrışımı ve kesin çözüm, 7–9. bölümlerde devre optimizasyonu ve ölçüm, 10. bölümde yarıçap taraması inceleniyor. 3. bölüme geçmeden önce [tarayıcıda bağıl fazı değiştir](https://tihulu.github.io/400-Project-METU/tr.html#step-2).
 
@@ -55,6 +73,8 @@ python -m jupyterlab notebooks/bases-to-device.tr.ipynb
 python -m jupyterlab notebooks/hawking-vqe.tr.ipynb
 # veya
 python -m jupyterlab notebooks/modes.tr.ipynb
+# veya tüm defterlerin bulunduğu klasörü aç
+python -m jupyterlab notebooks/
 ```
 
 JupyterLab’de **Kernel → Restart Kernel and Run All Cells** seçeneğini kullan. Kurulumdan sonra defterler birbirinden bağımsız olarak bilgisayarının işlemcisinde çalışır. Durum vektöründeki beklenen değer, sonlu sayıda ölçüm ve bir aygıt modeli için devre derleme, hesabın farklı aşamalarını sınar. Kayıtlı yeni sonuçlar yerel benzetimden elde edildi.

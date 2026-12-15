@@ -1,6 +1,6 @@
 # Variational Quantum Estimation of the Ground-State Energy of a Test Particle in a Schwarzschild-Inspired Geometry
 
-## Nine experiments with saved results
+## Thirteen experiments with saved results
 
 **[Türkçe](README.tr.md)** · [2022 poster](../Project%20poster%20400.pdf) · [Slides](../Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf) · [Theory](../docs/model.md)
 
@@ -15,7 +15,6 @@ If the spike in my 2022 plot brought you here, start with the first notebook. To
 | **[From the action to the Hamiltonian](hamiltonian.ipynb)** | Compare Eqs. 5 and 12 with the inverse metric. Try a four-qubit radial VQE. Keep the full checkout to read the original coefficients. |
 | **[Which Hamiltonian?](hamiltonian-check.ipynb)** | Compare Eqs. (5), (11) and (12), turn off the source mass and test the old loop. Start from the particle action and solve a separate eigenvalue problem in a spherical shell. |
 | **[Is dividing by two enough?](normalization.ipynb)** | Change the coefficients and the loop separately. Compare the four minima and run 39 independent VQE optimizations on the corrected Hamiltonian. |
-| **[Thermal occupation with VQE](hawking-vqe.ipynb)** | Prepare one scalar mode, sample its occupation and fold it with a transmission probability. See what changes when the register holds only eight levels. |
 | **[Four modes or sixteen positions?](modes.ipynb)** | Reconstruct the four-mode matrix on a simulator, then check how a missed site affects the energy in sample-based quantum diagonalization. |
 
 **A key to the notation.** The equation numbers come from [Dhaulakhandi and Behera](https://arxiv.org/pdf/2112.15508#page=2). $M$ is the source mass, $r$ the radius parameter and $K$ the four-qubit kinetic matrix. The Pauli expansion in (12) doubles the poster energy because the sum in (11) already lacks the halves in (5).
@@ -32,13 +31,32 @@ $$
 
 **For the original Python scripts** I wrote a separate [English walkthrough](../examples/phys400/two-scripts.ipynb). It reads the 2022 Pauli coefficients from both files and checks them against the new implementations. [Get the originals or run the examples](../examples/phys400/).
 
+## How many quanta reach a distant observer?
+
+My 2022 calculation gave a test particle’s lowest model energy. For the five Hawking experiments I switched to a massless scalar field on a fixed Schwarzschild background. For one angular mode with frequency $\omega$, I need its mean occupation $\bar n$ and the probability $\Gamma_\ell$ of getting through the curvature barrier. In units $G=c=\hbar=k_B=1$, the semiclassical prediction is
+
+$$
+\bar n(\omega)=\frac{1}{e^{8\pi M\omega}-1},\qquad
+\frac{d^2N_{\ell m}}{dt\,d\omega}=\frac{\Gamma_\ell(\omega)}{2\pi}\,\bar n(\omega).
+$$
+
+Start with the six-qubit calculation. I give it the temperature $T_H=1/(8\pi M)$ and a table of transmission probabilities. The other four notebooks let you inspect those inputs and the steps in between.
+
+| Experiment | What to try |
+|---|---|
+| **[Thermal occupation with VQE](hawking-vqe.ipynb)** | Prepare one scalar mode, sample its occupation and fold it with a transmission probability. See what changes when the register holds only eight levels. |
+| **[Where does the thermal factor come from?](horizon-qft.ipynb)** | Trace an outgoing ray backwards. Use a quantum Fourier transform to separate positive and negative frequencies, then pass the estimated thermal ratio to a second circuit for VQE. |
+| **[Which optimizer would I use?](thermal-optimizers.ipynb)** | Give serial and parallel Rotosolve, gradient descent and SPSA the same training budget. Compare their errors with those of a circuit prepared directly from the known angles. |
+| **[Starting from the vacuum](squeezing.ipynb)** | Squeeze two empty modes. Compare the resulting occupation with VQE and test whether matching number counts alone establish entanglement. |
+| **[How much of a wave packet gets through?](wave-packet.ipynb)** | Check one propagation step on a six-qubit circuit. Use a classical FFT for the full evolution and compare transmission with a reference averaged over the packet’s frequencies. |
+
 ## Read or rerun the experiments
 
 [Interactive guide](https://tihulu.github.io/400-Project-METU/#guide) · [Short Python example](../web/vqe_example.py) · [Compare the saved scans](https://tihulu.github.io/400-Project-METU/#runs)
 
-I saved the figures and outputs in all nine notebooks. **Keep the full checkout, including the files in `further/`, for these experiments.** The radius study reads the original radial notebook and imports the [five analysis scripts](../further/README.md). I rerun selected cases inside Jupyter and load the complete tables from CSV. To repeat all 120 optimizations, 13 widths and 90 scattering calculations followed by a 30-point spectrum use the commands in that directory.
+I saved the figures and outputs in all thirteen notebooks. **Keep the full checkout, including the files in `further/`, for these experiments.** The radius study reads the original radial notebook and imports the [five analysis scripts](../further/README.md). I rerun selected cases inside Jupyter and load the complete tables from CSV. To repeat all 120 optimizations, 13 widths and 90 scattering calculations followed by a 30-point spectrum use the commands in that directory.
 
- In **[From bases to a device](bases-to-device.ipynb)**, each code cell follows the equation it implements. Sections 1–3 compare the oscillator with the discrete Fourier grid, 4–6 build and solve the Pauli operator, 7–9 train and measure the circuit, and 10 tests the radius sweep. Try changing the relative phase [in your browser](https://tihulu.github.io/400-Project-METU/#step-2) before opening section 3.
+In **[From bases to a device](bases-to-device.ipynb)**, each code cell follows the equation it implements. Sections 1–3 compare the oscillator with the discrete Fourier grid, 4–6 build and solve the Pauli operator, 7–9 train and measure the circuit, and 10 tests the radius sweep. Try changing the relative phase [in your browser](https://tihulu.github.io/400-Project-METU/#step-2) before opening section 3.
 
 From the repository root in an activated Python 3.12 environment, run
 
@@ -55,6 +73,8 @@ python -m jupyterlab notebooks/bases-to-device.ipynb
 python -m jupyterlab notebooks/hawking-vqe.ipynb
 # or
 python -m jupyterlab notebooks/modes.ipynb
+# or open the full notebook directory
+python -m jupyterlab notebooks/
 ```
 
 Choose **Kernel → Restart Kernel and Run All Cells**. After installation, each notebook runs independently on a CPU. Statevector expectations, finite sampling and compilation for a simulated device exercise different parts of the calculation. The saved runs use no physical processor.

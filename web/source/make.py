@@ -34,6 +34,10 @@ bits+='''<output id="bitenergy"></output></div><p class="caption" id="bitnote"><
 lessons=lessons.replace('BITLAB',bits)+'''<div class="flex spread guidepager"><button id="back" class="btn">«Back|Geri»</button><small id="pos"></small><button id="forward" class="btn primary">«Next step|Sonraki adım»</button></div>'''
 resources=''
 for i,(file,title,description) in enumerate([
+('horizon-qft','«From a ray to a temperature|Işından sıcaklığa»','«Estimate the frequency ratio with an inverse QFT. Feed it to a second circuit to calculate the outgoing flux.|Ters QFT ile frekans bileşenlerinin oranını kestir. Bu oranı ikinci devreye verip dışarı giden akıyı hesapla.»'),
+('thermal-optimizers','«Which angles need training?|Hangi açıları öğrenmek gerekiyor?»','«Compare 2,560 fits with direct state preparation. Try to resolve the rare counts at high frequency.|2.560 optimizasyonu doğrudan durum hazırlamayla karşılaştır. Yüksek frekanstaki seyrek sayımları incele.»'),
+('squeezing','«How to create pairs|Çiftleri nasıl üretirim?»','«Evolve the vacuum with a finite squeezing generator. Test coherence with three measurement bases.|Vakumu sonlu bir sıkıştırma üreteciyle evrilt. Üç ölçüm bazında kuantum tutarlılığını sına.»'),
+('wave-packet','«A packet at the barrier|Engelin önünde bir dalga paketi»','«Check a split-step circuit against the FFT. Compare the transmitted fraction with a stationary calculation.|Bölünmüş adım devresini FFT ile sına. Geçen dalganın payını durağan hesapla karşılaştır.»'),
 ('hawking-vqe','«Thermal occupation with VQE|VQE ile ısıl doluluk»','«Prepare one field mode on six qubits, count quanta and compare the emitted flux with the semiclassical spectrum.|Altı kübitte tek bir alan modu hazırla. Kuantaları sayıp akıyı yarı klasik spektrumla karşılaştır.»'),
 ('modes','«Four modes or sixteen positions?|Dört mod mu, on altı konum mu?»','«Use ten energy expectations to solve a shell problem. See why missing a single site matters in a sample.|On enerji beklenti değeriyle kabuk problemini çöz. Ölçümde tek bir konumu kaçırmanın etkisini incele.»'),
 ('hamiltonian','«Deriving the Hamiltonian|Hamiltonyeni türetmek»','«Start with the action, test the printed equations and solve a radial problem using two grids and a four-qubit circuit.|Eylemden başla, makaledeki denklemleri sına ve radyal problemi iki ızgara ve dört kübitli bir devreyle çöz.»'),
@@ -178,12 +182,33 @@ r'[[tex:B=P^2,\quad K=\frac{B_x+B_y+B_z}{2}]][[tex:H_p^{\rm old}=2K,\quad H_p^{\
 ('«One radius, four answers|Bir yarıçap, dört sonuç»',
 '«I started at 0.1 and reached r = 1 in ten steps. Halving the coefficients fixed the first point. At later steps I also had to rebuild the operator or the earlier factors stayed in the product.|0,1’den başlayıp onuncu adımda r = 1’e geldim. Katsayıları yarıya indirmek ilk noktayı düzeltti. Sonraki adımlarda önceki çarpanları taşımamak için operatörü her seferinde baştan kurmam gerekti.»',
 r'<table class="norm-grid"><caption>«Exact minima at r = 1 · M = 5|r = 1 için kesin minimumlar · M = 5»</caption><thead><tr><th scope="col">«Pauli sum|Pauli toplamı»</th><th scope="col">«Carry over|Biriktir»</th><th scope="col">«Start fresh|Baştan kur»</th></tr></thead><tbody><tr><th scope="row">«Original|Eski» · 2K</th><td>«0.04463915|0,04463915»</td><td>«0.26856345|0,26856345»</td></tr><tr><th scope="row">«Halved|Yarısı» · K</th><td>«0.02231957|0,02231957»</td><td class="norm-answer">«0.13428172|0,13428172»</td></tr></tbody></table>[[tex:E_{\rm VQE}\simeq E_0=s_{10}\frac{\pi}{16}\simeq 0.13428172]]<p class="cite">«39 independent statevector runs · SLSQP · Maximum absolute error 4.59 × 10⁻¹³|39 bağımsız durum vektörü hesabı · SLSQP · En büyük mutlak hata 4,59 × 10⁻¹³»</p>')]
+deck.extend([
+('«Where did the temperature enter?|Sıcaklık hesaba nerede girdi?»',
+'«In the first VQE experiment I set the thermal weights myself. This time I trace an outgoing mode backwards. The redshift near the last escaping ray fixes its phase. I use a massless scalar field and keep the geometry fixed.|İlk VQE deneyinde ısıl ağırlıkları kendim belirledim. Bu kez dışarı giden bir modu geriye izliyorum. Kaçabilen son ışının yakınındaki kırmızıya kayma fazı belirliyor. Geometriyi sabit tutup kütlesiz bir skaler alan kullanıyorum.»',
+r'[[tex:x=\kappa(v_H-v),\quad M\kappa=\frac14,\quad w=M\omega]][[tex:u\simeq u_0-\frac{1}{\kappa}\ln x]][[tex:e^{-i\omega u}\propto x^{4iw}]]<p class="cite"><a href="https://arxiv.org/pdf/gr-qc/0010055#page=21">Traschen · §5</a></p>',
+'presentation-hawking'),
+('«Reading the two signs|İki işareti okumak»',
+'«I take the inverse quantum Fourier transform of the windowed phase. From 53 pairs of frequencies I estimate a limiting probability ratio. At w = 0.12 an ideal 14-qubit simulation gives MT = 0.0397864. With 8,192 samples almost 19 negative bins are empty on average.|Pencerelenmiş fazın ters kuantum Fourier dönüşümünü alıyorum. 53 frekans çiftinin olasılık oranından sınır değeri kestiriyorum. w = 0,12 için ideal 14 kübitli benzetimde MT = 0,0397864 çıktı. 8.192 ölçümde ortalama 19’a yakın negatif frekans aralığı boş kaldı.»',
+r'[[tex:f(x)=e^{-x}x^{4iw},\quad 0<x<20]][[tex:\hat q=\lim_{\nu\to\infty}\frac{P(-\nu)}{P(+\nu)}]][[tex:M\widehat T=-\frac{w}{\ln\hat q},\quad MT_H=\frac{1}{8\pi}]]'),
+('«How much reaches infinity?|Sonsuza ne kadarı ulaşıyor?»',
+'«I pass the fitted ratio to a separate VQE circuit. Three qubit pairs store up to seven quanta. I combine the measured occupation with classical barrier transmission. Across 30 frequencies the band power is 0.0603% below the Bose integral on the same grid.|Kestirdiğim oranı ayrı bir VQE devresine veriyorum. Üç kübit çifti en çok yedi kuanta tutuyor. Ölçülen doluluğu klasik geçiş olasılıklarıyla birleştiriyorum. 30 frekansta bant gücü aynı ızgaradaki Bose integralinin %0,0603 altında.»',
+r'[[tex:\bar n_8=\sum_{j=0}^2 2^jP_j(1)]][[tex:M^2P_{[0.02,0.60]}=\int_{0.02}^{0.60}\frac{w\bar n_8}{2\pi}\sum_{\ell=0}^2(2\ell+1)\Gamma_\ell\,dw]][[tex:7.39667\times10^{-5}\quad\text{vs.}\quad7.40113\times10^{-5}]]'),
+('«When would I skip VQE?|VQE’yi ne zaman atlarım?»',
+'«Each pair has its own sinusoidal cost. Parallel Rotosolve gave the smallest median occupation error among four optimizers in all ten tests. With the thermal ratio already known, I can set the angles directly and spend every shot on readout.|Her çiftin maliyeti ayrı bir sinüs eğrisi. On karşılaştırmanın tamamında dört yöntem arasında en düşük ortanca doluluk hatasını paralel Rotosolve verdi. Isıl oranı biliyorsam açıları doğrudan ayarlayıp bütün ölçümleri okumaya ayırabilirim.»',
+r'[[tex:C_j=c_j+a_j\cos\theta_j+b_j\sin\theta_j]][[tex:\theta_j^\star=2\arctan(q^{2^j/2})]]<p class="cite">«5 frequencies · 2 budgets · 64 trials per method|5 frekans · 2 ölçüm bütçesi · yöntem başına 64 deneme» · <a href="https://arxiv.org/abs/1905.09692">Rotosolve</a></p>'),
+('«Where do I cut off the pairs?|Çiftleri nerede kesiyorum?»',
+'«Start in vacuum and evolve with a finite generator. At w = 0.02 with eight levels, the mean is 1.482. Cutting the thermal distribution after the evolution gives 1.385. More circuit steps cannot reconcile those two choices.|Vakumdan başlayıp sonlu üreteçle evrildiğimde w = 0,02 ve sekiz düzey için ortalama 1,482 kuanta buluyorum. Isıl dağılımı evrimden sonra kesince 1,385 çıkıyor. Adım sayısını artırmak bu iki seçimi eşdeğer kılmıyor.»',
+r'[[tex:U=e^{r(a^\dagger b^\dagger-ab)},\quad \tanh r=e^{-4\pi w}]][[tex:\langle n\rangle_\infty=\frac{1}{e^{8\pi w}-1}\simeq1.531]]<p class="cite"><a href="https://arxiv.org/pdf/2209.09980#page=3">«Two-mode squeezing|İki modlu sıkıştırma»</a></p>'),
+('«A wave packet has a bandwidth|Dalga paketinin bir bant genişliği var»',
+'«I checked a six-qubit split step in Qiskit and ran the full propagation with the classical FFT. At w = 0.12 and ℓ = 0, 48.1135% crosses the barrier. A stationary calculation weighted by the same packet predicts 48.1138%.|Altı kübitli bir adımı Qiskit ile sınayıp tüm yayılımı klasik FFT ile hesapladım. w = 0,12 ve ℓ = 0 için paketin %48,1135’i engeli geçti. Aynı paketin ağırlıklarıyla alınan durağan ortalama %48,1138 verdi.»',
+r'[[tex:y=R/M,\quad x=y+2\ln(y/2-1)]][[tex:U_\ell=(1-2/y)\left[\ell(\ell+1)/y^2+2/y^3\right\rbrack]][[tex:\langle\Gamma_\ell\rangle=\int |A(k)|^2\Gamma_\ell(k)\,dk]]<p class="cite">σ = 40 · Δτ = 0.25 · <a href="https://arxiv.org/abs/0806.2209">«Scalar barrier|Skaler engel»</a></p>')
+])
 slides=''
 for i,(title,story,formula,*anchor) in enumerate(deck):
  slide_id=f' id="{anchor[0]}"' if anchor else ''
  slides+='<article'+slide_id+(' hidden' if i else ' class="first"')+'><h2>'+title+'</h2><p>'+story+'</p><div class="slideformula">'+formula+'</div></article>'
 s=src.joinpath('page.template').read_text()
-for key,value in dict(PAPER_SECTION=src.joinpath('paper.in').read_text(),EQUATION_WALK=src.joinpath('equations.in').read_text(),SLIDECOUNT=str(len(deck)),EXPERIMENTS=src.joinpath('experiments.in').read_text(),ARCHIVE=src.joinpath('archive.in').read_text(),WIDTHS=widths,TOPICS=topics,LESSONS=lessons,RESOURCES=resources,SETUP=setup(False),IBMSET=setup(True),SLIDES=slides,ROOT_URL=repo+'/blob/main/',REPO_URL=repo).items():s=s.replace(key,value)
+for key,value in dict(PAPER_SECTION=src.joinpath('paper.in').read_text(),EQUATION_WALK=src.joinpath('equations.in').read_text(),SLIDECOUNT=str(len(deck)),HAWKING_LAB=src.joinpath('hawking.in').read_text(),EXPERIMENTS=src.joinpath('experiments.in').read_text(),ARCHIVE=src.joinpath('archive.in').read_text(),WIDTHS=widths,TOPICS=topics,LESSONS=lessons,RESOURCES=resources,SETUP=setup(False),IBMSET=setup(True),SLIDES=slides,ROOT_URL=repo+'/blob/main/',REPO_URL=repo).items():s=s.replace(key,value)
 s=re.sub(r'ICON\((\w+)\)',icon,s)
 for i,(slug,lang,suff) in enumerate([('index','en',''),('tr','tr','tr.')]):
  t=re.sub('«([^«»|]*)\\|([^«»]*)»',lambda m:m[i+1],s).replace('LANG',lang).replace('SUFFIX',suff)
@@ -197,7 +222,17 @@ def rows(name):
 def numeric_rows(name):
     return [{k: float(v) for k, v in row.items()} for row in rows(name)]
 
+def study_table(name):
+    return [{k: (v if k in ('case','method') else float(v) if v else None)
+             for k, v in row.items()} for row in rows(name)]
+
 data = {
+    'ray': numeric_rows('horizon_qft.csv'),
+    'counts': study_table('horizon_counts.csv'),
+    'thermalOpt': study_table('thermal_optimizers.csv'),
+    'squeeze': numeric_rows('squeezing.csv'),
+    'packet': study_table('wave_packet.csv'),
+    'flux': numeric_rows('horizon_flux.csv'),
     'normalization': numeric_rows('PHYS400-39-radius.csv'),
     'pairs': numeric_rows('pair_vqe.csv'),
     'sampling': numeric_rows('modern.csv'),
@@ -214,6 +249,6 @@ data = {
 }
 assert [len(data[k]) for k in ('sizes','fits','waves')]==[13,120,90] and len(data["thermal"])==30
 for ext in ('js','css'):
-    files = [src/(name+'.'+ext) for name in ('lab','archive','experiments')]
+    files = [src/(name+'.'+ext) for name in ('lab','archive','experiments','hawking')]
     values = ('const study='+json.dumps(data,separators=(',',':'))+';\n') if ext=='js' else ''
     (dist/('lab.'+ext)).write_text(values+'\n'.join(f.read_text() for f in files))

@@ -3,7 +3,7 @@
 *Schwarzschild geometrisinden esinlenen bir modelde deneme parçacığının temel durum enerjisinin varyasyonel kuantum yöntemiyle kestirimi*
 
 **Proje sitesi · [https://tihulu.github.io/400-Project-METU/tr.html](https://tihulu.github.io/400-Project-METU/tr.html)**  
-[English](README.md) · [32 slaytlık sunum](https://tihulu.github.io/400-Project-METU/tr.html#presentation) · [Denklemler](https://tihulu.github.io/400-Project-METU/tr.html#equations) · [39 yarıçapta düzeltme](https://tihulu.github.io/400-Project-METU/tr.html#normalization) · [2022 sonuçları](https://tihulu.github.io/400-Project-METU/tr.html#runs) · [Hawking deneyi](https://tihulu.github.io/400-Project-METU/tr.html#thermal-vqe) · [Kurulum](#sonuçları-yeniden-üret) · [Arşiv](#2022-arşivi)
+[English](README.md) · [38 slaytlık sunum](https://tihulu.github.io/400-Project-METU/tr.html#presentation) · [Denklemler](https://tihulu.github.io/400-Project-METU/tr.html#equations) · [39 yarıçapta düzeltme](https://tihulu.github.io/400-Project-METU/tr.html#normalization) · [2022 sonuçları](https://tihulu.github.io/400-Project-METU/tr.html#runs) · [Hawking deneyleri](https://tihulu.github.io/400-Project-METU/tr.html#hawking-lab) · [Kurulum](#sonuçları-yeniden-üret) · [Arşiv](#2022-arşivi)
 
 **Çağıl Benibol** · Orta Doğu Teknik Üniversitesi, Fizik Bölümü · PHYS 400 · 2022  
 Proje danışmanı · Dr. Osman Barış Malcıoğlu
@@ -231,6 +231,32 @@ $$
 
 Burada $q$ Boltzmann çarpanı, $w=M\omega$ ve $\Gamma_\ell$ dalganın eğrilik engelini geçme olasılığı. $w=0{,}02$ için sekiz düzeyle **1,38508**, tüm düzeylerle **1,53115** kuanta buldum. Devre sonlu dağılımı sayısal duyarlılık içinde veriyor. Özellikle düşük frekanslarda dışarıda kalan yüksek doluluklar önemli. [Düzey sayısını değiştir](https://tihulu.github.io/400-Project-METU/tr.html#thermal-vqe) · [Çalıştırılmış defter](notebooks/hawking-vqe.tr.ipynb) · [Python](further/pair_vqe.py) · [30 frekans](further/pair_vqe.csv)
 
+### Sıcaklığı baştan vermezsem ne olur?
+
+İlk devrede sıcaklığı zaten $q$ ile vermiştim. Peki bu oranı nereden bulabilirim? [İkinci deneyde](notebooks/horizon-qft.tr.ipynb) dışarı giden bir dalgayı geriye, kaçabilen son ışına doğru izledim. [Geç zaman yaklaşımında](https://arxiv.org/pdf/gr-qc/0010055#page=21) gelen ışınların zaman koordinatı $v$, sınır değer $v_H$’ye yaklaşıyor. Giden ışını $u$ ile gösteriyorum. Yüzey çekimi $\kappa=1/(4M)$.
+
+$$
+x=\kappa(v_H-v),\quad u\simeq u_0-\frac{\ln x}{\kappa},\qquad e^{-i\omega u}\propto x^{4iw}.
+$$
+
+Bu faza sayısal bir pencere uygulayıp ters kuantum Fourier dönüşümünü benzetimde çalıştırdım. Gelen dalganın aynı büyüklükteki pozitif ve negatif frekans bileşenlerini karşılaştırdım. Oranın yüksek frekanstaki sınırından ayrıntılı denge yoluyla sıcaklığa geçtim.
+
+$$
+\hat q=\lim_{\nu\to\infty}\frac{P(-\nu)}{P(+\nu)},\qquad M\widehat T=-\frac{w}{\ln\hat q}.
+$$
+
+$w=0{,}12$ için 14 kübitlik durum vektöründen **0,0397864** buldum. Referans değer $1/(8\pi)=0{,}0397887$. Sonra $\hat q$ değerini ayrı bir altı kübitlik VQE devresine verdim. Ölçtüğüm doluluğu klasik geçiş olasılıklarıyla birleştirince $0{,}02\le w\le0{,}60$ bandında ve $\ell\le2$ için $M^2P=7{,}39667\times10^{-5}$ çıktı. Aynı ızgaradaki Bose integrali $7{,}40113\times10^{-5}$ veriyor.
+
+En zor kısım seyrek çıkan frekansları saymak oldu. $w=0{,}60$ için 8.192 ölçümlük 64 denemenin hiçbirinden sonlu bir sıcaklık elde edemedim. Kırmızıya kaymayı ışın bağıntısıyla modele ben verdim. Giriş genliklerini hazırlama ve sonuçlara eğri uydurma işlemleri klasik. Bu benzetimler gerçek bir ufuktan gelen ışımayı ölçmüyor ve kuantum donanımında hız üstünlüğü göstermiyor.
+
+| Neyi değiştirdim? | Ne öğrendim? |
+| --- | --- |
+| [Yöntem ve ölçüm bütçesi](notebooks/thermal-optimizers.tr.ipynb) | 2.560 optimizasyon yaptım. On ayarın hepsinde dört yöntem arasındaki en düşük ortanca doluluk hatasını paralel Rotosolve verdi. Kübit çiftleri bağımsız. $q$ biliniyorsa açıları doğrudan $\theta_j=2\arctan(q^{2^j/2})$ seçebilirim. |
+| [Vakumdan çift üretimi](notebooks/squeezing.tr.ipynb) | $w=0{,}02$ için sekiz düzeyli üreteçle evrim 1,482 kuanta veriyor. Isıl dağılımı sonda kesersem 1,385 buluyorum. Devre adımlarını artırmak yalnızca ilk hesabı iyileştiriyor. |
+| [Dalga paketinin geçişi](notebooks/wave-packet.tr.ipynb) | $w=0{,}12$, $\ell=0$ ve $\sigma_x=40$ için geçiş olasılığını 0,481135 buldum. Aynı paketin ağırlıklarıyla alınan durağan ortalama 0,481138. Altı kübitlik bir adımı Qiskit ile sınadım, uzun evrimi klasik FFT ile hesapladım. |
+
+[Deneyleri değiştir](https://tihulu.github.io/400-Project-METU/tr.html#hawking-lab) · [33–38. slaytlar](https://tihulu.github.io/400-Project-METU/tr.html#presentation-hawking) · [Türetimler ve veriler](further/README.tr.md#hawking-studies)
+
 ### Aynı radyal ızgarada daha iyi bir sonuç alabilir miyim?
 
 16 noktalı kabukta on ideal devre beklenti değeriyle **dört modlu** bir matris kurdum. Temel durum enerjisinin ızgaradaki kesin değerden farkı $1{,}08\times10^{-9}$. Bu, iki modlu VQE hatasının yaklaşık ellide biri. Izgarayı sıklaştırınca sonuç hâlâ yaklaşık $2\times10^{-5}$ değişiyor. Bir de **örneklemeye dayalı kuantum köşegenleştirmeyi** denedim. 64 ölçümlük her denemede en az bir konum eksik kaldı. Klasik olarak en fazla iki konum ekleyince 64 denemenin 35’inde tüm baza ulaştım. Bu denemelerde matrisin tamamını klasik bilgisayarda çözüyorum. [Ölçüm sayısını değiştir](https://tihulu.github.io/400-Project-METU/tr.html#sampling) · [Yöntem ve kod](further/modern.tr.md) · [Çalıştırılmış defter](notebooks/modes.tr.ipynb)
@@ -261,10 +287,11 @@ python reproduction/test_model.py -v
 python reproduction/run.py
 python web/vqe_example.py
 python further/optimizers.py --check
+python further/horizon_qft.py --out results/horizon_qft.csv --readout results/horizon_counts.csv --flux results/horizon_flux.csv
 python web/source/verify.py
 ```
 
-Çıktıyı [39 yarıçap için referans değerlerle](reproduction/reference/radius.csv) ve [iki gürültüsüz denemeyle](reproduction/reference/comparison-tr.svg) karşılaştırabilirsin. [Dokuz tabloyu üretmek](further/README.tr.md#beş-hesabı-yeniden-çalıştırma) ve [siteyi derlemek](web/README.md) için komutları ilgili klasörlere koydum. [IBM Quantum örneğinde](notebooks/README.tr.md#ibm) `SEND_TO_QPU = False` bıraktım. Gerçek işlemciye iş göndermeden önce kotanı ve ücretleri kontrol et.
+Çıktıyı [39 yarıçap için referans değerlerle](reproduction/reference/radius.csv) ve [iki gürültüsüz denemeyle](reproduction/reference/comparison-tr.svg) karşılaştırabilirsin. [16 tabloyu üretmek](further/README.tr.md#beş-hesabı-yeniden-çalıştırma) ve [siteyi derlemek](web/README.md) için komutları ilgili klasörlere koydum. [IBM Quantum örneğinde](notebooks/README.tr.md#ibm) `SEND_TO_QPU = False` bıraktım. Gerçek işlemciye iş göndermeden önce kotanı ve ücretleri kontrol et.
 
 <a name="projede-yolunu-bul"></a>
 

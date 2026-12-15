@@ -2,7 +2,7 @@
 
 [Türkçe](README.tr.md) · [Project](../README.md) · [Worked notebook](../notebooks/radius-study.ipynb) · [My sources and slide corrections](sources.md)
 
-[Thermal VQE notebook](../notebooks/hawking-vqe.ipynb) · [Four-mode and sampling notebook](../notebooks/modes.ipynb) · [Try the experiments on GitHub Pages](https://tihulu.github.io/400-Project-METU/#further)
+[Thermal VQE notebook](../notebooks/hawking-vqe.ipynb) · [Four-mode and sampling notebook](../notebooks/modes.ipynb) · [Four new Hawking studies](#hawking-studies) · [Try the experiments on GitHub Pages](https://tihulu.github.io/400-Project-METU/#further)
 
 On slide 15 of my [2022 presentation](../Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf), I drew attention to the deviations at small radii. I can now separate three contributions to that plot. **The blue and red calculations used different operators, the red calculation depended on scan order, and some trial states were far above the minimum of their own operator.** The poster model has no threshold at $r=1$. Even if I identify $r$ with the [isotropic coordinate](https://arxiv.org/pdf/gr-qc/9608050#page=4), the throat lies at $r=M/2=2.5$ for this scan.
 
@@ -188,18 +188,123 @@ The four-mode result is 0.007884176710, compared with 0.007884175626 on the full
 
 [Notebook](../notebooks/modes.ipynb) · [Source](modern.py) · [Data](modern.csv) · [Adjust the shot budget](https://tihulu.github.io/400-Project-METU/#sampling) · [Tests](test_modern.py)
 
+<a name="hawking-studies"></a>
+
+## 8 · Where does the thermal factor come from?
+
+In 2022 I minimized the energy of a test particle. For Hawking radiation I need a different question. **If a distant observer sees a wave of one frequency, what frequencies did it contain before the collapse?** The energy from the original VQE never enters this calculation. I use $G=c=\hbar=k_B=1$ and $w=M\omega$ throughout.
+
+I follow [Traschen’s late-time approximation](https://arxiv.org/pdf/gr-qc/0010055#page=21). Let $u$ label outgoing rays and $v$ incoming rays. The last escaping ray has limiting label $v_H$. With surface gravity $\kappa=1/(4M)$, tracing a late wave backwards gives, up to a constant phase,
+
+$$
+z=\kappa(v_H-v)\propto e^{-\kappa u},\qquad
+e^{-i\omega u}\propto z^{ia},\qquad a=\omega/\kappa.
+$$
+
+For incoming frequency $\Omega>0$, $e^{-i\Omega v}\propto e^{+i\nu z}$ with $\nu=\Omega/\kappa$. Its Fourier coefficient therefore uses the **minus** sign. I apply a smooth numerical window $e^{-z}$. On the half-line this gives a useful check on the [frequency mixing](https://arxiv.org/pdf/gr-qc/0010055#page=22).
+
+$$
+F_\pm(\nu)=\int_0^\infty e^{-z}z^{ia}e^{\mp i\nu z}\,dz
+=\frac{\Gamma(1+ia)}{(1\pm i\nu)^{1+ia}},
+\qquad
+\log\frac{|F_-|^2}{|F_+|^2}=-4a\arctan\nu
+\xrightarrow{\nu\to\infty}-2\pi a .
+$$
+
+I load the amplitudes on $0<z<20$ classically and simulate an inverse quantum Fourier transform (QFT). For bins $k=12,\ldots,64$ I fit the log ratio to $c_0+c_1/\nu+c_3/\nu^3$ with $\nu=2\pi k/20$. The free intercept gives $q=e^{c_0}$ and $MT=-w/c_0$. At $w=0.12$ the 14-qubit statevector gives **0.0397864**, close to $1/(8\pi)=0.0397887$. The logarithmic ray relation and surface gravity are physical inputs. The finite window, grid and extrapolation limit the precision.
+
+**What if I only have counts?** With 8,192 simulated shots at that frequency I expect about 19 of the 53 negative-frequency bins to be empty. I fit the sign counts in each pair with a conditional binomial likelihood using the arctangent above. At $w=0.60$ none of 64 repeats gave a finite positive temperature at this budget. Blank entries in the table record that failure.
+
+I pass the **ideal** fitted $q$ at each frequency to the six-qubit VQE in §6, then use the classical transmissions in §4. On the same grid and with the same trapezoid rule as §5 I get $M^2P_{\rm band}=7.39667\times10^{-5}$. Removing the eight-level cutoff while keeping the fitted ratios gives $7.40135\times10^{-5}$. The comparison separates the occupation cutoff from the Fourier fit.
+
+[Notebook](../notebooks/horizon-qft.ipynb) · [Code](horizon_qft.py) · [Fits](horizon_qft.csv) · [Counts](horizon_counts.csv) · [Spectrum](horizon_flux.csv) · [Tests](test_horizon_qft.py)
+
+## 9 · Is VQE worth the shots here?
+
+For a controlled comparison I go back to the known $q=e^{-8\pi w}$ of §6. The pair amplitudes give the exact angles directly. With three bits per register I need only three rotations and three CX gates.
+
+$$
+\theta_j=2\arctan\!\left(q^{2^j/2}\right),\qquad
+\epsilon=\left|n_{\rm estimate}-\langle N_A\rangle_8\right|.
+$$
+
+I sampled the ideal $X,Y,Z$ measurements at five frequencies with 3,456 or 27,648 training shots. Each optimizer gets the same 64 starting points. Here are the median absolute errors at $w=0.12$ with the larger budget. I evaluate the fitted state exactly first, then estimate its occupation again with 8,192 independent shots. Both columns use the same finite target, 0.051525.
+
+| Preparation | Training settings | Exact evaluation after fit | Final readout |
+|---|---:|---:|---:|
+| Direct angles | 0 | 0 | 0.00189 |
+| Parallel pair fits | 9 | 0.00183 | 0.00220 |
+| [Parameter-shift descent](https://arxiv.org/abs/1811.11184) | 216 | 0.00215 | 0.00330 |
+| [SPSA](https://doi.org/10.1109/9.119632) | 216 | 0.00438 | 0.00482 |
+| Serial [Rotosolve](https://arxiv.org/abs/1905.09692) | 27 | 0.00628 | 0.00635 |
+
+I would use the direct angles for this state. For the parallel fit I keep each pair’s cost separate and shift all three angles at once. Three angle settings in three bases suffice because the pairs are independent. Coupling them would invalidate that shortcut. Even the direct circuit has sampling error in the last column.
+
+[Notebook](../notebooks/thermal-optimizers.ipynb) · [Code](thermal_optimizers.py) · [All 45 comparisons](thermal_optimizers.csv) · [Tests](test_thermal_optimizers.py)
+
+## 10 · What changes if I create the pairs from vacuum?
+
+I can also start in the vacuum and simulate [two-mode squeezing](https://arxiv.org/pdf/2209.09980#page=3). I supply the Hawking scale through the squeezing strength $s$ (called `r` in the CSV). Here $a$ and $b$ annihilate a quantum in their respective modes.
+
+$$
+|\Psi\rangle=e^{sG}|0,0\rangle,\qquad
+G=a^\dagger b^\dagger-ab,\qquad \tanh s=e^{-4\pi w}.
+$$
+
+$$
+G|n,n\rangle=(n+1)|n+1,n+1\rangle-n|n-1,n-1\rangle .
+$$
+
+Every step preserves equal occupations. I encode the common $n$ in Gray code so neighbours differ by one bit. I split the transitions by even or odd starting level and alternate half, full and half steps [symmetrically](https://arxiv.org/pdf/1901.00564#page=9). After decoding to binary, CX gates map $|0,n\rangle$ to $|n,n\rangle$.
+
+At $w=0.02$ I get four different mean occupations.
+
+| Calculation | Mean |
+|---|---:|
+| Six-qubit circuit, 32 steps, 393 CX before routing | 1.480198 |
+| Exact exponential of the eight-level generator | 1.481605 |
+| Keep the first eight levels of the infinite state and renormalize, as in §6 | 1.385084 |
+| Infinite state, $\sinh^2 s$ | 1.531149 |
+
+**The order matters.** Cutting the generator removes the transition from 7 to 8 throughout the evolution. Projecting the final state changes only the result at the end. Taking smaller steps brings the first row towards the second. I vary the number of levels separately to study the cutoff.
+
+[Notebook](../notebooks/squeezing.ipynb) · [Code](squeezing.py) · [90 circuits](squeezing.csv) · [Tests](test_squeezing.py)
+
+## 11 · How much of a wave packet reaches the far side?
+
+The other factor in the spectrum is transmission. I launch a Gaussian packet from the horizon side of the [scalar barrier](https://arxiv.org/pdf/0806.2209#page=1). In the coordinates $x=r_*/M$ and $y=R/M$ of §4, the stationary equation is
+
+$$
+(-\partial_x^2+U_\ell)u=w^2u,\qquad
+U_\ell=\left(1-\frac2y\right)
+\left(\frac{\ell(\ell+1)}{y^2}+\frac2{y^3}\right).
+$$
+
+The potential is diagonal in position and the kinetic term in momentum. With $F$ the negative-exponent Fourier transform, one [split-operator step](https://arxiv.org/pdf/0801.2986#page=2) is
+
+$$
+e^{-iU_\ell\Delta\tau/2}F^\dagger e^{-ik^2\Delta\tau}F e^{-iU_\ell\Delta\tau/2}.
+$$
+
+Here $\tau$ is an auxiliary parameter for scattering. Physical Schwarzschild time would require the relativistic wave equation. I simulate one step with Qiskit and use classical FFTs for the long runs. After the packets separate I sum the probability at $x\ge0$. I compare it with the stationary transmission averaged over the incoming momentum distribution.
+
+At $w=0.12$, $\ell=0$ the narrow packet on a 12-qubit grid gives **0.481854** after 22,000 steps. The independent average gives **0.481857** and the single-frequency value is 0.482123. For $\ell=2$ the transmission is so small that the initial Gaussian tail matters. Moving the packet centre from $-480$ to $-640$ changes the result from $3.47503\times10^{-7}$ to $3.46675\times10^{-7}$ (see the [extra check](wave_packet.py#L22-L32)). This experiment measures what fraction of an incident wave gets through. Emission requires the separate mode calculation.
+
+[Notebook](../notebooks/wave-packet.ipynb) · [Code](wave_packet.py) · [30 scattering runs](wave_packet.csv) · [Tests](test_wave_packet.py)
+
 <a name="reproduce-the-four-calculations"></a>
 
 <a name="reproduce-the-five-calculations"></a>
 
 ## Reproduce the calculations
 
-From the repository root in an activated [Python 3.12 environment](../notebooks/README.md), run the following in Bash. The notebook reads the bundled CSVs and repeats selected calculations. The scripts below regenerate the complete tables separately.
+From the repository root in an activated [Python 3.12 environment](../notebooks/README.md), run the following in Bash. The notebooks use the bundled tables and repeat selected calculations. The commands below regenerate all 16 tables in `results/`. The `--flux` option in `horizon_qft.py` reads [the bundled scattering table](scattering.csv).
 
 ```bash
 python -m pip install -r notebooks/requirements.txt
-export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 RAYON_NUM_THREADS=1
 mkdir -p results
+python further/hawkingrad_fixed.py --source hawkingrad.py --out results
 python further/hamiltonian.py --out results
 python -m unittest discover -s further
 python further/radius_audit.py --out results/radius_audit.csv
@@ -210,7 +315,12 @@ python further/scattering.py --out results/scattering.csv
 python further/hawking.py --input results/scattering.csv --out results/hawking.csv
 python further/pair_vqe.py --input results/scattering.csv --out results/pair_vqe.csv
 python further/modern.py --out results
+python further/horizon_qft.py --out results/horizon_qft.csv \
+    --readout results/horizon_counts.csv --flux results/horizon_flux.csv
+python further/thermal_optimizers.py --out results/thermal_optimizers.csv
+python further/squeezing.py --out results/squeezing.csv
+python further/wave_packet.py --out results/wave_packet.csv
 python -m jupyterlab notebooks/radius-study.ipynb
 ```
 
-`--check` validates the bundled optimizer angles, probabilities, counts and energies against Qiskit and the Fourier matrix. Compare the nine output tables with the files here by row count (100, 7, 216, 121, 13, 90, 30, 30, 9), energies and residuals. The last digits and optimizer paths can vary across platforms.
+`--check` validates the bundled optimizer angles, probabilities, counts and energies against Qiskit and the Fourier matrix. Compare the energies and residuals with the tables here. The first ten tables have 39, 100, 7, 216, 121, 13, 90, 30, 30 and 9 data rows in command order. The three Fourier tables have 15, 10 and 30 rows, followed by 45 optimizer comparisons, 90 squeezing circuits and 30 packet runs. The last digits and optimizer paths can vary across platforms.

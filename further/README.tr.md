@@ -2,7 +2,7 @@
 
 [English](README.md) · [Proje](../README.tr.md) · [Adım adım Jupyter defteri](../notebooks/radius-study.tr.ipynb) · [Kaynaklarım ve slaytlara ilişkin düzeltmelerim](sources.tr.md)
 
-[Isıl VQE defteri](../notebooks/hawking-vqe.tr.ipynb) · [Dört mod ve örnekleme defteri](../notebooks/modes.tr.ipynb) · [Deneyleri GitHub Pages’te aç](https://tihulu.github.io/400-Project-METU/tr.html#further)
+[Isıl VQE defteri](../notebooks/hawking-vqe.tr.ipynb) · [Dört mod ve örnekleme defteri](../notebooks/modes.tr.ipynb) · [Hawking ışıması için dört yeni deney](#hawking-studies) · [Deneyleri GitHub Pages’te aç](https://tihulu.github.io/400-Project-METU/tr.html#further)
 
 [2022’deki sunumumun](../Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf) 15. slaytında özellikle küçük yarıçaplardaki sapmalara dikkat çekmiştim. Grafiğe yeniden baktığımda üç ayrı etki görüyorum. **Mavi ve kırmızı eğriler için farklı operatörler kullanmışım. Kırmızı eğri tarama sırasına bağlı. Bazı deneme durumlarının enerjisi de kendi operatörlerinin alt sınırının epey üzerinde kalmış.** Posterdeki modelde $r=1$ noktasında bir eşik yok. $r$ değerini [izotropik koordinat](https://arxiv.org/pdf/gr-qc/9608050#page=4) olarak yorumlasam bile bu taramada boğaz $r=M/2=2{,}5$ noktasında.
 
@@ -188,18 +188,123 @@ Dört modla 0,007884176710, 16 noktalı ızgaranın tamamında 0,007884175626 el
 
 [Defter](../notebooks/modes.tr.ipynb) · [Kod](modern.py) · [Veri](modern.csv) · [Ölçüm sayısını değiştir](https://tihulu.github.io/400-Project-METU/tr.html#sampling) · [Testler](test_modern.py)
 
+<a name="hawking-studies"></a>
+
+## 8 · Isıl dağılım nereden geliyor?
+
+2022’de bir test parçacığının en düşük enerjisini aramıştım. Hawking ışıması için başka bir soruyla başladım. **Uzaktaki gözlemcinin tek frekansta gördüğü dalgayı geriye doğru izlersem yıldız çökmeden önce hangi frekansları görürüm?** İlk VQE hesabındaki enerji bu hesaba girmiyor. Aşağıda $G=c=\hbar=k_B=1$ ve $w=M\omega$ alıyorum.
+
+[Traschen’in geç zaman yaklaşımında](https://arxiv.org/pdf/gr-qc/0010055#page=21) dışarı giden ışınları $u$, içeri gelenleri $v$ ile etiketliyorum. Dışarı kaçabilen son ışının sınır değeri $v_H$. Yüzey çekimi $\kappa=1/(4M)$ için dalgayı geriye doğru izleyince sabit bir faz dışında şu bağıntıyı elde ediyorum.
+
+$$
+z=\kappa(v_H-v)\propto e^{-\kappa u},\qquad
+e^{-i\omega u}\propto z^{ia},\qquad a=\omega/\kappa.
+$$
+
+Gelen dalganın frekansı $\Omega>0$ ise $\nu=\Omega/\kappa$ için $e^{-i\Omega v}\propto e^{+i\nu z}$. Dolayısıyla Fourier katsayısını hesaplarken üstelde **eksi** işaretini kullanıyorum. Sayısal hesapta dalgayı $e^{-z}$ ile yumuşak biçimde sönümlendiriyorum. Bu seçimle [frekansların karışımını](https://arxiv.org/pdf/gr-qc/0010055#page=22) yarı sonsuz aralıkta analitik olarak da kontrol edebiliyorum.
+
+$$
+F_\pm(\nu)=\int_0^\infty e^{-z}z^{ia}e^{\mp i\nu z}\,dz
+=\frac{\Gamma(1+ia)}{(1\pm i\nu)^{1+ia}},
+\qquad
+\log\frac{|F_-|^2}{|F_+|^2}=-4a\arctan\nu
+\xrightarrow{\nu\to\infty}-2\pi a .
+$$
+
+$0<z<20$ aralığındaki genlikleri klasik bilgisayarda hazırlayıp ters kuantum Fourier dönüşümünü (QFT) devrede benzetiyorum. $k=12,\ldots,64$ ve $\nu=2\pi k/20$ için oranın logaritmasına $c_0+c_1/\nu+c_3/\nu^3$ eğrisini uyduruyorum. Serbest bıraktığım $c_0$ katsayısından $q=e^{c_0}$ ve $MT=-w/c_0$ çıkıyor. $w=0{,}12$ için 14 kübitlik durum vektöründen **0,0397864** buldum. Beklenen değer $1/(8\pi)=0{,}0397887$. Işınlar arasındaki logaritmik bağıntı ve yüzey çekimi modelin fiziksel girdileri. Aralığın uzunluğu, ızgara çözünürlüğü ve dışa kestirim hassasiyeti sınırlıyor.
+
+**Elimde yalnızca ölçüm sonuçları varsa ne olur?** Aynı frekansta 8.192 ölçüm yaptığımda 53 negatif frekans aralığından ortalama 19’unun boş kalmasını bekliyorum. Her frekans çiftinde artı ve eksi işaretli sonuçların sayılarını, yukarıdaki arktanjant bağıntısına dayanan koşullu binom modeliyle değerlendiriyorum. $w=0{,}60$ için bu ölçüm sayısıyla 64 tekrarın hiçbirinde sonlu ve pozitif bir sıcaklık elde edemedim. Tablodaki boş hücrelerin nedeni bu.
+
+Her frekans için **ideal durum vektöründen** bulduğum $q$ değerini 6. bölümdeki altı kübitli VQE’ye veriyorum. Ardından 4. bölümdeki klasik geçiş olasılıklarını kullanıyorum. 5. bölümdeki ızgara ve yamuk kuralıyla $M^2P_{\rm bant}=7{,}39667\times10^{-5}$ buldum. Aynı $q$ değerleriyle sekiz düzey sınırını kaldırınca sonuç $7{,}40135\times10^{-5}$ oluyor. Böylece düzey sayısından gelen hatayı Fourier hesabındaki hatadan ayırabiliyorum.
+
+[Defter](../notebooks/horizon-qft.tr.ipynb) · [Kod](horizon_qft.py) · [Kestirimler](horizon_qft.csv) · [Sayımlar](horizon_counts.csv) · [Spektrum](horizon_flux.csv) · [Testler](test_horizon_qft.py)
+
+## 9 · Bu durumda VQE için ölçüm yapmaya değer mi?
+
+Yöntemleri karşılaştırmak için 6. bölümdeki bilinen $q=e^{-8\pi w}$ değerine döndüm. Her kübit çiftinin genlikleri doğru açıyı zaten veriyor. Yazmaç başına üç bit seçince üç döndürme ve üç CX kapısı yetiyor.
+
+$$
+\theta_j=2\arctan\!\left(q^{2^j/2}\right),\qquad
+\epsilon=\left|n_{\rm kestirim}-\langle N_A\rangle_8\right|.
+$$
+
+Beş frekansta, optimizasyon başına 3.456 veya 27.648 ölçüm ayırarak ideal $X,Y,Z$ sonuçlarını örnekledim. Her yöntemi aynı 64 başlangıç noktasından çalıştırdım. Tabloda $w=0{,}12$ için yüksek ölçüm bütçesiyle elde ettiğim mutlak hataların ortancası var. Önce bulunan açılardaki beklenti değerini tam olarak hesapladım. Sonra aynı durumu 8.192 bağımsız ölçümle okudum. İki sütunda da hedef, sekiz düzey için 0,051525.
+
+| Hazırlama yöntemi | Devre ve baz ayarı sayısı | Bulunan açılarla tam hesap | Son ölçüm |
+|---|---:|---:|---:|
+| Doğrudan açılar | 0 | 0 | 0,00189 |
+| Çiftleri paralel çözme | 9 | 0,00183 | 0,00220 |
+| [Parametre kaydırmalı gradyan inişi](https://arxiv.org/abs/1811.11184) | 216 | 0,00215 | 0,00330 |
+| [SPSA](https://doi.org/10.1109/9.119632) | 216 | 0,00438 | 0,00482 |
+| Sıralı [Rotosolve](https://arxiv.org/abs/1905.09692) | 27 | 0,00628 | 0,00635 |
+
+Bu durum için açıları doğrudan hesaplardım. Paralel yöntemde her çiftin maliyetini ayrı tutup üç açıyı aynı anda kaydırıyorum. Çiftler bağımsız olduğundan üç açı seçimini üç bazda ölçmek yetiyor. Çiftler birbirleriyle etkileşseydi bu kestirme geçerliliğini yitirirdi. Son sütunda doğrudan hazırladığım devrede bile örnekleme hatası var.
+
+[Defter](../notebooks/thermal-optimizers.tr.ipynb) · [Kod](thermal_optimizers.py) · [45 karşılaştırma](thermal_optimizers.csv) · [Testler](test_thermal_optimizers.py)
+
+## 10 · Çiftleri vakumdan üretirsem ne değişir?
+
+Bir başka yol da vakumdan başlayıp [iki modlu sıkıştırmayı](https://arxiv.org/pdf/2209.09980#page=3) benzetmek. Hawking sıcaklığını bu kez sıkıştırma parametresi $s$ üzerinden veriyorum. CSV dosyasında bu parametrenin adı `r`. Burada $a$ ve $b$ kendi modlarında birer kuantum yok eden operatörler.
+
+$$
+|\Psi\rangle=e^{sG}|0,0\rangle,\qquad
+G=a^\dagger b^\dagger-ab,\qquad \tanh s=e^{-4\pi w}.
+$$
+
+$$
+G|n,n\rangle=(n+1)|n+1,n+1\rangle-n|n-1,n-1\rangle .
+$$
+
+İki modun doluluk sayıları her adımda eşit kalıyor. Ortak $n$ değerini Gray koduyla yazınca komşu düzeyler yalnızca bir bitte ayrılıyor. Geçişleri alt düzeyin tek ya da çift olmasına göre ayırıp [simetrik olarak](https://arxiv.org/pdf/1901.00564#page=9) yarım, tam, yarım adımlarla uyguluyorum. İkili gösterime dönünce CX kapılarıyla $|0,n\rangle$ durumunu $|n,n\rangle$ durumuna taşıyorum.
+
+$w=0{,}02$ için dört farklı ortalama doluluk buldum.
+
+| Hesap | Ortalama |
+|---|---:|
+| Altı kübit, 32 adım, fiziksel bağlantılara uyarlamadan önce 393 CX | 1,480198 |
+| Sekiz düzeyle sınırlı üretecin tam matris üsteli | 1,481605 |
+| 6. bölümdeki gibi sonsuz durumun ilk sekiz düzeyini tutup yeniden normlama | 1,385084 |
+| Sınırsız durum, $\sinh^2 s$ | 1,531149 |
+
+**İşlem sırası sonucu değiştiriyor.** Üreteci kesersem 7’den 8’e geçişi evrim boyunca kaldırmış oluyorum. Son durumu kesersem yalnızca en sonda hangi düzeyleri tutacağıma karar veriyorum. Adımları küçülttükçe ilk satır ikinciye yaklaşıyor. Kesme hatasını incelemek için düzey sayısını ayrıca değiştiriyorum.
+
+[Defter](../notebooks/squeezing.tr.ipynb) · [Kod](squeezing.py) · [90 devre](squeezing.csv) · [Testler](test_squeezing.py)
+
+## 11 · Dalga paketinin ne kadarı engeli geçiyor?
+
+Spektrumdaki diğer çarpan geçiş olasılığı. [Skaler alanın gördüğü potansiyel engeline](https://arxiv.org/pdf/0806.2209#page=1) ufuk tarafından bir Gauss dalga paketi gönderiyorum. 4. bölümdeki $x=r_*/M$ ve $y=R/M$ koordinatlarında durağan denklem şu biçimi alıyor.
+
+$$
+(-\partial_x^2+U_\ell)u=w^2u,\qquad
+U_\ell=\left(1-\frac2y\right)
+\left(\frac{\ell(\ell+1)}{y^2}+\frac2{y^3}\right).
+$$
+
+Potansiyel konum bazında, kinetik terim momentum bazında köşegen. $F$ negatif üslü Fourier dönüşümüyse [operatörü ayırarak](https://arxiv.org/pdf/0801.2986#page=2) tek adımı şöyle yazabiliyorum.
+
+$$
+e^{-iU_\ell\Delta\tau/2}F^\dagger e^{-ik^2\Delta\tau}F e^{-iU_\ell\Delta\tau/2}.
+$$
+
+Burada $\tau$ saçılmayı hesaplamak için kullandığım yardımcı bir parametre. Schwarzschild zamanındaki fiziksel evrim için göreli dalga denklemini çözmek gerekir. Bir adımı Qiskit ile benzetip uzun hesaplarda klasik hızlı Fourier dönüşümü kullanıyorum. Yansıyan ve geçen paketler ayrılınca $x\ge0$ bölgesindeki olasılığı topluyorum. Karşılaştırma için durağan geçiş olasılığının, gelen paketin momentum dağılımına göre ağırlıklı ortalamasını alıyorum.
+
+$w=0{,}12$ ve $\ell=0$ için momentum dağılımı dar paketi 12 kübitlik ızgarada 22.000 adım ilerletince **0,481854** buldum. Bağımsız ortalama **0,481857**, tek frekans için sonuç 0,482123. $\ell=2$ olduğunda geçiş olasılığı o kadar küçük ki başlangıçtaki Gauss dağılımının kuyruğu bile sonucu etkiliyor. Paketin merkezini $-480$ konumundan $-640$ konumuna taşıdığım [ek hesapta](wave_packet.py#L22-L32) sonuç $3{,}47503\times10^{-7}$ değerinden $3{,}46675\times10^{-7}$ değerine indi. Bu deney, gelen dalganın ne kadarının geçtiğini ölçüyor. Işımayı bulmak için ayrıca modların nasıl karıştığını hesaplamak gerekiyor.
+
+[Defter](../notebooks/wave-packet.tr.ipynb) · [Kod](wave_packet.py) · [30 saçılma hesabı](wave_packet.csv) · [Testler](test_wave_packet.py)
+
 <a name="dört-hesabı-yeniden-çalıştırma"></a>
 
 <a name="beş-hesabı-yeniden-çalıştırma"></a>
 
 ## Hesapları yeniden çalıştırma
 
-Deponun ana klasöründe [Python 3.12 ortamını](../notebooks/README.tr.md) etkinleştirip aşağıdaki komutları Bash’te çalıştır. Defter, depodaki CSV dosyalarını okur ve seçilen hesapları tekrarlar. Betikler dokuz tablonun tamamını ayrı bir klasörde yeniden üretir.
+Deponun ana klasöründe [Python 3.12 ortamını](../notebooks/README.tr.md) etkinleştirip aşağıdaki komutları Bash’te çalıştır. Defterler depodaki tabloları kullanıp seçili hesapları tekrarlar. Aşağıdaki komutlar 16 tabloyu `results/` klasöründe yeniden üretir. `horizon_qft.py` içindeki `--flux` seçeneği [depodaki saçılma tablosunu](scattering.csv) okur.
 
 ```bash
 python -m pip install -r notebooks/requirements.txt
-export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 RAYON_NUM_THREADS=1
 mkdir -p results
+python further/hawkingrad_fixed.py --source hawkingrad.py --out results
 python further/hamiltonian.py --out results
 python -m unittest discover -s further
 python further/radius_audit.py --out results/radius_audit.csv
@@ -210,7 +315,12 @@ python further/scattering.py --out results/scattering.csv
 python further/hawking.py --input results/scattering.csv --out results/hawking.csv
 python further/pair_vqe.py --input results/scattering.csv --out results/pair_vqe.csv
 python further/modern.py --out results
+python further/horizon_qft.py --out results/horizon_qft.csv \
+    --readout results/horizon_counts.csv --flux results/horizon_flux.csv
+python further/thermal_optimizers.py --out results/thermal_optimizers.csv
+python further/squeezing.py --out results/squeezing.csv
+python further/wave_packet.py --out results/wave_packet.csv
 python -m jupyterlab notebooks/radius-study.tr.ipynb
 ```
 
-`--check` seçeneği, kayıtlı optimizasyon sonuçlarındaki açıları, olasılıkları, sayımları ve enerjileri Qiskit ve Fourier matrisiyle denetler. Ürettiğin dokuz tablonun satır sayılarını (100, 7, 216, 121, 13, 90, 30, 30, 9), enerjilerini ve artıklarını buradaki dosyalarla karşılaştırabilirsin. Son basamaklar ve optimizasyonun izlediği yol platforma göre değişebilir.
+`--check` seçeneği, kayıtlı optimizasyon sonuçlarındaki açıları, olasılıkları, sayımları ve enerjileri Qiskit ve Fourier matrisiyle denetler. Enerjileri ve artıkları buradaki tablolarla karşılaştırabilirsin. Komut sırasıyla ilk on tabloda başlık dışında 39, 100, 7, 216, 121, 13, 90, 30, 30 ve 9 satır var. Üç Fourier tablosunda 15, 10 ve 30 satır bulunuyor. Son üç tabloda 45 optimizasyon karşılaştırması, 90 sıkıştırma devresi ve 30 dalga paketi hesabı var. Son basamaklar ve optimizasyonun izlediği yol platforma göre değişebilir.

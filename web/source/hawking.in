@@ -1,0 +1,69 @@
+<section class="wrap" id="hawking-lab">
+<div class="eyebrow">«Hawking radiation · Numerical experiments|Hawking ışıması · Sayısal deneyler»</div>
+<h2>«Can the circuit tell me the temperature?|Devre bana sıcaklığı söyleyebilir mi?»</h2>
+<p class="intro">«In my <a href="#thermal-vqe">first circuit</a> I gave VQE the temperature. Here I start one step earlier, with the phase of a light ray traced back towards the horizon. I use a massless scalar field on a fixed Schwarzschild background. The particle energy from 2022 never enters this calculation.|<a href="#thermal-vqe">İlk devrede</a> sıcaklığı VQE’ye ben verdim. Burada bir adım geriden başlıyorum. Ufka doğru geriye izlediğim bir ışık ışınının fazına bakıyorum. Sabit Schwarzschild geometrisinde kütlesiz bir skaler alan kullanıyorum. 2022’de hesapladığım parçacık enerjisi bu hesaba girmiyor.»</p>
+<div class="hl-menu" role="group" aria-label="«Choose an experiment|Deney seç»">
+<button data-study="ray" aria-controls="hl-ray" aria-pressed="true">01 &nbsp; «Horizon &amp; QFT|Ufuk ve QFT»</button>
+<button data-study="fit" aria-controls="hl-fit" aria-pressed="false">02 &nbsp; «VQE optimizers|VQE yöntemleri»</button>
+<button data-study="pair" aria-controls="hl-pair" aria-pressed="false">03 &nbsp; «Pair creation|Çift üretimi»</button>
+<button data-study="wave" aria-controls="hl-wave" aria-pressed="false">04 &nbsp; «Transmission|Geçiş»</button>
+</div>
+<article id="hl-ray" class="labpair">
+<div><h3>«A temperature from two Fourier components|İki Fourier bileşeninden sıcaklığa»</h3>
+<p>«In units with G = c = ℏ = kᵦ = 1, the surface gravity is κ = 1/(4M). The last escaping ray has advanced time v approaching vₕ. Late retarded time u grows logarithmically as the gap shrinks.|G = c = ℏ = kᵦ = 1 birimlerinde yüzey çekimi κ = 1/(4M). Kaçabilen ışınların ileri zaman koordinatı v, sınır değer vₕ’ye yaklaşırken gecikmeli zaman u logaritmik olarak büyüyor.»</p>
+<div class="eq">[[tex:x=\kappa(v_H-v),\quad u\simeq u_0-\frac{\ln x}{\kappa}]][[tex:e^{-i\omega u}\propto x^{4iw},\qquad w=M\omega]]</div>
+<p>«I load the phase with an exponential window on 0 &lt; x &lt; 20. An inverse quantum Fourier transform separates positive and negative frequencies. From 53 pairs of bins I extrapolate the log ratio to large incoming frequency ν. Detailed balance gives the temperature.|0 &lt; x &lt; 20 aralığında faza üstel bir pencere uyguluyorum. Ters kuantum Fourier dönüşümü pozitif ve negatif frekansları ayırıyor. 53 frekans çiftinden logaritmik oranın yüksek gelen frekans sınırını kestiriyorum. Ayrıntılı denge sıcaklığı veriyor.»</p>
+<div class="eq">[[tex:c_0=\lim_{\nu\to\infty}\ln\frac{P(-\nu)}{P(+\nu)},\quad M\widehat T=-\frac{w}{c_0}]]</div>
+<p>«I pass the ratio to a separate six-qubit VQE circuit and combine its mean occupation with classical transmission probabilities. On a common grid of 30 frequencies the band power differs by 0.0603% from the Bose result. The ray map supplies the physics. I load the amplitudes and fit the output classically.|Oranı ayrı bir altı kübitlik VQE devresine aktarıyorum. Ortalama doluluğu klasik geçiş olasılıklarıyla birleştiriyorum. Aynı 30 frekansta bant gücü Bose hesabından %0,0603 farklı. Fizik ışın bağıntısından geliyor. Genlikleri hazırlama ve sonuçlara eğri uydurma adımları klasik.»</p>
+<p class="hl-links"><a href="ROOT_URLnotebooks/horizon-qft.SUFFIXipynb">«Run the notebook|Defteri çalıştır» →</a> · <a href="https://arxiv.org/pdf/gr-qc/0010055#page=21">Traschen §5</a> · <a href="ROOT_URLfurther/horizon_qft.py">Python</a> · <a href="ROOT_URLfurther/horizon_counts.csv">«Counts|Sayımlar»</a></p>
+</div>
+<div class="bench">
+<div class="hl-controls"><label>«Frequency|Frekans» · Mω<select data-w></select></label><label>«QFT qubits|QFT kübitleri»<select id="hl-bits"><option>10</option><option>12</option><option selected>14</option></select></label></div>
+<figure class="hl-figure"><figcaption>«Power spectrum · 14 qubits + 6 qubits|Güç spektrumu · 14 kübit + 6 kübit»<br>10⁴ M dP/dω · «horizontal axis|yatay eksen» Mω</figcaption><svg class="studyplot" id="hl-spectrum" viewBox="0 0 450 175" role="img" aria-label="«Outgoing scalar power per dimensionless frequency with the selected point marked|Boyutsuz frekans başına dışarı giden skaler güç ve seçilen nokta»"></svg>
+<div id="hl-point"></div></figure>
+<dl id="hl-temperature" aria-live="polite"></dl>
+<label for="hl-shots">«Simulated shots · 14 qubits only|Benzetimde ölçüm sayısı · yalnızca 14 kübit»</label><select id="hl-shots"><option>8192</option><option>131072</option></select>
+<dl id="hl-readout" aria-live="polite"></dl>
+<p class="hl-note">«Finite counts need a different fit. I use the sign of each detected frequency with the expected window shape. The interval spans percentiles 10–90 among successful runs. When few succeed, even the median is unreliable.|Sonlu sayımda farklı bir kestirim kullanıyorum. Her frekansın işaretini ve pencerenin beklenen biçimini hesaba katıyorum. Aralık, sonuç alınan denemelerin 10. ve 90. yüzdelikleri arasında. Az sayıda deneme sonuç verirse ortancaya da güvenemeyiz.»</p>
+</div></article>
+<article id="hl-fit" class="labpair" hidden>
+<div><h3>«How much does training buy me?|Optimizasyon bana ne kazandırıyor?»</h3>
+<p>«I fix the thermal ratio here so I can isolate training error. Each of three independent qubit pairs stores one binary digit of n and its copy. A projector penalizes the part of each pair outside its target state.|Eğitim hatasını ayırmak için burada ısıl oranı sabitliyorum. Üç bağımsız kübit çiftinin her biri n sayısının bir bitini ve kopyasını tutuyor. Her çiftin hedef durum dışında kalan bileşenini bir izdüşümle ölçüyorum.»</p>
+<div class="eq">[[tex:q=e^{-8\pi w},\quad t_j=q^{2^j/2}]][[tex:|\phi_j\rangle=\frac{|00\rangle+t_j|11\rangle}{\sqrt{1+t_j^2}}]][[tex:H_{\rm prep}=\sum_{j=0}^2(I-|\phi_j\rangle\langle\phi_j|)]]</div>
+<p>«The cost for each pair is a single sinusoid. I can fit all three in parallel from the same three angle settings. That explains why parallel Rotosolve works so well here. If I know the angles, I can also skip training entirely.|Her çiftin maliyeti tek bir sinüs eğrisi. Aynı üç açı ayarıyla üç eğriyi birden belirleyebiliyorum. Paralel Rotosolve’un burada iyi çalışmasının nedeni bu. Açıları biliyorsam eğitimi tümüyle atlayabilirim.»</p>
+<div class="eq">[[tex:C_j=c_j+a_j\cos\theta_j+b_j\sin\theta_j]][[tex:\theta_j^\star=2\arctan t_j,\quad \bar n_8=\sum_{j=0}^2 2^j P_j(1)]]</div>
+<p class="hl-links"><a href="ROOT_URLnotebooks/thermal-optimizers.SUFFIXipynb">«Run the notebook|Defteri çalıştır» →</a> · <a href="https://arxiv.org/abs/1905.09692">Rotosolve</a> · <a href="ROOT_URLfurther/thermal_optimizers.py">Python</a> · <a href="ROOT_URLfurther/thermal_optimizers.csv">CSV</a></p></div>
+<div class="bench">
+<div class="hl-controls"><label>«Frequency|Frekans» · Mω<select data-w></select></label><label>«Training shots|Eğitim ölçümleri»<select id="hl-budget"><option>3456</option><option selected>27648</option></select></label></div>
+<label for="hl-metric">«Absolute occupation error|Dolulukta mutlak hata»</label>
+<select id="hl-metric"><option value="readout_median">«Median after readout|Ölçüm sonrası ortanca»</option><option value="fit_median">«Median before readout|Ölçüm öncesi ortanca»</option><option value="readout_p90">«90th percentile after readout|Ölçüm sonrası 90. yüzdelik»</option></select>
+<div id="hl-results" aria-live="polite"></div><dl id="hl-target"></dl>
+<p class="hl-note">«64 repeats per method. I split the training shots across X, Y and Z measurements and reserve another 8,192 shots for readout. The direct preparation uses zero training shots. Only sampling noise is simulated.|Her yöntemi 64 kez denedim. Eğitim ölçümlerini X, Y ve Z bazlarına dağıttım. Son okuma için ayrıca 8.192 ölçüm yaptım. Doğrudan hazırlamada eğitim ölçümü yok. Benzetime yalnızca örnekleme gürültüsünü kattım.»</p>
+</div></article>
+<article id="hl-pair" class="labpair" hidden>
+<div><h3>«What gets lost at the last level?|Son düzeyde ne kayboluyor?»</h3>
+<p>«I start both modes in vacuum and create pairs by two-mode squeezing. The ratio is an input again. With no cutoff the partners have the same number n, and either mode alone has a thermal distribution.|İki modu vakumda başlatıp iki modlu sıkıştırmayla çiftler üretiyorum. Oran yine girdi. Düzey sınırı yokken iki eşin kuanta sayısı aynı ve her mod tek başına ısıl dağılıma sahip.»</p>
+<div class="eq">[[tex:U(r)=e^{r(a^\dagger b^\dagger-ab)},\quad \tanh r=e^{-4\pi w}]][[tex:U(r)|0,0\rangle=\frac{1}{\cosh r}\sum_{n=0}^\infty \tanh^n r\,|n,n\rangle]]</div>
+<p>«What if I cut the generator off at D levels before evolving? Compare it with cutting and renormalizing the final distribution, as in VQE. Pick w = 0.02 and eight levels. More time steps close only the gap between the circuit and the finite generator.|Üreteci evrimden önce D düzeyle sınırlarsam ne olur? Bunu VQE’deki gibi son dağılımı kesip yeniden normalize etmekle karşılaştır. w = 0,02 ve sekiz düzey seç. Adımları artırınca yalnızca devreyle sonlu üreteç arasındaki fark kapanıyor.»</p>
+<p class="hl-links"><a href="ROOT_URLnotebooks/squeezing.SUFFIXipynb">«Run the notebook|Defteri çalıştır» →</a> · <a href="https://arxiv.org/pdf/2209.09980#page=3">«Pair transformation|Çift dönüşümü»</a> · <a href="ROOT_URLfurther/squeezing.py">Python</a> · <a href="ROOT_URLfurther/squeezing.csv">CSV</a></p></div>
+<div class="bench">
+<div class="hl-controls"><label>«Frequency|Frekans» · Mω<select data-w></select></label><label>«Levels per mode|Mod başına düzey»<select id="hl-levels"><option>4</option><option selected>8</option><option>16</option></select></label></div>
+<label for="hl-steps">«Strang steps|Strang adımı»</label><select id="hl-steps"><option>1</option><option>2</option><option>4</option><option>8</option><option>16</option><option selected>32</option></select>
+<div id="hl-pairbars"></div><dl id="hl-circuit" aria-live="polite"></dl>
+<p class="hl-note">«Mean quanta in one mode. Entropy is for one partner after tracing out the other. The CX count is for the compiled circuit before mapping to a device.|Bir moddaki ortalama kuanta sayısı gösteriliyor. Entropi diğer modun izi alındıktan sonra kalan eşe ait. CX sayısını işlemciye yerleştirmeden önce derlenen devreden aldım.»</p>
+</div></article>
+<article id="hl-wave" class="labpair" hidden>
+<div><h3>«Which quanta get through?|Hangi kuantalar geçiyor?»</h3>
+<p>«Curvature scatters the outgoing wave. By reciprocity I can send a Gaussian packet towards the hole and measure how much crosses the same barrier. With areal radius y = R/M I use the tortoise coordinate x = r*/M.|Eğrilik dışarı giden dalgayı saçıyor. Geçiş iki yönde de aynı olduğu için kara deliğe doğru bir Gauss paketi gönderip engeli aşan kısmını ölçebilirim. Alansal yarıçap y = R/M için x = r*/M koordinatını kullanıyorum.»</p>
+<div class="eq">[[tex:x=y+2\ln(y/2-1)]][[tex:U_\ell=\left(1-\frac2y\right)\left(\frac{\ell(\ell+1)}{y^2}+\frac2{y^3}\right)]][[tex:(-\partial_x^2+U_\ell)\psi=w^2\psi]]</div>
+<p>«I alternate potential phases in position space and kinetic phases in Fourier space. This auxiliary evolution reproduces stationary scattering. I checked one six-qubit step with Qiskit. The long runs use the equivalent classical FFT. Compare each packet with the same weighted average of stationary solutions.|Konum uzayında potansiyelin, Fourier uzayında kinetik terimin fazını sırayla uyguluyorum. Bu yardımcı evrim durağan saçılmayı veriyor. Altı kübitlik bir adımı Qiskit ile sınadım. Uzun hesaplarda eşdeğer klasik FFT’yi kullandım. Paketi aynı frekans ağırlıklarıyla ortalaması alınan durağan çözümlerle karşılaştır.»</p>
+<p class="hl-links"><a href="ROOT_URLnotebooks/wave-packet.SUFFIXipynb">«Run the notebook|Defteri çalıştır» →</a> · <a href="https://arxiv.org/abs/0806.2209">«Barrier|Engel»</a> · <a href="ROOT_URLfurther/wave_packet.py">Python</a> · <a href="ROOT_URLfurther/wave_packet.csv">CSV</a></p></div>
+<div class="bench">
+<div class="hl-controls"><label>«Frequency|Frekans» · Mω<select id="hl-wp"></select></label><label>«Angular mode|Açısal mod» · ℓ<select id="hl-ell"><option>0</option><option>1</option><option>2</option></select></label></div>
+<label for="hl-width">«Packet width in position space|Konum uzayında paket genişliği»</label>
+<select id="hl-width"><option value="fine">σ = 40</option><option value="narrow">σ = 80</option></select>
+<div id="hl-wavebars"></div><dl id="hl-transmission" aria-live="polite"></dl>
+<p class="hl-note" id="hl-tail"></p>
+</div></article>
+<div class="more"><a href="#presentation-hawking">«Present these experiments|Deneyleri sun» →</a><a href="ROOT_URLfurther/README.SUFFIXmd">«Reproduce the results|Sonuçları yeniden üret»</a><a href="ROOT_URLfurther/horizon_flux.csv">«Band power data|Bant gücü verileri»</a><a href="#hawking">«Full spectrum|Spektrum»</a></div>
+</section>

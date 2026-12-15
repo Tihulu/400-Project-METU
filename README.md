@@ -1,7 +1,7 @@
 # Variational Quantum Estimation of the Ground-State Energy of a Test Particle in a Schwarzschild-Inspired Geometry
 
 **Project website · [https://tihulu.github.io/400-Project-METU/](https://tihulu.github.io/400-Project-METU/)**  
-[Türkçe](README.tr.md) · [32-slide presentation](https://tihulu.github.io/400-Project-METU/#presentation) · [Equations](https://tihulu.github.io/400-Project-METU/#equations) · [39-radius check](https://tihulu.github.io/400-Project-METU/#normalization) · [2022 results](https://tihulu.github.io/400-Project-METU/#runs) · [Hawking experiment](https://tihulu.github.io/400-Project-METU/#thermal-vqe) · [Reproduce the results](#reproduce-the-results) · [Archive](#the-2022-archive)
+[Türkçe](README.tr.md) · [38-slide presentation](https://tihulu.github.io/400-Project-METU/#presentation) · [Equations](https://tihulu.github.io/400-Project-METU/#equations) · [39-radius check](https://tihulu.github.io/400-Project-METU/#normalization) · [2022 results](https://tihulu.github.io/400-Project-METU/#runs) · [Hawking lab](https://tihulu.github.io/400-Project-METU/#hawking-lab) · [Reproduce the results](#reproduce-the-results) · [Archive](#the-2022-archive)
 
 **Çağıl Benibol** · Department of Physics, Middle East Technical University · PHYS 400 · 2022  
 Project advisor · Dr. Osman Barış Malcıoğlu
@@ -229,6 +229,32 @@ $$
 
 Here $q$ is a Boltzmann factor, $w=M\omega$ and $\Gamma_\ell$ is the probability of transmission through the curvature barrier. At $w=0.02$ I get **1.38508** quanta with eight levels and **1.53115** with all levels. The circuit agrees with the finite distribution to numerical precision. At low frequencies the missing high occupations matter. [Change the cutoff](https://tihulu.github.io/400-Project-METU/#thermal-vqe) · [Executed notebook](notebooks/hawking-vqe.ipynb) · [Python](further/pair_vqe.py) · [30 frequencies](further/pair_vqe.csv)
 
+### What if I leave the temperature out?
+
+The first circuit already knew the answer through $q$. I wanted to see how much of the calculation I could move upstream. In the [next experiment](notebooks/horizon-qft.ipynb) I trace an outgoing wave back towards the last ray that escapes. In the [late-time approximation](https://arxiv.org/pdf/gr-qc/0010055#page=21), $v_H$ is the limiting incoming time, $u$ labels the outgoing ray and $\kappa=1/(4M)$ is the surface gravity.
+
+$$
+x=\kappa(v_H-v),\quad u\simeq u_0-\frac{\ln x}{\kappa},\qquad e^{-i\omega u}\propto x^{4iw}.
+$$
+
+I load this phase with a numerical window and simulate an inverse quantum Fourier transform. At equal incoming frequency magnitudes $\nu$ I compare the two signs. The limiting ratio gives a temperature through detailed balance.
+
+$$
+\hat q=\lim_{\nu\to\infty}\frac{P(-\nu)}{P(+\nu)},\qquad M\widehat T=-\frac{w}{\ln\hat q}.
+$$
+
+At $w=0.12$ I get **0.0397864** on a 14-qubit statevector. The reference is $1/(8\pi)=0.0397887$. I then feed $\hat q$ to a separate six-qubit VQE circuit. Combining its occupation with the classical transmissions gives $M^2P=7.39667\times10^{-5}$ over $0.02\le w\le0.60$, with $\ell\le2$. The Bose integral on the same grid gives $7.40113\times10^{-5}$.
+
+The hardest part is counting the rare frequencies. At $w=0.60$ none of 64 trials with 8,192 simulated shots gave a finite temperature estimate. The ray map supplies the redshift. I prepare the input amplitudes and fit the output classically. These simulations establish neither a hardware speedup nor a measurement of radiation from a real horizon.
+
+| What I changed | What I learned |
+| --- | --- |
+| [Optimizer and shot budget](notebooks/thermal-optimizers.ipynb) | In 2,560 fits, parallel Rotosolve gave the lowest median occupation error among four optimizers in all ten settings. Each pair is independent. With $q$ known I can set $\theta_j=2\arctan(q^{2^j/2})$ directly. |
+| [Pair creation from vacuum](notebooks/squeezing.ipynb) | At $w=0.02$, evolving with an eight-level generator gives 1.482 quanta. Truncating the final thermal distribution gives 1.385. More circuit steps only improve the first calculation. |
+| [Transmission of a wave packet](notebooks/wave-packet.ipynb) | For $w=0.12$, $\ell=0$ and $\sigma_x=40$, I get 0.481135 against 0.481138 for the packet-weighted stationary solution. I checked one six-qubit step with Qiskit and ran the long evolution by classical FFT. |
+
+[Change the experiment](https://tihulu.github.io/400-Project-METU/#hawking-lab) · [Slides 33–38](https://tihulu.github.io/400-Project-METU/#presentation-hawking) · [Derivations and data](further/README.md#hawking-studies)
+
 ### Can I do better on the same radial grid?
 
 For the 16-site shell I reconstructed a **four-mode** matrix from ten ideal circuit expectations. Its energy differs from the exact grid minimum by $1.08\times10^{-9}$, about 50 times less than the two-mode VQE error. Refining the grid still shifts the result by about $2\times10^{-5}$. I also tested **sample-based quantum diagonalization**. At 64 shots I missed at least one site in every trial. Adding up to two sites classically restored the full basis in 35 of 64 trials. That means solving the full matrix in those trials. [Try the shot slider](https://tihulu.github.io/400-Project-METU/#sampling) · [Method and code](further/modern.md) · [Executed notebook](notebooks/modes.ipynb)
@@ -259,10 +285,11 @@ python reproduction/test_model.py -v
 python reproduction/run.py
 python web/vqe_example.py
 python further/optimizers.py --check
+python further/horizon_qft.py --out results/horizon_qft.csv --readout results/horizon_counts.csv --flux results/horizon_flux.csv
 python web/source/verify.py
 ```
 
-Compare the output with [39 reference radii](reproduction/reference/radius.csv) and [the two noiseless fits](reproduction/reference/comparison-en.svg). [Regenerate the nine tables](further/README.md#reproduce-the-five-calculations) or [build the site](web/README.md). The [optional IBM setup](notebooks/README.md#ibm) keeps `SEND_TO_QPU = False` by default. Check your quota and costs before enabling it.
+Compare the output with [39 reference radii](reproduction/reference/radius.csv) and [the two noiseless fits](reproduction/reference/comparison-en.svg). [Regenerate all 16 tables](further/README.md#reproduce-the-five-calculations) or [build the site](web/README.md). The [optional IBM setup](notebooks/README.md#ibm) keeps `SEND_TO_QPU = False` by default. Check your quota and costs before enabling it.
 
 <a name="explore-the-project"></a>
 

@@ -22,7 +22,7 @@
 <div class="eyebrow"><span></span>«PHYS 400 · Undergraduate project|Fizik 400 · Lisans bitirme projesi» &nbsp; / &nbsp; 2022</div>
 <h1 lang="en">Variational Quantum Estimation of the <span class="term">Ground-State</span> Energy of a Test Particle in a <em><span class="term">Schwarzschild-Inspired</span> Geometry</em></h1>
 <p>«How does a test particle’s lowest kinetic energy change with radius? In 2022 I compared a four-qubit estimate with a matrix calculation. <a href="#normalization">Why did the curves disagree? ↓</a>|Bir deneme parçacığının en düşük kinetik enerjisi yarıçapla nasıl değişir? 2022’de dört kübitle bulduğum enerjiyi matrisin en küçük özdeğeriyle karşılaştırdım. <a href="#normalization">Eğriler neden ayrıldı? ↓</a>»</p>
-<div class="heroactions"><a class="btn primary" href="#paper">ICON(book)«What I measured|Neyi ölçtüm?»</a><button type="button" class="btn" id="present">ICON(play)«Presentation|Sunum»</button></div>
+<div class="heroactions"><a class="btn primary" href="#paper">ICON(book)«What I measured|Neyi ölçtüm?»</a><button type="button" class="btn" id="present">ICON(play)«Presentation|Sunum»</button><a class="btn" href="#hawking-lab">«Hawking lab|Hawking deneyleri»</a></div>
 <p class="author">Çağıl Benibol <span>·</span> «Middle East Technical University|Orta Doğu Teknik Üniversitesi»</p>
 </div></div>
 <section id="model" class="wrap">
@@ -64,6 +64,7 @@
 PAPER_SECTION
 ARCHIVE
 EXPERIMENTS
+HAWKING_LAB
 <section class="band" id="guide"><div class="wrap">
 <div class="eyebrow">«Interactive guide|Etkileşimli rehber»</div>
 <h2>«From a basis to a measurement|Baz seçiminden ölçüme»</h2>
