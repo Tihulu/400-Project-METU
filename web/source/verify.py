@@ -63,7 +63,7 @@ for page in ["index.html", "tr.html"]:
     parser.close()
     assert {"check", "nomass", "backscan", "equations", "eq-five", "eq-twelve", "eq-scale"} <= parser.ids
     assert {"normalization", "norm-r", "norm-vqe", "presentation-normalization"} <= parser.ids
-    assert parser.slides == 40 and parser.radii == [0.2, 1.0, 5.0]
+    assert parser.slides == 42 and parser.radii == [0.2, 1.0, 5.0]
     assert {'sampling','thermal-vqe','pairfreq','sqtable','pairrun'} <= parser.ids
     assert {'hawking-lab','presentation-hawking','hl-ray','hl-fit','hl-pair','hl-wave'} <= parser.ids
     assert {'ms-curve','ms-hist','measurements','presentation-shots','ms-rerun'} <= parser.ids
@@ -72,7 +72,9 @@ for page in ["index.html", "tr.html"]:
             'energy-five','energy-twelve','energy-half','energy-loop','checkwhy'} <= parser.ids
     assert html.count('class="slide-role"') == parser.slides - 1
     legend = html.split('id="checkvals"',1)[1].split('</dl>',1)[0]
-    assert legend.count('<math ') == 4 and legend.count('<dd ') == 4
+    assert legend.count('<math ') == 5 and legend.count('<dd ') == 5
+    assert {'presentation-targets','presentation-flat','checkm','checkfit','energy-slice','deckplot'} <= parser.ids
+    assert 'id="nomass" type="checkbox" checked' not in html
     assert html.count('class="operation"') == 7 + 8 + 4
     assert 'SIMULATION_MAP' not in html
     assert parser.listings[:7] == blocks
@@ -295,3 +297,17 @@ for filename, path in [('PHYS400-Normalizasyon.ipynb','notebooks/normalization.t
                        ('PHYS400-39-radius.csv','further/PHYS400-39-radius.csv')]:
     assert base64.b64decode(downloads[filename]) == (repo / path).read_bytes()
 print('Equation labels, slide roles and offline downloads OK.')
+
+# Each site entry must retain the mass, radius and direction of its own fit.
+targets = study['targets']
+source = read_table('radial_targets')
+assert len(targets) == len(source) == 3003
+assert len({tuple(row[:3]) for row in targets}) == 3003
+for data_row, original in zip(targets, source, strict=True):
+    m, i, j, ideal, sampled = data_row
+    assert 0 <= m <= 10 and 1 <= i <= 39
+    assert (m, i) == (int(original['M']), round(float(original['r'])*10))
+    assert j == ['fixed','once','half','old','slice'].index(original['target']) + 3*(original['direction']=='back')
+    assert [ideal, sampled] == [float(original[k]) for k in ('ideal','sampled')]
+    assert abs(ideal / float(original['exact']) - 1) < 1e-12
+print('6,006 target fits and both interactive guides verified.')

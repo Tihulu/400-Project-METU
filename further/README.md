@@ -6,6 +6,55 @@
 
 On slide 15 of my [2022 presentation](../Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf), I drew attention to the deviations at small radii. I can now separate three contributions to that plot. **The blue and red calculations used different operators, the red calculation depended on scan order, and some trial states were far above the minimum of their own operator.** The poster model has no threshold at $r=1$. Even if I identify $r$ with the [isotropic coordinate](https://arxiv.org/pdf/gr-qc/9608050#page=4), the throat lies at $r=M/2=2.5$ for this scan.
 
+## Which energy did I ask VQE to find?
+
+[Change M and r](https://tihulu.github.io/400-Project-METU/#check) · [Interactive slide](https://tihulu.github.io/400-Project-METU/#presentation-targets) · [Flat-space test](https://tihulu.github.io/400-Project-METU/#presentation-flat) · [Executed notebook](../notebooks/radial-targets.ipynb) · [Python](radial_targets.py) · [Counts and angles](radial_targets.csv)
+
+I used to compare one blue line with one set of red points. I now give each circuit its own reference. At $M=5$, $r=1$, the scan from $0.1$ has reached step ten. What happens if I change just one line of my code at a time?
+
+$$
+\psi_i=1+\frac{M}{2r_i},\quad s_i=\tfrac12\psi_i^{1/4},\quad A_i=\prod_{j=1}^{i}s_j,\quad
+K=\tfrac12\sum_a P_a^2,\quad k_0=\lambda_{\min}(K)=\frac{\pi}{16}.
+$$
+
+| Target | Hamiltonian | Exact minimum | Ideal VQE | VQE · 1,024 shots |
+|---|---|---:|---:|---:|
+| Old 2022 code · both errors | $2A_i K$ | 0.04463915 | 0.04463915 | 0.04468274 |
+| Halve only | $A_i K$ | 0.02231957 | 0.02231957 | 0.02277730 |
+| Reset only · Eq. 12 | $2s_i K$ | 0.26856345 | 0.26856345 | 0.26856345 |
+| **Corrected poster · Eq. 5** | $s_i K$ | 0.13428172 | 0.13428172 | 0.13428172 |
+| Schwarzschild spatial slice | $K/\psi_i^4$ | 0.00130845 | 0.00130845 | 0.00131356 |
+
+“Old 2022 code” uses the matrix my loop actually produced. Both VQE columns are new Qiskit simulations. The red crosses are the points I could read from the 2022 SLSQP statevector plot. For example, I read about 0.0445 at $r=1$. The last row changes the physical question. For $r=\rho$, $m=1$ and fixed coordinate momenta, the inverse spatial metric $\gamma^{ab}=\psi^{-4}\delta^{ab}$ gives the [quadratic kinetic term](hamiltonian.md). I keep the metric constant within each calculation. This curve describes a test particle on a spatial slice. The radiation spectrum requires a separate field calculation.
+
+I ran [Rotosolve](https://arxiv.org/abs/1905.09692) twice per target, once with exact means and once with samples. All terms share an X basis. Four independent rotations are enough to reach the ground state. There are 12 training settings and a separate readout. Each sampled setting uses 1,024 shots. Each cell reports one run. The [repeated measurement study](https://tihulu.github.io/400-Project-METU/#measurements) measures the spread for the corrected operator.
+
+I train the two history controls in both directions. The three local targets depend only on $M$ and $r$. Each fit starts from fresh angles. The mass takes all integer values from 0 to 10.
+
+$$
+11\times39\times(3+2\times2)=3003,\qquad 2\times3003=6006.
+$$
+
+In the CSV, ideal uses exact expectations, sampled uses a fresh readout and theta0 through theta3 are the sampled fit's angles in qubit order. The bins c0 through c15 use the bit order $q_3q_2q_1q_0$. With $U=H_{\rm Had}^{\otimes4}$ the estimator is
+
+$$
+\widehat E =\frac{a}{1024}\sum_{b=0}^{15} c_b(U^\dagger K U)_{bb}.
+$$
+
+From the repository root with the [notebook environment](../notebooks/README.md)
+
+~~~bash
+python further/radial_targets.py --out results/radial_targets.csv
+python -m unittest further.test_radial_targets
+~~~
+
+**Why set $M=0$?** With the source removed, $\psi=1$ everywhere. The grid and $k_0$ stay fixed. Only the accumulated product still depends on the number of steps. Reverse the scan to see the falling curve reverse direction.
+
+$$
+s_i=\frac12,\quad A_i=2^{-i},\quad E_5=\frac{\pi}{32},\quad
+E_{12}=E_\Sigma=\frac{\pi}{16},\quad E_i^{\rm old}=2E_i^{\rm half}=\frac{\pi}{8}2^{-i}.
+$$
+
 ## How I separated the two corrections
 
 In [the original script](../hawkingrad.py#L59-L89), $B=P^2$ and $K=(B_x+B_y+B_z)/2$. For four qubits $k_0=\lambda_{\min}(K)=\pi/16$. I take $s_i=\tfrac12(1+5/(2r_i))^{1/4}$ and start at $r=0.1$. The tenth step is $r=1$.

@@ -1,6 +1,6 @@
 # Variational Quantum Estimation of the Ground-State Energy of a Test Particle in a Schwarzschild-Inspired Geometry
 
-## Kayıtlı sonuçlarıyla on dört deney
+## Kayıtlı sonuçlarıyla on beş deney
 
 **[English](README.md)** · [2022 posteri](../Project%20poster%20400.pdf) · [Sunum](../Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf) · [Kuramsal açıklama](../docs/model.tr.md)
 
@@ -11,6 +11,7 @@
 | **[Yarıçap 1’in altına inince](radius-study.tr.ipynb)** | Makalenin 12. denklemini kur. Enerjinin hangi kübit çiftinden geldiğini bul. Eski grafikleri ve altı optimizasyon yöntemini incele. VQE sonucuyla ayrı hesapladığım Hawking spektrumunu karşılaştır. |
 | **[Bazlardan işlemciye](bases-to-device.tr.ipynb)** | Fourier matrisini ve Pauli katsayılarını hesapla. Ölçüm sayılarından enerjiyi bul. Tüm hesabı çevrimdışı çalıştırıp isteğe bağlı IBM kodunu incele. |
 | **[Değişken kübit sayısıyla VQE](variable-width.tr.ipynb)** | 4, 5, 6, 7 ve 8 kübitli devreleri çalıştır. Sekiz kübit kullanan iki farklı Hamiltonyeni karşılaştır, dolanıklığı incele, kübit sayısını ve yarıçapı kendin seç. |
+| **[VQE’den hangi enerjiyi bulmasını istedim?](radial-targets.tr.ipynb)** | $s_iK$, $2s_iK$, $A_iK$, $2A_iK$ ve $K/\psi_i^4$ için ayrı VQE hesaplarını çalıştır. 2022 grafiğini, 1.024 ölçümü ve düz uzay kontrolünü karşılaştır. |
 | [Posterdeki örnek](VQE.tr.ipynb) | Dört kübitli çözümü adım adım türet. SLSQP ve SPSA yöntemlerini, 39 yarıçapı ve arşiv grafiklerindeki kesişmeyi incele. |
 | **[Eylemden Hamiltonyene](hamiltonian.tr.ipynb)** | 5 ve 12. denklemleri ters metrikle karşılaştır. Dört kübitli radyal VQE örneğini dene. Özgün katsayıları okumak için deponun tamamını indir. |
 | **[Hangi Hamiltonyen?](hamiltonian-check.tr.ipynb)** | Makalenin (5), (11) ve (12) numaralı denklemlerini karşılaştır. Eski döngüyü kütleyi sıfırlayarak sına. Parçacığın eyleminden başlayıp küresel kabukta ayrı bir özdeğer problemi çöz. |
@@ -82,7 +83,7 @@ $$
 
 [Etkileşimli rehber](https://tihulu.github.io/400-Project-METU/tr.html#guide) · [Kısa Python örneği](../web/vqe_example.py) · [Arşiv taramalarını karşılaştır](https://tihulu.github.io/400-Project-METU/tr.html#runs)
 
-On dört defterin de çıktıları kayıtlı. **Deneyler için `further/` klasörüyle birlikte deponun tamamını indir.** Yarıçap incelemesinde özgün defterdeki görselleri okuyup [beş hesaplama betiğini](../further/README.tr.md) içe aktarıyorum. Seçtiğim örnekleri defterde yeniden hesaplıyorum. Taramaların tamamını CSV dosyalarından okuyorum. 120 optimizasyonu, 13 farklı kübit sayısıyla yaptığım hesabı, 90 saçılma hesabını ve iki yeni ölçüm taramasını [bu komutlarla](../further/README.tr.md#beş-hesabı-yeniden-çalıştırma) tekrarlayabilirsin.
+On beş defterin de çıktıları kayıtlı. **Deneyler için `further/` klasörüyle birlikte deponun tamamını indir.** Yarıçap incelemesinde özgün defterdeki görselleri okuyup [beş hesaplama betiğini](../further/README.tr.md) içe aktarıyorum. Seçtiğim örnekleri defterde yeniden hesaplıyorum. Taramaların tamamını CSV dosyalarından okuyorum. 120 optimizasyonu, 13 farklı kübit sayısıyla yaptığım hesabı, 90 saçılma hesabını ve iki yeni ölçüm taramasını [bu komutlarla](../further/README.tr.md#beş-hesabı-yeniden-çalıştırma) tekrarlayabilirsin.
 
 **[Bazlardan işlemciye](bases-to-device.tr.ipynb)** defterinde her kod hücresinden önce uyguladığı denklem var. 1–3. bölümlerde osilatör ve ayrık Fourier ızgarası, 4–6. bölümlerde Pauli ayrışımı ve kesin çözüm, 7–9. bölümlerde devre optimizasyonu ve ölçüm, 10. bölümde yarıçap taraması inceleniyor. 3. bölüme geçmeden önce [tarayıcıda bağıl fazı değiştir](https://tihulu.github.io/400-Project-METU/tr.html#step-2).
 
@@ -90,6 +91,7 @@ Altı kübitli okuma deneyi için Qiskit Aer 0.17.2’yi [kurulum listesine](req
 
 ```bash
 python -m pip install -r notebooks/requirements.txt
+python -m jupyterlab notebooks/radial-targets.tr.ipynb
 python -m jupyterlab notebooks/measurements.tr.ipynb
 # veya
 python -m jupyterlab notebooks/hamiltonian-check.tr.ipynb

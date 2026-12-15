@@ -4,7 +4,7 @@
 
 [English](https://tihulu.github.io/400-Project-METU/) · [Türkçe](https://tihulu.github.io/400-Project-METU/tr.html) · [Presentation](https://tihulu.github.io/400-Project-METU/#presentation) · [Sunum](https://tihulu.github.io/400-Project-METU/tr.html#presentation) · [Executed notebooks](../notebooks/)
 
-I built this page around the two curves in my 2022 talk. The [40-slide presentation](https://tihulu.github.io/400-Project-METU/#presentation) supports arrow keys, swipes and Escape. The [original slides](../Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf) are still available.
+I built this page around the two curves in my 2022 talk. The [42-slide presentation](https://tihulu.github.io/400-Project-METU/#presentation) supports arrow keys, swipes and Escape. The [original slides](../Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf) are still available.
 
 | Panel | Where the values come from |
 | --- | --- |
@@ -13,7 +13,7 @@ I built this page around the two curves in my 2022 talk. The [40-slide presentat
 | [Hamiltonian from the action](https://tihulu.github.io/400-Project-METU/#hamiltonian) | [100 radii](../further/hamiltonian.csv) compare $sK$ and $2sK$ with $K/(m\psi^4)$. Expand the radial example to inspect [seven pairs of grid calculations](../further/shell.csv). The signed static chart is restricted to the selected exterior for the energy at infinity. |
 | [Model](https://tihulu.github.io/400-Project-METU/#model) | The browser multiplies the exact $K_q$ minima from the [width study](../notebooks/variable-width.ipynb) by the radial scale. The CSV spans 0.1 to 6.0 in steps of 0.05. |
 | [Paper and code](https://tihulu.github.io/400-Project-METU/#paper) | Use the four sign buttons to test which terms contribute to the energy. Compare two masses at a fixed radius or fixed radius-to-mass ratio. |
-| [Which Hamiltonian?](https://tihulu.github.io/400-Project-METU/#check) | Compare the independent reference, the Pauli sum applied once and the accumulated minimum. Start at either end of 39 radii or remove the source mass. The [worked notebook](../notebooks/hamiltonian-check.ipynb) checks the same three curves. |
+| [Five targets](https://tihulu.github.io/400-Project-METU/#check) · [Slides 41–42](https://tihulu.github.io/400-Project-METU/#presentation-targets) | Default $M=5$, $r=1$. Each curve has its own $H=aK$, exact minimum $a\pi/16$ and independent ideal and sampled fits. The page reads [3,003 pairs](../further/radial_targets.csv), overlays resolved 2022 image points only on the matching scan and exports the selected scan. [Reproduce in Jupyter](../notebooks/radial-targets.ipynb). |
 | [Is dividing by two enough?](https://tihulu.github.io/400-Project-METU/#normalization) | Compare four exact minima and the [39 statevector estimates](../further/PHYS400-39-radius.csv) at fixed mass. [Slides 19–20](https://tihulu.github.io/400-Project-METU/#presentation-normalization) show the correction at $r=1$. The [standalone report](PHYS400-Rapor.html) contains the Turkish notebook, Python script and data for offline use. |
 | [Sampling](https://tihulu.github.io/400-Project-METU/#sampling) | [Nine shot budgets](../further/modern.csv) on the radial shell. [Rebuild the four-mode matrix](../notebooks/modes.ipynb). |
 | [VQE measurements](https://tihulu.github.io/400-Project-METU/#measurements) | Choose a frequency or radius and a shot budget. Compare the median and the 10th to 90th percentiles with [4,320 saved field readouts](../further/field_counts.csv) or [117 particle summaries](../further/radius_shots.csv). Click a graph or use its slider. Download a CSV including the counts of the selected run. |
@@ -70,6 +70,10 @@ python web/source/verify.py
 - [render_hero.py](source/render_hero.py) integrates Schwarzschild null geodesics for the header illustration. Disk emission, colors, glow and stars are stylized. The image is independent of the VQE output. To render a new copy with about 1 GiB of RAM, run `python web/source/render_hero.py my-render.webp`.
 
 ## Türkçe kullanım
+
+[Beş hedefi karşılaştır](https://tihulu.github.io/400-Project-METU/tr.html#check) · [41–42. slaytlar](https://tihulu.github.io/400-Project-METU/tr.html#presentation-targets) · [Defter](../notebooks/radial-targets.tr.ipynb)
+
+Başlangıçta $M=5$, $r=1$. Hedefleri ayrı ayrı açıp kapatabilir, her $H=aK$ için $a\pi/16$ ile VQE sonucunu karşılaştırabilirsin. Arşiv grafiği yalnız $M=5$ için 0,1’den başlayan taramaya ait. Pembe eğri $m=1$ için $K/\psi^4$ uzaysal kinetik terimini gösteriyor.
 
 [VQE ölçümlerinde](https://tihulu.github.io/400-Project-METU/tr.html#measurements) grafiğe tıkla ya da sürgüyü kullan. Kayıtlı bir denemenin sayımlarını açabilir, yeni deneme çalıştırabilir, CSV indirebilir ve o denemenin bağlantısını paylaşabilirsin. Tarayıcıda çalışan Monte Carlo benzetimi devre olasılıklarından örnek alır. Kayıtlı Python sonuçları sabit kalır. %1 hata ve düzeltilmiş okuma aynı ham sayımları kullanır.
 

@@ -84,56 +84,146 @@
   for (const btn of $('pairbits').querySelectorAll('button')){
     btn.onclick=()=>{signs[+btn.dataset.pair]*=-1;pairs();};
   }
+  // Match a stored fit by mass, radius index and target. IDs 5 and 6
+  // are the reverse-scan versions of the two history-dependent operators.
+  const fits = new Map(study.targets.map(([m,k,j,v,e])=>[(m*40+k)*7+j,[v,e]]));
+  const controls=['five','twelve','half','loop','slice'];
+  const colors=['#90c4fc','#87d9cd','#d8b2ff','#ffbf7e','#fa9fce'];
+  const deckEquations=['sᵢ k₀','2sᵢ k₀','Aᵢ k₀','2Aᵢ k₀','k₀ / ψᵢ⁴'];
+  const labels=[t('Corrected','Düzeltilmiş'),t('One step','Tek adım'),t('Halve only','Yalnız /2'),'Old 2022 code','Schwarzschild'];
+  const visible=colors.map(()=>true);
+  const items=Array.from($('checkvals').children);
+  const fmt=z=>Math.abs(z)<1e-5 && z!==0?z.toExponential(5).replace('.',tr?',':'.'):number(z,8);
+  const at=(z)=>z===null?'—':fmt(z);
+  let nonzero=5;
+  items.forEach((row,j)=>{
+    const dt=row.querySelector('dt'), btn=document.createElement('button');
+    btn.type='button';
+    btn.textContent=dt.firstChild.textContent;
+    btn.setAttribute('aria-pressed','true');
+    dt.firstChild.replaceWith(btn);
+    btn.onclick=()=>{
+      if(visible[j] && visible.filter(Boolean).length===1)return;
+      visible[j]=!visible[j];checkScan();
+    };
+  });
   function checkScan(){
-    const m=$('nomass').checked?0:5, reverse=$('backscan').checked;
+    const m=slide('checkm'),reverse=$('backscan').checked, log=$('checklog').checked;
+    if(m>0)nonzero=m;
+    $('nomass').checked=m===0;
     const i=slide('checkr')-1, r=(i+1)/10, step=reverse?39-i:i+1;
-    const exact=[], twice=[], history=[];
-    let running=Math.PI/8;
+    const mode=$('checkfit').value, historic=$('checkarchive');
+    const matching=m===5&&!reverse;
+    historic.disabled=!matching;
+    const source=matching&&+historic.value?plots[+historic.value]:null;
+    const obs=Array.from({length:39},(_,k)=>{
+      if(!source)return null;
+      const py=source.xy[k][1];
+      return py===null||source.zero-py<2?null:(source.zero-py)*source.unit;
+    });
+    let mult=1;
+    const rows=[];
     for(let n=0;n<39;n++){
-      const index=reverse?38-n:n, u=(index+1)/10;
-      const s=.5*(1+m/(2*u))**.25;
-      exact[index]=s*Math.PI/16;
-      twice[index]=s*Math.PI/8;
-      running*=s;
-      history[index]=running;
+      const k=reverse?38-n:n, u=(k+1)/10;
+      const psi=1+m/(2*u), s=.5*psi**.25;
+      mult*=s;
+      rows[k]={psi,s,mult,values:[s,2*s,mult,2*mult,psi**-4].map((a,j)=>{
+        const id=reverse&&(j===2||j===3)?j+3:j;
+        const [ideal,sampled]=fits.get((m*40+k+1)*7+id);
+        return {a,exact:a*Math.PI/16,ideal,sampled,v:mode==='ideal'?ideal:mode==='sampled'?sampled:null};
+      })};
     }
-    const names=Array.from($('checkvals').querySelectorAll('dt'),dt=>dt.firstChild.textContent);
-    const colors=['#90c4fc','#87d9cd','#d8b2ff','#ffbf7e'], data=[exact,twice,history.map(e=>e/2),history];
-    const format=v=>v<1e-5?scientific(v):number(v,8);
-    const top=m===0 ? .20 : .50, x=k=>47+408*k/38, y=z=>197-170*z/top;
+    const now=rows[i], {psi,s,mult:prod}=now;
+    const x=k=>56+432*k/38;
+    const plotted=rows.flatMap(d=>d.values.flatMap(({exact,v},j)=>visible[j]?[exact,v]:[])).concat(obs).filter(z=>z>0);
+    const top=log?Math.ceil(Math.log10(Math.max(...plotted))):Math.max(...plotted)*1.07;
+    const bottom=log?Math.floor(Math.log10(Math.min(...plotted))):0;
+    const y=z=>245-220*((log?Math.log10(z):z)-bottom)/(top-bottom);
     let svg='';
-    const ticks=m===0 ? 4 : 5;
-    for(let n=0;n<=ticks;n++){
-      const v=n*top/ticks;
-      svg+=line(47,y(v),455,y(v))+label(39,y(v)+5,number(v,2),'end');
+    for(let tick=0;tick<=5;tick++){
+      const val=log?10**(bottom+(top-bottom)*tick/5):top*tick/5;
+      const axis=log||top<.01?val.toExponential(1).replace('.',tr?',':'.'):number(val,top<.1?3:2);
+      svg+=line(56,y(val),488,y(val))+label(49,y(val)+4,axis,'end');
     }
-    for(const k of [0,9,19,29,38])svg+=label(x(k),219,number((k+1)/10,1));
-    svg+=label(16,14,'E')+label(473,219,'r')+line(x(i),19,x(i),197,'#bec9d8');
-    data.forEach((values,j)=>{
-      const points=values.map((z,k)=>x(k)+','+y(z)).join(' ');
-      svg+='<polyline stroke="'+colors[j]+'" stroke-width="2.6" '+(j===1?'stroke-dasharray="6 4" ':j===2?'stroke-dasharray="2 4" ':'')+'fill="none" points="'+points+'"/>';
-      svg+='<circle cx="'+x(i)+'" cy="'+y(values[i])+'" r="'+(6-j)+'" fill="'+colors[j]+'" stroke="#121a25" stroke-width="1.3"/>';
+    for(const k of [0,9,19,29,38])svg+=label(x(k),270,number((k+1)/10,1));
+    svg+=label(16,14,'E')+label(507,270,'r','end');
+    if(m>0&&m/2<=3.9){
+      const throat=x(5*m-1);
+      svg+='<path d="M'+throat+' 22V245" stroke="#a8adba" stroke-dasharray="3 5"/>'+label(throat,15,'M/2');
+    }
+    svg+=line(x(i),22,x(i),245,'#e9edf7');
+    const traces=colors.map((c,j)=>{
+      const points=rows.map((d,k)=>x(k)+','+y(d.values[j].exact)).join(' ');
+      const dash=['','7 4','2 4','','9 3 2 3'][j];
+      const path='<polyline stroke="'+c+'" stroke-width="2.2" stroke-dasharray="'+dash+'" fill="none" points="'+points+'"/>';
+      const marks=rows.map((d,k)=>{
+        const z=d.values[j].v;
+        return z===null?'':'<circle cx="'+x(k)+'" cy="'+y(z)+'" r="'+(k===i?4.7:2.15)+'" fill="#121a25" stroke="'+c+'" stroke-width="1.5"/>';
+      }).join('');
+      return path+marks;
+    });
+    svg+=traces.filter((_,j)=>visible[j]).join('');
+    obs.forEach((z,k)=>{
+      if(z!==null)svg+='<path d="M-3 -3L3 3M-3 3L3 -3" transform="translate('+x(k)+' '+y(z)+')" stroke="#ff7277" stroke-width="2"/>';
     });
     $('checkplot').innerHTML=svg;
-    $('checkplot').setAttribute('aria-label',t('Energy against radius. ','Yarıçapa göre enerji. ')+names.map((a,j)=>a+' '+format(data[j][i])).join(', '));
+    $('checkplot').setAttribute('aria-label','M = '+m+', r = '+number(r,1)+' · '+labels.map((a,j)=>a+' '+fmt(now.values[j].exact)).join(', '));
+    $('checkmv').textContent=m;
     $('checkrv').textContent=number(r,1);
     $('checkr').setAttribute('aria-valuetext',number(r,1));
-    const current=.5*(1+m/(2*r))**.25;
-    const product=history[i]/(Math.PI/8);
-    $('checkscale').textContent='k₀ = π/16  ·  sᵢ = '+number(current,6)+'  ·  ∏ sⱼ = '+format(product);
-    ['five','twelve','half','loop'].forEach((key,j)=>{
-      $('energy-'+key).textContent=format(data[j][i]);
+    const scaleText='ψ = 1 + '+m+' / (2 × '+number(r,1)+') = '+fmt(psi);
+    $('checkscale').innerHTML=scaleText+'<br>sᵢ = ½ × '+fmt(psi)+'<sup>¼</sup> ≈ '+fmt(s)+'<br>Aᵢ = '+(m===0?'½<sup>'+step+'</sup>':step===1?'s₁':'s₁ × … × s<sub>'+step+'</sub>')+' ≈ '+fmt(prod);
+    const inputs=[fmt(s), '2 × '+fmt(s),fmt(prod),'2 × '+fmt(prod),'1 / '+fmt(psi)+'⁴'];
+    now.values.forEach(({exact,v},j)=>{
+      const el=items[j];
+      el.classList.toggle('muted-row',!visible[j]);
+      el.querySelector('button').setAttribute('aria-pressed',String(visible[j]));
+      $('energy-'+controls[j]).textContent=fmt(exact);
+      const delta=v===null?null:v-exact;
+      const diff=delta===null?'':Math.abs(delta)<1e-12*exact?'≈ 0':(delta>0?'+':'')+fmt(delta);
+      el.querySelector('small').innerHTML='π/16 × ('+inputs[j]+') ≈ '+fmt(exact)+
+        (v===null?'':'<br><b>VQE '+fmt(v)+'</b>　Δ '+diff);
     });
-    $('checkwhy').textContent=m===0
-      ? t('M = 0 makes s = ½ at every radius. Blue and green stay flat. Each extra step halves purple and orange.','M = 0 iken her yarıçapta s = ½. Mavi ve yeşil sabit. Mor ve turuncu her adımda yarıya iner.')
-      : t('M = 5. Blue and green depend only on this radius. Purple and orange also depend on the scan order.','M = 5. Mavi ve yeşil yalnızca seçilen yarıçapa bağlı. Mor ve turuncu ayrıca tarama sırasına bağlı.');
-    $('checkpath').textContent=t('Step ','Adım ')+step+'/39 · '+number(reverse?3.9:.1,1)+' → '+number(r,1)+' · '+t('Exact minima in model units.','Model birimlerinde kesin minimumlar.');
+    $('checkpath').textContent='M = '+m+' · r = '+number(r,1)+' · '+t('Step ','Adım ')+step+'/39 · '+number(reverse?3.9:.1,1)+' → '+number(r,1);
+    $('checkobserved').textContent=!matching?t('Archive hidden. My 2022 scan used M = 5, starting at 0.1.','Arşiv gizli. 2022’de M = 5 alıp 0,1’den başladım.'):!source?'':historic.selectedOptions[0].textContent+' · '+(obs[i]===null?t('Unresolved in the 2022 image.','2022 görselinde ayırt edilemiyor.'):'2022 ≈ '+number(obs[i],4)+'  (±'+number(2*source.unit,4)+' · '+t('2 px','2 piksel')+')');
+    $('checkwhy').textContent=m===0?t('Flat space. s = ½ at every radius. Green and pink coincide. Orange and purple halve with each step.','Düz uzayda her yarıçapta s = ½. Yeşil ve pembe çakışıyor. Turuncu ve mor her adımda yarıya iniyor.'):
+      (step===1?t('First step. Orange and green coincide because A₁ = s₁.','İlk adımda A₁ = s₁ olduğu için turuncu ve yeşil çakışıyor.'):t('Reverse the scan. Only the orange and purple targets depend on earlier radii.','Taramayı tersine çevir. Yalnız turuncu ve mor hedefler önceki yarıçaplara bağlı.'));
+    $('checkgeometry').textContent='R = '+number(r,1)+' × '+fmt(psi)+'² ≈ '+number(r*psi**2,5)+'. '+(m===0?t('No horizon. R = r.','Ufuk yok. R = r.'):
+      (r===m/2?t('At the throat, R = 2M.','Boğazda R = 2M.'):r<m/2?t('This is the second exterior on the spatial slice. Lower r increases R here.','Uzay kesitinin ikinci dış bölgesindesin. Burada r azalınca R artıyor.'):t('On the chosen exterior, decreasing r takes you toward the throat.','Seçilen dış bölgede r azalınca boğaza yaklaşıyorsun.')));
+    $('checkcsv').onclick=()=>{
+      const out=['M,r,scan_step,direction,target,a,exact,ideal_vqe,shots1024_vqe,archive_cell,archive_approx'];
+      for(let n=0;n<39;n++){
+        const k=reverse?38-n:n;
+        rows[k].values.forEach((d,j)=>out.push([m,(k+1)/10,n+1,reverse?'back':'forward',['fixed','once','half','old','slice'][j],d.a,d.exact,d.ideal,d.sampled,source&&j===3?historic.value:'',j===3?obs[k]:null].join(',')));
+      }
+      const a=document.createElement('a');
+      a.href=URL.createObjectURL(new Blob([out.join('\n')+'\n'],{type:'text/csv'}));
+      a.download='PHYS400-M'+m+(reverse?'-back':'-forward')+'.csv';a.click();
+      setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+    };
+    $('deckplot').innerHTML=svg;
+    $('deckplot').setAttribute('aria-label',$('checkplot').getAttribute('aria-label'));
+    $('deckstatus').textContent=$('checkpath').textContent+' · '+$('checkfit').selectedOptions[0].textContent;
+    $('deckvalues').innerHTML=now.values.map((d,j)=>'<tr><th scope="row" style="color:'+colors[j]+'">'+labels[j]+'<br><small>'+deckEquations[j]+'</small></th><td>'+fmt(d.exact)+'</td><td>'+at(d.v)+'</td></tr>').join('');
+    $('deckradius').value=i+1; $('deckmass').value=m;
+    slide('deckradius');slide('deckmass');
+    $('deckradius').setAttribute('aria-valuetext',number(r,1));
+    $('deckwhy').textContent=$('checkobserved').textContent+' '+$('checkwhy').textContent;
   }
-  $('checkr').oninput=$('nomass').onchange=$('backscan').onchange=checkScan;
+  $('checkr').oninput=$('checkm').oninput=$('backscan').onchange=$('checklog').onchange=$('checkfit').onchange=$('checkarchive').onchange=checkScan;
+  $('nomass').onchange=()=>{$('checkm').value=$('nomass').checked?0:nonzero;checkScan();};
+  $('deckradius').oninput=()=>{$('checkr').value=$('deckradius').value;checkScan();};
+  $('deckmass').oninput=()=>{$('checkm').value=$('deckmass').value;checkScan();};
+  $('deckflat').onclick=()=>{$('checkm').value=0;checkScan();};
+  $('deckbase').onclick=()=>{$('checkreset').click();};
+  $('checkplot').onclick=e=>{
+    const pt=new DOMPoint(e.clientX,e.clientY).matrixTransform($('checkplot').getScreenCTM().inverse());
+    $('checkr').value=Math.round((pt.x-56)*38/432)+1;checkScan();
+  };
   $('checkreset').onclick=()=>{
-    $('nomass').checked=$('backscan').checked=false;
-    $('checkr').value=10;
-    checkScan();
+    $('checkm').value=5;$('backscan').checked=$('checklog').checked=false;
+    $('checkr').value=10;$('checkfit').value='sampled';$('checkarchive').value='3';
+    visible.fill(true);checkScan();
   };
   checkScan();
   // The saved VQE runs use M = 5 and the forward scan, independently of checkScan.
@@ -253,32 +343,42 @@
   function showHamiltonian(){
     const rho=slide('h-rho'), rows=study.hamiltonian, selected=rows[Math.round(rho*10)-1];
     $('h-value').textContent=number(rho,1);
-    const x=r=>62+401*r/10, y=v=>16-27*Math.log10(v);
+    const x=r=>62+401*r/10, y=v=>16-23.5*Math.log10(v);
     let chart='';
-    for(let i=0;i<=7;i++){
-      const yy=16+27*i;
-      chart+=line(62,yy,463,yy)+label(52,yy+5,['1','10⁻¹','10⁻²','10⁻³','10⁻⁴','10⁻⁵','10⁻⁶','10⁻⁷'][i],'end');
+    for(let i=0;i<=8;i++){
+      const yy=16+23.5*i;
+      chart+=line(62,yy,463,yy)+label(52,yy+5,['1','10⁻¹','10⁻²','10⁻³','10⁻⁴','10⁻⁵','10⁻⁶','10⁻⁷','10⁻⁸'][i],'end');
     }
     for(const a of [0,2.5,5,7.5,10]) chart+=label(x(a),228,number(a,a%1?1:0));
     chart+='<path d="M'+x(2.5)+' 16V205" stroke="#8d9cb2" stroke-dasharray="4 4"/>';
     chart+=line(x(rho),16,x(rho),205,'#e1e6ee');
-    const colors=['#ffbf7e','#c3acff','#87d9cd'];
-    colors.forEach((c,i)=>{
-      const points=rows.map(row=>x(row[0]).toFixed(2)+','+y(row[i+2]).toFixed(2)).join(' ');
-      chart+='<polyline stroke="'+c+'" stroke-width="2.8" fill="none" points="'+points+'"/>';
-      chart+='<circle cx="'+x(rho)+'" cy="'+y(selected[i+2])+'" r="5" stroke="#111923" fill="'+c+'"/>';
+    const palette=['#90c4fc','#87d9cd','#fa9fce','#ffbf7e'];
+    const overlay=$('h-overlay').checked;
+    $('h-note').hidden=!overlay;
+    const series=palette.slice(0,overlay?4:3).map((c,j)=>{
+      const id=[0,1,4,3][j];
+      const values=j===3?study.normalization.map(d=>[d.r,d.old_loop]):rows.map(d=>[d[0],d[j+2]]);
+      const points=values.map(([r,e])=>x(r).toFixed(2)+','+y(e).toFixed(2)).join(' ');
+      chart+='<polyline stroke="'+c+'" stroke-width="2.1" '+(j===3?'stroke-dasharray="5 3" ':'')+'fill="none" points="'+points+'"/>';
+      if(overlay)for(let k=1;k<=39;k++){
+        const estimate=fits.get((5*40+k)*7+id)[1];
+        chart+='<circle cx="'+x(k/10)+'" cy="'+y(estimate)+'" r="1.85" stroke="'+c+'" fill="#121a25"/>';
+      }
+      const k=Math.round(rho*10);
+      const ref=values[k-1]?.[1];
+      if(ref!==undefined)chart+='<circle cx="'+x(rho)+'" cy="'+y(ref)+'" r="4" stroke="#111923" fill="'+c+'"/>';
+      const label=['E₅ = s k₀','E₁₂ = 2s k₀','T₀ = k₀ / ψ⁴','Old 2022 code · 2Aᵢ k₀'][j];
+      const vqe=overlay&&k<=39?'<br>VQE '+fmt(fits.get((5*40+k)*7+id)[1]):'';
+      return [label,ref===undefined?'—':fmt(ref)+vqe];
     });
     $('h-chart').innerHTML=chart+label(15,228,'ρ');
-    stats('h-rows',[
-      [t('Eq. 5 · poster','Denklem 5 · poster'),number(selected[2],8)],
-      [t('Eq. 12 · Pauli','Denklem 12 · Pauli'),number(selected[3],8)],
-      [t('Spatial · T₀','Uzaysal · T₀'),number(selected[4],8)],
+    stats('h-rows',[...series,
       [t('Areal radius · R','Alan yarıçapı · R'),number(selected[1],5)],
       [t('Total · E∞','Toplam · E∞'),selected[5]===null?'—':number(selected[5],8)]
     ]);
-    colors.forEach((c,i)=>$('h-rows').children[i].style.color=c);
+    series.forEach((_,i)=>$('h-rows').children[i].style.color=palette[i]);
   }
-  $('h-rho').oninput=showHamiltonian;
+  $('h-overlay').onchange=$('h-rho').oninput=showHamiltonian;
   for(const btn of document.querySelectorAll('#h-presets button')){
     btn.onclick=()=>{$('h-rho').value=btn.dataset.rho;showHamiltonian();};
   }

@@ -1,6 +1,6 @@
 # Variational Quantum Estimation of the Ground-State Energy of a Test Particle in a Schwarzschild-Inspired Geometry
 
-## Fourteen experiments with saved results
+## Fifteen experiments with saved results
 
 **[Türkçe](README.tr.md)** · [2022 poster](../Project%20poster%20400.pdf) · [Slides](../Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf) · [Theory](../docs/model.md)
 
@@ -11,6 +11,7 @@ If the spike in my 2022 plot brought you here, start with the first notebook. To
 | **[What happened below r = 1?](radius-study.ipynb)** | Rebuild Eq. 12 of the paper and find which pair of qubits contributes the energy. Check the original plots and six optimizers. Compare the VQE observable with a separate Hawking spectrum. |
 | **[From bases to a device](bases-to-device.ipynb)** | Derive the Fourier matrix, project onto Pauli strings and recover an energy from counts. Run the entire example offline and inspect the optional IBM code. |
 | **[Variable-width VQE](variable-width.ipynb)** | Run 4, 5, 6, 7 and 8 qubits. Compare two different eight-qubit Hamiltonians, examine entanglement and choose your own width and radius. |
+| **[Which energy did I ask VQE to find?](radial-targets.ipynb)** | Fit $s_iK$, $2s_iK$, $A_iK$, $2A_iK$ and $K/\psi_i^4$ separately. Compare the 2022 plot, 1,024 shots and the flat-space check. |
 | [The poster example](VQE.ipynb) | Work through the four-qubit derivation, SLSQP and SPSA, 39 radii and the crossing in the archived plots. |
 | **[From the action to the Hamiltonian](hamiltonian.ipynb)** | Compare Eqs. 5 and 12 with the inverse metric. Try a four-qubit radial VQE. Keep the full checkout to read the original coefficients. |
 | **[Which Hamiltonian?](hamiltonian-check.ipynb)** | Compare Eqs. (5), (11) and (12), turn off the source mass and test the old loop. Start from the particle action and solve a separate eigenvalue problem in a spherical shell. |
@@ -82,7 +83,7 @@ $$
 
 [Interactive guide](https://tihulu.github.io/400-Project-METU/#guide) · [Short Python example](../web/vqe_example.py) · [Compare the saved scans](https://tihulu.github.io/400-Project-METU/#runs)
 
-I saved the figures and outputs in all fourteen notebooks. **Keep the full checkout, including the files in `further/`, for these experiments.** The radius study reads the original radial notebook and imports the [five analysis scripts](../further/README.md). I rerun selected cases inside Jupyter and load the complete tables from CSV. The [reproduction commands](../further/README.md#reproduce-the-five-calculations) include the 120 optimizer comparisons, 13 widths, 90 scattering calculations and both new measurement sweeps.
+I saved the figures and outputs in all fifteen notebooks. **Keep the full checkout, including the files in `further/`, for these experiments.** The radius study reads the original radial notebook and imports the [five analysis scripts](../further/README.md). I rerun selected cases inside Jupyter and load the complete tables from CSV. The [reproduction commands](../further/README.md#reproduce-the-five-calculations) include the 120 optimizer comparisons, 13 widths, 90 scattering calculations and both new measurement sweeps.
 
 In **[From bases to a device](bases-to-device.ipynb)**, each code cell follows the equation it implements. Sections 1–3 compare the oscillator with the discrete Fourier grid, 4–6 build and solve the Pauli operator, 7–9 train and measure the circuit, and 10 tests the radius sweep. Try changing the relative phase [in your browser](https://tihulu.github.io/400-Project-METU/#step-2) before opening section 3.
 
@@ -90,6 +91,7 @@ The [notebook requirements](requirements.txt) include Qiskit Aer 0.17.2 for the 
 
 ```bash
 python -m pip install -r notebooks/requirements.txt
+python -m jupyterlab notebooks/radial-targets.ipynb
 python -m jupyterlab notebooks/measurements.ipynb
 # or
 python -m jupyterlab notebooks/hamiltonian-check.ipynb

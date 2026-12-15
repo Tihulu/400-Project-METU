@@ -42,6 +42,7 @@
     }
     for(const b of all('[data-width]')) b.setAttribute('aria-pressed',String(+b.dataset.width===q));
     put('mv',num(m,1)); put('rv',num(r,2)); put('ev',num(k,6)); put('sv',num(scale(r),5));
+    put('model-example','E₀ ≈ ½ × (1 + '+num(m,1)+' / (2 × '+num(r,2)+'))¼ × '+num(minima[q-4],8)+' ≈ '+num(k,8));
     put('areal',num(r*(1+m/(2*r))**2,3)); put('horizon',num(2*m,1));
     const lo=energy(6), hi=energy(.1), gap=hi-lo;
     const u=a=>5+114*(a-.1)/5.9, v=a=>5+42*(hi-energy(a))/gap;
@@ -190,7 +191,10 @@
   $('#close').onclick=()=>dialog.close();
   dialog.onclose=()=>{
     document.body.classList.remove('presenting');
-    if(location.hash==='#presentation-shots'){
+    if(location.hash==='#presentation-targets'||location.hash==='#presentation-flat'){
+      history.replaceState(null,'',location.pathname+location.search+'#check');
+      $('#check').scrollIntoView();
+    }else if(location.hash==='#presentation-shots'){
       history.replaceState(null,'',location.pathname+location.search+'#measurements');
       $('#measurements').scrollIntoView();
     }else if(location.hash==='#presentation-equations'){
@@ -211,13 +215,13 @@
   $('#next').onclick=()=>i===slides.length-1?dialog.close():slide(i+1);
   document.addEventListener('keydown',e=>{
     if(e.key==='Escape')openMenu(false);
-    if(!dialog.open)return;
+    if(!dialog.open || e.target.matches('input,select'))return;
     const next={ArrowRight:i+1,ArrowLeft:i-1,PageDown:i+1,PageUp:i-1,Home:0,End:slides.length-1};
     if(Object.hasOwn(next,e.key)){e.preventDefault();slide(next[e.key]);}
   });
   let origin;
   $('#slides').addEventListener('touchstart',e=>{
-    origin=e.target.closest('.katex-display')?null:e.touches[0];
+    origin=e.target.closest('.katex-display,input,select')?null:e.touches[0];
   },{passive:true});
   $('#slides').addEventListener('touchend',e=>{
     if(!origin)return;
@@ -227,7 +231,7 @@
   function route(){
     const m=location.hash.match(/^#step-([1-7])$/);
     if(m)showStep(+m[1]-1,true);
-    if(['#presentation-equations','#presentation-normalization','#presentation-hawking','#presentation-shots'].includes(location.hash)){
+    if(['#presentation-equations','#presentation-normalization','#presentation-hawking','#presentation-shots','#presentation-targets','#presentation-flat'].includes(location.hash)){
       openDeck(slides.findIndex(s=>s.id===location.hash.slice(1)));
     }else if(location.hash==='#presentation')openDeck();
     else if(dialog.open)dialog.close();

@@ -21,7 +21,7 @@
 <div class="wrap lead">
 <div class="eyebrow"><span></span>«PHYS 400 · Undergraduate project|Fizik 400 · Lisans bitirme projesi» &nbsp; / &nbsp; 2022</div>
 <h1 lang="en">Variational Quantum Estimation of the <span class="term">Ground-State</span> Energy of a Test Particle in a <em><span class="term">Schwarzschild-Inspired</span> Geometry</em></h1>
-<p>«How does a test particle’s lowest kinetic energy change with radius? In 2022 I compared a four-qubit estimate with a matrix calculation. <a href="#normalization">Why did the curves disagree? ↓</a>|Bir deneme parçacığının en düşük kinetik enerjisi yarıçapla nasıl değişir? 2022’de dört kübitle bulduğum enerjiyi matrisin en küçük özdeğeriyle karşılaştırdım. <a href="#normalization">Eğriler neden ayrıldı? ↓</a>»</p>
+<p>«How does a test particle’s lowest kinetic energy change with radius? In 2022 I compared a four-qubit estimate with a matrix calculation. <a href="#check">Why did the curves disagree? ↓</a>|Bir deneme parçacığının en düşük kinetik enerjisi yarıçapla nasıl değişir? 2022’de dört kübitle bulduğum enerjiyi matrisin en küçük özdeğeriyle karşılaştırdım. <a href="#check">Eğriler neden ayrıldı? ↓</a>»</p>
 <div class="heroactions"><a class="btn primary" href="#paper">ICON(book)«What I measured|Neyi ölçtüm?»</a><button type="button" class="btn" id="present">ICON(play)«Presentation|Sunum»</button><a class="btn" href="#hawking-lab">«Hawking lab|Hawking deneyleri»</a></div>
 <p class="author">Çağıl Benibol <span>·</span> «Middle East Technical University|Orta Doğu Teknik Üniversitesi»</p>
 <a class="ms-jump" href="#measurements">«Run the VQE simulation|VQE benzetimini çalıştır» ↓</a>
@@ -42,6 +42,9 @@
 <p>«I used r as a number outside the matrix. At fixed width every energy gets the same positive multiplier. The ground state stays put. If I read r as an isotropic radius ρ, the area of a sphere is 4πR², where|Kodda r’yi matrisin dışında bir sayı olarak kullandım. Kübit sayısını sabit tutunca bütün enerjiler aynı pozitif çarpanla değişiyor. Temel durum aynı kalıyor. r’yi izotropik yarıçap ρ olarak alırsam kürenin alanı 4πR² oluyor. İki yarıçap arasındaki bağıntı şöyle.»</p>
 <div class="eq">[[tex:R=\rho\left(1+\frac{M}{2\rho}\right)^2,\quad R_{\min}=2M]]</div>
 <p class="caption">«M is the source mass. K depends on the number of qubits q. The slider changes s, the multiplier of K. H is the matrix and E₀ its smallest eigenvalue.|M kaynağın kütlesi. K, kübit sayısı q’ya bağlı. Sürgü K’nin önündeki s çarpanını değiştiriyor. H matris, E₀ ise en küçük özdeğeri.» <a href="#simulation-map">«Which simulation is this?|Bu eğri hangi hesap?»</a> · <a href="#equations">«Compare the equations|Denklemleri karşılaştır»</a></p>
+<div class="eq">[[tex:E_0(r,M)=s(r,M)\,\lambda_{\min}(K_q)]]</div>
+<p class="caption" id="model-example"></p>
+<p><a href="#check">«Compare five four-qubit targets with VQE|Dört kübitli beş hedefi VQE ile karşılaştır» →</a></p>
 <p id="branch" aria-live="polite"></p>
 <div class="jumps"><button id="throat">«Go to ρ = M/2|ρ = M/2’ye git»</button><button id="peak">«Poster peak · r = 0.2|Poster tepesi · r = 0,2»</button></div>
 <details><summary>«Where did the fourth root come from?|Dördüncü dereceden kök nereden geldi?»</summary>
@@ -91,7 +94,7 @@ SETUP
 IBMSET
 <p>«Follow IBM’s|IBM’in» <a href="https://quantum.cloud.ibm.com/docs/en/guides/initialize-account">«account guide|hesap kılavuzunu»</a> «to configure access outside the notebook. Keep tokens out of shared code. Check your allocation and any charges before changing |izleyerek defterin dışında erişim ayarlarını yap. Erişim anahtarını paylaşılan koda yazma. Kota ve ücretleri kontrol ettikten sonra defterde »<code>SEND_TO_QPU</code> «in the notebook or|veya örnek betikte» <code>RUN_ON_QPU</code> «in the script to |değişkenini »<code>True</code>«.| yapabilirsin.»</p>
 </details>
-<div class="more"><a href="ROOT_URLexamples/phys400/two-scripts.ipynb">«Both original scripts revisited (EN)|İki eski betiğin yeni çözümleri (EN)»</a><a href="ROOT_URLdocs/model.SUFFIXmd">«Derivation and references|Türetim ve kaynaklar»</a><a href="REPO_URL/tree/main/reproduction/reference">«Reference data|Referans verileri»</a><a href="REPO_URL/tree/main/web">«Website source|Sitenin kaynak kodu»</a><a href="REPO_URL/blob/main/README.SUFFIXmd">«Repository guide|Depo rehberi»</a></div>
+<div class="more"><a href="#check">«Theory and VQE · Five targets|Teori ve VQE · Beş hedef» →</a><a href="ROOT_URLexamples/phys400/two-scripts.ipynb">«Both original scripts revisited (EN)|İki eski betiğin yeni çözümleri (EN)»</a><a href="ROOT_URLdocs/model.SUFFIXmd">«Derivation and references|Türetim ve kaynaklar»</a><a href="REPO_URL/tree/main/reproduction/reference">«Reference data|Referans verileri»</a><a href="REPO_URL/tree/main/web">«Website source|Sitenin kaynak kodu»</a><a href="REPO_URL/blob/main/README.SUFFIXmd">«Repository guide|Depo rehberi»</a></div>
 </div></section>
 </main>
 <footer><div class="wrap">

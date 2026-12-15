@@ -578,6 +578,78 @@ header nav{gap:clamp(14px,1.75vw,30px)}
  #checkscale{font-size:13px}
  .slide-role{margin-bottom:9px}
 }
+/* One row per target, with the formula preserved when the curve is hidden. */
+#check{margin:54px auto 28px;border-top:1px solid var(--line);padding-top:48px;scroll-margin-top:66px}
+#check h3{font:480 clamp(31px,3vw,44px)/1.16 var(--serif);letter-spacing:-.03em;margin:12px 0}
+#check .target-core{display:flex;flex-wrap:wrap;gap:6px 6%;align-items:center;margin-bottom:16px}
+#check .target-core .katex-display{margin:0;padding:10px 0}
+.target-grid,.target-notes,.deck-target{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:4%;align-items:start}
+.target-box>.flex{border-bottom:1px solid #303846;flex-wrap:wrap;gap:6px;margin-bottom:20px;padding-bottom:14px}
+#check .target-box h4{margin:0;color:#ffce96}
+.target-inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.target-grid .target-inputs select{margin:4px 0 12px;padding:8px 6px;font-size:14px}
+#check .checkopts{margin-bottom:13px}
+#check .target-box label{font-size:14px}
+#checkr,#checkm{margin:8px 0}
+#checkplot{cursor:crosshair;margin-top:8px}
+#check .caption,.target-key,#checkscale{font-size:14px;line-height:1.55;margin:9px 0}
+#check .target-key{color:#d9e3ed}
+#check .target-key span,#check #checkobserved{color:#ff979d}
+#check .jumps{align-items:center;gap:16px;margin-top:14px}
+#checkvals{margin-top:11px}
+#checkvals>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 6px;padding:10px 0}
+#checkvals small{grid-column:1/-1;color:#b9c9de;font-size:14px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;line-height:1.55}
+#checkvals small b{color:#f3f5f8;font-weight:580}
+#checkvals button{text-align:left;font-weight:570;line-height:1.4}
+#checkvals button[aria-pressed=false]{text-decoration:line-through}
+#checkvals div.muted-row{opacity:.6}
+#checkvals div:nth-child(4) dt{color:#ffbf7e}
+#checkvals div:nth-child(5) dt{color:#fa9fce}
+#checkvals div:nth-child(5) dt:before{border-top-style:dashed}
+.target-notes{margin:24px 0 0}
+.target-notes>div,.target-grid>div,.deck-target>div{min-width:0}
+#check .target-notes .eq{margin:0;font-size:16px}
+#check .target-notes .katex-display{margin:4px 0}
+#slides #presentation-targets h2{max-width:none;font-size:clamp(30px,3.8vw,60px);margin:7px 0}
+#slides #presentation-targets>p{font-size:clamp(16px,1.32vw,23px);max-width:90ch;margin:12px 0}
+.deck-target{color:#e8eef4;font:500 clamp(13px,1.1vw,20px)/1.42 var(--sans);align-items:center}
+.deck-target svg{display:block;width:100%;fill:#bfcbda;font-size:14px}
+.deck-target .katex-display{font-size:1.03em;color:var(--gold);margin:4px 0;padding:4px 0}
+#deckstatus{color:var(--gold)}
+.deck-target .target-inputs label{display:flex;align-items:center;gap:8px;padding:6px 0}
+.deck-target .norm-grid{margin:8px 0}
+#slides .deck-target .norm-grid td,#slides .deck-target .norm-grid th{font-size:clamp(12px,1.15vw,19px);padding:6px 3px}
+#slides .deck-target .jumps{margin-top:6px}
+@media(min-width:931px){.target-plot{position:sticky;top:74px}}
+@media(max-width:930px){
+ .target-grid,.target-notes,.deck-target{grid-template-columns:1fr;gap:18px}
+ .deck-target svg{max-width:520px;margin:auto}
+ #check .target-notes .eq{font-size:clamp(11px,3.45vw,16px)}
+}
+@media(max-width:600px){
+ #check .target-core,#check>.eq{font-size:clamp(11px,3.25vw,16px)}
+ #check .target-box{padding:14px}
+ #check .target-inputs{gap:9px}
+ #check .checkopts{gap:7px 11px}
+ #check .target-box label,.target-grid .target-inputs select,#checkvals small,#check .caption,#checkscale,.target-key{font-size:13px}
+ #checkvals>div{display:block;position:relative}
+ #checkvals dd{position:absolute;right:0;top:12px}
+ #checkvals button{max-width:calc(100% - 105px)}
+ #checkvals dt:before{vertical-align:top;margin-top:9px}
+ #checkplot,.deck-target svg{font-size:16px}
+ #slides .deck-target .norm-grid td,#slides .deck-target .norm-grid th{font-size:clamp(10px,3vw,14px)}
+ #slides .deck-target .katex-display{font-size:clamp(11px,3.5vw,16px)}
+}
+
+#h-rows dd{text-align:right}
+#deckvalues small{color:#d6e0ed;font-size:.92em}
+#slides #presentation-targets .deck-target .norm-grid th,#slides #presentation-targets .deck-target .norm-grid td{padding:3px 2px;line-height:1.2}
+@media(max-width:480px){
+ .target-inputs:has(select){grid-template-columns:1fr;gap:0}
+ #check .target-inputs select{font-size:14px}
+ #checkplot text,.deck-target svg text{font-size:18px}
+ #checkplot text[text-anchor=end],.deck-target svg text[text-anchor=end]{font-size:15px}
+}
 
 /* SPDX-License-Identifier: AGPL-3.0-only */
 #hawking-lab{padding-block:clamp(48px,7vw,100px);border-bottom:1px solid var(--line)}

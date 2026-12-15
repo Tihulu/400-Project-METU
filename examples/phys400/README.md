@@ -9,6 +9,16 @@ I started with a harmonic oscillator because I knew what answer to expect. Then 
 > [!WARNING]
 > The root scripts preserve the 2022 calculations. In `runhamiltonian.py`, the oscillator Pauli sum is 16 times the intended matrix. In `hawkingrad.py`, the Pauli sum is twice the dense reference and the loop carries the previous radius factor forward. Use the scripts in **`examples/phys400/`** for new calculations. They keep the old values in separate columns so you can reproduce the discrepancies.
 
+## Which version should I run?
+
+Use the two scripts here to follow the original calculation. For separate optimizations of the historical operator and the corrected operator, open [the executed comparison](../../notebooks/radial-targets.ipynb) or [move the sliders](https://tihulu.github.io/400-Project-METU/#check). With $s_i=(1+M/(2r_i))^{1/4}/2$ the two targets are
+
+$$
+H_i^{\rm old}=2K\prod_{j=1}^i s_j,\qquad H_i^{\rm fixed}=s_iK.
+$$
+
+The [new benchmark](../../further/radial_targets.py) starts each fit from fresh angles. In the compact example below I fit $K$ once and scale it, since every $s_i$ is positive. Both methods let me check the same corrected energies.
+
 ## Run the examples
 
 Open [two-scripts.ipynb](two-scripts.ipynb) to read the equations, code, figures and saved results without installing anything. To run it locally, use Python 3.12. On macOS or Linux, start in a terminal.

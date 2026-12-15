@@ -6,6 +6,55 @@
 
 [2022’deki sunumumun](../Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf) 15. slaytında özellikle küçük yarıçaplardaki sapmalara dikkat çekmiştim. Grafiğe yeniden baktığımda üç ayrı etki görüyorum. **Mavi ve kırmızı eğriler için farklı operatörler kullanmışım. Kırmızı eğri tarama sırasına bağlı. Bazı deneme durumlarının enerjisi de kendi operatörlerinin alt sınırının epey üzerinde kalmış.** Posterdeki modelde $r=1$ noktasında bir eşik yok. $r$ değerini [izotropik koordinat](https://arxiv.org/pdf/gr-qc/9608050#page=4) olarak yorumlasam bile bu taramada boğaz $r=M/2=2{,}5$ noktasında.
 
+## VQE’den hangi enerjiyi bulmasını istedim?
+
+[M ve r’yi değiştir](https://tihulu.github.io/400-Project-METU/tr.html#check) · [Etkileşimli slayt](https://tihulu.github.io/400-Project-METU/tr.html#presentation-targets) · [Düz uzay kontrolü](https://tihulu.github.io/400-Project-METU/tr.html#presentation-flat) · [Çalıştırılmış defter](../notebooks/radial-targets.tr.ipynb) · [Python](radial_targets.py) · [Sayımlar ve açılar](radial_targets.csv)
+
+Eskiden tek bir mavi eğriyle kırmızı noktaları karşılaştırmışım. Şimdi her devreyi kendi operatörünün kesin minimumuyla karşılaştırıyorum. $M=5$ ve $r=1$ için $0{,}1$’den başlayınca onuncu adıma geliyorum. Kodumda her seferinde tek bir şeyi değiştirirsem ne olur?
+
+$$
+\psi_i=1+\frac{M}{2r_i},\quad s_i=\tfrac12\psi_i^{1/4},\quad A_i=\prod_{j=1}^{i}s_j,\quad
+K=\tfrac12\sum_a P_a^2,\quad k_0=\lambda_{\min}(K)=\frac{\pi}{16}.
+$$
+
+| Hedef | Hamiltonyen | Kesin minimum | İdeal VQE | VQE · 1.024 ölçüm |
+|---|---|---:|---:|---:|
+| Old 2022 code · iki hata birlikte | $2A_i K$ | 0,04463915 | 0,04463915 | 0,04468274 |
+| Yalnızca ikiye böl | $A_i K$ | 0,02231957 | 0,02231957 | 0,02277730 |
+| Yalnızca baştan kur · Denklem 12 | $2s_i K$ | 0,26856345 | 0,26856345 | 0,26856345 |
+| **Düzeltilmiş poster · Denklem 5** | $s_i K$ | 0,13428172 | 0,13428172 | 0,13428172 |
+| Schwarzschild uzay kesiti | $K/\psi_i^4$ | 0,00130845 | 0,00130845 | 0,00131356 |
+
+“Old 2022 code” satırında o zamanki döngümün ürettiği matrisi kullandım. İki VQE sütunu da yeni Qiskit benzetimlerinden geliyor. Kırmızı çarpıları 2022’deki SLSQP durum vektörü grafiğinden okuyabildiğim noktalara koydum. Örneğin $r=1$ için görüntüden yaklaşık 0,0445 okuyorum. Son satırda ise fiziksel soruyu değiştiriyorum. $r=\rho$ ve $m=1$ alıp koordinat momentumlarını sabit tutunca ters uzay metriği $\gamma^{ab}=\psi^{-4}\delta^{ab}$ bana [karesel kinetik terimi](hamiltonian.tr.md) veriyor. Her hesapta metriği o yarıçapta sabitliyorum. Bu eğri uzay kesitindeki deneme parçacığına ait. Işıma spektrumu için ayrıca alan hesabı gerekiyor.
+
+Her hedef için [Rotosolve](https://arxiv.org/abs/1905.09692) ile biri kesin ortalamalarla, diğeri örneklemeyle iki ayrı optimizasyon yaptım. Tüm terimler X bazında köşegen olduğundan temel duruma dört bağımsız dönmeyle ulaşabiliyorum. Eğitimde 12 ayar, son okumada ayrı bir ayar kullandım. Örneklemeli hesapta her ayarda 1.024 ölçüm aldım. Her hücrede tek bir çalıştırma var. Düzeltilmiş hedef için sonuçların ne kadar dağıldığını [tekrarlı ölçümlerde](https://tihulu.github.io/400-Project-METU/tr.html#measurements) gösteriyorum.
+
+İki birikimli kontrolü iki yönde de çalıştırdım. Diğer üç hedef yalnızca $M$ ve $r$’ye bağlı. Her koşuya yeni açılarla başladım. Kütle 0’dan 10’a kadar tüm tamsayıları alıyor.
+
+$$
+11\times39\times(3+2\times2)=3003,\qquad 2\times3003=6006.
+$$
+
+CSV’de ideal sütunu kesin ortalamalarla, sampled sütunu ise eğitimden sonraki yeni ölçümlerle hesaplandı. theta0 ile theta3 arasındaki sütunlar örneklemeli devrenin açılarını kübit sırasıyla veriyor. c0 ile c15 arasındaki sayımların bit sırası $q_3q_2q_1q_0$. $U=H_{\rm Had}^{\otimes4}$ alarak enerjiyi hesaplıyorum.
+
+$$
+\widehat E =\frac{a}{1024}\sum_{b=0}^{15} c_b(U^\dagger K U)_{bb}.
+$$
+
+[Defter ortamını](../notebooks/README.tr.md) kurduktan sonra ana klasörde çalıştır
+
+~~~bash
+python further/radial_targets.py --out results/radial_targets.csv
+python -m unittest further.test_radial_targets
+~~~
+
+**Neden $M=0$ denedim?** Kaynağı kaldırınca her yerde $\psi=1$ oluyor. Izgara ve $k_0$ sabit kalıyor. Yalnızca birikimli çarpım adım sayısına bağlı. Taramayı tersine çevirince düşüşün yön değiştirdiğini görebilirsin.
+
+$$
+s_i=\frac12,\quad A_i=2^{-i},\quad E_5=\frac{\pi}{32},\quad
+E_{12}=E_\Sigma=\frac{\pi}{16},\quad E_i^{\rm old}=2E_i^{\rm half}=\frac{\pi}{8}2^{-i}.
+$$
+
 ## İki düzeltmeyi nasıl ayırdım?
 
 [Özgün betikte](../hawkingrad.py#L59-L89) $B=P^2$ ve $K=(B_x+B_y+B_z)/2$. Dört kübit için $k_0=\lambda_{\min}(K)=\pi/16$. $s_i=\tfrac12(1+5/(2r_i))^{1/4}$ alıp $r=0{,}1$ noktasından başlıyorum. $r=1$ onuncu adım.

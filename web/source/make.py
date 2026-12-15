@@ -34,6 +34,7 @@ bits+='''<output id="bitenergy"></output></div><p class="caption" id="bitnote"><
 lessons=lessons.replace('BITLAB',bits)+'''<div class="flex spread guidepager"><button id="back" class="btn">«Back|Geri»</button><small id="pos"></small><button id="forward" class="btn primary">«Next step|Sonraki adım»</button></div>'''
 resources=''
 for i,(file,title,description) in enumerate([
+('radial-targets','«Five targets, five VQE fits|Beş hedef, beş VQE hesabı»','«Fit the 2022 loop, the corrected model, two controls and a spatial Schwarzschild term. Compare exact means with fresh shot counts.|2022 döngüsünü, düzeltilmiş modeli, iki kontrolü ve Schwarzschild uzay kesitini ayrı ayrı çöz. Kesin ortalamalarla yeni sayımları karşılaştır.»'),
 ('measurements','«From bit strings to measurements|Bit dizilerinden ölçümlere»','«Fit a six-qubit circuit in Aer and a four-qubit particle state in Qiskit. Inspect the raw histograms and separate readout bias from sampling noise.|Aer ile altı kübitlik bir devreyi, Qiskit ile dört kübitlik parçacık durumunu eğit. Ham histogramları incele. Okuma hatasının etkisini örnekleme gürültüsünden ayır.»'),
 ('horizon-qft','«From a ray to a temperature|Işından sıcaklığa»','«Estimate the frequency ratio with an inverse QFT. Feed it to a second circuit to calculate the outgoing flux.|Ters QFT ile frekans bileşenlerinin oranını kestir. Bu oranı ikinci devreye verip dışarı giden akıyı hesapla.»'),
 ('thermal-optimizers','«Which angles need training?|Hangi açıları öğrenmek gerekiyor?»','«Compare 2,560 fits with direct state preparation. Try to resolve the rare counts at high frequency.|2.560 optimizasyonu doğrudan durum hazırlamayla karşılaştır. Yüksek frekanstaki seyrek sayımları incele.»'),
@@ -213,6 +214,28 @@ r'[[tex:\mathbb E[\hat n_{\rm raw}]=7p+(1-2p)\langle n\rangle]][[tex:\hat n_{\rm
 '«For the test particle I estimated the energy from four signs in the X basis. I trained a fresh product state 32 times per radius and budget. With 16 times as many shots per setting the mean relative error fell from 6.78% to 0.46%.|Deneme parçacığının enerjisini X bazında dört işaretten hesapladım. Her yarıçap ve ölçüm bütçesi için çarpım durumunu 32 kez baştan eğittim. Ayar başına ölçüm sayısını 16 katına çıkarınca ortalama bağıl hata %6,78’den %0,46’ya indi.»',
 r'[[tex:H=sK,\quad E_0=s\pi/16,\quad M=5]]<table class="norm-grid"><caption>«Median energy at r = 1 · 4 qubits|r = 1 için ortanca enerji · 4 kübit»</caption><thead><tr><th>«Shots|Ölçüm»</th><th>256</th><th>1024</th><th>4096</th></tr></thead><tbody><tr><th>VQE</th><td>«0.13926|0,13926»</td><td>«0.13520|0,13520»</td><td>«0.13459|0,13459»</td></tr></tbody></table><p class="cite">«Exact energy 0.13428 · 12 training circuits and a fresh readout.|Kesin enerji 0,13428 · 12 eğitim devresi ve bağımsız bir son okuma.»</p>')
 ])
+deck.extend([
+('«Which curve did I fit?|Hangi eğriyi buldum?»',
+'«Each line is an exact minimum. Circles show independent fits, crosses the 2022 image where resolved. Move the sliders to compare at the same M and r.|Çizgiler kesin minimumları, daireler ayrı VQE hesaplarını, çarpılar 2022 görselinden okunabilen noktaları gösteriyor. Sürgülerle aynı M ve r’de karşılaştır.»',
+r'''<div class="deck-target">
+<div><svg id="deckplot" class="studyplot" viewBox="0 0 510 286" role="img"></svg>
+<div class="target-inputs"><label>M<input type="range" min="0" max="10" value="5" id="deckmass"></label><label>r<input type="range" min="1" max="39" value="10" id="deckradius"></label></div>
+<div class="jumps"><button id="deckflat">M = 0</button><button id="deckbase">M = 5, r = 1</button></div></div>
+<div><div id="deckstatus"></div>
+<table class="norm-grid"><thead><tr><th>«Target|Hedef»</th><th>«Theory|Teori»</th><th>VQE</th></tr></thead><tbody id="deckvalues"></tbody></table>
+[[tex:\psi_i=1+M/(2r_i),\quad s_i=\psi_i^{1/4}/2]]
+[[tex:A_i=\prod_{j\le i}s_j,\quad k_0=\pi/16,\quad E_0=a k_0]]
+[[tex:H=aK,\qquad T_\Sigma=K/\psi_i^4\ (m=1)]]
+<p id="deckwhy" class="cite"></p></div></div>''','presentation-targets'),
+('«Remove the source mass|Kaynak kütlesini sıfırlayınca»',
+'«Setting M to zero removes all radius dependence from the metric. My finite grid still has k₀ = π/16. The poster retains its outer half. In the 2022 loop I multiplied by that same half at every step. The fall comes from the step count.|M sıfır olunca metrikte yarıçapa bağlı terim kalmıyor. Sonlu ızgaramda k₀ = π/16. Posterde dıştaki ½ kalıyor. 2022 döngüsünde bu ½ ile her adımda bir daha çarpmışım. Düşüşü adım sayısı belirliyor.»',
+r'''[[tex:\psi_i=1,\quad s_i=1/2,\quad A_i=2^{-i}]]
+[[tex:E_5=\pi/32,\quad E_{12}=E_\Sigma=\pi/16\quad (m=1)]]
+[[tex:E_i^{\rm old}=2E_i^{\rm half}=(\pi/8)2^{-i}]]
+<p class="cite">«Step 4 · From 0.1 to 0.4 · Exact minima|4. adım · 0,1’den 0,4’e · Kesin minimumlar»</p>
+[[tex:E_5\simeq0.09817477,\quad E_{12}\simeq0.19634954]]
+[[tex:E_4^{\rm half}\simeq0.01227185,\quad E_4^{\rm old}\simeq0.02454369]]''','presentation-flat')
+])
 # The short label identifies what the number on each slide represents.
 roles = {
  2:'«Eqs. 1–4 · Coordinates|Denklem 1–4 · Koordinatlar»',
@@ -254,6 +277,8 @@ roles = {
  38:'«Wave packet · Transmission|Dalga paketi · Geçiş olasılığı»',
  39:'«Six-qubit VQE · Detector bias|Altı kübitli VQE · Okuma hatası»',
  40:'«Four-qubit VQE · Shot budget|Dört kübitli VQE · Ölçüm sayısı»',
+ 41:'«Live comparison · Five operators|Etkileşimli karşılaştırma · Beş operatör»',
+ 42:'«Flat-space test · M = 0|Düz uzay kontrolü · M = 0»',
 }
 assert set(roles)==set(range(2,len(deck)+1))
 slides=''
@@ -291,7 +316,15 @@ for point in field:
     offset += int(point['repeats'])
 assert len(raw_counts) == offset == 4320
 
+def target_row(d):
+    j = ['fixed','once','half','old','slice'].index(d['target'])
+    if d['direction']=='back':
+        assert j in (2,3)
+        j += 3
+    return [int(d['M']), round(float(d['r'])*10), j, float(d['ideal']), float(d['sampled'])]
+
 data = {
+    'targets': [target_row(d) for d in rows('radial_targets.csv')],
     'fieldShots': field,
     'fieldCounts': [[int(d['c'+str(i)]) for i in range(8)] for d in raw_counts],
     'particleShots': numeric_rows('radius_shots.csv'),

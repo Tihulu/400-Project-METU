@@ -1,7 +1,7 @@
 # Variational Quantum Estimation of the Ground-State Energy of a Test Particle in a Schwarzschild-Inspired Geometry
 
 **Project website · [https://tihulu.github.io/400-Project-METU/](https://tihulu.github.io/400-Project-METU/)**  
-[Türkçe](README.tr.md) · [40-slide presentation](https://tihulu.github.io/400-Project-METU/#presentation) · [Equations](https://tihulu.github.io/400-Project-METU/#equations) · [Which simulation?](#simulation-map) · [39-radius check](https://tihulu.github.io/400-Project-METU/#normalization) · [2022 results](https://tihulu.github.io/400-Project-METU/#runs) · [VQE measurements](https://tihulu.github.io/400-Project-METU/#measurements) · [Hawking lab](https://tihulu.github.io/400-Project-METU/#hawking-lab) · [Reproduce the results](#reproduce-the-results) · [Archive](#the-2022-archive)
+[Türkçe](README.tr.md) · [42-slide presentation](https://tihulu.github.io/400-Project-METU/#presentation) · [Equations](https://tihulu.github.io/400-Project-METU/#equations) · [Which simulation?](#simulation-map) · [Five targets](#radial-targets) · [39-radius check](https://tihulu.github.io/400-Project-METU/#normalization) · [2022 results](https://tihulu.github.io/400-Project-METU/#runs) · [VQE measurements](https://tihulu.github.io/400-Project-METU/#measurements) · [Hawking lab](https://tihulu.github.io/400-Project-METU/#hawking-lab) · [Reproduce the results](#reproduce-the-results) · [Archive](#the-2022-archive)
 
 **Çağıl Benibol** · Department of Physics, Middle East Technical University · PHYS 400 · 2022  
 Project advisor · Dr. Osman Barış Malcıoğlu
@@ -56,7 +56,7 @@ I use the equation numbers from [Dhaulakhandi and Behera](https://arxiv.org/pdf/
 
 The paper’s inner factors of ½ disappear between 5 and 11. The Pauli expansion in 12 preserves the spectrum of 11. With my four-qubit grid, $K=(B_x+B_y+B_z)/2$ and $k_0=\lambda_{\min}(K)=\pi/16$. For the poster I use $H_5^{(d)}=H_{12}/2=sK$.
 
-[Try the four curves](https://tihulu.github.io/400-Project-METU/#check) · [Open slide 9](https://tihulu.github.io/400-Project-METU/#presentation-equations) · [Full equations, including the gates](https://tihulu.github.io/400-Project-METU/#equations)
+[Compare five targets](https://tihulu.github.io/400-Project-METU/#check) · [Open slide 9](https://tihulu.github.io/400-Project-METU/#presentation-equations) · [Full equations, including the gates](https://tihulu.github.io/400-Project-METU/#equations)
 
 For the 2022 plots, blue is the matrix reference $s_i k_0$. The red VQE points came from a loop whose operator minimum was $2k_0\prod_{j=1}^i s_j$. In my [poster notebook](notebooks/VQE.ipynb) I fit $K$ once per optimizer and scale the result. In the [independent check](notebooks/normalization.ipynb) I restart VQE at each radius. The thermal experiments measure mode occupation and flux separately.
 
@@ -125,6 +125,40 @@ for r in RADII:
 I ran **39 independent VQE optimizations** for the last row, starting SLSQP from the same angles each time. The noiseless Qiskit statevector runs took 25,761 energy evaluations. Across the 39 final estimates the largest absolute difference from dense diagonalization was $4.59\times10^{-13}$.
 
 [Compare all 39 radii](https://tihulu.github.io/400-Project-METU/#normalization) · [Slides 19 and 20](https://tihulu.github.io/400-Project-METU/#presentation-normalization) · [Executed notebook](notebooks/normalization.ipynb) · [Python](further/hawkingrad_fixed.py) · [CSV](further/PHYS400-39-radius.csv) · [Offline report in Turkish](https://tihulu.github.io/400-Project-METU/PHYS400-Rapor.html)
+
+<a id="radial-targets"></a>
+
+## Which energy did I ask VQE to find?
+
+[Change M and r](https://tihulu.github.io/400-Project-METU/#check) · [Interactive slide](https://tihulu.github.io/400-Project-METU/#presentation-targets) · [Flat-space test](https://tihulu.github.io/400-Project-METU/#presentation-flat) · [Executed notebook](notebooks/radial-targets.ipynb) · [Python](further/radial_targets.py) · [Counts and angles](further/radial_targets.csv)
+
+I used to compare one blue line with one set of red points. I now give each circuit its own reference. At $M=5$, $r=1$, the scan from $0.1$ has reached step ten. What happens if I change just one line of my code at a time?
+
+$$
+\psi_i=1+\frac{M}{2r_i},\quad s_i=\tfrac12\psi_i^{1/4},\quad A_i=\prod_{j=1}^{i}s_j,\quad
+K=\tfrac12\sum_a P_a^2,\quad k_0=\lambda_{\min}(K)=\frac{\pi}{16}.
+$$
+
+| Target | Hamiltonian | Exact minimum | Ideal VQE | VQE · 1,024 shots |
+|---|---|---:|---:|---:|
+| Old 2022 code · both errors | $2A_i K$ | 0.04463915 | 0.04463915 | 0.04468274 |
+| Halve only | $A_i K$ | 0.02231957 | 0.02231957 | 0.02277730 |
+| Reset only · Eq. 12 | $2s_i K$ | 0.26856345 | 0.26856345 | 0.26856345 |
+| **Corrected poster · Eq. 5** | $s_i K$ | 0.13428172 | 0.13428172 | 0.13428172 |
+| Schwarzschild spatial slice | $K/\psi_i^4$ | 0.00130845 | 0.00130845 | 0.00131356 |
+
+![Exact curves, VQE fits and digitized points at M = 5](further/radial-targets.png)
+
+“Old 2022 code” uses the matrix my loop actually produced. Both VQE columns are new Qiskit simulations. The red crosses are the points I could read from the 2022 SLSQP statevector plot. For example, I read about 0.0445 at $r=1$. The last row changes the physical question. For $r=\rho$, $m=1$ and fixed coordinate momenta, the inverse spatial metric $\gamma^{ab}=\psi^{-4}\delta^{ab}$ gives the [quadratic kinetic term](further/hamiltonian.md). I keep the metric constant within each calculation. This curve describes a test particle on a spatial slice. The radiation spectrum requires a separate field calculation.
+
+**Why set $M=0$?** With the source removed, $\psi=1$ everywhere. The grid and $k_0$ stay fixed. Only the accumulated product still depends on the number of steps. Reverse the scan to see the falling curve reverse direction.
+
+$$
+s_i=\frac12,\quad A_i=2^{-i},\quad E_5=\frac{\pi}{32},\quad
+E_{12}=E_\Sigma=\frac{\pi}{16},\quad E_i^{\rm old}=2E_i^{\rm half}=\frac{\pi}{8}2^{-i}.
+$$
+
+I ran [Rotosolve](https://arxiv.org/abs/1905.09692) twice per target, once with exact means and once with samples. All terms share an X basis. Four independent rotations are enough to reach the ground state. There are 12 training settings and a separate readout. Each sampled setting uses 1,024 shots. Each cell reports one run. The [repeated measurement study](https://tihulu.github.io/400-Project-METU/#measurements) measures the spread for the corrected operator.
 
 ## Why did the curves come apart below r = 1?
 
@@ -324,6 +358,7 @@ In PowerShell use `py -3.12 -m venv .venv` and `.\.venv\Scripts\Activate.ps1`. I
 ```bash
 python examples/phys400/hawkingrad.py --mass 5 --radii 1 0.1 1
 python further/hawkingrad_fixed.py --source hawkingrad.py --out results
+python further/radial_targets.py --out results/radial_targets.csv
 python -m unittest discover -s examples/phys400
 python -m unittest discover -s further
 python reproduction/test_model.py -v

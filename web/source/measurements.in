@@ -2,6 +2,7 @@
 <div class="eyebrow">«VQE measurements · Simulation|VQE ölçümleri · Benzetim»</div>
 <h2>«What do the individual shots tell me?|Tek tek ölçümler ne söylüyor?»</h2>
 <p class="intro">«Pick a point on the curve to see its counts. I trained the circuit again for each repetition and kept a fresh set of measurements for the final estimate. The shaded band shows how much the result changed between fits.|Eğriden bir nokta seçip o noktadaki sayımlara bak. Her tekrarda devreyi yeniden eğittim. Sonucu hesaplarken eğitimden bağımsız bir ölçüm dizisi kullandım. Gölgeli bölge, sonucun denemeler arasında ne kadar değiştiğini gösteriyor.»</p>
+<p class="caption"><a href="#check">«Change M and compare five radial targets|M’yi değiştir ve beş radyal hedefi karşılaştır» →</a> · «Here the particle runs use only H = sK at M = 5, with 32 repeats per budget.|Buradaki parçacık ölçümleri M = 5, H = sK için her ölçüm bütçesinde 32 tekrar içeriyor.»</p>
 <div class="ms-switch" role="group" aria-label="«Measured system|Ölçülen sistem»">
 <button id="ms-field" aria-pressed="true">«Hawking field|Hawking alanı» · 6 «qubits|kübit»</button>
 <button id="ms-particle" aria-pressed="false">«Test particle|Deneme parçacığı» · 4 «qubits|kübit»</button>

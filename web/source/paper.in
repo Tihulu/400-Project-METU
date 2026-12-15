@@ -23,43 +23,65 @@ EQUATION_WALK
 <dl id="pairread"></dl>
 <p class="caption">«The same four-qubit operator as on the poster, before applying s. The bit string runs from q₃ to q₀. A Hadamard maps + to 0 and − to 1.|Posterdeki dört kübitli operatör, s çarpanını henüz uygulamadım. Soldan sağa q₃, q₂, q₁, q₀. Hadamard kapısından sonra + işaretini 0, − işaretini 1 okuyorum.»</p></div>
 </div>
-<div class="labpair" id="check">
-<div><h3>«Can I isolate the error in my loop?|Döngüdeki hatayı nasıl ayırt ederim?»</h3>
-<p>«In the paper’s Eq. (5) the factor ½ appears twice. One is part of the radial scale s. The other divides each squared momentum inside K. In Eq. (11) the inner halves disappear. Expanding Eq. (11) gives exactly the Pauli terms in (12).|Makalenin (5) numaralı denkleminde ½ iki yerde karşımıza çıkıyor. Biri radyal çarpan s’nin içinde, diğeri K’daki her momentum karesinin önünde. (11)’e geçerken içteki ½’ler kayboluyor. (11)’i Pauli bazına açınca (12)’yi tam olarak elde ediyorum.»</p>
-<div class="eq">[[tex:\begin{aligned}
-s_i&=\tfrac12(1+M/(2r_i))^{1/4}\\
-H_5^{(d)}&=s_iK,\quad K=\tfrac12\sum_a P_a^2\\
-H_{11}=H_{12}&=2s_iK
-\end{aligned}]]</div>
-<p>«The same momentum matrix and qubit pairs give the same minimizing state, but all 16 energies double. My blue curve used (5). My circuit started with the coefficients in (12). A change of basis preserves the trace. Here the trace doubles.|Aynı momentum matrisi ve kübit çiftleriyle temel durum aynı kalıyor ama 16 enerjinin hepsi iki katına çıkıyor. Mavi eğride (5)’i kullandım. Devrede (12)’nin katsayılarıyla başladım. Baz değişiminde iz korunur. Burada iz ikiye katlanıyor.»</p>
-<h4>«What should happen on the first step?|İlk adımda ne beklemeliyim?»</h4>
-<p>«In the formulas, i counts steps in the chosen direction. k₀ = π/16 is the lowest eigenvalue of K. At step one the orange point sits on green and purple sits on blue. At step two the loop carries an extra s₁. The slider picks a point on the scan.|Formüllerde i, seçilen yöndeki adım sayısı. k₀ = π/16, K’nın en küçük özdeğeri. İlk adımda turuncu nokta yeşille, mor nokta maviyle çakışıyor. İkinci adımda döngü fazladan bir s₁ çarpanı taşıyor. Sürgü taramadaki bir noktayı seçiyor.»</p>
-<h4>«A test with no black hole|Kara deliği kaldırırsam»</h4>
-<p>«My loop also reused the preceding matrix. Set M to zero. Each fresh estimate stays constant, yet the orange curve halves at every step. Reverse the order and watch which end of the plot changes. No optimizer runs here.|Döngümde ayrıca bir önceki matrisi yeniden kullandım. M’yi sıfırla. Baştan kurulan iki matrisin de minimumu sabitken turuncu eğri her adımda yarıya iniyor. Taramayı tersine çevirip grafiğin hangi ucunun değiştiğine bak. Bu deneyde optimizasyon yok.»</p>
-<div class="eq">[[tex:\begin{aligned}
-E_i^{\mathrm{loop}}&=\tfrac{\pi}{8}\prod_{j=1}^i s_j\\
-M=0:\ E_i^{\mathrm{loop}}&=2^{1-i}\tfrac{\pi}{16}
-\end{aligned}]]</div>
-<a href="ROOT_URLnotebooks/hamiltonian-check.SUFFIXipynb">«Check all eight coefficients in Jupyter|Sekiz katsayıyı Jupyter’da kontrol et» →</a>
+<section id="check" aria-labelledby="check-title">
+<div class="eyebrow">«Four qubits · Five targets|Dört kübit · Beş hedef»</div>
+<h3 id="check-title">«What did my circuit actually minimize?|Devrem gerçekte neyi en aza indirdi?»</h3>
+<p>«In 2022 I compared the blue curve with a circuit that started from twice the intended matrix and kept the scale from every earlier radius. I can now test each change separately. The pink curve asks a different question about the spatial geometry.|2022’de mavi eğriyle karşılaştırdığım devreye hedeflediğim matrisin iki katını vermişim. Üstelik her yarıçapın çarpanını bir sonraki adıma taşımışım. Şimdi iki düzeltmeyi ayrı ayrı sınayabiliyorum. Pembe eğriyle de uzay geometrisinin kinetik enerjiyi nasıl etkilediğine bakıyorum.»</p>
+<div class="eq target-core">[[tex:K=\tfrac12\sum_a P_a^2,\quad k_0=\lambda_{\min}(K)=\tfrac{\pi}{16}]]
+[[tex:\psi_i=1+\frac{M}{2r_i},\quad s_i=\frac{\psi_i^{1/4}}{2},\quad A_i=\prod_{j=1}^i s_j]]</div>
+<div class="bench target-box">
+<div class="flex spread"><h4>«Theory and VQE · Model units|Teori ve VQE · Model birimleri»</h4><button id="checkreset">«Reset|Sıfırla» · M = 5, r = 1</button></div>
+<div class="target-grid">
+<div class="target-plot">
+<div class="target-inputs">
+<div><div class="flex spread"><label for="checkm">«Mass|Kütle» · M</label><output id="checkmv" for="checkm">5</output></div><input id="checkm" type="range" min="0" max="10" step="1" value="5"></div>
+<div><div class="flex spread"><label for="checkr">«Radius|Yarıçap» · r</label><output id="checkrv" for="checkr">1</output></div><input type="range" min="1" max="39" step="1" value="10" id="checkr"></div>
 </div>
-<div class="bench">
-<div class="flex spread"><h4>«Four qubits · Exact minima|Dört kübit · Kesin minimumlar»</h4><button id="checkreset">«Poster · M = 5, r = 1|Poster · M = 5, r = 1»</button></div>
-<div class="checkopts"><label for="nomass"><input id="nomass" type="checkbox" checked>«Zero mass · M = 0|Kütleyi sıfırla · M = 0»</label><label for="backscan"><input id="backscan" type="checkbox">«Reverse scan|Tersine tara»</label></div>
-<div class="flex spread"><label for="checkr">«Radius|Yarıçap» · r</label><output id="checkrv"></output></div>
-<input type="range" min="1" max="39" step="1" value="3" id="checkr">
-<svg id="checkplot" class="studyplot" viewBox="0 0 480 233" role="img"></svg>
-<p class="caption" id="checkscale"></p>
+<div class="checkopts"><label><input id="nomass" type="checkbox">«Flat space|Düz uzay» · M = 0</label><label><input id="backscan" type="checkbox">«Reverse scan|Tersine tara»</label><label><input id="checklog" type="checkbox">log E</label></div>
+<div class="target-inputs">
+<label>«New VQE|Yeni VQE»<select id="checkfit"><option value="sampled">«1,024 shots|1.024 ölçüm»</option><option value="ideal">«Exact means|Kesin ortalamalar»</option><option value="none">«Hide VQE|VQE’yi gizle»</option></select></label>
+<label>«2022 plot|2022 grafiği»<select id="checkarchive"><option value="3">SLSQP · «Statevector|Durum vektörü»</option><option value="4">SLSQP · Aer</option><option value="0">«Hide archive|Arşivi gizle»</option></select></label>
+</div>
+<div class="target-key">«Lines · exact minima　○ new VQE　|Çizgiler · kesin minimum　○ yeni VQE　»<span>× «2022 image|2022 görseli»</span></div>
+<svg id="checkplot" class="studyplot" viewBox="0 0 510 286" role="img"></svg>
+<p id="checkpath" class="caption"></p>
+<p id="checkobserved" class="caption"></p>
+<p id="checkwhy" class="caption"></p>
+<div class="jumps"><button id="checkcsv">«Download this scan|Bu taramayı indir» ↓</button><a href="#presentation-targets">«Present|Sunum» →</a></div>
+</div>
+<div>
+<h4>«Substitute the numbers|Değerleri yerine koyalım»</h4>
+<div class="caption" id="checkscale"></div>
 <dl id="checkvals" aria-live="polite">
-<div><dt>«Eq. 5 · Reference|Denklem 5 · Referans»<span>[[tex:E_5=k_0s_i]]</span></dt><dd id="energy-five"></dd></div>
-<div><dt>«Eq. 12 · One step|Denklem 12 · Tek adım»<span>[[tex:E_{12}=2k_0s_i]]</span></dt><dd id="energy-twelve"></dd></div>
-<div><dt>«Halve only · Keep history|Yalnızca /2 · Birikimli»<span>[[tex:E_i^{\rm half}=k_0\prod_{j=1}^i s_j]]</span></dt><dd id="energy-half"></dd></div>
-<div><dt>«2022 loop · Minimum|2022 döngüsü · Minimum»<span>[[tex:E_i^{\rm loop}=2k_0\prod_{j=1}^i s_j]]</span></dt><dd id="energy-loop"></dd></div>
+<div><dt>«Corrected · Eq. 5|Düzeltilmiş · Denklem 5»<span>[[tex:H_5=s_iK,\quad E_5=s_i k_0]]</span></dt><dd id="energy-five"></dd><small></small></div>
+<div><dt>«Eq. 12 · One step|Denklem 12 · Tek adım»<span>[[tex:H_{12}=2s_iK,\quad E_{12}=2s_i k_0]]</span></dt><dd id="energy-twelve"></dd><small></small></div>
+<div><dt>«Halve only · Keep history|Yalnızca /2 · Birikimli»<span>[[tex:H_i=A_i K,\quad E_i=A_i k_0]]</span></dt><dd id="energy-half"></dd><small></small></div>
+<div><dt>Old 2022 code · «Both errors|İki hata birlikte»<span>[[tex:H_i^{\rm old}=2A_iK,\quad E_i=2A_i k_0]]</span></dt><dd id="energy-loop"></dd><small></small></div>
+<div><dt>Schwarzschild · «Spatial slice|Uzay kesiti»<span>[[tex:T_\Sigma=\frac{K}{m\psi_i^4},\quad E_\Sigma=\frac{k_0}{m\psi_i^4}]]</span></dt><dd id="energy-slice"></dd><small></small></div>
 </dl>
-<p class="caption" id="checkwhy"></p>
-<p class="caption" id="checkpath"></p>
-<p class="caption"><a href="#runs">«Compare with the archived VQE points|Arşivdeki VQE noktalarıyla karşılaştır» →</a></p>
+<p class="caption">«Select a coloured label to hide or restore a curve. Δ compares each fit with its own minimum. I use unrounded numbers throughout.|Bir eğriyi gizlemek veya açmak için renkli başlığına dokun. Δ her VQE sonucuyla kendi kesin minimumu arasındaki fark. Hesabı yuvarlamadan yapıyorum.»</p>
 </div>
 </div>
+</div>
+<div class="target-notes">
+<div><h4>«Why are some curves flat at M = 0?|M = 0 iken bazı eğriler neden yatay?»</h4>
+<p>«Removing the source leaves flat space. At fixed grid spacing, changing r cannot change K. The outer half in the poster remains, while the spatial metric becomes the identity. Only the two history controls halve again at each step. Finite sampling can still scatter the points.|Kaynak kütlesini kaldırınca uzay düzleşiyor. Izgara sabitken r’yi değiştirmek K’yı değiştirmiyor. Posterde dıştaki ½ kalıyor, uzay metriği ise birim matris oluyor. Sadece birikimli iki hesap her adımda yeniden yarılanıyor. Sonlu ölçüm sayısı noktaları yine de dağıtabiliyor.»</p>
+<div class="eq">[[tex:M=0:\quad \psi_i=1,\quad s_i=\tfrac12,\quad A_i=2^{-i}]]
+[[tex:E_5=\tfrac\pi{32},\quad E_{12}=E_\Sigma=\tfrac\pi{16}]]
+[[tex:E_i^{\rm old}=\tfrac\pi8\,2^{-i},\quad E_i^{\rm half}=\tfrac\pi{16}\,2^{-i}]]</div>
+<p>«At the first step A₁ = s₁. Orange starts on green, whatever the mass. Reverse the scan to move that coincidence to the other end.|İlk adımda A₁ = s₁. Kütle ne olursa olsun turuncu eğri yeşilin üzerinde başlıyor. Taramayı tersine çevirince bu çakışma diğer uca geçiyor.»</p></div>
+<div><h4>«What does Schwarzschild geometry predict here?|Bu koşullarda Schwarzschild geometrisi ne öngörüyor?»</h4>
+<p>«I identify r with isotropic radius ρ and fix the coordinate momentum grid. On a static spatial slice the inverse metric weights the quadratic kinetic term for a particle of mass m = 1. I freeze the metric separately at each radius. The full radial wave equation and the energy at infinity are separate problems.|r’yi izotropik yarıçap ρ olarak alıp koordinat momentumu ızgarasını sabit tutuyorum. Statik uzay kesitinde m = 1 kütleli parçacığın karesel kinetik terimini ters metrik belirliyor. Metriği her noktada ayrı ayrı sabitliyorum. Radyal dalga denklemi ve sonsuzdaki gözlemcinin enerjisi ayrı hesaplar.»</p>
+<div class="eq">[[tex:\gamma^{ab}=\psi^{-4}\delta^{ab},\quad T_\Sigma=\frac{\gamma^{ab}P_aP_b}{2m}]]
+[[tex:R=r\psi^2,\quad R_{\min}=2M\quad (r=M/2,\ M>0)]]</div>
+<p id="checkgeometry"></p>
+<p><a href="#hamiltonian">«Derivation and domain|Türetim ve geçerlilik bölgesi» →</a> · <a href="https://arxiv.org/pdf/gr-qc/0612097#page=3">«Spatial metric|Uzay metriği»</a></p></div>
+</div>
+<h4>«How I got the points|Noktaları nasıl elde ettim?»</h4>
+<p>«For each distinct target I ran Rotosolve twice using four Rᵧ gates and a common X measurement basis. One fit uses exact expectations. The other uses 1,024 shots for each of 12 training settings and a fresh 1,024 for the final estimate. These are stored Qiskit simulations. A red cross is a point read from my original 2022 figure, available only for the matching forward scan at M = 5.|Her hedef için dört Rᵧ kapısı ve ortak X ölçüm bazıyla Rotosolve’u iki kez çalıştırdım. Birinde kesin ortalamaları kullandım. Diğerinde 12 eğitim ayarının her biri için 1.024, son tahmin için 1.024 yeni ölçüm aldım. Noktalar kayıtlı Qiskit benzetimlerinden geliyor. Kırmızı çarpı 2022 grafiğimden okuduğum değer. Yalnız M = 5 ve ileri taramada karşılaştırılabiliyor.»</p>
+<div class="eq">[[tex:H=aK,\qquad \widehat E=\frac{a}{N}\sum_b n_b\,\langle b_X|K|b_X\rangle,\qquad \Delta=\widehat E-ak_0]]</div>
+<div class="more"><a href="ROOT_URLnotebooks/radial-targets.SUFFIXipynb">«Run all five targets|Beş hedefi çalıştır» →</a><a href="ROOT_URLfurther/radial_targets.py">Python</a><a href="ROOT_URLfurther/radial_targets.csv">«Counts and angles|Sayımlar ve açılar» · CSV</a><a href="#runs">«Original plots|Eski grafikler»</a><a href="#measurements">«Repeat the shot experiment|Ölçümü tekrarla»</a></div>
+</section>
 <div class="labpair" id="normalization">
 <div>
 <h3>«Is dividing by two enough?|İkiye bölmek yeterli mi?»</h3>
@@ -72,6 +94,7 @@ M=0:\ E_i^{\mathrm{loop}}&=2^{1-i}\tfrac{\pi}{16}
 <div class="more"><a href="#presentation-normalization">«See the two slides|İki slaytı aç» →</a><a href="ROOT_URLnotebooks/normalization.SUFFIXipynb">«Run the notebook|Defteri çalıştır»</a><a href="ROOT_URLfurther/hawkingrad_fixed.py">Python</a><a href="ROOT_URLfurther/PHYS400-39-radius.csv">«39 radii · CSV|39 yarıçap · CSV»</a><a href="PHYS400-Rapor.html">«Offline report (TR)|Çevrimdışı rapor»</a></div>
 </div>
 <div class="bench">
+<p class="caption"><a href="#check">«Change M and compare separate fits|M’yi değiştir ve ayrı VQE hesaplarını karşılaştır» →</a></p>
 <div class="flex spread"><h4>«Four exact minima|Dört kesin minimum»</h4><span class="caption">M = 5 · «4 qubits|4 kübit»</span></div>
 <div class="flex spread"><label for="norm-r">«Radius|Yarıçap» · r</label><output id="norm-rv" for="norm-r"></output></div>
 <input type="range" min="1" max="39" step="1" value="10" id="norm-r">
@@ -82,6 +105,8 @@ M=0:\ E_i^{\mathrm{loop}}&=2^{1-i}\tfrac{\pi}{16}
 <tbody><tr><th scope="row">«Original|Eski» · 2K</th><td id="norm-old"></td><td id="norm-reset"></td></tr>
 <tr><th scope="row">«Halved|Yarısı» · K</th><td id="norm-half"></td><td id="norm-fixed"></td></tr></tbody>
 </table>
+<div class="eq">[[tex:A_i=\prod_{j=1}^i s_j,\quad k_0=\pi/16]]
+[[tex:\begin{pmatrix}2 A_i k_0&2s_i k_0\\ A_i k_0&s_i k_0\end{pmatrix}]]</div>
 <p class="caption">«The left column multiplies all scales from 0.1 through r. The right uses only s(r). I reconstructed these minima from the operators. <a href="#runs">The original measurements</a> are in the archive.|Sol sütunda 0,1’den r’ye kadar tüm çarpanlar, sağda yalnızca s(r) var. Bu minimumları operatörlerden yeniden hesapladım. <a href="#runs">Eski çalıştırmalar</a> arşivde.»</p>
 <h4>«Eq. 5 · VQE and diagonalization|Denklem 5 · VQE ve köşegenleştirme»</h4>
 <div class="eq">[[tex:\min_\theta s_i\langle K\rangle_\theta\ \ge\ s_i k_0]]</div>

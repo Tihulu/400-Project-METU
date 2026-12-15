@@ -3,7 +3,7 @@
 *Schwarzschild geometrisinden esinlenen bir modelde deneme parçacığının temel durum enerjisinin varyasyonel kuantum yöntemiyle kestirimi*
 
 **Proje sitesi · [https://tihulu.github.io/400-Project-METU/tr.html](https://tihulu.github.io/400-Project-METU/tr.html)**  
-[English](README.md) · [40 slaytlık sunum](https://tihulu.github.io/400-Project-METU/tr.html#presentation) · [Denklemler](https://tihulu.github.io/400-Project-METU/tr.html#equations) · [Hangi benzetim?](#simulation-map) · [39 yarıçapta düzeltme](https://tihulu.github.io/400-Project-METU/tr.html#normalization) · [2022 sonuçları](https://tihulu.github.io/400-Project-METU/tr.html#runs) · [VQE ölçümleri](https://tihulu.github.io/400-Project-METU/tr.html#measurements) · [Hawking deneyleri](https://tihulu.github.io/400-Project-METU/tr.html#hawking-lab) · [Kurulum](#sonuçları-yeniden-üret) · [Arşiv](#2022-arşivi)
+[English](README.md) · [42 slaytlık sunum](https://tihulu.github.io/400-Project-METU/tr.html#presentation) · [Denklemler](https://tihulu.github.io/400-Project-METU/tr.html#equations) · [Hangi benzetim?](#simulation-map) · [Beş hedef](#radial-targets) · [39 yarıçapta düzeltme](https://tihulu.github.io/400-Project-METU/tr.html#normalization) · [2022 sonuçları](https://tihulu.github.io/400-Project-METU/tr.html#runs) · [VQE ölçümleri](https://tihulu.github.io/400-Project-METU/tr.html#measurements) · [Hawking deneyleri](https://tihulu.github.io/400-Project-METU/tr.html#hawking-lab) · [Kurulum](#sonuçları-yeniden-üret) · [Arşiv](#2022-arşivi)
 
 **Çağıl Benibol** · Orta Doğu Teknik Üniversitesi, Fizik Bölümü · PHYS 400 · 2022  
 Proje danışmanı · Dr. Osman Barış Malcıoğlu
@@ -58,7 +58,7 @@ Denklem numaralarını [Dhaulakhandi ve Behera’dan](https://arxiv.org/pdf/2112
 
 İçteki ½ çarpanları 5’ten 11’e geçerken kayboluyor. 12’deki Pauli açılımı 11’in spektrumunu koruyor. Dört kübitli ızgaramda $K=(B_x+B_y+B_z)/2$ ve $k_0=\lambda_{\min}(K)=\pi/16$. Poster için $H_5^{(d)}=H_{12}/2=sK$ kullanıyorum.
 
-[Dört eğriyi dene](https://tihulu.github.io/400-Project-METU/tr.html#check) · [9. slaytı aç](https://tihulu.github.io/400-Project-METU/tr.html#presentation-equations) · [Kapılar dahil tüm denklemler](https://tihulu.github.io/400-Project-METU/tr.html#equations)
+[Beş hedefi karşılaştır](https://tihulu.github.io/400-Project-METU/tr.html#check) · [9. slaytı aç](https://tihulu.github.io/400-Project-METU/tr.html#presentation-equations) · [Kapılar dahil tüm denklemler](https://tihulu.github.io/400-Project-METU/tr.html#equations)
 
 2022 grafiklerinde mavi eğri $s_i k_0$ matris referansı. Kırmızı VQE noktalarını üreten döngüde operatörün minimumu $2k_0\prod_{j=1}^i s_j$ idi. [Poster defterimde](notebooks/VQE.tr.ipynb) her yöntemle $K$’yı bir kez çözüp sonucu ölçekliyorum. [Bağımsız kontrolde](notebooks/normalization.tr.ipynb) VQE’yi her yarıçapta yeniden başlatıyorum. Isıl deneylerde mod doluluğunu ve akıyı ayrıca hesaplıyorum.
 
@@ -127,6 +127,40 @@ for r in RADII:
 Son satırdaki Hamiltonyenle **39 bağımsız VQE hesabı** yaptım. Her seferinde SLSQP’yi aynı açılardan başlattım. Gürültüsüz Qiskit durum vektörüyle toplam 25.761 enerji değerlendirmesinde, 39 sonucun doğrudan matris çözümünden en büyük mutlak sapması $4{,}59\times10^{-13}$ oldu.
 
 [39 yarıçapı karşılaştır](https://tihulu.github.io/400-Project-METU/tr.html#normalization) · [Sunumda 19 ve 20. slaytlar](https://tihulu.github.io/400-Project-METU/tr.html#presentation-normalization) · [Çalıştırılmış defter](notebooks/normalization.tr.ipynb) · [Python](further/hawkingrad_fixed.py) · [CSV](further/PHYS400-39-radius.csv) · [Tek dosyalık rapor](https://tihulu.github.io/400-Project-METU/PHYS400-Rapor.html)
+
+<a id="radial-targets"></a>
+
+## VQE’den hangi enerjiyi bulmasını istedim?
+
+[M ve r’yi değiştir](https://tihulu.github.io/400-Project-METU/tr.html#check) · [Etkileşimli slayt](https://tihulu.github.io/400-Project-METU/tr.html#presentation-targets) · [Düz uzay kontrolü](https://tihulu.github.io/400-Project-METU/tr.html#presentation-flat) · [Çalıştırılmış defter](notebooks/radial-targets.tr.ipynb) · [Python](further/radial_targets.py) · [Sayımlar ve açılar](further/radial_targets.csv)
+
+Eskiden tek bir mavi eğriyle kırmızı noktaları karşılaştırmışım. Şimdi her devreyi kendi operatörünün kesin minimumuyla karşılaştırıyorum. $M=5$ ve $r=1$ için $0{,}1$’den başlayınca onuncu adıma geliyorum. Kodumda her seferinde tek bir şeyi değiştirirsem ne olur?
+
+$$
+\psi_i=1+\frac{M}{2r_i},\quad s_i=\tfrac12\psi_i^{1/4},\quad A_i=\prod_{j=1}^{i}s_j,\quad
+K=\tfrac12\sum_a P_a^2,\quad k_0=\lambda_{\min}(K)=\frac{\pi}{16}.
+$$
+
+| Hedef | Hamiltonyen | Kesin minimum | İdeal VQE | VQE · 1.024 ölçüm |
+|---|---|---:|---:|---:|
+| Old 2022 code · iki hata birlikte | $2A_i K$ | 0,04463915 | 0,04463915 | 0,04468274 |
+| Yalnızca ikiye böl | $A_i K$ | 0,02231957 | 0,02231957 | 0,02277730 |
+| Yalnızca baştan kur · Denklem 12 | $2s_i K$ | 0,26856345 | 0,26856345 | 0,26856345 |
+| **Düzeltilmiş poster · Denklem 5** | $s_i K$ | 0,13428172 | 0,13428172 | 0,13428172 |
+| Schwarzschild uzay kesiti | $K/\psi_i^4$ | 0,00130845 | 0,00130845 | 0,00131356 |
+
+![M = 5 için kesin eğriler, VQE sonuçları ve 2022 görselinden okunan noktalar](further/radial-targets.tr.png)
+
+“Old 2022 code” satırında o zamanki döngümün ürettiği matrisi kullandım. İki VQE sütunu da yeni Qiskit benzetimlerinden geliyor. Kırmızı çarpıları 2022’deki SLSQP durum vektörü grafiğinden okuyabildiğim noktalara koydum. Örneğin $r=1$ için görüntüden yaklaşık 0,0445 okuyorum. Son satırda ise fiziksel soruyu değiştiriyorum. $r=\rho$ ve $m=1$ alıp koordinat momentumlarını sabit tutunca ters uzay metriği $\gamma^{ab}=\psi^{-4}\delta^{ab}$ bana [karesel kinetik terimi](further/hamiltonian.tr.md) veriyor. Her hesapta metriği o yarıçapta sabitliyorum. Bu eğri uzay kesitindeki deneme parçacığına ait. Işıma spektrumu için ayrıca alan hesabı gerekiyor.
+
+**Neden $M=0$ denedim?** Kaynağı kaldırınca her yerde $\psi=1$ oluyor. Izgara ve $k_0$ sabit kalıyor. Yalnızca birikimli çarpım adım sayısına bağlı. Taramayı tersine çevirince düşüşün yön değiştirdiğini görebilirsin.
+
+$$
+s_i=\frac12,\quad A_i=2^{-i},\quad E_5=\frac{\pi}{32},\quad
+E_{12}=E_\Sigma=\frac{\pi}{16},\quad E_i^{\rm old}=2E_i^{\rm half}=\frac{\pi}{8}2^{-i}.
+$$
+
+Her hedef için [Rotosolve](https://arxiv.org/abs/1905.09692) ile biri kesin ortalamalarla, diğeri örneklemeyle iki ayrı optimizasyon yaptım. Tüm terimler X bazında köşegen olduğundan temel duruma dört bağımsız dönmeyle ulaşabiliyorum. Eğitimde 12 ayar, son okumada ayrı bir ayar kullandım. Örneklemeli hesapta her ayarda 1.024 ölçüm aldım. Her hücrede tek bir çalıştırma var. Düzeltilmiş hedef için sonuçların ne kadar dağıldığını [tekrarlı ölçümlerde](https://tihulu.github.io/400-Project-METU/tr.html#measurements) gösteriyorum.
 
 ## Yarıçap 1’in altına inince eğriler neden ayrıldı?
 
@@ -326,6 +360,7 @@ PowerShell’de ortamı `py -3.12 -m venv .venv` ile oluşturup `.\.venv\Scripts
 ```bash
 python examples/phys400/hawkingrad.py --mass 5 --radii 1 0.1 1
 python further/hawkingrad_fixed.py --source hawkingrad.py --out results
+python further/radial_targets.py --out results/radial_targets.csv
 python -m unittest discover -s examples/phys400
 python -m unittest discover -s further
 python reproduction/test_model.py -v
