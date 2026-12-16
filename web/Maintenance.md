@@ -4,6 +4,20 @@
 
 ## Experiments
 
+**[Circuit costs in Kerr ringdown searches](2026/crossover/index.html)**
+
+The independent [crossover supplement](../2026/crossover/) retains the 1,440 simulated search histories and 20 compiled Aer checks. The two radial cutoff designs and the archived count tables are documented there. Update the archived figures, notebook and manifest before rebuilding an altered study. From the repository root:
+
+```bash
+(cd 2026/crossover && KERR_FULL_REPLAY=1 python -m unittest discover -s tests -v && node explorer/check.cjs)
+python web/source/sync-crossover.py
+python web/source/paper-pages.py crossover
+python web/source/build-home.py
+```
+
+The sync script also attaches a link to the new experiment on the two hosted Ringdown pages. It preserves their original data and should be rerun after `sync-ringdown.py`. The paper reader includes all six pages. Publish the entire new `web/2026/crossover/` directory and the new paper preview images alongside the landing pages.
+
+
 **[Kerr ringdown](2026/ringdown/index.html) · [Kerr titreşimleri](2026/ringdown/tr.html)**
 
 Edit the English guide in `2026/ringdown/template.html` and `2026/ringdown/interactive/` at the repository root. The Turkish page in `web/2026/ringdown/` preserves the earlier fixed-state study and links to the English follow-up. The [study](../2026/ringdown/) contains the measurements, independent checks, notebooks, LaTeX and single-file offline guide. To refresh the data and ZIP after changing the study, run the commands below from the repository root with its Python dependencies and PyMuPDF and Pillow installed.

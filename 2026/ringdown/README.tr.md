@@ -2,6 +2,12 @@
 
 Çağıl Benibol · University of Cologne · Aralık 2026
 
+## Yeni araştırma · Kerr devre maliyeti ve ölçeklenebilirlik
+
+**[Etkileşimli crossover araştırması](https://tihulu.github.io/400-Project-METU/2026/crossover/)** — SVD kullanmayan üç köşegenli kodlama, 32 satırda 455 yerine 248 CNOT ve 64 satırda 1.847 yerine 464 CNOT kullanıyor. Karşılaştırılan devreler sırasıyla bir ve iki yardımcı kübit kullanıyor. 864 ana arama, 96 ek ölçüm aralığı denemesi ve 480 tam sonlu matris araması ideal binom örneklemesiyle gerçekleştirildi. Ayrı 20 devre Qiskit Aer'de çalıştırıldı. Klasik Leaver çözümü yaklaşık 1 ms sürdü. Devre maliyetinde crossover gözlendi, toplam hesaplama süresinde kuantum avantajı gösterilmedi.
+
+[İngilizce makale](../crossover/paper/Crossover.pdf) · [Çalıştırılmış notebook](../crossover/Crossover.ipynb) · [Kod ve veriler](../crossover/) · [Tam ZIP](https://tihulu.github.io/400-Project-METU/2026/crossover/Kerr-Crossover.zip)
+
 [English](README.md) · **Türkçe** · [Etkileşimli çalışma](https://tihulu.github.io/400-Project-METU/2026/ringdown/tr.html) · [ZIP](https://tihulu.github.io/400-Project-METU/2026/ringdown/Kerr-Ringdown.zip)
 
 İki kara deliğin birleşmesiyle oluşan kara delik hangi frekanslarda titreşir? Her titreşimin genliği ne kadar sürede azalır? Bu soruları Kerr geometrisindeki kütleçekim pertürbasyonlarıyla inceliyoruz. Ufukta yalnızca içeri giren, sonsuzda ise yalnızca dışarı yayılan dalgalara izin veriyoruz. Dalgaları hapseden yansıtıcı duvarları kaldırıyoruz.

@@ -2,6 +2,14 @@
 
 **Çağıl Benibol** · Department of Physics, University of Cologne, Germany · December 2026
 
+## Latest study · Circuit costs in Kerr ringdown searches
+
+Can a larger register beat the classical continued fraction? We compare dense SVD readout with a tridiagonal block encoding across 4–64 retained radial amplitudes. The sparse circuit first uses fewer CNOTs at 32 rows (248 versus 455), and at 64 rows uses **464 versus 1,847**, a 74.9% reduction. These counts exclude state preparation and routing. The two encoders use one and two flag qubits respectively.
+
+At fixed radial cutoff N = 192 and a common budget of 1,566,720 simulated shots per search, recovery within 1% becomes less reliable as the register grows. The study contains **864 primary searches, 96 exploratory radius trials and 480 full finite-matrix searches** using ideal binomial counts, alongside 20 separately compiled Qiskit Aer measurement checks. The warmed scalar solver takes about 1 ms for either target mode. The gate-count crossover offers a practical circuit-design result. No end-to-end quantum advantage or hardware result is established.
+
+[Interactive study](https://tihulu.github.io/400-Project-METU/2026/crossover/) · [Paper](../crossover/paper/Crossover.pdf) · [Executed notebook](../crossover/Crossover.ipynb) · [Code and all results](../crossover/) · [Complete ZIP](https://tihulu.github.io/400-Project-METU/2026/crossover/Kerr-Crossover.zip)
+
 [Adaptive searches](https://tihulu.github.io/400-Project-METU/2026/ringdown/#adaptive-search) · [Explore gate noise](https://tihulu.github.io/400-Project-METU/2026/ringdown/#gate-search) · [Compare the ideal-gate searches](https://tihulu.github.io/400-Project-METU/2026/ringdown/#replication) · [Fit the recorded signal](https://tihulu.github.io/400-Project-METU/2026/ringdown/#profile-view) · [Offline site](Ringdown.html) · [Paper](paper/Ringdown.pdf) · [LaTeX](paper/Ringdown.tex) · [Executed notebook](Ringdown.ipynb) · [Portable ZIP](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/2026/ringdown/Kerr-Ringdown.zip)
 
 After a merger, waves cross the future horizon or escape to infinity. The remnant rings at complex frequencies. We follow the fundamental quadrupole mode (220) and its first overtone (221) without a reflecting wall. This 2026 study continues a 2022 undergraduate project on particles in curved space. The open wave problem changes both the operator and its boundary conditions.

@@ -8,7 +8,7 @@
 #papers .pr-intro {max-width: 68ch; margin: 0 0 34px}
 #papers .pr-list {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(18px, 2vw, 34px);
 }
 #papers .pr-list article {
@@ -221,3 +221,5 @@ html.pr-reading, html.pr-reading body {overflow: hidden}
   #papers .pr-cover:is(:hover, :focus-visible) img {transform: none}
 }
 #papers .pr-links svg, #pr-pdf svg {margin-left: 4px; flex-shrink: 0}
+
+#papers #pdf-crossover {--tint: #85dfc7; --plate: #18433e}

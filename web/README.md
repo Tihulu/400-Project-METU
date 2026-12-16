@@ -2,13 +2,21 @@
 
 **Çağıl Benibol** · [University of Cologne](https://physik.uni-koeln.de/en/)
 
-**[Start the experiment](https://tihulu.github.io/400-Project-METU/#study)** · [Türkçe](https://tihulu.github.io/400-Project-METU/tr.html#study) · [Read all five papers](https://tihulu.github.io/400-Project-METU/#papers)
+## Latest study · Circuit costs in Kerr ringdown searches
+
+Can a larger register beat the classical continued fraction? We compare dense SVD readout with a tridiagonal block encoding across 4–64 retained radial amplitudes. The sparse circuit first uses fewer CNOTs at 32 rows (248 versus 455), and at 64 rows uses **464 versus 1,847**, a 74.9% reduction. These counts exclude state preparation and routing. The two encoders use one and two flag qubits respectively.
+
+At fixed radial cutoff N = 192 and a common budget of 1,566,720 simulated shots per search, recovery within 1% becomes less reliable as the register grows. The study contains **864 primary searches, 96 exploratory radius trials and 480 full finite-matrix searches** using ideal binomial counts, alongside 20 separately compiled Qiskit Aer measurement checks. The warmed scalar solver takes about 1 ms for either target mode. The gate-count crossover offers a practical circuit-design result. No end-to-end quantum advantage or hardware result is established.
+
+[Interactive study](https://tihulu.github.io/400-Project-METU/2026/crossover/) · [Paper](../2026/crossover/paper/Crossover.pdf) · [Executed notebook](../2026/crossover/Crossover.ipynb) · [Code and all results](../2026/crossover/) · [Complete ZIP](https://tihulu.github.io/400-Project-METU/2026/crossover/Kerr-Crossover.zip)
+
+**[Start the experiment](https://tihulu.github.io/400-Project-METU/#study)** · [Türkçe](https://tihulu.github.io/400-Project-METU/tr.html#study) · [Read all six papers](https://tihulu.github.io/400-Project-METU/#papers)
 
 **[Kerr ringdown · GW250114](https://tihulu.github.io/400-Project-METU/2026/ringdown/)** · [Türkçe](https://tihulu.github.io/400-Project-METU/2026/ringdown/tr.html) · [Code, notebooks and data](../2026/ringdown/)
 
 [Compare compact circuits and adaptive measurements](https://tihulu.github.io/400-Project-METU/2026/ringdown/#adaptive-search) across 320 searches and 40 controls. [Inspect the method and all results](../2026/ringdown/ALLOCATION.md).
 
-[Compare three and five qubits under gate noise](https://tihulu.github.io/400-Project-METU/2026/ringdown/#gate-search) across 480 compiled searches. Follow the two decaying modes, test the overtone switch and [compare the 480 ideal-gate simulations](https://tihulu.github.io/400-Project-METU/2026/ringdown/#replication) with the original 240 searches. [Inspect GWOSC recordings and change the fit window](https://tihulu.github.io/400-Project-METU/2026/ringdown/#strain). [All four follow-up studies](https://tihulu.github.io/400-Project-METU/#new-studies) are accessible from the home page.
+[Compare three and five qubits under gate noise](https://tihulu.github.io/400-Project-METU/2026/ringdown/#gate-search) across 480 compiled searches. Follow the two decaying modes, test the overtone switch and [compare the 480 ideal-gate simulations](https://tihulu.github.io/400-Project-METU/2026/ringdown/#replication) with the original 240 searches. [Inspect GWOSC recordings and change the fit window](https://tihulu.github.io/400-Project-METU/2026/ringdown/#strain). [All follow-up studies](https://tihulu.github.io/400-Project-METU/#new-studies) are accessible from the home page.
 
 Choose a radius, build the Hamiltonian and highlight its Pauli terms. Flip four signs to find the ground state. Then compare the prediction with [39 independent statevector fits](../further/PHYS400-39-radius.csv). The [notebook](../study/Ground-State-Energy.ipynb) and [paper](../study/paper/Ground-State-Energy.pdf) work independently of the website.
 

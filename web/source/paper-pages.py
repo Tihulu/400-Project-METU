@@ -21,6 +21,7 @@ PAPERS = {
     "cavities": "2026/cavities/Matched-Cavities.pdf",
     "kerr": "2026/Kerr-VQE.pdf",
     "ringdown": "2026/ringdown/Ringdown.pdf",
+    "crossover": "2026/crossover/Crossover.pdf",
 }
 
 

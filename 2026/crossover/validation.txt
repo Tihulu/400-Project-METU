@@ -1,0 +1,104 @@
+Circuit costs in Kerr ringdown searches
+Validation record • 16 December 2026
+
+All seed labels refer to simulated measurements. The flag sampler was checked by
+rebuilding probabilities from independent matrix arithmetic, including all 864
+primary searches, all 480 unreduced searches and all 96 radius pilot runs.
+The three counts are 945,600, 480,960 and 246,720. They include the monitors.
+A separate replay covers the 20 fixed Aer measurement histograms.
+
+Full independent replay (the pilot RNG test was added separately below)
+KERR_FULL_REPLAY=1 python -m unittest discover -s tests -v
+test_histograms (test_anchors.AnchorTests.test_histograms) ... ok
+test_state_preparation_and_flag_mapping (test_anchors.AnchorTests.test_state_preparation_and_flag_mapping) ... ok
+test_input_validation (test_dense.DenseEncoder.test_input_validation) ... ok
+test_phase_and_rank_deficient_input (test_dense.DenseEncoder.test_phase_and_rank_deficient_input) ... ok
+test_sweep (test_dense.DenseEncoder.test_sweep) ... ok
+test_radius_and_exact (test_diagnostics.Audit.test_radius_and_exact) ... ok
+test_radius_pilot_counts (test_diagnostics.Audit.test_radius_pilot_counts) ... ok
+test_histograms_and_unique_budgets (test_paths.PathTests.test_histograms_and_unique_budgets) ... ok
+test_independent_paths_and_guarded_replay (test_paths.PathTests.test_independent_paths_and_guarded_replay) ... ok
+test_scoring_and_report_groups (test_paths.PathTests.test_scoring_and_report_groups) ... ok
+test_seeded_anchor_jobs (test_paths.PathTests.test_seeded_anchor_jobs) ... ok
+test_cutoff_boundary (test_reduction.ReductionTests.test_cutoff_boundary) ... ok
+test_explicit_recurrence_and_dense_schur (test_reduction.ReductionTests.test_explicit_recurrence_and_dense_schur) ... ok
+test_poles_are_not_modes (test_reduction.ReductionTests.test_poles_are_not_modes) ... ok
+test_reference_roots_and_lifted_null_vectors (test_reduction.ReductionTests.test_reference_roots_and_lifted_null_vectors) ... ok
+test_arbitrary_complex_rows (test_sparse.SparseTest.test_arbitrary_complex_rows) ... ok
+test_recorded_controls (test_sparse.SparseTest.test_recorded_controls) ... ok
+test_shift_superposition (test_sparse.SparseTest.test_shift_superposition) ... ok
+test_validation (test_sparse.SparseTest.test_validation) ... ok
+test_host_pairs (test_timing.Timings.test_host_pairs) ... ok
+test_root_grid (test_timing.Timings.test_root_grid) ... ok
+test_serial_shot_ceiling_and_repeats (test_timing.Timings.test_serial_shot_ceiling_and_repeats) ... ok
+test_design_shots_and_counts (test_unreduced.UnreducedTests.test_design_shots_and_counts) ... ok
+test_inclusive_last_row_and_warm_start (test_unreduced.UnreducedTests.test_inclusive_last_row_and_warm_start) ... ok
+test_independent_finite_draws_and_guarded_replay (test_unreduced.UnreducedTests.test_independent_finite_draws_and_guarded_replay) ... ok
+test_two_error_targets_and_all_summaries (test_unreduced.UnreducedTests.test_two_error_targets_and_all_summaries) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 144.190s
+
+OK
+
+All pilot streams
+python -m unittest discover -s tests -p test_pilot_rng.py -v
+test_pilot_draws (test_pilot_rng.PilotRandomness.test_pilot_draws) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 11.517s
+
+OK
+
+Default suite from a clean archive extraction
+python -m unittest discover -s tests -v
+test_histograms (test_anchors.AnchorTests.test_histograms) ... ok
+test_state_preparation_and_flag_mapping (test_anchors.AnchorTests.test_state_preparation_and_flag_mapping) ... ok
+test_input_validation (test_dense.DenseEncoder.test_input_validation) ... ok
+test_phase_and_rank_deficient_input (test_dense.DenseEncoder.test_phase_and_rank_deficient_input) ... ok
+test_sweep (test_dense.DenseEncoder.test_sweep) ... ok
+test_radius_and_exact (test_diagnostics.Audit.test_radius_and_exact) ... ok
+test_radius_pilot_counts (test_diagnostics.Audit.test_radius_pilot_counts) ... ok
+test_histograms_and_unique_budgets (test_paths.PathTests.test_histograms_and_unique_budgets) ... ok
+test_independent_paths_and_guarded_replay (test_paths.PathTests.test_independent_paths_and_guarded_replay) ... ok
+test_scoring_and_report_groups (test_paths.PathTests.test_scoring_and_report_groups) ... ok
+test_seeded_anchor_jobs (test_paths.PathTests.test_seeded_anchor_jobs) ... ok
+test_pilot_draws (test_pilot_rng.PilotRandomness.test_pilot_draws) ... ok
+test_cutoff_boundary (test_reduction.ReductionTests.test_cutoff_boundary) ... ok
+test_explicit_recurrence_and_dense_schur (test_reduction.ReductionTests.test_explicit_recurrence_and_dense_schur) ... ok
+test_poles_are_not_modes (test_reduction.ReductionTests.test_poles_are_not_modes) ... ok
+test_reference_roots_and_lifted_null_vectors (test_reduction.ReductionTests.test_reference_roots_and_lifted_null_vectors) ... ok
+test_arbitrary_complex_rows (test_sparse.SparseTest.test_arbitrary_complex_rows) ... ok
+test_recorded_controls (test_sparse.SparseTest.test_recorded_controls) ... ok
+test_shift_superposition (test_sparse.SparseTest.test_shift_superposition) ... ok
+test_validation (test_sparse.SparseTest.test_validation) ... ok
+test_host_pairs (test_timing.Timings.test_host_pairs) ... ok
+test_root_grid (test_timing.Timings.test_root_grid) ... ok
+test_serial_shot_ceiling_and_repeats (test_timing.Timings.test_serial_shot_ceiling_and_repeats) ... ok
+test_design_shots_and_counts (test_unreduced.UnreducedTests.test_design_shots_and_counts) ... ok
+test_inclusive_last_row_and_warm_start (test_unreduced.UnreducedTests.test_inclusive_last_row_and_warm_start) ... ok
+test_independent_finite_draws_and_guarded_replay (test_unreduced.UnreducedTests.test_independent_finite_draws_and_guarded_replay) ... ok
+test_two_error_targets_and_all_summaries (test_unreduced.UnreducedTests.test_two_error_targets_and_all_summaries) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 67.118s
+
+OK
+
+Explorer tests
+node explorer/check.cjs
+PASS · 40 circuit/search combinations, 10 unreduced cases, 24 roots, timing limits, plot selections, 5 SVG widths.
+
+The standalone comparison was checked in Chromium at 320, 360, 390, 768 and
+1440 CSS pixels. No horizontal overflow was observed. Manual interaction
+checks covered depth, CNOTs, system size, mode, budget, the cutoff slider,
+the assumed shot duration, the radius pilot and the two finite-section scores.
+
+Rebuilt in a clean extracted directory
+- All 15 notebook cells with code produced the same stored outputs.
+- The HTML matched the archived file byte for byte.
+- The six typeset pages matched the original page text and default-resolution
+  rasterizations after regenerating the figures, tables and PDF.
+
+This is a point-in-time software check. Timings are local to the archived host.
+None of these checks measure the execution time of physical quantum hardware.

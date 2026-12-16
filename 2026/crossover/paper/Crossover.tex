@@ -1,0 +1,259 @@
+% XeTeX / Tectonic. Run python paper_assets.py to regenerate figures and tables.
+\documentclass[10pt,a4paper,twocolumn]{article}
+\usepackage[inner=18mm,outer=18mm,top=21mm,bottom=20mm,headheight=14pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,xcolor,booktabs,graphicx,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{14314A}
+\definecolor{teal}{HTML}{006F71}
+\definecolor{rust}{HTML}{A14528}
+\definecolor{hair}{HTML}{B7C7CA}
+\newcommand{\authname}{\c{C}a\u{g}{\i}l Benibol}
+\hypersetup{pdftitle={Circuit costs in Kerr ringdown searches},pdfauthor={\authname},pdfsubject={Encoder crossovers, finite-shot scaling and a classical reference}}
+\setlength{\columnsep}{7mm}
+\setlength{\emergencystretch}{1.7em}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{2pt}
+\linespread{1.02}\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\sffamily\small\color{teal}\bfseries KERR RINGDOWN\quad\textnormal{\sffamily / \quad Research supplement}}
+\fancyhead[R]{\sffamily\small\color{ink}\authname}
+\fancyfoot[L]{\sffamily\small\color{ink} University of Cologne\qquad\textcolor{teal}{/}\qquad December 2026}
+\fancyfoot[R]{\sffamily\small\color{ink}\bfseries\thepage}
+\newcommand{\sect}[2]{\par\addvspace{9pt}\noindent{\large\sffamily\bfseries\textcolor{teal}{#1}\quad\textcolor{ink}{#2}}\par\nobreak\smallskip\noindent\ignorespaces}
+\newcommand{\subt}[1]{\par\addvspace{7pt}\noindent{\sffamily\bfseries\color{teal}#1}\par\nobreak\noindent\ignorespaces}
+\newcommand{\capline}[2]{\par\smallskip{\noindent\small\textcolor{rust}{\sffamily\bfseries Figure #1.\enspace}#2\par}\vspace{6pt}}
+\newcommand{\tabline}[2]{\par\smallskip{\noindent\small\textcolor{rust}{\sffamily\bfseries Table #1.\enspace}#2\par}\vspace{4pt}}
+\newcommand{\ruleline}{\par{\color{hair}\hrule height .65pt}\par}
+\newcommand{\Om}{\Omega}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\doiref}[3]{\par\hangindent=1.9em\hangafter=1\noindent\makebox[1.9em][l]{[#1]}\href{https://doi.org/#2}{#3\textcolor{teal}{\enspace\textsf{doi}}}\par}
+\makeatletter\let\rawinput\@@input\makeatother
+\newcommand{\wideplot}[3]{\includegraphics[width=.993\textwidth]{figures/#1.pdf}\par\begin{minipage}{.99\textwidth}\capline{#2}{#3}\end{minipage}}
+\begin{document}
+\twocolumn[{\begin{minipage}{.999\textwidth}\centering
+{\fontsize{19}{23}\selectfont\bfseries\color{ink}Circuit costs in Kerr ringdown searches\par}
+\vspace{5pt}
+{\large\sffamily\color{teal} A tridiagonal encoder for the radial recurrence\par}
+\vspace{8pt}
+{\large\authname}\qquad Department of Physics, University of Cologne, Germany\par
+\vspace{8pt}\ruleline\vspace{6pt}
+\begin{minipage}{.975\textwidth}
+\textcolor{teal}{\sffamily\bfseries Abstract.\enspace}A continued fraction reduces the Kerr radial problem to a scalar root search. Retaining $d$ amplitudes instead permits a variational search with a measured residual. I compare two encoders for this residual. A tridiagonal circuit first uses fewer CNOTs than a dense singular-value circuit at $d=32$ and first has lower depth at $d=16$ on the tested grid. At $d=64$ the CNOT counts are 464 and 1,847. Does this saving make a larger search useful? In 864 independent trajectories simulated with ideal binomial counts, the four-amplitude searches recovered the two intended modes in 34 and 31 of 48 trials. At larger dimensions no primary group recovered more than six of 48. A separate set of 20 compiled circuits checks the readout in Qiskit Aer. The warmed classical solver took about one millisecond. The encoder crossover establishes no end-to-end quantum advantage.
+\end{minipage}\par\vspace{7pt}\ruleline\vspace{6pt}
+\wideplot{crossings}{1}{Compiled encoder costs on logarithmic axes. Shading brackets the first reversal of the ordering on the sampled grid. Lines connect compiled instances. The counts coincide at the two starting frequencies. System preparation, routing, readout and classical preprocessing are excluded.}
+\end{minipage}}]
+\sect{1}{The comparison}
+A small quantum register can store the first few complex coefficients of a radial wave. In the previous two-qubit study [1], the remaining coefficients entered through a continued fraction. Increasing the register size then has two distinct effects. It changes how much of the recurrence the circuit represents, and it increases the number of amplitudes that the optimizer must learn.
+
+I keep the physical problem fixed and measure the consequences separately. First, how much circuit depth and how many entangling gates does one evaluation require? Second, how often does a sequence of sampled evaluations locate the target frequency? Third, what would it take to compete with the scalar solve?
+
+The first comparison is between two quantum circuits. The third compares complete algorithms. A cheaper evaluation can coexist with a more difficult search. In particular, a reduction in gate count says little about the number of times a circuit must run.
+\newpage
+\sect{2}{Physical scales}
+For a Kerr remnant with detector-frame mass $M_z=68.4\,M_\odot$ and dimensionless spin $\chi=0.68$, set $t_M=GM_z/c^3$. The complex frequency has the convention
+\begin{equation}
+ z=t_M\omega=u-iv,\quad f=\frac{u}{2\pi t_M},\quad
+ \tau=\frac{t_M}{v}.
+\end{equation}
+A perturbation varies as $e^{-t/\tau}e^{-2\pi ift}$. The labels 220 and 221 denote the fundamental and first overtone of the gravitational $\ell=m=2$ family. The reference roots [2] give 247.528470 and 241.843568~Hz, with decay times 4.133146 and 1.366590~ms.
+
+The mass sets the conversion to Hz and ms. The dimensionless search depends on spin. I use the same physical parameters as in [1] to isolate changes in the numerical method. This study uses no strain or observational likelihood. It tests recovery of two known roots without supplying either root to the optimizer.
+
+\twocolumn[{\begin{minipage}{.999\textwidth}{\LARGE\sffamily\bfseries\color{ink}The radial cutoff and the number of retained amplitudes\par}\vspace{6pt}\ruleline\vspace{5pt}\centering
+\wideplot{recurrence}{2}{Classical convergence and timing. A compares the scalar roots with \textit{qnm} for each full recurrence length. B shows median times and interquartile ranges for 41 warmed solves per point, with a slight horizontal offset to separate the modes. The dotted line marks $N=192$, held fixed for all encoders and primary searches.}
+\end{minipage}}]
+\sect{3}{Two independent sizes}
+The spin-weight $-2$ radial Teukolsky solution is ingoing at the outer horizon and outgoing at infinity. After factoring out these boundary behaviors, the series coefficients $w_k$ satisfy Leaver's recurrence [3,4],
+\begin{equation}
+ a_k w_{k+1}+b_k w_k+c_k w_{k-1}=0 .
+\end{equation}
+The left boundary has $w_{-1}=0$. I terminate with $w_{N+1}=0$, so $N$ is the last index and the finite system has $N+1$ rows. In the notation of Cook and Zalutskiy [4], the coefficients used here are
+\begin{align}
+ a_k&=(k+1)(k+D_0),\\
+ b_k&=k(-2k+D_1+2)+D_3,\\
+ c_k&=(k-1)(k+D_2-2)+D_4 .
+\end{align}
+At each trial $z$, \texttt{qnm} supplies $D_0,\dots,D_4$. I diagonalize the angular problem through $\ell_{\max}=12$ and take the separation constant closest to its spherical value 4. This choice is local to the branch and spin under study.
+
+\subt{Eliminating the tail}
+Backward elimination defines
+\begin{equation}
+ p_N=b_N,\qquad p_k=b_k-\frac{a_k c_{k+1}}{p_{k+1}} .
+\end{equation}
+For $d=2^q$ retained rows I replace $b_{d-1}$ by $p_{d-1}$, drop the remaining rows and normalize each retained row to unit Euclidean norm. Call the resulting matrix $T(z)$.
+
+Away from vanishing pivots this is a Schur complement followed by invertible row scaling. At fixed $N$ all choices of $d$ describe the same finite roots, up to rounding. Their singular values, landscapes and conditioning may differ.
+\newpage
+\sect{4}{A scalar reference}
+For inversion index 0 or 1, eliminate all rows except the chosen one. The complex residuals are
+\begin{equation}
+ F_0=p_0,\qquad F_1=p_1-\frac{a_0 c_1}{b_0}.
+\end{equation}
+I solve $\Re F_n=\Im F_n=0$ using SciPy's hybrid method with a tolerance of $10^{-11}$. Inversion indices follow the intended overtone. The initial points for all methods are
+\begin{equation}
+ z_{220}^{(0)}=0.50-0.08i,\quad
+ z_{221}^{(0)}=0.50-0.24i .
+\end{equation}
+The radial sweep uses $O(N)$ work and constant auxiliary storage. The angular calculation remains part of every function evaluation.
+
+\subt{Accuracy before timing}
+With only four rows in the entire problem ($N=3$), the relative errors are 0.281\% and 2.156\%. With four rows retained from 193 the tail information survives. The scalar errors at $N=192$ are $4.22\times10^{-16}$ and $1.28\times10^{-15}$. Agreement at that level checks the implementation against a reference sharing the same coefficient routines. It gives no independent bound on the angular approximation.
+
+\subt{A warmed, single-thread benchmark}
+I used 12 cutoffs per mode, with 41 repetitions in randomized order after warm-up. All 984 solves converged and ended nearest the intended root. At $N=192$, the two solves took 13 and 12 function evaluations. Median times were 1.047 and 0.952~ms. At $N=4095$ they were 2.198 and 2.130~ms.
+
+The host reported a Xeon Platinum 8370C. The radial loop was compiled with Numba. No root was memoized. The times include the angular solve and exclude initialization of the compiled kernel.
+\twocolumn[{\begin{minipage}{.999\textwidth}{\LARGE\sffamily\bfseries\color{ink}Two circuits for the same ideal statistic\par}\vspace{6pt}\ruleline\vspace{5pt}\centering
+\wideplot{logical}{3}{The top wire groups the $q$ system qubits. In A the system index selects the angle $\theta_j$. In B the flags control a modular shift, then the shifted index selects a two-flag rotation. The designated outcome is zero on every measured flag. The maps $A$ act on the system conditional on that outcome, before normalization.}
+\end{minipage}}]
+\sect{5}{The flag probability}
+For a normalized state $\psi$ the objective is $C=\|T\psi\|^2$. A row has at most three entries. By Cauchy--Schwarz and unit row norms,
+\begin{equation}
+ \|Tx\|^2\leq\sum_i\sum_{|k-i|\leq1}|x_k|^2\leq3\|x\|^2.
+\end{equation}
+Hence $B=T/2$ is a contraction for every $d$. Both circuits give probability $p=C/4\leq3/4$ for the designated flag outcome. The factor two keeps the normalization fixed.
+
+\subt{Dense singular-value readout}
+Compute $B=U\Sigma V^\dagger$ classically. Apply $V^\dagger$ followed by a multiplexed $R_y(2\arccos\sigma_j)$ on a zero flag. Omitting the final system rotation $U$ leaves
+\begin{equation}
+ A=\Sigma V^\dagger,\qquad A^\dagger A=B^\dagger B .
+\end{equation}
+This suffices to measure a norm. A subsequent operation requiring $B\psi$ would need the full construction [5]. The classical decomposition already gives the minimizing state and cost at fixed $z$. The earlier work called this readout compact relative to a full dilation. Here the dense operation is $V^\dagger$.
+
+\subt{Tridiagonal block encoding}
+Following the state-preparation approach to block encoding [6], use flags $h,l$ with label $r=2h+l$ and shift $\delta_r=l-h$. For $r<3$ put $t_{ri}=T_{i,i-\delta_r}$ and set missing entries and $t_{3i}$ to zero. Apply two Hadamards, shift $j$ to $i=(j+\delta_r)\bmod d$ and apply $R_i^\dagger$ with $R_i\ket{00}=\sum_r t_{ri}^*\ket r$. Then
+\begin{equation}
+ \langle00,i|W|00,j\rangle=\tfrac12 T_{ij}.
+\end{equation}
+Zero boundary entries cancel wraparound. The shift uses Fourier phases. Multiplexed rotations load the three complex bands directly without a singular-value decomposition.
+\newpage
+\sect{6}{Circuit checks}
+Qiskit 2.2.3 used level 1, seed 19, all-to-all connectivity and basis $\{R_z,\sqrt X,X,\mathrm{CX}\}$.
+\tabline{1}{Counts for each starting frequency. The wire count $w$ includes flags. Depth counts all gate layers.}
+{\small\setlength{\tabcolsep}{1.7pt}
+\noindent\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}rrrrrrrr@{}}
+\toprule
+&&\multicolumn{3}{c}{Dense}&\multicolumn{3}{c}{Tridiagonal}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+$d$ & $q$ & $w$ & CX & Depth & $w$ & CX & Depth\\
+\midrule
+\rawinput costs.tex
+\bottomrule
+\end{tabular*}\par}
+The tridiagonal counts follow $6d+2q^2+2q-4$ here. The explicit band table still grows exponentially in $q$. Across ten instances the compiled dense Gram error was below $1.1\times10^{-13}$ in spectral norm. The compiled tridiagonal block differed from $B$ by less than $1.4\times10^{-13}$ in Frobenius norm.
+\subt{A separate measurement experiment}
+I prepared the equal-amplitude state on each system. Aer 0.17.2 sampled 65,536 ideal shots per compiled circuit, 1,310,720 in total. With $k$ designated outcomes in $S$ shots, define
+\begin{equation}
+ Z=\frac{k/S-p}{\sqrt{p(1-p)/S}}.
+\end{equation}
+{\centering\includegraphics[width=.96\columnwidth]{figures/fixed.pdf}\par}
+\capline{4}{Standardized residuals versus $d$. Purple squares show dense readout and teal circles show tridiagonal readout. The band spans $\pm1.96$.}
+Of 20 pointwise 95\% Wilson intervals [7], 19 cover $p$. Tridiagonal 220 at $d=4$ missed with $Z=-2.435$. No count entered an update.
+\twocolumn[{\begin{minipage}{.999\textwidth}{\LARGE\sffamily\bfseries\color{ink}How a sampled residual changes the frequency\par}\vspace{6pt}\ruleline\vspace{5pt}\centering
+\wideplot{trajectories}{5}{Median relative complex error over 48 independent trajectories per curve. Lines join the ten recorded steps and the initial point. Both policies use the same four-amplitude trajectories. The dashed line marks 1\%. Each update uses paired probes and a classical QR factorization. The simulator samples the ideal Born law without executing a gate sequence.}
+\end{minipage}}]
+\sect{7}{Joint search}
+Set $w_0=1$ and solve rows 0 through 2 of Eq.~(2) for the next three entries. To initialize a larger state, set $w_k=-c_k w_{k-1}/p_k$ for $4\leq k<d$, then normalize. This classical extension satisfies the added lower equations at the initial frequency. All amplitudes subsequently vary.
+
+\subt{Coordinates and directions}
+At the current $\psi$, take an orthonormal complement $Q$ by QR and let $P=[Q,iQ]$. A displacement $x=(x_s,x_f)$ acts as
+\begin{equation}
+ \psi'=\frac{\psi+Px_s}{\|\psi+Px_s\|},\quad
+ (u',v')=(u,v)+x_f .
+\end{equation}
+I clip $u$ to $[0.25,0.8]$ and $v$ to $[0.025,0.65]$. The state contributes $2d-2$ real coordinates, giving $2d$ with the spectral pair. For the residual Jacobian set
+\begin{align}
+ J&=[TP,(\partial_uT)\psi,(\partial_vT)\psi],\\
+ \begin{bmatrix}\Re J\\\Im J\end{bmatrix}&=Q_JR,\qquad L=R^{-1}.
+\end{align}
+The matrix derivatives use central differences of size $2\times10^{-6}$. I solve triangular systems to construct $L$. This classical preconditioning requires explicit access to $T$ and substantial dense linear algebra.
+
+At step $j=0,\dots,9$, probe each column $L_i$ at $\pm h_i L_i$. Begin with $h_i=0.033(0.94)^j$ and reduce it to limit the state and spectral probe norms to 0.08 and 0.012, respectively.
+\newpage
+\sect{8}{Count feedback}
+Each trial has the same ideal flag law for either circuit. NumPy draws independent binomial counts from the exact probabilities computed inside the simulator,
+\begin{equation}
+ k\sim{\rm Bin}(S,p),\qquad \widehat C=4k/S.
+\end{equation}
+Only the integer counts return to the update. Both signs use $S$ shots. With gain $g_j=0.53/(1+0.38j)$ form
+\begin{equation}
+ x=-g_j\sum_{i=1}^{2d}\frac{L_i}{h_i}
+ \frac{k_{i,+}-k_{i,-}}{S}.
+\end{equation}
+I shrink the whole step until the two norms are below $0.095/(1+0.25j)$ and $0.014/(1+0.29j)$. An independent monitor follows each update and never selects a step.
+
+\subt{Two ways to spend the shots}
+Each step uses $4d$ probes and one monitor of 9,216 shots. The total is
+\begin{equation}
+ S_{\rm run}=10(4dS+9216).
+\end{equation}
+The fixed-run policy uses $S=36{,}864/d$ shots per probe, holding $S_{\rm run}=1{,}566{,}720$. The fixed-probe policy keeps $S=9{,}216$, reaching 23,685,120 shots at $d=64$.
+
+The policies coincide at $d=4$. I sampled that point once per mode. The 18 distinct settings each have 48 streams keyed by mode, size, policy and seed 1001--1048. The 864 trajectories used 945,600 cost evaluations and 5,034,147,840 simulated shots.
+
+These CPU simulations include no circuit synthesis, hardware execution or gate noise.
+\twocolumn[{\begin{minipage}{.999\textwidth}{\LARGE\sffamily\bfseries\color{ink}Recovery at a fixed run or probe budget\par}\vspace{6pt}\ruleline\vspace{5pt}\centering
+\wideplot{hits}{6}{Final hit rates with pointwise 95\% Wilson intervals. The diamond is shared across policies. Each symbol represents 48 ten-step searches in the ideal binomial simulator. The independent settings at $d>4$ are offset horizontally.}
+\begin{minipage}{.99\textwidth}
+\tabline{2}{All primary settings. The three error columns give medians in Hz, ms and percent. The interval gives the final hit rate in percent. $E$ counts runs meeting the target at any checkpoint and $L$ counts subsequent losses. CPU is median simulated wall time in ms. The final column is the hypothetical upper limit on serial time per shot in ns, ignoring overhead.}
+\end{minipage}
+{\small\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{.99\textwidth}{@{\extracolsep{\fill}}rrlrrrrrrrrrr@{}}
+\toprule
+Mode & $d$ & Fixed & Shots & $|\Delta f|$ & $|\Delta\tau|$ & $\epsilon$ & Hits & CI & $E$ & $L$ & CPU & ns/shot\\
+\midrule
+\rawinput outcomes.tex
+\bottomrule
+\end{tabular*}\par}
+\vspace{6pt}
+\end{minipage}}]
+\sect{9}{Results}
+After each trajectory I computed $\epsilon=|z-z_*|/|z_*|$ against the reference $z_*$. A hit requires $\epsilon\leq0.01$ at step ten and the intended mode as the nearest of 220, 221 and 222. All endpoints had the correct nearest mode. Only 98 met both criteria.
+
+At $d=4$, median errors fell from 4.53\% and 2.40\% to 0.73\% and 0.75\%. At $d=32$ no fundamental run succeeded. Of 11 overtone runs reaching the target at fixed total shots, five lost it. With 9,216 shots per probe, seven of eight lost it.
+\newpage
+\sect{10}{A serial time bound}
+Let $t_C$ be the median scalar time at $N=192$. Even with all overhead removed, a single serial search would need a shot duration below $t_C/S_{\rm run}$. The most permissive values are 0.668 and 0.608~ns. At $d=64$ and fixed shots per probe they fall to 0.044 and 0.040~ns.
+
+These are hypothetical thresholds, ignoring communication and parallelism. Even a perfect verifier would need repeated attempts. Assuming independent searches at the observed $d=4$ hit rates, $1-(1-\hat p)^r\geq0.99$ requires four and five attempts. The bounds fall to 0.167 and 0.122~ns. This calculation ignores uncertainty in $\hat p$ and supplies no practical verifier.
+\twocolumn[{\begin{minipage}{.999\textwidth}{\LARGE\sffamily\bfseries\color{ink}Why additional amplitudes can hurt recovery\par}\vspace{6pt}\ruleline\vspace{5pt}\centering
+\wideplot{diagnostics}{7}{Exploratory controls on logarithmic axes. A gives final errors using exact probabilities in every update. The dashed line marks 1\%. B and C give the absolute mean divided by the standard deviation of each first spectral displacement before clipping, assuming 9,216 shots per probe. These calculations are separate from the sampled searches.}
+\end{minipage}}]
+\sect{11}{Two failure mechanisms}
+For the first step, write $b_{ri}=g_0 L_{ri}/h_i$ for spectral component $r$ and let $p_{i,\pm}$ be the probe probabilities. Before clipping, independence gives
+\begin{align}
+ \mu_r&=-\sum_i b_{ri}(p_{i,+}-p_{i,-}),\\
+ \sigma_r^2&=\frac1S\sum_{i,\pm} b_{ri}^2 p_{i,\pm}(1-p_{i,\pm}).
+\end{align}
+The ratio $|\mu_u|/\sigma_u$ falls from 1.058 to 0.0076 for 220 and from 0.595 to 0.0017 for 221. A constant shot count per probe leaves the spectral step poorly resolved. The condition number of the real Jacobian rises from 30 to 3,945 for 221.
+
+\subt{A control without sampling fluctuations}
+I substituted $p$ for each $k/S$. The fundamental ended within 0.36\% at every size. The overtone missed at $d=16,32,64$, with errors of 10.84\%, 11.30\% and 11.35\%. Sampling noise alone cannot explain this behavior.
+
+For 221 at $d=64$, reducing all probe radii to one eighth lowered the exact error from 11.346\% to 0.109\%. Narrow probes also amplify count noise through $1/h_i$. In 96 new exploratory runs at 9,216 shots per probe, the original radius produced 3 hits in 48 and the smaller radius 2 in 48. The pointwise Wilson intervals are 2.1--16.8\% and 1.2--14.0\%. The pilot gives no evidence of a benefit at finite shots.
+\subt{Removing the tail}
+In 480 further fixed-budget runs I set $N=d-1$. For 221 at $d=4$ the truncated root differs from the physical \texttt{qnm} reference by 2.156\%. Of 48 runs, 31 came within 1\% of the truncated root and 1 met the physical hit criterion. At $d=64$ the bias is $5.30\times10^{-10}$ and none of 48 met either criterion. These controls are separate from Table~2.
+\newpage
+\sect{12}{What the host costs}
+I replayed recorded counts for seed 1001 under the fixed-run policy. This retains initialization, probe construction and QR updates while replacing the entire measurement process by a lookup. For each of ten settings I interleaved 21 repetitions with the direct scalar solver.
+
+Median paired ratios of replay time to scalar time ranged from 18.82 to 55.32. Even free counts leave substantial work in this implementation. The comparison depends on the shared host and on Python versus compiled kernels. It gives no algorithmic lower bound.
+
+\sect{13}{Conclusions}
+For these compiled inputs the tridiagonal encoder saves depth from $d=16$ and CNOTs from $d=32$, at the price of an extra flag. With the radial cutoff held fixed, the larger search learns more coefficients for the same root. Neither recovery rates nor host timings support an end-to-end advantage.
+
+The tests cover one spin and two local starts. Different parameterizations or hardware connectivity could change the tradeoff. Run \texttt{paper\_assets.py} to rebuild the panels and tables.
+
+\par\addvspace{9pt}\noindent{\large\sffamily\bfseries\color{ink}References}\par\smallskip
+{\small\raggedright\setlength{\parskip}{1.5pt}\setlength{\parindent}{0pt}
+\noindent[1]\enspace\href{https://github.com/Tihulu/400-Project-METU}{\authname, \textit{A Two-Qubit Search for Kerr Ringdown Modes} (2026). \textcolor{teal}{Project repository.}}\par
+\doiref{2}{10.21105/joss.01683}{L.~C. Stein, J. Open Source Softw. \textbf{4}, 1683 (2019).}
+\doiref{3}{10.1098/rspa.1985.0119}{E.~W. Leaver, Proc. R. Soc. A \textbf{402}, 285 (1985).}
+\doiref{4}{10.1103/PhysRevD.90.124021}{G.~B. Cook and M. Zalutskiy, Phys. Rev. D \textbf{90}, 124021 (2014).}
+\doiref{5}{10.1103/PhysRevResearch.6.043034}{D. Biswas, G. M. Vaidya and P. Mandayam, Phys. Rev. Research \textbf{6}, 043034 (2024), App. A.}
+\doiref{6}{10.1145/3313276.3316366}{A. Gily\'en, Y. Su, G.~H. Low and N. Wiebe, Proc. STOC, 193--204 (2019). Extended version, Lemmas 47--48.}
+\doiref{7}{10.1080/01621459.1927.10502953}{E.~B. Wilson, J. Am. Stat. Assoc. \textbf{22}, 209 (1927).}
+}
+\end{document}
+

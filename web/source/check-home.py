@@ -68,6 +68,9 @@ def exercise(browser, page_name, width):
     assert page.locator("#study-shell a").get_attribute("href").endswith("#geometry")
     assert page.locator("#studies a.go").count() == 4
     assert page.locator("#new-studies .new-links a").count() == 4
+    assert page.locator("#latest-crossover a[href='2026/crossover/index.html']").is_visible()
+    assert page.locator("#pdf-crossover").count() == 1
+    assert page.locator("#resources a[href='2026/crossover/Crossover.ipynb']").count() == 1
     assert page.locator("#study-ringdown a[href$='#tracking']").count() == 1
     assert page.locator("#study-ringdown a[href$='#gate-search']").count() == 1
     assert page.locator("#study-ringdown a[href$='#adaptive-search']").count() == 1
@@ -77,7 +80,7 @@ def exercise(browser, page_name, width):
     assert page.locator("#scan").input_value() == "39"
     assert page.locator("#views button").nth(1).get_attribute("aria-pressed") == "true"
     page.goto(root + "#papers")
-    for key, count in (("energy", 3), ("shell", 8), ("cavities", 6), ("kerr", 4), ("ringdown", 15)):
+    for key, count in (("energy", 3), ("shell", 8), ("cavities", 6), ("kerr", 4), ("ringdown", 15), ("crossover", 6)):
         page.locator(f"#pdf-{key} .pr-cover").click()
         assert page.locator("#paper-reader").is_visible()
         for j in range(1, count+1):

@@ -2,6 +2,14 @@
 
 **Çağıl Benibol** · University of Cologne
 
+## Latest study · Circuit costs in Kerr ringdown searches
+
+Can a larger register beat the classical continued fraction? We compare dense SVD readout with a tridiagonal block encoding across 4–64 retained radial amplitudes. The sparse circuit first uses fewer CNOTs at 32 rows (248 versus 455), and at 64 rows uses **464 versus 1,847**, a 74.9% reduction. These counts exclude state preparation and routing. The two encoders use one and two flag qubits respectively.
+
+At fixed radial cutoff N = 192 and a common budget of 1,566,720 simulated shots per search, recovery within 1% becomes less reliable as the register grows. The study contains **864 primary searches, 96 exploratory radius trials and 480 full finite-matrix searches** using ideal binomial counts, alongside 20 separately compiled Qiskit Aer measurement checks. The warmed scalar solver takes about 1 ms for either target mode. The gate-count crossover offers a practical circuit-design result. No end-to-end quantum advantage or hardware result is established.
+
+[Interactive study](https://tihulu.github.io/400-Project-METU/2026/crossover/) · [Paper](crossover/paper/Crossover.pdf) · [Executed notebook](crossover/Crossover.ipynb) · [Code and all results](crossover/) · [Complete ZIP](https://tihulu.github.io/400-Project-METU/2026/crossover/Kerr-Crossover.zip)
+
 **English** · [Türkçe](README.tr.md) · [Home](../README.md)
 
 In the [first model](../study/README.md), the radius only sets the energy scale. In the [spherical shell](../lab/README.md), the particle can move between two walls. We first keep the walls. Replace the particle with a field and ask which waves reveal the geometry. Keep the particle and ask how a rotating source changes its energy.

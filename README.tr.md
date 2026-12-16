@@ -2,6 +2,12 @@
 
 **Çağıl Benibol** · [University of Cologne](https://physik.uni-koeln.de/en/) · [English](README.md) · **Türkçe**
 
+## Yeni araştırma · Kerr devre maliyeti ve ölçeklenebilirlik
+
+**[Etkileşimli crossover araştırması](https://tihulu.github.io/400-Project-METU/2026/crossover/)** — SVD kullanmayan üç köşegenli kodlama, 32 satırda 455 yerine 248 CNOT ve 64 satırda 1.847 yerine 464 CNOT kullanıyor. Karşılaştırılan devreler sırasıyla bir ve iki yardımcı kübit kullanıyor. 864 ana arama, 96 ek ölçüm aralığı denemesi ve 480 tam sonlu matris araması ideal binom örneklemesiyle gerçekleştirildi. Ayrı 20 devre Qiskit Aer'de çalıştırıldı. Klasik Leaver çözümü yaklaşık 1 ms sürdü. Devre maliyetinde crossover gözlendi, toplam hesaplama süresinde kuantum avantajı gösterilmedi.
+
+[İngilizce makale](2026/crossover/paper/Crossover.pdf) · [Çalıştırılmış notebook](2026/crossover/Crossover.ipynb) · [Kod ve veriler](2026/crossover/) · [Tam ZIP](https://tihulu.github.io/400-Project-METU/2026/crossover/Kerr-Crossover.zip)
+
 **Yeni çalışma** · [İki kübitle Kerr titreşim modlarını aramak](https://tihulu.github.io/400-Project-METU/2026/ringdown/tr.html)
 
 Birleşmeden sonra kalan kara delik hangi frekanslarda titreşir? GW250114 için seçilen kütle ve spinde iki modun frekansları **247,53 ve 241,84 Hz**. İlk üstton, temel moddan yaklaşık üç kat hızlı sönüyor. [İki kübitlik simülasyonu](https://tihulu.github.io/400-Project-METU/2026/ringdown/tr.html#data) LIGO–Virgo–KAGRA’nın yayımladığı sonuçlarla karşılaştırdık. Ham dedektör verilerine yeniden model uydurmadık.
