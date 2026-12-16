@@ -18,6 +18,7 @@ This work builds on the PHYS 400 project I completed when I graduated from METU�
 5. [EGRET](https://tihulu.github.io/400-Project-METU/lab/#sky-lab) — Point-source flux and diffuse intensity have different units. Match the mass, redshift cutoff, abundance, foreground fit and band before comparing the [stored spectra](https://tihulu.github.io/400-Project-METU/lab/#observation). [Export the circuits](https://tihulu.github.io/400-Project-METU/lab/#quantum-bridge) for the packet or thermal mode.
 6. [Stellar masses](https://tihulu.github.io/400-Project-METU/lab/#observations) — Choose Gaia BH3. Compare the energy in the shell and the photon peak at its measured mass, then check the radial velocities against the orbit. [Executed notebook](../notebooks/stellar.ipynb)
 7. **[Try 10 M☉ at 1 kpc](https://tihulu.github.io/400-Project-METU/lab/#diagnostics)** · [Executed notebook](modes.ipynb) — Vary the distance to the source. Compare three photon modes at fixed circuit angles, then check the angular scales of Gaia BH3 and M87*.
+8. [Optimizer comparison and shot planner](https://tihulu.github.io/400-Project-METU/lab/#optimizer-lab) — Change the training budget, compare the cost of the final readout, then [export a CSV plan](https://tihulu.github.io/400-Project-METU/lab/#measurement-plan). [Executed notebook](budget.ipynb)
 
 [Compare observations](https://tihulu.github.io/400-Project-METU/lab/#bands) for RAE-2, INTEGRAL/SPI, COMPTEL and EGRET at the same mass. I compare one radio source at the selected distance with a 1 sr background. Gamma rays use a population model. The OGLE limit comes from microlensing. [Sources and units](../further/observatory/README.md) · [Executed notebook](../notebooks/observatory.ipynb)
 
@@ -56,6 +57,38 @@ python -m pip install -r lab/requirements-extended.txt
 python -m lab.modes --out fresh-modes
 python -m unittest lab.test_modes
 python -m jupyterlab lab/modes.ipynb
+```
+
+<a id="lab16b"></a>
+
+## 16b · How many shots should I set aside?
+
+[Open the planner](https://tihulu.github.io/400-Project-METU/lab/#measurement-plan) · [Five figures in Jupyter](budget.ipynb) · [Calculation](budget.py) · [Checks](test_budget.py)
+
+| Experiment | What I hold fixed | What to compare |
+|---|---|---|
+| [Poster](https://tihulu.github.io/400-Project-METU/lab/#optimizer-lab) · 4 qubits | 16 angles, ten shared starts, at most 768 calls per fit | [120 runs](../further/optimizers.csv). Compare $\Delta E=\langle K\rangle-\pi/16$ after exact or sampled training. One sampled call uses 1,024 draws in the common X basis. |
+| [Shell](https://tihulu.github.io/400-Project-METU/lab/#shell-errors) · 3–8 qubits | 40 wall positions and a four-mode trial space for the optimizer comparison | [Grid tables](data/). Count each ideal fit once. At each resolution compare the two- and four-mode solutions with that grid’s exact energy and the grid with 2,048 sites. |
+| [Thermal circuit](https://tihulu.github.io/400-Project-METU/lab/#thermal-fit) · 6 qubits | [2,560 fits](../further/thermal_optimizers.csv) across five frequencies, two shot budgets and four methods | Compare the median absolute error over 64 starts before and after 8,192 fresh shots. Parallel Rotosolve uses nine settings because the three pairs are independent. |
+| [Peak](https://tihulu.github.io/400-Project-METU/lab/#readout-cost) · 6 qubits | [24 pairs per readout size](../further/peak_vqe.csv) | Direct preparation uses $S$ shots, parallel Rotosolve uses $9S$ for training plus $S$ for readout. The plot compares equal final readouts. |
+| [Planner](https://tihulu.github.io/400-Project-METU/lab/#measurement-plan) · 6 qubits | [384 Aer batches](data/modes_counts.csv) with fixed angles | For each mode and budget count how many of 32 batches gave vacuum alone. Changing the requested shot count updates the model prediction. The recorded points stay fixed. |
+
+I use the eight occupation levels $n=0,\ldots,7$ of one register. For $w=2\pi GM\nu/c^3$, define $q=e^{-8\pi w}$ and $p_n=(1-q)q^n/(1-q^8)$. Independent shots give $P(\mathrm{any\ excitation})=1-p_0^S$. For the sample mean, the relative RMSE is $\sqrt{\mathrm{Var}(n)/S}/\langle n\rangle$. These two targets give different minimum budgets.
+
+$$
+S_P=\left\lceil\frac{\ln(1-P)}{\ln p_0}\right\rceil,\qquad
+S_\epsilon=\left\lceil\frac{\mathrm{Var}(n)}{\epsilon^2\langle n\rangle^2}\right\rceil .
+$$
+
+At $w=0.228$ the minimum for $P=0.95$ is 922 shots. The precision target $\epsilon=0.10$ needs 30,806. This is a root mean square error criterion. It gives no confidence interval. Changing the mass at fixed $w$ rescales the frequency. The circuit distribution stays the same. The planner assumes ideal independent measurements and omits training, device noise and telescope response.
+
+The first two commands use the Python standard library. The notebook reads the same saved data. Run from the repository root in a Python 3.12 environment.
+
+```bash
+python -m unittest lab.test_budget
+python lab/budget.py --out fresh-budget.js
+python -m pip install -r lab/requirements-extended.txt
+python -m jupyterlab lab/budget.ipynb
 ```
 
 ## Four-qubit shell experiment

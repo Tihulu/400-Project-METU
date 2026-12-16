@@ -11,10 +11,11 @@ Bu çalışma 2022’de ODTÜ Fizik Bölümünden mezun olurken hazırladığım
 
 [3–8 kübitlik defterde](../lab/extended.tr.ipynb) 11. bölüm aynı hesabı beş yöntemle denemeye açıyor. Burada sekiz tekrarın ortalamasını alıyorum. [Dört kübitli temel deneyde](../lab/walkthrough.tr.ipynb) 32 tekrarın ortancasını kullanıyorum. İki deneyi de [19 adımlı laboratuvarda](https://tihulu.github.io/400-Project-METU/lab/tr.html) inceleyebilirsin.
 
-2022’deki grafiğe bakıp kırmızı noktaların neden yukarı fırladığını merak ediyorsan ilk defteri aç. O grafiği üreten devreyi sıfırdan kurmak için ikinci deftere geç. Posterde dört kübit kullandım. Üçüncü defterde daha geniş yazmaçlarla aynı fikri denedim.
+2022 grafiğindeki sıçrama için [yarıçap taramasını](radius-study.tr.ipynb), devreyi kurmak için [bazlardan işlemciye giden defteri](bases-to-device.tr.ipynb), daha fazla kübit için [değişken genişlik deneyini](variable-width.tr.ipynb) açabilirsin.
 
 | Nereden başlamalı? | Neler deneyebilirsin? |
 |---|---|
+| **[Hangi yöntemi kullanırdım?](../lab/budget.tr.ipynb)** | Altı yöntemi karşılaştır, ızgara ve örnekleme hatalarını ayır ve [sonraki ölçümü planla](https://tihulu.github.io/400-Project-METU/lab/tr.html#measurement-plan). |
 | **[Uzaklığı iki katına çıkarırsam ne değişir?](../lab/modes.tr.ipynb)** | [10 M☉ ve 1 kpc ile başla](https://tihulu.github.io/400-Project-METU/lab/tr.html#diagnostics) · Gaia BH3 · M87* · OGLE · Qiskit Aer |
 | **[Yarıçap 1’in altına inince](radius-study.tr.ipynb)** | Makalenin 12. denklemini kur. Enerjinin hangi kübit çiftinden geldiğini bul. Eski grafikleri ve altı optimizasyon yöntemini incele. VQE sonucuyla ayrı hesapladığım Hawking spektrumunu karşılaştır. |
 | **[Bazlardan işlemciye](bases-to-device.tr.ipynb)** | Fourier matrisini ve Pauli katsayılarını hesapla. Ölçüm sayılarından enerjiyi bul. Tüm hesabı çevrimdışı çalıştırıp isteğe bağlı IBM kodunu incele. |
@@ -58,6 +59,10 @@ Dört kübit için $k_0=\lambda_{\min}(K)=\pi/16$. Burada $i$ seçilen taramanı
 [Üç yarıçapta dene](https://tihulu.github.io/400-Project-METU/tr.html#equations)
 
 **İki eski Python betiği için** ayrıca [İngilizce bir uygulama defteri](../examples/phys400/two-scripts.ipynb) hazırladım. 2022’de kullandığım Pauli katsayılarını doğrudan dosyalardan okuyup yeni hesaplarla karşılaştırıyorum. [Eski sürümler ve çalıştırma komutları](../examples/phys400/).
+
+## 16b · Hatanın ne kadarı son okumadan geliyor?
+
+[Yıldız kütleli kara delikler](stellar.tr.ipynb) defterinin ardından [beş grafiği çalıştır](../lab/budget.tr.ipynb). Önce altı yöntemin son enerjilerini kontrol ediyorum. Sonra kabukta deneme uzayını değiştiriyorum. Altı kübitli ısıl durumda [eğitimi](https://tihulu.github.io/400-Project-METU/lab/tr.html#thermal-fit), [toplam ölçüm maliyetini](https://tihulu.github.io/400-Project-METU/lab/tr.html#readout-cost) ve [sabit açılarla okumayı](https://tihulu.github.io/400-Project-METU/lab/tr.html#measurement-plan) ayrı ayrı inceleyebilirsin. $w=0{,}228$ için 1.024 ölçümü dene. Bir uyarılma görme olasılığı yüksek, ama ortalamanın bağıl RMSE değeri hâlâ yaklaşık %55. Defter CSV dosyalarını depodaki konumlarından okuyor.
 
 ## Uzaktaki gözlemciye kaç kuantum ulaşır?
 

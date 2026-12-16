@@ -18,6 +18,7 @@ Bu çalışma 2022’de ODTÜ Fizik Bölümünden mezun olurken hazırladığım
 5. [EGRET](https://tihulu.github.io/400-Project-METU/lab/tr.html#sky-lab) — Tek kaynak akısı ile gökyüzü şiddetinin birimleri farklı. [Kayıtlı spektrumlara](https://tihulu.github.io/400-Project-METU/lab/tr.html#observation) geçerken aynı kütleyi, kırmızıya kayma sınırını, bolluğu, ön plan uyumunu ve bandı seç. [Qiskit adımında](https://tihulu.github.io/400-Project-METU/lab/tr.html#quantum-bridge) dalga paketi ve ısıl mod devrelerini dışarı aktarabilirsin.
 6. [Yıldız kütleli kara delikler](https://tihulu.github.io/400-Project-METU/lab/tr.html#observations) — Gaia BH3’ü seç. Aynı kütleyle kabuk enerjisini, foton tayfının tepesini ve yörünge hesabından gelen hız farklarını incele. [Çalıştırılmış defter](../notebooks/stellar.tr.ipynb)
 7. **[10 M☉ ve 1 kpc ile başla](https://tihulu.github.io/400-Project-METU/lab/tr.html#diagnostics)** · [Çalıştırılmış defter](modes.tr.ipynb) — Kaynağın uzaklığını değiştir. Devre açılarını sabit tutup üç foton modunu karşılaştır. Gaia BH3 ve M87* için açısal ölçekleri kontrol et.
+8. [Yöntem karşılaştırması ve ölçüm planı](https://tihulu.github.io/400-Project-METU/lab/tr.html#optimizer-lab) — Eğitim bütçesini değiştir, son okumanın maliyetini karşılaştır ve [planı CSV olarak kaydet](https://tihulu.github.io/400-Project-METU/lab/tr.html#measurement-plan). [Çalıştırılmış defter](budget.tr.ipynb)
 
 [Gözlemevi karşılaştırması](https://tihulu.github.io/400-Project-METU/lab/tr.html#bands) aynı kütlede RAE-2, INTEGRAL/SPI, COMPTEL ve EGRET verilerine bakıyor. Radyoda seçtiğin uzaklıkta tek kaynağı 1 sr içindeki arka planla karşılaştırıyorum. Gama ışınlarında bir topluluğun katkısını hesaplıyorum. OGLE sınırı mikro merceklenmeye dayanıyor. [Kaynaklar ve birimler](../further/observatory/README.md) · [Çalıştırılmış defter](../notebooks/observatory.tr.ipynb)
 
@@ -56,6 +57,38 @@ python -m pip install -r lab/requirements-extended.txt
 python -m lab.modes --out fresh-modes
 python -m unittest lab.test_modes
 python -m jupyterlab lab/modes.tr.ipynb
+```
+
+<a id="lab16b"></a>
+
+## 16b · Kaç ölçüm ayırayım?
+
+[Planlayıcıyı aç](https://tihulu.github.io/400-Project-METU/lab/tr.html#measurement-plan) · [Jupyter’da beş grafik](budget.tr.ipynb) · [Hesap kodu](budget.py) · [Testler](test_budget.py)
+
+| Deney | Sabit tuttuğum koşullar | Neyi karşılaştırıyorum? |
+|---|---|---|
+| [Poster](https://tihulu.github.io/400-Project-METU/lab/tr.html#optimizer-lab) · 4 kübit | 16 açı, aynı on başlangıç, deneme başına en fazla 768 çağrı | [120 çalıştırmada](../further/optimizers.csv) ideal ve örneklemeli eğitimden sonra $\Delta E=\langle K\rangle-\pi/16$. Örneklemede her çağrıda ortak X bazında 1.024 ölçüm var. |
+| [Küresel kabuk](https://tihulu.github.io/400-Project-METU/lab/tr.html#shell-errors) · 3–8 kübit | 40 duvar konumu, yöntem karşılaştırmasında dört modlu deneme uzayı | [Izgara tablolarında](data/) her ideal optimizasyonu bir kez saydım. İki ve dört modlu çözümü kendi ızgarasının kesin enerjisiyle, ızgarayı da 2.048 noktalı çözümle karşılaştırdım. |
+| [Isıl devre](https://tihulu.github.io/400-Project-METU/lab/tr.html#thermal-fit) · 6 kübit | Beş frekans, iki ölçüm bütçesi, dört yöntem ve [2.560 optimizasyon](../further/thermal_optimizers.csv) | 64 başlangıçtaki ortanca mutlak hatayı 8.192 bağımsız son ölçümden önce ve sonra hesapladım. Üç çift bağımsız olduğu için paralel Rotosolve dokuz ayarla çalışıyor. |
+| [Tepe](https://tihulu.github.io/400-Project-METU/lab/tr.html#readout-cost) · 6 kübit | [Her okuma boyutu için 24 çift](../further/peak_vqe.csv) | Doğrudan hazırlama $S$ ölçüm kullanıyor. Paralel Rotosolve için eğitimde $9S$, son okumada $S$ ölçüm gerekiyor. Grafikte yalnızca son okuma sayıları eşit. |
+| [Planlayıcı](https://tihulu.github.io/400-Project-METU/lab/tr.html#measurement-plan) · 6 kübit | Açılar sabit, [384 Aer okuması](data/modes_counts.csv) | Her mod ve bütçe için 32 tekrarın kaçında yalnızca vakum gördüğümü saydım. Ölçüm sayısını değiştirdiğinde kuramsal tahmin yenilenir, kayıtlı noktalar sabit kalır. |
+
+Tek yazmacın $n=0,\ldots,7$ doluluk düzeylerini kullanıyorum. $w=2\pi GM\nu/c^3$ için $q=e^{-8\pi w}$ ve $p_n=(1-q)q^n/(1-q^8)$. Bağımsız ölçümlerde en az bir uyarılma görme olasılığı $1-p_0^S$. Örnek ortalamasının bağıl RMSE değeri $\sqrt{\mathrm{Var}(n)/S}/\langle n\rangle$. Bu iki hedefin gerektirdiği en küçük ölçüm sayıları farklı.
+
+$$
+S_P=\left\lceil\frac{\ln(1-P)}{\ln p_0}\right\rceil,\qquad
+S_\epsilon=\left\lceil\frac{\mathrm{Var}(n)}{\epsilon^2\langle n\rangle^2}\right\rceil .
+$$
+
+$w=0{,}228$ için $P=0{,}95$ hedefine 922 ölçümle, $\epsilon=0{,}10$ hedefine 30.806 ölçümle ulaşıyorum. İkincisi ortalama karesel hatanın kareköküne dayanıyor, bir güven aralığı vermiyor. $w$ sabitken kütleyi değiştirince fiziksel frekans değişiyor, devrenin dağılımı aynı kalıyor. Planlayıcı bağımsız ideal ölçümleri varsayıyor. Eğitimi, cihaz gürültüsünü ve teleskop yanıtını hesaba katmıyor.
+
+İlk iki komut Python’un standart kütüphanesini kullanıyor. Defter aynı kayıtlı verileri okuyor. Depo kökünden Python 3.12 ortamında çalıştırabilirsin.
+
+```bash
+python -m unittest lab.test_budget
+python lab/budget.py --out fresh-budget.js
+python -m pip install -r lab/requirements-extended.txt
+python -m jupyterlab lab/budget.tr.ipynb
 ```
 
 ## Dört kübitli kabuk deneyi

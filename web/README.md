@@ -48,6 +48,23 @@ I built this page around the two curves in my 2022 talk. The [50-slide presentat
 
 The [measurement panel](source/measurements.js) also runs fresh, seeded Monte Carlo fits in the browser, sampling the disjoint pair or product-state probabilities. The copy-link button preserves the controls and the run seed. The Python sweeps stay fixed. A browser run is independent of the Aer runs and uses a different random generator. Power and occupation share the same counts, as do the raw and corrected readouts at 1% noise. [Jump to slide 39](https://tihulu.github.io/400-Project-METU/#presentation-shots).
 
+## Lab 16b · Optimizers and shot budgets
+
+[Compare the optimizers](https://tihulu.github.io/400-Project-METU/lab/#optimizer-lab) · [Plan a readout](https://tihulu.github.io/400-Project-METU/lab/#measurement-plan) · [Yöntemleri karşılaştır](https://tihulu.github.io/400-Project-METU/lab/tr.html#optimizer-lab) · [Ölçüm planı oluştur](https://tihulu.github.io/400-Project-METU/lab/tr.html#measurement-plan)
+
+The [bilingual template](source/budget.in) adds five views after step 16. The [controls](lab/planner.js) retain selections when the language changes and export the shot plan as CSV. The [builder](source/budget.cjs) runs [budget.py](../lab/budget.py) with Python 3 and the standard library, then inserts the localized equations and versioned assets. It reads the saved results in the full repository. No IBM account is needed. The [English](../lab/budget.ipynb) and [Turkish](../lab/budget.tr.ipynb) notebooks show the five plots and generate the overview figures.
+
+From the repository root with the site dependencies installed, run the following. For browser tests install Node Playwright and its Chromium build, or set `CHROME` to the browser executable.
+
+```bash
+node web/source/research.cjs
+python -m unittest lab.test_budget
+node web/source/check-budget.cjs
+node web/source/check-course.cjs
+```
+
+16b’de poster, küresel kabuk ve ısıl devre sonuçlarını aynı sayfada karşılaştırabilirsin. Ölçüm planlayıcısı iki hedefi yan yana gösterir. Birinde en az bir uyarılma görmek, diğerinde ortalama doluluğu belirli bir hassasiyetle kestirmek istiyorum. [Veriler ve denklemler](../lab/README.tr.md#lab16b)
+
 ## From the calculator to Qiskit and back
 
 [Choose a circuit](https://tihulu.github.io/400-Project-METU/#quantum-bridge) · [Notebook](../notebooks/quantum-bridge.ipynb) · [Python](../further/quantum_bridge.py)

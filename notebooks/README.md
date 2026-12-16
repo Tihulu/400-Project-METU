@@ -11,10 +11,11 @@ This work builds on the PHYS 400 project I completed when I graduated from METU�
 
 In [the 3–8 qubit notebook](../lab/extended.ipynb), section 11 carries any of five fitting methods through to the same masses. I use a mean over eight readouts there and a median over 32 fits in [the four-qubit walkthrough](../lab/walkthrough.ipynb). You can explore both in [the 19-step lab](https://tihulu.github.io/400-Project-METU/lab/).
 
-If the spike in my 2022 plot brought you here, start with the first notebook. To build the circuit behind the plot, open the second. I used four qubits on the poster. In the third notebook I tried wider registers.
+For the spike in my 2022 plot, open [the radius study](radius-study.ipynb). To build the circuit, start with [the bases](bases-to-device.ipynb). For larger registers see [variable width](variable-width.ipynb).
 
 | Start here | What to try |
 |---|---|
+| **[Which optimizer should I use?](../lab/budget.ipynb)** | Compare six optimizers, separate grid and sampling errors and [plan the next readout](https://tihulu.github.io/400-Project-METU/lab/#measurement-plan). |
 | **[What changes if I double the distance?](../lab/modes.ipynb)** | [Try 10 M☉ at 1 kpc](https://tihulu.github.io/400-Project-METU/lab/#diagnostics) · Gaia BH3 · M87* · OGLE · Qiskit Aer |
 | **[What happened below r = 1?](radius-study.ipynb)** | Rebuild Eq. 12 of the paper and find which pair of qubits contributes the energy. Check the original plots and six optimizers. Compare the VQE observable with a separate Hawking spectrum. |
 | **[From bases to a device](bases-to-device.ipynb)** | Derive the Fourier matrix, project onto Pauli strings and recover an energy from counts. Run the entire example offline and inspect the optional IBM code. |
@@ -58,6 +59,10 @@ For four qubits $k_0=\lambda_{\min}(K)=\pi/16$. The index $i$ counts steps from 
 [Try three radii](https://tihulu.github.io/400-Project-METU/#equations)
 
 **For the original Python scripts** I wrote a separate [English walkthrough](../examples/phys400/two-scripts.ipynb). It reads the 2022 Pauli coefficients from both files and checks them against the new implementations. [Get the originals or run the examples](../examples/phys400/).
+
+## 16b · How much of the error comes from the readout?
+
+[Run the five plots](../lab/budget.ipynb) after the [stellar experiment](stellar.ipynb). I first check the final energies of six optimizers, then change the trial space in the shell. For the six-qubit thermal state I compare [training](https://tihulu.github.io/400-Project-METU/lab/#thermal-fit), [total shot cost](https://tihulu.github.io/400-Project-METU/lab/#readout-cost) and [sampling with fixed angles](https://tihulu.github.io/400-Project-METU/lab/#measurement-plan). Try 1,024 shots at $w=0.228$. Seeing an excitation is likely, but the relative RMSE of the mean is still about 55%. Keep the CSV files in their repository paths.
 
 ## How many quanta reach a distant observer?
 

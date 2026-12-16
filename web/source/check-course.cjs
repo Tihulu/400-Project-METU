@@ -55,7 +55,7 @@ const server=http.createServer((req,res)=>{
  check(new Set(ids).size===ids.length,'duplicate IDs');
  check([...document.querySelectorAll('a[href^="#"]')].every(a=>$(a.hash.slice(1))),'unresolved internal link');
  const steps=Array.from($('courseSteps').options,o=>o.value);
- check(steps.length===20&&steps.every(id=>$(id)),'19 steps');
+ check(steps.length===21&&steps.includes('optimizer-lab')&&steps.every(id=>$(id)),'19 steps plus 16b');
  check(!/ICON\(|ROOT_URL|_PANEL|«|»/.test(document.body.textContent),'unexpanded directive');
  const old=()=>$('audit-results').rows;
  set('audit-m',0);set('audit-r',3);
@@ -137,7 +137,7 @@ const server=http.createServer((req,res)=>{
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0,'page width '+width);
  }
  assert.deepEqual(errors,[]);await page.close();
- console.log(file,'19 steps, 5 targets, particles, shell, field, detector, EGRET, reload and language switch passed');
+ console.log(file,'19 steps plus 16b, 5 targets, particles, shell, field, detector, EGRET, reload and language switch passed');
  }
  }finally{await browser.close();server.close()}
 })().catch(err=>{console.error(err);process.exitCode=1});

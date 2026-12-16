@@ -1,0 +1,114 @@
+<section class="wrap" id="optimizer-lab">
+<div class="over">16b &nbsp; / &nbsp; «Optimizer comparison and shot planning|Optimizasyon ve ölçüm planı»</div>
+<h2>«Where should I spend the next thousand shots?|Bir sonraki bin ölçümü nerede kullanayım?»</h2>
+<p>«In 2022 I tried SLSQP and SPSA. I went back to the same four-qubit operator to separate the choice of optimizer from the noise in the energy estimate. Use the five views to follow the comparison from the poster to the thermal circuit.|2022’de SLSQP ve SPSA’yı denemiştim. Yöntem seçimiyle enerji ölçümündeki belirsizliği ayırmak için aynı dört kübitli operatöre geri döndüm. Beş görünümde posterden ısıl devreye kadar karşılaştırmayı izleyebilirsin.»</p>
+<nav class="vb-nav" aria-label="«Comparison views|Karşılaştırma görünümleri»">
+<a href="#optimizer-lab">01 · «Poster|Poster»</a><a href="#shell-errors">02 · «Shell|Kabuk»</a><a href="#thermal-fit">03 · «Thermal fit|Isıl devre»</a><a href="#readout-cost">04 · «Cost|Maliyet»</a><a href="#measurement-plan">05 · «Shot planner|Ölçüm planı»</a>
+</nav>
+<div class="vb-board">
+<article id="vb-poster">
+<div class="over">«4 qubits · 16 angles · 120 fits|4 kübit · 16 açı · 120 optimizasyon»</div>
+<h3>«Does the same optimizer win with finite shots?|Ölçüm sayısı sınırlıyken aynı yöntem mi kazanıyor?»</h3>
+<p>«I started each method from the same ten sets of angles and allowed up to 768 energy evaluations. The positive factor s(r) leaves the minimizing state unchanged, so I test K before scaling. I score the fitted state exactly in both settings.|Her yönteme aynı on başlangıç açısı kümesini ve en çok 768 enerji hesabı verdim. Pozitif s(r) çarpanı minimumu veren durumu değiştirmiyor. Bu yüzden K’yı ölçeklemeden önce sınadım. Her iki durumda da eğitilen devrenin son enerjisini tam hesapla değerlendirdim.»</p>
+<div class="eq">[[tex:H(r)=s(r)K]]
+[[tex:s(r)=\frac12\left(1+\frac{GM}{2r}\right)^{1/4}]]
+[[tex:\Delta E=\langle K\rangle-\pi/16]]</div>
+<div class="vb-controls">
+<label>«Training|Eğitim»<select id="vb-pm"><option value="sampled">«1,024 shots per call|Çağrı başına 1.024 ölçüm»</option><option value="ideal">«Exact expectations|İdeal beklenti değerleri»</option></select></label>
+<label>«Relative error limit|Bağıl hata sınırı»<select id="vb-pt"><option value=".001">«0.1%|%0,1»</option><option value=".01" selected>«1%|%1»</option><option value=".05">«5%|%5»</option></select></label></div>
+<div id="vb-pf" class="vb-facts"></div>
+<h4>«Final energy gap · model units, log scale|Son enerji hatası · model birimi, logaritmik ölçek»</h4>
+<div id="vb-pg" class="vb-chart"></div>
+<p class="vb-note">«Each small dot is one start. The large dots mark medians. To the left of the dashed line the energy is within the selected tolerance. Sampled training uses multinomial draws in the joint X basis. The budgets exclude the independent final readout.|Küçük noktalar başlangıçları, büyük noktalar ortancaları gösteriyor. Kesikli çizginin solunda enerji seçilen hata sınırının içinde kalıyor. Örneklemeli eğitimde ortak X bazındaki olasılıklardan çok terimli dağılımla örnek çektim. Bağımsız son okuma eğitim bütçesine dahil değil.»</p>
+<div class="vb-table" id="vb-pT"></div><p class="vb-find" id="vb-pinfo"></p>
+<details><summary>«How does Rotosolve move one angle?|Rotosolve bir açıyı nasıl güncelliyor?»</summary>
+<p>«I hold the other angles fixed. The angle enters a single rotation, so three evaluations at offsets 0, +π/2 and −π/2 determine a sinusoid. I call these values E₀, E₊ and E₋.|Diğer açıları sabit tutuyorum. Bu açı tek bir dönme kapısında yer aldığından 0, +π/2 ve −π/2 kaydırmalarıyla sinüs eğrisini bulabiliyorum. Bu üç enerjiye E₀, E₊ ve E₋ diyorum.»</p>
+<div class="eq">[[tex:E(\theta+\delta)=c+a\cos\delta+b\sin\delta]]
+[[tex:c=(E_++E_-)/2,\quad a=E_0-c]]
+[[tex:b=(E_+-E_-)/2]]
+[[tex:\delta_{\min}=\operatorname{atan2}(-b,-a)]]</div>
+<p>«If a and b vanish, this angle makes no difference. SLSQP estimates slopes by finite differences here. Shift-SLSQP uses shifted expectations. The checked variant of Rotosolve tests a proposed update using additional samples.|a ve b sıfırsa enerji bu açıdan bağımsızdır. Buradaki SLSQP sonlu farkla, Shift-SLSQP ise kaydırılmış beklentilerle türev hesaplıyor. Checked-Rotosolve önerdiği adımı ek ölçümlerle sınıyor.»</p></details>
+</article>
+<article id="shell-errors" hidden>
+<div class="over">«3–8 qubits · 40 radii · 240 grids|3–8 kübit · 40 yarıçap · 240 ızgara»</div>
+<h3>«Which error shrinks as I add qubits?|Kübit ekleyince hangi hata küçülüyor?»</h3>
+<p>«I keep the proper width L = 20, M = 5 and particle mass 1. A q-qubit register labels 2<sup>q</sup> sites. The ideal trial state mixes two or four sine modes. The reference for the grid comparison uses 2,048 sites.|Öz genişliği L = 20, kütleyi M = 5, parçacık kütlesini 1 alıyorum. q kübit ile 2<sup>q</sup> konum kodluyorum. İdeal deneme durumu iki veya dört sinüs modunu karıştırıyor. Izgarayı karşılaştırdığım ince çözümde 2.048 nokta var.»</p>
+<div class="vb-controls"><label><span>R<sub>in</sub>/M &nbsp; <output id="vb-xr" for="vb-xx"></output></span><input id="vb-xx" type="range" min="0" max="39" step="1" value="0"></label>
+<label>«Qubits|Kübit sayısı»<select id="vb-qq"><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option selected>8</option></select></label></div>
+<div class="vb-facts" id="vb-sf"></div>
+<h4>«Energy error vs qubits · log scale|Kübit sayısına göre enerji hatası · logaritmik ölçek»</h4>
+<div id="vb-sg" class="vb-chart"></div><div id="vb-sl" class="vb-legend"></div>
+<div class="eq">[[tex:\epsilon_{\rm grid}=\left|E_q-E_{2048}\right|]]
+[[tex:\epsilon_k=\left|E^{(k)}_{\rm VQE}-E_q\right|]]
+[[tex:{\rm RMSE}=\sqrt{\frac18\sum_{j=1}^8(\widehat E_j-E_q)^2}]]</div>
+<p class="vb-note">«For each grid I use its exact minimum <i>E</i><sub>q</sub> to score the two ideal fits and eight hybrid Aer estimates. Each Aer fit uses one sweep and a separate 1,024-shot position readout with analytic kinetic energy. The error measures have different references and do not add.|Her ızgaranın kesin minimumu <i>E</i><sub>q</sub> ile iki ideal çözümü ve sekiz hibrit Aer sonucunu karşılaştırdım. Aer’de tek tur eğitimin ardından 1.024 konum ölçümünü analitik kinetik enerjiyle birleştirdim. Farklı referanslara dayanan bu hatalar toplanmaz.»</p>
+<p class="vb-find" id="vb-sinfo"></p>
+<h4>«Energy calls for each ideal four-mode fit|Dört modlu ideal devrede enerji hesabı sayısı»</h4>
+<div class="vb-table" id="vb-sT"></div>
+<p>«Three Rotosolve sweeps take 27 calls. I count each shifted evaluation for SLSQP. The three solutions agree with direct diagonalization of the four-mode matrix to within 5 × 10⁻¹⁷ in model units. Repeated readouts count as one fit here.|Üç Rotosolve turu 27 çağrı tutuyor. SLSQP’de her kaydırmayı ayrıca saydım. Üç yöntemin dört modlu matrisi doğrudan köşegenleştirerek elde ettiğim minimumdan farkı model biriminde 5 × 10⁻¹⁷ altında. Aynı durumun tekrarlı okumalarını tek optimizasyon saydım.»</p>
+</article>
+<article id="thermal-fit" hidden>
+<div class="over">«6 qubits · 3 independent pairs · 2,560 fits|6 kübit · 3 bağımsız çift · 2.560 optimizasyon»</div>
+<h3>«Can I fit three angles at once?|Üç açıyı aynı anda bulabilir miyim?»</h3>
+<p>«Each local projector depends on just one angle. I can recover all three costs from shared X, Y and Z measurements. I compared four methods at the same total training budget and used 64 starts for every point.|Her çiftin projektörü yalnızca kendi açısına bağlı. Ortak X, Y ve Z ölçümlerinden üç maliyeti birden çıkarabiliyorum. Dört yöntemi aynı toplam eğitim bütçesiyle karşılaştırdım. Her noktada 64 başlangıç kullandım.»</p>
+<div class="vb-controls"><label>«Total training shots|Toplam eğitim ölçümü»<select id="vb-tb"><option value="3456">«3,456|3.456»</option><option selected value="27648">«27,648|27.648»</option></select></label>
+<label>«Score the state|Durumu değerlendir»<select id="vb-tm"><option value="fit_median">«Exact final expectation|İdeal son beklenti»</option><option value="readout_median">«8,192-shot readout|8.192 son ölçüm»</option></select></label></div>
+<div class="eq">[[tex:q=e^{-8\pi w},\quad w=2\pi GM\nu/c^3]]
+[[tex:\langle n\rangle_8 = \frac{q}{1-q}-\frac{8q^8}{1-q^8}]]
+[[tex:\mathrm{median}_{j}\,\left|\widehat{n}_j-\langle n\rangle_8\right|]]</div>
+<h4>«Median absolute occupation error vs w · log scale|w’ye göre ortanca mutlak doluluk hatası · logaritmik ölçek»</h4>
+<div class="vb-chart" id="vb-tg"></div><div id="vb-tl" class="vb-legend"></div>
+<p class="vb-note">«The five sampled frequencies w = 2πGMν/c³ are spaced evenly on this chart for comparison. I use the eight-level occupation as the target and sample grouped Pauli outcomes from ideal probabilities. Only finite sampling is modelled here.|Grafikte beş boyutsuz frekansı (w = 2πGMν/c³) karşılaştırma için eşit aralıkla dizdim. Hedef, sekiz düzeye kesilmiş dağılımın ortalama doluluğu. Gruplandırılmış Pauli sonuçlarını ideal olasılıklardan örnekledim. Burada yalnızca sonlu ölçümün etkisi var.»</p>
+<div id="vb-tT" class="vb-table"></div><p class="vb-find" id="vb-tinfo"></p></article>
+<article id="readout-cost" hidden>
+<div class="over">«6 qubits · Qiskit Aer · 24 fits per setting|6 kübit · Qiskit Aer · ayar başına 24 optimizasyon»</div>
+<h3>«What do I pay for learning a known state?|Bilinen bir durumu öğrenmenin maliyeti ne?»</h3>
+<p>«At the photon number peak w = 0.228, the thermal law supplies the target. Parallel Rotosolve uses nine training settings and one final readout. Direct preparation uses known angles and one readout. Each setting gets S shots.|Foton sayı spektrumunun tepesinde w = 0,228. Hedef dağılımı ısıl yasadan alıyorum. Paralel Rotosolve dokuz eğitim ayarı ve bir son okuma kullanıyor. Doğrudan hazırlamada bilinen açıları devreye verip tek okuma yapıyorum. Her ayarda S ölçüm var.»</p>
+<div class="vb-controls"><label>«Shots per setting|Ayar başına ölçüm»<select id="vb-ps"><option value="256">256</option><option value="1024">«1,024|1.024»</option><option value="4096" selected>«4,096|4.096»</option><option value="16384">«16,384|16.384»</option></select></label></div>
+<div class="vb-facts" id="vb-kf"></div>
+<div class="eq">[[tex:n_B=\frac{1}{e^{8\pi w}-1}]]
+[[tex:\mathrm{RMSE}=\sqrt{\frac1{24}\sum_{j=1}^{24}(\hat n_j-n_B)^2}]]</div>
+<p class="vb-note">«Here the reference is the full Bose mean. At this peak truncation to eight levels changes it by less than 10⁻¹⁸. The shot planner keeps the finite distribution.|Burada hedef tam Bose ortalaması. Tepede dağılımı sekiz düzeye kesince ortalamadaki değişim 10⁻¹⁸’den küçük. Ölçüm planlayıcısında sonlu dağılımı kullanıyorum.»</p>
+<h4>«Mean occupation by trial · dashed line at the Bose mean|Denemeye göre ortalama doluluk · kesikli çizgi Bose ortalaması»</h4>
+<div id="vb-kg" class="vb-chart"></div><div id="vb-kl" class="vb-legend"></div>
+<div class="vb-table" id="vb-kT"></div><p class="vb-find" id="vb-kinfo"></p>
+<p class="vb-note">«Each pair of points shares a trial index and uses independent shots. The two methods have equal final readouts but different total budgets. These are local simulations with ideal gates.|Aynı deneme numarasındaki iki nokta bağımsız ölçümlerden geliyor. İki kolda son okuma sayısı aynı, toplam ölçüm sayısı farklı. Bunlar ideal kapılarla yapılan yerel benzetimler.»</p>
+</article>
+<article id="measurement-plan" hidden>
+<div class="over">«6 qubits · 3 fixed states · 384 Aer readouts|6 kübit · 3 sabit durum · 384 Aer okuması»</div>
+<h3>«How many shots do I need?|Kaç ölçüm gerekiyor?»</h3>
+<p>«I fit one state per mode with exact-expectation Rotosolve and fix the angles. I then sample each state in 32 independent batches for each shot count. Choose the chance of seeing at least one excitation, then compare that with the precision of the mean.|Her mod için tam beklenti değerleriyle bir Rotosolve çözümü alıp açıları sabitledim. Her ölçüm sayısında aynı devreden 32 bağımsız okuma aldım. En az bir uyarılma görme olasılığını seç ve bunu ortalamanın hassasiyetiyle karşılaştır.»</p>
+<div class="vb-controls">
+<label>«Mode w|Mod w»<select id="vb-ww"><option value="0.12">«0.120|0,120»</option><option value="0.228" selected>«0.228 · peak|0,228 · tepe»</option><option value="0.6">«0.600|0,600»</option></select></label>
+<label>«Target probability|Hedef olasılık»<select id="vb-cc"><option value=".90">«90%|%90»</option><option value=".95" selected>«95%|%95»</option><option value=".99">«99%|%99»</option><option value=".999">«99.9%|%99,9»</option></select></label>
+<label>«Relative RMSE|Bağıl RMSE»<select id="vb-rel"><option value=".2">«20%|%20»</option><option selected value=".1">«10%|%10»</option><option value=".05">«5%|%5»</option><option value=".01">«1%|%1»</option></select></label>
+<label>«Mass M☉|Kütle M☉»<input id="vb-mass" type="number" min="10" max="1e12" step="any" value="10" required></label>
+<label>«Shots S|Ölçüm sayısı S»<input type="number" id="vb-planS" min="1" max="1e12" step="1" value="1024" required></label></div>
+<div id="vb-out" aria-live="polite"></div>
+<div class="vb-buttons"><button id="vb-use">«Use excitation target|Uyarılma hedefine ayarla»</button><button id="vb-precise">«Use precision target|Hassasiyet hedefine ayarla»</button><button id="vb-download">«Save plan|Planı kaydet» · CSV ↓</button></div>
+<h4>«How many of the 32 batches yield only vacuum?|32 okumanın kaçında yalnızca vakum çıktı?»</h4>
+<div class="vb-chart" id="vb-zg"></div><div class="vb-legend" id="vb-zl"></div><div class="vb-table" id="vb-zT"></div>
+<p class="vb-note">«The four recorded shot counts on the horizontal axis stay fixed. For any other budget I calculate only the ideal probabilities. At fixed w, mass changes the physical frequency, while the occupation stays fixed.|Yatay eksendeki dört kayıtlı ölçüm sayısı sabit kalıyor. Diğer bütçeler için yalnızca ideal olasılıkları hesaplıyorum. w sabitken kütle fiziksel frekansı değiştiriyor, ortalama doluluk aynı kalıyor.»</p>
+<div class="eq">[[tex:\nu=\frac{w c^3}{2\pi GM}]]
+[[tex:q=e^{-8\pi w},\quad n=0,\ldots,7]]
+[[tex:p_n=\frac{(1-q)q^n}{1-q^8}]]
+[[tex:P(\text{«at least one excitation|en az bir uyarılma»})=1-p_0^S]]
+[[tex:S_{\min}=\left\lceil\frac{\ln(1-P)}{\ln p_0}\right\rceil]]
+[[tex:S_{\epsilon}=\left\lceil\frac{\mathrm{Var}(n)}{\epsilon^2\langle n\rangle^2}\right\rceil]]</div>
+<p>«The second number targets a relative root mean square error ε for the sample mean. It assumes independent ideal shots and the known eight-level distribution. It is not a confidence interval. A telescope would also need a propagation model, distance, effective area and background.|İkinci sayı, örnek ortalamasında hedeflediğin bağıl karekök ortalama kare hatası ε için gereken bütçedir. Bağımsız ideal ölçümler ve bilinen sekiz düzeyli dağılım varsaydım. Bu değer bir güven aralığı vermez. Teleskop hesabında ayrıca yayılım, uzaklık, etkin alan ve arka plan gerekir.»</p>
+</article>
+</div>
+<div class="vb-buttons"><button id="vb-reset">«Reset comparison|Karşılaştırmayı sıfırla»</button><a id="vb-next" href="#shell-errors"></a></div>
+<details><summary>«Discussion · What would I measure next?|Tartışma · Sırada neyi ölçerdim?»</summary>
+<p>«I would give both methods 40,960 shots. VQE would spend 36,864 on training and 4,096 on readout, while direct preparation would spend all 40,960 on readout. This equal-budget comparison is a proposed experiment. I would also time the classical four-mode eigensolver and count the two-qubit gates needed for the sine transform.|İki kola da 40.960 ölçüm verirdim. VQE’de 36.864 ölçümü eğitime, 4.096 ölçümü son okumaya ayırırdım. Doğrudan hazırlamada 40.960 ölçümün tamamını son okumada kullanırdım. Bu eşit bütçeli karşılaştırma henüz bir öneri. Klasik dört modlu çözümün süresini ve sinüs dönüşümünün iki kübitli kapı sayısını da kaydederdim.»</p>
+<p>«Coupling the pairs would test whether the parallel update survives. The independent thermal model would then need a new reference. On hardware I would measure compiled depth, execution time and readout bias before drawing conclusions about performance.|Çiftler arasına etkileşim ekleyip paralel güncellemenin hâlâ işe yarayıp yaramadığını sınardım. O durumda bağımsız ısıl çiftlerin yerine yeni bir referans gerekir. Gerçek işlemcide derlenmiş derinliği, süreyi ve okuma yanlılığını ölçmeden performans hakkında genelleme yapmam.»</p></details>
+<div class="course-links">
+<a href="REPO/blob/main/lab/budget.SUFFIXipynb">«Executed notebook|Çalıştırılmış defter» ↗</a>
+<a href="REPO/blob/main/lab/budget.py">Python ↗</a>
+<a href="REPO/blob/main/further/optimizers.csv">«Poster fits|Poster deneyleri» ↗</a>
+<a href="REPO/tree/main/lab/data">«Shell and readouts|Kabuk ve okumalar» ↗</a>
+<a href="REPO/blob/main/further/thermal_optimizers.csv">«Thermal fits|Isıl deneyler» ↗</a>
+<a href="REPO/blob/main/further/peak_vqe.csv">«Peak runs|Tepe deneyleri» ↗</a>
+<a href="https://arxiv.org/abs/1905.09692">Rotosolve ↗</a>
+<a href="comparison.SUFFIXpng">«Summary figure|Özet grafik» ↓</a></div>
+</section>

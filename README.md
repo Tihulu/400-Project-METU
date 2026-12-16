@@ -6,6 +6,8 @@ I graduated from Middle East Technical University (METU) in 2022 with this PHYS 
 
 [Türkçe](README.tr.md) · **[Open the VQE lab](https://tihulu.github.io/400-Project-METU/lab/)** · [Seven-page report](lab/report.pdf) · [Executed notebook](lab/walkthrough.ipynb) · [Code and data](lab/README.md) · **[Hawking Observatory](https://tihulu.github.io/400-Project-METU/observatory/)**
 
+**[Compare six optimizers](https://tihulu.github.io/400-Project-METU/lab/#optimizer-lab)** · [Plan a measurement](https://tihulu.github.io/400-Project-METU/lab/#measurement-plan) · [Executed notebook with five plots](lab/budget.ipynb)
+
 **[Start with a measured mass](https://tihulu.github.io/400-Project-METU/lab/#observations)** · [Run both circuits in one notebook](notebooks/stellar.ipynb) · [Observations, equations and counts](further/stellar.md)
 
 In [the 3–8 qubit notebook](lab/extended.ipynb), section 11 carries any of five fitting methods through to the same masses. I use a mean over eight readouts there and a median over 32 fits in [the four-qubit walkthrough](lab/walkthrough.ipynb). You can explore both in [the 19-step lab](https://tihulu.github.io/400-Project-METU/lab/).
@@ -97,6 +99,18 @@ At $10M_\odot$ and 1 kpc I get $F_{\nu_*}=2.33\times10^{-73}$ W m⁻² Hz⁻¹ i
 I used three fixed six-qubit states to isolate readout noise. I fitted each once with Rotosolve, then measured it 32 times per shot budget in Aer. At the peak, 19 of 32 batches gave only vacuum with 256 shots. At 4,096 shots none did. This experiment separates final sampling noise from the training noise in the 24-trial comparison above.
 
 Distance also sets the angular scale. For [Gaia BH3](https://arxiv.org/html/2404.10486v1#S2.T2) I get 27.42 mas for the apparent semimajor axis of the visible star’s orbit, compared with 27.39 ± 0.49 mas. For [M87*](https://arxiv.org/abs/1906.11243) I get 3.82 µas for $GM/(D_A c^2)$, compared with 3.8 ± 0.4 µas. Both calculations reuse the fitted masses. [Equations, assumptions and reproduction](lab/README.md)
+
+### 16b · Which optimizer would I use now?
+
+For the four-qubit poster circuit I tried six methods from the same ten starting points. I allowed at most 768 energy evaluations per run. I scored every final state with the exact operator, even if training used sampled estimates. **SLSQP** gave the lowest median energy error with exact expectations. With 1,024 samples per call **Rotosolve** came within 1% in all ten runs. Its median error was 0.001044 in model units, compared with 0.01315 for SPSA.
+
+![Four-qubit energy errors, 3–8 qubit shell evaluation counts and six-qubit occupation errors](web/lab/comparison.png)
+
+In the [shell](https://tihulu.github.io/400-Project-METU/lab/#shell-errors), three optimizers reach the same four-mode minimum. Their median costs are 27 energy calls for Rotosolve, 31 for Shift-SLSQP and 91 for COBYLA. The [thermal circuit](https://tihulu.github.io/400-Project-METU/lab/#thermal-fit) has three independent pairs so I can fit the angles in parallel. At the [photon peak](https://tihulu.github.io/400-Project-METU/lab/#readout-cost) the two methods share the same final readout size, but training brings the VQE total to $10S$ shots. Direct preparation costs $S$ because the distribution is known.
+
+At $w=0.228$, **922** ideal shots give a 95% chance of seeing at least one excitation. Estimating the mean occupation with 10% relative RMSE takes **30,806**. The [planner](https://tihulu.github.io/400-Project-METU/lab/#measurement-plan) compares this prediction with 384 saved Aer batches across three modes. It estimates circuit repetitions. An astronomical count rate also depends on propagation, distance and the detector.
+
+[Explore all five plots](https://tihulu.github.io/400-Project-METU/lab/#optimizer-lab) · [Run the notebook](lab/budget.ipynb) · [Data and equations](lab/README.md#lab16b)
 
 ## Project guide and earlier calculations
 

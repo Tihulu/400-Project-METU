@@ -19,6 +19,8 @@ const tables={summary:table('results.csv',120),runs:table('runs.csv',3840,true),
 fs.writeFileSync(out+'tables.js','window.tables='+JSON.stringify(tables)+';\n')
 const measured={summary:table('measured-summary.csv',120),runs:table('measured.csv',3840,true)}
 fs.writeFileSync(out+'aer.js','window.measured='+JSON.stringify(measured)+';\n')
+const budget=require('./budget.cjs')
+budget.rebuild()
 const template=require('./journey.cjs')({table,read,out})
 for(const lang of ['en','tr']){
   const tr = lang==='tr', suffix=tr?'tr.':''
@@ -36,5 +38,5 @@ for(const lang of ['en','tr']){
       return attr+'="'+name+'?v='+hash+'"'
     })
   if(/«|»|\[\[tex:/.test(html)) throw Error('Unexpanded template')
-  fs.writeFileSync(out+(tr?'tr':'index')+'.html',html)
+  fs.writeFileSync(out+(tr?'tr':'index')+'.html',budget.compose(html,lang))
 }

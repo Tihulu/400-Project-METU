@@ -8,6 +8,8 @@
 
 [English](README.md) · **[VQE laboratuvarını aç](https://tihulu.github.io/400-Project-METU/lab/tr.html)** · [Yedi sayfalık rapor](lab/report.tr.pdf) · [Çalıştırılmış Jupyter defteri](lab/walkthrough.tr.ipynb) · [Kod ve veriler](lab/README.tr.md) · **[Hawking Gözlemevi](https://tihulu.github.io/400-Project-METU/observatory/tr.html)**
 
+**[Altı optimizasyon yöntemini karşılaştır](https://tihulu.github.io/400-Project-METU/lab/tr.html#optimizer-lab)** · [Ölçüm planı oluştur](https://tihulu.github.io/400-Project-METU/lab/tr.html#measurement-plan) · [Beş grafikli çalıştırılmış defter](lab/budget.tr.ipynb)
+
 **[Gözlenen bir kütleyle başla](https://tihulu.github.io/400-Project-METU/lab/tr.html#observations)** · [İki devreyi tek defterde çalıştır](notebooks/stellar.tr.ipynb) · [Gözlem verileri, denklemler ve sayımlar](further/stellar.md)
 
 [3–8 kübitlik defterde](lab/extended.tr.ipynb) 11. bölüm aynı hesabı beş yöntemle denemeye açıyor. Burada sekiz tekrarın ortalamasını alıyorum. [Dört kübitli temel deneyde](lab/walkthrough.tr.ipynb) 32 tekrarın ortancasını kullanıyorum. İki deneyi de [19 adımlı laboratuvarda](https://tihulu.github.io/400-Project-METU/lab/tr.html) inceleyebilirsin.
@@ -99,6 +101,18 @@ python -m jupyterlab notebooks/stellar.tr.ipynb
 Son ölçümdeki saçılmayı ayırmak için altı kübitli devreyi üç frekansta Rotosolve ile birer kez eğittim. Açıları sabit tutup her ölçüm sayısı için Aer’de 32 okuma aldım. Tepede, 256 ölçümlük 32 denemenin 19’unda yalnızca vakum çıktı. 4.096 ölçümde bu sayı sıfıra indi. Yukarıdaki 24 denemelik karşılaştırmada eğitim sırasında da ölçüm yapıyordum.
 
 Uzaklık, gökyüzündeki açısal ölçeği de belirliyor. [Gaia BH3](https://arxiv.org/html/2404.10486v1#S2.T2) için görünen yıldızın yörüngesinin açısal yarı büyük eksenini 27,42 mas buldum. Birleşik çözüm 27,39 ± 0,49 mas veriyor. [M87*](https://arxiv.org/abs/1906.11243) için $GM/(D_A c^2)$ hesabından 3,82 µas elde ettim. EHT’nin sonucu 3,8 ± 0,4 µas. Her iki hesapta da aynı çalışmalarda belirlenen kütleleri kullandım. [Denklemler, varsayımlar ve yeniden çalıştırma](lab/README.tr.md)
+
+### 16b · Bugün hangi optimizasyon yöntemini kullanırdım?
+
+Posterdeki dört kübitli devreyi bu kez altı yöntemle, aynı on başlangıçtan çalıştırdım. Her denemeye en fazla 768 enerji hesabı ayırdım. Eğitimde örnekleme kullansam da son durumun enerjisini tam hesapladım. Beklenti değerini tam bildiğimde en düşük ortanca hatayı **SLSQP** verdi. Çağrı başına 1.024 ölçüme geçince **Rotosolve** on denemenin hepsinde %1 hata sınırının içinde kaldı. Model biriminde ortanca hata Rotosolve ile 0,001044, SPSA ile 0,01315 çıktı.
+
+![Dört kübitte enerji hatası, 3–8 kübitte kabuk için hesap sayısı ve altı kübitte doluluk hatası](web/lab/comparison.tr.png)
+
+[Küresel kabukta](https://tihulu.github.io/400-Project-METU/lab/tr.html#shell-errors) üç yöntem de dört modlu uzayda aynı minimuma ulaştı. Ortanca enerji hesabı sayısı Rotosolve için 27, Shift-SLSQP için 31, COBYLA için 91. [Isıl devrede](https://tihulu.github.io/400-Project-METU/lab/tr.html#thermal-fit) üç kübit çiftinin bağımsız olması sayesinde açıları paralel bulabiliyorum. [Foton tayfının tepesinde](https://tihulu.github.io/400-Project-METU/lab/tr.html#readout-cost) iki yöntemde de son okuma için $S$ ölçüm kullandım. Eğitimi ekleyince VQE toplamda $10S$ ölçüm gerektiriyor. Dağılımı bildiğim için doğrudan hazırlama $S$ ölçümle bitiyor.
+
+$w=0{,}228$ için **922** ideal ölçümde en az bir uyarılma görme olasılığı %95’e ulaşıyor. Ortalama doluluğu %10 bağıl RMSE ile kestirmek içinse **30.806** ölçüm gerekiyor. [Ölçüm planlayıcısında](https://tihulu.github.io/400-Project-METU/lab/tr.html#measurement-plan) bu hesabı üç modda kaydettiğim 384 Aer okumasıyla karşılaştırabilirsin. Burada devrenin kaç kez ölçüleceğini hesaplıyorum. Teleskoptaki sayım hızına geçmek için yayılımı, uzaklığı ve algılayıcıyı da hesaba katmak gerekiyor.
+
+[Beş grafiği incele](https://tihulu.github.io/400-Project-METU/lab/tr.html#optimizer-lab) · [Defteri çalıştır](lab/budget.tr.ipynb) · [Veriler ve denklemler](lab/README.tr.md#lab16b)
 
 ## Proje rehberi ve önceki hesaplar
 
