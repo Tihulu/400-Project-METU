@@ -135,7 +135,7 @@ function initReplication(){
     ' runs for 220 and 221, respectively. Pauli gave '+hitPair('pauli')+
     '. Without QR preconditioning, the ancilla results were '+hitPair('identity')+'. These results depend on the chosen step sizes and local starts.</p><p>With independent 1% readout errors, the single-bit circuit reached '+hitPair('flip')+
     ' successes. The five-qubit vote reached '+hitPair('vote')+
-    '. The <a href="#rep-extra">separate circuit study</a> shows why a readout-only simulation cannot establish performance under gate noise.</p>';
+    '. These trials assume ideal gates. The <a href="#rep-extra">fixed-state calculation</a> and <a href="#gate-search">compiled search</a> isolate different consequences of gate noise.</p>';
   comparisonView();strainView();
 }
 function strainView(){

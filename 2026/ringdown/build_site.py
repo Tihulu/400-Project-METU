@@ -139,6 +139,60 @@ def strain():
     return data
 
 
+def compiled_search():
+    """Validate all 24 independent groups before embedding the recorded histories.
+
+    Rebuilds need the scored CSVs, not the much larger compressed probe logs.
+    The separate gates/probes.csv calculation is diagnostic and feeds no update.
+    """
+    gate = {s: load('gate_runs/' + s) for s in ('summary', 'contrasts')}
+    gate['probes'] = load('gates/probes')
+    gate['budget'] = load('gates/budget')
+    assert len(gate['budget']) == 6
+    assert sum(r['new_shots'] for r in gate['budget']) == 70260800
+    for b in gate['budget']:
+        assert b['n'] == 20 and b['flip'] == .01
+        if b['new_shots']:
+            assert b['dep'] == .001 and b['new_shots'] == 16*20*b['shots']
+            ref = {r['dep']: r['snr'] for r in gate['probes']
+                   if r['readout'] == 'vote' and r['mode'] == b['mode'] and r['flip'] == .01}
+            assert round(9216*(ref[0]/ref[.001])**2) == b['shots']
+    gate['fields'] = ['u', 'v', 'rel_error', 'nearest', 'k']
+    gate['notes'] = ('Indices in each trace are iterations 0 through 10. The key is mode, '
+                     'readout, CX mixing weight, bit-flip probability, and seed. '
+                     'The u and v display coordinates are rounded to 10 decimals. '
+                     'Errors and the nearest reference use full precision. Each fresh '
+                     'monitor stores the decoded zero count k out of 9216 shots. '
+                     'The probe diagnostics use separate exact calculations.')
+    trace = {}
+    def key(r, seed):
+        return f"{r['mode']}-{r['readout']}-{r['dep']}-{r['flip']}-{seed}"
+    for r in sorted(load('gate_runs/history'), key=lambda r: r['step']):
+        seq = trace.setdefault(key(r, r['seed']), [])
+        assert len(seq) == r['step'] and r['shots'] == 156672 * r['step']
+        assert r['budget'] == 1566720
+        if r['step']:
+            assert 0 <= r['k'] <= 9216
+            assert abs(4*r['k']/9216-r['cost']) < 1e-12
+        else:
+            assert r['k'] is None and r['cost'] is None
+        seq.append([round(r['u'], 10), round(r['v'], 10),
+                    r['rel_error'], r['nearest'], r['k']])
+    assert len(trace) == 480 and len(gate['summary']) == len(gate['probes']) == 24
+    assert len(gate['contrasts']) == 40
+    assert len({key(r, 501) for r in gate['summary']}) == 24
+    assert sum(s['total_shots'] for s in gate['summary']) == 752025600
+    for s in gate['summary']:
+        hits = 0
+        for seed in range(501, 521):
+            seq = trace[key(s, seed)]
+            assert len(seq) == 11
+            hits += int(seq[-1][2] <= .01 and seq[-1][3] == s['mode'])
+        assert hits == s['wins'] and s['n'] == 20
+    gate['trace'] = trace
+    return gate
+
+
 def page_data():
     data = {s: load('data/' + s) for s in
             ('modes', 'convergence', 'branches', 'observations', 'sampling',
@@ -157,13 +211,14 @@ def page_data():
     data['experiment'] = ensemble()
     data['replication'] = replication()
     data['strain'] = strain()
+    data['gate_runs'] = compiled_search()
     return data
 
 
 def build():
     template = (ROOT / 'template.html').read_text(encoding='utf-8')
     for file in ('style.css', 'optimizer.html', 'circuits.html', 'radial.html', 'app.js',
-                 'replication.html', 'strain.html', 'replica.js'):
+                 'replication.html', 'strain.html', 'replica.js', 'compiled.html', 'noise.js'):
         path = ROOT / 'interactive' / file
         key = '__' + path.stem.upper() + '__'
         assert template.count(key) == 1

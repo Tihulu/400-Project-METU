@@ -1,7 +1,7 @@
 <section id="replication" class="section">
-<div class="eyebrow">01 &nbsp; / &nbsp; Replication · 480 fresh searches</div>
+<div class="eyebrow">02 &nbsp; / &nbsp; Replication · 480 searches with ideal gates</div>
 <h2>Which part of the search helps?</h2>
-<p class="lead">Two qubits encode the wave. A third, the ancilla, produces a bit whose probability depends on the wave-equation residual. We repeated the <a href="#optimizer">first experiment</a> with fresh seeds, then changed the measurement, the classical step calculation or the readout errors. Choose two methods to see how often each recovered the intended mode.</p>
+<p class="lead">In this earlier experiment, all gates are ideal. Two qubits encode the wave. A third, the ancilla, produces a bit whose probability depends on the wave-equation residual. We repeated the <a href="#optimizer">first experiment</a> with fresh seeds, then changed the measurement, the classical step calculation or the readout errors. Choose two methods to see how often each recovered the intended mode.</p>
 <div class="block fresh">
 <div class="controls">
 <div><span class="tag">Target</span><div class="toggle" id="rep-mode" role="group" aria-label="Replication target"><button data-i="0">220</button><button data-i="1">221</button></div></div>
@@ -60,7 +60,7 @@ d<sub>hi</sub> = d + √[(U<sub>A</sub> − p̂<sub>A</sub>)² + (p̂<sub>B</sub
 <p>The QR preconditioner uses classical derivatives of the matrix T to scale trial directions. In the control called “No QR” the inverse triangular factor becomes the identity, with the same gains and step limits. This tests that substitution under the chosen tuning. See the <a href="#optimizer">finite-difference equations</a> and <a href="#circuits">circuit definitions</a>.</p>
 </details>
 </div>
-<div class="two vote-row">
+<div class="two vote-row" id="vote-diagram">
 <div>
 <h3>What does a five-qubit vote buy?</h3>
 <p>Two extra qubits start in |0⟩. Controlled-X gates correlate their computational-basis outcomes with the ancilla. All three are measured. We count a zero if at least two measured bits are zero. The three bits share the same underlying ancilla outcome.</p>
@@ -87,7 +87,7 @@ d<sub>hi</sub> = d + √[(U<sub>A</sub> − p̂<sub>A</sub>)² + (p̂<sub>B</sub
 </div>
 <div class="block fresh" id="rep-extra">
 <div class="flex">
-<h3>What if the CX gates also make errors?</h3>
+<h3>Earlier gate check at two fixed states</h3>
 <div class="seed-picker"><label for="gate-flip">Bit flips</label><select id="gate-flip"><option value="0.01">1%</option><option value="0">0%</option></select></div>
 </div>
 <small class="mt" id="stress-meta"></small>
@@ -100,7 +100,7 @@ d<sub>hi</sub> = d + √[(U<sub>A</sub> − p̂<sub>A</sub>)² + (p̂<sub>B</sub
 <div>
 <p>Compare a fitted state with the best state at a 5% higher frequency. The CX depolarization parameter λ replaces the two gate qubits with a maximally mixed pair with weight λ.</p>
 <div class="math">Δp = p<sub>detuned</sub> − p<sub>fit</sub><br>σ² = [p<sub>fit</sub>(1 − p<sub>fit</sub>) + p<sub>detuned</sub>(1 − p<sub>detuned</sub>)] / 9,216<br>Separation = Δp / σ</div>
-<p class="small">Gate errors can bias each state differently. A wider probability gap can coexist with worse separation. This fixed-state calculation has no optimizer, sampled shots or significance interpretation.</p>
+<p class="small">Gate errors can bias each state differently. A wider probability gap can coexist with worse separation. This fixed-state calculation has no optimizer or sampled shots. The <a href="#gate-search">complete gate-noise experiment</a> shows what happened during optimization.</p>
 </div></div>
 <details><summary>Inspect the probabilities and circuit costs</summary>
 <div class="scroll"><table id="gate-table"></table></div>

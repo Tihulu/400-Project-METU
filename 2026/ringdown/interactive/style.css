@@ -144,3 +144,69 @@ select:disabled{opacity:.7;cursor:default}
 }
 #strain .drill{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}
 @media(max-width:850px){#strain .drill{grid-template-columns:minmax(0,1fr)}}
+.noise-settings{
+  margin-top:26px;padding:17px 24px;gap:14px 36px;
+  background:#fffef9;border:1px solid var(--rule);border-radius:8px;
+  box-shadow:0 6px 16px #11262d08;
+}
+.noise-settings .tag{font-size:12px}
+.noise-settings button{min-width:57px}
+#gate-search .noise-board{margin-top:13px}
+#gate-search .noise-board + .noise-board{margin-top:22px}
+#gate-search .chart{margin:12px 0}
+#gate-search .chart text{font-size:11.5px}
+#gate-search .scroll{margin-top:15px}
+#gate-search .scroll+small{margin-top:10px}
+#gate-search .seed-picker{display:flex;align-items:center;gap:10px}
+#gate-search .decision{
+  margin:16px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px
+}
+#gate-search .decision>div{border-top:2px solid var(--blue);padding-top:12px}
+#gate-search .decision>div+div{border-color:var(--orange)}
+#gate-search .decision>div>span{display:block;font-weight:600;font-size:15px}
+#gate-search .decision small{margin-top:7px;line-height:1.55}
+#gate-search .decision strong{display:block;font:normal clamp(40px,4.7vw,62px)/1.07 Georgia,serif;letter-spacing:-.03em;margin:8px 0}
+#gate-search .decision strong span{color:var(--dim);font-size:.54em;letter-spacing:-.01em}
+#gate-search .small,#gate-search small{font-size:14px}
+#gate-search .math{font-size:19px}
+#gate-search input{accent-color:var(--blue)}
+#gate-search .replay-grid{margin-top:16px}
+#gate-search tbody tr.picked{background:#e2eee7}
+#gate-search .gate-probe{align-items:center;margin-top:30px}
+#gate-search details{border-top:1px solid var(--rule);padding-top:14px}
+#gate-search .noise-board .key a{margin-left:auto;color:var(--blue)}
+#gate-search #compiled-contrast{font-size:15px;margin-top:18px}
+#gate-search #compiled-probe-info{margin-top:11px}
+#gate-search #compiled-resolution{font-size:15px}
+#gate-conclusion p{max-width:90ch}
+#gate-search #compiled-probe-plot{margin:16px 0}
+#gate-search .gate-probe .flat{padding:22px}
+@media(min-width:851px) and (min-height:620px){
+  .noise-settings{position:sticky;top:7px;z-index:3}
+  #gate-search summary,#gate-search select,#gate-search input{scroll-margin-top:135px}
+}
+@media(max-width:1090px){
+  nav .subnav{gap:9px 16px}
+  nav .crumbs{gap:10px 15px}
+}
+@media(max-width:850px){
+  #gate-search .noise-settings{padding:16px;gap:12px 18px}
+  #gate-search .gate-probe .flat{padding:16px}
+  #gate-search .noise-settings .tag{font-size:11px}
+  #gate-search .decision strong{font-size:42px}
+  #gate-search .gate-probe{gap:18px}
+}
+@media(max-width:600px){
+  #gate-search .chart text{font-size:10.4px}
+  #gate-search .math{font-size:17px}
+  #gate-search small,#gate-search .small{font-size:13px}
+  #gate-search .noise-settings{padding:13px;gap:11px 20px}
+  #gate-search .decision{gap:11px}
+  #gate-search .decision>div>span{font-size:13px}
+  #gate-search .decision small{font-size:12px}
+  #gate-search .noise-settings button{font-size:13px;min-width:46px;padding:8px 9px}
+  #gate-search .decision strong{font-size:38px}
+  #gate-search .noise-board .key a{margin-left:0}
+  #gate-search .noise-settings .toggle{gap:5px}
+  #gate-search #compiled-contrast{font-size:14px}
+}

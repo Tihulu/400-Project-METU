@@ -1,0 +1,103 @@
+<section id="gate-search" class="section">
+<div class="eyebrow">01 &nbsp; / &nbsp; Gate noise during optimization</div>
+<h2>Does a majority vote still help?</h2>
+<p class="lead">Two qubits encode four coefficients of the wave. A third, the ancilla, reports a bit whose probability depends on how closely the trial satisfies the equations. Reading three correlated bits by majority vote can correct an isolated readout error. Producing those extra bits takes two more qubits and two additional controlled-X gates. Here we apply noise after each controlled-X gate throughout the search.</p>
+<div class="controls noise-settings">
+<div><span class="tag">Target</span><div class="toggle" role="group" id="compiled-mode" aria-label="Gate-noise target"><button data-i="0">220</button><button data-i="1">221</button></div></div>
+<div><span class="tag">Bit flip probability e</span><div class="toggle" role="group" id="compiled-flip" aria-label="Readout flip probability"><button data-i="0">0%</button><button data-i="1">1%</button></div></div>
+<div><span class="tag">CX mixing weight λ</span><div class="toggle" role="group" id="compiled-dep" aria-label="Depolarization after each CX"><button data-i="0">0</button><button data-i="1">0.001</button><button data-i="2">0.005</button></div></div>
+</div>
+<div class="block fresh noise-board">
+<small>Qiskit Aer · density matrix · preconditioned paired finite differences · 1,566,720 shots per run · 20 independent seeds per setting (501–520) · χ = 0.68 · 68.4 M☉</small>
+<div class="fresh-grid">
+<div>
+<h3>How often did the search succeed?</h3>
+<div class="key mt"><span class="teal">● Ancilla · 3 qubits</span><span class="rust">◆ Vote · 5 qubits</span></div>
+<svg class="chart" id="compiled-win-plot" role="img" aria-label="Observed success rates and 95 percent Wilson intervals at three CX depolarization settings"></svg>
+<small>Each marker summarizes 20 runs at the final step. Whiskers show 95% Wilson intervals. The shaded column is the selected CX setting. Each column uses fresh simulations.</small>
+</div>
+<div>
+<h3 id="compiled-setting"></h3>
+<div class="decision" id="compiled-summary"></div>
+<p class="note" id="compiled-contrast" aria-live="polite"></p>
+</div>
+</div>
+<div class="math">Ω = u − iv &nbsp; · &nbsp; ε = |Ω − Ω<sub>ref</sub>| / |Ω<sub>ref</sub>| &nbsp; · &nbsp; Δ = 100 (p̂<sub>vote</sub> − p̂<sub>ancilla</sub>)</div>
+<p class="small">A success requires ε ≤ 1% at the final step and the intended mode to be closest among 220, 221 and 222. Each p̂ is a fraction of successful runs. The difference Δ uses percentage points. The unadjusted 95% Newcombe interval compares independent groups.</p>
+<details><summary>Final errors, gate counts and timing for this mode</summary>
+<p>Each row includes all runs, including those outside the success criterion. Absolute errors, relative error and wall time are medians. “Other” counts endpoints nearer a different reference mode. Proximity does not establish convergence.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Endpoint statistics"><table id="compiled-all"></table></div>
+<p class="small">Each range of circuit depths and CX counts covers all 3,400 compiled queries in that row. The vote reads three bits per shot. Both methods spend the same number of shots. The last column divides the group budget by the number of successes. A dash means no successes were observed.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Gate counts and timing"><table id="compiled-resources"></table></div>
+</details>
+<details><summary>Compare gate noise, readout errors and voting</summary>
+<p>The following contrasts keep the mode fixed. Each difference subtracts the second condition from the first. The intervals refer to individual comparisons. They share data and have no correction for multiple comparisons.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Independent comparisons"><table id="compiled-effects"></table></div>
+<p class="small">The <a href="#replication">earlier replication</a> gives the interval equations. Its 48-seed groups stay separate from these 20-seed groups.</p>
+</details>
+<details><summary>How the compiler and noise model enter each update</summary>
+<p>We compile every probe and monitor with all-to-all connectivity, optimization level 1, transpiler seed 19 and the Rz, SX, X and CX basis. After each CX on qubits A and B, a depolarizing channel leaves the state intact with weight 1 − λ and replaces that pair with a maximally mixed pair with weight λ.</p>
+<div class="math">D<sub>λ</sub>(ρ) = (1 − λ)ρ + λ [I<sub>AB</sub>/4 ⊗ Tr<sub>AB</sub>(ρ)]</div>
+<p>The weight λ specifies a model channel. A particular device would require its own calibration. At readout, each measured bit flips independently with probability e. When all gates are ideal, a three-bit vote has error probability 3e² − 2e³. The two gates used to distribute the ancilla outcome also experience the channel when λ &gt; 0. See the <a href="#vote-diagram">five-qubit vote diagram</a> below.</p>
+<div class="math">C = ‖Tψ‖² &nbsp; · &nbsp; p<sub>ideal</sub>(0) = C/4 &nbsp; · &nbsp; Ĉ = 4k/9,216</div>
+<p>Every update uses 16 measured cost probes. The separate monitor tracks the resulting state. The optimizer never sees reference frequencies or exact probabilities. The classical QR factorization scales directions using derivatives of T. Noise can bias Ĉ away from C. We keep the final iterate after ten updates even when an earlier estimate looked better.</p>
+<p class="small">See the <a href="#optimizer">update equations</a> and <a href="#circuits">state preparation</a>. The earlier <a href="#rep-extra">fixed-state calculation</a> used exact probabilities. This study samples 81,600 circuits across 480 complete optimizations. All results are simulations.</p>
+</details>
+</div>
+<div class="block fresh noise-board">
+<div class="flex">
+<h3>Follow the measured updates</h3>
+<div class="seed-picker"><label for="compiled-seed">Seed</label><select id="compiled-seed"></select></div>
+</div>
+<small class="mt" id="compiled-caption"></small>
+<div class="key mt"><span class="teal"><i></i>Ancilla · 3 qubits</span><span class="rust alt"><i></i>Vote · 5 qubits</span><a href="#gate-search">Change noise ↑</a></div>
+<div class="fresh-grid replay-grid">
+<div>
+<h3>Relative error through the search</h3>
+<svg id="compiled-path" class="chart" role="img" aria-label="Relative errors by step for two selected runs, with interquartile bands for the two groups of twenty"></svg>
+<small>Lines join saved steps for the selected seed on a log scale. Each band shows the middle half of all 20 runs at each step. The 1% line is a scoring threshold.</small>
+</div>
+<div>
+<h3>Does a low count imply a good frequency?</h3>
+<svg id="compiled-scatter" class="chart" role="img" aria-label="Decoded zero count versus relative error across all runs in the selected setting"></svg>
+<small>Each point shows one monitor reading at the selected step. Outlines identify the selected seed. The left side of the dashed line has ε below 1%.</small>
+</div></div>
+<div class="line mt"><label for="compiled-step">Inspect step</label><b class="numbers" id="compiled-position"></b></div>
+<input type="range" min="1" max="10" value="10" step="1" id="compiled-step">
+<div class="math">Ĉ = 4k/S &nbsp; · &nbsp; S = 9,216 &nbsp; · &nbsp; f = u/(2πt<sub>M</sub>) &nbsp; · &nbsp; τ = t<sub>M</sub>/v</div>
+<div class="scroll" tabindex="0" role="region" aria-label="Selected step and seed"><table id="compiled-point"></table></div>
+<p class="small mt" id="compiled-observation"></p>
+</div>
+<div class="two gate-probe">
+<div>
+<div class="eyebrow">First update &nbsp; / &nbsp; Separate diagnostic</div>
+<h3>How well can we resolve the first update?</h3>
+<p>At the starting point the optimizer probes both sides of each of eight directions. A separate density-matrix calculation evaluates their probabilities exactly. It adds no shots and has no influence on the search.</p>
+<div class="math">d<sub>i</sub> = p<sub>i,+</sub> − p<sub>i,−</sub><br>σ<sub>i</sub>² = [p<sub>i,+</sub>(1 − p<sub>i,+</sub>) + p<sub>i,−</sub>(1 − p<sub>i,−</sub>)] / S<br>R = √(∑ d<sub>i</sub>² / ∑ σ<sub>i</sub>²)</div>
+<p class="small">Each p is the probability of a decoded zero. R compares the root-mean-square difference with the root-mean-square sampling error across directions. It describes the first probes alone. It measures the scale of the expected change relative to sampling noise. It gives no probability of a successful run.</p>
+<div class="math">S<sub>match</sub> ≈ 9,216 [R(0) / R(λ)]²</div>
+<p class="small">For fixed probe states the sampling error scales as 1/√S. This estimates the shots needed per circuit to match R at λ = 0 for the same mode, readout and flip rate. It applies only to the 16 initial probes.</p>
+</div>
+<div class="flat">
+<div class="line"><label for="compiled-probe">Probe readout</label><select id="compiled-probe"><option value="vote">Vote · 5 qubits</option><option value="ancilla">Ancilla · 3 qubits</option></select></div>
+<small class="mt" id="compiled-probe-info"></small>
+<svg class="chart" id="compiled-probe-plot" role="img" aria-label="Eight expected differences in zero probability with plus and minus one standard deviation from binomial sampling"></svg>
+<p id="compiled-resolution"></p>
+<p id="compiled-match" class="small"></p>
+<small class="mt">Whiskers span d<sub>i</sub> ± σ<sub>i</sub>. The reference shot count is S = 9,216 per side. These are theoretical sampling spreads. <a href="#gate-search">Change the mode or noise</a>.</small>
+</div>
+</div>
+<div class="block fresh noise-board" id="probe-followup">
+<div class="eyebrow">Supplement · 40 one-step trials</div>
+<h3>What happened at the larger budgets?</h3>
+<small class="mt">Five-qubit vote · Qiskit Aer density matrix · 1% readout flips · λ = 0.001 · 20 new draws per mode</small>
+<p class="mt" id="compiled-budget-result"></p>
+<p class="small mt">We used the known noise model to choose the budget. The measured counts determined the first update. The 640 additional circuits used 70,260,800 shots. These trials stop after one update and give no final success rate.</p>
+<details><summary>Compare predicted and measured contrast errors</summary>
+<p>The 9,216-shot rows reuse first-step measurements from the full searches. The larger budgets use independent draws. Each row has 20 trials. The controls with λ = 0 use ideal gates and retain the same 1% readout flip rate.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="First-step budget results"><table id="compiled-budget"></table></div>
+<div class="math">E = √[∑<sub>s,i</sub>(d̂<sub>si</sub> − d<sub>λi</sub>)² / 160] &nbsp; · &nbsp; c<sub>s</sub> = (d̂<sub>s</sub> · d₀) / (‖d̂<sub>s</sub>‖ ‖d₀‖)</div>
+<p class="small">E measures the root-mean-square sampling error in eight probability differences across 20 trials. The cosine c compares the sampled direction with its zero-mixing mean before preconditioning. A value near 1 indicates similar directions. The table gives the median and interquartile range across defined cosines.</p>
+</details>
+</div>
+</section>

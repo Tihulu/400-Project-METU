@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A Two-Qubit Search for Kerr Ringdown Modes · Çağıl Benibol</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2310272f'/%3E%3Cpath d='M1 16Q6 -8 11 16T20 16T27 16H31' fill='none' stroke='%238be4d0' stroke-width='2'/%3E%3C/svg%3E">
-<meta name="author" content="Çağıl Benibol"><meta name="description" content="Explore Kerr quasinormal modes, inspect public gravitational-wave data, and replay 720 simulated searches with two, three and five qubits.">
+<meta name="author" content="Çağıl Benibol"><meta name="description" content="Explore Kerr quasinormal modes, inspect public gravitational-wave data, and replay 1,200 simulated searches with two, three and five qubits.">
 <style>
 :root{--ink:#172832;--dim:#4d636a;--nav:#10272f;--ice:#8be4d0;--blue:#006957;--orange:#a64124;--gold:#ffac7b;--f:#f6f5ee;--rule:#c9d4cd;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:12px}body{margin:0;color:var(--ink);background:var(--f);font:16px/1.6 system-ui,sans-serif;font-variant-numeric:tabular-nums}a{color:inherit;text-underline-offset:.23em}a:hover{opacity:.79}header{background:var(--nav);color:#fffdf3;padding:0 0 46px}main,nav,.hero,footer{max-width:1180px;width:92%;margin:auto}nav,.flex,.line,.key,.subnav{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}nav{border-bottom:1px solid #ffffff35;padding:19px 0;font-size:14px}.brand,.eyebrow,.tag{font:600 12px/1.55 var(--mono);letter-spacing:.105em;text-transform:uppercase}.brand{display:flex;align-items:center;gap:12px;color:var(--ice)}.brand svg{width:37px}.subnav{gap:20px}.subnav a{text-decoration:none}.paper{border:1px solid #a1c0c5;border-radius:4px;padding:7px 14px;text-decoration:none}.hero{padding-top:46px}.intro{display:grid;grid-template-columns:1.35fr 1fr;gap:6%;align-items:end;margin-bottom:32px}h1,h2,h3,p{margin:0}h1,h2,.big{font:normal clamp(48px,6.35vw,88px)/1.01 Georgia,serif;letter-spacing:-.043em;text-wrap:balance}h1 em{color:var(--ice)}h2{font-size:clamp(35px,4.4vw,54px);max-width:800px}h3{font-size:19px;line-height:1.26;letter-spacing:-.02em}h3+p,p+p{margin-top:.7em}header .intro p{max-width:510px;font-size:18px;color:#d4e4e6}.eyebrow{color:var(--blue);margin-bottom:14px}header .eyebrow{color:var(--ice)}.lab{display:grid;grid-template-columns:minmax(0,1.96fr) minmax(265px,1fr);gap:30px;border-top:1px solid #ffffff35;padding-top:24px}.lab>div+div{padding-left:26px;border-left:1px solid #ffffff35}.key{justify-content:flex-start;gap:18px;font-size:13px;font-weight:600}.key span{display:inline-flex;align-items:center;gap:8px}.key i{width:22px;border-top:3px solid currentColor}.key .alt i{border-top-style:dashed}.mint{color:var(--ice)}.peach{color:var(--gold)}.chart{width:100%;display:block;overflow:visible}.chart text{font:12px var(--mono);fill:currentColor}header .chart{color:#c3d6d7}small,.small,figcaption{display:block;color:var(--dim);font-size:13px;line-height:1.55}header small{color:#bad0d4}output{color:var(--ice);font:600 15px var(--mono)}label{font-weight:550;font-size:14px}input[type=range]{width:100%;margin:12px 0 18px;accent-color:var(--ice);cursor:pointer}button,select{font:600 14px system-ui;color:inherit;background:transparent;border:1px solid #82989c;border-radius:5px;padding:9px 14px;cursor:pointer}button:hover,select:hover{border-color:currentColor}button.active{background:var(--ink);color:white}header button{font-size:13px}header button.active{background:var(--ice);color:var(--nav)}:focus-visible{outline:3px solid #ef9149;outline-offset:3px}.toggle{display:flex;gap:7px;flex-wrap:wrap}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:15px 0 5px;padding:18px 0;border-top:1px solid #ffffff35}.stats b{font:normal clamp(23px,3vw,34px) Georgia,serif;display:block}.stats span{font-size:14px}.math{font:normal 20px/1.52 Georgia,serif;overflow-wrap:anywhere;letter-spacing:.012em;margin:14px 0}.math sub,.math sup{font-size:.72em}.line{gap:5px}.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.actions a{font-size:14px}.section{border-bottom:1px solid var(--rule);padding:56px 0}.lead{max-width:830px;color:var(--dim);margin-top:16px;font-size:17px}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin-top:27px}.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}.block{margin-top:25px;padding:24px;background:#fffef9;border:1px solid var(--rule);border-radius:8px}.block p{max-width:780px}.teal{color:var(--blue)}.rust{color:var(--orange)}.tag{color:var(--dim);font-weight:500;letter-spacing:.04em}.numbers{font-family:var(--mono);font-size:13px}.note{border-left:3px solid var(--blue);padding:1px 0 1px 17px;margin-top:22px;max-width:910px}.obs{margin-top:12px}.obs .chart{margin:10px 0}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px}th,td{text-align:right;border-bottom:1px solid var(--rule);padding:11px 9px}th:first-child,td:first-child{text-align:left;padding-left:0}th{font-size:13px;color:var(--dim)}.mt{margin-top:18px}details{margin-top:15px}summary{cursor:pointer;color:var(--blue);font-weight:650}summary+p{margin-top:10px}.flat{background:#e5eee7;padding:25px;border-radius:6px}.dark{background:var(--nav);color:#fff;padding:24px;border-radius:6px}.dark small{color:#c1d8d5}.dark button.active{background:var(--ice);color:var(--ink)}.big{font-size:42px;letter-spacing:-.02em}.grid{height:12px;background:#d7e2db;border-radius:2px;overflow:hidden}.grid div{height:100%;background:var(--blue)}.grid .other{background:var(--orange)}.progress{margin-top:12px}.progress .line{margin:8px 0;font:14px var(--mono)}.muted{color:var(--dim)}#coefs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}#coefs span{padding:9px 0;text-align:center;font:13px/1.6 var(--mono);border-radius:4px}footer{padding:32px 0 60px}footer p{max-width:900px}footer a{color:var(--blue)}.sr{position:absolute;left:-10000px}
@@ -58,7 +58,8 @@ __STYLE__
     <a href="#tracking">Mode switch</a>
   </div>
   <div class="subnav">
-    <a class="mint" href="#replication">Replication</a>
+    <a class="mint" href="#gate-search">Gate noise</a>
+    <a href="#replication">Replication</a>
     <a class="mint" href="#strain">Strain</a>
     <a href="#optimizer">Optimizer</a>
     <a href="#circuits">Circuits</a>
@@ -74,8 +75,8 @@ __STYLE__
   <div class="brand"><svg viewBox="0 0 48 31" aria-hidden="true"><path d="M1 16H5Q10 -12 15 16T25 16T33 16T39 16T45 16H48" stroke="currentColor" fill="none" stroke-width="2.6"/></svg>Çağıl Benibol · <span lang="en">University of Cologne</span></div>
 </div>
 <div class="hero"><div class="intro"><div><div class="eyebrow">GW250114 &nbsp; / &nbsp; Kerr ringdown</div><h1>How a black<br>hole <em>rings</em></h1></div>
-<div><p>Two modes ring at nearly the same frequency. The first overtone fades three times as fast. Can a quantum circuit recover both, even when some measured bits flip?</p>
-<div class="hero-links"><a class="explore" href="#replication">Explore 480 new searches <span aria-hidden="true">↓</span></a><a href="#strain">See detector strain ↓</a></div></div></div>
+<div><p>Two modes ring at nearly the same frequency. The first overtone fades three times as fast. Can a circuit find both when its gates and measurements introduce errors?</p>
+<div class="hero-links"><a class="explore" href="#gate-search">Explore the gate-noise experiment <span aria-hidden="true">↓</span></a><a href="#strain">See detector strain ↓</a></div></div></div>
 <div class="lab"><div><div class="key"><span class="mint"><i></i>220 · Fundamental</span><span class="peach alt"><i></i>221 · First overtone</span></div>
 <svg class="chart" id="wave" role="img" aria-label="Two model ringdowns versus detector time in milliseconds"></svg>
 <div class="line"><label for="time">Time after model onset</label><output id="timeVal"></output></div><input id="time" type="range" min="0" max="200" value="40">
@@ -87,11 +88,12 @@ __STYLE__
 <div class="stats" id="stats"></div><small id="scale"></small>
 <div class="math">h<sub>n</sub>(t) = e<sup>−γ<sub>n</sub> t</sup> cos(2πf<sub>n</sub>t)</div><small>Choose one of 23 computed spins. Mass rescales f ∝ 1/M<sub>z</sub> and τ ∝ M<sub>z</sub>. The optimizer runs below use fixed event parameters.</small></div></div></div></header>
 <main><noscript>Enable JavaScript to explore the calculations. The paper also describes the results.</noscript>
+__COMPILED__
 __REPLICATION__
 __STRAIN__
 __OPTIMIZER__
 __CIRCUITS__
-<section class="section" id="data"><div class="eyebrow">05 &nbsp; / &nbsp; Observation</div><h2>What did the detectors hear?</h2>
+<section class="section" id="data"><div class="eyebrow">06 &nbsp; / &nbsp; Observation</div><h2>What did the detectors hear?</h2>
 <p class="lead">On 14 January 2025, gravitational waves from two merging black holes reached Earth. The LIGO–Virgo–KAGRA collaboration (LVK) inferred how fast the remnant oscillated and how quickly the signal decayed. Select one of three published estimates. The bars stay fixed as you change the model.</p>
 <div class="block"><div class="flex"><div class="toggle" id="analysis" role="group" aria-label="GW250114 analysis"><button data-i="0" class="active">220 · Late</button><button data-i="1">221 · Early</button><button data-i="2">220 · Full signal</button></div><button id="restore">Reset model</button></div>
 <p class="mt" id="context"></p>
@@ -114,7 +116,7 @@ __CIRCUITS__
 <div class="flat"><h3>From Kerr units to the detector</h3>
 <div class="math">M<sub>z</sub> = (1 + z) M<sub>f</sub> &nbsp; · &nbsp; t<sub>M</sub> = GM<sub>z</sub>/c³<br>Ω = t<sub>M</sub>ω = u − iv<br>f = u/(2πt<sub>M</sub>) &nbsp; · &nbsp; γ = v/t<sub>M</sub></div>
 <p id="work"></p><p class="small">The three digits label angular indices ℓ = m = 2 and overtone index n = 0 or 1. We use gravitational perturbations with spin weight −2. The source-frame mass of 62.7 M☉ would miss cosmological time dilation.</p></div></div></section>
-<section class="section" id="solver"><div class="eyebrow">06 &nbsp; / &nbsp; Quantum algorithm</div><h2>Find the frequency that makes four equations agree.</h2>
+<section class="section" id="solver"><div class="eyebrow">07 &nbsp; / &nbsp; Quantum algorithm</div><h2>Find the frequency that makes four equations agree.</h2>
 <div class="two"><div><h3>1 &nbsp; Keep the open boundaries</h3><p>Leaver’s series factors the ingoing wave at the horizon and the outgoing wave at infinity out of the radial solution. Its coefficients b<sub>k</sub> satisfy a three-term recurrence.</p>
 <div class="math">α<sub>k</sub>b<sub>k+1</sub> + β<sub>k</sub>b<sub>k</sub> + η<sub>k</sub>b<sub>k−1</sub> = 0</div>
 __RADIAL__
@@ -133,7 +135,7 @@ __RADIAL__
 <details><summary>Inspect the Pauli coefficients and circuit</summary><div class="two"><div><div class="tag" id="coefftitle"></div><div id="coefs" class="mt"></div></div><div><h3>From |00⟩ to four amplitudes</h3><div class="math">ψ = (cos a cos b, cos a sin b e<sup>ip</sup>, sin a cos c e<sup>iq</sup>, sin a sin c e<sup>ir</sup>)</div><p>A Y rotation sets the weight of each pair. Two conditional Y rotations split the pairs. Two phase gates and one controlled phase set the three relative phases. Labels use |q₁q₀⟩.</p><p class="numbers" id="angles"></p></div></div></details></div>
 <div class="two" id="tracking"><div><h3>3 &nbsp; Check which root you found</h3><p>At high spin the optimizer found a different overtone with an excellent residual. The lower cost belongs to 222. Add the midpoint to recover 221. We chose the midpoint after seeing the switch. Both roots satisfy the equations, but they describe different decay rates.</p><p class="small">This control always ends at χ = 0.90. Its clock uses your mass setting. Two qubits · BFGS · Qiskit Statevector · zero shots. The distance is |Ω − Ω₂₂₁|. The lifetime is t<sub>M</sub>/v.</p></div>
 <div class="dark"><div class="toggle" id="jump"><button data-i="0" class="active">0.85 to 0.90</button><button data-i="1">Via 0.875</button></div><div class="big mt" id="found"></div><div class="math" id="root"></div><small id="branch"></small></div></div></section>
-<section class="section" id="shots"><div class="eyebrow">07 &nbsp; / &nbsp; Earlier fixed-state readout</div><h2>Can a circuit tell if the frequency is 5% too high?</h2>
+<section class="section" id="shots"><div class="eyebrow">08 &nbsp; / &nbsp; Earlier fixed-state readout</div><h2>Can a circuit tell if the frequency is 5% too high?</h2>
 <p class="lead">Here the optimizer has already stopped. At χ = 0.68, compare a fitted mode with a second trial at 1.05u and the same v. A classical singular-value decomposition gives the detuned trial its best state. We measure both fixed states 100 times per budget in Qiskit Aer.</p>
 <div class="block"><div class="flex"><div class="toggle" id="sampleMode"><button class="active" data-i="0">220</button><button data-i="1">221</button></div><div class="tag">Qiskit Aer · fixed states · no optimizer</div></div>
 <div class="line mt"><label for="budget">Shots per trial frequency</label><b class="numbers" id="nshots"></b></div><input id="budget" style="accent-color:var(--blue)" type="range" min="0" max="3" value="2" step="1">
@@ -144,7 +146,8 @@ __RADIAL__
 <p class="note" id="shotNote"></p><small class="mt">A success means the detuned estimate is strictly larger. Ties count as failures. Equal shot counts do not equalize gate costs. Each 100-pair batch has sampling uncertainty. Near a 50% win probability, a typical standard error is five wins. These experiments test readout at fixed states and do not estimate the accuracy of a shot-driven optimization.</small>
 <details><summary>All shot budgets and the cost of the extra qubit</summary><div class="scroll"><table class="mt" id="shottable"></table></div><p class="small mt" id="gate"></p></details></div>
 </section>
-<section class="section" id="discussion"><div class="eyebrow">08 &nbsp; / &nbsp; Discussion</div><h2>What we can conclude</h2>
+<section class="section" id="discussion"><div class="eyebrow">09 &nbsp; / &nbsp; Discussion</div><h2>What we can conclude</h2>
+<div id="gate-conclusion" class="flat mt"></div>
 <div id="replication-conclusion" class="note"></div>
 <div id="results-text" class="flat">
 <h3>What changed when the optimizer had to use counts?</h3>
@@ -154,9 +157,14 @@ __RADIAL__
 <p>With 1% readout flips, uniform ancilla fell to one success for 220 and none for 221. The error creates a floor in the expected zero count. Circuit depth also matters. The initial ancilla circuit needs 24 CX gates, compared with six per Pauli circuit. We have no evidence of a hardware speedup or a quantum advantage.</p>
 </div>
 <div class="two"><div><h3>One remnant, two lifetimes</h3><p>At 68.4 solar masses and spin 0.68 the two predicted frequencies differ by just 5.68 Hz. By 4 ms the 220 envelope retains about 38% of its initial amplitude. The 221 envelope retains about 5%. An early fit can include an overtone that a later fit struggles to resolve.</p><p>At these reference values, the Kerr prediction falls inside each displayed interval. The early two-mode fit already assumes a common Kerr remnant, so agreement there is a consistency check. It cannot independently establish the Kerr hypothesis.</p></div>
-<div><h3>Where the quantum test ends</h3><p>The statevector search reproduces the classical reference to within 4.1 × 10⁻⁹ in dimensionless complex frequency. All 240 endpoints in the first experiment were closest to the intended reference mode. The <a href="#tracking">high-spin branch switch</a> remains a separate warning. Local starts at one spin cannot test global branch tracking.</p><p>A stronger test would propagate posterior samples for the mass and spin, fit multiple damped oscillations with free complex frequencies and run the complete frequency search under realistic gate and readout noise.</p></div></div>
+<div><h3>Where the quantum test ends</h3><p>The statevector search reproduces the classical reference to within 4.1 × 10⁻⁹ in dimensionless complex frequency. All 240 endpoints in the first experiment were closest to the intended reference mode. The <a href="#tracking">high-spin branch switch</a> remains a separate warning. Local starts at one spin cannot test global branch tracking.</p><p>A stronger test would propagate posterior samples for the mass and spin, fit multiple damped oscillations with free complex frequencies and use measured error channels and connectivity from a specific quantum processor.</p></div></div>
 </section>
-<section class="section" id="related"><h2>Reproduce the search</h2><p class="lead">The first 240 finite-shot searches used 40,800 objective evaluations and 235,008,000 simulated measurements. A fresh set of 480 searches added 81,600 evaluations and 752,025,600 shots. The earlier fixed-state experiments used another 156,672,000 shots. The notebook and Python scripts separate these two records. Download the source archive below for count histograms, angles, seeds and automated checks.</p><p class="small mt">Related work includes the <a href="https://doi.org/10.1007/s11467-023-1382-3">variational residual method</a> for non-Hermitian problems and <a href="https://pypi.org/project/qnmlab/0.1.1/">qnmlab’s Schwarzschild search</a>.</p></section>
+<section class="section" id="related"><h2>Reproduce the search</h2><p class="lead">The three finite-shot studies include 1,200 complete searches, 204,000 cost evaluations and 1,739,059,200 simulated measurements. Two studies sit outside this total. The earlier fixed-state readout study used 156,672,000 shots and the <a href="#probe-followup">one-step budget check</a> added 70,260,800. The archive includes histograms, parameters, seeds and tests for each experiment.</p>
+<div class="scroll mt"><table><thead><tr><th scope="col">Independent study</th><th scope="col">Seeds</th><th scope="col">Runs</th><th scope="col">Queries</th><th scope="col">Shots</th></tr></thead>
+<tbody><tr><th scope="row"><a href="#optimizer">Budget and optimizer</a></th><td>101–112</td><td>240</td><td>40,800</td><td>235,008,000</td></tr>
+<tr><th scope="row"><a href="#replication">Ideal gates and readout flips</a></th><td>301–348</td><td>480</td><td>81,600</td><td>752,025,600</td></tr>
+<tr><th scope="row"><a href="#gate-search">Compiled circuits and gate noise</a></th><td>501–520</td><td>480</td><td>81,600</td><td>752,025,600</td></tr></tbody></table></div>
+<p class="small mt">The two 480-run studies have identical shot totals and separate random streams. The comparisons use each study on its own. The 12 QASM files document fixed circuit examples. The full search scripts rebuild the circuits at every probe. The <a href="https://github.com/Tihulu/400-Project-METU/blob/main/2026/ringdown/gates/HANDOFF.md">OpenQASM guide</a> explains how to export a batch, supply counts and build the next update. We tested the exchange with saved simulator counts. No jobs ran on a physical processor.</p><p class="small mt">Related work includes the <a href="https://doi.org/10.1007/s11467-023-1382-3">variational residual method</a> for non-Hermitian problems and <a href="https://pypi.org/project/qnmlab/0.1.1/">qnmlab’s Schwarzschild search</a>.</p></section>
 </main><footer id="notes">
 <div class="eyebrow">A Two-Qubit Search for Kerr Ringdown Modes</div>
 <div class="flex">
@@ -338,10 +346,12 @@ document.querySelectorAll('details').forEach((el,i)=>{
 });
 __APP__
 __REPLICA__
+__NOISE__
 all();
 initExperiment();
 initReplication();
-window.addEventListener('resize',()=>requestAnimationFrame(()=>{all();renderExperiment();comparisonView();strainView()}));
+initGateSearch();
+window.addEventListener('resize',()=>requestAnimationFrame(()=>{all();renderExperiment();comparisonView();strainView();showGateSearch()}));
 
 __PAPER__
 </script></body></html>

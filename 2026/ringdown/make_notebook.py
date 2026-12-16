@@ -35,9 +35,9 @@ section("frequencies", r"""
 
 A black hole formed in a merger relaxes through damped gravitational waves. The 220 and 221 modes have nearly the same frequency at the reference parameters of GW250114. They lose amplitude on very different timescales. Can the measured residual of the wave equation identify both complex frequencies?
 
-This study continues a 2022 undergraduate project. The first open-boundary calculation optimized a statevector and measured selected states afterwards. Here we give a finite number of simulated measurements to the optimizer itself. The first 240 searches compare optimization and shot allocation. A separate set of 480 searches examines classical preconditioning, estimator choice and readout errors. We compare calculated frequencies to published estimates, then inspect open detector strain and fit a single damped oscillation to GW250114 with a separate classical model.
+This study continues a 2022 undergraduate project. The first open-boundary calculation optimized a statevector and measured selected states afterwards. Here we give a finite number of simulated measurements to the optimizer itself. The first 240 searches compare optimization and shot allocation. A separate set of 480 searches examines classical preconditioning, estimator choice and readout errors. We then compile each query in another 480 searches to study CNOT noise throughout optimization. We compare calculated frequencies to published estimates, then inspect open detector strain and fit a single damped oscillation to GW250114 with a separate classical model.
 
-**Running this notebook.** Extract `Kerr-Ringdown.zip`, install `requirements.txt` and open the notebook in `2026/ringdown` with that Python environment. Run the cells in order. The notebook rebuilds the operators, samples circuits and repeats selected optimizations. Local strain excerpts support an offline analysis without a data download. The full ensemble and the previous spin scan are read from the accompanying records. The checks do not overwrite the data. All quantum circuits run in simulation.
+**Running this notebook.** Extract `Kerr-Ringdown.zip`, install `requirements.txt` and open the notebook in `2026/ringdown` with that Python environment. Run the cells in order. The notebook rebuilds the operators, samples circuits and repeats selected optimizations, including a complete five-qubit search with gate and readout noise. Use the complete archive with its compressed counts in the `gate_runs/` directory. Local strain excerpts support an offline analysis without a data download. The full ensemble and the previous spin scan are read from the accompanying records. The checks do not overwrite the data. All quantum circuits run in simulation.
 
 ### 1 · A clock for the remnant
 
@@ -894,7 +894,7 @@ $$
 N_{\mathrm{CX}}\simeq \sum_j S_jG_j.
 $$
 
-This extrapolation assumes that the initial decomposition is representative. A dense dilation needs extra classical work at every trial. The actual Aer runs simulate a unitary instruction. They do not execute the hardware decomposition.
+This extrapolation assumes that the initial decomposition is representative. A dense dilation needs extra classical work at every trial. The first two search campaigns use a dense unitary instruction in Aer. Section 26 introduces a third campaign that compiles every query.
 
 The archived wall times include simulation, classical preprocessing and optimizer updates for each search. Compilation diagnostics are separate. Cache state, concurrent processes, start-up and simulator implementation all affect timings. In particular, `qnm` can construct and cache a whole mode sequence on first use. These figures do not measure quantum speedup.
 """, r"""
@@ -1206,7 +1206,7 @@ show_table(["Arm","Depth range","CX/circuit","Settings","220 seconds","221 secon
 """)
 
 section("compiled-stress", r"""
-### 24a · How much can voting help if CNOT gates are noisy?
+### 25 · How well can a noisy circuit distinguish two fixed states?
 
 The five-arm optimizer comparison uses ideal gates. A separate density-matrix calculation examines **fixed circuits only**. Following each compiled CNOT on qubits $A,B$, we apply a two-qubit depolarizing channel
 
@@ -1241,8 +1241,416 @@ show_table(["Per-CX λ","Per-bit ε","220 · 3q","220 · 5q","221 · 3q","221 ·
 """)
 
 
+section("gate-noise", r"""
+### 26 · Compile and sample every query in a new search
+
+The fixed-state calculation cannot tell us how a noisy decision affects the next probe. We therefore repeat **the entire ten-step optimization** for 20 independent seeds in each combination of two modes, two readouts, three gate channels and two bit-flip probabilities,
+
+$$
+\lambda\in\{0,0.001,0.005\},\qquad \epsilon\in\{0,0.01\},\qquad
+N_{\mathrm{runs}}=2\cdot2\cdot3\cdot2\cdot20=480.
+$$
+
+The starts, classical QR preconditioner, query budget and endpoint rule are unchanged. Each circuit uses the same unrestricted-connectivity compiler as section 18. The density-matrix simulator applies the channel from section 25 after **every** CNOT, including both gates that distribute a vote. We then apply independent symmetric readout errors to each measured bit.
+
+Here $\lambda$ is [Aer's depolarization parameter](https://qiskit.github.io/qiskit-aer/stubs/qiskit_aer.noise.depolarizing_error.html). A two-qubit realization as a Pauli mixture assigns $\lambda/16$ to each of the fifteen nonidentity Pauli products. Their total probability is $15\lambda/16$. The parameter is a model input. We use no hardware calibration, routing constraint, qubit relaxation, leakage or correlated readout model.
+
+**What is being minimized now?** Let $p_{\lambda,\epsilon}(x)$ denote the probability of a decoded zero after the noisy compiled circuit at parameters $x$. We use
+
+$$
+k\sim\operatorname{Binomial}(S,p_{\lambda,\epsilon}),\qquad
+\widehat C=\frac{4k}{S},\qquad
+\mathbb E[\widehat C]=4p_{\lambda,\epsilon},\qquad
+\operatorname{Var}(\widehat C)=\frac{16p_{\lambda,\epsilon}(1-p_{\lambda,\epsilon})}{S}.
+$$
+
+With noisy gates this mean can differ from the ideal squared residual, even after correcting a constant readout offset. An error before the vote can change all three measured bits together. The independent-flip expression in section 20 describes the readout part alone.
+
+We rerun the five-qubit 221 search for seed 501 at $\lambda=0.001$ and $\epsilon=0.01$. The simulator returns histograms. Each step uses the sixteen sampled probe costs, and the seventeenth query measures the new point without selecting it. The table shows these monitor batches. The repeated search is already counted once in the third campaign.
+""", r"""
+import lzma
+import gate_search as gs
+gate_dir = Path("gate_runs")
+gate_plan = set(gs.settings())
+gate_jobs = {gs.seed_for(*cfg,j) for cfg in gate_plan for j in range(20)}
+assert len(gate_plan)==480 and len(gate_jobs)==20*len(gate_plan)
+assert gate_jobs.isdisjoint(job_ids | fresh_jobs) and all(j%256==0 for j in gate_jobs)
+gate_demo = ("vote",221,.001,.01,501)
+live_h,live_q,_ = gs.run(*gate_demo)
+assert len(live_h)==11 and len(live_q)==170 and live_h[-1]["shots"]==hi
+live_bins = [vote_hist(row) for row in live_q]
+for i in range(10):
+    point = np.array([live_h[i][field] for field in fields])
+    positions,rule = opt.paired(point,i)
+    probes = live_q[17*i:17*i+16]
+    np.testing.assert_allclose(positions,[[q[f] for f in fields] for q in probes],atol=1e-12,rtol=0)
+    update = rule([4*q["k"]/gs.Q for q in probes])
+    np.testing.assert_allclose(update,[live_h[i+1][f] for f in fields],atol=1e-12,rtol=0)
+show_table(["Step","Total shots","u","v","k","4k/S","Depth","CX"],
+           [[r["step"],f"{r['shots']:,}",f"{r['u']:.6f}",f"{r['v']:.6f}",r["k"],
+             f"{r['cost']:.6f}",q["depth"],q["cx"]] for r,q in zip(live_h[1:],live_q[16::17])],
+           "Compiled 5q vote · 221 · Aer density matrix · 9,216 shots per query · 10 verified updates")
+""")
+
+
+section("gate-ledger", r"""
+### 27 · Check all compiled histograms and resource counts
+
+The archive stores the depth and CNOT count of every compiled probe and monitor. For a circuit $j$ executed with $S_j$ shots, $b_j$ measured bits and $g_j$ CNOT gates, two distinct resource totals are
+
+$$
+B_{\rm bits}=\sum_j S_j b_j,\qquad
+N_{\mathrm{CX}}^{\rm nominal}=\sum_j S_jg_j.
+$$
+
+These counts describe the logical workload under repeated execution of the recorded circuits. They are not a measure of how many operations a classical density-matrix simulator performed internally. Every voter reads three bits and returns one decoded result per shot. The two readouts spend the same number of shots.
+
+We stream the two compressed tables, check the per-query costs and circuit seeds, and verify that the freshly simulated vote search gives the recorded eight-bin histograms. Separate tables retain the two earlier campaigns. The totals below exclude their earlier fixed-state readout study and all notebook replays. Section 31a also reports a separate first-step budget test.
+""", r"""
+def gkey(r):
+    return r["readout"],int(r["mode"]),float(r["dep"]),float(r["flip"]),int(r["seed"])
+gate_ledger = Counter()
+gate_bounds = defaultdict(lambda:{"depth":Counter(),"cx":Counter()})
+monitor_k = {}
+first_counts = defaultdict(list)
+for a in gs.READOUTS:
+    with lzma.open(gate_dir/f"counts-{a}.csv.xz","rt",newline="") as src:
+        for record in csv.DictReader(src):
+            cfg = gkey(record)
+            assert cfg[0]==a and cfg in gate_plan
+            q = int(record["query"])-1
+            step,ordinal = divmod(q,17)
+            is_monitor = ordinal==16
+            assert q==gate_ledger[cfg] and step+1==int(record["step"])
+            assert record["role"]==("monitor" if is_monitor else "probe")
+            assert int(record["job_seed"])==gs.seed_for(*cfg,2*step+int(is_monitor))
+            assert int(record["job_index"])==(0 if is_monitor else ordinal)
+            k = int(record["k"])
+            assert int(record["eval_shots"])==k+int(record["one"])==gs.Q
+            assert float(record["cost"])==4*k/gs.Q
+            if a=="vote":
+                bins = vote_hist(record)
+                if q<16 and cfg[2] in (0.,.001) and cfg[3]==.01:
+                    first_counts[cfg[1],cfg[2],gs.Q,cfg[-1]].append(k)
+                if cfg==gate_demo:
+                    assert bins==live_bins[q]
+            if is_monitor:
+                monitor_k[cfg,step+1] = k
+            for metric in ("depth","cx"):
+                gate_bounds[cfg[:4]][metric][int(record[metric])] += 1
+            gate_ledger[cfg] += 1
+assert set(gate_ledger)==gate_plan and set(gate_ledger.values())=={170}
+assert len(monitor_k)==10*len(gate_plan)
+gate_shots = gs.Q*sum(gate_ledger.values())
+def gate_resources(a):
+    dist = {metric:sum((b[metric] for key,b in gate_bounds.items() if key[0]==a), Counter())
+            for metric in ("depth","cx")}
+    shots = sum(dist["cx"].values())*gs.Q
+    cx_total = sum(k*n*gs.Q for k,n in dist["cx"].items())
+    def span(metric):
+        return "–".join(map(str,sorted({min(dist[metric]),max(dist[metric])})))
+    return (arm_label[a],f"{shots//gs.Q:,}",span("depth"),span("cx"),f"{shots:,}",
+            f"{shots*(3 if a=='vote' else 1):,}",f"{cx_total:,}")
+show_table(["Readout","Queries","Depth","CX/circuit","Shots","Read bits","Nominal CX"],
+           [gate_resources(a) for a in gs.READOUTS],"All compiled probes and monitors · both modes")
+cohorts = [("Initial searches",len(runs),sum(ledger.values())),
+           ("Replication",len(new_runs),sum(int(r["shots"]) for r in new_runs)),
+           ("Compiled searches",len(gate_ledger),gate_shots)]
+cohorts.append(("Total",sum(n for _,n,s in cohorts),sum(s for _,n,s in cohorts)))
+show_table(["Campaign","Searches","Queries","Simulated shots"],
+           [[label,f"{n:,}",f"{n*170:,}",f"{shots:,}"] for label,n,shots in cohorts],
+           "Study-wide optimization budget · independent cohorts")
+""")
+
+section("gate-endpoints", r"""
+### 28 · Endpoints under compiled gate and readout noise
+
+The two readouts now have their own compiled **zero-noise controls** at $\lambda=\epsilon=0$. Sampling still uses 9,216 shots per query. We compare each noise condition with the corresponding control in this campaign. The seed labels 501–520 identify independent streams across conditions.
+
+For each of 24 conditions we compute the endpoint success rate and median relative error
+
+$$
+\widehat P=\frac{1}{20}\sum_s I_{s,10},
+\qquad \tilde e =\operatorname{median}_s \frac{|\Omega_{s,10}-\Omega_*|}{|\Omega_*|}.
+$$
+
+The 1% criterion and nearest-reference rule are those of section 15. Whiskers give marginal 95% Wilson intervals. With 20 independent searches a single success changes the estimate by five percentage points. For a condition with zero observed successes, the interval still has a positive upper endpoint. The two markers at each gate setting are separated horizontally for clarity.
+""", r"""
+gate_runs = rows(gate_dir/"runs.csv")
+gate_history = rows(gate_dir/"history.csv")
+gate_summary = rows(gate_dir/"summary.csv")
+gate_group,gate_path = defaultdict(list),defaultdict(list)
+assert len(gate_runs)==len(gate_plan) and {gkey(r) for r in gate_runs}==gate_plan
+for r in gate_runs:
+    score_check(r)
+    gate_group[gkey(r)[:4]].append(r)
+for r in gate_history:
+    cfg = gkey(r)
+    step = int(r["step"])
+    assert int(r["shots"])==step*17*gs.Q
+    if step:
+        assert int(r["k"])==monitor_k[cfg,step]
+        assert float(r["cost"])==4*int(r["k"])/gs.Q
+    gate_path[cfg].append(r)
+assert set(gate_path)==gate_plan
+for cfg,sequence in gate_path.items():
+    sequence.sort(key=lambda r:int(r["step"]))
+    assert [int(r["step"]) for r in sequence]==list(range(11))
+    np.testing.assert_allclose([float(sequence[0][q]) for q in fields],opt.init(cfg[1]),atol=1e-12)
+def gate_ci(key):
+    wins = col(gate_group[key],"success")
+    assert len(wins)==20
+    return np.array([wins.mean(),*bounds(wins.sum(),len(wins))])
+def gate_result(key):
+    a,m,d,e = key
+    data = gate_group[key]
+    p,low,high = gate_ci(key)
+    saved = next(r for r in gate_summary if
+                 (r["readout"],int(r["mode"]),float(r["dep"]),float(r["flip"]))==key)
+    np.testing.assert_allclose([p,low,high],
+                               [float(saved[q]) for q in ("success_rate","ci_low","ci_high")],atol=1e-14)
+    for metric,dist in gate_bounds[key].items():
+        assert (min(dist),max(dist))==(int(saved[metric+"_min"]),int(saved[metric+"_max"]))
+    q = ("f_error","tau_error","abs_error","rel_error","final_cost")
+    f,t,dz,rel,c_final = stats = [np.median(col(data,k)) for k in q]
+    np.testing.assert_allclose(stats,[float(saved["median_"+k]) for k in q],atol=1e-12)
+    return [arm_label[a],f"{d:.3f}",f"{e:.0%}",f"{round(20*p)}/20",f"{f:.3f}",
+            f"{t:.4f}",f"{dz:.4g}",f"{100*rel:.2f}%",f"{c_final:.4g}",saved["wrong"]]
+for m in modes:
+    show_table(["Readout","λ","ε","Wins","E_f Hz","E_τ ms","E_Ω","e","Final Ĉ","Wrong"],
+               [gate_result((a,m,d,e)) for e in gs.FLIP for d in gs.DEP for a in gs.READOUTS],
+               f"Mode {m} · medians over all endpoints · final monitor costs include channel bias")
+fig,axes = plt.subplots(2,2,figsize=(9,5.1),sharey=True,dpi=92,layout="constrained")
+for i,m in enumerate(modes):
+    for j,e in enumerate(gs.FLIP):
+        ax = axes[i,j]
+        for a,color,marker,shift in [("ancilla",teal,"o",-.09),("vote",blue,"D",.09)]:
+            p,low,high = 100*np.stack([gate_ci((a,m,d,e)) for d in gs.DEP]).T
+            ax.errorbar(np.arange(3)+shift,p,yerr=np.maximum(0,[p-low,high-p]),color=color,
+                        capsize=4,fmt=marker,ms=5,lw=1.6,label=arm_label[a])
+        ax.set(ylim=(-4,104),xlim=(-.48,2.48),xticks=[0,1,2],xticklabels=["0","0.001","0.005"])
+        ax.set_title(f"{m}  ·  readout flips {e:.0%}",fontsize=10)
+        ax.grid(axis="y")
+        if not j:
+            ax.set_ylabel("Success rate (%)")
+        if i:
+            ax.set_xlabel("Per-CX mixing parameter λ")
+fig.suptitle("Compiled paired updates · Aer density matrix · 1,566,720 shots · 20 seeds",weight="bold")
+fig.legend(*axes[0,0].get_legend_handles_labels(),loc="outside lower center",ncols=2)
+plt.show()
+""")
+
+
+section("gate-contrasts", r"""
+### 29 · Separate the effects of voting, CNOT noise and assignment errors
+
+Write $P_r(\lambda,\epsilon)$ for the probability of a successful endpoint with readout $r$. Within each mode we compute three types of difference,
+
+$$
+\begin{aligned}
+\Delta_{\rm vote} &= P_{\rm vote}(\lambda,\epsilon)-P_{\rm single}(\lambda,\epsilon),\\
+\Delta_{\rm CX}^{(r)} &= P_r(\lambda,\epsilon)-P_r(0,\epsilon),\\
+\Delta_{\rm flip}^{(r)} &= P_r(\lambda,\epsilon)-P_r(\lambda,0).
+\end{aligned}
+$$
+
+The independent-stream intervals use the same Newcombe construction as section 22. We report all 40 differences in percentage points with unadjusted 95% intervals. Entries marked with a dash would compare a group to itself. The comparisons share groups and are not simultaneous confidence statements.
+""", r"""
+gate_comparisons = rows(gate_dir/"contrasts.csv")
+def parse_contrast(r):
+    a,m,d,e = r["readout"],int(r["mode"]),float(r["dep"]),float(r["flip"])
+    first = (a,m,d,e)
+    other = (r["other_readout"],m,float(r["other_dep"]),float(r["other_flip"]))
+    return first,other
+stored_diffs = {parse_contrast(r):r for r in gate_comparisons}
+used_diffs = set()
+def pp_difference(first,second):
+    if first==second:
+        return "—"
+    p,lp,hp = gate_ci(first)
+    q,lq,hq = gate_ci(second)
+    delta = p-q
+    low = delta-np.hypot(p-lp,hq-q)
+    high = delta+np.hypot(hp-p,q-lq)
+    r = stored_diffs[first,second]
+    used_diffs.add((first,second))
+    np.testing.assert_allclose([delta,low,high],[float(r[k]) for k in ("delta","low","high")],atol=1e-13)
+    return f"{100*delta:+.0f} [{100*low:.1f}, {100*high:.1f}]"
+def difference_row(m,d,e):
+    return [m,f"{d:.3f}",f"{e:.0%}",pp_difference(("vote",m,d,e),("ancilla",m,d,e)),
+            *[pp_difference((a,m,d,e),(a,m,0,e)) for a in gs.READOUTS],
+            *[pp_difference((a,m,d,e),(a,m,d,0)) for a in gs.READOUTS]]
+diff_rows = [difference_row(m,d,e) for m in modes for d in gs.DEP for e in gs.FLIP]
+assert used_diffs==set(stored_diffs) and len(used_diffs)==len(gate_comparisons)==40
+show_table(["Mode","λ","ε","5q − 3q","CX · 3q","CX · 5q","Flips · 3q","Flips · 5q"],
+           diff_rows,"Success-rate changes [95% interval] · percentage points · 20 seeds per condition")
+""")
+
+section("gate-convergence", r"""
+### 30 · Does the search improve on its starting frequency?
+
+To separate progress from the different starting distances of the two modes, we divide each median trajectory by its own initial error,
+
+$$
+R_i=\operatorname{median}_s \frac{|\Omega_{s,i}-\Omega_*|}{|\Omega_{s,0}-\Omega_*|}.
+$$
+
+Values below one indicate a smaller median error than at initialization. The required absolute changes differ by mode. The dashed 1% threshold therefore appears at $0.01/e_0$ in this plot. Each point summarizes measured trajectories at a checkpoint. Lines only connect these recorded points.
+
+Search time is the archived wall time for circuit construction, compilation, simulation and parameter updates. A full endpoint trial costs $1{,}566{,}720$ shots even if an earlier step has already entered the target region. An endpoint can improve on the start while missing that target.
+""", r"""
+gate_curves = rows(gate_dir/"convergence.csv")
+curve_by_key = {(r["readout"],int(r["mode"]),float(r["dep"]),float(r["flip"]),int(r["step"])):r
+                for r in gate_curves}
+assert len(curve_by_key)==24*11
+def gate_trace(a,m,d,e):
+    paths = [gate_path[a,m,d,e,s] for s in gs.SEEDS]
+    errors = np.stack([col(p,"rel_error") for p in paths])
+    trace = np.median(errors,axis=0)
+    recorded = [float(curve_by_key[a,m,d,e,i]["median_rel_error"]) for i in range(11)]
+    np.testing.assert_allclose(trace,recorded,atol=1e-14)
+    return trace/trace[0]
+fig,axes = plt.subplots(2,2,figsize=(9.6,5.4),sharey=True,dpi=92,layout="constrained")
+for i,m in enumerate(modes):
+    start_error = abs(start[m]-ref[m])/abs(ref[m])
+    for j,a in enumerate(gs.READOUTS):
+        ax = axes[i,j]
+        for d,color in zip(gs.DEP,(teal,blue,rust)):
+            for e,marker,style in [(0,"o","-"),(.01,"s",":")]:
+                label = f"λ {d:g} · ε {e:.0%}"
+                ax.plot(np.arange(11),gate_trace(a,m,d,e),ls=style,lw=1.5,color=color,
+                        marker=marker,ms=3,mfc="white" if e else color,label=label)
+        ax.axhline(1,lw=.8,color="#899FAA")
+        ax.axhline(.01/start_error,lw=1,ls="--",color=ink)
+        ax.set_title(f"{m} · {arm_label[a]} · initial error {100*start_error:.2f}%",fontsize=10)
+        ax.set_xticks(np.arange(11))
+        if not j:
+            ax.set_ylabel("Error / initial error")
+        if i:
+            ax.set_xlabel("Checkpoint")
+fig.suptitle("Aer density matrix · paired updates · 156,672 shots per checkpoint · 20 seeds",weight="bold")
+fig.legend(*axes[0,0].get_legend_handles_labels(),loc="outside lower center",ncols=3,fontsize=8)
+plt.show()
+def retention(m,a,d,e):
+    subset = gate_group[a,m,d,e]
+    return "/".join(str(int(sum(col(subset,q)))) for q in ("improved","ever","lost","success"))
+def seconds(m,a,d,e):
+    return f"{np.median(col(gate_group[a,m,d,e],'seconds')):.2f}"
+show_table(["Mode","λ","ε","3q counts","5q counts","3q seconds","5q seconds"],
+           [[m,f"{d:.3f}",f"{e:.0%}",*[retention(m,a,d,e) for a in gs.READOUTS],
+             *[seconds(m,a,d,e) for a in gs.READOUTS]]
+            for m in modes for d in gs.DEP for e in gs.FLIP],
+           "Counts out of 20 in order of improved / ever reached / lost / final success · median time per run")
+""")
+
+
+section("probe-resolution", r"""
+### 31 · Can the first step resolve the direction of change?
+
+At a common start, all seeds use the same sixteen paired circuits for a given setting. A separate density-matrix diagnostic supplies exact decoded probabilities $p_j^+$ and $p_j^-$ **only for analysis**. The optimization has already used its finite-shot samples. The following calculation contributes no additional shots.
+
+For a pair of independent queries with $S=9216$ each,
+
+$$
+d_j=p_j^+-p_j^-,
+\qquad \sigma_j^2=\frac{p_j^+(1-p_j^+)+p_j^-(1-p_j^-)}{S}.
+$$
+
+The ratio $\mathcal R=\sqrt{\sum_j d_j^2/\sum_j\sigma_j^2}$ compares the size of the mean difference vector with its root-mean-square sampling fluctuations. Alignment with the ideal vector $d_0$ is $d^\mathsf{T}d_0/(\|d\|\,\|d_0\|)$. A direction can remain nearly unchanged on average while individual steps fluctuate substantially.
+
+For example, for 221 with voting and 1% readout errors, the first-step ratio falls from 0.470 at $\lambda=0$ to 0.112 at $\lambda=0.001$. The corresponding alignment remains about 0.999. The expected differences still point in nearly the same direction. Their uncertainty has grown. Later iterations change the state, frequencies and step sizes. This diagnostic explains a potential limitation at the first step and gives no guarantee about later convergence.
+""", r"""
+probe_records = rows("gates/probes.csv")
+def probe_pair(r):
+    p = np.array([[float(r[f"p{i}_{sign}"]) for sign in ("plus","minus")] for i in range(1,9)])
+    delta = p[:,0]-p[:,1]
+    uncertainty = np.sum(p*(1-p),axis=1)/gs.Q
+    return delta,uncertainty
+def resolution(r):
+    delta,var = probe_pair(r)
+    baseline = next(q for q in probe_records if q["readout"]==r["readout"] and
+                    q["mode"]==r["mode"] and float(q["dep"])==float(q["flip"])==0.)
+    d0,_ = probe_pair(baseline)
+    ratio = np.linalg.norm(delta)/np.sqrt(var.sum())
+    cos_angle = delta@d0/(np.linalg.norm(delta)*np.linalg.norm(d0))
+    np.testing.assert_allclose([ratio,cos_angle],[float(r["snr"]),float(r["alignment"])],atol=1e-12)
+    return (int(r["mode"]),r["readout"],float(r["dep"]),float(r["flip"])),(ratio,cos_angle)
+probe_values = dict(resolution(r) for r in probe_records)
+show_table(["Mode","λ","ε","3q ratio","5q ratio","3q alignment","5q alignment"],
+           [[m,f"{d:.3f}",f"{e:.0%}",*[f"{probe_values[m,a,d,e][j]:.4f}"
+            for j in (0,1) for a in gs.READOUTS]] for m in modes for d in gs.DEP for e in gs.FLIP],
+           "Initial eight probe pairs · exact diagnostic populations · modeled precision for 9,216 shots")
+""")
+
+
+section("probe-budget", r"""
+### 31a · How many extra shots would restore the initial precision?
+
+Keep the five-qubit vote and $\epsilon=0.01$ fixed. At a given start, the modeled ratio in section 31 scales as $\sqrt S$. For $\lambda=0.001$, we choose a new shot count per probe to match the ratio at $\lambda=0$,
+
+$$
+S_{\rm target}
+=\operatorname{round}\left[
+9216\left(\frac{\mathcal R(0,0.01)}{\mathcal R(0.001,0.01)}\right)^2
+\right].
+$$
+
+This is a **model-informed first-step diagnostic**. Its allocation uses exact probabilities from the separate noise model. Those probabilities were unavailable to the full optimizers. The original 9,216-shot batches come from the compiled searches. For each mode the supplementary experiment samples the sixteen starting probes twenty more times at the new budget, with separate seeds 601–620. It stops before the first monitor.
+
+With $d_j(\lambda,\epsilon)$ fixed by the model and $\hat d_{sj}$ computed from shot counts, the empirical RMS deviation is
+
+$$
+\widehat \sigma_{\rm RMS}
+=\sqrt{\frac{1}{20\cdot8}\sum_{s=1}^{20}\sum_{j=1}^8
+(\hat d_{sj}-d_j)^2}.
+$$
+
+The final column measures the median cosine of the sampled difference vectors with the zero-gate-noise direction at the same readout error. A zero-length vector has no defined cosine. Restoring precision at the first probes need not remove a bias or improve the last point of a search.
+""", r"""
+def probe_budget(m):
+    base = probe_values[m,"vote",0.,.01][0]
+    noisy = probe_values[m,"vote",.001,.01][0]
+    return round(gs.Q*(base/noisy)**2)
+def expected_pair(m,d):
+    record = next(r for r in probe_records if r["readout"]=="vote" and int(r["mode"])==m
+                  and float(r["dep"])==d and float(r["flip"])==.01)
+    return probe_pair(record)
+extra = rows("gates/budget_counts.csv")
+batches = defaultdict(list,{key:vals.copy() for key,vals in first_counts.items()})
+assert len(extra)==2*20*16 and len(batches)==80
+for r in extra:
+    m,S,seed = int(r["mode"]),int(r["shots"]),int(r["seed"])
+    assert int(r["job_seed"]) not in gate_jobs and seed in range(601,621)
+    assert S==probe_budget(m) and float(r["dep"])==.001 and float(r["flip"])==.01
+    counts = [int(r[q]) for q in bitkeys]
+    k = sum(counts[i] for i in (0,1,2,4))
+    assert sum(counts)==S and int(r["k"])==k and float(r["cost"])==4*k/S
+    batch = batches[m,.001,S,seed]
+    assert int(r["job_index"])==len(batch)
+    batch.append(k)
+assert len(batches)==120 and all(len(b)==16 for b in batches.values())
+def precision_row(m,d,S):
+    target,var = expected_pair(m,d)
+    clean,_ = expected_pair(m,0.)
+    data = np.array([b for key,b in batches.items() if key[:3]==(m,d,S)])/S
+    assert data.shape==(20,16)
+    sampled = data[:,::2]-data[:,1::2]
+    error = np.sqrt(np.mean((sampled-target)**2))
+    norms = np.linalg.norm(sampled,axis=1)
+    valid = norms>0
+    alignment = (sampled[valid]@clean)/(norms[valid]*np.linalg.norm(clean))
+    predicted = np.sqrt(np.mean(var)*gs.Q/S)
+    return [m,f"{d:g}",f"{S:,}",f"{predicted:.3g}",f"{error:.3g}",
+            int((~valid).sum()),f"{np.median(alignment):.3f}"]
+print(f"Additional simulated shots {sum(int(r['shots']) for r in extra):,}  ·  no new search endpoints")
+show_table(["Mode","λ","Shots/probe","Model RMS","Sample RMS","Undefined","Cosine"],
+           [precision_row(m,d,S) for m in modes for d,S in ((0.,gs.Q),(.001,gs.Q),(.001,probe_budget(m)))],
+           "5q vote · first step only · Aer density matrix · 1% readout errors · 20 batches per row")
+""")
+
+
 section("observations", r"""
-### 25 · Compare with published ringdown estimates
+### 32 · Compare with published ringdown estimates
 
 For GW250114, the [LVK ringdown analysis](https://doi.org/10.1103/kw5g-d732) reports one-mode 220 results at $10.5t_M$ after the reference peak and two-mode, shared-Kerr 221 results at $6t_M$. These estimates have different model assumptions and start times. The 220 damping rate is $221^{+39}_{-32}\,\mathrm{s}^{-1}$, or $[189,260]\,\mathrm{s}^{-1}$. This corrects the former transcription of the lower uncertainty as 38. The [full-signal analysis](https://doi.org/10.1103/6c61-fm1n) gives a separate pSEOBNR comparison for 220. We keep the original variables because $\tau=1/\gamma$ is nonlinear.
 
@@ -1254,7 +1662,7 @@ $$
 D(x)=\frac{x-m}{h-l}.
 $$
 
-Zero is the published median. A unit on the horizontal axis is the full reported interval width. The vertical line marks the median even if the endpoints are asymmetric. The separate seed ranges show numerical scatter under ideal readout at fixed mass and spin. This comparison uses published summaries only. It does not propagate the remnant posterior, combine correlated analyses or test general relativity independently. Section 27 separately fits detector strain. The 12-seed results use the first campaign, with the fresh 48-seed comparison shown separately.
+Zero is the published median. A unit on the horizontal axis is the full reported interval width. The vertical line marks the median even if the endpoints are asymmetric. The separate seed ranges show numerical scatter under ideal readout at fixed mass and spin. This comparison uses published summaries only. It does not propagate the remnant posterior, combine correlated analyses or test general relativity independently. Section 34 separately fits detector strain. The 12-seed results use the first campaign, with the fresh 48-seed comparison shown separately.
 """, r"""
 observations = table("observations")
 second = rows(exp/"second_event.csv")
@@ -1321,7 +1729,7 @@ show_table(["Mode","Model","Quantity","Published 90%","3q ideal [IQR]","5q vote 
 
 
 section("strain", r"""
-### 26 · A separate check with real detector strain
+### 33 · A separate check with real detector strain
 
 This cell uses public data from the Gravitational Wave Open Science Center (GWOSC), supplied by the LIGO, Virgo and KAGRA collaborations. The included 16-second Hanford (H1) and Livingston (L1) excerpts are cut from the 4,096 Hz releases for [GW250114](https://doi.org/10.7935/1g4j-2028) and [GW150914](https://doi.org/10.7935/82H3-HH23). Data and derived traces are attributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The code verifies the local excerpts by hash before filtering them. No network request is needed.
 
@@ -1385,9 +1793,9 @@ plt.show()
 
 
 section("profile-fit", r"""
-### 27 · Fit one damped oscillation directly to GW250114
+### 34 · Fit one damped oscillation directly to GW250114
 
-We return to the **unfiltered calibrated samples**, so the symmetric display filter in section 26 never enters this fit. This is a separate classical analysis. The quantum searches and the `qnm` roots provide no grid points, priors or input frequencies.
+We return to the **unfiltered calibrated samples**, so the symmetric display filter in section 33 never enters this fit. This is a separate classical analysis. The quantum searches and the `qnm` roots provide no grid points, priors or input frequencies.
 
 For H1 and L1 use the detector peak times from [LVK, extended manuscript, supplementary Table II](https://pure.mpg.de/pubman/item/item_3669008_2/component/file_3669009/2509.08054v1.pdf#page=29), respectively 0.2190118 s and 0.2165165 s after GPS 1420878141. Each window begins at the first sample on or after the peak plus $d\times0.337$ ms, with $d\in\{6,10.5,15,20\}$. The three window lengths are $N=64,128,256$ samples. At the nominal $10.5t_M$ delay our 4,096 Hz grid starts 0.22265625 s (H1) and 0.22021484375 s (L1) after the same GPS second. We share the nominal delay with the published comparison. Its sample alignment differs.
 
@@ -1448,7 +1856,7 @@ show_table(["Quantity","Injected","Minimum","Median","Maximum"],
 
 
 section("discussion", r"""
-### 28 · Discussion and conclusions
+### 35 · Discussion and conclusions
 
 **An easier measurement problem can still leave a difficult search.** In the earlier experiment, 36,864 shots per fixed candidate gave the ancilla the correct ordering in 100/100 pairs for 220 and 98/100 for 221. In a search, each small cost difference must guide a move in eight variables. At 97,920 total shots, each uniform query gets only 576. Neither paired ancilla schedule produced a single 1% success for either mode at that budget. SPSA reached 3/12 on 221 there, but 0/12 at the larger budget. More shots cannot correct every limitation of the update rule.
 
@@ -1462,13 +1870,21 @@ section("discussion", r"""
 
 **Readout redundancy.** At 1% independent bit errors, voting changed the number of successes from 3 to 27 for 220 and from 2 to 12 for 221, out of 48 in each condition. Relative to the ideal three-qubit search, the 220 gap has a 95% difference interval spanning zero. That does not establish equivalence. For 221 the observed deficit is 33.3 percentage points with a 95% interval of 13.6 to 49.6 points. Voting spends two additional qubits, two additional CNOT gates and three measured bits per shot in total.
 
-**Circuit noise.** With 1% readout errors, the five-qubit fixed-circuit control gave modeled separation ratios of 1.105 for 220 and 0.380 for 221 with ideal gates. A depolarizing parameter of 0.001 per CNOT reduced the ratios to 0.284 and 0.084. These numbers concern two fixed candidates. Only a separate noisy optimization could quantify the effect on search success.
+**Circuit noise.** With 1% readout errors, the five-qubit fixed-circuit control gave modeled separation ratios of 1.105 for 220 and 0.380 for 221 with ideal gates. A depolarizing parameter of 0.001 per CNOT reduced the ratios to 0.284 and 0.084. These numbers concern two fixed candidates. The compiled searches in sections 26–30 test whether a comparable effect survives many optimization steps.
+
+**Full searches with CNOT noise.** In the new 20-seed groups with perfect readout, increasing $\lambda$ from zero to 0.001 changed 220 successes from 14 to zero with the single ancilla and from 12 to zero with voting. For 221 the counts changed from 9 to 3 and from 12 to zero. Eight of the latter 20 voting runs reached the 1% region on at least one checkpoint, but all eight left before the final point. A zero count of successes in 20 trials still has a Wilson upper bound of about 16%.
+
+At $\lambda=0.001$ with 1% readout errors, the two strategies tied at 4/20 for 220 and 1/20 for 221. Matching success counts concealed a difference in the median relative error for 220, at 3.85% with the single ancilla and 2.44% with voting. All eight vote-minus-single intervals at nonzero $\lambda$ include zero. For 221 with 1% readout errors, the vote count rose from 1 to 3 when $\lambda$ increased from 0.001 to 0.005. This small, nonmonotone change is weak evidence for any ordering. No endpoint in this cohort had a different nearest label. The main failure here was a loss of precision within the chosen neighborhood.
+
+The compiled simulations show why readout redundancy alone is insufficient in this model. It can reduce assignment errors but cannot undo noise introduced before the measurement, including faults on the two extra CNOT gates. The 48-seed and 20-seed groups have different simulation streams. Their estimates remain separate.
+
+**A first-step budget is a separate calculation.** At 1% readout errors and $\lambda=0.001$, matching the modeled initial contrast precision of the ideal-gate vote required 57,693 shots per probe for 220 and 161,872 for 221. In the 20 extra batches per mode, the median cosines with the clean-gate direction were 0.793 and 0.475. Those 70,260,800 additional shots cover just the starting probes. The 1,200 complete optimizations used 1,739,059,200 shots in three cohorts. No full-search success rate is available at the enlarged budgets.
 
 **Physical interpretation.** The first campaign’s high-budget uniform ancilla medians lie inside the six marginal GW250114 intervals. Some are close to a boundary. For example, the median 220 frequency is about 246.72 Hz, compared with a pSEOBNR lower endpoint of 246.7 Hz. Individual runs can lie outside an interval. In the 48-seed replication, the median ideal ancilla frequency for 220 was 246.26 Hz. It falls below that full-signal interval while remaining inside the one-mode ringdown interval of 241–253 Hz. Model choice, start time and joint remnant uncertainty matter more to a physical interpretation than the precision with which a deterministic root is printed. The GW150914 comparison also uses published summaries from the same event as its remnant inputs.
 
 **The strain analysis asks a different question.** Both events have greater filtered mean square in the central quarter second than in any of the 22 comparison windows at either detector. The windows include the merger. For GW250114 the single-oscillation fit at a delay of 10.5 mass times and a duration of 31.25 ms gives a joint grid optimum of 248 Hz and 210 s⁻¹, or 4.76 ms. Over the four starts at that duration the frequency moves from 236 to 252 Hz and the damping rate from 200 to 240 s⁻¹. This variation makes it important to report the window along with the optimum. Adding the 248 Hz, 210 s⁻¹ tone to the 22 comparison windows gave recoveries from 242 to 256 Hz and 170 to 250 s⁻¹. These ranges depend on the assumed tone and noise excerpts. The fit neither identifies a second tone nor reproduces the published analysis.
 
-The calculation demonstrates a simulated measurement-driven update with a small classically constructed operator. The angular eigensolve, radial elimination, state preparation parameters, dilation and optional preconditioner still involve classical work. Direct classical solution of this four-dimensional residual required only 14 determinant evaluations for 220 and 12 for 221 from the same frequency starts. The experiment establishes no quantum advantage. A useful next test would vary the initial frequencies independently of the optimizer tuning, then repeat the comparison with gate noise and calibration uncertainty.
+The calculation demonstrates a simulated measurement-driven update with a small classically constructed operator. The angular eigensolve, radial elimination, state preparation parameters, dilation and optional preconditioner still involve classical work. Direct classical solution of this four-dimensional residual required only 14 determinant evaluations for 220 and 12 for 221 from the same frequency starts. The experiment establishes no quantum advantage. A useful next test would vary the initial frequencies independently of optimizer tuning, then use measured device calibrations to study correlated errors and drift.
 
 ### Sources and data
 
@@ -1476,7 +1892,7 @@ The calculation demonstrates a simulated measurement-driven update with a small 
 - [Spall (1992)](https://doi.org/10.1109/9.119632) describes simultaneous perturbation gradient estimation. The schedules and limits used here are study-specific.
 - [Hicks et al. (2022)](https://doi.org/10.1103/PhysRevA.105.012419) discuss active readout-error mitigation. [Newcombe (1998)](https://pubmed.ncbi.nlm.nih.gov/9595617/) gives the independent-proportions interval.
 - The GW250114 comparisons use [the ringdown results, p. 4](https://doi.org/10.1103/kw5g-d732) and [the full-signal test, p. 5](https://doi.org/10.1103/6c61-fm1n). The GW150914 comparison uses [Ghosh, Brito & Buonanno (2021), Table II](https://doi.org/10.1103/PhysRevD.103.124041).
-- `data/` contains the earlier spin scan, cutoff tests and fixed-state records. `experiments/` separates the new full-search counts, histories, resources and scores. `optimize.py` generates measurements. `analyze.py` scores stored trajectories. The independent 48-seed runs are in `replication/`. Compiled-circuit controls are in `gates/`. The `strain/` folder holds the GWOSC excerpts, source checksums, normalized display traces and profile results. See the accompanying README for the full rerun commands.
+- `data/` contains the earlier spin scan, cutoff tests and fixed-state records. `experiments/` separates the new full-search counts, histories, resources and scores. `optimize.py` generates measurements. `analyze.py` scores stored trajectories. The independent 48-seed runs are in `replication/`. Fixed-circuit controls are in `gates/`. See `gates/PROBES.md` and `gates/BUDGET.md` for the separate first-step calculations. The third campaign stores all query histograms, compiled resource counts and independently scored trajectories in `gate_runs/`. The `strain/` folder holds the GWOSC excerpts, source checksums, normalized display traces and profile results. See the accompanying README for the full rerun commands.
 """)
 
 

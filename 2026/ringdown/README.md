@@ -2,13 +2,34 @@
 
 **Çağıl Benibol** · Department of Physics, University of Cologne, Germany · December 2026
 
-[Compare 480 new searches](https://tihulu.github.io/400-Project-METU/2026/ringdown/#replication) · [Fit the recorded signal](https://tihulu.github.io/400-Project-METU/2026/ringdown/#profile-view) · [Offline site](Ringdown.html) · [Paper](paper/Ringdown.pdf) · [LaTeX](paper/Ringdown.tex) · [Executed notebook](Ringdown.ipynb) · [Full archive](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/2026/ringdown/Kerr-Ringdown.zip)
+[Explore gate noise](https://tihulu.github.io/400-Project-METU/2026/ringdown/#gate-search) · [Compare the ideal-gate searches](https://tihulu.github.io/400-Project-METU/2026/ringdown/#replication) · [Fit the recorded signal](https://tihulu.github.io/400-Project-METU/2026/ringdown/#profile-view) · [Offline site](Ringdown.html) · [Paper](paper/Ringdown.pdf) · [LaTeX](paper/Ringdown.tex) · [Executed notebook](Ringdown.ipynb) · [Full archive](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/2026/ringdown/Kerr-Ringdown.zip)
 
 After a merger, waves cross the future horizon or escape to infinity. The remnant rings at complex frequencies. We follow the fundamental quadrupole mode (220) and its first overtone (221) without a reflecting wall. This 2026 study continues a 2022 undergraduate project on particles in curved space. The open wave problem changes both the operator and its boundary conditions.
 
-## What changed when we repeated the experiment?
+## Can a majority vote protect a noisy search?
 
-We ran **480 additional searches**, with 48 fresh seeds in each of ten settings. Each search used 1,566,720 simulated measurements on Qiskit Aer. The original 240 runs remain available separately. In both sets a successful final frequency had to be within 1% of the complex Kerr root, with the correct mode closest among 220, 221 and 222.
+[Change the gate and readout errors](https://tihulu.github.io/400-Project-METU/2026/ringdown/#gate-search) · [Methods and results](GATE_RUNS.md) · [Run-by-run data](gate_runs/runs.csv) · [First-step budget test](gates/BUDGET.md) · [Export successive OpenQASM batches](gates/HANDOFF.md)
+
+The latest experiment uses **480 new end-to-end searches**. We compiled every probe and monitor before simulating it. Each row gives the number of final hits in 20 independent trials per mode and circuit. A hit means that the target is closest among 220, 221 and 222 and the relative error in the complex frequency is at most 1%. The three-qubit circuit measures one ancilla. The five-qubit circuit spreads the same bit across three wires and takes a majority vote.
+
+| CX mixing λ | Readout flip per bit | 220 · 3 qubits | 220 · 5 qubits | 221 · 3 qubits | 221 · 5 qubits |
+|---:|---:|---:|---:|---:|---:|
+| 0 | 0% | 14/20 | 12/20 | 9/20 | 12/20 |
+| 0.001 | 0% | 0/20 | 0/20 | 3/20 | 0/20 |
+| 0.005 | 0% | 0/20 | 1/20 | 1/20 | 0/20 |
+| 0 | 1% | 1/20 | 6/20 | 2/20 | 4/20 |
+| 0.001 | 1% | 4/20 | 4/20 | 1/20 | 1/20 |
+| 0.005 | 1% | 2/20 | 0/20 | 0/20 | 3/20 |
+
+At 1% readout error with ideal gates, the vote found the fundamental in 6 of 20 trials, compared with 1 of 20 for a single bit. At a mixing weight of 0.001 per controlled-X gate, both circuits recorded 4 hits for the fundamental and 1 for the overtone. The [confidence intervals](gate_runs/contrasts.csv) are wide at 20 trials per setting. The mixing weight λ controls a local depolarizing channel after each CX, including both extra gates in the voting circuit. It is a model setting. No quantum hardware was used.
+
+Each optimization used 1,566,720 simulated shots. A classical QR factorization set local search directions and scales. Only measured counts supplied the differences that drove the updates. We used the final iterate throughout. [All 81,600 circuit records](gate_runs/) include failures, parameters and seeds.
+
+The three experiments together contain **1,200 searches and 1,739,059,200 simulated shots**. The first 240 runs and the 480 ideal-gate replications below have separate seed ranges. A [supplementary test](https://tihulu.github.io/400-Project-METU/2026/ringdown/#probe-followup) spent 70,260,800 additional shots on the first update alone. It asks whether increasing the sample can restore the precision lost to noisy gates. It adds no full searches.
+
+## How much did the classical update and readout matter?
+
+In the second experiment we ran **480 searches**, with 48 fresh seeds in each of ten settings. Each search used 1,566,720 simulated measurements on Qiskit Aer. The original 240 runs remain available separately. In both sets a successful final frequency had to be within 1% of the complex Kerr root, with the correct mode closest among 220, 221 and 222.
 
 | Method | Fundamental 220 | Overtone 221 |
 |---|---:|---:|
@@ -29,8 +50,6 @@ We included calibrated Hanford and Livingston strain excerpts for GW250114 and G
 The excerpts and derived detector tables are credited to GWOSC, LIGO, Virgo and KAGRA, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Source files, changes and licensing](strain/README.md#data-attribution-and-reuse) · [Full profile grid](strain/profile.csv) · [Recovery checks](strain/injection.csv)
 
 ## First experiment · 240 searches
-
-
 
 We varied the complex frequency **and** the state at each update. Two qubits encode four Leaver amplitudes. The ancilla circuit uses one extra qubit to measure their residual. All shot counts are from Qiskit Aer simulations. No hardware was used.
 
@@ -68,7 +87,7 @@ The first study contains **240 runs, 40,800 objective calls, 138,720 measured ci
 | [history.csv](experiments/history.csv), [runs.csv](experiments/runs.csv) | Starting point, ten checkpoint states, final answers, six circuit angles in radians, errors, branch and wall time. Group by method, mode, budget, seed and noise. The run time is repeated on each checkpoint row. |
 | [summary.csv](experiments/summary.csv), [convergence.csv](experiments/convergence.csv) | Terminal and checkpoint statistics, quartiles, Wilson intervals and success at an alternative 2% threshold. For adaptive runs the horizontal budget coordinate is a median. |
 | [diagnostics.csv](experiments/diagnostics.csv) | Post hoc counts of improvements, any checkpoint hit, subsequent loss and zero-count failures. Shots per observed success divides all spent shots by final hits and is blank for zero hits. |
-| [resources.csv](experiments/resources.csv) | Circuits transpiled at each start, optimization level 1, seed 19, unrestricted connectivity. Pauli uses depth 26–28 and 6 CX per basis. Ancilla uses depth 109 and 24 CX. The Aer runs use native unitary instructions. |
+| [resources.csv](experiments/resources.csv) | Circuits transpiled at each start, optimization level 1, seed 19, unrestricted connectivity. Pauli uses depth 26–28 and 6 CX per basis. Ancilla uses depth 109 and 24 CX. The first experiment uses native unitary instructions. The third uses the compiled gates at every call. |
 | [references.csv](experiments/references.csv), [baseline.csv](experiments/baseline.csv), [baseline_history.csv](experiments/baseline_history.csv) | Classical reference modes and the two matched-start Statevector BFGS searches. |
 | [second_event.csv](experiments/second_event.csv), [second_event_history.csv](experiments/second_event_history.csv) | GW150914, mode 220, classical and ideal BFGS only. See [inputs and interpretation](SECOND_EVENT.md). |
 
@@ -91,9 +110,9 @@ python -m unittest discover -s tests -v
 node interactive/check_site.cjs
 ```
 
-The optional last command needs Node.js. The Python suite checks all 122,400 objective estimates, replays both campaigns from recorded counts and repeats selected Aer batches. The first replay uses the original update code with a separate recurrence implementation. The replication replay independently implements the update as well. For a minimal standard-library audit use `python -m unittest discover -s tests -p test_counts.py -v` and `python -m unittest discover -s tests -p test_results.py -v`. See [the recorded validation run](validation.txt).
+The optional last command needs Node.js. The Python suite checks all 204,000 objective estimates, replays the three experiments from recorded counts and repeats selected Aer batches. The first replay uses the original update code with a separate recurrence implementation. The replication and compiled-circuit replays independently implement the update as well. Run `python check_compiled.py` with the Python standard library alone to verify all 81,600 compiled records, the final Kerr distances and the success counts. For a minimal audit of the first study use `python -m unittest discover -s tests -p test_counts.py -v` and `python -m unittest discover -s tests -p test_results.py -v`. See [the recorded validation run](validation.txt).
 
-For a complete regeneration, use a **working copy**. This sequence replaces derived tables, reports and figures. The two campaigns may take several minutes on multiple CPU cores. Elapsed times, PDF metadata, gzip timestamps and floating-point details may vary. Compare numerical records after decompression.
+For a complete regeneration, use a **working copy**. This sequence replaces derived tables, reports and figures. Regenerating all three experiments may take tens of minutes on multiple CPU cores. Elapsed times, PDF metadata, gzip timestamps and floating-point details may vary. Compare numerical records after decompression.
 
 ```bash
 python optimize.py --workers 6
@@ -101,6 +120,11 @@ python analyze.py
 python diagnostics.py
 python replicate.py --workers 7
 python score_replication.py
+python gate_search.py --workers 8
+python score_gates.py
+python gates/probes.py
+python gates/budget.py sample
+python gates/budget.py evaluate
 python benchmark.py
 python strain/check_strain.py --write
 python fit_strain.py
@@ -121,7 +145,7 @@ The notebook generator runs each cell through IPython. An alternative is to open
 
 ## Previous study and observational context
 
-The [archived original](legacy/ARCHIVE.md) preserves the initial release. The corrected comparison below uses the previous spin-continuation records in [data](data/). The 156,672,000 fixed-candidate shots, notebook demonstrations, software checks, pilot experiments and superseded seed-collision runs are separate from the 235,008,000-shot search ledger.
+The [archived original](legacy/ARCHIVE.md) preserves the initial release. The corrected comparison below uses the previous spin-continuation records in [data](data/). The 156,672,000 fixed-candidate shots, notebook demonstrations, software checks, pilot experiments and superseded seed-collision runs are separate from the three search experiments.
 
 [At 36,864 shots per candidate](https://tihulu.github.io/400-Project-METU/2026/ringdown/#shots), we ranked two fixed candidates in 100 paired trials. One had a 5% higher frequency at the same decay rate.
 

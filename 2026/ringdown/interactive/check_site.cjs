@@ -10,7 +10,7 @@ const root = path.dirname(__dirname);
 const file = process.argv[2] || path.join(root,'Ringdown.html');
 const html = fs.readFileSync(file,'utf8');
 const [page,js] = html.split('<script>');
-assert(js && !html.match(/__(DATA|APP|STYLE|CIRCUITS|OPTIMIZER|RADIAL|PAPER)__/));
+assert(js && !html.match(/__(DATA|APP|STYLE|CIRCUITS|OPTIMIZER|RADIAL|PAPER|COMPILED|NOISE|REPLICA|REPLICATION|STRAIN)__/));
 assert(!page.match(/<(script|img|iframe)[^>]+src=/));
 const attr = (s,k)=>s.match(new RegExp(k+'="([^"]*)"'))?.[1]||'';
 let width=453;
@@ -50,6 +50,7 @@ const pdf=script.match(/atob\('([^']+)'\)/);
 if(pdf){
   assert(Buffer.from(pdf[1],'base64').equals(fs.readFileSync(path.join(root,'paper/Ringdown.pdf'))));
 }else assert(page.includes('href="Ringdown.pdf"'));
+dom['compiled-probe'].value='vote';
 dom.readout.value='0';
 dom.contrast.value='ancilla-pauli';
 dom['gate-flip'].value='0.01';
@@ -63,13 +64,17 @@ const exp=vm.runInContext('D.experiment',scope);
 assert.equal(exp.runs.length,240);
 dom.progress.open=true;
 dom.progress.ontoggle();
-let checkpoints=0;
+let checkpoints=0, previousConfig=null;
 for(const r of exp.runs){
   width=r.seed%2===0?257:677;
-  dom.target.controls[r.mode-220].onclick();
-  dom.total.controls[Number(r.budget>97920)].onclick();
-  dom.readout.value=String(r.noise);
-  dom.readout.onchange();
+  const selectedConfig=[r.mode,r.budget,r.noise].join('/');
+  if(previousConfig!==selectedConfig){
+    dom.target.controls[r.mode-220].onclick();
+    dom.total.controls[Number(r.budget>97920)].onclick();
+    dom.readout.value=String(r.noise);
+    dom.readout.onchange();
+    previousConfig=selectedConfig;
+  }
   dom.method.value=r.method;
   dom.seed.value=String(r.seed);
   dom.seed.onchange();
@@ -137,3 +142,64 @@ for(const det of ['H1','L1','network'])for(const n of [64,128,256])for(const t o
   if(det==='network'&&n===128&&t===10.5)assert(dom['fit-report'].textContent.includes('248 Hz and γ = 210'));
 }
 console.log('Passed '+replayed+' comparisons of fresh search checkpoints, 4 detector traces, and 36 grid fits.');
+
+const compiled=vm.runInContext('D.gate_runs',scope);
+assert.equal(Object.keys(compiled.trace).length,480);
+assert.equal(compiled.summary.length,24);
+assert.equal(compiled.contrasts.length,40);
+assert.equal(compiled.probes.length,24);
+assert.equal(compiled.budget.length,6);
+assert.equal(compiled.budget.reduce((s,r)=>s+r.new_shots,0),70260800);
+for(const label of ['57,693','161,872'])assert(dom['compiled-budget-result'].textContent.includes(label));
+for(const r of compiled.budget){
+  assert(dom['compiled-budget'].innerHTML.includes(r.empirical_rms.toExponential(2)));
+}
+assert.equal(compiled.summary.reduce((n,r)=>n+r.total_shots,0),752025600);
+let compiledVisits=0;
+for(const m of [220,221]){
+  dom['compiled-mode'].controls[m-220].onclick();
+  for(const [ie,e] of [0,.01].entries()){
+    dom['compiled-flip'].controls[ie].onclick();
+    for(const [id,d] of [0,.001,.005].entries()){
+      width=[242,510,721][id];
+      dom['compiled-dep'].controls[id].onclick();
+      assert.equal(dom['compiled-setting'].textContent,m+' · λ = '+d+' · '+(100*e)+'% bit flips');
+      for(const field of ['compiled-summary','compiled-all','compiled-resources','compiled-effects','compiled-win-plot']){
+        assert(dom[field].innerHTML.length>160,field);
+      }
+      for(const arm of ['ancilla','vote']){
+        dom['compiled-probe'].value=arm;
+        dom['compiled-probe'].onchange();
+        if(m===221&&e===.01&&d===.001&&arm==='vote')assert(dom['compiled-match'].textContent.includes('161,872'));
+        const summary=compiled.summary.find(r=>r.readout===arm&&r.mode===m&&r.dep===d&&r.flip===e);
+        let wins=0;
+        for(let seed=501;seed<=520;seed++){
+          const seq=compiled.trace[[m,arm,d,e,seed].join('-')];
+          assert.equal(seq.length,11);
+          assert.equal(seq[0][4],null);
+          const endpoint=seq.at(-1);
+          wins+=Number(endpoint[2]<=.01&&endpoint[3]===m);
+        }
+        assert.equal(summary.wins,wins);
+      }
+      for(let seed=501;seed<=520;seed++){
+        dom['compiled-seed'].value=String(seed);
+        dom['compiled-seed'].onchange();
+        for(let j=1;j<=10;j++){
+          dom['compiled-step'].value=String(j);
+          dom['compiled-step'].oninput();
+          const plotted=dom['compiled-point'].innerHTML;
+          for(const arm of ['ancilla','vote']){
+            const pt=compiled.trace[[m,arm,d,e,seed].join('-')][j];
+            assert(plotted.includes('<td>'+pt[4]+'</td>'));
+            assert(plotted.includes('<td>'+(4*pt[4]/9216).toExponential(2)+'</td>'));
+            assert(plotted.includes('<td>'+(pt[2]*100).toFixed(3)+'%</td>'));
+            compiledVisits++;
+          }
+        }
+      }
+    }
+  }
+}
+assert.equal(compiledVisits,4800);
+console.log('Passed compiled-circuit checks for 480 runs, 4,800 monitor counts, 24 probe diagnostics, and 40 contrasts.');

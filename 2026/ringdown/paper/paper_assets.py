@@ -355,7 +355,176 @@ def profile_plot():
     fig.text(.51,-.25,r'Start delay  /  $t_M$',ha='center',fontsize=8)
     save(fig,'profile')
 
+GATE=ROOT.parent/'gate_runs'
+CHANNELS=(0.,.001,.005)
+ASSIGNMENTS=(0.,.01)
+METHOD_NAMES={'ancilla':'3q','vote':'5q'}
+
+def readout_diagram():
+    """Logical circuits with a single ancilla or a three-bit decoded outcome."""
+    from matplotlib.patches import Rectangle, Circle
+    fig,axes=plt.subplots(1,2,figsize=(6.55,1.36),gridspec_kw={
+        'width_ratios':[.89,1.11], 'wspace':.055})
+    for a,vote in zip(axes,[False,True]):
+        end=10.4 if vote else 8.35
+        n=5 if vote else 3
+        ink=PURPLE if vote else TEAL
+        bg='#f0eef9' if vote else '#e4f4f3'
+        a.set(xlim=(0,end),ylim=(4.46,-.60))
+        a.set_aspect('equal')
+        a.axis('off')
+        title='B    Majority vote  /  5 qubits' if vote else 'A    Single flag  /  3 qubits'
+        a.text(0,-.87,title,color=INK,fontsize=8.4,weight='bold',ha='left')
+        def block(x,y,w,h,lab,col=ink,face=bg,fs=8):
+            a.add_patch(Rectangle((x-w/2,y-h/2),w,h,facecolor=face,ec=col,lw=.85,zorder=3))
+            a.text(x,y,lab,ha='center',va='center',fontsize=fs,color=col,zorder=4)
+        for q in range(n):
+            col=INK if q<2 else ink
+            a.text(.03,q,rf'$q_{q}\,|0\rangle$',ha='left',va='center',color=col,fontsize=7.65)
+            a.plot([1.37,5.25 if q<2 else end-2.55],[q,q],lw=.95,c=col)
+        block(2.40,.50,1.40,1.64,r'$P(\theta)$',INK,'#ecf1f5')
+        block(4.10,1,1.22,2.64,r'$U$')
+        if vote:
+            for j in (3,4):
+                x=5.28+.86*(j-3)
+                a.plot([x,x],[2,j],c=ink,lw=.95)
+                a.add_patch(Circle((x,2),radius=.106,color=ink,zorder=4))
+                a.add_patch(Circle((x,j),radius=.214,facecolor='white',ec=ink,lw=.9,zorder=4))
+                for dx,dy in [(0,.214),(.214,0)]:
+                    a.plot([x-dx,x+dx],[j-dy,j+dy],lw=.9,c=ink,zorder=5)
+        for q in range(2,n):
+            x=end-(3.20 if vote else 2.90)
+            block(x,q,.67,.67,r'$Z$',fs=7.2)
+            for offset in (-.045,.045):
+                a.plot([x+.335,end-2.24],[q+offset,q+offset],c=ink,lw=.65)
+        if vote:
+            block(end-1.42,3,1.65,2.64,'2 of 3',ink,bg,7.2)
+            a.annotate('',xy=(end-.015,3),xytext=(end-.59,3),arrowprops={
+                'arrowstyle':'->','color':ink,'lw':.8,'shrinkA':0,'shrinkB':0})
+        else:
+            a.text(end-2.04,2,'1 bit',color=ink,ha='left',va='center',fontsize=7.6)
+            a.text(.04,3.54,r'$k$ counts the shots decoded as zero.',
+                fontsize=7.6,color=MUTE,ha='left',va='center')
+    save(fig,'readouts')
+
+def gate_table(summary):
+    """Report all 24 pre-specified per-cell endpoints and monitor diagnostics."""
+    rows=[]
+    for mode in (220,221):
+        for j,e in enumerate(ASSIGNMENTS):
+            if rows:
+                rows.append(r'\midrule')
+            for d in CHANNELS:
+                if d:
+                    rows.append(r'\addlinespace[1.3pt]')
+                for rname in METHOD_NAMES:
+                    r=one(summary,mode=mode,readout=rname,dep=d,flip=e)
+                    assert int(r['n'])==20 and int(r['budget'])==HIGH
+                    assert int(r['ever'])-int(r['lost'])==int(r['wins'])
+                    def med(k):
+                        return float(r['median_'+k])
+                    first=(rname=='ancilla')
+                    start=first and d==0.
+                    vals=[str(mode) if start else '',f'{e*100:.0f}' if start else '',
+                          f'{100*d:g}' if first else '',METHOD_NAMES[rname],
+                          f'{med("f_error"):.2f}',f'{med("tau_error"):.3f}',
+                          f'{1000*med("abs_error"):.2f}',f'{100*med("rel_error"):.2f}',
+                          f'{r["wins"]}/20',
+                          f'{100*float(r["ci_low"]):.0f}--{100*float(r["ci_high"]):.0f}',
+                          str(r['ever']),str(r['lost']),str(r['wrong']),
+                          f'{1000*med("final_cost"):.2f}',f'{med("seconds"):.1f}']
+                    rows.append(' & '.join(vals)+r'\\')
+    (ROOT/'gate_results.tex').write_text('\n'.join(rows)+'\n',encoding='utf-8')
+
+def gate_progress(history):
+    """Median checkpoint errors for each mode, readout and channel setting."""
+    fig,axes=plt.subplots(1,4,figsize=(6.75,1.41),sharey=True,
+                          gridspec_kw={'wspace':.11})
+    colors=(TEAL,PURPLE,RUST)
+    for a,(mode,e) in zip(axes,[(m,e) for m in (220,221) for e in ASSIGNMENTS]):
+        a.set_title(rf'{mode}  /  $e={100*e:.0f}\%$',pad=5)
+        a.axhline(1,lw=.95,color=INK,ls=(0,(1.8,2)))
+        a.grid(axis='y',which='major')
+        a.set(xlim=(-.28,10.28),xticks=[0,5,10],xticklabels=['0','50','100'])
+        subset=select(history,mode=mode,flip=e)
+        for idx,(readout,ls,mark) in enumerate([('ancilla','-','o'),('vote','--','s')]):
+            for d,c in zip(CHANNELS,colors):
+                traces=select(subset,readout=readout,dep=d)
+                assert len(traces)==11*20
+                med=[]
+                for step in range(11):
+                    samples=select(traces,step=step)
+                    assert len(samples)==20
+                    med.append(np.median(arr(samples,'rel_error'))*100)
+                a.plot(range(11),med,ls=ls,marker=mark,mfc=('white' if idx else c),
+                       mew=.8,ms=2.40,color=c,lw=1.05)
+    axes[0].set_ylabel('Relative error  (%)')
+    axes[0].set_ylim(bottom=0.)
+    fig.text(.51,-.175,'Total shots used  (%)',ha='center',fontsize=8)
+    legs=[Line2D([],[],c=col,lw=1.6) for col in colors]+[
+          Line2D([],[],c=INK,lw=1.1,marker='o',ms=3.0),
+          Line2D([],[],c=INK,lw=1.1,ls='--',marker='s',mfc='white',ms=3.0)]
+    labels=[rf'$\lambda={d*100:g}\%$' for d in CHANNELS]+['Single · 3q','Vote · 5q']
+    fig.legend(legs,labels,ncol=5,loc='lower center',bbox_to_anchor=(.512,-.45),
+               handlelength=2.0,columnspacing=1.75,handletextpad=.56)
+    save(fig,'gate_progress')
+
+def gate_changes(summary,comparisons):
+    """All pre-specified independent differences in endpoint hit proportions."""
+    fig,axes=plt.subplots(1,3,figsize=(6.55,1.69),sharex=True,
+                        gridspec_kw={'wspace':.66})
+    # One row corresponds to one noise setting with two separate mode estimates.
+    specs=[
+        ('A   Vote − single',r'$\lambda$ / $e$',
+          [(f'{100*d:g} / {100*e:g}',('vote',d,e),('ancilla',d,e))
+            for e in ASSIGNMENTS for d in CHANNELS]),
+        ('B   CNOT mixing',r'$q$ / $\lambda$ / $e$',
+          [(f'{METHOD_NAMES[k][0]} / {100*d:g} / {100*e:g}',(k,d,e),(k,0.,e))
+            for k in METHOD_NAMES for e in ASSIGNMENTS for d in CHANNELS[1:]]),
+        ('C   Bit flips',r'$q$ / $\lambda$',
+          [(f'{METHOD_NAMES[k][0]} / {100*d:g}',(k,d,.01),(k,d,0.))
+            for k in METHOD_NAMES for d in CHANNELS])]
+    used=0
+    for a,(title,keys,pairs) in zip(axes,specs):
+        a.set_title(title,pad=5,fontsize=7.9)
+        a.text(-.058,1.044,keys,transform=a.transAxes,color=MUTE,fontsize=7.3,ha='right')
+        a.axvline(0,color=INK,lw=.85,ls='--',zorder=1)
+        a.grid(axis='x')
+        a.spines['bottom'].set_visible(False)
+        a.tick_params(axis='x',length=0,labelsize=7.2)
+        a.set(xlim=(-102,102),xticks=[-100,-50,0,50,100],ylim=(len(pairs)-.5,-.5))
+        a.set_yticks(range(len(pairs)),labels=[row[0] for row in pairs],fontsize=7.1)
+        for j,(_,u,v) in enumerate(pairs):
+            k1,d1,e1=u
+            k2,d2,e2=v
+            if j%2==0:
+                a.axhspan(j-.5,j+.5,facecolor='#f0f4f6',zorder=-2)
+            for mode,col,mark,off in [(220,TEAL,'o',-.157),(221,RUST,'s',.157)]:
+                row=one(comparisons,mode=mode,readout=k1,dep=d1,flip=e1,
+                        other_readout=k2,other_dep=d2,other_flip=e2)
+                used+=1
+                mid,lo,hi=[100*float(row[k]) for k in ('delta','low','high')]
+                assert lo<=mid<=hi
+                v1=one(summary,mode=mode,readout=k1,dep=d1,flip=e1)
+                v2=one(summary,mode=mode,readout=k2,dep=d2,flip=e2)
+                assert np.isclose(mid,5*(float(v1['wins'])-float(v2['wins'])))
+                a.errorbar(mid,j+off,xerr=[[mid-lo],[hi-mid]],fmt=mark,
+                    ms=2.8,c=col,lw=.95,capsize=1.2,capthick=.9)
+    assert used==len(comparisons)==40
+    fig.text(.505,-.16,'Change in success rate  (percentage points)',ha='center',fontsize=8)
+    save(fig,'gate_changes')
+
+def compiled_assets():
+    summary=read(GATE/'summary.csv')
+    assert len(summary)==24
+    assert sum(int(x['total_shots']) for x in summary)==752_025_600
+    readout_diagram()
+    gate_table(summary)
+    gate_progress(read(GATE/'history.csv'))
+    gate_changes(summary,read(GATE/'contrasts.csv'))
+
 def main():
+    compiled_assets()
     profile_plot()
     strain_plot()
     gate_plot()

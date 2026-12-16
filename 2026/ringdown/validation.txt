@@ -12,9 +12,10 @@ test_populations_and_separation (__main__.StressTest.test_populations_and_separa
 test_strict_roundtrip_and_parameters (__main__.StressTest.test_strict_roundtrip_and_parameters) ... ok
 
 ----------------------------------------------------------------------
-Ran 3 tests in 1.370s
+Ran 3 tests in 21.506s
 
 OK
+test_histograms_and_replay (test_budget.BudgetChecks.test_histograms_and_replay) ... ok
 test_compiled_resources (test_circuits.CircuitTests.test_compiled_resources) ... ok
 test_nine_joint_bases (test_circuits.CircuitTests.test_nine_joint_bases) ... ok
 test_original_dilation (test_circuits.CircuitTests.test_original_dilation) ... ok
@@ -22,6 +23,14 @@ test_search_dilation (test_circuits.CircuitTests.test_search_dilation) ... ok
 test_histograms_costs_and_allocation (test_counts.CountTests.test_histograms_costs_and_allocation) ... ok
 test_archived_original (test_diagnostics.Diagnostics.test_archived_original) ... ok
 test_retention_and_shots (test_diagnostics.Diagnostics.test_retention_and_shots) ... ok
+test_aer_and_compiled_channel (test_gate_search.GateSearchTests.test_aer_and_compiled_channel) ... ok
+test_all_independent_contrasts (test_gate_search.GateSearchTests.test_all_independent_contrasts) ... ok
+test_histograms_allocations_and_decisions (test_gate_search.GateSearchTests.test_histograms_allocations_and_decisions) ... ok
+test_monitor_perturbation_and_reference_guards (test_gate_search.GateSearchTests.test_monitor_perturbation_and_reference_guards) ... ok
+test_scoring_and_endpoints (test_gate_search.GateSearchTests.test_scoring_and_endpoints) ... ok
+test_summary_and_convergence (test_gate_search.GateSearchTests.test_summary_and_convergence) ... ok
+test_noise_and_preclip_map (test_probes.FirstProbeTests.test_noise_and_preclip_map) ... ok
+test_population_channels (test_probes.FirstProbeTests.test_population_channels) ... ok
 test_least_squares (test_profile.StrainProfile.test_least_squares) ... ok
 test_noise_free_signal (test_profile.StrainProfile.test_noise_free_signal) ... ok
 test_onsets (test_profile.StrainProfile.test_onsets) ... ok
@@ -48,9 +57,11 @@ test_original_branch_switch_and_readout (test_results.ArchiveTests.test_original
 test_scores_and_starts (test_results.ArchiveTests.test_scores_and_starts) ... ok
 test_second_event (test_results.ArchiveTests.test_second_event) ... ok
 test_summary_includes_every_seed (test_results.ArchiveTests.test_summary_includes_every_seed) ... ok
+test_replication_probes_monitor_and_next_step (test_roundtrip.RoundtripTests.test_replication_probes_monitor_and_next_step) ... ok
+test_validation_and_last_monitor (test_roundtrip.RoundtripTests.test_validation_and_last_monitor) ... ok
 test_matched_benchmarks (test_timings.TimingAudit.test_matched_benchmarks) ... ok
 
 ----------------------------------------------------------------------
-Ran 33 tests in 65.744s
+Ran 44 tests in 115.440s
 
 OK

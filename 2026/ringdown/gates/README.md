@@ -1,6 +1,8 @@
 # Gate noise in a fixed Kerr readout
 
-If a majority vote suppresses readout errors, can it still separate a fitted mode from a nearby frequency when the circuit itself introduces errors? The study below uses a density matrix for twelve fixed circuits. It draws no shots, performs no optimization and contributes no measurements to either search campaign.
+[Full searches under gate noise](../GATE_RUNS.md) · [First-step resolution](PROBES.md) · [Export successive batches](HANDOFF.md)
+
+If a majority vote suppresses readout errors, can it still separate a fitted mode from a nearby frequency when the circuit itself introduces errors? The study below uses a density matrix for twelve fixed circuits. It draws no shots, performs no optimization and contributes no measurements to any search campaign.
 
 ## What was compared
 

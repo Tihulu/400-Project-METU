@@ -38,7 +38,7 @@
 {\large\authname}\qquad Department of Physics, University of Cologne, Germany\par
 \vspace{8pt}\ruleline\vspace{6pt}
 \begin{minipage}{.975\textwidth}
-\textcolor{teal}{\sffamily\bfseries Abstract.\enspace}Can simulated measurements guide a search for the complex frequencies of a Kerr black hole? I reduce the radial Teukolsky recurrence to four amplitudes and vary a two-qubit state jointly with the frequency. An additional qubit measures the squared residual. After 240 exploratory searches, I repeated the high-budget comparison with 48 fresh seeds per mode and protocol. At spin 0.68 and 1,566,720 shots per run, the preconditioned ancilla search reached 1\% complex accuracy in 32 of 48 fundamental and 28 of 48 first-overtone runs. Pauli measurements gave 2 and 3 successes. Removing the preconditioner without retuning gave none. With 1\% readout errors, a three-bit vote improved recovery from 3 and 2 successes to 27 and 12 under ideal gates. A separate classical fit to public GW250114 strain gave 248~Hz and 210~s$^{-1}$ in a 31.25~ms window. The estimate depends on onset and duration. No circuit ran on quantum hardware.
+\textcolor{teal}{\sffamily\bfseries Abstract.\enspace}Can simulated measurements guide a search for the complex frequencies of a Kerr black hole? I reduce the radial Teukolsky recurrence to four amplitudes and vary a two-qubit state jointly with the frequency. An additional qubit measures the squared residual. After 240 exploratory searches I ran 480 replications and 480 further searches with compiled circuits. At spin 0.68 and 1,566,720 shots per run with ideal gates, the preconditioned ancilla replication reached 1\% complex accuracy in 32 of 48 fundamental and 28 of 48 first-overtone runs. Pauli measurements gave 2 and 3 successes. Removing the preconditioner without retuning gave none. With 1\% readout errors, a three-bit vote improved recovery from 3 and 2 successes to 27 and 12 under ideal gates. In the compiled cohort, CNOT depolarization reduced recovery sharply with perfect readout. With a mixing weight of 0.001 and 1\% readout errors, both circuits achieved 4 of 20 successes for the fundamental and 1 of 20 for the overtone. A separate classical fit to public GW250114 strain gave 248~Hz and 210~s$^{-1}$ in a 31.25~ms window. The estimate depends on onset and duration. No circuit ran on quantum hardware.
 \end{minipage}\par\vspace{7pt}\ruleline\vspace{6pt}
 \includegraphics[width=.993\textwidth]{figures/spectrum.pdf}
 \begin{minipage}{.99\textwidth}
@@ -50,7 +50,7 @@ A Kerr resonance is a complex root. Finding a small residual is useful only if t
 
 This work extends my 2022 undergraduate project at Middle East Technical University. Removing the reflecting shells leaves the natural horizon and radiation conditions of an isolated remnant. The resulting frequency problem admits a small variational circuit, with considerable classical work at every trial.
 
-I separate three questions. Can exact expectations recover the continued-fraction spectrum? Can shots order two states already optimized at fixed frequencies? Finally, can repeated measurements guide both frequency and state updates from an imperfect initial guess? Only the last experiment tests the entire sampled optimization.
+I separate three questions. Can exact expectations recover the continued-fraction spectrum? Can shots order two states already optimized at fixed frequencies? Finally, can repeated measurements guide both frequency and state updates from an imperfect initial guess? The end-to-end experiments test this last question with and without simulated readout and gate errors.
 \newpage
 \sect{2}{Physical motivation}
 A component of the late gravitational waveform has the approximate form
@@ -215,7 +215,7 @@ At step $j=0,\ldots,9$ I probe both signs of each column $L_i$ at distance facto
 \end{equation}
 The factor four converts the central difference to a half-gradient for the squared residual. I shrink the entire update uniformly, if necessary, so the state and spectral norms do not exceed $0.095/(1+0.25j)$ and $0.014/(1+0.29j)$. \newpage
 \subt{Pilot tuning and discovery sample}
-Preliminary trials with seeds 7 and 11 showed large late jumps. Gains, caps and the allocation schedule were fixed before running the evaluation seeds. Each discovery configuration uses the same 12 replicate labels, 101--112, with separate streams by method, mode, budget and noise setting. Qiskit Aer uses a statevector internally to sample circuits. The optimizer receives counts only. Seven runs with repeated job seeds were rerun with disjoint seed blocks before scoring. The optimizer queries no analytic probability or noiseless objective.
+Preliminary trials with seeds 7 and 11 showed large late jumps. Gains, caps and the allocation schedule were fixed before running the evaluation seeds. Each discovery configuration uses the same 12 replicate labels, 101--112, with separate streams by method, mode, budget and noise setting. In discovery and replication, Qiskit Aer uses a statevector internally. The compiled searches in Sec.~13 use density matrices. The optimizer receives counts only. Seven runs with repeated job seeds were rerun with disjoint seed blocks before scoring. The optimizer queries no analytic probability or noiseless objective.
 \subt{A control without matrix derivatives}
 Simultaneous perturbation stochastic approximation (SPSA) [9] uses two ancilla estimates per update. Let $D$ be diagonal with entries 0.055 for the state and 0.012 for the spectrum. For independent random signs $\Delta_i=\pm1$, probe $\pm cD\Delta$. At iteration $i=0,\ldots,79$,
 \begin{align}
@@ -380,33 +380,93 @@ At $10.5t_M$ and $N=128$ (31.25~ms), the network yields 248~Hz and 210~s$^{-1}$ 
 
 Injecting the 248~Hz fit into 22 off-source windows and refitting gave 242--256~Hz and 170--250~s$^{-1}$. This checks sensitivity to noise. It yields no posterior or overtone identification.
 \twocolumn[{\begin{minipage}{.999\textwidth}
-{\LARGE\sffamily\bfseries\color{ink}Circuit errors and classical cost\par}\vspace{6pt}\ruleline\vspace{5pt}
+{\LARGE\sffamily\bfseries\color{ink}Where circuit errors enter the search\par}\vspace{6pt}\ruleline\vspace{5pt}
+\centering
+\includegraphics[width=.993\textwidth]{figures/readouts.pdf}
+\begin{minipage}{.99\textwidth}
+\capline{8}{Logical circuits for a single residual query. $P(\theta)$ prepares Eq.~(11) on $q_1q_0$ and $U$ is the block encoding in Eq.~(15). Each $Z$ box measures a qubit in the computational basis. In B, two additional CNOTs encode the same flag, followed by classical majority decoding.}
+\end{minipage}
 \end{minipage}}]
-\sect{12}{Gate noise at fixed points}
-All feedback runs above use ideal gates. To test how this assumption affects the readout comparison, I simulated compiled circuits at the initial, fitted and 5\% detuned points of each mode. The fit comes from BFGS and the detuned state from a classical singular-value decomposition, as in the earlier ordering test.
+\sect{12}{Noise model and controls}
+Discovery and replication used ideal gates. I next studied noisy CNOTs at fixed points and throughout the search.
 
-After each CNOT on pair $A,B$ I applied
+I compiled to $\{R_z,\sqrt X,X,\mathrm{CX}\}$ with all-to-all connectivity, optimization level 1 and seed 19. After each CNOT on pair $A,B$, including the two extra gates in Fig.~8B, I applied [18]
 \begin{equation}
  \rho\longmapsto (1-\lambda)\rho+
  \lambda\frac{I_{AB}}{4}\otimes\operatorname{Tr}_{AB}\rho .
 \end{equation}
-Qiskit Aer supplied exact density-matrix probabilities. I applied independent bit errors analytically. For fitted and detuned zero probabilities $p_f,p_d$, the ratio of the expected gap to its sampling standard deviation is
+Mixing weight $\lambda$ corresponds to total nonidentity Pauli probability $15\lambda/16$. One-qubit gates are ideal.
+
+\subt{Separation at fixed points}
+At the start, BFGS fit and 5\% detuned competitor of each mode, I applied readout errors analytically to exact density-matrix populations. For fitted and detuned zero probabilities $p_f,p_d$, the gap in units of sampling standard deviation is
 \begin{equation}
  G=\frac{(p_d-p_f)\sqrt{S}}{\sqrt{p_d(1-p_d)+p_f(1-p_f)}} .
 \end{equation}
-\begin{center}
-\includegraphics[width=.99\columnwidth]{figures/gates.pdf}
-\end{center}
-\capline{8}{Modeled $G$ at $S=9,216$ per candidate and 1\% readout flips. Teal shows the three-qubit ancilla and purple the five-qubit vote. No shots were drawn in this diagnostic.}
-At $\lambda=0$ the vote raises $G$ from 0.235 to 1.105 for 220 and from 0.070 to 0.380 for 221. With only 0.1\% CNOT depolarization, the voted ratios fall to 0.284 and 0.084. Noise can even increase the raw gap through circuit-dependent bias while reducing its separation in sampling units.
-
-The vote adds two CNOTs to the 24 in the original ancilla circuit. Both compiled starts have depth 109 under the same all-to-all assumptions. The value of $\lambda$ describes an assumed channel. I used no device calibration. These fixed-point calculations cannot predict the success rates of full searches with gate errors.
-
-The three-bit code suppresses independent errors in the recorded labels. Errors during the preparation of $U\ket{0}\ket{\psi}$ can change the probability being encoded. The three recorded bits then agree even when the circuit has prepared the wrong distribution.
+{\centering\includegraphics[width=.90\columnwidth]{figures/gates.pdf}\par}
+\capline{9}{Modeled $G$ at $S=9,216$ per candidate and 1\% readout flips. Teal shows the three-qubit flag and purple the five-qubit vote. This diagnostic uses no sampled shots.}
+With ideal gates, voting raises $G$ from 0.235 to 1.105 for 220 and from 0.070 to 0.380 for 221. At $\lambda=0.001$, the voted ratios fall to 0.284 and 0.084. Bias can enlarge the raw gap even as its resolution falls.
 \newpage
+\subt{Can the first probes resolve a direction?}
+I also evaluated the first 16 optimizer probes analytically. Define $d_i=p_{i,+}-p_{i,-}$ for decoded probabilities along direction $i$ and
+\begin{equation}
+ R=\frac{\sqrt{S\sum_i d_i^2}}
+ {\sqrt{\sum_{i,\pm}p_{i,\pm}(1-p_{i,\pm})}} .
+\end{equation}
+This compares the mean contrast norm with its root-mean-square sampling error at $S=9,216$.
+
+For 221 with voting and 1\% readout flips, $R$ falls from 0.470 to 0.112 and 0.052 as $\lambda$ rises from 0 through 0.001 to 0.005. At 0.001 the cosine with the ideal contrast remains 0.9991. The contrast amplitude changes by less than 1\% as the noise grows by a factor of 4.2. At 0.005 the mean spectral step before clipping rotates by $26.7^\circ$ relative to the ideal step. Both diagnostics run outside the optimizer.
+\sect{13}{Noisy optimization}
+I crossed the two modes and two readouts with $\lambda\in\{0,0.001,0.005\}$ and symmetric assignment probabilities $e\in\{0,0.01\}$. The 24 combinations, including noiseless controls, used 20 independent streams each (501--520). I retained the starts, QR preconditioner, ten paired steps and final-iterate criterion from replication.
+
+Qiskit Aer sampled every compiled circuit using its density-matrix backend. Each run used 160 probes and ten independent monitors at 9,216 shots each. Only probe histograms entered the updates. No exact probability, reference frequency or monitor selected a step. For decoded zero probability $p$,
+\begin{equation}
+ \widehat C=\frac{4k}{S},\quad
+ \mathbb{E}[\widehat C]=4p,\quad
+ \operatorname{Var}(\widehat C)=\frac{16p(1-p)}S .
+\end{equation}
+With gate errors $4p-C$ can vary by trial. Equation~(27) assumes error-free encoding. The five-qubit runs therefore decode the full three-bit histogram.
+\twocolumn[{\begin{minipage}{.999\textwidth}
+{\LARGE\sffamily\bfseries\color{ink}End-to-end searches with noisy CNOTs\par}\vspace{6pt}\ruleline\vspace{5pt}
+\centering
+\includegraphics[width=.993\textwidth]{figures/gate_progress.pdf}
+\begin{minipage}{.99\textwidth}
+\capline{10}{Median relative complex error over 20 paired searches per curve. Lines join recorded checkpoints. Each panel fixes the mode and assignment error $e$. The horizontal dotted line marks 1\%. Each Qiskit Aer density-matrix search used 1,566,720 simulated shots.}
+\end{minipage}
+\begin{minipage}{.99\textwidth}
+\tabline{3}{All compiled searches. $e$ and $\lambda$ are percentages. Error columns have the units of Table~1. $E$, $L$ and $W$ follow Table~2. Hits refer to final iterates and intervals are 95\% Wilson bounds on hit rates. Continuous entries are medians. The monitor gives $10^3\widehat C$ at termination. Time is elapsed seconds per run.}
+\end{minipage}
+{\small\setlength{\tabcolsep}{2.25pt}
+\begin{tabular*}{.99\textwidth}{@{\extracolsep{\fill}}rrrrrrrrrrrrrrr@{}}
+\toprule
+Mode & $e$ & $\lambda$ & Read & $|\Delta f|$ & $|\Delta\tau|$ & $10^3|\Delta\Om|$ & $\epsilon$ (\%) & Hits & CI (\%) & $E$ & $L$ & $W$ & Monitor & Time\\
+\midrule
+\rawinput gate_results.tex
+\bottomrule
+\end{tabular*}\par}
+\vspace{6pt}
+\end{minipage}}]
+\subt{Single readout and voting}
+With ideal gates and 1\% bit flips, voting raised the hit count from 1 to 6 for 220 and from 2 to 4 for 221. At $\lambda=0.001$ with the same readout errors, the two protocols tied at 4 of 20 for 220 and 1 of 20 for 221.
+\newpage
+\subt{What changes with depolarization?}
+With perfect assignment, the three-qubit 220 search went from 14 hits to none at either nonzero $\lambda$. For 221 at $\lambda=0.001$, eight voting runs reached the target along the way. All eight lost it by the final step.
+\twocolumn[{\begin{minipage}{.999\textwidth}
+{\LARGE\sffamily\bfseries\color{ink}Changes in the probability of recovery\par}\vspace{6pt}\ruleline\vspace{5pt}
+\centering
+\includegraphics[width=.993\textwidth]{figures/gate_changes.pdf}
+\begin{minipage}{.99\textwidth}
+\capline{11}{All 40 comparisons from Table~3. Each difference uses independent groups. Teal circles denote 220 and orange squares denote 221. Row labels give qubit count $q$ and noise parameters in percent as indicated. A changes the readout. B increases $\lambda$ from zero at fixed $q,e$. C increases $e$ from zero to 1\% at fixed $q,\lambda$. Bars are unadjusted 95\% Newcombe intervals [12].}
+\end{minipage}
+\end{minipage}}]
+\sect{14}{Discussion}
+\subt{A larger budget for the first step}
+With voting, $e=0.01$ and $\lambda=0.001$, I used the known channel to match the ideal-gate ratio in Eq.~(34). Choosing $S'=\operatorname{round}[9,216(R_0/R_\lambda)^2]$ gave 57,693 and 161,872 shots per probe. I repeated only the first 16 probes in 20 fresh trials per mode.
+
+For 220 and 221 the observed RMS contrast errors around their noisy expectations were 0.000610 and 0.000383. The model predicted 0.000624 and 0.000353. These 70,260,800 separate shots test sampling precision for one step. They supply no new search endpoints.
+
 \subt{A matched classical benchmark}
 A classical calculation can apply a two-variable root solver directly to the real and imaginary parts of $\det T$. I used the same two frequency guesses as Eq.~(18) for this solver and for the statevector baseline.
-\tabline{3}{Warmed times over 20 runs in ms. Calls count function evaluations. The last column is the interquartile range.}
+\tabline{4}{Warmed times over 20 runs in ms. Calls count function evaluations. The last column is the interquartile range.}
 \begin{center}\small\setlength{\tabcolsep}{3pt}
 \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llrrr@{}}
 \toprule
@@ -417,7 +477,11 @@ Mode & Solver & Calls & Median & IQR\\
 \end{tabular*}
 \end{center}
 I warmed both solvers, alternated their order and cleared the matrix cache before each timing. Clocks include classical preprocessing. The classical roots agree with \texttt{qnm} within $8\times10^{-16}$.
-\sect{13}{Discussion}
+
+\newpage
+\subt{Uncertainty in the compiled searches}
+At either nonzero $\lambda$, every vote-minus-single interval includes zero. Some point estimates reverse direction. For example, with $e=0.01$ and $\lambda=0.005$, voting lost two 220 hits and gained three 221 hits. With 20 trials, even 0 hits allows a 95\% Wilson upper bound of 16\%. These comparisons share groups and are exploratory.
+
 \subt{Shot efficiency in the discovery experiment}
 The initial errors are 4.53\% and 2.40\%. At 97,920 shots both paired ancilla protocols missed every target at termination. SPSA scored three hits for 221, but its median error exceeded the initial one.
 
@@ -425,9 +489,10 @@ With 16 times the shots, the uniform ancilla gave median errors of 0.76\% and 1.
 
 Adaptive allocation lowered the high-budget 221 median from 1.02\% to 0.92\%, with six hits in both cases. It lost two hits for 220. At a relaxed 2\% threshold, uniform and adaptive allocation succeeded 12 and 12 times for 220, then 10 and 11 times for 221. With 12 seeds the intervals overlap widely. Neither schedule consistently led.
 
-SPSA had no high-budget hits. This tests one gain schedule. It cannot establish that a search requires matrix derivatives.
+SPSA had no high-budget hits under the one gain schedule tested.
 \subt{Can a zero count tell us when to stop?}
-In the initial 12 ideal high-budget 221 searches with uniform ancilla readout, ten runs reached 1\% error at some checkpoint. Four subsequently lost it. The final monitor recorded $k=0$ for eleven runs, five of which missed the target. For 220, three of eight zero-count endpoints missed. A zero count cannot certify convergence, and choosing a checkpoint by its reference error would leak the answer.
+In discovery, ten uniform ideal ancilla runs reached 1\% for 221 at high budget. Four lost it by the end. Among final monitors with $k=0$, five of eleven missed 221 and three of eight missed 220. A zero count cannot certify convergence.
+
 
 \twocolumn[{\begin{minipage}{.999\textwidth}
 {\LARGE\sffamily\bfseries\color{ink}Interpretation and limitations\par}\vspace{6pt}\ruleline\vspace{5pt}
@@ -437,28 +502,28 @@ In the uniform ideal ancilla replication, 36 overtone runs attained the target a
 
 The paired identity control isolates the role of local scaling more closely than SPSA does. Its failure at the final checkpoint shows that the extra qubit alone did not secure convergence under the selected gains. It leaves open how well a separately tuned method without matrix derivatives might perform.
 \subt{Resources}
-The 240 discovery searches used 40,800 objective evaluations and 235,008,000 simulated shots. Including replication, the 720 searches used 122,400 evaluations and 987,033,600 shots. This accounting excludes the earlier fixed-state ordering experiment. I report the success rates of the two cohorts separately.
+The 240 discovery searches used 235,008,000 simulated shots. Replication and the compiled experiment each used 752,025,600 shots across 480 searches. Together the 1,200 searches required 204,000 cost evaluations and 1,739,059,200 shots. This excludes the ordering and first-step tests. I report success rates separately for all three samples.
 
-A paired Pauli search executed 1,530 circuits and an ancilla search 170. I compiled the starting circuits to $\{R_z,\sqrt{X},X,\mathrm{CX}\}$ with all-to-all connectivity, optimization level 1 and seed 19. Including measurement, the nine Pauli settings have depths 26--28 and six CNOTs per shot. The ancilla circuit has depth 109 and 24 CNOTs.
+A paired Pauli search executed 1,530 circuits and an ancilla search 170. At the common start the Pauli settings have depths 26--28 including measurement and six CNOTs each. Across 81,600 compiled queries in Table~3, depth was 109 throughout, with 24 CNOTs for a single flag and 26 for voting.
 
-For the uniform ideal ancilla in Table~1, dividing total high-budget shots by hits gives 2,350,080 shots per success for 220 and 3,133,440 for 221, excluding any cost of verification.
+For the uniform ideal ancilla in Table~1, the high budget gives 2,350,080 shots per success for 220 and 3,133,440 for 221, excluding any cost of verification.
 
-Table~1 times are single campaign runs on a shared host. Initial classical lookups took 1.74 and 1.32~s including setup. Warmed exact searches took 0.40 and 0.16~s. Caching and batching differ. These timings provide no evidence of quantum advantage.
-\sect{14}{Limitations}
-The feedback experiments cover one spin, two starting points and two budgets. At termination the target was the closest of our three reference roots in every run. The local design supplies little information about switching on longer spin paths. The spin 0.90 example shows why wider continuation tests should check both mode identity and residual.
+Tables~1 and 3 give median wall time per run on a shared host. Initial classical lookups took 1.74 and 1.32~s including setup. Warmed exact searches took 0.40 and 0.16~s. Caching and batching differ. These timings provide no evidence of quantum advantage.
+\sect{15}{Limitations}
+Feedback was tested at one spin, two starts and two budgets. All endpoints remained nearest their target among three reference roots. Local trials say little about switching across spins. The $\chi=0.90$ example shows why checking the residual alone is insufficient.
 
-Classical angular diagonalization, tail elimination, state coordinates and dense construction of $U$ remain necessary in this implementation. The paired searches also exploit a classical Jacobian. A direct classical solve is simpler for four amplitudes. The optimization runs omit gate errors, coherence loss and connectivity costs. No circuit ran on quantum hardware.
+Classical angular diagonalization, tail elimination, state coordinates and dense construction of $U$ remain necessary in this implementation. The paired searches also exploit a classical Jacobian. A direct classical solve is simpler for four amplitudes. The compiled runs include CNOT depolarization and independent readout flips. They omit routing, decoherence during idle periods, coherent errors and correlated assignment errors. No circuit ran on hardware.
 \newpage
-\sect{15}{Conclusions}
-The ancilla guided all eight parameters of a local search. At high shot count with classical preconditioning, it recovered both modes more often than Pauli measurements. Voting partly restored performance after readout errors, especially for 220. Its value under realistic gate noise remains an open question. The direct determinant solve is the more economical route to these frequencies.
+\sect{16}{Conclusions}
+The ancilla guided all eight parameters of a local search. At high shot count with classical preconditioning, it recovered both modes more often than Pauli measurements. Voting partly restored performance after readout errors, especially for 220. Under the two nonzero CNOT mixing weights, the data show no clear voting benefit. The first-probe calculation suggests that additional shots can reduce sampling scatter, while gate bias remains. The direct classical solve remains more economical.
 
 A single damped sinusoid describes one component of the GW250114 data over short windows. The fitted frequency varies with the window by more than the numerical Kerr error. Separating an overtone would require a multi-mode analysis with calibrated uncertainty.
 \subt{Reproducibility}
-The archive separates the earlier spin sweep and ordering records (\texttt{data/}) from the discovery and replication samples (\texttt{experiments/} and \texttt{replication/}). Both cohorts retain counts, parameters, seeds and histories. Separate scripts attach reference errors. The folders \texttt{strain/} and \texttt{gates/} contain calibrated excerpts and circuit records. Run \texttt{paper\_assets.py} for the figures and tables.
+The archive retains the earlier records in \texttt{data/}. Raw counts, parameters, seeds and histories for the three search samples are in \texttt{experiments/}, \texttt{replication/} and \texttt{gate\_runs/}. Scoring runs separately. The folders \texttt{strain/} and \texttt{gates/} hold calibrated excerpts and 12 fixed circuit examples. Run \texttt{paper\_assets.py} to rebuild the plots and tables.
 \par\addvspace{9pt}\noindent{\large\sffamily\bfseries\color{ink}References}\par\smallskip
-{\small\raggedright\setlength{\parskip}{1.5pt}\setlength{\parindent}{0pt}
-\doiref{1}{10.1103/kw5g-d732}{LVK, GW250114. Testing Hawking's area law and the Kerr nature of black holes. Phys. Rev. Lett. \textbf{135}, 111403 (2025), p.~4.}
-\doiref{2}{10.1103/6c61-fm1n}{LVK, Black hole spectroscopy and tests of general relativity with GW250114. Phys. Rev. Lett. \textbf{136}, 041403 (2026), p.~5.}
+{\small\raggedright\setlength{\parskip}{1pt}\setlength{\parindent}{0pt}
+\doiref{1}{10.1103/kw5g-d732}{LVK, Phys. Rev. Lett. \textbf{135}, 111403 (2025), p.~4.}
+\doiref{2}{10.1103/6c61-fm1n}{LVK, Phys. Rev. Lett. \textbf{136}, 041403 (2026), p.~5.}
 \doiref{3}{10.1086/152444}{S.~A. Teukolsky, Astrophys. J. \textbf{185}, 635 (1973).}
 \doiref{4}{10.1098/rspa.1985.0119}{E.~W. Leaver, Proc. R. Soc. A \textbf{402}, 285 (1985).}
 \doiref{5}{10.1103/PhysRevD.90.124021}{G.~B. Cook and M. Zalutskiy, Phys. Rev. D \textbf{90}, 124021 (2014).}
@@ -469,10 +534,11 @@ The archive separates the earlier spin sweep and ordering records (\texttt{data/
 \doiref{10}{10.22331/q-2020-05-11-263}{J.~M. K\"ubler et al., Quantum \textbf{4}, 263 (2020).}
 \doiref{11}{10.1080/01621459.1927.10502953}{E.~B. Wilson, J. Am. Stat. Assoc. \textbf{22}, 209 (1927).}
 \par\hangindent=1.9em\hangafter=1\noindent\makebox[1.9em][l]{[12]}\href{https://pubmed.ncbi.nlm.nih.gov/9595617/}{R.~G. Newcombe, Stat. Med. \textbf{17}, 873 (1998).\textcolor{teal}{\enspace\textsf{PMID}}}\par
-\doiref{13}{10.1103/PhysRevA.105.012419}{R. Hicks et al., Active readout-error mitigation. Phys. Rev. A \textbf{105}, 012419 (2022).}
-\doiref{14}{10.1103/PhysRevD.103.124041}{A. Ghosh, R. Brito and A. Buonanno, Constraints on quasinormal-mode frequencies with LIGO-Virgo binary--black-hole observations. Phys. Rev. D \textbf{103}, 124041 (2021), Table II.}
+\doiref{13}{10.1103/PhysRevA.105.012419}{R. Hicks et al., Phys. Rev. A \textbf{105}, 012419 (2022).}
+\doiref{14}{10.1103/PhysRevD.103.124041}{A. Ghosh, R. Brito and A. Buonanno, Phys. Rev. D \textbf{103}, 124041 (2021), Table II.}
 \doiref{15}{10.1016/j.softx.2021.100658}{R. Abbott et al., SoftwareX \textbf{13}, 100658 (2021).}
 \doiref{16}{10.7935/1g4j-2028}{GWOSC, GW250114\_082203, O4 discovery data.}
 \doiref{17}{10.7935/82H3-HH23}{GWOSC, GW150914, GWTC-1 strain release.}
+\par\hangindent=1.9em\hangafter=1\noindent\makebox[1.9em][l]{[18]}\href{https://qiskit.github.io/qiskit-aer/stubs/qiskit_aer.noise.depolarizing_error.html}{Qiskit Aer, depolarizing channel convention. \textcolor{teal}{\textsf{API}}}\par
 }
 \end{document}
