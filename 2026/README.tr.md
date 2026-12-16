@@ -2,6 +2,12 @@
 
 **Çağıl Benibol** · University of Cologne · 2026
 
+## Yeni araştırma · Kerr devre maliyeti ve ölçeklenebilirlik
+
+**[Etkileşimli crossover araştırması](https://tihulu.github.io/400-Project-METU/2026/crossover/)** — SVD kullanmayan üç köşegenli kodlama, 32 satırda 455 yerine 248 CNOT ve 64 satırda 1.847 yerine 464 CNOT kullanıyor. Karşılaştırılan devreler sırasıyla bir ve iki yardımcı kübit kullanıyor. 864 ana arama, 96 ek ölçüm aralığı denemesi ve 480 tam sonlu matris araması ideal binom örneklemesiyle gerçekleştirildi. Ayrı 20 devre Qiskit Aer'de çalıştırıldı. Klasik Leaver çözümü yaklaşık 1 ms sürdü. Devre maliyetinde crossover gözlendi, toplam hesaplama süresinde kuantum avantajı gösterilmedi.
+
+[İngilizce makale](crossover/paper/Crossover.pdf) · [Çalıştırılmış notebook](crossover/Crossover.ipynb) · [Kod ve veriler](crossover/) · [Tam ZIP](https://tihulu.github.io/400-Project-METU/2026/crossover/Kerr-Crossover.zip)
+
 [English](README.md) · **Türkçe**
 
 Açık sınır koşullarıyla [Kerr titreşimlerini](https://tihulu.github.io/400-Project-METU/2026/ringdown/tr.html) inceleyen çalışma, 220 ve 221 modlarını GW250114 ile karşılaştırıyor. [Kod ve sayımlar](https://github.com/Tihulu/400-Project-METU/tree/main/2026/ringdown/) · [Jupyter defteri](https://github.com/Tihulu/400-Project-METU/blob/main/2026/ringdown/Ringdown.tr.ipynb) · [İngilizce makale](https://github.com/Tihulu/400-Project-METU/blob/main/2026/ringdown/paper/Ringdown.pdf)

@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where does the crossover occur? · Kerr ringdown</title>
+<meta name="author" content="Çağıl Benibol">
+<meta name="description" content="Explore compiled circuit sizes, finite-shot search accuracy and timing limits in a Kerr quasinormal-mode calculation.">
+<style>@@CSS@@</style>
+</head>
+<body>
+<header id="top">
+<nav class="wrap">
+<a href="https://tihulu.github.io/400-Project-METU/2026/ringdown/" class="brand"><svg viewBox="0 0 46 36" width="46" height="36" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" transform="rotate(-24 23 18)"><ellipse cx="23" cy="18" rx="22" ry="7"/><circle cx="23" cy="18" r="13"/><circle cx="23" cy="18" r="8" fill="currentColor"/></g></svg>Kerr ringdown</a>
+<div class="links"><a href="#circuits">Circuits</a><a href="#search">Searches</a><a href="#roots">Roots</a><a href="#time">Timing</a></div>
+</nav>
+<div class="wrap hero">
+<div>
+<div class="tag">Kerr modes &nbsp; / &nbsp; Resource scaling</div>
+<h1>Where does the<br><em>crossover</em> occur?</h1>
+<p class="intro">The sparse encoder first uses fewer controlled‑X gates at <strong>five system qubits</strong>. Does a smaller circuit also mean a faster route to a black hole’s ringdown frequency?</p>
+<p class="finding">A wall-clock advantage over the classical solver remains unproven.</p>
+<div class="byline"><b>Çağıl Benibol</b><br>Department of Physics, University of Cologne, Germany</div>
+</div>
+<figure class="lead">
+<div class="bar"><span class="tag">Encoder only</span><div class="switch" role="group" aria-label="Circuit metric"><button id="cx">CX gates</button><button id="depth">Depth</button></div></div>
+<div class="legend"><span>● &nbsp; Dense SVD</span><span>◆ &nbsp; Sparse</span></div>
+<div id="circuitPlot" class="plot"></div>
+<figcaption id="crossing" aria-live="polite"></figcaption>
+</figure>
+</div>
+<noscript>Enable JavaScript to explore the embedded data offline.</noscript>
+</header>
+<div class="rail">
+<div class="wrap bar">
+<div class="field"><span>Mode</span><div class="switch" role="group" aria-label="Target mode"><button id="m220" title="Fundamental">220</button><button id="m221" title="First overtone">221</button></div></div>
+<div class="field"><span>System qubits <i>q</i></span><div class="switch" role="group" aria-label="System qubits"><button id="q2">2</button><button id="q3">3</button><button id="q4">4</button><button id="q5">5</button><button id="q6">6</button></div></div>
+<div class="field"><span>Rows retained</span><output id="rows"></output></div>
+</div>
+</div>
+<main>
+<section class="wrap" id="circuits">
+<div class="tag">01 &nbsp; / &nbsp; Qiskit compilation</div>
+<h2>Two circuits, one probability</h2>
+<p>For a spinning black hole, the ringdown frequencies solve a recurrence with outgoing waves at infinity and ingoing waves at the horizon. We eliminate the tail of its 193 equations and retain <i>D</i> = 2<sup>q</sup> rows. Either encoder can measure the squared residual of the resulting row-normalized matrix <i>T</i>.</p>
+<div class="notation" id="start"></div>
+<div class="pair">
+<article>
+<div class="bar"><h3>Dense SVD</h3><span class="tag" id="denseWires"></span></div>
+<div class="resources" id="denseStats"></div>
+<div class="eq">T/2 = UΣV† &nbsp; · &nbsp; P(0) = ‖ΣV†ψ‖²</div>
+<p>A classical singular value decomposition supplies V† and the angles 2 arccos σⱼ. The flag preserves the norm without applying U. The decomposition already identifies a minimizing state at each trial frequency.</p>
+</article>
+<article class="sparse">
+<div class="bar"><h3>Sparse bands</h3><span class="tag" id="sparseWires"></span></div>
+<div class="resources" id="sparseStats"></div>
+<div class="eq">⟨00|W|00⟩ = T/2 &nbsp; · &nbsp; P(00) = ‖Tψ‖²/4</div>
+<p>Two flags select the three nonzero bands. Controlled shifts and row rotations implement the actual block T/2 using the matrix entries directly. The fourth label has zero weight in each row state.</p>
+</article>
+</div>
+<p class="small">Compiled at the starting frequency with all-to-all connectivity, level 1 and the rz, sx, x, cx basis. Counts exclude state preparation, routing, readout and voting. Each circuit stands alone. The dashed lines above guide the eye between discrete sizes.</p>
+<details><summary>Check the probability with independent Aer shots</summary>
+<p>For an equal-amplitude input at the selected start, the successful flag count k out of S shots estimates p = ‖Tψ‖²/4. Each circuit has its own ideal Qiskit Aer sample. These checks are separate from the searches below. Nineteen of 20 pointwise 95% Wilson intervals cover the prediction. The sparse circuit for mode 220 at q = 2 is the exception.</p>
+<div id="anchors" class="tablewrap"></div></details>
+</section>
+<section class="wrap" id="search">
+<div class="tag">02 &nbsp; / &nbsp; Finite-shot simulation</div>
+<h2>How often does the search succeed?</h2>
+<p>Increasing the number of amplitudes also increases the number of directions to probe. Keep the total budget fixed or spend more shots to keep the same shot count for each probe.</p>
+<div class="policy switch" role="group" aria-label="Shot strategy"><button id="fixed">Fixed total</button><button id="per_probe">Fixed shots per probe</button></div>
+<div class="dual">
+<figure>
+<div class="bar"><h3>Final success</h3><span class="small">95% Wilson intervals</span></div>
+<div class="legend"><span>● &nbsp; Fixed total</span><span>◆ &nbsp; Fixed per probe</span></div>
+<div class="plot" id="successPlot"></div>
+<figcaption id="successNote"></figcaption>
+</figure>
+<article class="result" aria-live="polite">
+<div class="tag" id="choice"></div><div id="hits"></div><dl id="runStats"></dl>
+</article>
+</div>
+<div class="eq">ε = |z − z<sub>ref</sub>| / |z<sub>ref</sub>| &nbsp; · &nbsp; Ĉ = 4k/S &nbsp; · &nbsp; S<sub>run</sub> = 10 (4D S<sub>probe</sub> + 9,216)</div>
+<p>A hit at step ten requires ε ≤ 1% and the target to be the nearest of modes 220, 221 and 222. References enter only in scoring. The intervals describe binomial sampling uncertainty in 48 trials per setting. The two budgets share the same 48 trials per mode at q = 2.</p>
+<p id="exactNote"></p>
+<details><summary>Can smaller probes recover the 221 mode?</summary>
+<p>For the first overtone with <i>d</i> = 64, we moved the two probes closer to their center while keeping the update rule unchanged. With exact probabilities, the final relative error fell from @@ORIG@@ to @@SMALL@@ when we divided each probe radius by eight.</p>
+<p>In 96 additional searches with 9,216 simulated shots per probe, success was @@BASEHITS@@ at the original radius and @@NEWHITS@@ at one eighth. Closer probes reduce finite-difference bias but make their count difference harder to resolve. This exploratory check found no clear gain with finite shots.</p></details>
+<details><summary>What drives an update?</summary>
+<p>The initial state extends four recurrence coefficients by solving the lower equations. A classical QR factorization of the local residual Jacobian preconditions 2D real directions. Positive and negative probes supply count differences for a clipped update. The 9,216-shot monitor after each step has no influence on the next step.</p>
+<p>NumPy draws binomial counts from ideal flag probabilities. Only counts pass from the simulator to the update. The two encoders have the same probabilities in this model, so a single search experiment covers both. These simulations exclude circuit noise and hardware. CPU time measures the simulation itself.</p></details>
+</section>
+<section class="wrap" id="roots">
+<div class="tag">03 &nbsp; / &nbsp; Classical benchmark</div>
+<h2>Changing the radial cutoff</h2>
+<p>Now vary the last radial index <i>N</i>. This changes the accuracy of the continued fraction. Changing <i>D</i> in the circuit study keeps <i>N</i> = 192 and the same underlying root equation, up to rounding and away from tail poles.</p>
+<div class="dual">
+<figure>
+<div class="bar"><h3>Relative error</h3><span class="small">vs. qnm · log scales</span></div>
+<div class="plot" id="rootPlot"></div>
+<figcaption>Each dot is a computed scalar root. The plateau near machine precision limits what the comparison can resolve.</figcaption>
+</figure>
+<article class="result">
+<div class="bar"><label for="cut">Last index</label><output id="nLabel" for="cut"></output></div>
+<input type="range" min="0" max="11" step="1" value="6" id="cut">
+<dl id="rootStats" aria-live="polite"></dl>
+</article>
+</div>
+<div class="eq">b<sub>N</sub> = β<sub>N</sub> &nbsp; · &nbsp; b<sub>j</sub> = β<sub>j</sub> − α<sub>j</sub> γ<sub>j+1</sub> / b<sub>j+1</sub></div>
+<p class="small">Backward elimination replaces the final diagonal at j = D − 1. The classical benchmark directly solves the scalar Leaver fraction, inverted at overtone n = 0 or 1, with SciPy’s hybrid method. The angular cutoff is 12. Timings are warm CPU medians on the study host.</p>
+<h3>What if the register holds the entire radial matrix?</h3>
+<p>In a separate experiment, we ended the recurrence at <i>N</i> = <i>D</i> − 1. This removes the exterior tail. Here only the mode and system qubit buttons above change the result. Across 480 additional searches, each run used 1,566,720 simulated shots and ten updates with the same QR rule.</p>
+<p id="unreduced" aria-live="polite"></p>
+<p class="small">Both targets use a 1% relative error tolerance on the complex root. The qnm comparison also requires the intended nearest mode. A short recurrence can bias the root itself. At D = 4 for mode 221, the two 1% regions do not even overlap.</p>
+</section>
+<section id="time">
+<div class="wrap">
+<div class="tag">04 &nbsp; / &nbsp; Hypothetical timing</div>
+<h2>What would it take to be faster?</h2>
+<p>Consider a serial device with zero overhead. To finish a single search in less time than the measured scalar solve at N = 192, every shot must take less than the threshold on average.</p>
+<div class="dual">
+<div>
+<div class="tag" id="boundName"></div>
+<div id="bound"></div>
+<div class="eq">t<sub>shot</sub> &lt; t<sub>classical</sub> / S<sub>run</sub></div>
+<p id="retries"></p>
+</div>
+<article class="result">
+<div class="bar"><label for="duration">Assumed time per shot</label><output id="durationLabel" for="duration"></output></div>
+<input type="range" min="-400" max="500" step="1" value="0" id="duration">
+<div class="bar small"><span>0.1 ps</span><span>log scale</span><span>100 μs</span></div>
+<dl id="timeStats"></dl>
+<p id="timeVerdict" aria-live="polite"></p>
+</article>
+</div>
+<p id="host"></p>
+<p class="small">This projection omits state preparation, compilation, control, reset, communication, classical QR and verification costs. No device speed was measured. A lower CX count alone cannot establish a time advantage.</p>
+</div>
+</section>
+</main>
+<footer class="wrap bar"><a href="https://tihulu.github.io/400-Project-METU/2026/ringdown/">← &nbsp; A Two-Qubit Search for Kerr Ringdown Modes</a><a href="#top">Top ↑</a></footer>
+<script id="data" type="application/json">@@TABLES@@</script>
+<script>@@JS@@</script>
+</body>
+</html>
