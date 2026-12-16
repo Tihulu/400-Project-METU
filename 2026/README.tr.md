@@ -2,6 +2,10 @@
 
 [English](README.md) · **Türkçe**
 
+**[Eğri uzayda dalgalar · Etkileşimli laboratuvarı aç](https://tihulu.github.io/400-Project-METU/2026/cavities/?lang=tr)**
+
+Aynayı kaydır, Hamiltonyeni Pauli terimlerinden oluştur ve bir ölçüm simülasyonunda hangi frekansların iki geometriyi ayırt etmeye yaradığını dene.
+
 [Çalıştırılmış Türkçe notebook](PHYS400-2026.tr.ipynb) · [İngilizce makale](paper/Matched-Cavities.pdf) · [LaTeX kaynağı](paper/Matched-Cavities.tex) · [Sonuçlar](results/)
 
 İki küresel ayna arasına hapsolan bir dalga belirli frekanslarda duran dalgalar oluşturur. Yalnızca frekansların oranlarını biliyorsak aynaların konumunu ve aralarındaki uzayın geometrisini bulabilir miyiz?

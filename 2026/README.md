@@ -2,6 +2,10 @@
 
 **English** · [Türkçe](README.tr.md)
 
+**[Waves in curved space · Open the interactive lab](https://tihulu.github.io/400-Project-METU/2026/cavities/)**
+
+Move a mirror, build the Hamiltonian from Pauli terms and test which frequencies can distinguish two geometries in a simulated measurement.
+
 [Open the executed notebook](PHYS400-2026.ipynb) · [Read the paper](paper/Matched-Cavities.pdf) · [LaTeX source](paper/Matched-Cavities.tex) · [Results](results/)
 
 A wave trapped between two spherical mirrors forms standing waves at specific frequencies. If we know only their ratios, can we infer where the mirrors are and which geometry lies between them?
