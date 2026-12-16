@@ -1,0 +1,57 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+#optimizer-lab{--vb-line:#31495b}
+#optimizer-lab p{max-width:85ch;overflow-wrap:anywhere}
+#optimizer-lab .vb-board{padding:clamp(16px,3vw,34px);border:1px solid var(--vb-line);border-radius:16px;background:var(--panel)}
+#optimizer-lab .vb-nav,#optimizer-lab .vb-buttons,#optimizer-lab .vb-controls,#optimizer-lab .vb-legend{display:flex;align-items:center;gap:12px 18px;flex-wrap:wrap;margin:20px 0}
+#optimizer-lab .vb-nav{gap:7px;position:static;width:auto}
+#optimizer-lab .vb-nav a{color:var(--body);font-size:15px;font-weight:600;line-height:1.35;padding:9px 14px;border:1px solid #465d70;border-radius:20px}
+#optimizer-lab .vb-nav a[aria-current=true],#optimizer-lab #vb-download{background:var(--green);color:#082129;border-color:var(--green)}
+#optimizer-lab h3{margin:12px 0;font-size:clamp(27px,3.2vw,40px)}
+#optimizer-lab h4{margin:24px 0 10px;font-size:17px;font-weight:600;color:var(--ink)}
+#optimizer-lab .vb-controls{align-items:flex-end;gap:14px;padding:16px;background:#102333;border-radius:10px}
+#optimizer-lab label{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;max-width:100%;min-width:0;font:500 14px/1.45 'DM Sans Variable',system-ui,sans-serif;color:var(--muted)}
+#optimizer-lab input,#optimizer-lab select,#optimizer-lab button{width:auto;min-width:0;max-width:100%;margin:0;min-height:44px;font-size:15px;line-height:1.35}
+#optimizer-lab input[type=number]{border:1px solid #405463;border-radius:8px;color:var(--ink);background:#142533;padding:8px 10px;width:144px}
+#optimizer-lab input:invalid{border-color:var(--apricot)}
+#optimizer-lab input[type=range]{width:230px;accent-color:var(--apricot)}
+#optimizer-lab output{font-size:16px;color:var(--green)}
+#optimizer-lab .vb-buttons button:disabled{opacity:.5;cursor:default}
+#optimizer-lab .vb-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:20px 0}
+#optimizer-lab .vb-facts>div{border-top:1px solid var(--vb-line);padding:11px 0}
+#optimizer-lab .vb-facts span{display:block;color:var(--muted);font-size:14px}
+#optimizer-lab .vb-facts strong{display:block;color:var(--green);font-size:clamp(19px,2.1vw,25px);font-weight:560;overflow-wrap:anywhere}
+#optimizer-lab .vb-chart{width:100%;min-width:0}
+#optimizer-lab .vb-chart svg{display:block;width:100%;height:auto;overflow:visible}
+#optimizer-lab .vb-chart text{font:13px 'DM Sans Variable',system-ui,sans-serif;fill:var(--body)}
+#optimizer-lab circle:hover{stroke:#fff;stroke-width:2}
+#optimizer-lab .vb-legend,#optimizer-lab .vb-note{font-size:14px;color:#b1c6d3;line-height:1.55}
+#optimizer-lab .vb-legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+#optimizer-lab .vb-table{margin:14px 0;overflow-x:auto;max-width:100%}
+#optimizer-lab table{display:table;width:100%;font-size:14px;border-collapse:collapse;white-space:nowrap;margin:0}
+#optimizer-lab td,#optimizer-lab th{text-align:right;font-size:14px;line-height:1.45;border-bottom:1px solid var(--vb-line);padding:11px 12px}
+#optimizer-lab th{color:var(--muted);font-size:13px}
+#optimizer-lab td:first-child,#optimizer-lab th:first-child{text-align:left}
+#optimizer-lab .win td{background:#113638;color:#9aeedd}
+#optimizer-lab .vb-find{border-left:3px solid var(--green);padding:12px 16px;background:#102932;color:#e2eeef;max-width:none;margin:18px 0}
+#optimizer-lab .eq{overflow-x:auto;max-width:100%}
+#optimizer-lab details summary{color:var(--green);cursor:pointer}
+#optimizer-lab #vb-next{margin-left:auto}
+@media(min-width:900px){.course-map{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:640px){
+ #optimizer-lab .vb-controls{padding:10px;gap:12px}
+ #optimizer-lab .vb-nav a{font-size:13px;padding:8px 10px}
+ #optimizer-lab .vb-facts{grid-template-columns:1fr;gap:4px}
+ #optimizer-lab .vb-facts>div{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0}
+ #optimizer-lab .vb-facts strong{font-size:17px;text-align:right}
+ #optimizer-lab .vb-facts span{font-size:13px}
+ #optimizer-lab .vb-chart text{font:10.4px system-ui,sans-serif}
+ #optimizer-lab .vb-buttons button{flex-grow:1}
+ #optimizer-lab .vb-table td:first-child,#optimizer-lab .vb-table th:first-child{position:sticky;left:0;background:#112432;width:max-content;min-width:76px;max-width:122px;white-space:normal;overflow-wrap:normal;hyphens:auto}
+ #optimizer-lab .vb-table td,#optimizer-lab .vb-table th{padding:9px 7px;font-size:13px}
+ #optimizer-lab .vb-table td:first-child{hyphens:none;overflow-wrap:break-word}
+ #optimizer-lab #vb-zT :is(th,td):first-child{white-space:nowrap;min-width:68px}
+ #optimizer-lab .eq{font-size:clamp(12px,3.55vw,14px);padding-inline:6px}
+ #optimizer-lab .eq .katex-display{margin:.35em 0}
+}
+@media print{#optimizer-lab .vb-nav,#optimizer-lab .vb-buttons{display:none}#optimizer-lab .vb-table{overflow:visible}#optimizer-lab :is(th,td){white-space:normal;font-size:10px;padding:4px}}
+.vb-shortcut{margin:8px 0 15px;font-size:15px}
