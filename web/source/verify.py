@@ -61,12 +61,13 @@ for page in ["index.html", "tr.html"]:
     parser = Reader()
     html = (web / page).read_text(encoding="utf-8")
     # Verify both languages against the final files, including the CSS bundle.
-    for name in ('type.css', 'math.css', 'lab.css', 'lab-data.js', 'lab.js', 'stellar.js', 'stellar.css'):
+    for name in ('type.css', 'math.css', 'lab.css', 'lab-data.js', 'lab.js', 'stellar.js', 'stellar.css', 'home.css', 'home.js', 'reader.css', 'reader.js'):
         revision = hashlib.sha256((web/name).read_bytes()).hexdigest()[:16]
         assert html.count(f'"{name}?v={revision}"') == 1, (page, name)
         assert f'"{name}"' not in html, (page, name)
     parser.feed(html)
     parser.close()
+    assert {"corrected","ph-chart","studies","papers","paper-reader","explore","present"} <= parser.ids
     assert {"check", "nomass", "backscan", "equations", "eq-five", "eq-twelve", "eq-scale"} <= parser.ids
     assert {"normalization", "norm-r", "norm-vqe", "presentation-normalization"} <= parser.ids
     assert {'quantum-bridge','packet-lab','qsky-panel','qp-counts','pt-fallback',
@@ -105,6 +106,9 @@ for page in ["index.html", "tr.html"]:
             assert (repo / path).is_file(), path
         elif not target.startswith("https://"):
             resource, _, section = target.partition("#")
+            resource = resource.partition("?")[0]
+            if resource.endswith("/"):
+                resource += "index.html"
             assert (web / resource).exists(), target
             if section:
                 assert f'id="{section}"' in (web / resource).read_text(encoding="utf-8"), target

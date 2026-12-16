@@ -2,7 +2,27 @@
 
 **Çağıl Benibol** · MSc student in Physics, [University of Cologne](https://physik.uni-koeln.de/en/)
 
-I graduated from METU in 2022 with this PHYS 400 project. The interactive guide follows that work from my original poster to the experiments I’ve added since.
+[Start with the corrected 2022 experiment](https://tihulu.github.io/400-Project-METU/#corrected) · [Türkçe](https://tihulu.github.io/400-Project-METU/tr.html#corrected) · [Related studies](https://tihulu.github.io/400-Project-METU/#studies) · [Paper reader](https://tihulu.github.io/400-Project-METU/#papers)
+
+The first five steps explain why the two curves on the 2022 poster differ. The interactive chart uses the [39 saved fits](../further/PHYS400-39-radius.csv). Switch the coefficient correction and the independent construction of each Hamiltonian on and off, then reverse the order. The order changes the accumulated product only. The [corrected paper](../2022/paper/Corrected-PHYS400.pdf) and [source](../2022/paper/Corrected-PHYS400.tex) accompany the experiment.
+
+## Updating the opening guide and the papers
+
+Edit [home.in](source/home.in) and [reader.in](source/reader.in) in English and Turkish. The viewer uses local previews and links to the original PDFs. After changing a paper, copy its PDF to the web path listed in [paper-pages.py](source/paper-pages.py). With Pillow, PyMuPDF and the site dependencies installed, run the following from the repository root.
+
+```bash
+cp 2022/paper/Corrected-PHYS400.pdf web/papers/
+python3 web/source/paper-pages.py
+python3 web/source/make.py
+node web/source/bundle.cjs
+python3 web/source/verify.py
+```
+
+For a browser check with Playwright and Chromium installed, run `python3 web/source/check-home.py`. It tests the two corrections, the study controls, every paper page and the original slide deck.
+
+Publish both homepages, the four files `home.js`, `home.css`, `reader.js`, `reader.css` and the entire `papers/` folder together with the existing lab assets. The links under [Full lab](https://tihulu.github.io/400-Project-METU/#explore) still lead to the original poster, slides, notebooks and individual controls.
+
+## Experiments
 
 **[2026 · Waves in curved space](https://tihulu.github.io/400-Project-METU/2026/cavities/) · [Eğri uzayda dalgalar](https://tihulu.github.io/400-Project-METU/2026/cavities/?lang=tr)**
 

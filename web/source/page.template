@@ -1,31 +1,47 @@
 <!doctype html>
 <html lang="LANG"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Variational Quantum Estimation of the Ground-State Energy of a Test Particle in a Schwarzschild-Inspired Geometry</title>
-<meta name="description" content="«My PHYS 400 experiment on the lowest kinetic energy of a test particle in a Schwarzschild-inspired model. Check the paper and repeat the radius scan. Çağıl Benibol.|Schwarzschild geometrisinden esinlenen bir modelde deneme parçacığının en düşük kinetik enerjisini VQE ile hesapladım. Makaledeki denklemleri sınayıp yarıçap taramasını tekrarla. Çağıl Benibol.»">
+<title>«A particle in curved space|Eğri uzayda bir parçacık» · PHYS 400 · Çağıl Benibol</title>
+<meta name="description" content="«Explore the corrected 2022 four-qubit experiment. Test two fixes over 39 radii, follow the related experiments and read the papers.|2022’deki dört kübitli deneyi adım adım incele. İki düzeltmeyi 39 yarıçapta dene, bağlantılı deneylere geç ve makaleleri oku.»">
 <meta name="theme-color" content="#070a10"><link rel="icon" href="orbit.svg">
 <link rel="stylesheet" href="type.css"><link rel="stylesheet" href="math.css"><link rel="stylesheet" href="lab.css">
-<link rel="stylesheet" href="stellar.css"><script defer src="stellar.js"></script><script defer src="lab-data.js"></script><script defer src="lab.js"></script></head>
+<link rel="stylesheet" href="stellar.css"><script defer src="stellar.js"></script><script defer src="lab-data.js"></script><script defer src="lab.js"></script>
+<link rel="stylesheet" href="home.css"><link rel="stylesheet" href="reader.css">
+<script defer src="home.js"></script><script defer src="reader.js"></script></head>
 <body>
-<a class="skip" href="#model">«Go to model|Modele geç»</a>
+<a class="skip" href="#corrected">«Skip to the correction|Düzeltmeye geç»</a>
 <header><div class="wrap bar">
-<a class="brand" href="#top"><img src="orbit.svg" width="40" height="40" alt=""><div lang="en"><b>METU</b> <span>Physics Graduate Project</span></div></a>
-<nav id="menu"><a href="#model">«Model|Model»</a><a href="#paper">«Equations|Denklemler»</a><a href="#runs">«2022 results|2022 sonuçları»</a><a href="#further">«Further work|Yeni deneyler»</a><a href="#guide">«Theory &amp; code|Kuram ve kod»</a><a href="#notebooks">«Notebooks|Defterler»</a></nav>
+<a class="brand" href="#top"><img src="orbit.svg" width="40" height="40" alt=""><div><b>PHYS 400</b> <span>«METU Physics|ODTÜ Fizik»</span></div></a>
+<nav id="menu"><a href="#corrected">«2022 correction|2022 düzeltmesi»</a><a href="#studies">«Studies|Deneyler»</a><a href="#papers">«Papers|Makaleler»</a><a href="#explore">«Tools|Araçlar»</a><a href="#runs">«Archive|Arşiv»</a><a href="#notebooks">«Notebooks|Defterler»</a></nav>
 <div class="tools"><div class="lang"><a lang="en" href="./">EN</a><i></i><a lang="tr" href="tr.html">TR</a></div>
 <a class="github" href="REPO_URL" aria-label="GitHub">ICON(github)<span>GitHub</span></a>
 <button id="burger" aria-controls="menu" aria-expanded="false" aria-label="«Navigation|Gezinme»">ICON(menu)</button></div>
 </div></header>
 <main id="top">
-<div class="mast">
-<div class="sky"><img id="hole" src="schwarzschild.webp" fetchpriority="high" alt="«Illustration of light bending around a dark central shadow and a bright accretion disk.|Karanlık merkez çevresinde bükülen ışığın ve parlak yığılma diskinin temsili görünümü.»"></div>
-<div class="wrap lead">
-<div class="eyebrow"><span></span>«METU · PHYS 400 · 2022 graduation project and follow-up|ODTÜ · PHYS 400 · 2022 bitirme projesi ve devamı»</div>
-<h1 lang="en">Variational Quantum Estimation of the <span class="term">Ground-State</span> Energy of a Test Particle in a <em><span class="term">Schwarzschild-Inspired</span> Geometry</em></h1>
-<p>«How much does curved space change the energy of a confined particle? I tested this with four qubits and 3,840 local Qiskit Aer fits. <a href="#presentation-shell">What did the measurements resolve? ↗</a>|Eğri uzay, iki duvar arasındaki parçacığın enerjisini ne kadar değiştirir? Dört kübitle Qiskit Aer’de 3.840 yerel VQE denemesi yaptım. <a href="#presentation-shell">Ölçümler hangi farkı gösterebildi? ↗</a>»</p>
-<div class="heroactions"><a class="btn primary" href="lab/«index.html|tr.html»">ICON(chart)«New VQE lab|Yeni VQE deneyleri»</a><a class="btn" href="2026/«index.html|tr.html»">«Kerr experiment · 2026|Kerr deneyi · 2026»</a><a class="btn" href="«2026/cavities/|2026/cavities/?lang=tr»">«Waves in curved space|Eğri uzayda dalgalar» · 2026</a><a class="btn" href="#paper">ICON(book)«What I measured|Neyi ölçtüm?»</a><button type="button" class="btn" id="present">ICON(play)«Presentation|Sunum»</button><a class="btn" href="#hawking-lab">«Hawking lab|Hawking deneyleri»</a></div>
-<p class="author">Çağıl Benibol <span>·</span> «MSc student in Physics at the University of Cologne|Köln Üniversitesi · Fizik yüksek lisans öğrencisi»</p>
-<div class="hero-labs"><a class="ms-jump" href="#measurements">«Earlier VQE scans|Önceki VQE taramaları» ↓</a><a class="ms-jump" href="#particle-lab">«Particle calculator|Parçacık hesabı» ↓</a><a class="ms-jump" href="lab/«index.html|tr.html»#observations">«From VQE to the sky|VQE’den gökyüzüne» ↗</a><a class="ms-jump" href="#sky-lab">«Compare with EGRET|EGRET ile karşılaştır» ↓</a><a class="ms-jump" href="observatory/«index.html|tr.html»">«Multi-Wavelength Observatory|Çok dalga boylu gözlemevi» ↗</a><a class="ms-jump" href="#quantum-bridge">«Run on a QPU|Kuantum işlemcisinde çalıştır» ↓</a></div>
-</div></div>
+HOME_CONTENT
+PAPER_READER
+<section id="explore" class="wrap ph-chapter" aria-labelledby="ph-all">
+<div class="eyebrow"><span></span>«04 / Full lab|04 / Tüm araçlar»</div>
+<h2 id="ph-all">«Explore the model and the archive|Modeli ve arşivi keşfet»</h2>
+<p class="ph-lede">«Use the controls below to repeat the calculations. The 2022 poster and slides retain the original curves so you can trace the discrepancy.|Aşağıdaki araçlarla hesapları tekrarla. Farkın kaynağını izleyebilmen için 2022’deki poster ve slaytlarda ilk eğriler korunuyor.»</p>
+<div class="ph-links">
+<button type="button" id="present">ICON(play)«SLIDECOUNT-slide presentation|SLIDECOUNT slaytlık sunum»</button>
+<a href="#model">«Model|Model»</a>
+<a href="#paper">«Hamiltonian|Hamiltonyen»</a>
+<a href="#equations">«Pauli terms|Pauli terimleri»</a>
+<a href="#runs">«2022 results|2022 sonuçları»</a>
+<a href="#measurements">«Measurements|Ölçümler»</a>
+<a href="#further">«Further experiments|Ek deneyler»</a>
+<a href="#hawking-lab">«Hawking radiation|Hawking ışınımı»</a>
+<a href="#particle-lab">«Wave packets|Dalga paketleri»</a>
+<a href="#sky-lab">«Observations|Gözlemler»</a>
+<a href="#quantum-bridge">«Quantum circuits|Kuantum devreleri»</a>
+<a href="#guide">«Theory and code|Kuram ve kod»</a>
+<a href="#notebooks">«Notebooks|Defterler»</a>
+<a href="#presentation-shell">«Shell results|Kabuk sonuçları»</a>
+<a href="ROOT_URLProject%20poster%20400.pdf">«Original poster|İlk poster» · PDF</a>
+<a href="ROOT_URLEstimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf">«2022 slides|2022 slaytları» · PDF</a>
+</div></section>
 <section id="model" class="wrap">
 <div class="lab">
 <div class="labhead"><div class="flex">ICON(wave)<h2>«Model parameters|Model parametreleri»</h2></div><button id="reset">ICON(reset)«Reset|Sıfırla»</button></div>

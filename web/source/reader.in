@@ -1,0 +1,63 @@
+<section id="papers" aria-labelledby="paper-title">
+  <div class="wrap">
+    <div class="eyebrow"><span></span>«03 / Papers and reports|03 / Makaleler ve raporlar»</div>
+    <h2 id="paper-title">«Read the studies|Çalışmaları oku»</h2>
+    <p class="pr-intro">«Select a cover to read every page here. Open the PDF for searchable text and full-resolution figures.|Kapaklardan birini seçerek tüm sayfaları burada okuyabilirsin. Metinde arama yapmak veya şekilleri tam çözünürlükte görmek için PDF’i aç.»</p>
+    <div class="pr-list">
+      <article id="pdf-corrected" data-paper-file="corrected">
+        <a class="pr-cover" data-read-paper="corrected" href="papers/Corrected-PHYS400.pdf" aria-label="«Read the corrected 2022 study here|Düzeltilmiş 2022 çalışmasını burada oku»"><img src="papers/corrected-1.webp" width="1200" height="1697" alt="" loading="lazy" decoding="async"></a>
+        <div class="pr-copy">
+          <div class="pr-meta">«2022 · Reanalysis|2022 · Yeniden analiz» <span>EN</span></div>
+          <h3>«The corrected radius scan|Düzeltilmiş yarıçap taraması»</h3>
+          <div class="pr-links"><a data-read-paper="corrected" href="papers/Corrected-PHYS400.pdf">«Read here|Burada oku»</a><a href="papers/Corrected-PHYS400.pdf" target="_blank" rel="noopener" aria-label="«Open the corrected 2022 paper as a PDF|Düzeltilmiş 2022 makalesini PDF olarak aç»">PDF<svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5 M6 5h13v13"/></svg></a></div>
+        </div>
+      </article>
+      <article id="pdf-shell" data-paper-file="«shell|shell-tr»">
+        <a class="pr-cover" data-read-paper="shell" href="lab/«report.pdf|report.tr.pdf»" aria-label="«Read the shell report here|Kabuk raporunu burada oku»"><img src="papers/«shell|shell-tr»-1.webp" width="1200" height="1697" alt="" loading="lazy" decoding="async"></a>
+        <div class="pr-copy">
+          <div class="pr-meta">«Lab report|Laboratuvar raporu» <span>«EN|TR»</span></div>
+          <h3>«A particle in a curved shell|Eğri uzayda bir parçacık»</h3>
+          <div class="pr-links"><a data-read-paper="shell" href="lab/«report.pdf|report.tr.pdf»">«Read here|Burada oku»</a><a href="lab/«report.pdf|report.tr.pdf»" target="_blank" rel="noopener" aria-label="«Open the shell report as a PDF|Kabuk raporunu PDF olarak aç»">PDF<svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5 M6 5h13v13"/></svg></a></div>
+        </div>
+      </article>
+      <article id="pdf-cavities" data-paper-file="cavities">
+        <a class="pr-cover" data-read-paper="cavities" href="2026/cavities/Matched-Cavities.pdf" aria-label="«Read the cavity paper here|Küresel boşluklar makalesini burada oku»"><img src="papers/cavities-1.webp" width="1200" height="1697" alt="" loading="lazy" decoding="async"></a>
+        <div class="pr-copy">
+          <div class="pr-meta">«2026 · Field|2026 · Alan» <span>EN</span></div>
+          <h3>«Waves in curved space|Eğri uzayda dalgalar»</h3>
+          <div class="pr-links"><a data-read-paper="cavities" href="2026/cavities/Matched-Cavities.pdf">«Read here|Burada oku»</a><a href="2026/cavities/Matched-Cavities.pdf" target="_blank" rel="noopener" aria-label="«Open the cavity paper as a PDF|Küresel boşluklar makalesini PDF olarak aç»">PDF<svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5 M6 5h13v13"/></svg></a></div>
+        </div>
+      </article>
+      <article id="pdf-kerr" data-paper-file="kerr">
+        <a class="pr-cover" data-read-paper="kerr" href="2026/Kerr-VQE.pdf" aria-label="«Read the Kerr paper here|Kerr makalesini burada oku»"><img src="papers/kerr-1.webp" width="1200" height="1697" alt="" loading="lazy" decoding="async"></a>
+        <div class="pr-copy">
+          <div class="pr-meta">«2026 · Rotation|2026 · Dönme» <span>EN</span></div>
+          <h3>«A particle in Kerr spacetime|Kerr uzayzamanında bir parçacık»</h3>
+          <div class="pr-links"><a data-read-paper="kerr" href="2026/Kerr-VQE.pdf">«Read here|Burada oku»</a><a href="2026/Kerr-VQE.pdf" target="_blank" rel="noopener" aria-label="«Open the Kerr paper as a PDF|Kerr makalesini PDF olarak aç»">PDF<svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5 M6 5h13v13"/></svg></a></div>
+        </div>
+      </article>
+    </div>
+  </div>
+  <dialog id="paper-reader" aria-labelledby="pr-title">
+    <div class="pr-toolbar">
+      <h3 id="pr-title"></h3>
+      <a id="pr-pdf" href="papers/Corrected-PHYS400.pdf" target="_blank" rel="noopener" aria-label="«Open full PDF in another tab|PDF’in tamamını yeni sekmede aç»">PDF<svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5 M6 5h13v13"/></svg></a>
+      <a id="pr-save" href="papers/Corrected-PHYS400.pdf" download aria-label="«Download PDF|PDF’i indir»" title="«Download PDF|PDF’i indir»"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="19" height="19" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
+      <button id="pr-close" type="button" aria-label="«Close reader|Okuyucuyu kapat»" title="«Close reader|Okuyucuyu kapat»" autofocus>×</button>
+    </div>
+    <div id="pr-window" role="region" aria-label="«Paper page. Scroll to read or use the arrow keys to change pages.|Belge sayfası. Okumak için kaydır, sayfa değiştirmek için sağ ve sol ok tuşlarını kullan.»" tabindex="0">
+      <img id="pr-page" alt="" width="1200" height="1697">
+      <p id="pr-error" role="alert" hidden>«The preview could not load. Use the PDF link above to read the paper.|Önizleme yüklenemedi. Çalışmayı okumak için yukarıdaki PDF bağlantısını kullan.»</p>
+    </div>
+    <div class="pr-toolbar pr-controls">
+      <button id="pr-back" type="button" aria-label="«Previous page|Önceki sayfa»">←</button>
+      <output id="pr-index" aria-live="polite" aria-atomic="true"></output>
+      <button id="pr-next" type="button" aria-label="«Next page|Sonraki sayfa»">→</button>
+      <div class="pr-zoom">
+        <button id="pr-less" type="button" aria-label="«Zoom out|Uzaklaştır»">−</button>
+        <button id="pr-fit" type="button" aria-label="«Fit page to width|Sayfayı genişliğe sığdır»" title="«Fit page to width|Sayfayı genişliğe sığdır»">100%</button>
+        <button id="pr-more" type="button" aria-label="«Zoom in|Yakınlaştır»">+</button>
+      </div>
+    </div>
+  </dialog>
+</section>

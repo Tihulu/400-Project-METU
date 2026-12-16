@@ -1,143 +1,41 @@
 # Variational Quantum Estimation of the Ground-State Energy of a Test Particle in a Schwarzschild-Inspired Geometry
 
-**Çağıl Benibol**
+**English** · [Türkçe](README.tr.md) · Çağıl Benibol · METU Physics · PHYS 400
 
-I graduated from Middle East Technical University (METU) in 2022 with this PHYS 400 project. I’m now pursuing an [MSc in Physics at the University of Cologne](https://physik.uni-koeln.de/en/). My original question was about the energy of a test particle. I’ve since added the spherical shell model, Hawking radiation experiments and comparisons with astronomical observations.
+**[Try the corrected 2022 experiment](https://tihulu.github.io/400-Project-METU/#corrected)** · [Paper (PDF)](2022/paper/Corrected-PHYS400.pdf) · [Notebook](notebooks/normalization.ipynb) · [Run the code](2022/)
 
-[Türkçe](README.tr.md) · **[Open the VQE lab](https://tihulu.github.io/400-Project-METU/lab/)** · [Eight-page report](lab/report.pdf) · [Executed notebook](lab/walkthrough.ipynb) · [Code and data](lab/README.md) · **[Hawking Observatory](https://tihulu.github.io/400-Project-METU/observatory/)**
+What is the lowest kinetic energy of a test particle at a given radius? I used two methods and got different curves. To see why, set the source mass to $M=5$ and visit $r=1$, $0.1$ and $1$ in that order. The old loop gives a different energy on the second visit to $r=1$. The corrected model gives **0.134281723** in model units both times.
 
-**[2026 · Waves in curved space](https://tihulu.github.io/400-Project-METU/2026/cavities/)** · [Study and data](2026/) · [Executed notebook](2026/PHYS400-2026.ipynb) · [Paper](2026/paper/Matched-Cavities.pdf)
+## The 2022 experiment, corrected in 2026
 
-**[2026 · A particle in Kerr spacetime](https://tihulu.github.io/400-Project-METU/2026/)** · [Study directory](2026/kerr/) · [Executed notebook](2026/kerr/Kerr-VQE.ipynb) · [Paper](2026/kerr/paper/Kerr-VQE.pdf)
+1. **Build the reference.** Four qubits hold 16 amplitudes. The squared momentum operators $B_x$, $B_y$ and $B_z$ act on overlapping pairs of qubits. Their half-sum is $K=(B_x+B_y+B_z)/2$.
+2. **Match the Pauli terms.** The active coefficients in my [2022 script](hawkingrad.py#L82-L89) represented $2K$. Halving all eight gives the same $K$ used in the matrix calculation.
+3. **Reset at each radius.** Compute $s_i=\frac12(1+M/(2r_i))^{1/4}$ and start from the unchanged $K$. This gives $H_i=s_iK$ each time. The old loop multiplied the factors from every earlier radius into the current matrix.
+4. **Compare the two solvers.** I diagonalized each matrix and independently minimized the circuit energy with a variational quantum eigensolver (VQE). Across [39 noiseless simulations](further/PHYS400-39-radius.csv), the largest absolute difference was $4.59\times10^{-13}$.
 
-**[Compare Sgr A* with the Hawking peak](https://tihulu.github.io/400-Project-METU/observatory/?mass=8.54419721439e36#source-bands)** · [Five systems in one notebook](notebooks/source-bands.ipynb) · [29 measurements and limits](further/observatory/sources.csv)
+This checks that the two solvers agree on the same finite matrix. The fourth root is a model assumption. Predicting radiation takes a separate field calculation. [Compare the fixes one at a time](https://tihulu.github.io/400-Project-METU/#normalization) · [See the original poster and slides](#the-2022-archive)
 
-**[Compare six optimizers](https://tihulu.github.io/400-Project-METU/lab/#optimizer-lab)** · [Plan a measurement](https://tihulu.github.io/400-Project-METU/lab/#measurement-plan) · [Executed notebook with five plots](lab/budget.ipynb)
+## Related studies
 
-**[Start with a measured mass](https://tihulu.github.io/400-Project-METU/lab/#observations)** · [Run both circuits in one notebook](notebooks/stellar.ipynb) · [Observations, equations and counts](further/stellar.md)
+[Interactive study guide](https://tihulu.github.io/400-Project-METU/#studies) · [Read the PDFs online](https://tihulu.github.io/400-Project-METU/#papers) · [Installation](#reproduce-the-results)
 
-In [the 3–8 qubit notebook](lab/extended.ipynb), section 11 carries any of five fitting methods through to the same masses. I use a mean over eight readouts there and a median over 32 fits in [the four-qubit walkthrough](lab/walkthrough.ipynb). You can explore both in [the 19-step lab](https://tihulu.github.io/400-Project-METU/lab/).
+| Experiment | What changes? | Materials |
+|---|---|---|
+| [Particle in a shell](https://tihulu.github.io/400-Project-METU/lab/) | Hold the proper width fixed and move both walls. Can four qubits resolve the energy shift? | [Report](lab/report.pdf) · [Notebook](lab/walkthrough.ipynb) · [Code](lab/README.md) |
+| [Waves in curved space](https://tihulu.github.io/400-Project-METU/2026/cavities/) | Replace the particle with a field. Which wave distinguishes two geometries with matching frequency ratios? | [Paper](2026/paper/Matched-Cavities.pdf) · [Notebook](2026/PHYS400-2026.ipynb) · [Data](2026/) |
+| [Kerr spacetime](https://tihulu.github.io/400-Project-METU/2026/) | Add rotation. How does reversing the particle’s angular momentum affect its energy? | [Paper](2026/kerr/paper/Kerr-VQE.pdf) · [Notebook](2026/kerr/Kerr-VQE.ipynb) · [Data](2026/kerr/) |
+| [Optimizers](https://tihulu.github.io/400-Project-METU/lab/#optimizer-lab) | Compare six methods with the same starts and a fixed budget. | [Notebook](lab/budget.ipynb) · [Plan a measurement](https://tihulu.github.io/400-Project-METU/lab/#measurement-plan) |
+| [Hawking radiation](https://tihulu.github.io/400-Project-METU/#thermal-vqe) | Estimate a thermal mode’s occupation and include transmission through the curvature barrier. | [Notebook](notebooks/hawking-vqe.ipynb) · [Equations](further/README.md#hawking-studies) |
+| [From a measured mass to a prediction](https://tihulu.github.io/400-Project-METU/lab/#observations) | Use the same mass for two observables, a particle energy and a photon peak. | [Notebook](notebooks/stellar.ipynb) · [Calculations](further/stellar.md) |
+| [Hawking Observatory](https://tihulu.github.io/400-Project-METU/observatory/#source-bands) | Compare telescope bands with predicted peaks for five systems. | [Notebook](notebooks/source-bands.ipynb) · [29 measurements and limits](further/observatory/sources.csv) |
 
-At ten solar masses I can put a particle in a box on the computer. What would I actually see in the sky? I use the same black hole mass in two different calculations. Moving the wall changes the particle energy. It leaves the photon spectrum alone.
-
-## A particle between two spherical walls
-
-How much of a change in energy can I actually resolve with four qubits? I placed a spinless test particle between two spherical walls outside a Schwarzschild black hole. I kept the proper distance between them fixed and moved the pair outward. This keeps the size of the box from explaining the change in energy.
-
-On a constant Schwarzschild time slice I use the spatial kinetic operator $-\Delta_\Sigma/(2m)$. For zero angular momentum, $u=R\psi$ gives
-
-$$
-H_\Sigma u=\frac{1}{2m}\left(-\frac{d^2u}{ds^2}+\frac{M}{R(s)^3}u\right),
-\qquad u(0)=u(L)=0,\qquad \frac{dR}{ds}=\sqrt{1-\frac{2M}{R}}.
-$$
-
-Here $s$ measures proper distance from the inner wall, $R$ is the areal radius and $L=20$. I set $M=5$, $m=1$ and $G=c=\hbar=1$. The positive term is strongest close to the black hole. At the nearest wall the ground energy is **5.70% above the flat box** on the same 16-site grid. At the far end of the scan the excess is **0.10%**. This calculation concerns confinement on a spatial slice. The energy of a freely falling particle and the Hawking spectrum are separate calculations.
-
-### From the circuit to the result
-
-1. [Derive the matrix](https://tihulu.github.io/400-Project-METU/lab/#geometry) and diagonalize it for a reference. The optimizer never sees that answer.
-2. [Fit the angle](https://tihulu.github.io/400-Project-METU/lab/#landscape) mixing the first two standing waves. I evaluate the flat kinetic energy analytically and estimate the position-dependent term from the measured bit strings.
-3. [Step through the four histograms](https://tihulu.github.io/400-Project-METU/lab/?backend=aer&s=4096&batch=0#counts). Three batches at $0,+\pi/2,-\pi/2$ determine the angle. A fourth, independent batch gives the reported energy. At the nearest wall the first run gives **0.013004111**. The orange point in the scan is the median of 32 runs.
-
-I ran **3,840 four-qubit VQE fits** locally with [Qiskit Aer](lab/measured.py). The 15,360 circuits contain explicit measurements and produced 27,525,120 simulated shots. I also ran a [separate check](lab/experiment.py) using NumPy to sample Qiskit statevector probabilities. Both use ideal gates. No IBM hardware jobs were submitted.
-
-| Inner radius / M | Grid minimum | Ideal two-mode VQE | Aer median | Aer 10th–90th percentiles |
-|---:|---:|---:|---:|---:|
-| 2.2 | 0.013003094 | 0.013003141 | 0.013002646 | 0.012996525–0.013007442 |
-| 3 | 0.012568736 | 0.012568743 | 0.012568265 | 0.012566633–0.012569951 |
-| 5 | 0.012374397 | 0.012374397 | 0.012374469 | 0.012374065–0.012374736 |
-| 10 | 0.012314312 | 0.012314312 | 0.012314311 | 0.012314282–0.012314332 |
-
-Energies are in model units. Each row uses 4,096 shots per setting. [Explore the scan](https://tihulu.github.io/400-Project-METU/lab/?backend=aer&s=4096&view=error#results) · [Summary](lab/measured-summary.csv) · [Raw counts](lab/measured.csv) · [Slides 49–50](https://tihulu.github.io/400-Project-METU/#presentation-shell)
-
-### What the close agreement tells me
-
-At $R_{\rm in}/M=2.2$ the geometry raises the energy by $701.16\times10^{-6}$ compared with the flat grid. The second sine mode lowers the best trial energy by just $2.16\times10^{-6}$ relative to the first mode alone. One 4,096-shot readout at the ideal angle has a standard error of $4.52\times10^{-6}$. **I can see the effect of geometry easily. Resolving the improvement from optimizing the angle takes more care.**
-
-Across 40 radii the Aer root mean square error fell from $4.53$ to $2.28$ to $1.19$ in units of $10^{-6}$ as I raised the shots per setting from 256 to 1,024 to 4,096. The median moved closer at both steps at only 20 radii. I compare the full distribution with the exact grid minimum, and the 16-site result with a 512-site calculation. This small problem also has a fast classical solution. [Read the discussion](https://tihulu.github.io/400-Project-METU/lab/#discussion) · [Reproduce the experiment](lab/README.md#5-reproduce-the-calculation)
-
-## What changes at ten solar masses and above?
-
-[Open the mass slider](https://tihulu.github.io/400-Project-METU/?skyMass=star#sky-lab) · [Compare the two experiments](https://tihulu.github.io/400-Project-METU/lab/#observations) · [Reproduce the observations](further/stellar.py)
-
-In the scan above I move the walls at a fixed source mass. Here I change the mass and keep the **shape** of the box fixed. The proper width is $L=4r_g$ with $r_g=GM/c^2$. The [energy conversion](lab/scale.py) uses a neutral, spinless particle with the mass of an electron. My original grid had $M=5$ and $m=1$. The factor 25 converts its eigenvalue to a coefficient of the physical energy unit.
-
-$$
-E_{\rm shell}=25 E_{\rm grid}\frac{\hbar^2}{m_e r_g^2},\qquad
-\nu_*=\frac{0.228\,c^3}{2\pi GM}.
-$$
-
-Doubling the mass doubles the hole’s total energy $Mc^2$. At the same time the shell energy falls by a factor of four and the peak photon energy $h\nu_*$ falls by a factor of two. The second expression uses the maximum of the [Schwarzschild photon number spectrum](further/photon_barrier.csv) per unit frequency. I use the central mass of each system and neglect spin and accretion in these vacuum estimates.
-
-| Mass input | Shell grid minimum (eV) | Four-qubit Aer median (eV) | Photon peak | Strict OGLE limit |
-|---|---:|---:|---:|---:|
-| [10 solar masses](https://tihulu.github.io/400-Project-METU/lab/#observations) | 1.136055e−28 | 1.136015e−28 | 736.7 Hz | 1.172% |
-| [Cygnus X-1 · 21.2](https://tihulu.github.io/400-Project-METU/lab/?mass=4.21542892588e31#observations) | 2.527711e−29 | 2.527624e−29 | 347.5 Hz | 1.550% |
-| [Gaia BH3 · 32.7](https://tihulu.github.io/400-Project-METU/lab/?mass=6.50210027718e31#observations) | 1.062438e−29 | 1.062402e−29 | 225.3 Hz | 1.848% |
-| [Sgr A* · 4.297 million](https://tihulu.github.io/400-Project-METU/lab/?mass=8.54419721439e36#observations) | 6.152739e−40 | 6.152527e−40 | 1.715 mHz | Outside table |
-
-I rescale the same 32 fits at $R_{\rm in}/r_g=2.2$ and 4,096 shots per setting. The extra digits let me see the numerical difference. For [Gaia BH3](https://arxiv.org/abs/2404.10486) the quoted mass uncertainty of ±0.82 solar masses moves the energy by about 5%. The central 80% of these simulated fits lie within 0.052% of the grid value. The [Cygnus X-1](https://arxiv.org/abs/2102.09091) mass uncertainty is ±2.2 solar masses. [OGLE](https://www.astrouw.edu.pl/ogle/ogle4/LMC_OPTICAL_DEPTH/limits.txt) gives 95% upper limits on the fraction of dark matter in compact objects of one mass.
-
-**Which predictions reach a telescope?** At ten solar masses the Hawking temperature is 6.17 nK. At the example electron density inferred by [Voyager 1](https://doi.org/10.1126/science.1241681), the local cold-plasma cutoff is 2.54 kHz. A 737 Hz transverse wave cannot propagate through that plasma in this approximation. The line of sight matters. The [microwave background](https://arxiv.org/abs/0911.1955) is also much hotter than the hole. The plotted emission excludes absorption from that bath.
-
-I checked two quantities accessible through gravity. The published Gaia BH3 orbit predicts [four velocities omitted from the orbital fit](further/observatory/gaia.csv) with an RMS residual of **0.44 km/s**. At the Galactic centre the orbital scale predicts a Schwarzschild shadow diameter of **53.26 μas**. [EHT inferred 48.7 ± 7.0 μas](https://doi.org/10.3847/2041-8213/ac6674) after calibrating the bright ring. These tests probe the orbit and light bending. Neither measures the confined particle’s energy or establishes a Hawking detection.
-
-### How close do the telescopes get to the peak?
-
-The [10 M☉ reference](https://tihulu.github.io/400-Project-METU/lab/#observations) has a predicted photon number peak of **736.7 Hz**. For a real binary close to that mass I use [V404 Cyg](https://arxiv.org/abs/1004.5358) at 9.0 M☉. Its lowest radio point here is **1.71 million times** its predicted peak frequency. The separation grows to 14 orders of magnitude for the [Sgr A* millimetre data](https://tihulu.github.io/400-Project-METU/observatory/?mass=8.54419721439e36#source-bands).
-
-| System | Model peak | Observing frequency | Reported flux density | Frequency / peak |
-|---|---:|---|---:|---:|
-| V404 Cyg | 818.6 Hz | WSRT · 1.40 GHz | 0.18 ± 0.08 mJy | $1.71\times10^6$ |
-| Cygnus X-1 | 347.5 Hz | JCMT · 146 GHz | 8.9 ± 2.1 mJy | $4.20\times10^8$ |
-| Gaia BH3 | 225.3 Hz | VLA · 12–18 GHz | <2.3 µJy/beam (3.5σ) | $6.66\times10^7$ |
-| Sgr A* | 1.715 mHz | ALMA/SMA · 213–229 GHz | 2.4 ± 0.2 Jy | $1.28\times10^{14}$ |
-| M87* | 1.133 µHz | EHT and VLBI · 230 GHz | $0.66^{+0.16}_{-0.10}$ Jy (compact) | $2.03\times10^{17}$ |
-
-The last column uses 15 GHz for Gaia BH3 and 220 GHz for Sgr A*. It compares frequencies. At these energies the predicted Hawking occupation is exponentially suppressed. The observations probe the astrophysical systems, including nearby plasma and jets. The [notebook](notebooks/source-bands.ipynb) also covers optical, ultraviolet, near-infrared and X-ray data. It separates upper limits from detections, different epochs and source states, and spectral points from integrated fluxes. [Sources, units and calculation](further/observatory/README.md#source-bands)
-
-### A second VQE experiment at the photon peak
-
-I supplied $q=\exp(-8\pi\times0.228)$ and used three pairs of qubits to estimate the mean occupation. At **4,096 shots per setting**, the Bose prediction and ideal eight-level state both give **0.00325679** to the displayed precision. My mean over 24 independent Aer readouts was **0.00351969** after VQE and **0.00367228** with direct preparation. The direct circuit uses the known angles and costs one tenth as many shots. At 16,384 shots it came closer to the analytic result. The [four budgets](further/stellar.md) show how the scatter changes. This experiment takes the thermal law as input.
-
-[Peak code](further/peak_vqe.py) · [96 fits and 96 controls](further/peak_vqe.csv) · [Step-by-step notebook with measured counts](notebooks/stellar.ipynb)
-
-From a checkout with the [notebook environment](notebooks/README.md), run
-
-```bash
-python further/stellar.py
-python further/source_bands.py --csv results/source-bands.csv
-python further/peak_vqe.py --out results/peak_vqe.csv
-python -m jupyterlab notebooks/stellar.ipynb
-```
-
-### 14c · What changes if I double the distance?
-
-**[Try 10 M☉ at 1 kpc](https://tihulu.github.io/400-Project-METU/lab/#diagnostics)** · [Executed notebook](lab/modes.ipynb) · [Five cases](lab/data/modes_sources.csv) · [384 Aer readouts](lab/data/modes_counts.csv) · [Python](lab/modes.py)
-
-At $10M_\odot$ and 1 kpc I get $F_{\nu_*}=2.33\times10^{-73}$ W m⁻² Hz⁻¹ in vacuum. At 2 kpc this drops by a factor of four because $F_{\nu_*}=L_{\nu_*}/(4\pi d^2)$. The peak stays at 737 Hz. The lowest RAE-2 point here is 250 kHz. I don’t extrapolate the radio background to the peak.
-
-I used three fixed six-qubit states to isolate readout noise. I fitted each once with Rotosolve, then measured it 32 times per shot budget in Aer. At the peak, 19 of 32 batches gave only vacuum with 256 shots. At 4,096 shots none did. This experiment separates final sampling noise from the training noise in the 24-trial comparison above.
-
-Distance also sets the angular scale. For [Gaia BH3](https://arxiv.org/html/2404.10486v1#S2.T2) I get 27.42 mas for the apparent semimajor axis of the visible star’s orbit, compared with 27.39 ± 0.49 mas. For [M87*](https://arxiv.org/abs/1906.11243) I get 3.82 µas for $GM/(D_A c^2)$, compared with 3.8 ± 0.4 µas. Both calculations reuse the fitted masses. [Equations, assumptions and reproduction](lab/README.md)
-
-### 16b · Which optimizer would I use now?
-
-For the four-qubit poster circuit I tried six methods from the same ten starting points. I allowed at most 768 energy evaluations per run. I scored every final state with the exact operator, even if training used sampled estimates. **SLSQP** gave the lowest median energy error with exact expectations. With 1,024 samples per call **Rotosolve** came within 1% in all ten runs. Its median error was 0.001044 in model units, compared with 0.01315 for SPSA.
-
-![Four-qubit energy errors, 3–8 qubit shell evaluation counts and six-qubit occupation errors](web/lab/comparison.png)
-
-In the [shell](https://tihulu.github.io/400-Project-METU/lab/#shell-errors), three optimizers reach the same four-mode minimum. Their median costs are 27 energy calls for Rotosolve, 31 for Shift-SLSQP and 91 for COBYLA. The [thermal circuit](https://tihulu.github.io/400-Project-METU/lab/#thermal-fit) has three independent pairs so I can fit the angles in parallel. At the [photon peak](https://tihulu.github.io/400-Project-METU/lab/#readout-cost) the two methods share the same final readout size, but training brings the VQE total to $10S$ shots. Direct preparation costs $S$ because the distribution is known.
-
-At $w=0.228$, **922** ideal shots give a 95% chance of seeing at least one excitation. Estimating the mean occupation with 10% relative RMSE takes **30,806**. The [planner](https://tihulu.github.io/400-Project-METU/lab/#measurement-plan) compares this prediction with 384 saved Aer batches across three modes. It estimates circuit repetitions. An astronomical count rate also depends on propagation, distance and the detector.
-
-[Explore all five plots](https://tihulu.github.io/400-Project-METU/lab/#optimizer-lab) · [Run the notebook](lab/budget.ipynb) · [Data and equations](lab/README.md#lab16b)
+For a worked example, [compare Sgr A* with the predicted peak](https://tihulu.github.io/400-Project-METU/observatory/?mass=8.54419721439e36#source-bands). The reported fluxes and upper limits constrain the astrophysical sources. These data do not establish a Hawking detection.
 
 ## Project guide and earlier calculations
 
+I graduated from Middle East Technical University (METU) in 2022 with this PHYS 400 project. I’m now pursuing an [MSc in Physics at the University of Cologne](https://physik.uni-koeln.de/en/). My original question was about the energy of a test particle. I’ve since added the spherical shell model, Hawking radiation experiments and comparisons with astronomical observations.
 
-**Project website · [https://tihulu.github.io/400-Project-METU/](https://tihulu.github.io/400-Project-METU/)**  
-[Türkçe](README.tr.md) · [50-slide presentation](https://tihulu.github.io/400-Project-METU/#presentation) · [Equations](https://tihulu.github.io/400-Project-METU/#equations) · [Which simulation?](#simulation-map) · [Five targets](#radial-targets) · [39-radius check](https://tihulu.github.io/400-Project-METU/#normalization) · [2022 results](https://tihulu.github.io/400-Project-METU/#runs) · [VQE measurements](https://tihulu.github.io/400-Project-METU/#measurements) · [Hawking lab](https://tihulu.github.io/400-Project-METU/#hawking-lab) · [Reproduce the results](#reproduce-the-results) · [Archive](#the-2022-archive)
+[Website](https://tihulu.github.io/400-Project-METU/) · [50-slide presentation](https://tihulu.github.io/400-Project-METU/#presentation) · [Equations](https://tihulu.github.io/400-Project-METU/#equations) · [Which simulation?](#simulation-map) · [Five targets](#radial-targets) · [2022 results](https://tihulu.github.io/400-Project-METU/#runs) · [VQE measurements](https://tihulu.github.io/400-Project-METU/#measurements)
 
 **2022 graduation project** · Department of Physics, METU · PHYS 400  
 Undergraduate project advisor · Dr. Osman Barış Malcıoğlu
@@ -146,7 +44,7 @@ Undergraduate project advisor · Dr. Osman Barış Malcıoğlu
 
 The four qubits on my poster encode a state with sixteen amplitudes. The radius is a number I supply before each run. Each point is a separate, static calculation. The vertical axis measures the energy of the encoded particle model. The curves disagreed, and going back through the equations helped me understand why.
 
-**For the original models, see [the two working examples](examples/phys400/two-scripts.ipynb).** To check the radial calculation I visit $r=1$, then $0.1$, then $1$ again. Both visits to $1$ give **0.134281723**. You can [run the scripts](examples/phys400/README.md), [derive the Hamiltonian](notebooks/hamiltonian.ipynb) or [follow the circuit from position space to a measurement](notebooks/bases-to-device.ipynb).
+[Two worked examples](examples/phys400/two-scripts.ipynb) show the oscillator and the radius scan side by side. You can [run the scripts](examples/phys400/README.md), [derive the Hamiltonian](notebooks/hamiltonian.ipynb) or [follow the circuit from position space to a measurement](notebooks/bases-to-device.ipynb).
 
 > [!WARNING]
 > I kept the original scripts for comparison. In [hawkingrad.py](hawkingrad.py#L75-L89) I gave the circuit twice the reference operator and [carried each multiplier into the next step](hawkingrad.py#L115-L121). In [runhamiltonian.py](runhamiltonian.py) I used raw Pauli traces for the oscillator. Dividing by $2^4=16$ changes the minimum from $8$ to $1/2$. For new runs use [the corrected radial scan](examples/phys400/hawkingrad.py) and [the corrected oscillator](examples/phys400/runhamiltonian.py).
@@ -371,6 +269,8 @@ For a Pauli string $P$, $c_P=2^{-q}\operatorname{Tr}(PK)$. At $q=4$ the [eight n
 
 ## Further work
 
+[Explore the other experiments](https://tihulu.github.io/400-Project-METU/#studies) · [Open the papers](https://tihulu.github.io/400-Project-METU/#papers)
+
 ### What happens if I start with the action?
 
 For the spatial kinetic energy I get $H_\Sigma=\psi^{-4}p^2/(2m)$ with $\psi=1+M/(2\rho)$. In the 2022 code I used the fourth root from the paper. Keeping the same momentum grid, at $M=5$, $m=1$ and $\rho=1$ I find **0.00130845**. Eq. 5 gives **0.13428172** and Eq. 12 gives **0.26856345**. They already differ before the optimizer runs. The energy at infinity has an extra redshift factor and includes rest mass.
@@ -549,6 +449,129 @@ Qiskit’s `StatevectorSampler` runs locally. Import `counts.json` into the same
 ### Can I do better on the same radial grid?
 
 For the 16-site shell I reconstructed a **four-mode** matrix from ten ideal circuit expectations. Its energy differs from the exact grid minimum by $1.08\times10^{-9}$, about 50 times less than the two-mode VQE error. Refining the grid still shifts the result by about $2\times10^{-5}$. I also tested **sample-based quantum diagonalization**. At 64 shots I missed at least one site in every trial. Adding up to two sites classically restored the full basis in 35 of 64 trials. That means solving the full matrix in those trials. [Try the shot slider](https://tihulu.github.io/400-Project-METU/#sampling) · [Method and code](further/modern.md) · [Executed notebook](notebooks/modes.ipynb)
+
+## A particle between two spherical walls
+
+How much of a change in energy can I actually resolve with four qubits? I placed a spinless test particle between two spherical walls outside a Schwarzschild black hole. I kept the proper distance between them fixed and moved the pair outward. This keeps the size of the box from explaining the change in energy.
+
+On a constant Schwarzschild time slice I use the spatial kinetic operator $-\Delta_\Sigma/(2m)$. For zero angular momentum, $u=R\psi$ gives
+
+$$
+H_\Sigma u=\frac{1}{2m}\left(-\frac{d^2u}{ds^2}+\frac{M}{R(s)^3}u\right),
+\qquad u(0)=u(L)=0,\qquad \frac{dR}{ds}=\sqrt{1-\frac{2M}{R}}.
+$$
+
+Here $s$ measures proper distance from the inner wall, $R$ is the areal radius and $L=20$. I set $M=5$, $m=1$ and $G=c=\hbar=1$. The positive term is strongest close to the black hole. At the nearest wall the ground energy is **5.70% above the flat box** on the same 16-site grid. At the far end of the scan the excess is **0.10%**. This calculation concerns confinement on a spatial slice. The energy of a freely falling particle and the Hawking spectrum are separate calculations.
+
+In [the 3–8 qubit notebook](lab/extended.ipynb), section 11 carries any of five fitting methods through to the same masses. I use a mean over eight readouts there and a median over 32 fits in [the four-qubit walkthrough](lab/walkthrough.ipynb). You can explore both in [the 19-step lab](https://tihulu.github.io/400-Project-METU/lab/).
+
+### From the circuit to the result
+
+1. [Derive the matrix](https://tihulu.github.io/400-Project-METU/lab/#geometry) and diagonalize it for a reference. The optimizer never sees that answer.
+2. [Fit the angle](https://tihulu.github.io/400-Project-METU/lab/#landscape) mixing the first two standing waves. I evaluate the flat kinetic energy analytically and estimate the position-dependent term from the measured bit strings.
+3. [Step through the four histograms](https://tihulu.github.io/400-Project-METU/lab/?backend=aer&s=4096&batch=0#counts). Three batches at $0,+\pi/2,-\pi/2$ determine the angle. A fourth, independent batch gives the reported energy. At the nearest wall the first run gives **0.013004111**. The orange point in the scan is the median of 32 runs.
+
+I ran **3,840 four-qubit VQE fits** locally with [Qiskit Aer](lab/measured.py). The 15,360 circuits contain explicit measurements and produced 27,525,120 simulated shots. I also ran a [separate check](lab/experiment.py) using NumPy to sample Qiskit statevector probabilities. Both use ideal gates. No IBM hardware jobs were submitted.
+
+| Inner radius / M | Grid minimum | Ideal two-mode VQE | Aer median | Aer 10th–90th percentiles |
+|---:|---:|---:|---:|---:|
+| 2.2 | 0.013003094 | 0.013003141 | 0.013002646 | 0.012996525–0.013007442 |
+| 3 | 0.012568736 | 0.012568743 | 0.012568265 | 0.012566633–0.012569951 |
+| 5 | 0.012374397 | 0.012374397 | 0.012374469 | 0.012374065–0.012374736 |
+| 10 | 0.012314312 | 0.012314312 | 0.012314311 | 0.012314282–0.012314332 |
+
+Energies are in model units. Each row uses 4,096 shots per setting. [Explore the scan](https://tihulu.github.io/400-Project-METU/lab/?backend=aer&s=4096&view=error#results) · [Summary](lab/measured-summary.csv) · [Raw counts](lab/measured.csv) · [Slides 49–50](https://tihulu.github.io/400-Project-METU/#presentation-shell)
+
+### What the close agreement tells me
+
+At $R_{\rm in}/M=2.2$ the geometry raises the energy by $701.16\times10^{-6}$ compared with the flat grid. The second sine mode lowers the best trial energy by just $2.16\times10^{-6}$ relative to the first mode alone. One 4,096-shot readout at the ideal angle has a standard error of $4.52\times10^{-6}$. **I can see the effect of geometry easily. Resolving the improvement from optimizing the angle takes more care.**
+
+Across 40 radii the Aer root mean square error fell from $4.53$ to $2.28$ to $1.19$ in units of $10^{-6}$ as I raised the shots per setting from 256 to 1,024 to 4,096. The median moved closer at both steps at only 20 radii. I compare the full distribution with the exact grid minimum, and the 16-site result with a 512-site calculation. This small problem also has a fast classical solution. [Read the discussion](https://tihulu.github.io/400-Project-METU/lab/#discussion) · [Reproduce the experiment](lab/README.md#5-reproduce-the-calculation)
+
+At ten solar masses I can put a particle in a box on the computer. What would I actually see in the sky? I use the same black hole mass in two different calculations. Moving the wall changes the particle energy. It leaves the photon spectrum alone.
+
+## What changes at ten solar masses and above?
+
+[Open the mass slider](https://tihulu.github.io/400-Project-METU/?skyMass=star#sky-lab) · [Compare the two experiments](https://tihulu.github.io/400-Project-METU/lab/#observations) · [Reproduce the observations](further/stellar.py)
+
+In the scan above I move the walls at a fixed source mass. Here I change the mass and keep the **shape** of the box fixed. The proper width is $L=4r_g$ with $r_g=GM/c^2$. The [energy conversion](lab/scale.py) uses a neutral, spinless particle with the mass of an electron. My original grid had $M=5$ and $m=1$. The factor 25 converts its eigenvalue to a coefficient of the physical energy unit.
+
+$$
+E_{\rm shell}=25 E_{\rm grid}\frac{\hbar^2}{m_e r_g^2},\qquad
+\nu_*=\frac{0.228\,c^3}{2\pi GM}.
+$$
+
+Doubling the mass doubles the hole’s total energy $Mc^2$. At the same time the shell energy falls by a factor of four and the peak photon energy $h\nu_*$ falls by a factor of two. The second expression uses the maximum of the [Schwarzschild photon number spectrum](further/photon_barrier.csv) per unit frequency. I use the central mass of each system and neglect spin and accretion in these vacuum estimates.
+
+| Mass input | Shell grid minimum (eV) | Four-qubit Aer median (eV) | Photon peak | Strict OGLE limit |
+|---|---:|---:|---:|---:|
+| [10 solar masses](https://tihulu.github.io/400-Project-METU/lab/#observations) | 1.136055e−28 | 1.136015e−28 | 736.7 Hz | 1.172% |
+| [Cygnus X-1 · 21.2](https://tihulu.github.io/400-Project-METU/lab/?mass=4.21542892588e31#observations) | 2.527711e−29 | 2.527624e−29 | 347.5 Hz | 1.550% |
+| [Gaia BH3 · 32.7](https://tihulu.github.io/400-Project-METU/lab/?mass=6.50210027718e31#observations) | 1.062438e−29 | 1.062402e−29 | 225.3 Hz | 1.848% |
+| [Sgr A* · 4.297 million](https://tihulu.github.io/400-Project-METU/lab/?mass=8.54419721439e36#observations) | 6.152739e−40 | 6.152527e−40 | 1.715 mHz | Outside table |
+
+I rescale the same 32 fits at $R_{\rm in}/r_g=2.2$ and 4,096 shots per setting. The extra digits let me see the numerical difference. For [Gaia BH3](https://arxiv.org/abs/2404.10486) the quoted mass uncertainty of ±0.82 solar masses moves the energy by about 5%. The central 80% of these simulated fits lie within 0.052% of the grid value. The [Cygnus X-1](https://arxiv.org/abs/2102.09091) mass uncertainty is ±2.2 solar masses. [OGLE](https://www.astrouw.edu.pl/ogle/ogle4/LMC_OPTICAL_DEPTH/limits.txt) gives 95% upper limits on the fraction of dark matter in compact objects of one mass.
+
+**Which predictions reach a telescope?** At ten solar masses the Hawking temperature is 6.17 nK. At the example electron density inferred by [Voyager 1](https://doi.org/10.1126/science.1241681), the local cold-plasma cutoff is 2.54 kHz. A 737 Hz transverse wave cannot propagate through that plasma in this approximation. The line of sight matters. The [microwave background](https://arxiv.org/abs/0911.1955) is also much hotter than the hole. The plotted emission excludes absorption from that bath.
+
+I checked two quantities accessible through gravity. The published Gaia BH3 orbit predicts [four velocities omitted from the orbital fit](further/observatory/gaia.csv) with an RMS residual of **0.44 km/s**. At the Galactic centre the orbital scale predicts a Schwarzschild shadow diameter of **53.26 μas**. [EHT inferred 48.7 ± 7.0 μas](https://doi.org/10.3847/2041-8213/ac6674) after calibrating the bright ring. These tests probe the orbit and light bending. Neither measures the confined particle’s energy or establishes a Hawking detection.
+
+### How close do the telescopes get to the peak?
+
+The [10 M☉ reference](https://tihulu.github.io/400-Project-METU/lab/#observations) has a predicted photon number peak of **736.7 Hz**. For a real binary close to that mass I use [V404 Cyg](https://arxiv.org/abs/1004.5358) at 9.0 M☉. Its lowest radio point here is **1.71 million times** its predicted peak frequency. The separation grows to 14 orders of magnitude for the [Sgr A* millimetre data](https://tihulu.github.io/400-Project-METU/observatory/?mass=8.54419721439e36#source-bands).
+
+| System | Model peak | Observing frequency | Reported flux density | Frequency / peak |
+|---|---:|---|---:|---:|
+| V404 Cyg | 818.6 Hz | WSRT · 1.40 GHz | 0.18 ± 0.08 mJy | $1.71\times10^6$ |
+| Cygnus X-1 | 347.5 Hz | JCMT · 146 GHz | 8.9 ± 2.1 mJy | $4.20\times10^8$ |
+| Gaia BH3 | 225.3 Hz | VLA · 12–18 GHz | <2.3 µJy/beam (3.5σ) | $6.66\times10^7$ |
+| Sgr A* | 1.715 mHz | ALMA/SMA · 213–229 GHz | 2.4 ± 0.2 Jy | $1.28\times10^{14}$ |
+| M87* | 1.133 µHz | EHT and VLBI · 230 GHz | $0.66^{+0.16}_{-0.10}$ Jy (compact) | $2.03\times10^{17}$ |
+
+The last column uses 15 GHz for Gaia BH3 and 220 GHz for Sgr A*. It compares frequencies. At these energies the predicted Hawking occupation is exponentially suppressed. The observations probe the astrophysical systems, including nearby plasma and jets. The [notebook](notebooks/source-bands.ipynb) also covers optical, ultraviolet, near-infrared and X-ray data. It separates upper limits from detections, different epochs and source states, and spectral points from integrated fluxes. [Sources, units and calculation](further/observatory/README.md#source-bands)
+
+### A second VQE experiment at the photon peak
+
+I supplied $q=\exp(-8\pi\times0.228)$ and used three pairs of qubits to estimate the mean occupation. At **4,096 shots per setting**, the Bose prediction and ideal eight-level state both give **0.00325679** to the displayed precision. My mean over 24 independent Aer readouts was **0.00351969** after VQE and **0.00367228** with direct preparation. The direct circuit uses the known angles and costs one tenth as many shots. At 16,384 shots it came closer to the analytic result. The [four budgets](further/stellar.md) show how the scatter changes. This experiment takes the thermal law as input.
+
+[Peak code](further/peak_vqe.py) · [96 fits and 96 controls](further/peak_vqe.csv) · [Step-by-step notebook with measured counts](notebooks/stellar.ipynb)
+
+From a checkout with the [notebook environment](notebooks/README.md), run
+
+```bash
+python further/stellar.py
+python further/source_bands.py --csv results/source-bands.csv
+python further/peak_vqe.py --out results/peak_vqe.csv
+python -m jupyterlab notebooks/stellar.ipynb
+```
+
+### 14c · What changes if I double the distance?
+
+**[Try 10 M☉ at 1 kpc](https://tihulu.github.io/400-Project-METU/lab/#diagnostics)** · [Executed notebook](lab/modes.ipynb) · [Five cases](lab/data/modes_sources.csv) · [384 Aer readouts](lab/data/modes_counts.csv) · [Python](lab/modes.py)
+
+At $10M_\odot$ and 1 kpc I get $F_{\nu_*}=2.33\times10^{-73}$ W m⁻² Hz⁻¹ in vacuum. At 2 kpc this drops by a factor of four because $F_{\nu_*}=L_{\nu_*}/(4\pi d^2)$. The peak stays at 737 Hz. The lowest RAE-2 point here is 250 kHz. I don’t extrapolate the radio background to the peak.
+
+I used three fixed six-qubit states to isolate readout noise. I fitted each once with Rotosolve, then measured it 32 times per shot budget in Aer. At the peak, 19 of 32 batches gave only vacuum with 256 shots. At 4,096 shots none did. This experiment separates final sampling noise from the training noise in the 24-trial comparison above.
+
+Distance also sets the angular scale. For [Gaia BH3](https://arxiv.org/html/2404.10486v1#S2.T2) I get 27.42 mas for the apparent semimajor axis of the visible star’s orbit, compared with 27.39 ± 0.49 mas. For [M87*](https://arxiv.org/abs/1906.11243) I get 3.82 µas for $GM/(D_A c^2)$, compared with 3.8 ± 0.4 µas. Both calculations reuse the fitted masses. [Equations, assumptions and reproduction](lab/README.md)
+
+### 16b · Which optimizer would I use now?
+
+For the four-qubit poster circuit I tried six methods from the same ten starting points. I allowed at most 768 energy evaluations per run. I scored every final state with the exact operator, even if training used sampled estimates. **SLSQP** gave the lowest median energy error with exact expectations. With 1,024 samples per call **Rotosolve** came within 1% in all ten runs. Its median error was 0.001044 in model units, compared with 0.01315 for SPSA.
+
+![Four-qubit energy errors, 3–8 qubit shell evaluation counts and six-qubit occupation errors](web/lab/comparison.png)
+
+In the [shell](https://tihulu.github.io/400-Project-METU/lab/#shell-errors), three optimizers reach the same four-mode minimum. Their median costs are 27 energy calls for Rotosolve, 31 for Shift-SLSQP and 91 for COBYLA. The [thermal circuit](https://tihulu.github.io/400-Project-METU/lab/#thermal-fit) has three independent pairs so I can fit the angles in parallel. At the [photon peak](https://tihulu.github.io/400-Project-METU/lab/#readout-cost) the two methods share the same final readout size, but training brings the VQE total to $10S$ shots. Direct preparation costs $S$ because the distribution is known.
+
+At $w=0.228$, **922** ideal shots give a 95% chance of seeing at least one excitation. Estimating the mean occupation with 10% relative RMSE takes **30,806**. The [planner](https://tihulu.github.io/400-Project-METU/lab/#measurement-plan) compares this prediction with 384 saved Aer batches across three modes. It estimates circuit repetitions. An astronomical count rate also depends on propagation, distance and the detector.
+
+[Explore all five plots](https://tihulu.github.io/400-Project-METU/lab/#optimizer-lab) · [Run the notebook](lab/budget.ipynb) · [Data and equations](lab/README.md#lab16b)
+
+## Two extensions from 2026
+
+**[What changes if the box holds a wave?](https://tihulu.github.io/400-Project-METU/2026/cavities/)** I chose pairs of spherical cavities with matching second and third radial frequency ratios. At a known width and 0.03% simulated frequency noise, the lowest dipole mode picked the correct geometry in 91.5% and 73.0% of trials for the two pairs. The fourth radial mode gave about 50%. [Explore the two pairs](https://tihulu.github.io/400-Project-METU/2026/cavities/#geometry) · [Check the data](2026/results/)
+
+**[What changes if the black hole rotates?](https://tihulu.github.io/400-Project-METU/2026/)** I held the black hole’s spin fixed and reversed the particle’s angular momentum. To trace the error in one energy estimate, I compared the minimum energies on the full grid and in a smaller basis. I then checked how close the fitted state came to the smaller basis minimum and how much the final readout fluctuated. [Inspect the 192 simulated fits](2026/kerr/kerr-results/trials.csv) · [Read the method](2026/kerr/)
 
 ## Reproduce the results
 
