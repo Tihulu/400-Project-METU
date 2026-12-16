@@ -8,6 +8,7 @@ const repo='https://github.com/Tihulu/400-Project-METU'
 const study=repo+'/tree/main/2026/kerr', book=repo+'/blob/main/2026/kerr/Kerr-VQE'+(tr?'.tr':'')+'.ipynb'
 const filename=tr?'tr.html':'index.html'
 const home='../'+filename+'#studies', shell='../lab/'+filename+'#geometry'
+const ringing='ringdown/'+filename
 const cavities='cavities/index.html'+(tr?'?lang=tr':'')
 const amber='#ffbc78',mint='#72dfcb',iris='#b8acff',fog='#91a5ba'
 const num=(v,n=6)=>Number(v).toFixed(n).replace('.',tr?',':'.')
@@ -43,7 +44,7 @@ const table=(head,rows)=>'<div class="scroll"><table><thead><tr>'+head.map(s=>'<
 const help=t('Paper','Makale'), lang=tr?'EN':'TR'
 const brand='<svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="13" fill="none" stroke="currentColor"/><ellipse cx="21" cy="21" rx="21" ry="6" transform="rotate(-32 21 21)" fill="none" stroke="currentColor"/><circle cx="29" cy="9" r="2.8" fill="currentColor"/></svg>'
 const prev=t('All studies','Tüm çalışmalar')
-const nav='<a class="skip" href="#geometry">'+t('Skip to experiment','Deneye geç')+'</a><div class="wrap head" id="start">'+link(home,brand+'<b>'+prev+'</b>','brand')+'<nav>'+link(shell,t('Fixed-width shell','Sabit genişlikli kabuk'),'opt')+link('Kerr-VQE.pdf',help+' →')+link(study,'GitHub →','opt')+'<a id="language" href="'+(tr?'index.html':'tr.html')+'" hreflang="'+lang.toLowerCase()+'">'+lang+'</a></nav></div>'
+const nav='<a class="skip" href="#geometry">'+t('Skip to experiment','Deneye geç')+'</a><div class="wrap head" id="start">'+link(home,brand+'<b>'+prev+'</b>','brand')+'<nav>'+link(shell,t('Fixed-width shell','Sabit genişlikli kabuk'),'opt')+link('Kerr-VQE.pdf',help+' →')+link(ringing,t('Ringdown','Titreşimler'),'opt')+'<a id="language" href="'+(tr?'index.html':'tr.html')+'" hreflang="'+lang.toLowerCase()+'">'+lang+'</a></nav></div>'
 const lead='<div class="wrap hero"><article><div class="tag"><i></i>'+t('Kerr spacetime · An interactive study','Kerr geometrisi · Etkileşimli çalışma')+'</div><h1>'+
  t('A particle near a <em>rotating black hole</em>','Dönen bir kara deliğin <em>çevresinde</em>')+'</h1>'+
  plain(t('The shell experiment used a nonrotating black hole. Now let it spin. If we reverse the angular momentum of a particle between two walls, how much does its energy change? Follow one state from the Kerr metric to a two-qubit measurement.','Kabuk deneyinde kara delik dönmüyordu. Şimdi dönmeye başlasın. İki duvar arasındaki parçacığın açısal momentumunu ters çevirince enerjisi ne kadar değişir? Aynı durumu Kerr metriğinden iki kübitli ölçüme kadar izleyelim.'))+
@@ -107,6 +108,8 @@ const footer='<footer><div class="wrap"><div class="number" lang="en">University
 flow(link('Kerr-VQE.pdf',t('Read the paper · PDF','Makaleyi oku · PDF'),'button primary'),link(book,t('Executed notebook','Çalıştırılmış defter'),'button'),link(study+'/kerr-results',t('Tables · CSV','Tablolar · CSV'),'button'),link(study+'/paper',t('LaTeX source','LaTeX kaynağı'),'button'))+
 note(t('The notebook also explores an open scattering problem, wave packets, Gaia BH3 and gamma rays. Each uses its own observable.','Defterde ayrıca açık sınırlı saçılma, dalga paketleri, Gaia BH3 ve gama ışınlarını inceliyorum. Her deney farklı bir büyüklük ölçüyor.'))+
 flow(link(shell,t('← Fixed-width shell','← Sabit genişlikli kabuk')),link(cavities,t('Can a wave locate the walls? →','Bir dalga duvarların yerini gösterebilir mi? →')))+
+plain(t('Remove the walls and let the black hole itself vibrate. Energy can now escape. The real and imaginary parts of each mode tell us how fast the remnant rings and how quickly it fades.','Duvarları kaldırıp kara deliğin kendisinin titreşmesini inceleyelim. Enerji artık sistemden kaçabiliyor. Her modun karmaşık frekansından titreşim ve sönüm hızlarını bulabiliriz.'))+
+flow(link(ringing,t('Next · Kerr ringdown and GW250114','Sıradaki · Kerr titreşimleri ve GW250114'),'button primary'))+
 flow(link(home,'← '+prev),link(study,'GitHub →'),link('#start',t('Back to top ↑','Başa dön ↑')))+
 '</div></footer>'
 $('story').innerHTML=nav+lead+dock+overview+geom+grid+modes+pauli+circuit+shots+result+footer
