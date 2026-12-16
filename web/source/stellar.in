@@ -1,6 +1,34 @@
 <div id="stellar" class="st-root" hidden>
 <div class="st-head"><b id="st-title"></b><span id="st-tag"></span></div>
 <p id="st-context"></p>
+<div id="source-bands" class="st-band" aria-labelledby="st-band-heading">
+<div class="st-row"><div class="st-tag">«Source observations|Kaynak gözlemleri» · 29 «records|kayıt»</div>
+<a href="https://github.com/Tihulu/400-Project-METU/blob/main/notebooks/source-bands.«ipynb|tr.ipynb»">«Worked notebook|Çalıştırılmış defter» ↗</a></div>
+<h3 id="st-band-heading">«How far is the signal from the Hawking peak?|Ölçülen ışınım Hawking tepesine ne kadar uzak?»</h3>
+<div id="st-band-tabs" class="st-bar" role="group" aria-label="«Comparison plot|Karşılaştırma grafiği»">
+<button id="st-gap" aria-pressed="true">«Frequency gaps|Frekans farkları»</button>
+<button id="st-sed" aria-pressed="false">«Observed spectra|Gözlenen tayflar»</button>
+</div>
+<svg id="st-band-plot" role="img" aria-labelledby="st-band-heading" aria-describedby="st-key"></svg>
+<small id="st-key"></small>
+<div class="st-band-pick">
+<label>«Observed system|Gözlenen sistem»<select id="st-object"></select></label>
+<label>«Instrument and band|Aygıt ve bant»<select id="st-sample"></select></label>
+<button id="st-adopt">«Use this mass|Bu kütleyi kullan»</button>
+</div>
+<div class="st-stats" aria-live="polite">
+<div><span id="st-kind"></span><b id="st-value"></b></div>
+<div>«Source model · ν*|Kaynak modeli · ν*»<b id="st-srcpeak"></b></div>
+<div>«Frequency ratio · ν/ν*|Frekans oranı · ν/ν*»<b id="st-ratio"></b></div>
+</div>
+<p id="st-band-info"></p><small id="st-band-note"></small>
+<div class="st-row"><a id="st-paper" href="https://github.com/Tihulu/400-Project-METU/tree/main/further/observatory#source-bands" target="_blank" rel="noopener"></a><a id="st-mass-paper" href="https://github.com/Tihulu/400-Project-METU/tree/main/further/observatory#source-bands" target="_blank" rel="noopener">«Mass estimate|Kütle kestirimi» ↗</a></div>
+<div class="st-mm"><strong>«Near 220 GHz|220 GHz civarında»</strong><span id="st-mmresult"></span></div>
+<details id="st-band-data"><summary id="st-caption"></summary><div class="st-formula" tabindex="0">
+<table><thead><tr><th>«Instrument|Aygıt»</th><th>«Epoch|Dönem»</th><th>«Band|Bant»</th><th>«Quantity|Nicelik»</th><th>«Value|Değer»</th><th>ν/ν*</th></tr></thead><tbody id="st-band-rows"></tbody></table>
+</div></details>
+<div class="st-row st-actions"><button id="st-bands-csv">«All 29 records|29 kaydın tümü» ↓ CSV</button><a href="https://github.com/Tihulu/400-Project-METU/tree/main/further/observatory#source-bands">«Data and method|Veriler ve yöntem» ↗</a></div>
+</div>
 <div id="st-shell" hidden>
 <div class="st-tag">01  /  «Four qubits · Energy in the cavity|Dört kübit · Kavitedeki enerji»</div>
 <div class="st-row"><label for="st-wall">«Inner wall|İç duvar» · Rᵢₙ/r<sub>g</sub> <output id="st-x"></output></label><span id="st-size"></span></div>

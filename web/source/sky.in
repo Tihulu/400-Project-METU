@@ -5,7 +5,7 @@
 <div id="sk-fallback"><p>«If the interactive spectrum does not load, see the|Etkileşimli spektrum açılmazsa şuradan devam et» <a href="ROOT_URLnotebooks/sky.SUFFIXipynb">«executed comparison|çalıştırılmış karşılaştırma»</a>.</p></div>
 <div class="sk-box" hidden>
 <div class="sk-top">
-<div class="sk-group"><button id="sk-star">10 M☉</button><button data-star="21.2">Cygnus X-1</button><button data-star="32.7">Gaia BH3</button><button data-star="4297000">Sgr A*</button><button id="sk-hot">10¹² kg</button><button id="sk-default">2 × 10¹² kg</button></div>
+<div class="sk-group"><button id="sk-star">10 M☉</button><button data-star="9">V404 Cyg</button><button data-star="21.2">Cygnus X-1</button><button data-star="32.7">Gaia BH3</button><button data-star="4297000">Sgr A*</button><button data-star="6500000000">M87*</button><button id="sk-hot">10¹² kg</button><button id="sk-default">2 × 10¹² kg</button></div>
 <label>«Black hole mass (kg)|Kara delik kütlesi (kg)» <input id="sk-mass" value="2e12" type="number" step="any" min="1" max="1e50"></label>
 <button id="sk-reset">ICON(reset)«Reset|Sıfırla»</button>
 </div>

@@ -4,6 +4,14 @@
 
 I graduated from METU in 2022 with this PHYS 400 project. The interactive guide follows that work from my original poster to the experiments I’ve added since.
 
+**[Compare measured source bands](https://tihulu.github.io/400-Project-METU/observatory/?mass=8.54419721439e36#source-bands) · [Kaynakların gözlem bantlarını karşılaştır](https://tihulu.github.io/400-Project-METU/observatory/tr.html?mass=8.54419721439e36#source-bands)**
+
+The guide, observatory and lab share one [source comparison](source/source-bands.js). Orange points show the photon number peak in vacuum. The observed spectrum displays $\nu F_\nu$ with the epochs, flux limits and integrated measurements available in the table. The chart excludes per-beam limits and integrated fluxes. The [29 published data points and limits](../further/observatory/README.md#source-bands) keep their own masses while the trial mass changes. Choose **Use this mass** to move the trial to the selected source. The CSV export includes both band edges where published.
+
+Üç sayfa aynı veriyi kullanıyor. **Frekans farkları** görünümünde turuncu noktalar, vakumda hesaplanan Hawking tepesini gösteriyor. **Gözlenen tayflar** görünümünde akı yoğunluğu ve frekansın çarpımını çizdim. Bant integralleri ve ışın başına sınırlar tabloda. 10 Güneş kütlesindeki örneğin ölçülmüş akısı yok. **Bu kütleyi kullan** seçeneğiyle gözlem yaptığın sistemin kütlesine geçebilirsin.
+
+To rebuild, run `node web/source/stellar.cjs` before bundling the three pages. It invokes `python3 further/source_bands.py --json` with the local photon grid. Set `PYTHON` to choose another interpreter. Test the data with `python -m unittest further.test_source_bands` and the three user interfaces with `python web/source/check-source-bands.py`.
+
 **[From the shell to observations](https://tihulu.github.io/400-Project-METU/lab/#observations) · [Kabuktan gözlemlere](https://tihulu.github.io/400-Project-METU/lab/tr.html#observations)**
 
 At [10 solar masses](https://tihulu.github.io/400-Project-METU/?skyMass=star#sky-lab), compare the vacuum photon peak with the plasma cutoff. Choose Gaia BH3 to see four ground spectra and the energy scale fixed by the orbit. Move the wall and compare the change in energy with the unchanged photon peak. Select Sgr A* for a check of the angular shadow. The [source](source/stellar.js) replays 96 peak-mode VQE fits alongside 96 direct controls. The button for one more fit samples the same ideal pair statistics in the browser independently of Qiskit. [Derivations and data](../further/stellar.md).

@@ -2,6 +2,8 @@
 
 [English](sources.md) · [Yarıçap incelemesi](README.tr.md) · [Proje](../README.tr.md) · [Sunum](../Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf) · [Poster](../Project%20poster%20400.pdf) · [Türetim](../docs/model.tr.md)
 
+**[Kaynak gözlemleri](observatory/README.md#source-bands)** · [29 ölçüm ve üst sınır](observatory/sources.csv) · [Karşılaştırmayı yeniden hesapla](../notebooks/source-bands.tr.ipynb). Veri kılavuzu her satırı yayınına, aygıtına, gözlem tarihine ve birimine bağlıyor. Farklı tarihlerde ölçülen [Cygnus X-1](https://arxiv.org/pdf/astro-ph/9910184#page=2) ve [Sgr A*](https://doi.org/10.3847/2041-8213/ac6675) milimetre akı yoğunluklarını Dünya’daki değerleriyle karşılaştırdım. Hawking tepesini ise her sistemin kütlesinden hesapladım.
+
 Artık [iki parçacık Hamiltonyenini de türetiyorum](../further/hamiltonian.tr.md) ve [iki ızgarayı karşılaştırıyorum](../notebooks/hamiltonian.tr.ipynb). Aşağıda dördüncü dereceden kök posterdeki seçimi gösteriyor.
 
 Sunumun üçüncü slaytında ve posterin özetinde, varyasyonel kuantum özdeğer çözücüsüyle (VQE) tahmin ettiğim temel durum enerjisinin yarıçapla nasıl değiştiğini sordum. Beni bu deneye yönelten, kuantum mekaniğinde tersinirlik ve bilgi kaybı üzerine sorulardı. Deneyde her yarıçap için sonlu boyutlu bir Hamiltonyenin beklenen değerini hesapladım. Aşağıdaki kontrolleri projeyi yeniden incelerken yaptım. Sayfa numaralarını verirken her PDF’in ilk sayfasını 1 olarak aldım.

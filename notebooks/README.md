@@ -15,6 +15,7 @@ For the spike in my 2022 plot, open [the radius study](radius-study.ipynb). To b
 
 | Start here | What to try |
 |---|---|
+| **[Do the measured bands cover the peak?](source-bands.ipynb)** | Compare the 10 M☉ model with five real systems, from V404 Cyg to M87*. [Explore Sgr A*](https://tihulu.github.io/400-Project-METU/observatory/?mass=8.54419721439e36#source-bands) |
 | **[Which optimizer should I use?](../lab/budget.ipynb)** | Compare six optimizers, separate grid and sampling errors and [plan the next readout](https://tihulu.github.io/400-Project-METU/lab/#measurement-plan). |
 | **[What changes if I double the distance?](../lab/modes.ipynb)** | [Try 10 M☉ at 1 kpc](https://tihulu.github.io/400-Project-METU/lab/#diagnostics) · Gaia BH3 · M87* · OGLE · Qiskit Aer |
 | **[What happened below r = 1?](radius-study.ipynb)** | Rebuild Eq. 12 of the paper and find which pair of qubits contributes the energy. Check the original plots and six optimizers. Compare the VQE observable with a separate Hawking spectrum. |
@@ -100,6 +101,12 @@ python -m unittest lab.test_modes
 python -m jupyterlab lab/modes.ipynb
 ```
 
+## How far are the observing bands from the Hawking peak?
+
+Start with the [10 M☉ model](https://tihulu.github.io/400-Project-METU/lab/#observations) at 736.7 Hz. In [the source comparison](source-bands.ipynb), use each measured mass to calculate its own peak. Compare V404 Cyg with Cygnus X-1, inspect Gaia BH3’s radio and X-ray upper limits, then compare Sgr A* and M87* at similar millimetre wavelengths. For Sgr A*, the representative frequency of 220 GHz is $1.28\times10^{14}$ times the predicted 1.715 mHz peak frequency.
+
+The [29 rows](../further/observatory/sources.csv) record the epoch, units, uncertainties where available and limits. Read the [data guide](../further/observatory/README.md#source-bands) before comparing different quantities. Distinguish the representative frequency used for a ratio from the lower band edge used to test thermal suppression. The calculation uses the saved spin-1 transmission grid and needs no new circuit measurements.
+
 ## Can we compare Hawking radiation with gamma-ray data?
 
 **[From a Hawking photon to a sky measurement](observatory.ipynb)** · [Open the observatory](https://tihulu.github.io/400-Project-METU/observatory/). I start with one source at 1 pc and a radio beam. I then use Galactic and cosmological populations for SPI, COMPTEL and EGRET, check the six-qubit occupation against the Bose prediction and interpolate three OGLE limits that use gravitational lensing. Run `python further/observatory.py` from the repository root for the numerical checks.
@@ -143,6 +150,7 @@ python -m jupyterlab notebooks/quantum-bridge.ipynb
 python -m jupyterlab notebooks/particle.ipynb
 # or
 python -m jupyterlab notebooks/stellar.ipynb
+python -m jupyterlab notebooks/source-bands.ipynb
 
 python -m jupyterlab notebooks/observatory.ipynb
 python -m jupyterlab notebooks/sky.ipynb

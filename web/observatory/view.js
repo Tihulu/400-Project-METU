@@ -12,7 +12,7 @@
   const text=(id,val)=>$(id).textContent=val;
   const val=(id,n,label=num(n))=>{$(id).dataset.value=n??'';text(id,label);};
   const hide=(id,test)=>$(id).hidden=!!test;
-  const freq=n=>n>=1e3&&n<1e6?num(n/1e3)+' kHz':n>=1e6&&n<1e9?num(n/1e6)+' MHz':num(n)+' Hz';
+  const freq=n=>n<1e-3&&n>=1e-7?num(n*1e6)+' µHz':n<1&&n>=1e-3?num(n*1e3)+' mHz':n>=1e3&&n<1e6?num(n/1e3)+' kHz':n>=1e6&&n<1e9?num(n/1e6)+' MHz':num(n)+' Hz';
   const energy=E=>E<.001?num(E*1e6)+' eV':num(E)+' MeV';
   const skyUnit='W m⁻² Hz⁻¹', diff='cm⁻² s⁻¹ sr⁻¹ MeV⁻¹', band='cm⁻² s⁻¹ sr⁻¹';
   const urls={radio:'https://ntrs.nasa.gov/api/citations/19770024123/downloads/19770024123.pdf#page=27',
@@ -60,6 +60,7 @@
         if(Number.isFinite(v)&&v>=+input.min&&v<=+input.max)input.value=v;
       }
     }
+    if(!params.has('mass')&&location.hash==='#source-bands')$('mass').value=O.examples.star;
     requested=params.get('point');
   }
   function address(){
@@ -111,7 +112,30 @@
     }
     g+=label(min(w-37,max(37,X(p))),15,t('Peak','Tepe'), 'middle',gold)+line(X(p),20,X(p),35,gold,2)+dot(X(p),35,5.5,gold);
     g+=label(0,125+stagger,small?'eV':t('Energy · eV','Enerji · eV'),'start');
-    display('map',w,131+stagger,g);
+    const start=151+stagger, offset=small||X(-5)<185?20:0;
+    g+=line(0,start-12,w,start-12,gray)+label(0,start+5,t('Sources','Kaynaklar'),'start',violet);
+    // Discrete points or actual edges only. The empty spaces between instruments
+    // are not continuous passbands and do not enter the diffuse-sky integrals.
+    const groups=[
+      [t('Radio / mm','Radyo / mm'),r=>r.nu_hz<1e12],
+      [t('IR – UV','KÖ – UV'),r=>r.nu_hz>=1e12&&r.nu_hz<1e17],
+      [t('X-ray','X ışını'),r=>r.nu_hz>=1e17]
+    ];
+    const toX=nu=>X(log10(O.radioMeV*1e3*nu));
+    groups.forEach(([name,test],i)=>{
+      const set=Stellar.bands.filter(test), y=start+offset+20*i;
+      let active=false, left=w, right=0;
+      for(const r of set){
+        const x=toX(r.nu_hz),on=abs(s.mass/(r.mass_solar*O.solar)-1)<1e-7;
+        active||=on;left=min(left,toX(r.low_hz||r.nu_hz));right=max(right,toX(r.high_hz||r.nu_hz));
+        const color=on?ice:violet;
+        if(r.low_hz)g+=line(toX(r.low_hz),y,toX(r.high_hz),y,color,4);
+        g+=line(x,y-4,x,y+4,color,on?3:1.6);
+      }
+      const after=left<85&&right<w-90;
+      g+=label(after?right+7:left-7,y+4,name,after?'start':'end',active?ice:violet);
+    });
+    display('map',w,start+offset+52,g);
   }
   function description(d){
     if(d.fit)return t('Fit · ','Uyum · ')+num(d.x,5)+(id==='radio'?' kHz':' MeV');
@@ -126,9 +150,9 @@
     const inRange=place.match.includes(id);
     const name=O.names[id];
     let msg=place.match.length? t('The peak falls within ','Tepe şu aralıkta · ')+place.match.map(i=>O.names[i]).join(t(' and ',' ve '))+'.':
-      t('No listed instrument covers the peak. The closest band is ','Tepe listelenen aygıtların dışında. En yakın aralık ')+O.names[place.nearest]+'.';
+      t('No background band covers the peak. The closest is ','Tepe arka plan bantlarının dışında. En yakın aralık ')+O.names[place.nearest]+'.';
     if(!inRange&&s.instrument!=='auto')msg+=t(' Showing your selection.',' Seçtiğin veri gösteriliyor.');
-    if(s.mass>=Stellar.solar&&s.instrument==='auto')msg=t('No photon band here reaches the peak. Check the plasma threshold and gravity first.','Bu foton bantlarının hiçbiri tepeye ulaşmıyor. Önce plazma eşiğini ve kütleçekimi verilerini incele.');
+    if(s.mass>=Stellar.solar&&s.instrument==='auto')msg=t('The peak lies below every measured band. Compare the source data below.','Tepe tüm ölçüm bantlarının altında. Aşağıda kaynak verilerini karşılaştırabilirsin.');
     else if(!place.match.length&&O.limits(s.mass))msg+=t(' See the independent OGLE limit below.',' Aşağıda bağımsız OGLE sınırını görebilirsin.');
     text('selection',msg);hide('match',inRange&&(id==='radio'||(s.mass>=1e12&&s.mass<=1e14)));
     text('match',t('Try ','Örnek · ')+name+' →');
@@ -363,6 +387,10 @@
   $('point').oninput=()=>select($('point').value);
   $('chart').onclick=ev=>{const el=ev.target.closest('[data-i]');if(el)select(el.dataset.i);};
   $('data-rows').onclick=ev=>{const el=ev.target.closest('[data-point]');if(el)select(el.dataset.point);};
+  $('open-bands').onclick=()=>{
+    if($('stellar').hidden)preset('star');
+    document.getElementById('source-bands').scrollIntoView();
+  };
   $('match').onclick=()=>preset(id);
   $('lens-example').onclick=()=>{preset('radio');$('ogle').scrollIntoView();};
   for(const button of document.querySelectorAll('[data-preset]'))button.onclick=()=>preset(button.dataset.preset);

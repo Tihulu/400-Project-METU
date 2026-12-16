@@ -2,6 +2,8 @@
 
 [Türkçe](sources.tr.md) · [Radius study](README.md) · [Project](../README.md) · [Slides](../Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf) · [Poster](../Project%20poster%20400.pdf) · [Derivation](../docs/model.md)
 
+**[Observational follow-up](observatory/README.md#source-bands)** · [29 measurements and limits](observatory/sources.csv) · [Reproduce the comparison](../notebooks/source-bands.ipynb). The linked data guide maps each row to its publication, instrument, epoch and units. I added this comparison after the 2022 project. It uses the [Schwarzschild photon number spectrum](stellar.md) independently of the poster Hamiltonian.
+
 I now [derive both particle Hamiltonians](../further/hamiltonian.md) and [test the two grids](../notebooks/hamiltonian.ipynb). The fourth root below identifies the poster convention.
 
 In the abstract on slide 3 and the poster, I asked how the lowest energy estimated by VQE changes with radius. Questions about reversibility and information loss motivated that experiment. My actual observable was the expectation value of a finite Hamiltonian at each chosen radius. The checks below are retrospective. Page numbers count PDF pages from one.

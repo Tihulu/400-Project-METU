@@ -31,6 +31,11 @@ for(const shots of [256,1024,4096,16384]){
   })
   assert.equal(peak[shots].length,24)
 }
-const data={ogle,gaia,peak,w,ideal,bose}
+const {execFileSync}=require('node:child_process')
+const bands=JSON.parse(execFileSync(process.env.PYTHON || (process.platform==='win32'?'python':'python3'),
+  ['../../further/source_bands.py','--json'],{encoding:'utf8'}))
+assert.equal(bands.length,29)
+assert(bands.every(d=>Math.abs(d.peak_hz*d.mass_solar/(w*299792458**3/(2*Math.PI*1.3271244e20))-1)<1e-10))
+const data={ogle,gaia,peak,w,ideal,bose,bands}
 const code=fs.readFileSync('stellar.js','utf8')
-fs.writeFileSync('../stellar.js',code.replace('/*DATA*/null',JSON.stringify(data)))
+fs.writeFileSync('../stellar.js',code.replace('/*DATA*/null',()=>JSON.stringify(data)).replace('/*SOURCE_BANDS*/',()=>fs.readFileSync('source-bands.js','utf8')))

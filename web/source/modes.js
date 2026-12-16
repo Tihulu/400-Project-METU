@@ -6,7 +6,7 @@
  const num=(x,n=5)=>Number(x.toPrecision(n)).toString().replace('.',tr?',':'.');
  const pc=3.0856775814913673e16, au=149597870700, c=299792458, h=6.62607015e-34, pi=Math.PI;
  const O=Observatory, solar=O.solar, w0=O.peakW, W=study.photons.find(([x])=>x===w0)[1];
- const presets={demo:[10,1000],cygnus:[21.2,2220],gaia:[32.7,590],hundred:[100,1000],m87:[6.5e9,16.8e6]};
+ const presets={v404:[9,2390],sgr:[4297000,8277],demo:[10,1000],cygnus:[21.2,2220],gaia:[32.7,590],hundred:[100,1000],m87:[6.5e9,16.8e6]};
  const trigger=id=>$(id).dispatchEvent(new Event('input',{bubbles:true}));
  const mark=(x,y,label,color='#c8d7e2',anchor='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" fill="'+color+'">'+label+'</text>';
  const line=(x,y,u,v,col,dash='')=>'<path d="M'+x+' '+y+' L'+u+' '+v+'" stroke="'+col+'" fill="none" stroke-dasharray="'+dash+'"/>';
@@ -95,6 +95,8 @@
    geometry='M87* · θg = '+num(angular,5)+' μas · EHT '+num(3.8)+' ± '+num(.4)+' μas';
    message=t('The 2019 EHT analysis inferred this scale by modelling the lensed emission. Its 42 ± 3 μas bright ring is a different observable. Both the adopted mass and the inferred angular scale draw on this analysis.',
    '2019 EHT analizi bu ölçeği merceklenen ışınımı modelleyerek çıkardı. 42 ± 3 μas çapındaki parlak halka ayrı bir gözlem. Burada kullandığım kütle ve açısal ölçek aynı analize dayanıyor.');
+  }else if(preset==='sgr'||preset==='v404'){
+   message=t('This vacuum estimate uses the distance to the named system. Its measured emission is at much higher frequencies. See the frequency comparison in 14b.', 'Vakum hesabında seçilen sistemin uzaklığını kullandım. Ölçülen ışınım çok daha yüksek frekanslarda. Frekans karşılaştırmasını 14b’de görebilirsin.');
   }else if(preset==='cygnus'){
    message=t('Radio astrometry and optical data yielded 21.2 ± 2.2 M☉ at 2.22 kpc. The observed binary involves accretion and spin. Here I use its mass in a Schwarzschild calculation.','Radyo astrometrisi ve optik veriler 2,22 kpc uzaklıkta 21,2 ± 2,2 M☉ veriyor. Gerçek çift sistemde madde birikimi ve dönme var. Burada kütleyi Schwarzschild hesabında kullanıyorum.');
   }

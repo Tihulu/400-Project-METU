@@ -6,7 +6,9 @@
 
 *Schwarzschild geometrisinden esinlenen bir modelde deneme parçacığının temel durum enerjisinin varyasyonel kuantum yöntemiyle kestirimi*
 
-[English](README.md) · **[VQE laboratuvarını aç](https://tihulu.github.io/400-Project-METU/lab/tr.html)** · [Yedi sayfalık rapor](lab/report.tr.pdf) · [Çalıştırılmış Jupyter defteri](lab/walkthrough.tr.ipynb) · [Kod ve veriler](lab/README.tr.md) · **[Hawking Gözlemevi](https://tihulu.github.io/400-Project-METU/observatory/tr.html)**
+[English](README.md) · **[VQE laboratuvarını aç](https://tihulu.github.io/400-Project-METU/lab/tr.html)** · [Sekiz sayfalık rapor](lab/report.tr.pdf) · [Çalıştırılmış Jupyter defteri](lab/walkthrough.tr.ipynb) · [Kod ve veriler](lab/README.tr.md) · **[Hawking Gözlemevi](https://tihulu.github.io/400-Project-METU/observatory/tr.html)**
+
+**[Sgr A* gözlemlerini Hawking tayfının tepesiyle karşılaştır](https://tihulu.github.io/400-Project-METU/observatory/tr.html?mass=8.54419721439e36#source-bands)** · [Beş sistem tek defterde](notebooks/source-bands.tr.ipynb) · [29 ölçüm ve üst sınır](further/observatory/sources.csv)
 
 **[Altı optimizasyon yöntemini karşılaştır](https://tihulu.github.io/400-Project-METU/lab/tr.html#optimizer-lab)** · [Ölçüm planı oluştur](https://tihulu.github.io/400-Project-METU/lab/tr.html#measurement-plan) · [Beş grafikli çalıştırılmış defter](lab/budget.tr.ipynb)
 
@@ -63,7 +65,7 @@ E_{\rm kabuk}=25 E_{\rm grid}\frac{\hbar^2}{m_e r_g^2},\qquad
 \nu_*=\frac{0.228\,c^3}{2\pi GM}.
 $$
 
-Kütleyi iki katına çıkarınca enerji dörtte bire, frekans yarıya düşüyor. Frekansı [birim frekans aralığındaki foton sayısının](further/photon_barrier.csv) en büyük olduğu noktadan hesapladım. Gerçek sistemlerden kütle ölçeğini aldım. Modelde dönmeyi ve madde yığılmasını ihmal ettim.
+Kütleyi iki katına çıkarınca kara deliğin toplam enerjisi $Mc^2$ de iki katına çıkıyor. Aynı anda kabuktaki parçacığın enerjisi dörtte bire, tayfın tepesindeki foton enerjisi $h\nu_*$ ise yarıya düşüyor. Frekansı [birim frekans aralığındaki foton sayısının](further/photon_barrier.csv) en büyük olduğu noktadan hesapladım. Her sistem için yayımlanan merkezî kütle değerini aldım. Boşluktaki bu hesapta dönmeyi ve madde yığılmasını ihmal ettim.
 
 | Kütle girdisi | Izgara minimumu (eV) | Dört kübitli Aer ortancası (eV) | Foton tayfının tepesi | OGLE sıkı üst sınırı |
 |---|---:|---:|---:|---:|
@@ -78,6 +80,20 @@ Her satırda $R_{\rm in}/r_g=2{,}2$ ve ayar başına 4.096 ölçüm için aynı 
 
 Kütleçekimiyle iki öngörüyü sınadım. Gaia BH3’ün yayımlanan yörüngesinden [uyuma alınmayan dört tarihteki radyal hızları](further/observatory/gaia.csv) hesapladım. Ölçümle farkın RMS değeri **0,44 km/s** çıktı. Galaksi merkezindeki yıldız yörüngelerinden hesapladığım Schwarzschild gölge çapı **53,26 μas**. [EHT’nin parlak halkadan çıkardığı gölge çapı 48,7 ± 7,0 μas](https://doi.org/10.3847/2041-8213/ac6674). Bu sonuçlar yörüngeyi ve ışığın bükülmesini sınıyor. Gözlemler varsayımsal kutudaki enerji düzeyini ölçmüyor ve Hawking ışımasını saptadığımızı göstermiyor.
 
+### Teleskopların gözlem bantları tayfın tepesine ne kadar yakın?
+
+[10 Güneş kütleli örnekte](https://tihulu.github.io/400-Project-METU/lab/tr.html#observations) foton sayısı tayfının tepesi **736,7 Hz**’de. Bu kütleye yakın gerçek bir ikili sistem olan [V404 Cyg](https://arxiv.org/abs/1004.5358) için 9,0 Güneş kütlesini kullandım. Tablodaki en düşük radyo frekansı, bu sistem için hesapladığım tepe frekansının **1,71 milyon katı**. [Sgr A* için milimetre dalga boylarındaki gözlemlerde](https://tihulu.github.io/400-Project-METU/observatory/tr.html?mass=8.54419721439e36#source-bands) fark 14 büyüklük mertebesine çıkıyor.
+
+| Sistem | Modeldeki tepe | Gözlem frekansı | Yayımlanan akı yoğunluğu | Frekans / tepe |
+|---|---:|---|---:|---:|
+| V404 Cyg | 818,6 Hz | WSRT · 1,40 GHz | 0,18 ± 0,08 mJy | $1{,}71\times10^6$ |
+| Cygnus X-1 | 347,5 Hz | JCMT · 146 GHz | 8,9 ± 2,1 mJy | $4{,}20\times10^8$ |
+| Gaia BH3 | 225,3 Hz | VLA · 12–18 GHz | <2,3 µJy/beam (3,5σ) | $6{,}66\times10^7$ |
+| Sgr A* | 1,715 mHz | ALMA/SMA · 213–229 GHz | 2,4 ± 0,2 Jy | $1{,}28\times10^{14}$ |
+| M87* | 1,133 µHz | EHT ve VLBI · 230 GHz | $0{,}66^{+0{,}16}_{-0{,}10}$ Jy (kompakt bileşen) | $2{,}03\times10^{17}$ |
+
+Son sütunda frekansları karşılaştırdım. Gaia BH3 için 15 GHz’i, Sgr A* için 220 GHz’i seçtim. Bu enerjilerde Hawking modlarının beklenen doluluğu üstel olarak bastırılıyor. Gözlemler kara deliklerin çevresindeki plazma ve jetler hakkında bilgi veriyor. [Defterde](notebooks/source-bands.tr.ipynb) optik, morötesi, yakın kızılötesi ve X-ışını verilerini de inceleyebilirsin. Farklı tarihlerdeki gözlemleri, sakin dönemleri ve parlamaları ayrı tuttum. Üst sınırları ölçümlerden, tek frekanstaki tayf değerlerini bant boyunca alınan toplam akıdan ayırdım. [Kaynaklar, birimler ve hesap yöntemi](further/observatory/README.md#source-bands)
+
 ### Foton tayfının tepesinde ikinci bir VQE deneyi
 
 Devreye $q=\exp(-8\pi\times0{,}228)$ verdim. Üç kübit çiftiyle modun ortalama doluluğunu hesapladım. **Ayar başına 4.096 ölçümde** 24 bağımsız Aer koşusunun ortalaması VQE ile **0,00351969**, doğrudan hazırlamayla **0,00367228** çıktı. Bose dağılımı ve ideal sekiz düzeyli durum, gösterilen basamaklarda **0,00325679** veriyor. Doğrudan yöntemde açılar bilindiği için toplam ölçüm maliyeti onda bir. 16.384 ölçümde bu yöntem analitik sonuca daha çok yaklaştı. [Dört ölçüm sayısını karşılaştır](further/stellar.md). Bu deneyde ısıl dağılımı belirleyen yasayı girdi olarak kullandım.
@@ -88,6 +104,7 @@ Devreye $q=\exp(-8\pi\times0{,}228)$ verdim. Üç kübit çiftiyle modun ortalam
 
 ```bash
 python further/stellar.py
+python further/source_bands.py --csv results/source-bands.csv
 python further/peak_vqe.py --out results/peak_vqe.csv
 python -m jupyterlab notebooks/stellar.tr.ipynb
 ```

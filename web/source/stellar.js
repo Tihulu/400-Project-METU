@@ -70,9 +70,16 @@
     const bounds=limits(m),w=width('obschart'),X=(v,l,r)=>14+(w-28)*(v-l)/(r-l);
     const bar=(x,y,a,b)=>path(a,y,b,y,blue,2)+path(a,y-5,a,y+5,blue)+path(b,y-5,b,y+5,blue)+mark(x,y,4.7,blue);
     let g='',height=122;
-    text('title',(at(21.2)?'Cygnus X-1 · ':at(32.7)?'Gaia BH3 · ':at(4297000)?'Sgr A* · ':'')+n(m,6)+' M☉');
+    const named=data.bands.find(r=>at(r.mass_solar));
+    text('title',(named?named.name+' · ':'')+n(m,6)+' M☉');
     text('tag',t('Schwarzschild reference','Schwarzschild modeli'));
-    text('context',at(21.2)?t('Radio astrometry and optical data give 21.2 ± 2.2 M☉. I use that mass and omit spin and accretion.',
+    text('context',at(10)?t('10 M☉ is a reference mass. V404 Cyg is a nearby example in mass at 9 M☉. Its measured flux belongs to that binary alone.',
+      '10 M☉ bir referans kütle. Ona kütlece yakın olan V404 Cyg için 9 M☉ alıyorum. Ölçülen akı yalnızca bu ikili sisteme ait.'):
+      at(9)?t('I adopt the estimated 9 solar masses of V404 Cyg. Its companion contributes to the visible light.',
+      'V404 Cyg için 9 Güneş kütlesi kestirimini kullandım. Görünür ışığa eşlikçi yıldız da katkıda bulunuyor.'):
+      at(6.5e9)?t('I use the EHT mass of 6.5 billion solar masses and compare it with the compact radio emission from the nucleus.',
+      'EHT’nin 6,5 milyar Güneş kütlesi kestirimini ve çekirdeğin kompakt radyo ışınımını karşılaştırıyorum.'):
+      at(21.2)?t('Radio astrometry and optical data give 21.2 ± 2.2 M☉. I use that mass and omit spin and accretion.',
       'Radyo astrometrisi ve optik veriler 21,2 ± 2,2 M☉ veriyor. Bu kütleyi kullanıp dönme ve madde yığılmasını ihmal ettim.'):
       at(32.7)?t('Gaia inferred 32.70 ± 0.82 M☉ from the orbit of a visible star. The peak frequency comes from that mass.',
       'Gaia, görünür yıldızın yörüngesinden 32,70 ± 0,82 M☉ kütle çıkardı. Tepe frekansını bu kütleden hesapladım.'):
@@ -225,6 +232,7 @@
           ' M☉ değiştirdiğimde öngörü kayıyor. Bu aralığı tekrarlar arasındaki saçılmayla karşılaştır.'));
     }
   }
+  /*SOURCE_BANDS*/
   let last=null;
   function draw(massKg,row=null,backend=''){
     m=massKg/solar;
@@ -236,7 +244,7 @@
     if(row)last=[row,backend];
     $('shell').hidden=!row;
     if(row)shell(row,backend);
-    plasma();evidence();quantum();
+    plasma();evidence();quantum();sourceBands.draw();
     $('link').href=(row?'../observatory/':document.getElementById('sk-source')?'lab/':'../lab/')+t('index.html','tr.html')+
       '?mass='+encodeURIComponent(String(massKg))+(row?'#stellar':'#observations');
     text('link',row?t('Open this mass in the observatory','Bu kütleyi gözlemevinde aç'):t('Compare with the four-qubit shell','Dört kübitli kabukla karşılaştır'));
@@ -244,9 +252,10 @@
     for(const b of document.querySelectorAll(row?'#observations [data-star]':'[data-star]'))b.setAttribute('aria-pressed',String(at(+b.dataset.star)));
   }
   function redraw(){
-    if(!root.hidden){plasma();evidence();quantum();if(last)shell(...last);}
+    if(!root.hidden){sourceBands.plot();plasma();evidence();quantum();if(last)shell(...last);}
   }
   function params(p){
+    sourceBands.params(p);
     for(const [key,value,defaultValue] of [['density',$('ne').value,voyager],['peakShots',$('budget').value,4096]]){
       if(abs(+value-defaultValue)<1e-10)p.delete(key);
       else p.set(key,value);
@@ -280,8 +289,9 @@
     a.download='thermal-peak-'+S+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1200);
   };
   function reset(){
+    sourceBands.reset();
     $('ne').value=voyager;$('budget').value='4096';$('local').hidden=true;
   }
   window.addEventListener('resize',redraw);
-  window.Stellar={solar,draw,reset,params,browserFit};
+  window.Stellar={solar,draw,reset,params,browserFit,bands:data.bands};
 })();

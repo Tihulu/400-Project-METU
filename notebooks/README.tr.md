@@ -15,6 +15,7 @@ Bu çalışma 2022’de ODTÜ Fizik Bölümünden mezun olurken hazırladığım
 
 | Nereden başlamalı? | Neler deneyebilirsin? |
 |---|---|
+| **[Gözlem bantları tayfın tepesini kapsıyor mu?](source-bands.tr.ipynb)** | 10 Güneş kütleli örneği V404 Cyg ve M87* dâhil beş gerçek sistemle karşılaştır. [Sgr A* verilerini incele](https://tihulu.github.io/400-Project-METU/observatory/tr.html?mass=8.54419721439e36#source-bands) |
 | **[Hangi yöntemi kullanırdım?](../lab/budget.tr.ipynb)** | Altı yöntemi karşılaştır, ızgara ve örnekleme hatalarını ayır ve [sonraki ölçümü planla](https://tihulu.github.io/400-Project-METU/lab/tr.html#measurement-plan). |
 | **[Uzaklığı iki katına çıkarırsam ne değişir?](../lab/modes.tr.ipynb)** | [10 M☉ ve 1 kpc ile başla](https://tihulu.github.io/400-Project-METU/lab/tr.html#diagnostics) · Gaia BH3 · M87* · OGLE · Qiskit Aer |
 | **[Yarıçap 1’in altına inince](radius-study.tr.ipynb)** | Makalenin 12. denklemini kur. Enerjinin hangi kübit çiftinden geldiğini bul. Eski grafikleri ve altı optimizasyon yöntemini incele. VQE sonucuyla ayrı hesapladığım Hawking spektrumunu karşılaştır. |
@@ -100,6 +101,12 @@ python -m unittest lab.test_modes
 python -m jupyterlab lab/modes.tr.ipynb
 ```
 
+## Gözlem bantları Hawking tayfının tepesinden ne kadar uzakta?
+
+[10 Güneş kütleli örnekte](https://tihulu.github.io/400-Project-METU/lab/tr.html#observations) 736,7 Hz ile başla. [Kaynakları karşılaştıran defterde](source-bands.tr.ipynb) her sistemin ölçülen kütlesinden kendi tepe frekansını hesapla. V404 Cyg ile Cygnus X-1’i karşılaştır, Gaia BH3 için radyo ve X-ışını üst sınırlarını incele. Ardından Sgr A* ve M87* için benzer dalga boylarındaki sonuçlara bak. Sgr A* için seçtiğim 220 GHz, beklenen 1,715 mHz’lik tepe frekansının $1{,}28\times10^{14}$ katı.
+
+[29 satırlık tabloda](../further/observatory/sources.csv) gözlem tarihlerini, birimleri, yayımlanan belirsizlikleri ve üst sınırları bulabilirsin. Farklı nicelikleri karşılaştırmadan önce [veri kılavuzuna](../further/observatory/README.md#source-bands) bak. Frekans oranını hesaplarken temsilî frekansı, ısıl bastırmayı incelerken varsa bandın alt sınırını kullandım. Hesap, kayıtlı spin-1 geçiş tablosuyla çalışıyor ve yeni devre ölçümü gerektirmiyor.
+
 ## Hawking ışımasını gama ışını verileriyle karşılaştırabilir miyiz?
 
 **[Hawking fotonlarını hangi teleskopla arardım?](observatory.tr.ipynb)** · [Gözlemevini aç](https://tihulu.github.io/400-Project-METU/observatory/tr.html). Radyo örneğinde 1 pc uzaktaki tek bir kaynaktan başlıyorum. SPI, COMPTEL ve EGRET için Galaksi içindeki ve evrendeki kara delik topluluklarına geçiyorum. Altı kübitli devreyi Bose dağılımıyla sınayıp aynı kütlede OGLE’nin üç mikro merceklenme sınırını hesaplıyorum. Sayısal örnekler için depo kökünde `python further/observatory.py` çalıştırabilirsin.
@@ -143,6 +150,7 @@ python -m jupyterlab notebooks/quantum-bridge.tr.ipynb
 python -m jupyterlab notebooks/particle.tr.ipynb
 # veya
 python -m jupyterlab notebooks/stellar.tr.ipynb
+python -m jupyterlab notebooks/source-bands.tr.ipynb
 
 python -m jupyterlab notebooks/observatory.tr.ipynb
 python -m jupyterlab notebooks/sky.tr.ipynb

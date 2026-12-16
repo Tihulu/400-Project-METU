@@ -4,7 +4,7 @@
 
 Bu çalışma 2022’de ODTÜ Fizik Bölümünden mezun olurken hazırladığım PHYS 400 bitirme projesinin devamı.
 
-| | Etkileşimli laboratuvar | Grafikli rapor | Çalıştırılmış defter |
+| | Etkileşimli laboratuvar | Sekiz sayfalık rapor | Çalıştırılmış defter |
 |---|---|---|---|
 | Türkçe | [Deneyi incele](https://tihulu.github.io/400-Project-METU/lab/tr.html) | [report.tr.pdf](report.tr.pdf) | [walkthrough.tr.ipynb](walkthrough.tr.ipynb) |
 | English | [Explore the experiment](https://tihulu.github.io/400-Project-METU/lab/) | [report.pdf](report.pdf) | [walkthrough.ipynb](walkthrough.ipynb) |
@@ -23,6 +23,22 @@ Bu çalışma 2022’de ODTÜ Fizik Bölümünden mezun olurken hazırladığım
 [Gözlemevi karşılaştırması](https://tihulu.github.io/400-Project-METU/lab/tr.html#bands) aynı kütlede RAE-2, INTEGRAL/SPI, COMPTEL ve EGRET verilerine bakıyor. Radyoda seçtiğin uzaklıkta tek kaynağı 1 sr içindeki arka planla karşılaştırıyorum. Gama ışınlarında bir topluluğun katkısını hesaplıyorum. OGLE sınırı mikro merceklenmeye dayanıyor. [Kaynaklar ve birimler](../further/observatory/README.md) · [Çalıştırılmış defter](../notebooks/observatory.tr.ipynb)
 
 [Çalıştırılmış genişletilmiş defter](extended.tr.ipynb) · [Kayıtlar](data/) · [Tartışma](https://tihulu.github.io/400-Project-METU/lab/tr.html#synthesis) · [Sonuç](https://tihulu.github.io/400-Project-METU/lab/tr.html#conclusion)
+
+## Teleskoplar bu kaynakları hangi bantlarda gözledi?
+
+[Ölçülen kütleleri karşılaştır](https://tihulu.github.io/400-Project-METU/lab/tr.html#observations) · [Sgr A* gözlem bantlarını aç](https://tihulu.github.io/400-Project-METU/observatory/tr.html?mass=8.54419721439e36#source-bands) · [Defter](../notebooks/source-bands.tr.ipynb) · [29 veri satırı](../further/observatory/sources.csv) · [Kaynaklar ve birimler](../further/observatory/README.md#source-bands)
+
+Önce 10 Güneş kütleli örneği seç. Foton sayısı tayfı 736,7 Hz’de tepe yapıyor. Uzaklık deneyine iki seçenek daha ekledim. [V404 Cyg için 2,39 kpc](https://arxiv.org/abs/0910.5253), [Sgr A* için 8,277 kpc](https://arxiv.org/abs/2112.07478) kullandım. Kayıtlı beş örnek aynı kaldı. Uzaklık, boşlukta tepe frekansında alacağımız akıyı etkiliyor. Aşağıdaki frekans karşılaştırması içinse kütle ve gözlem frekansı yeterli.
+
+| Sistem | Beklenen tepe | Gözlemlerden bir örnek |
+|---|---:|---|
+| V404 Cyg · 9,0 M☉ | 818,6 Hz | Temmuz 2003’te VLA, 4,86 GHz’de 0,201 ± 0,010 mJy ölçtü. |
+| Cygnus X-1 · 21,2 M☉ | 347,5 Hz | Mayıs 2005’te RXTE verilerine yapılan uyumdan 3–20 keV bandında $1{,}19\times10^{-11}$ W m⁻² elde edildi. |
+| Gaia BH3 · 32,7 M☉ | 225,3 Hz | Mayıs 2024’te Chandra’nın 2–10 keV bandında verdiği %90 güven düzeyindeki üst sınır $3{,}25\times10^{-18}$ W m⁻². |
+| Sgr A* · 4,297 milyon M☉ | 1,715 mHz | Nisan 2017’de 213–229 GHz aralığındaki ortalama 2,4 ± 0,2 Jy. Temsilî frekans, hesapladığım tepe frekansının $1{,}28\times10^{14}$ katı. |
+| M87* · 6,5 milyar M☉ | 1,133 µHz | Nisan 2017’deki EHT ve VLBI verilerine göre 230 GHz’de kompakt bileşenin akı yoğunluğu $0{,}66^{+0{,}16}_{-0{,}10}$ Jy. |
+
+Bu ölçümlerin ve üst sınırların tümü Hawking tayfının beklenen tepe frekansının çok üzerinde. Jy cinsinden akı yoğunluğu, tayfın bir noktasındaki $\nu F_\nu$ ve bant boyunca alınan toplam akı farklı nicelikler. Sakin dönem ile parlama verilerini ayrı değerlendirmek gerekiyor. Frekans oranlarını ve her satırdaki en düşük frekans için Planck çarpanını yeniden hesaplamak istersen depo kökünde `python further/source_bands.py --csv results/source-bands.csv` çalıştır.
 
 ## Uzaklığı iki katına çıkarırsam ne değişir?
 

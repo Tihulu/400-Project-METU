@@ -312,7 +312,7 @@ SKY_PANEL
 <h2>«What can a telescope check?|Teleskopla neyi sınayabilirim?»</h2>
 <p>«Start with a mass from an orbit. It sets the size of the box and, in a separate calculation, the Hawking temperature. The two quantum experiments share this mass scale. The observations below test the orbit or light bending. Try moving the inner wall and watch which numbers stay fixed.|Yörüngeden bulunan bir kütleyle başla. Bu kütle kutunun boyunu ve ayrı bir hesapta Hawking sıcaklığını belirliyor. İki kuantum deneyi aynı kütle ölçeğini paylaşıyor. Gözlemler ise yörüngeyi veya ışığın bükülmesini sınıyor. İç duvarı hareket ettirip hangi sayıların sabit kaldığına bak.»</p>
 <div class="st-select">
-<div class="st-row"><div class="st-bar"><button data-star="10">10 M☉</button><button data-star="21.2">Cygnus X-1</button><button data-star="32.7">Gaia BH3</button><button data-star="4297000">Sgr A*</button></div><div class="st-controls"><label>«Mass|Kütle» · M☉ <input type="number" step="any" value="10" min="1" max="1e19" id="st-suns"></label>
+<div class="st-row"><div class="st-bar"><button data-star="10">10 M☉</button><button data-star="9">V404 Cyg</button><button data-star="21.2">Cygnus X-1</button><button data-star="32.7">Gaia BH3</button><button data-star="4297000">Sgr A*</button><button data-star="6500000000">M87*</button></div><div class="st-controls"><label>«Mass|Kütle» · M☉ <input type="number" step="any" value="10" min="1" max="1e19" id="st-suns"></label>
 <label>«Shell shots|Kabuk ölçümleri» <select id="st-samples"><option>256</option><option>1024</option><option selected>4096</option></select></label></div></div>
 <input type="range" id="st-sweep" aria-label="«Mass in solar units, logarithmic|Güneş kütlesi cinsinden, logaritmik»" min="0" max="10" step="any" value="1">
 <div class="st-row"><small>1 M☉</small><small id="st-max">10¹⁰ M☉</small></div>
@@ -332,6 +332,7 @@ SYNTHESIS_PANEL
 <p>«I keep the original poster, the point-particle calculation, the shell and the photon model in separate notebooks. The plots above read local tables or run a small calculation in your browser. The stored Aer counts come from a simulator.|Posteri, noktasal parçacığı, küresel kabuğu ve foton modelini ayrı defterlerde inceliyorum. Grafikler kayıtlı tablolardan veya tarayıcıdaki hesaptan geliyor. Kayıtlı Aer sayımlarını benzeticide aldım.»</p>
 <div class="course-links">
 <a href="REPO/blob/main/lab/modes.SUFFIXipynb">14c · «Three modes and M87*|Üç mod ve M87*» ↗</a>
+<a href="REPO/blob/main/notebooks/source-bands.SUFFIXipynb">14b · «Observed source bands|Kaynakların gözlem bantları» ↗</a>
 <a href="REPO/blob/main/notebooks/stellar.SUFFIXipynb">14b · «Stellar masses, orbits and the shadow|Yıldız kütleleri, yörüngeler ve gölge» ↗</a>
 <a href="REPO/blob/main/workingcopyofharmonicosc.ipynb">«Oscillator check|Osilatör kontrolü» · 0.500000093 ↗</a>
 <a href="REPO/tree/main/examples/phys400">«Original and corrected scripts|Özgün ve düzeltilmiş betikler» ↗</a>

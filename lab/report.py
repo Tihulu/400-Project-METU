@@ -5,6 +5,7 @@ Use lab/requirements.txt. No network or system fonts.
 """
 import csv
 from pathlib import Path
+import sys
 
 import matplotlib as mpl
 import numpy as np
@@ -20,6 +21,9 @@ if __package__:
     from .experiment import kinetic, matrix, potential, sine
 else:
     from experiment import kinetic, matrix, potential, sine
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from further.source_bands import records, peak_hz
 
 ROOT = Path(__file__).resolve().parent
 W, H = A4
@@ -189,7 +193,7 @@ def report(tr):
         label(L,811,'NumPy · 1024 ↗',8.7,BOLD,MINT,url=numpy_url)
         label(L+112,811,'Aer · 4096 ↗',8.7,BOLD,MINT,url=aer_url)
         label(L+210,811,t('Code and measurements ↗','Kod ve ölçümler ↗'),8.7,BOLD,MINT,url=GIT)
-        label(R,811,'0'+str(i)+'    /    07',8.5,MONO,GRAY,'right')
+        label(R,811,'0'+str(i)+'    /    08',8.5,MONO,GRAY,'right')
 
     def heading(y,string):
         label(L,y,string,12,BOLD,MINT)
@@ -488,6 +492,95 @@ def report(tr):
     label(L+75,778,t('Dhaulakhandi & Behera · arXiv:2112.15508 · Eq. 5 normalization',
                     'Dhaulakhandi ve Behera · arXiv:2112.15508 · Denklem 5 normalizasyonu'),
           8.5,BOLD,MINT,url='https://arxiv.org/abs/2112.15508')
+    pdf.showPage()
+
+    page(8,t('RADIO AND MILLIMETRE OBSERVATIONS','RADYO VE MİLİMETRE GÖZLEMLERİ'),
+         t('Do the bands reach the Hawking peak?', 'Hawking tepesi gözlem bandında mı?'))
+    para(139,t('As mass increases, the rest energy Mc² grows. The Hawking temperature and the peak frequency of the photon number spectrum both fall as 1/M. I use a nonrotating black hole in vacuum for each mass. The shell calculation on pages 1–6 does not set this frequency.',
+               'Kütle arttıkça durgunluk enerjisi Mc² artar. Hawking sıcaklığı ve foton sayısı spektrumunun tepe frekansı ise 1/M ile azalır. Her kütle için boşlukta dönmeyen bir kara delik varsaydım. İlk altı sayfadaki kabuk hesabı bu frekansı belirlemiyor.'),size=10,leading=14,limit=169)
+    formula(193,r'\nu_* \simeq \dfrac{0.228\, c^3}{2\pi GM},\qquad E_{\gamma,*}=h\nu_*,\qquad \nu_* (10\,M_\odot) \simeq 737\ \mathrm{Hz}',12)
+    catalog={row['id']:row for row in records()}
+    observations=[catalog[k] for k in ('v404_486','cyg_221','gaia_15','sgr_220','m87_230')]
+    v404,cyg,gaia,sgr,m87=observations
+    demo=dict(name='10 M☉',mass_solar=10.,peak_hz=peak_hz(10))
+    systems=[v404,demo,cyg,gaia,sgr,m87]
+
+    def peak_marker(x,y):
+        pdf.setFillColor(HexColor(RUST))
+        pdf.circle(x,H-y,3.55,stroke=0,fill=1)
+
+    def band_marker(x,y):
+        block(x-3.3,y-3.3,6.6,6.6,MINT)
+
+    label(L,231,t('Frequency in Hz · log scale','Frekans (Hz) · log ölçek'),9,BOLD,GRAY)
+    peak_marker(L+165,228)
+    label(L+174,231,t('Model peak','Model tepesi'),9,TEXT,INK)
+    band_marker(L+265,228)
+    label(L+274,231,t('Observing frequency','Gözlem frekansı'),9,TEXT,INK)
+    label(R,231,t('Band / peak','Bant / tepe'),9,BOLD,GRAY,'right')
+    left,right=L+87,R-97
+    X=lambda nu:left+(np.log10(nu)+6)*(right-left)/18
+    for power in range(-6,13,3):
+        x=X(10.**power)
+        rule(x,247,x,352)
+        label(x,366,'10'+str(power).translate(sup),8.6,TEXT,GRAY,'center')
+    for i,r in enumerate(systems):
+        y=255+i*18
+        label(L,y+3,r['name'],9.3,BOLD,INK)
+        x=X(r['peak_hz'])
+        gap='—'
+        if r is not demo:
+            end=X(r['nu_hz'])
+            rule(x,y,end,y,GRAY,1)
+            band_marker(end,y)
+            power=int(np.floor(np.log10(r['ratio'])))
+            gap=num(r['ratio']/10**power,2)+' × 10'+str(power).translate(sup)
+        peak_marker(x,y)
+        label(R,y+3,gap,9.5,BOLD,MINT if r is not demo else GRAY,'right')
+    para(387,t('10 M☉ is a model only. The squares for Gaia BH3 and Sgr A* mark 15 and 220 GHz. Gaia BH3 has a 3.5σ upper limit. For M87* I use the compact component and its 95% interval.',
+               '10 M☉ kuramsal bir örnek. Gaia BH3 ve Sgr A* için kareler 15 ve 220 GHz’i gösteriyor. Gaia BH3 için 3,5σ üst sınırını, M87* için kompakt bileşeni ve %95 aralığını kullandım.'),
+         size=9.35,leading=13.5,color=GRAY,limit=402)
+
+    def density(r):
+        if r is gaia:
+            return '< '+num(1e6*r['value'],1)+' '+t('µJy/beam','µJy/hüzme')
+        if r is m87:
+            return num(r['value'],2)+' −'+num(r['minus'],2)+'/+'+num(r['plus'],2)+' Jy'
+        factor,digits,unit={'v404':(1e6,0,'µJy'),'cygnus':(1e3,1,'mJy'),'sgr':(1.,1,'Jy')}[r['source']]
+        assert r['minus']==r['plus']
+        return num(factor*r['value'],digits)+' ± '+num(factor*r['minus'],digits)+' '+unit
+
+    rows=[]
+    for r in observations:
+        peak=num(r['peak_hz'],1)+' Hz'
+        mass=num(r['mass_solar'],1)
+        if r is sgr or r is m87:
+            peak=num(r['peak_hz']*(1e3 if r is sgr else 1e6),3)+(' mHz' if r is sgr else ' µHz')
+            mass=(num(r['mass_solar']/1e6,3)+'×10⁶' if r is sgr else num(r['mass_solar']/1e9,1)+'×10⁹')
+        band=r['band'].removesuffix(' GHz')
+        rows.append([r['name'],r['epoch'],mass,peak,band.replace('.',',') if tr else band,density(r)])
+    table(414,[t('Source','Kaynak'),t('Epoch','Dönem'),'M / M☉',t('Peak','Tepe'),
+               t('Band (GHz)','Bant (GHz)'),t('Flux density','Akı yoğunluğu')],
+          rows,[9,143,212,296,367,D-9],21)
+    heading(566,t('Cygnus X-1 and Sgr A* near 220 GHz','220 GHz civarında Cygnus X-1 ve Sgr A*'))
+    ratio=sgr['value']/cyg['value']
+    delta=ratio*np.hypot(sgr['plus']/sgr['value'],cyg['plus']/cyg['value'])
+    comparison=num(ratio,0)+' ± '+num(delta,0)
+    para(586,t(f'The mean flux density from Sgr A* was {comparison} times that from Cygnus X-1. The dates and bands differ. I propagated only the tabulated errors, assuming independence. JCMT also quotes about 20% photometric uncertainty. The ratio compares flux densities at Earth.',
+               f'Sgr A*’ın ortalama akı yoğunluğu Cygnus X-1’in {comparison} katıydı. Tarihler ve bantlar farklı. Yalnızca tablodaki hataları bağımsız varsayarak hesaba kattım. JCMT için ayrıca yaklaşık %20 fotometrik belirsizlik bildirildi. Oran Dünya’daki akı yoğunluklarını karşılaştırıyor.'),size=9.8,leading=14,limit=616)
+    note(631,85,t('No band contains the predicted peak',
+                  'Hiçbir bant öngörülen tepeyi kapsamıyor'),
+         t('These observations probe the surroundings of the black holes. None detects Hawking radiation. Even propagation is a challenge. In cold, unmagnetized plasma with 0.08 electrons per cm³, transverse waves below 2.54 kHz cannot propagate. The density varies along each line of sight.',
+           'Gözlemler kara deliklerin çevresi hakkında bilgi veriyor. Hiçbirinde Hawking ışıması saptanmadı. Soğuk ve manyetik alansız bir plazmada cm³ başına 0,08 elektron varsa 2,54 kHz altındaki enine dalgalar yayılamaz. Yoğunluk görüş doğrultusu boyunca değişir.'))
+    for offset,caption,r in [(0,'VLA · Hynes (2009)',v404),(101,'JCMT · Fender (2000)',cyg),
+                             (214,'VLA · ATel 16832',gaia),(303,'ALMA/SMA · EHT (2022)',sgr),
+                             (425,'M87* · EHT (2019)',m87)]:
+        label(L+offset,740,caption,8,BOLD,MINT,url=r['url'])
+    label(L,769,t('Explore the full set of bands ↗','Tüm bantları karşılaştır ↗'),9,BOLD,MINT,
+          url='https://tihulu.github.io/400-Project-METU/observatory/'+t('','tr.html')+'#source-bands')
+    label(L+189,769,t('Calculation and data ↗','Hesap ve veriler ↗'),9,BOLD,MINT,
+          url='https://github.com/Tihulu/400-Project-METU/blob/main/further/source_bands.py')
+    label(R,769,t('Plasma · Voyager 1 ↗','Plazma · Voyager 1 ↗'),9,BOLD,MINT,'right',url='https://doi.org/10.1126/science.1241681')
     pdf.showPage()
     pdf.save()
 

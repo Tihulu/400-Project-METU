@@ -34,6 +34,22 @@ $$
 
 The formula uses SI density. The calculator converts cm⁻³ to m⁻³. At the example density $\nu_p=2.54$ kHz. A 737 Hz wave is evanescent there. Lower the density below **0.00673 cm⁻³** to allow that mode to propagate locally in this approximation. An entire sightline needs its own density and magnetic field model. The [microwave background](https://arxiv.org/abs/0911.1955) at 2.72548 K is also much hotter than the hole. In such a photon bath absorption outweighs emission. The vacuum spectrum counts the outgoing component alone.
 
+### Where do the measured radio and X-ray bands fall?
+
+[Compare Sgr A*](https://tihulu.github.io/400-Project-METU/observatory/?mass=8.54419721439e36#source-bands) · [Türkçe](https://tihulu.github.io/400-Project-METU/observatory/tr.html?mass=8.54419721439e36#source-bands) · [Notebook](../notebooks/source-bands.ipynb) · [Türkçe defter](../notebooks/source-bands.tr.ipynb) · [All 29 rows](observatory/sources.csv) · [References and units](observatory/README.md#source-bands)
+
+The 10 M☉ calculation sets a reference. I chose [V404 Cyg](https://arxiv.org/abs/1004.5358), with a measured mass of $9.0^{+0.2}_{-0.6}$ M☉, to see where radio observations of a real binary fall near that mass. For each of the five systems I keep the measured frequencies fixed and calculate the peak at its own central mass.
+
+| System | Vacuum number peak | Selected observation | Frequency / peak |
+|---|---:|---|---:|
+| V404 Cyg | 818.6 Hz | WSRT, 1.40 GHz, 0.18 ± 0.08 mJy | $1.71\times10^6$ |
+| Cygnus X-1 | 347.5 Hz | JCMT, 146 GHz, 8.9 ± 2.1 mJy | $4.20\times10^8$ |
+| Gaia BH3 | 225.3 Hz | VLA, 12–18 GHz, <2.3 µJy/beam at 3.5σ | $6.66\times10^7$ at 15 GHz |
+| Sgr A* | 1.715 mHz | ALMA/SMA, 213–229 GHz, 2.4 ± 0.2 Jy | $1.28\times10^{14}$ at 220 GHz |
+| [M87*](https://arxiv.org/abs/1906.11243) | 1.133 µHz | EHT and VLBI, compact emission at 230 GHz, $0.66^{+0.16}_{-0.10}$ Jy | $2.03\times10^{17}$ |
+
+At 1.40 GHz in V404 Cyg the dimensionless energy $h\nu/(k_BT_H)$ already reaches $9.80\times10^6$. The thermal occupation is exponentially suppressed there. The lowest energy in its 0.3–7 keV Chandra band raises that value to $5.08\times10^{14}$. Neither measurement can test the peak directly. The observed radio, optical and X-ray signals can include jets, accretion flows and companion stars. I keep X-ray band fluxes separate from spectral points and distinguish quiescent Sgr A* from its 11 April 2017 flare.
+
 ## 2. Compare with measurements of gravity
 
 **Gaia BH3.** I used the combined orbit in [Table 2](https://www.eso.org/public/archives/releases/sciencepapers/eso2408/eso2408a-panuzzo-et-al.pdf#page=5) to predict the luminous star's radial velocity. The four [ground spectra](observatory/gaia.csv) from [Table C.1](https://www.eso.org/public/archives/releases/sciencepapers/eso2408/eso2408a-panuzzo-et-al.pdf#page=14) were excluded from that fit. With $P=4253.1$ days, $e=0.7291$, $a_1=16.17$ AU, $i=110.580^\circ$ and $\omega=77.34^\circ$, the semi-amplitude is 56.58 km/s.
@@ -78,6 +94,7 @@ From the repository root with Python 3.12 and the [notebook requirements](../not
 
 ```bash
 python further/stellar.py
+python further/source_bands.py --csv results/source-bands.csv
 python further/test_stellar.py
 python lab/scale.py 10 --x 2.2 --shots 4096
 python further/peak_vqe.py --out results/peak_vqe.csv

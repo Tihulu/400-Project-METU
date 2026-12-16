@@ -397,7 +397,7 @@
       if(!raw)continue;
       if(el.options?Array.from(el.options).some(o=>o.value===raw):+raw>=+el.min&&+raw<=+el.max)el.value=raw;
     }
-    if(preset==='star')setMass(star,false);
+    if(preset==='star'||(!preset&&location.hash==='#source-bands'))setMass(star,false);
     else if(preset==='hot')setMass(1e12,false);
     else if(+preset>=1&&+preset<=1e50)setMass(+preset,false);
     else update();

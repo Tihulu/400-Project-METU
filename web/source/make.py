@@ -34,6 +34,7 @@ bits+='''<output id="bitenergy"></output></div><p class="caption" id="bitnote"><
 lessons=lessons.replace('BITLAB',bits)+'''<div class="flex spread guidepager"><button id="back" class="btn">«Back|Geri»</button><small id="pos"></small><button id="forward" class="btn primary">«Next step|Sonraki adım»</button></div>'''
 resources=''
 for i,(file,title,description) in enumerate([
+('source-bands','«Five black holes across the spectrum|Elektromanyetik tayfta beş kara delik»','«Compare 29 published observations with the predicted photon peak, from V404 Cyg to M87*.|V404 Cyg’den M87*’a kadar 29 gözlemi hesaplanan foton tepesiyle karşılaştır.»'),
 ('stellar','«From a four-qubit shell to the sky|Dört kübitli kabuktan gökyüzüne»','«Run two VQE experiments at a measured mass. Check the Gaia BH3 orbit and the Sgr A* shadow.|Gözlenen bir kütlede iki VQE deneyi yap. Gaia BH3 yörüngesini ve Sgr A* gölgesini sına.»'),
 ('observatory','«Multi-wavelength observations|Çok dalga boylu gözlemler»','«Compare radio and gamma-ray data and check independent lensing limits.|Radyo ve gama ışını verilerini karşılaştır, mikro merceklenme sınırlarını incele.»'),
 ('quantum-bridge','«From the graph to a quantum computer|Grafikten kuantum bilgisayarına»','«Run both circuits with Qiskit. Bring the counts back to the same panels. IBM hardware is optional.|İki devreyi Qiskit ile çalıştır. Sayımları aynı panellere geri yükle. IBM donanımı isteğe bağlı.»'),

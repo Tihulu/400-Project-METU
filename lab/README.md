@@ -4,7 +4,7 @@
 
 This work builds on the PHYS 400 project I completed when I graduated from METU’s Department of Physics in 2022.
 
-| | Interactive lab | Illustrated report | Executed notebook |
+| | Interactive lab | Eight-page report | Executed notebook |
 |---|---|---|---|
 | English | [Explore the experiment](https://tihulu.github.io/400-Project-METU/lab/) | [report.pdf](report.pdf) | [walkthrough.ipynb](walkthrough.ipynb) |
 | Türkçe | [Deneyi incele](https://tihulu.github.io/400-Project-METU/lab/tr.html) | [report.tr.pdf](report.tr.pdf) | [walkthrough.tr.ipynb](walkthrough.tr.ipynb) |
@@ -23,6 +23,22 @@ This work builds on the PHYS 400 project I completed when I graduated from METU�
 [Compare observations](https://tihulu.github.io/400-Project-METU/lab/#bands) for RAE-2, INTEGRAL/SPI, COMPTEL and EGRET at the same mass. I compare one radio source at the selected distance with a 1 sr background. Gamma rays use a population model. The OGLE limit comes from microlensing. [Sources and units](../further/observatory/README.md) · [Executed notebook](../notebooks/observatory.ipynb)
 
 [Executed extended notebook](extended.ipynb) · [Records](data/) · [Discussion](https://tihulu.github.io/400-Project-METU/lab/#synthesis) · [Conclusion](https://tihulu.github.io/400-Project-METU/lab/#conclusion)
+
+## Which bands cover the observed sources?
+
+[Compare measured masses](https://tihulu.github.io/400-Project-METU/lab/#observations) · [Open the Sgr A* bands](https://tihulu.github.io/400-Project-METU/observatory/?mass=8.54419721439e36#source-bands) · [Notebook](../notebooks/source-bands.ipynb) · [29 rows](../further/observatory/sources.csv) · [Sources and units](../further/observatory/README.md#source-bands)
+
+Start with the model at 10 M☉, where the photon number spectrum peaks at 736.7 Hz. In the distance experiment the two additional presets use [V404 Cyg at 2.39 kpc](https://arxiv.org/abs/0910.5253) and [Sgr A* at 8.277 kpc](https://arxiv.org/abs/2112.07478). The five saved reference cases stay fixed. Distance sets the vacuum flux at the peak. The frequency comparison below needs only the source mass and the observing frequency.
+
+| System | Predicted peak | Example from the observations |
+|---|---:|---|
+| V404 Cyg · 9.0 M☉ | 818.6 Hz | July 2003. The VLA measured 0.201 ± 0.010 mJy at 4.86 GHz. |
+| Cygnus X-1 · 21.2 M☉ | 347.5 Hz | May 2005. The RXTE fit gives $1.19\times10^{-11}$ W m⁻² over 3–20 keV. |
+| Gaia BH3 · 32.7 M☉ | 225.3 Hz | May 2024. The Chandra 90% upper limit is $3.25\times10^{-18}$ W m⁻² over 2–10 keV. |
+| Sgr A* · 4.297 million M☉ | 1.715 mHz | April 2017. The 213–229 GHz mean is 2.4 ± 0.2 Jy, at a representative frequency of $1.28\times10^{14}$ times the peak. |
+| M87* · 6.5 billion M☉ | 1.133 µHz | April 2017. EHT and VLBI constrain the compact component at 230 GHz to $0.66^{+0.16}_{-0.10}$ Jy. |
+
+These are source measurements and upper limits at frequencies far above the Hawking peak. No row samples the predicted peak. A flux density in Jy, a spectral point $\nu F_\nu$ and an integrated band flux describe different quantities. Keep quiescent and flaring observations separate. To reproduce the frequency ratios and the Planck factor at the lowest available frequency, run `python further/source_bands.py --csv results/source-bands.csv` at the project root.
 
 ## What changes if I double the distance?
 

@@ -4,7 +4,7 @@
 <p>«In 14b I sampled both the training settings and the final state. Here I fix the circuit for each of three frequencies. Try doubling the distance. The flux drops by a factor of four while the circuit still represents the same occupation.|14b’de hem eğitim sırasında hem de son durumda ölçüm yaptım. Burada üç frekansın her birinde devreyi sabit tutuyorum. Uzaklığı iki katına çıkar. Akı dörtte bire inerken devredeki ortalama doluluk aynı kalıyor.»</p>
 <div class="journey-box">
 <div class="handoff">
-<button data-mode-source="demo">10 M☉ · 1 kpc</button><button data-mode-source="cygnus">Cygnus X-1</button><button data-mode-source="gaia">Gaia BH3</button><button data-mode-source="hundred">100 M☉ · 1 kpc</button><button data-mode-source="m87">M87*</button>
+<button data-mode-source="demo">10 M☉ · 1 kpc</button><button data-mode-source="v404">V404 Cyg</button><button data-mode-source="cygnus">Cygnus X-1</button><button data-mode-source="gaia">Gaia BH3</button><button data-mode-source="hundred">100 M☉ · 1 kpc</button><button data-mode-source="sgr">Sgr A*</button><button data-mode-source="m87">M87*</button>
 </div>
 <p class="note">«The mass and plasma density follow <a href="#observations">14b</a>. A preset here also sets the distance for this calculation. I use a nonrotating, uncharged model for all objects.|Kütle ve plazma yoğunluğu <a href="#observations">14b</a> ile ortak. Buradan bir örnek seçince bu hesaptaki uzaklık da ayarlanıyor. Bütün örneklerde dönmeyen, yüksüz bir kara delik varsayıyorum.»</p>
 <div class="handoff mo-inputs">
@@ -30,6 +30,7 @@
 <p id="mo-medium"></p><p id="mo-bg" class="note"></p>
 <p class="minor">«The electron density is a local example. I use Voyager 1’s density scale with quasi-neutral hydrogen. A cold unmagnetized plasma allows a transverse wave only above its local cutoff. A real line of sight also requires the density profile, magnetic field and absorption.|Elektron yoğunluğu için yerel bir örnek seçtim. Voyager 1’in ölçtüğü yoğunluk ölçeğinde, yaklaşık nötr bir hidrojen plazması varsayıyorum. Soğuk ve manyetik alansız plazmada enine dalga ancak yerel kesim frekansının üstünde yayılabilir. Gerçek görüş hattında yoğunluk profili, manyetik alan ve soğurma da gerekir.»</p>
 <h3>«How does this compare with observations?|Gözlemlerle ne kadar uyuşuyor?»</h3>
+<p class="note"><a href="#source-bands">«Compare the measured bands in 14b|14b’de ölçülen bantları karşılaştır» ↑</a> · <a href="https://arxiv.org/abs/0910.5253">V404 Cyg · 2«.|,»39 kpc</a> · <a href="https://arxiv.org/abs/2112.07478">Sgr A* · 8«.|,»277 kpc</a></p>
 <div id="mo-geometry" class="way-value"></div>
 <p id="mo-context"></p>
 <p class="note" id="mo-lensing"></p>

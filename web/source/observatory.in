@@ -15,14 +15,14 @@
 <div class="title">
 <div class="eyebrow">«Follow-up to my 2022 METU project|2022 ODTÜ projemin devamı» <span></span> «Observational tests|Gözlemsel sınamalar»</div>
 <h1>«Multi-Wavelength Hawking Observatory|Çok Dalga Boylu Hawking Gözlemevi»</h1>
-<p>«Could we pick out Hawking photons against the sky? Move the mass slider to see which instrument covers the peak. Then compare the predicted signal with the measured background.|Hawking fotonlarını gökyüzü arka planından ayırt edebilir miyiz? Kütleyi değiştirip tepenin hangi teleskobun aralığına girdiğini izle. Sonra beklenen sinyali gözlemle karşılaştır.»</p>
+<p>«Where would Hawking photons appear? Choose a black hole to compare its predicted peak with published observations, or move the mass slider to explore the sky background.|Hawking fotonlarını hangi frekansta aramalıyız? Bir kara delik seçip hesaplanan tepeyi yayımlanmış ölçümlerle karşılaştır veya kütleyi değiştirerek gökyüzü arka planını incele.»</p>
 <small><strong>Çağıl Benibol</strong> · «MSc student in Physics at the University of Cologne|Köln Üniversitesi · Fizik yüksek lisans öğrencisi»</small>
 </div>
 <noscript>«Enable JavaScript for the plots or use the|Grafikler için JavaScript’i aç veya şu defteri kullan» <a href="https://github.com/Tihulu/400-Project-METU/blob/main/notebooks/observatory.«ipynb|tr.ipynb»">Jupyter notebook</a>.</noscript>
 <section id="sky" class="console">
 <div class="toolbar">
 <div role="group" aria-label="«Mass examples|Kütle örnekleri»" class="presets">
-<button data-preset="radio">392 kHz</button><button data-preset="spi">0«.|,»61 MeV</button><button data-preset="comptel">5 MeV</button><button data-preset="egret">30 MeV</button><button data-preset="star">10 M☉</button><button data-star="21.2">Cygnus X-1</button><button data-star="32.7">Gaia BH3</button><button data-star="4297000">Sgr A*</button></div>
+<button data-preset="radio">392 kHz</button><button data-preset="spi">0«.|,»61 MeV</button><button data-preset="comptel">5 MeV</button><button data-preset="egret">30 MeV</button><button data-preset="star">10 M☉</button><button data-star="9">V404 Cyg</button><button data-star="21.2">Cygnus X-1</button><button data-star="32.7">Gaia BH3</button><button data-star="4297000">Sgr A*</button><button data-star="6500000000">M87*</button></div>
 <div class="actions"><button id="share">«Copy link|Bağlantıyı kopyala» ↗</button><button id="reset">↺ «Reset|Sıfırla»</button></div>
 </div>
 <div class="source-grid">
@@ -35,21 +35,22 @@
 </div>
 <div class="readouts" aria-live="polite">
 <div>«Temperature|Sıcaklık»<strong id="temp"></strong></div>
-<div>«Photon number peak|Sayı spektrumunun tepesi»<strong class="amber" id="peak"></strong></div>
+<div>«Photon energy at peak · dN/dν|Tepedeki foton enerjisi · dN/dν»<strong class="amber" id="peak"></strong></div>
 <div>«Frequency|Frekans»<strong id="hz"></strong></div>
 </div>
 </div>
 <div id="active">
 <div class="map-title"><b>«Photon energy at emission|Yayım anındaki foton enerjisi»</b><span>«Log scale · before redshift|Logaritmik ölçek · kırmızıya kaymadan önce»</span></div>
 <svg id="map" role="img" aria-label="«Peak and instrument energy coverage|Tepe ve aygıtların enerji aralıkları»"></svg>
-<div class="auto"><label>«Compare with|Gözlem seç»<select id="instrument"><option value="auto">«Automatic|Otomatik»</option><option value="radio">RAE-2</option><option value="spi">INTEGRAL/SPI</option><option value="comptel">COMPTEL</option><option value="egret">EGRET</option></select></label>
+<div class="source-shortcut"><a id="open-bands" href="#source-bands">«Compare five sources|Beş kaynağı karşılaştır» ↓</a><span>«Radio · millimetre · infrared · visible · UV · X-ray|Radyo · milimetre · kızılötesi · görünür · UV · X ışını»</span></div>
+<div class="auto"><label>«Sky background|Gökyüzü arka planı»<select id="instrument"><option value="auto">«Automatic|Otomatik»</option><option value="radio">RAE-2</option><option value="spi">INTEGRAL/SPI</option><option value="comptel">COMPTEL</option><option value="egret">EGRET</option></select></label>
 <p id="selection" role="status"></p><button id="match">«Move peak into range|Tepeyi aralığa taşı»</button></div>
 </div>
 </section>
 <div id="results">
 STELLAR_PANEL
 <section id="observations">
-<div class="eyebrow">01 <span></span> «Sky measurements|Gökyüzü ölçümleri»</div>
+<div class="eyebrow">01 <span></span> «Diffuse sky background|Yaygın gökyüzü arka planı»</div>
 <div class="headline"><h2 id="obs-title"></h2><a id="citation" target="_blank" rel="noopener">«Data source|Veri kaynağı» ↗</a></div>
 <p id="obs-intro"></p>
 <div class="workbench">

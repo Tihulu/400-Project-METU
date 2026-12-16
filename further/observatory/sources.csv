@@ -1,0 +1,30 @@
+id,source,instrument,epoch,band,unit,low,at,high,kind,value,minus,plus,limit,ref
+v404_140,v404,WSRT,2003-07,1.40 GHz,GHz,,1.4,,density,0.00018,0.00008,0.00008,,H4
+v404_480,v404,WSRT,2003-07,4.80 GHz,GHz,,4.8,,density,0.00019,0.00003,0.00003,,H4
+v404_486,v404,VLA,2003-07,4.86 GHz,GHz,,4.86,,density,0.000201,0.000010,0.000010,,H4
+v404_860,v404,VLA,2003-07,8.60 GHz,GHz,,8.6,,density,0.000193,0.000010,0.000010,,H4
+v404_r,v404,IAC80,2003-07,R · 455 THz,Hz,,4.55e14,,density,0.000562,0.000005,0.000005,,H4
+v404_uv,v404,HST,2003-07,F330W · 893 THz,Hz,,8.93e14,,density,8.9e-7,1.1e-7,1.1e-7,,H4
+v404_x,v404,Chandra,2003-07,0.3–7 keV,keV,0.3,,7,band,2.91e-16,,,,H3
+cyg_146,cygnus,JCMT/SCUBA,1998-05/06,146 GHz,GHz,,146,,density,0.0089,0.0021,0.0021,,F2
+cyg_221,cygnus,JCMT/SCUBA,1998-05/06,221 GHz,GHz,,221,,density,0.0133,0.0016,0.0016,,F2
+cyg_soft,cygnus,RXTE,2005-05-23,3–20 keV,keV,3,,20,band,1.19e-11,,,,R2
+cyg_hard,cygnus,RXTE,2005-05-23,20–200 keV,keV,20,,200,band,2.41e-11,,,,R2
+gaia_15,gaia,VLA,2024-08/09,12–18 GHz,GHz,12,15,18,upper,2.3e-6,,,3.5σ,A
+gaia_x,gaia,Chandra,2024-05-25,2–10 keV,keV,2,,10,band,3.25e-18,,,90%,C1
+sgr_22,sgr,EAVN,2017-04,22 GHz,GHz,,22,,density,1.07,0.11,0.11,,E2
+sgr_43,sgr,EAVN,2017-04,43 GHz,GHz,,43,,density,1.35,0.14,0.14,,E2
+sgr_86,sgr,GMVA,2017-04,86 GHz,GHz,,86,,density,1.9,0.2,0.2,,E2
+sgr_88,sgr,GMVA,2017-04,88 GHz,GHz,,88,,density,1.9,0.2,0.2,,E2
+sgr_98,sgr,GMVA,2017-04,98 GHz,GHz,,98,,density,2,0.2,0.2,,E2
+sgr_100,sgr,GMVA,2017-04,100 GHz,GHz,,100,,density,2.1,0.2,0.2,,E2
+sgr_220,sgr,ALMA/SMA,2017-04,213–229 GHz,GHz,213,220,229,density,2.4,0.2,0.2,,E2
+sgr_k,sgr,VLT/NACO,2017-04-07,K · 138 THz,Hz,,1.38e14,,upper,0.003,,,UL,E2
+sgr_q1,sgr,Chandra/NuSTAR,2017-04,0.568 EHz,Hz,,5.68e17,,sed,7e-16,2e-16,1.5e-16,,EQ
+sgr_q2,sgr,Chandra/NuSTAR,2017-04,0.784 EHz,Hz,,7.84e17,,sed,4.9e-16,1.1e-16,6e-17,,EQ
+sgr_q3,sgr,Chandra/NuSTAR,2017-04,1.08 EHz,Hz,,1.08e18,,sed,3.3e-16,5e-17,1e-17,,EQ
+sgr_q4,sgr,Chandra/NuSTAR,2017-04,1.49 EHz,Hz,,1.49e18,,sed,2.5e-16,4e-17,2.5e-16,,EQ
+sgr_q5,sgr,Chandra/NuSTAR,2017-04,2.06 EHz,Hz,,2.06e18,,sed,8e-17,2e-17,9e-17,,EQ
+sgr_f1,sgr,Chandra,2017-04-11,1.57 EHz,Hz,,1.57e18,,sed,5.63e-15,3.36e-15,5.06e-15,,EF
+sgr_f2,sgr,NuSTAR,2017-04-11,9.55 EHz,Hz,,9.55e18,,sed,7.8e-16,7.3e-16,8.6e-16,,EF
+m87_230,m87,EHT + VLBI,2017-04,230 GHz,GHz,,230,,density,0.66,0.10,0.16,,M

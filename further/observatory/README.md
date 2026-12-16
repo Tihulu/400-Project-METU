@@ -6,12 +6,62 @@
 
 At $3.733835021\times10^{28}$ kg the photon **number** spectrum peaks near 392.3 kHz. A radio receiver covers that frequency. Could it pick out one black hole? At a distance of 1 pc in a uniform beam of 1 sr I get a flux density of $1.24\times10^{-64}$ W m⁻² Hz⁻¹ against an estimated $7.18\times10^{-22}$ W m⁻² Hz⁻¹ from the sky. Double the distance and the first number falls by a factor of four. Narrow the beam and only the second number changes, as long as the point source stays inside it.
 
+## Source bands
+
+[Sgr A* in the observatory](https://tihulu.github.io/400-Project-METU/observatory/?mass=8.54419721439e36#source-bands) · [Türkçe](https://tihulu.github.io/400-Project-METU/observatory/tr.html?mass=8.54419721439e36#source-bands) · [Masses in the lab](https://tihulu.github.io/400-Project-METU/lab/#observations) · [Notebook](../../notebooks/source-bands.ipynb) · [Türkçe defter](../../notebooks/source-bands.tr.ipynb)
+
+For Sgr A* the 2017 ALMA/SMA mean was **2.4 ± 0.2 Jy across 213–229 GHz**. The Schwarzschild photon number peak at the mass inferred from stellar orbits is **1.715 mHz**. Even the lower edge is over $10^{14}$ times the peak frequency. The millimetre observations tell us about plasma near the hole. They cannot resolve its predicted Hawking peak.
+
+The [29 observations and limits](sources.csv) cover five systems. The [calculation](../source_bands.py) uses the central masses of [V404 Cyg](https://arxiv.org/abs/1004.5358), [Cygnus X-1](https://arxiv.org/abs/2102.09091), [Gaia BH3](https://arxiv.org/abs/2404.10486), [Sgr A*](https://arxiv.org/abs/2112.07478) and [M87*](https://arxiv.org/abs/1906.11243). The 10 M☉ example is a separate model with a 736.7 Hz peak. The closest of these five systems in mass is V404 Cyg at $9.0^{+0.2}_{-0.6}$ M☉. Its data stay at its own mass.
+
+### Reading the measurements
+
+The `unit` column applies to the horizontal coordinates `low`, `at` and `high`. A frequency alone gives a sample position. For a reported span I preserve both edges, without assuming continuous coverage or a uniform instrument response. The `at` field holds a representative frequency when supplied. For integrated X-ray fluxes the code uses the geometric mean of the edges to position the label. It converts photon energy to frequency with $\nu=E/h$.
+
+| Kind | Stored quantity | Interpretation |
+|---|---|---|
+| density | $F_\nu$ in Jy | Flux density at a frequency or averaged over a range. One Jy is $10^{-26}$ W m⁻² Hz⁻¹. |
+| upper | Jy or Jy/beam | Upper limit on the flux density or the signal per synthesized beam. |
+| sed | $\nu F_\nu$ in W m⁻² | Energy flux per unit natural logarithm of frequency at an X-ray bin centre. |
+| band | $\int F_\nu\,d\nu$ in W m⁻² | Flux integrated over the stated band. Check `limit` for the Gaia BH3 nondetection. |
+
+The fields `minus` and `plus` are positive offsets from `value` in the same units. Empty uncertainty fields mean no error was transcribed. Any nonempty `limit` marks a bound. The confidence convention belongs to the source publication. The tables span 1998–2024 and need to be read by epoch, source state and aperture. Combining a quiescent spectrum with a flare or dividing an integrated flux by a flux density would obscure their physical meaning.
+
+### Row references
+
+| Ref | IDs and epoch | Published quantity and conversion |
+|---|---|---|
+| H4 | v404_140, v404_480, v404_486, v404_860, v404_r, v404_uv · July 2003 | [Hynes et al., Table 4](https://arxiv.org/pdf/0907.4376#page=11). Simultaneous WSRT, VLA, IAC80 R and HST F330W flux densities. I use the observed column before dereddening and multiply cgs values per Hz by $10^{23}$ for Jy. Optical light includes the companion. |
+| H3 | v404_x · July 2003 | [Hynes et al., Table 3](https://arxiv.org/pdf/0907.4376#page=8). Chandra power-law fit in 0.3–7 keV. $2.91\times10^{-13}$ erg s⁻¹ cm⁻² becomes $2.91\times10^{-16}$ W m⁻². |
+| F2 | cyg_146, cyg_221 · May–June 1998 | [Fender et al., Tables 2–3](https://arxiv.org/pdf/astro-ph/9910184#page=2). JCMT/SCUBA means of 8.9 ± 2.1 and 13.3 ± 1.6 mJy. Divide by 1,000 for Jy. |
+| R2 | cyg_soft, cyg_hard · 23 May 2005 | [Rahoui et al., Table 2, observation 1](https://doi.org/10.1088/0004-637X/736/1/63). RXTE unabsorbed 3–20 and 20–200 keV continuum fluxes exclude the iron feature. The table unit of $10^{-8}$ erg s⁻¹ cm⁻² equals $10^{-11}$ W m⁻². |
+| A | gaia_15 · 23 August–16 September 2024 | [Sjouwerman & Blanchard, ATel 16832](https://www.astronomerstelegram.org/?read=16832). VLA 12–18 GHz continuum, 15 GHz representative frequency. The 3.5σ limit is about 2.3 µJy/beam. |
+| C1 | gaia_x · 25 May 2024 | [Cappelluti et al., Table 1](https://doi.org/10.3847/1538-4357/ad6f96). Chandra ACIS-S observed 2–10 keV flux limit at 90% confidence, $3.25\times10^{-18}$ W m⁻², with absorption included. |
+| E2 | sgr_22, sgr_43, sgr_86, sgr_88, sgr_98, sgr_100, sgr_220, sgr_k · April 2017 | [EHT Sgr A* Paper II, Table 2](https://doi.org/10.3847/2041-8213/ac6675). EAVN and GMVA frequencies in GHz. The 220 GHz marker represents the ALMA/SMA 213–229 GHz mean. VLT/NACO supplied a K-band upper limit of 3 mJy on 7 April. |
+| EQ | sgr_q1 through sgr_q5 · April 2017 | [Same table and Fig. 13](https://doi.org/10.3847/2041-8213/ac6675). Five quiescent Chandra/NuSTAR points at 0.568–2.06 EHz. For both EQ and EF, each printed unit of $\nu F_\nu$ gives $10^{-15}$ W m⁻². |
+| EF | sgr_f1, sgr_f2 · 11 April 2017 | [Same table, footnote b](https://doi.org/10.3847/2041-8213/ac6675). Separate Chandra and NuSTAR flare points at 1.57 and 9.55 EHz. The band-integrated fit in Table 5 is a different observable. |
+| M | m87_230 · April 2017 | [EHT M87* Paper IV, Appendix B](https://doi.org/10.3847/2041-8213/ab0e85). Compact 230 GHz flux density $0.66^{+0.16}_{-0.10}$ Jy inferred by combining EHT and lower-frequency VLBI constraints. The extended jet contributes additional flux on larger scales. |
+
+### How far is the band from the peak?
+
+For each system I take $w_*=0.228$ from the maximum of the number spectrum per linear frequency interval on the photon grid. The output `ratio` compares the representative observed frequency with the model peak in vacuum. I neglect redshift, spin and propagation in this scale comparison. For `x_low` I use the lowest reported frequency $\nu_{\rm low}$ to check thermal suppression across a band. If the table gives only a point I evaluate the expression at that point alone.
+
+$$
+\nu_*=\frac{w_*c^3}{2\pi GM},\qquad
+R=\frac{\nu_{\rm rep}}{\nu_*},\qquad
+x_{\rm low}=\frac{h\nu_{\rm low}}{k_BT_H}=8\pi w_*\frac{\nu_{\rm low}}{\nu_*}.
+$$
+
+For the Sgr A* millimetre mean, $R=1.283\times10^{14}$ at 220 GHz and $x_{\rm low}=7.119\times10^{14}$ at 213 GHz. Even the smallest $x$ here is $9.80\times10^6$ for V404 Cyg at 1.40 GHz. The Planck occupation decreases as $e^{-x}$ at large $x$. To avoid numerical underflow I store `log10_occupation_low` as $\log_{10}\bar n=[-x-\ln(1-e^{-x})]/\ln 10$. This calculation concerns one thermal factor. It supplies neither a flux prediction at the observed bands nor a detection significance. I do not extrapolate the finite photon transmission grid or the sampled qubit states to these frequencies.
+
 ## Reproduce the numbers
 
 From the repository root, use the [notebook environment](../../notebooks/README.md) and run
 
 ```bash
 python further/observatory.py
+python further/source_bands.py --csv results/source-bands.csv
+python -m jupyterlab notebooks/source-bands.ipynb
 python -m jupyterlab notebooks/observatory.ipynb
 ```
 

@@ -48,3 +48,22 @@
 #stellar #st-errors{margin:20px auto;border-top:1px solid var(--edge);padding:10px 0}
 #stellar .st-formula table{width:100%;font-size:13px;border-collapse:collapse;white-space:nowrap;min-width:320px}
 #stellar .st-formula :is(th,td){padding:6px;border-bottom:1px solid #354450;text-align:right}
+#source-bands{scroll-margin-top:94px;margin-bottom:22px}
+#stellar #st-band-tabs{gap:4px;padding-top:4px}
+#stellar #st-band-tabs button[aria-pressed=true]{background:#86e7df;color:#09212b;border-color:#86e7df}
+#stellar #st-band-plot{margin-top:8px;margin-bottom:0}
+#stellar .st-band-pick{display:grid;grid-template-columns:1fr 1.65fr auto;gap:14px;align-items:end;margin:21px 0 8px}
+#stellar .st-band-pick label{display:grid;min-width:0;gap:6px;color:var(--sky);font-size:14px;text-transform:none;letter-spacing:0}
+#stellar .st-band-pick select{width:100%;min-width:0;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#stellar #st-adopt{color:var(--sun)}
+#stellar #st-adopt:disabled{color:#96acbe;cursor:default;border-color:var(--edge);background:none}
+#stellar #st-band-info{margin-bottom:6px}
+#stellar #st-band-note{margin-bottom:14px}
+#stellar .st-mm{border-left:3px solid var(--mint);padding:11px 16px;margin:18px 0 10px;background:#152b35}
+#stellar .st-mm strong{display:block;color:var(--mint);padding-bottom:4px}
+#stellar #st-band-data tr[aria-current=true]{background:#1b3440}
+#stellar #st-band-data td:first-child,#stellar #st-band-data th:first-child{text-align:left}
+#stellar #st-band-data .st-formula{margin-top:8px}
+#stellar .st-band-dot{cursor:pointer}
+#stellar .st-band-dot:hover{stroke:white;stroke-width:2}
+@media(max-width:740px){#stellar .st-band-pick{grid-template-columns:minmax(0,1fr);gap:10px}#stellar #st-band-tabs button{font-size:13px;padding:8px}#stellar .st-band-pick select{font-size:14px}#stellar .st-mm{font-size:14px}#stellar #st-band-plot{margin-top:14px}}

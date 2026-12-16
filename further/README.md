@@ -5,7 +5,9 @@ This work builds on the PHYS 400 project I completed when I graduated from METU�
 
 [Türkçe](README.tr.md) · [Project](../README.md) · [Worked notebook](../notebooks/radius-study.ipynb) · [My sources and slide corrections](sources.md)
 
-**[New study at stellar masses](stellar.md)** · [Notebook](../notebooks/stellar.ipynb) · [Interactive experiment](https://tihulu.github.io/400-Project-METU/lab/#observations). I compare the scale of the shell measurement with uncertainty in an observed mass, test the orbit of Gaia BH3, and measure a separate thermal mode in [96 VQE fits and 96 controls](peak_vqe.csv).
+**[Study at stellar masses](stellar.md)** · [Notebook](../notebooks/stellar.ipynb) · [Interactive experiment](https://tihulu.github.io/400-Project-METU/lab/#observations). I compare the scale of the shell measurement with uncertainty in an observed mass, test the orbit of Gaia BH3, and measure a separate thermal mode in [96 VQE fits and 96 controls](peak_vqe.csv).
+
+**[Which frequencies did the telescopes measure?](https://tihulu.github.io/400-Project-METU/observatory/?mass=8.54419721439e36#source-bands)** The photon number peak moves from 736.7 Hz at 10 M☉ to 1.715 mHz at the mass of Sgr A*. Open the [comparison notebook](../notebooks/source-bands.ipynb) or [Türkçe defter](../notebooks/source-bands.tr.ipynb) to check the separation from [29 measurements and limits](observatory/README.md#source-bands) for V404 Cyg, Cygnus X-1, Gaia BH3, Sgr A* and M87*. From the project root, run `python further/source_bands.py` to reproduce the frequency ratios.
 
 [Thermal VQE notebook](../notebooks/hawking-vqe.ipynb) · [Four-mode and sampling notebook](../notebooks/modes.ipynb) · [Four new Hawking studies](#hawking-studies) · [VQE measurements](#measurements) · [Try the experiments on GitHub Pages](https://tihulu.github.io/400-Project-METU/#further)
 

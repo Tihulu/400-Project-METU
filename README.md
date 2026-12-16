@@ -4,7 +4,9 @@
 
 I graduated from Middle East Technical University (METU) in 2022 with this PHYS 400 project. I’m now pursuing an [MSc in Physics at the University of Cologne](https://physik.uni-koeln.de/en/). My original question was about the energy of a test particle. I’ve since added the spherical shell model, Hawking radiation experiments and comparisons with astronomical observations.
 
-[Türkçe](README.tr.md) · **[Open the VQE lab](https://tihulu.github.io/400-Project-METU/lab/)** · [Seven-page report](lab/report.pdf) · [Executed notebook](lab/walkthrough.ipynb) · [Code and data](lab/README.md) · **[Hawking Observatory](https://tihulu.github.io/400-Project-METU/observatory/)**
+[Türkçe](README.tr.md) · **[Open the VQE lab](https://tihulu.github.io/400-Project-METU/lab/)** · [Eight-page report](lab/report.pdf) · [Executed notebook](lab/walkthrough.ipynb) · [Code and data](lab/README.md) · **[Hawking Observatory](https://tihulu.github.io/400-Project-METU/observatory/)**
+
+**[Compare Sgr A* with the Hawking peak](https://tihulu.github.io/400-Project-METU/observatory/?mass=8.54419721439e36#source-bands)** · [Five systems in one notebook](notebooks/source-bands.ipynb) · [29 measurements and limits](further/observatory/sources.csv)
 
 **[Compare six optimizers](https://tihulu.github.io/400-Project-METU/lab/#optimizer-lab)** · [Plan a measurement](https://tihulu.github.io/400-Project-METU/lab/#measurement-plan) · [Executed notebook with five plots](lab/budget.ipynb)
 
@@ -61,7 +63,7 @@ E_{\rm shell}=25 E_{\rm grid}\frac{\hbar^2}{m_e r_g^2},\qquad
 \nu_*=\frac{0.228\,c^3}{2\pi GM}.
 $$
 
-Doubling the mass divides the energy by four and the frequency by two. The second expression comes from the maximum of the [Schwarzschild photon number spectrum](further/photon_barrier.csv) per unit frequency. These are vacuum estimates for nonrotating holes. The named systems supply mass scales. Spin and accretion are omitted.
+Doubling the mass doubles the hole’s total energy $Mc^2$. At the same time the shell energy falls by a factor of four and the peak photon energy $h\nu_*$ falls by a factor of two. The second expression uses the maximum of the [Schwarzschild photon number spectrum](further/photon_barrier.csv) per unit frequency. I use the central mass of each system and neglect spin and accretion in these vacuum estimates.
 
 | Mass input | Shell grid minimum (eV) | Four-qubit Aer median (eV) | Photon peak | Strict OGLE limit |
 |---|---:|---:|---:|---:|
@@ -76,6 +78,20 @@ I rescale the same 32 fits at $R_{\rm in}/r_g=2.2$ and 4,096 shots per setting. 
 
 I checked two quantities accessible through gravity. The published Gaia BH3 orbit predicts [four velocities omitted from the orbital fit](further/observatory/gaia.csv) with an RMS residual of **0.44 km/s**. At the Galactic centre the orbital scale predicts a Schwarzschild shadow diameter of **53.26 μas**. [EHT inferred 48.7 ± 7.0 μas](https://doi.org/10.3847/2041-8213/ac6674) after calibrating the bright ring. These tests probe the orbit and light bending. Neither measures the confined particle’s energy or establishes a Hawking detection.
 
+### How close do the telescopes get to the peak?
+
+The [10 M☉ reference](https://tihulu.github.io/400-Project-METU/lab/#observations) has a predicted photon number peak of **736.7 Hz**. For a real binary close to that mass I use [V404 Cyg](https://arxiv.org/abs/1004.5358) at 9.0 M☉. Its lowest radio point here is **1.71 million times** its predicted peak frequency. The separation grows to 14 orders of magnitude for the [Sgr A* millimetre data](https://tihulu.github.io/400-Project-METU/observatory/?mass=8.54419721439e36#source-bands).
+
+| System | Model peak | Observing frequency | Reported flux density | Frequency / peak |
+|---|---:|---|---:|---:|
+| V404 Cyg | 818.6 Hz | WSRT · 1.40 GHz | 0.18 ± 0.08 mJy | $1.71\times10^6$ |
+| Cygnus X-1 | 347.5 Hz | JCMT · 146 GHz | 8.9 ± 2.1 mJy | $4.20\times10^8$ |
+| Gaia BH3 | 225.3 Hz | VLA · 12–18 GHz | <2.3 µJy/beam (3.5σ) | $6.66\times10^7$ |
+| Sgr A* | 1.715 mHz | ALMA/SMA · 213–229 GHz | 2.4 ± 0.2 Jy | $1.28\times10^{14}$ |
+| M87* | 1.133 µHz | EHT and VLBI · 230 GHz | $0.66^{+0.16}_{-0.10}$ Jy (compact) | $2.03\times10^{17}$ |
+
+The last column uses 15 GHz for Gaia BH3 and 220 GHz for Sgr A*. It compares frequencies. At these energies the predicted Hawking occupation is exponentially suppressed. The observations probe the astrophysical systems, including nearby plasma and jets. The [notebook](notebooks/source-bands.ipynb) also covers optical, ultraviolet, near-infrared and X-ray data. It separates upper limits from detections, different epochs and source states, and spectral points from integrated fluxes. [Sources, units and calculation](further/observatory/README.md#source-bands)
+
 ### A second VQE experiment at the photon peak
 
 I supplied $q=\exp(-8\pi\times0.228)$ and used three pairs of qubits to estimate the mean occupation. At **4,096 shots per setting**, the Bose prediction and ideal eight-level state both give **0.00325679** to the displayed precision. My mean over 24 independent Aer readouts was **0.00351969** after VQE and **0.00367228** with direct preparation. The direct circuit uses the known angles and costs one tenth as many shots. At 16,384 shots it came closer to the analytic result. The [four budgets](further/stellar.md) show how the scatter changes. This experiment takes the thermal law as input.
@@ -86,6 +102,7 @@ From a checkout with the [notebook environment](notebooks/README.md), run
 
 ```bash
 python further/stellar.py
+python further/source_bands.py --csv results/source-bands.csv
 python further/peak_vqe.py --out results/peak_vqe.csv
 python -m jupyterlab notebooks/stellar.ipynb
 ```
