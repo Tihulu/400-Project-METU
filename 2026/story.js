@@ -6,7 +6,9 @@ const $=id=>document.getElementById(id)
 const K=Kerr,{sum,arr}=K
 const repo='https://github.com/Tihulu/400-Project-METU'
 const study=repo+'/tree/main/2026/kerr', book=repo+'/blob/main/2026/kerr/Kerr-VQE'+(tr?'.tr':'')+'.ipynb'
-const home='../'+(tr?'tr.html':'index.html')
+const filename=tr?'tr.html':'index.html'
+const home='../'+filename+'#studies', shell='../lab/'+filename+'#geometry'
+const cavities='cavities/index.html'+(tr?'?lang=tr':'')
 const amber='#ffbc78',mint='#72dfcb',iris='#b8acff',fog='#91a5ba'
 const num=(v,n=6)=>Number(v).toFixed(n).replace('.',tr?',':'.')
 const signed=(v,n=5)=>(v<0?'−':'+')+num(Math.abs(v),n)
@@ -40,11 +42,11 @@ const direction=(id,ell)=>group(id,[3,-3],['L = +3','L = −3'],ell===3?0:1)
 const table=(head,rows)=>'<div class="scroll"><table><thead><tr>'+head.map(s=>'<th>'+s+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(s=>'<td>'+s+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
 const help=t('Paper','Makale'), lang=tr?'EN':'TR'
 const brand='<svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="13" fill="none" stroke="currentColor"/><ellipse cx="21" cy="21" rx="21" ry="6" transform="rotate(-32 21 21)" fill="none" stroke="currentColor"/><circle cx="29" cy="9" r="2.8" fill="currentColor"/></svg>'
-const prev=t('Project','Proje')
-const nav='<a class="skip" href="#geometry">'+t('Skip to experiment','Deneye geç')+'</a><div class="wrap head" id="start">'+link(home,brand+'<b>Kerr</b><span> / 2026</span>','brand')+'<nav>'+link('../lab/'+(tr?'tr.html':'index.html'),t('VQE lab','VQE lab'),'opt')+link('Kerr-VQE.pdf',help+' →')+link(study,'GitHub →','opt')+'<a id="language" href="'+(tr?'index.html':'tr.html')+'" hreflang="'+lang.toLowerCase()+'">'+lang+'</a></nav></div>'
+const prev=t('All studies','Tüm çalışmalar')
+const nav='<a class="skip" href="#geometry">'+t('Skip to experiment','Deneye geç')+'</a><div class="wrap head" id="start">'+link(home,brand+'<b>'+prev+'</b>','brand')+'<nav>'+link(shell,t('Fixed-width shell','Sabit genişlikli kabuk'),'opt')+link('Kerr-VQE.pdf',help+' →')+link(study,'GitHub →','opt')+'<a id="language" href="'+(tr?'index.html':'tr.html')+'" hreflang="'+lang.toLowerCase()+'">'+lang+'</a></nav></div>'
 const lead='<div class="wrap hero"><article><div class="tag"><i></i>'+t('Kerr spacetime · An interactive study','Kerr geometrisi · Etkileşimli çalışma')+'</div><h1>'+
  t('A particle near a <em>rotating black hole</em>','Dönen bir kara deliğin <em>çevresinde</em>')+'</h1>'+
- plain(t('A particle moves between two walls. How much does its energy change when we reverse its angular momentum? Follow one state from the metric to a two-qubit measurement.','İki duvar arasındaki parçacığın açısal momentumunu ters çevirince enerjisi ne kadar değişir? Aynı durumu metrikten başlayıp iki kübitli ölçüme kadar izleyelim.'))+
+ plain(t('The shell experiment used a nonrotating black hole. Now let it spin. If we reverse the angular momentum of a particle between two walls, how much does its energy change? Follow one state from the Kerr metric to a two-qubit measurement.','Kabuk deneyinde kara delik dönmüyordu. Şimdi dönmeye başlasın. İki duvar arasındaki parçacığın açısal momentumunu ters çevirince enerjisi ne kadar değişir? Aynı durumu Kerr metriğinden iki kübitli ölçüme kadar izleyelim.'))+
  flow(link('#geometry',t('Start the experiment ↓','Deneye başla ↓'),'button primary'),link(book,t('Open notebook →','Defteri aç →'),'quiet'))+
  '<p class="author">Çağıl Benibol <span>·</span> University of Cologne <span>·</span> 2026</p></article><figure><canvas id="ring" width="1200" height="880" role="img"></canvas><figcaption id="ringcap"></figcaption></figure></div>'
 const dock='<div id="dock"><div class="wrap params"><div class="spinlabel"><label for="spin">'+t('Spin','Spin')+' <i>a</i></label><output id="spinVal" for="spin"></output><input type="range" min="0" max="5" step="1" value="'+spins.indexOf(a)+'" id="spin"></div>'+direction('direction',L)+'<label class="gridsel">N <select id="size">'+[8,16,32,64].map(n=>'<option '+(N===n?'selected':'')+'>'+n+'</option>').join('')+'</select></label>'+btn('reset','↺ <span>'+t('Reset','Sıfırla')+'</span>','bare')+'</div><nav class="wrap index">'+ids.map((k,i)=>link('#'+k,'<small>0'+(i+1)+'</small> '+names[i])).join('')+'</nav><div id="progress"></div></div>'
@@ -104,6 +106,7 @@ note(t('The matrix square root and projection are classical. This small system i
 const footer='<footer><div class="wrap"><div class="number" lang="en">University of Cologne / 2026</div><h2>'+t('Reproduce the calculation','Hesabı yeniden üret')+'</h2>'+
 flow(link('Kerr-VQE.pdf',t('Read the paper · PDF','Makaleyi oku · PDF'),'button primary'),link(book,t('Executed notebook','Çalıştırılmış defter'),'button'),link(study+'/kerr-results',t('Tables · CSV','Tablolar · CSV'),'button'),link(study+'/paper',t('LaTeX source','LaTeX kaynağı'),'button'))+
 note(t('The notebook also explores an open scattering problem, wave packets, Gaia BH3 and gamma rays. Each uses its own observable.','Defterde ayrıca açık sınırlı saçılma, dalga paketleri, Gaia BH3 ve gama ışınlarını inceliyorum. Her deney farklı bir büyüklük ölçüyor.'))+
+flow(link(shell,t('← Fixed-width shell','← Sabit genişlikli kabuk')),link(cavities,t('Can a wave locate the walls? →','Bir dalga duvarların yerini gösterebilir mi? →')))+
 flow(link(home,'← '+prev),link(study,'GitHub →'),link('#start',t('Back to top ↑','Başa dön ↑')))+
 '</div></footer>'
 $('story').innerHTML=nav+lead+dock+overview+geom+grid+modes+pauli+circuit+shots+result+footer
