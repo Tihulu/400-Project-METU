@@ -1,5 +1,5 @@
 <section id="optimizer" class="section">
-<div class="eyebrow">04 &nbsp; / &nbsp; First experiment · 240 searches</div>
+<div class="eyebrow">05 &nbsp; / &nbsp; First experiment · 240 searches</div>
 <h2>Can measurements guide the search?</h2>
 <p class="lead">The earlier <a href="#shots">readout test</a> compared two fixed answers. Here each update of the frequency and quantum state depends on outcomes sampled by Qiskit Aer. The classical reference enters only when we score the saved runs. Every point below comes from a recorded simulation. The controls select those runs without interpolating between budgets.</p>
 <div class="block results">
@@ -63,10 +63,10 @@ g<sub>i</sub> = (Ĉ<sub>i,+</sub> − Ĉ<sub>i,−</sub>)/(2h<sub>i</sub>)<br>
 <p>Classical centered differences of T and a QR factorization of the stacked real and imaginary rows select the probe directions L<sub>i</sub>. R<sup>+</sup> is the pseudoinverse. The nominal h<sub>i</sub> = 0.033 × 0.94<sup>t</sup> shrinks further to cap each state probe at 0.08 and frequency probe at 0.012. We sample cost pairs at ±h<sub>i</sub>L<sub>i</sub> for i = 1,…,8. At step t = 0,…,9 we rescale the update to cap the state step at 0.095/(1 + 0.25t) and the frequency step at 0.014/(1 + 0.29t). We normalize ψ and clip u and v to the search box. This supplies local geometry without evaluating an exact loss.</p>
 </div>
 <div>
-<h3>Adaptive allocation and SPSA</h3>
-<p>Pauli and uniform ancilla runs use an equal shot count for each of 170 queries. The adaptive ancilla run gives later steps more weight and increases the next allocation when the previous monitor found few zeros.</p>
+<h3>Earlier adaptive allocation and SPSA</h3>
+<p>Pauli and uniform ancilla runs use an equal shot count for each of 170 queries. This earlier adaptive ancilla run gives later steps more weight and increases the next allocation when the previous monitor found few zeros.</p>
 <div class="math">w<sub>j</sub> = j<sup>0.65</sup> &nbsp; · &nbsp; j = 1,…,10<br>a<sub>j</sub> = clip(√[2/(k<sub>j−1</sub> + ½)], 0.85, 1.35)<br>S<sub>j</sub> ≈ (B<sub>left</sub>/17) a<sub>j</sub>w<sub>j</sub> / (a<sub>j</sub>w<sub>j</sub> + ∑<sub>t&gt;j</sub>w<sub>t</sub>)</div>
-<p>The first multiplier is 1. Rounding reserves shots for all remaining steps. The last step spends the balance. Each group uses 16 probes plus an independent monitor.</p>
+<p>Here the total changes between updates. The <a href="#adaptive-search">later experiment</a> redistributes shots within a fixed step total. The first multiplier is 1. Rounding reserves shots for all remaining steps. The last step spends the balance. Each group uses 16 probes plus an independent monitor.</p>
 <p>SPSA uses random signs Δ and fixed coordinate scales D in place of J. After the same initialization, only two sampled costs determine each direction. Eight such updates and one monitor form a checkpoint, giving 80 updates in total.</p>
 <div class="math">g = Δ(Ĉ<sub>+</sub> − Ĉ<sub>−</sub>)/(2c)<br>δ = −η Dg / 0.055²</div>
 <p class="small">Probes use ±cDΔ. With i starting at zero, c = 0.45/(i + 1)<sup>0.101</sup> and η = 0.12/(1 + i/5)<sup>0.70</sup>. D scales the state by 0.055 and frequency by 0.012. The state and frequency step limits are 0.026 and 0.005. Every method uses 0.25 ≤ u ≤ 0.8 and 0.025 ≤ v ≤ 0.65.</p>

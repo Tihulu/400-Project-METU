@@ -12,23 +12,38 @@ test_populations_and_separation (__main__.StressTest.test_populations_and_separa
 test_strict_roundtrip_and_parameters (__main__.StressTest.test_strict_roundtrip_and_parameters) ... ok
 
 ----------------------------------------------------------------------
-Ran 3 tests in 21.506s
+Ran 3 tests in 4.777s
 
 OK
+test_count_driven_reallocation_without_motion (test_allocation.AllocationTests.test_count_driven_reallocation_without_motion) ... ok
+test_fixed_probe_replay_under_changed_conditions (test_allocation.AllocationTests.test_fixed_probe_replay_under_changed_conditions) ... ok
+test_histograms_allocations_and_replay (test_allocation.AllocationTests.test_histograms_allocations_and_replay) ... ok
+test_live_monitors_and_variable_shot_batches (test_allocation.AllocationTests.test_live_monitors_and_variable_shot_batches) ... ok
+test_newcombe_contrasts (test_allocation.AllocationTests.test_newcombe_contrasts) ... ok
+test_scoring_and_retention (test_allocation.AllocationTests.test_scoring_and_retention) ... ok
+test_summary_and_convergence (test_allocation.AllocationTests.test_summary_and_convergence) ... ok
 test_histograms_and_replay (test_budget.BudgetChecks.test_histograms_and_replay) ... ok
 test_compiled_resources (test_circuits.CircuitTests.test_compiled_resources) ... ok
 test_nine_joint_bases (test_circuits.CircuitTests.test_nine_joint_bases) ... ok
 test_original_dilation (test_circuits.CircuitTests.test_original_dilation) ... ok
 test_search_dilation (test_circuits.CircuitTests.test_search_dilation) ... ok
+test_common_phase_and_compilation (test_compact.CompactBlocks.test_common_phase_and_compilation) ... ok
+test_export_and_noisy_start (test_compact.CompactBlocks.test_export_and_noisy_start) ... ok
+test_grid_partial_trace_and_ideal (test_compact.CompactBlocks.test_grid_partial_trace_and_ideal) ... ok
+test_literal_and_cost_for_all_inputs (test_compact.CompactBlocks.test_literal_and_cost_for_all_inputs) ... ok
 test_histograms_costs_and_allocation (test_counts.CountTests.test_histograms_costs_and_allocation) ... ok
 test_archived_original (test_diagnostics.Diagnostics.test_archived_original) ... ok
 test_retention_and_shots (test_diagnostics.Diagnostics.test_retention_and_shots) ... ok
+test_equal_error_distributions_do_not_pair_labels (test_error_contrasts.ErrorContrasts.test_equal_error_distributions_do_not_pair_labels) ... ok
+test_saved_point_estimates_and_percentiles (test_error_contrasts.ErrorContrasts.test_saved_point_estimates_and_percentiles) ... ok
 test_aer_and_compiled_channel (test_gate_search.GateSearchTests.test_aer_and_compiled_channel) ... ok
 test_all_independent_contrasts (test_gate_search.GateSearchTests.test_all_independent_contrasts) ... ok
 test_histograms_allocations_and_decisions (test_gate_search.GateSearchTests.test_histograms_allocations_and_decisions) ... ok
 test_monitor_perturbation_and_reference_guards (test_gate_search.GateSearchTests.test_monitor_perturbation_and_reference_guards) ... ok
 test_scoring_and_endpoints (test_gate_search.GateSearchTests.test_scoring_and_endpoints) ... ok
 test_summary_and_convergence (test_gate_search.GateSearchTests.test_summary_and_convergence) ... ok
+test_constant_variance (test_geometry.TestGeometry.test_constant_variance) ... ok
+test_independent_paths_and_rates (test_geometry.TestGeometry.test_independent_paths_and_rates) ... ok
 test_noise_and_preclip_map (test_probes.FirstProbeTests.test_noise_and_preclip_map) ... ok
 test_population_channels (test_probes.FirstProbeTests.test_population_channels) ... ok
 test_least_squares (test_profile.StrainProfile.test_least_squares) ... ok
@@ -57,11 +72,17 @@ test_original_branch_switch_and_readout (test_results.ArchiveTests.test_original
 test_scores_and_starts (test_results.ArchiveTests.test_scores_and_starts) ... ok
 test_second_event (test_results.ArchiveTests.test_second_event) ... ok
 test_summary_includes_every_seed (test_results.ArchiveTests.test_summary_includes_every_seed) ... ok
+test_compact_adaptive_shots_follow_probes (test_roundtrip.RoundtripTests.test_compact_adaptive_shots_follow_probes) ... ok
+test_complete_compact_replay_from_eight_bins (test_roundtrip.RoundtripTests.test_complete_compact_replay_from_eight_bins) ... ok
 test_replication_probes_monitor_and_next_step (test_roundtrip.RoundtripTests.test_replication_probes_monitor_and_next_step) ... ok
 test_validation_and_last_monitor (test_roundtrip.RoundtripTests.test_validation_and_last_monitor) ... ok
 test_matched_benchmarks (test_timings.TimingAudit.test_matched_benchmarks) ... ok
+test_archive (test_variance_audit.VarianceChecks.test_archive) ... ok
+test_geometry_reproduces_flat_policy (test_variance_audit.VarianceChecks.test_geometry_reproduces_flat_policy) ... ok
+test_variance_estimator_and_scaling (test_variance_audit.VarianceChecks.test_variance_estimator_and_scaling) ... ok
+test_whole_path_bootstrap (test_variance_audit.VarianceChecks.test_whole_path_bootstrap) ... ok
 
 ----------------------------------------------------------------------
-Ran 44 tests in 115.440s
+Ran 65 tests in 168.139s
 
 OK

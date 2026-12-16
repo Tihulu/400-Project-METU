@@ -68,9 +68,9 @@ All 81,600 compiled circuits have depth 109 including measurement. The three-qub
 | [Initial study](METHODS.md) | 240 | 40,800 | 235,008,000 |
 | [Replication](REPLICATION.md) | 480 | 81,600 | 752,025,600 |
 | Compiled gates | 480 | 81,600 | 752,025,600 |
-| **Search ledger** | **1,200** | **204,000** | **1,739,059,200** |
+| **First three studies** | **1,200** | **204,000** | **1,739,059,200** |
 
-The compiled experiment alone uses 81,600 circuits, with one measured circuit per call. Each cell spends 31,334,400 shots. These totals exclude fixed-state rankings, notebook demonstrations, timing tests, software checks, pilots and [the separate first-update budget experiment](gates/BUDGET.md). We do not pool rates across cohorts.
+For the additional circuit and allocation experiments see the [expanded ledger](ALLOCATION.md#reproduction-and-accounting). The compiled experiment alone uses 81,600 circuits, with one measured circuit per call. Each cell spends 31,334,400 shots. These totals exclude fixed-state rankings, notebook demonstrations, timing tests, software checks, pilots and [the separate first-update budget experiment](gates/BUDGET.md). We do not pool rates across cohorts.
 
 * Read the [single-ancilla](gate_runs/counts-ancilla.csv.xz) and [majority](gate_runs/counts-vote.csv.xz) CSV files with Python's standard `lzma.open(path, 'rt')`. Each contains 40,800 queries with angles, frequency coordinates, role, gate counts, depth, simulator seed, batch index, shot count and logical histogram. Vote records also contain all eight measured bins.
 * [History](gate_runs/history.csv) includes step zero and the ten measured iterates. [Convergence](gate_runs/convergence.csv) retains each checkpoint. The grouping fields are `readout, mode, dep, flip, seed`. Within each setting, seed labels 501 through 520 use independent job streams. Job seeds reserve disjoint blocks of 256 from 2,080,000,000 upward, clear of the two earlier campaigns. 

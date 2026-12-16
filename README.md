@@ -4,6 +4,12 @@
 
 **New results** · [A Two-Qubit Search for Kerr Ringdown Modes](https://tihulu.github.io/400-Project-METU/2026/ringdown/)
 
+**Can we use fewer gates and make better use of each measurement?** [Explore the new experiment](https://tihulu.github.io/400-Project-METU/2026/ringdown/#adaptive-search). We cut the five-qubit circuit from **26 to 15 CNOT gates** and tested a rule that reallocates shots using previous counts. The comparison covers 320 Qiskit Aer searches and 40 exploratory controls. Each run used 1,566,720 simulated measurements.
+
+With 1% readout flips and ideal gates, the dense search found the fundamental in **16/20** adaptive runs and **6/20** uniform runs. With a depolarizing mixing weight of 0.001 per CNOT, the shorter adaptive circuit found the fundamental in **5/20** trials and the first overtone in **2/20**. At this noise setting the adaptive rule gave about 21% lower geometric mean complex error than uniform sampling across both modes and circuits. This exploratory comparison includes failed runs. Most of the estimated reduction in local update variance came from classical QR scaling. A classical SVD constructs the shorter circuit. We saw no evidence of quantum advantage.
+
+[Results and uncertainty](2026/ringdown/ALLOCATION.md) · [Circuit derivation](2026/ringdown/gates/COMPACT.md) · [Recorded measurements](2026/ringdown/allocation/) · [Shot schedules](2026/ringdown/allocation/schedule.csv)
+
 **Do extra qubits help when gates make errors?** [Explore the 480 compiled Kerr searches](https://tihulu.github.io/400-Project-METU/2026/ringdown/#gate-search). We gave a three-qubit ancilla circuit and a five-qubit majority vote the same measurement budget. At 1% readout error with ideal gates, the vote found the fundamental in 6 of 20 trials, compared with 1 of 20 for a single bit. At a mixing weight of 0.001 per controlled-X gate, both circuits recorded 4 hits for the fundamental and 1 for the overtone. Each setting uses 20 independent Qiskit Aer simulations. The controlled-X noise is a model assumption. No hardware runs or quantum advantage are claimed.
 
 [Results and uncertainty](2026/ringdown/GATE_RUNS.md) · [First-step shot budget](https://tihulu.github.io/400-Project-METU/2026/ringdown/#probe-followup) · [Raw counts](2026/ringdown/gate_runs/) · [OpenQASM workflow](2026/ringdown/gates/HANDOFF.md)
@@ -14,7 +20,7 @@
 
 An optimizer can find an accurate root and still follow the wrong mode. [Try the spin step](https://tihulu.github.io/400-Project-METU/2026/ringdown/#tracking) from 0.85 to 0.90, then insert 0.875. The solution changes from 222 to the intended 221.
 
-[Interactive study](https://tihulu.github.io/400-Project-METU/2026/ringdown/) · [Paper](2026/ringdown/paper/Ringdown.pdf) · [Notebook](2026/ringdown/Ringdown.ipynb) · [Code and counts](2026/ringdown/) · [ZIP](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/2026/ringdown/Kerr-Ringdown.zip)
+[Interactive study](https://tihulu.github.io/400-Project-METU/2026/ringdown/) · [Paper](2026/ringdown/paper/Ringdown.pdf) · [Notebook](2026/ringdown/Ringdown.ipynb) · [Code and counts](2026/ringdown/) · [Portable ZIP](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/2026/ringdown/Kerr-Ringdown.zip)
 
 ## From a particle to gravitational waves
 

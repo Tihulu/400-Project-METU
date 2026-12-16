@@ -35,9 +35,9 @@ section("frequencies", r"""
 
 A black hole formed in a merger relaxes through damped gravitational waves. The 220 and 221 modes have nearly the same frequency at the reference parameters of GW250114. They lose amplitude on very different timescales. Can the measured residual of the wave equation identify both complex frequencies?
 
-This study continues a 2022 undergraduate project. The first open-boundary calculation optimized a statevector and measured selected states afterwards. Here we give a finite number of simulated measurements to the optimizer itself. The first 240 searches compare optimization and shot allocation. A separate set of 480 searches examines classical preconditioning, estimator choice and readout errors. We then compile each query in another 480 searches to study CNOT noise throughout optimization. We compare calculated frequencies to published estimates, then inspect open detector strain and fit a single damped oscillation to GW250114 with a separate classical model.
+This study continues a 2022 undergraduate project. The first open-boundary calculation optimized a statevector and measured selected states afterwards. Here we give a finite number of simulated measurements to the optimizer itself. The first 240 searches compare optimization and shot allocation. A separate set of 480 searches examines classical preconditioning, estimator choice and readout errors. We then compile each query in another 480 searches to study CNOT noise throughout optimization. A fourth campaign crosses two circuit designs with two ways of dividing the shots across probe directions, adding 320 searches. A separate 40-run follow-up isolates the role of the variance estimates. We compare calculated frequencies to published estimates, then inspect open detector strain and fit a single damped oscillation to GW250114 with a separate classical model.
 
-**Running this notebook.** Extract `Kerr-Ringdown.zip`, install `requirements.txt` and open the notebook in `2026/ringdown` with that Python environment. Run the cells in order. The notebook rebuilds the operators, samples circuits and repeats selected optimizations, including a complete five-qubit search with gate and readout noise. Use the complete archive with its compressed counts in the `gate_runs/` directory. Local strain excerpts support an offline analysis without a data download. The full ensemble and the previous spin scan are read from the accompanying records. The checks do not overwrite the data. All quantum circuits run in simulation.
+**Running this notebook.** Extract `Kerr-Ringdown.zip`, install `requirements.txt` and open the notebook in `2026/ringdown` with that Python environment. Run the cells in order. The notebook rebuilds the operators, samples circuits and repeats selected optimizations, including complete five-qubit searches with gate and readout noise and an adaptive shot schedule. Use the complete archive with its compressed counts in `gate_runs/` and `allocation/`. Local strain excerpts support an offline analysis without a data download. The full ensemble and the previous spin scan are read from the accompanying records. The checks do not overwrite the data. All quantum circuits run in simulation.
 
 ### 1 · A clock for the remnant
 
@@ -96,13 +96,13 @@ def rows(path):
 
 def show_table(headers, records, caption=""):
     def cell(value, tag):
-        style = "padding:5px 10px;text-align:right;white-space:nowrap"
-        return f'<{tag} style="{style}">{html.escape(str(value))}</{tag}>'
+        return f'<{tag}>{html.escape(str(value))}</{tag}>'
     def row(values, tag="td"):
         return "<tr>" + "".join(cell(x, tag) for x in values) + "</tr>"
     body = "".join(row(r) for r in records)
     display(HTML('<div style="overflow-x:auto;margin-bottom:12px"><strong>' +
-                 html.escape(caption) + '</strong><table><thead>' + row(headers, "th") +
+                 html.escape(caption) + '</strong><table cellpadding="5" ' +
+                 'style="text-align:right;white-space:nowrap"><thead>' + row(headers, "th") +
                  '</thead><tbody>' + body + '</tbody></table></div>'))
 
 teal, rust, blue, ink = "#00796C", "#BC4D1F", "#345AA1", "#172E40"
@@ -1359,7 +1359,7 @@ cohorts = [("Initial searches",len(runs),sum(ledger.values())),
 cohorts.append(("Total",sum(n for _,n,s in cohorts),sum(s for _,n,s in cohorts)))
 show_table(["Campaign","Searches","Queries","Simulated shots"],
            [[label,f"{n:,}",f"{n*170:,}",f"{shots:,}"] for label,n,shots in cohorts],
-           "Study-wide optimization budget · independent cohorts")
+           "First three campaigns · independent optimizations")
 """)
 
 section("gate-endpoints", r"""
@@ -1649,8 +1649,469 @@ show_table(["Mode","λ","Shots/probe","Model RMS","Sample RMS","Undefined","Cosi
 """)
 
 
+section("svd-encoding", r"""
+### 32 · Reduce the CNOT count using the measured observable
+
+The optimizer needs the probability of a zero on the flag. Must the circuit also produce the original four amplitudes in that branch? We first construct the literal block, then check what the readout alone requires.
+
+At each trial frequency, factor the contraction $B=T/2$ classically,
+
+$$
+B=U\Sigma V^\dagger,\qquad
+\Sigma=\operatorname{diag}(s_0,s_1,s_2,s_3),\quad 0\le s_j\le1.
+$$
+
+Apply $V^\dagger$ to the two system qubits. Use the resulting basis index $j$ to control a rotation $R_y(2\arccos s_j)$ of the flag. Its zero amplitude is $s_j$. The [uniformly controlled rotation](https://doi.org/10.1103/PhysRevLett.93.130502) realizes all four angles in one circuit. In flag-first block order the circuit is
+
+$$
+W_{\rm full}=
+(I_2\otimes U)
+\begin{pmatrix}
+\Sigma & -\sqrt{I_4-\Sigma^2}\\
+\sqrt{I_4-\Sigma^2}&\Sigma
+\end{pmatrix}
+(I_2\otimes V^\dagger).
+$$
+
+The upper-left block of $W_{\rm full}$ is $B$. Omitting the last system unitary gives $A=\Sigma V^\dagger$ in that block. The equality needed by the optimizer is
+
+$$
+A^\dagger A=V\Sigma^2V^\dagger=B^\dagger B,\qquad
+\Pr(0)=\|A\psi\|^2=\|B\psi\|^2=C/4 .
+$$
+
+This equality holds for every normalized input. The output system states generally differ. A later trace-preserving channel confined to the discarded systems cannot change the flag marginal. That observation does not imply equality of the noisy dense and compact circuits. They use different gates before the flag separates from the systems.
+
+The table compares the full three-qubit encoder with its readout-only version at each starting point. The supplementary fixed-state check compares both decompositions under the channels of section 25, including their effects on the fitted and detuned states. These are diagnostic circuit probabilities and do not influence any search.
+
+**Classical cost.** The singular-value decomposition already identifies the minimum fixed-frequency residual $4s_{\min}^2$ and a minimizing right singular vector. The compact encoder uses these factors only to synthesize gates. It returns a circuit, and neither the minimum nor a candidate vector is passed to the optimizer. This is substantial classical work, especially for such a small problem. Our comparison concerns circuit resources and robustness.
+""", r"""
+import compact as cp
+from qiskit.quantum_info import Operator
+def compact_check(m):
+    x = opt.init(m)
+    T0 = opt.matrix(x)
+    B0 = T0/2
+    Id = np.eye(4)
+    dense = qiskit.QuantumCircuit(3)
+    dense.unitary(np.block([[B0,sqrt_psd(Id-B0@B0.conj().T)],
+                            [sqrt_psd(Id-B0.conj().T@B0),-B0.conj().T]]),[0,1,2])
+    variants = [("Dense",dense,rp.vote_circuit(x)),
+                ("Full SVD",cp.encoder(T0,full=True),cp.compact_circuit(x,full=True)),
+                ("Readout SVD",cp.encoder(T0,full=False),cp.compact_circuit(x,full=False))]
+    result = []
+    for name,encoder,search in variants:
+        W = Operator(encoder).data
+        np.testing.assert_allclose(W.conj().T@W,np.eye(8),rtol=0,atol=2e-13)
+        A0 = W[:4,:4]
+        gram = np.linalg.norm(A0.conj().T@A0-B0.conj().T@B0)
+        if name!="Readout SVD":
+            np.testing.assert_allclose(A0,B0,rtol=0,atol=2e-13)
+        assert gram<2e-13
+        block_c,whole = gs.compiler().run([encoder,search],num_processes=1)
+        result.append([m,name,f"{np.linalg.norm(A0-B0):.2e}",f"{gram:.2e}",
+                       block_c.count_ops()["cx"],whole.count_ops()["cx"],whole.depth()])
+    return result
+show_table(["Mode","Encoder","Block gap","Gram gap","Block CX","Total CX","Depth"],
+           [r for m in modes for r in compact_check(m)],
+           "Frobenius norms at both starts · totals include state preparation, vote and measurement")
+control_data = rows("gates/compact_stress.csv")
+controls_by_key = {(r["mode"],r["readout"],r["dep"],r["flip"],r["encoding"]):r for r in control_data}
+differences = []
+for key0,r in controls_by_key.items():
+    if key0[-1]=="full":
+        flag = controls_by_key[(*key0[:-1],"flag")]
+        differences.extend(abs(float(r[k])-float(flag[k])) for k in ("p_start","p_fit","p_detuned"))
+assert len(differences)==72 and max(differences)<1e-12
+print(f"Maximum difference in decoded probability for full vs readout SVD across 72 checks {max(differences):.2e}")
+
+""")
+
+
+section("by-direction", r"""
+### 33 · Allocate shots within a step
+
+Section 14 adapted the **total** shots at each step from a preceding monitor. Here every step always spends 156,672 shots. A fresh monitor takes 9,216 shots and is excluded from all subsequent decisions. The two sides of direction $j$ each take $S_j$ shots, so
+
+$$
+2\sum_{j=1}^8 S_j+9216=156672,\qquad
+\sum_{j=1}^8 S_j=73728 .
+$$
+
+Let $\ell_j$ be a QR preconditioner column from section 12 and define
+$D_i=\operatorname{diag}(A_i^{-1},\dots,A_i^{-1},F_i^{-1},F_i^{-1})$
+using six inverse state-step limits and two inverse frequency-step limits. With sampled proportions $\hat p_j^\pm$ and gain $a_i$, the proposed displacement **before** limiting and retraction is
+
+$$
+D_i d_i=-a_i\sum_j \frac{D_i\ell_j}{h_j}
+(\hat p_j^+-\hat p_j^-).
+$$
+
+For independent shot batches at the current point, write $v_j=p_j^+(1-p_j^+)+p_j^-(1-p_j^-)$. The trace of the conditional covariance is
+
+$$
+\operatorname{tr}\operatorname{Cov}(D_id_i)
+=a_i^2\sum_j\frac{\|D_i\ell_j\|^2v_j}{h_j^2S_j}.
+$$
+
+With known probabilities, continuous positive allocations and no floor, minimization at fixed total gives the [Neyman allocation](https://doi.org/10.2307/2342192) form
+$S_j\propto\|D_i\ell_j\|\sqrt{v_j}/h_j$.
+In practice we start uniformly, then estimate $v_j$ with the previous step's **probe** counts. For each sign we use
+$\tilde p=(k+1/2)/(S+1)$.
+A positive floor prevents starvation of any direction. With $w_j=\|D_i\ell_j\|\sqrt{\tilde v_j}/h_j$ the target is
+
+$$
+S_j^{\rm target}=2304+55296\,\frac{w_j}{\sum_k w_k}.
+$$
+
+We round down, then assign leftover shots to the largest fractional parts, breaking ties by direction index. The floor and lagged estimates make this a heuristic. Moving tangent directions and clipping can change which measurements are most useful. The allocator receives no ideal probabilities, depolarization parameter, reference roots or fit results.
+""", r"""
+import adaptive_search as ad
+alloc_dir = Path("allocation")
+alloc_plan = set(ad.settings())
+assert len(alloc_plan)==320 and ad.BUDGET==hi and ad.Q==gs.Q
+assert set(ad.SEEDS).isdisjoint(set(gs.SEEDS)|set(rp.SEEDS)|set(opt.SEEDS))
+def manual_budget(x,i,previous):
+    if i==0:
+        return np.full(8,9216,dtype=int)
+    smoothed = np.array([(k+.5)/(shots+1) for k,shots in previous])
+    v = (smoothed*(1-smoothed)).reshape(8,2).sum(axis=1)
+    L0 = opt.metric(x,opt.chart(x))
+    h0 = np.minimum(.033*.94**i,
+                    np.minimum(.08/np.maximum(np.linalg.norm(L0[:6],axis=0),1e-12),
+                               .012/np.maximum(np.linalg.norm(L0[6:],axis=0),1e-12)))
+    scales = np.array([.095/(1+.25*i)]*6+[.014/(1+.29*i)]*2)
+    w = np.linalg.norm(L0/scales[:,None],axis=0)*np.sqrt(v)/h0
+    target = 55296*w/w.sum()
+    units = np.floor(target).astype(int)
+    order = sorted(range(8),key=lambda j:(units[j]-target[j],j))
+    for j in order[:55296-sum(units)]:
+        units[j] += 1
+    return units+2304
+print(f"{len(alloc_plan)} new searches · seeds {min(ad.SEEDS)}–{max(ad.SEEDS)} · 1% readout errors")
+print(f"{8*ad.Q:,} shots per sign · {17*ad.Q:,} per step · {ad.BUDGET:,} per search")
+""")
+
+section("live-allocation", r"""
+### 34 · Run a complete compact search with adaptive measurements
+
+For the new experiment we cross the **dense** or **compact** five-qubit vote circuit with **uniform** or **adaptive** allocation. Every combination starts at the same frequency and angles for its mode and uses the same ten paired updates. We repeat all four combinations for 220 and 221 at $\lambda=0$ and $0.001$, always with $\epsilon=0.01$. The dense uniform control is a fresh simulation.
+
+Below we repeat the compact adaptive 221 search at $\lambda=0.001$, seed 701. Each probe receives the decoded cost
+
+$$
+\widehat C_j^\pm=\frac{4k_j^\pm}{S_j},
+\qquad \widehat g_j=
+\frac{k_j^+/S_j-k_j^-/S_j}{h_j}.
+$$
+
+The first line of the output is uniform. Every later line is recomputed from earlier measured probes and the current classical geometry. The last column is a separate monitor count out of 9,216. This replay is included once in the study ledger.
+""", r"""
+adaptive_demo = ("compact","adaptive",221,.001,701)
+h_ad,raw_ad,_ = ad.run(*adaptive_demo)
+def decode_three(r):
+    hist0 = [int(r[q]) for q in bitkeys]
+    shots0 = int(r["eval_shots"])
+    k0 = sum(hist0[j] for j in (0,1,2,4))
+    assert k0==int(r["k"]) and k0+int(r["one"])==shots0==sum(hist0)
+    assert float(r["cost"])==4*k0/shots0
+    return hist0
+demo_bins = [decode_three(r) for r in raw_ad]
+assert len(raw_ad)==170 and len(h_ad)==11 and sum(r["eval_shots"] for r in raw_ad)==hi
+previous = None
+demo_schedule = []
+for i in range(10):
+    point = np.array([h_ad[i][q] for q in fields])
+    positions,rule = opt.paired(point,i)
+    pair_shots = manual_budget(point,i,previous)
+    assert pair_shots.sum()==73728 and min(pair_shots)>=2304
+    probes = raw_ad[17*i:17*i+16]
+    np.testing.assert_array_equal(np.repeat(pair_shots,2),[r["eval_shots"] for r in probes])
+    np.testing.assert_allclose(positions,[[r[q] for q in fields] for r in probes],rtol=0,atol=1e-12)
+    previous = [(r["k"],r["eval_shots"]) for r in probes]
+    changed = rule([4*k/s for k,s in previous])
+    np.testing.assert_allclose(changed,[h_ad[i+1][q] for q in fields],rtol=0,atol=1e-12)
+    demo_schedule.append([i+1,*pair_shots,h_ad[i+1]["k"]])
+show_table(["Step",*[f"S{j}" for j in range(1,9)],"Monitor k"],demo_schedule,
+           "5q compact vote · Aer density matrix · 221 · λ = 0.001 · shots per sign")
+""")
+
+
+section("allocation-audit", r"""
+### 35 · Verify the 320 schedules and the four-campaign budget
+
+Each schedule contributes $10\times8$ direction counts. There must be $320\times80=25{,}600$ allocations, and the complete search contributes $320\times170=54{,}400$ three-bit histograms. We check the counts, independent Aer job seeds, cost estimates and compiled resources. For every checkpoint,
+
+$$
+S_{\rm probes}=2\sum_{j=1}^8 S_j=147456,\qquad
+S_{\rm monitor}=9216 .
+$$
+
+Circuit parameters for the probes are determined by the checkpoint and paired map in section 12. The sampled probabilities affect the size of the next batch but do not alter the probe coordinates at a given checkpoint. All budgets exclude the earlier fixed-state tests, the one-step diagnostic and notebook replays.
+""", r"""
+def alloc_key(r):
+    assert float(r["flip"])==ad.FLIP
+    return r["encoding"],r["allocation"],int(r["mode"]),float(r["dep"]),int(r["seed"])
+directions = defaultdict(dict)
+for r in rows(alloc_dir/"schedule.csv"):
+    key0 = (alloc_key(r),int(r["step"]))
+    j = int(r["direction"])
+    assert j not in directions[key0]
+    directions[key0][j] = int(r["shots"])
+assert len(directions)==3200
+for (cfg,i),t in directions.items():
+    assert set(t)==set(range(1,9)) and sum(t.values())==73728 and min(t.values())>=ad.MINIMUM
+    if i==1 or cfg[1]=="uniform":
+        assert set(t.values())=={gs.Q}
+allocation_shots,allocation_queries = Counter(),Counter()
+allocation_monitors = {}
+allocation_resources = defaultdict(Counter)
+allocation_jobs = set()
+with lzma.open(alloc_dir/"counts.csv.xz","rt",newline="") as tape:
+    for r in csv.DictReader(tape):
+        cfg = alloc_key(r)
+        assert cfg in alloc_plan
+        q = int(r["query"])-1
+        i,j = divmod(q,17)
+        assert i+1==int(r["step"]) and q==allocation_queries[cfg]
+        t = directions[cfg,i+1]
+        qshots = gs.Q if j==16 else t[j//2+1]
+        assert int(r["eval_shots"])==qshots
+        assert r["role"]==("monitor" if j==16 else "probe")
+        batch = 9 if j==16 else sorted(set(t.values())).index(qshots)
+        job = ad.seed_for(*cfg,i,batch)
+        assert int(r["job_seed"])==job
+        if int(r["job_index"])==0:
+            assert job not in allocation_jobs
+            allocation_jobs.add(job)
+        hist0 = decode_three(r)
+        if cfg==adaptive_demo:
+            assert hist0==demo_bins[q]
+        if j==16:
+            allocation_monitors[cfg,i+1] = int(r["k"])
+        allocation_queries[cfg] += 1
+        allocation_shots[cfg] += qshots
+        allocation_resources[cfg[0]][int(r["depth"]),int(r["cx"])] += qshots
+assert min(np.diff(sorted(allocation_jobs)))>=256
+assert min(allocation_jobs)-max(gate_jobs | fresh_jobs | job_ids)>=256
+assert set(allocation_queries)==alloc_plan and set(allocation_queries.values())=={170}
+assert set(allocation_shots.values())=={hi} and len(allocation_monitors)==3200
+def circuit_cost(encoding):
+    records = allocation_resources[encoding]
+    return [encoding,", ".join(f"{d} / {cx}" for d,cx in sorted(records)),
+            f"{sum(records.values()):,}",f"{sum(cx*n for (d,cx),n in records.items()):,}"]
+show_table(["Vote encoder","Depth / CX","Shots","Nominal CX executions"],
+           [circuit_cost(a) for a in ad.ENCODINGS],
+           "Compiled resource audit · all 54,400 queries · 5 qubits · counts weighted by actual shots")
+all_campaigns = cohorts[:-1]+[("Encoding and allocation",len(alloc_plan),sum(allocation_shots.values()))]
+all_campaigns.append(("Total",sum(n for _,n,s in all_campaigns),sum(s for _,n,s in all_campaigns)))
+show_table(["Campaign","Runs","Queries","Shots"],
+           [[label,f"{n:,}",f"{n*170:,}",f"{shots:,}"] for label,n,shots in all_campaigns],
+           "Four primary optimization campaigns · excludes the 40 exploratory runs in section 37a")
+""")
+
+
+section("allocation-accuracy", r"""
+### 36 · Compare the new endpoints and convergence paths
+
+We score all four combinations using the same final-iterate criterion. At each mode and channel setting, let $E_{b,r,i}$ be the relative complex error of a run for encoder $b$, rule $r$ and checkpoint $i$. We summarize the trajectory and final success rate over twenty independent seeds,
+
+$$
+\tilde e_{b,r,i}=\operatorname{median}_s E_{b,r,i}^{(s)},\qquad
+\widehat P_{b,r}=\frac{1}{20}\sum_s I^{(s)}_{b,r,10}.
+$$
+
+Tables report absolute frequency and damping-time errors, absolute and relative complex errors, Wilson intervals and wrong nearest labels. All medians include the failures. The curves join the eleven recorded points including the start. With a fixed budget per step, every method reaches each checkpoint after the same number of shots.
+""", r"""
+allocation_runs = rows(alloc_dir/"runs.csv")
+allocation_history = rows(alloc_dir/"history.csv")
+allocation_summary = rows(alloc_dir/"summary.csv")
+allocation_group = defaultdict(list)
+allocation_path = defaultdict(list)
+assert len(allocation_runs)==len(alloc_plan) and {alloc_key(r) for r in allocation_runs}==alloc_plan
+for r in allocation_runs:
+    score_check(r)
+    allocation_group[alloc_key(r)[:4]].append(r)
+for r in allocation_history:
+    cfg = alloc_key(r)
+    i = int(r["step"])
+    assert int(r["shots"])==i*17*ad.Q
+    if i:
+        assert int(r["k"])==allocation_monitors[cfg,i]
+        assert float(r["cost"])==4*int(r["k"])/ad.Q
+    allocation_path[cfg].append(r)
+assert set(allocation_path)==alloc_plan
+for cfg,sequence in allocation_path.items():
+    sequence.sort(key=lambda r:int(r["step"]))
+    assert [int(r["step"]) for r in sequence]==list(range(11))
+    np.testing.assert_allclose([float(sequence[0][q]) for q in fields],ad.init(cfg[2]),atol=1e-12)
+def policy_label(encoder,policy):
+    return f"{encoder.title()} · {policy}"
+def alloc_ci(key):
+    wins = col(allocation_group[key],"success")
+    assert len(wins)==20
+    return np.array([wins.mean(),*bounds(wins.sum(),len(wins))])
+def allocation_result(key):
+    a,b,m,d = key
+    data = allocation_group[key]
+    p,low,high = alloc_ci(key)
+    saved = next(r for r in allocation_summary if
+                 (r["encoding"],r["allocation"],int(r["mode"]),float(r["dep"]))==key)
+    np.testing.assert_allclose([p,low,high],
+                               [float(saved[q]) for q in ("success_rate","ci_low","ci_high")],atol=1e-14)
+    cols = ("f_error","tau_error","abs_error","rel_error")
+    medians = [np.median(col(data,k)) for k in cols]
+    np.testing.assert_allclose(medians,[float(saved["median_"+k]) for k in cols],atol=1e-12)
+    f,t,dz,rel = medians
+    return [policy_label(a,b),f"{d:g}",f"{round(20*p)}/20",f"{100*max(0,low):.1f}–{100*min(1,high):.1f}%",
+            f"{f:.3f}",f"{t:.4f}",f"{dz:.4g}",f"{100*rel:.2f}%",saved["wrong"]]
+policies = [(a,b) for a in ad.ENCODINGS for b in ad.POLICIES]
+for m in modes:
+    show_table(["Encoder · rule","λ","Wins","95% CI","E_f Hz","E_τ ms","E_Ω","e","Wrong"],
+               [allocation_result((a,b,m,d)) for d in ad.DEP for a,b in policies],
+               f"Mode {m} · 5q vote · 1% readout errors · median errors at 1,566,720 shots")
+fig,axes = plt.subplots(2,2,figsize=(9,5.1),sharey=True,dpi=90,layout="constrained")
+for i,m in enumerate(modes):
+    for j,d in enumerate(ad.DEP):
+        ax = axes[i,j]
+        for (a,b),mark in zip(policies,("o","s","^","D")):
+            paths0 = [allocation_path[a,b,m,d,seed] for seed in ad.SEEDS]
+            curve = np.median(np.stack([col(p,"rel_error") for p in paths0]),axis=0)
+            ax.plot(range(11),100*curve,marker=mark,ms=3.4,lw=1.6,
+                    color=rust if a=="dense" else teal,ls="-" if b=="adaptive" else ":",
+                    mfc="white" if b=="uniform" else None,label=policy_label(a,b))
+        ax.axhline(1,ls="--",color=ink,lw=.9)
+        ax.set_title(f"Mode {m}  ·  λ = {d:g}",fontsize=10)
+        ax.set_xticks(np.arange(11))
+        ax.grid(axis="y")
+        if not j:
+            ax.set_ylabel("Median error (%)")
+        if i:
+            ax.set_xlabel("Checkpoint")
+fig.suptitle("5q vote · paired updates · Aer density matrix · 156,672 shots per step · 20 seeds",
+             fontsize=11,weight="bold")
+fig.legend(*axes[0,0].get_legend_handles_labels(),loc="outside lower center",ncols=4,fontsize=8)
+plt.show()
+""")
+
+section("allocation-contrasts", r"""
+### 37 · Which change helped?
+
+For each mode and gate channel, compare the allocation rules **within the same circuit** and the circuits **within the same rule**. A fifth contrast compares the combined change with the dense uniform control,
+
+$$
+\begin{aligned}
+\Delta_{\rm rule}(b)&=P_{b,\rm adaptive}-P_{b,\rm uniform},\\
+\Delta_{\rm circuit}(r)&=P_{\rm compact,r}-P_{\rm dense,r},\\
+\Delta_{\rm both}&=P_{\rm compact,adaptive}-P_{\rm dense,uniform}.
+\end{aligned}
+$$
+
+The combined contrast cannot by itself identify which change helped. We give all twenty independent-stream Newcombe intervals in percentage points, without adjustment for multiple comparisons. A difference of five percentage points corresponds to one endpoint in twenty.
+
+A secondary check reports improvement on the starting point, visits to the 1% region, subsequent losses and final successes. Compilation and separate simulator batches for different integer shot counts can affect runtime.
+
+For each trajectory, the share allocated to the last two QR directions is
+
+$$
+F_{7,8}=\frac{\sum_{i=1}^{10}(S_{i,7}+S_{i,8})}
+{\sum_{i=1}^{10}\sum_{j=1}^8 S_{i,j}}.
+$$
+
+These directions correspond to the final two frequency columns of the original Jacobian. QR preconditioning can couple frequency and state changes. Uniform allocation gives 25%. The denominator excludes monitor shots.
+""", r"""
+stored_changes = rows(alloc_dir/"contrasts.csv")
+reviewed = set()
+def pp_change(m,d,a,b,c,h):
+    p,lp,hp = alloc_ci((a,b,m,d))
+    q,lq,hq = alloc_ci((c,h,m,d))
+    value = p-q
+    lower = value-np.hypot(p-lp,hq-q)
+    upper = value+np.hypot(hp-p,q-lq)
+    r = next(r for r in stored_changes if (int(r["mode"]),float(r["dep"]),r["encoding"],
+             r["allocation"],r["other_encoding"],r["other_allocation"])==(m,d,a,b,c,h))
+    reviewed.add((m,d,a,b,c,h))
+    np.testing.assert_allclose([value,lower,upper],[float(r[k]) for k in ("delta","low","high")],atol=1e-13)
+    return f"{100*value:+.0f} [{100*lower:.1f}, {100*upper:.1f}]"
+def changes(m,d):
+    return [m,f"{d:g}",*[pp_change(m,d,a,"adaptive",a,"uniform") for a in ad.ENCODINGS],
+            *[pp_change(m,d,"compact",b,"dense",b) for b in ad.POLICIES],
+            pp_change(m,d,"compact","adaptive","dense","uniform")]
+matrix_changes = [changes(m,d) for m in modes for d in ad.DEP]
+assert len(reviewed)==len(stored_changes)==20
+show_table(["Mode","λ","Rule · dense","Rule · compact","Circuit · uniform","Circuit · adaptive","Both"],
+           matrix_changes,"Success-rate differences [95% interval] · percentage points")
+def diagnostics4(a,b,m,d):
+    group = allocation_group[a,b,m,d]
+    flags = "/".join(str(int(sum(col(group,q)))) for q in ("improved","ever","lost","success"))
+    return f"{flags}  ·  {np.median(col(group,'seconds')):.2f} s"
+show_table(["Mode","λ",*[policy_label(a,b) for a,b in policies]],
+           [[m,f"{d:g}",*[diagnostics4(a,b,m,d) for a,b in policies]] for m in modes for d in ad.DEP],
+           "Improved / ever reached / lost / final successes out of 20 · median seconds per run")
+def share_last_two(cfg):
+    total = sum(directions[cfg,i][j] for i in range(1,11) for j in (7,8))
+    return total/(10*73728)
+def allocation_overhead(a,b,m,d):
+    group = allocation_group[a,b,m,d]
+    share = [share_last_two(alloc_key(r)) for r in group]
+    np.testing.assert_allclose(share,col(group,"spectral_share"),rtol=0,atol=1e-14)
+    return f"{100*np.median(share):.1f}% · {np.median(col(group,'jobs')):g}"
+show_table(["Mode","λ",*[policy_label(a,b) for a,b in policies]],
+           [[m,f"{d:g}",*[allocation_overhead(a,b,m,d) for a,b in policies]]
+            for m in modes for d in ad.DEP],
+           "Median share for directions 7 and 8 · median Aer jobs per run")
+
+""")
+
+
+section("geometry-control", r"""
+### 37a · Exploratory control for the role of previous counts
+
+The adaptive allocation in section 33 changes with both local QR geometry and the preceding probe counts. In a **post hoc control** we remove only the explicit variance weights,
+
+$$
+w_j^{\rm geom}=\frac{\|D_i\ell_j\|}{h_j},
+\qquad \Delta_{\rm lag}=
+P_{\rm compact,adaptive}-P_{\rm compact,geometry}.
+$$
+
+The proposal still uses new sampled costs. Their influence persists through later states and geometry. Both rules have a uniform first step, a 2,304-shot floor and identical step totals.
+
+The extra 40 complete searches use the compact circuit at $\lambda=0.001$, $\epsilon=0.01$ and independent seeds 801–820 for each mode. They are separate from the primary four-arm study. We compare them with the corresponding compact adaptive endpoints already reported above. The confidence intervals describe two exploratory contrasts. A separate local variance calculation in `gates/VARIANCE.md` evaluates hypothetical shot schedules at the same recorded probes. For observed counts at each point it estimates the variance of a decoded proportion's underlying Bernoulli variable with $k(S-k)/[S(S-1)]$. It then changes the hypothetical denominators in the section 33 covariance formula.
+
+Across the eight settings, the ratios of summed estimated variance traces were 0.344–0.442 for adaptive versus uniform allocation and 1.001–1.025 for adaptive versus geometry alone. Thus geometry accounted for nearly all the estimated local variance reduction on these paths. That calculation alone cannot predict a complete optimization trajectory.
+""", r"""
+geo_runs = rows("geometry/runs.csv")
+geo_contrasts = rows("geometry/contrasts.csv")
+assert len(geo_runs)==40 and len(geo_contrasts)==2
+for r in geo_runs:
+    score_check(r)
+    assert alloc_key(r)[:2]==("compact","geometry") and float(r["dep"])==.001
+    assert int(r["shots"])==hi and int(r["queries"])==170
+def geometry_row(m):
+    samples = [r for r in geo_runs if int(r["mode"])==m]
+    assert sorted(int(r["seed"]) for r in samples)==list(range(801,821))
+    main_key = ("compact","adaptive",m,.001)
+    p,lp,hp = alloc_ci(main_key)
+    wins = int(sum(col(samples,"success")))
+    q = wins/20
+    lq,hq = bounds(wins,20)
+    diff = np.array([p-q,p-q-np.hypot(p-lp,hq-q),p-q+np.hypot(hp-p,q-lq)])
+    source = next(r for r in geo_contrasts if int(r["mode"])==m)
+    np.testing.assert_allclose(diff,[float(source[k]) for k in ("delta","low","high")],atol=1e-13)
+    main_error = np.median(col(allocation_group[main_key],"rel_error"))
+    return [m,f"{round(20*p)}/20",f"{wins}/20",f"{100*main_error:.2f}%",
+            f"{100*np.median(col(samples,'rel_error')):.2f}%",
+            f"{100*diff[0]:+.0f} [{100*diff[1]:.1f}, {100*diff[2]:.1f}]"]
+show_table(["Mode","Adaptive","Geometry","Adaptive e","Geometry e","Difference [95%]"],
+           [geometry_row(m) for m in modes],
+           "Post hoc · successes, median relative errors and adaptive minus geometry in percentage points")
+print(f"Separate exploratory searches {len(geo_runs)} · {sum(int(r['shots']) for r in geo_runs):,} shots")
+""")
+
+
 section("observations", r"""
-### 32 · Compare with published ringdown estimates
+### 38 · Compare with published ringdown estimates
 
 For GW250114, the [LVK ringdown analysis](https://doi.org/10.1103/kw5g-d732) reports one-mode 220 results at $10.5t_M$ after the reference peak and two-mode, shared-Kerr 221 results at $6t_M$. These estimates have different model assumptions and start times. The 220 damping rate is $221^{+39}_{-32}\,\mathrm{s}^{-1}$, or $[189,260]\,\mathrm{s}^{-1}$. This corrects the former transcription of the lower uncertainty as 38. The [full-signal analysis](https://doi.org/10.1103/6c61-fm1n) gives a separate pSEOBNR comparison for 220. We keep the original variables because $\tau=1/\gamma$ is nonlinear.
 
@@ -1662,7 +2123,7 @@ $$
 D(x)=\frac{x-m}{h-l}.
 $$
 
-Zero is the published median. A unit on the horizontal axis is the full reported interval width. The vertical line marks the median even if the endpoints are asymmetric. The separate seed ranges show numerical scatter under ideal readout at fixed mass and spin. This comparison uses published summaries only. It does not propagate the remnant posterior, combine correlated analyses or test general relativity independently. Section 34 separately fits detector strain. The 12-seed results use the first campaign, with the fresh 48-seed comparison shown separately.
+Zero is the published median. A unit on the horizontal axis is the full reported interval width. The vertical line marks the median even if the endpoints are asymmetric. The separate seed ranges show numerical scatter under ideal readout at fixed mass and spin. This comparison uses published summaries only. It does not propagate the remnant posterior, combine correlated analyses or test general relativity independently. Section 40 separately fits detector strain. The 12-seed results use the first campaign, with the 48-seed comparison shown separately. The later circuit-noise studies measure optimizer reliability at the same fixed remnant parameters.
 """, r"""
 observations = table("observations")
 second = rows(exp/"second_event.csv")
@@ -1729,7 +2190,7 @@ show_table(["Mode","Model","Quantity","Published 90%","3q ideal [IQR]","5q vote 
 
 
 section("strain", r"""
-### 33 · A separate check with real detector strain
+### 39 · A separate check with real detector strain
 
 This cell uses public data from the Gravitational Wave Open Science Center (GWOSC), supplied by the LIGO, Virgo and KAGRA collaborations. The included 16-second Hanford (H1) and Livingston (L1) excerpts are cut from the 4,096 Hz releases for [GW250114](https://doi.org/10.7935/1g4j-2028) and [GW150914](https://doi.org/10.7935/82H3-HH23). Data and derived traces are attributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The code verifies the local excerpts by hash before filtering them. No network request is needed.
 
@@ -1793,9 +2254,9 @@ plt.show()
 
 
 section("profile-fit", r"""
-### 34 · Fit one damped oscillation directly to GW250114
+### 40 · Fit one damped oscillation directly to GW250114
 
-We return to the **unfiltered calibrated samples**, so the symmetric display filter in section 33 never enters this fit. This is a separate classical analysis. The quantum searches and the `qnm` roots provide no grid points, priors or input frequencies.
+We return to the **unfiltered calibrated samples**, so the symmetric display filter in section 39 never enters this fit. This is a separate classical analysis. The quantum searches and the `qnm` roots provide no grid points, priors or input frequencies.
 
 For H1 and L1 use the detector peak times from [LVK, extended manuscript, supplementary Table II](https://pure.mpg.de/pubman/item/item_3669008_2/component/file_3669009/2509.08054v1.pdf#page=29), respectively 0.2190118 s and 0.2165165 s after GPS 1420878141. Each window begins at the first sample on or after the peak plus $d\times0.337$ ms, with $d\in\{6,10.5,15,20\}$. The three window lengths are $N=64,128,256$ samples. At the nominal $10.5t_M$ delay our 4,096 Hz grid starts 0.22265625 s (H1) and 0.22021484375 s (L1) after the same GPS second. We share the nominal delay with the published comparison. Its sample alignment differs.
 
@@ -1856,11 +2317,11 @@ show_table(["Quantity","Injected","Minimum","Median","Maximum"],
 
 
 section("discussion", r"""
-### 35 · Discussion and conclusions
+### 41 · Discussion and conclusions
 
 **An easier measurement problem can still leave a difficult search.** In the earlier experiment, 36,864 shots per fixed candidate gave the ancilla the correct ordering in 100/100 pairs for 220 and 98/100 for 221. In a search, each small cost difference must guide a move in eight variables. At 97,920 total shots, each uniform query gets only 576. Neither paired ancilla schedule produced a single 1% success for either mode at that budget. SPSA reached 3/12 on 221 there, but 0/12 at the larger budget. More shots cannot correct every limitation of the update rule.
 
-**Uniform and adaptive allocation have different tradeoffs.** At 1,566,720 ideal shots, uniform paired ancilla updates reached 8/12 successes for 220 and 6/12 for 221. Their median relative errors were 0.762% and 1.016%. Adaptive allocation gave 6/12 for each mode and median errors of 0.969% and 0.924%. The adaptive schedule improved the median 221 error at the expense of the 220 median. Twelve seeds leave substantial uncertainty. With the same paired update, the two-qubit Pauli estimator reached 0/12 and 1/12. Each Pauli measurement circuit has fewer CNOT gates, while splitting a query among nine bases leaves the estimate sensitive to cancellation.
+**Adaptive allocation across steps in the first campaign.** At 1,566,720 ideal shots, uniform paired ancilla updates reached 8/12 successes for 220 and 6/12 for 221. Their median relative errors were 0.762% and 1.016%. Adaptive allocation gave 6/12 for each mode and median errors of 0.969% and 0.924%. The adaptive schedule improved the median 221 error at the expense of the 220 median. Twelve seeds leave substantial uncertainty. With the same paired update, the two-qubit Pauli estimator reached 0/12 and 1/12. Each Pauli measurement circuit has fewer CNOT gates, while splitting a query among nine bases leaves the estimate sensitive to cancellation.
 
 **A zero count needs context.** At the higher ideal budget, 10 of 12 uniform ancilla searches for 221 reached the target band at a checkpoint. Four of them had drifted out by the final step. Eleven searches recorded no zero bit in the last monitor batch, yet five of those eleven missed the target. For 220, three of eight such zero-count runs missed the target. With a 1% bit-flip probability, uniform ancilla successes fell to 1/12 and 0/12. A deep circuit with realistic gate errors could behave differently again.
 
@@ -1876,9 +2337,19 @@ section("discussion", r"""
 
 At $\lambda=0.001$ with 1% readout errors, the two strategies tied at 4/20 for 220 and 1/20 for 221. Matching success counts concealed a difference in the median relative error for 220, at 3.85% with the single ancilla and 2.44% with voting. All eight vote-minus-single intervals at nonzero $\lambda$ include zero. For 221 with 1% readout errors, the vote count rose from 1 to 3 when $\lambda$ increased from 0.001 to 0.005. This small, nonmonotone change is weak evidence for any ordering. No endpoint in this cohort had a different nearest label. The main failure here was a loss of precision within the chosen neighborhood.
 
-The compiled simulations show why readout redundancy alone is insufficient in this model. It can reduce assignment errors but cannot undo noise introduced before the measurement, including faults on the two extra CNOT gates. The 48-seed and 20-seed groups have different simulation streams. Their estimates remain separate.
+The compiled simulations show why readout redundancy alone is insufficient in this model. It can reduce assignment errors but cannot undo noise introduced before the measurement, including faults on the two extra CNOT gates. The 48-seed replication and this 20-seed circuit-noise experiment have different simulation streams. Their estimates remain separate.
 
-**A first-step budget is a separate calculation.** At 1% readout errors and $\lambda=0.001$, matching the modeled initial contrast precision of the ideal-gate vote required 57,693 shots per probe for 220 and 161,872 for 221. In the 20 extra batches per mode, the median cosines with the clean-gate direction were 0.793 and 0.475. Those 70,260,800 additional shots cover just the starting probes. The 1,200 complete optimizations used 1,739,059,200 shots in three cohorts. No full-search success rate is available at the enlarged budgets.
+**A first-step budget is a separate calculation.** At 1% readout errors and $\lambda=0.001$, matching the modeled initial contrast precision of the ideal-gate vote required 57,693 shots per probe for 220 and 161,872 for 221. In the 20 extra batches per mode, the median cosines with the clean-gate direction were 0.793 and 0.475. Those 70,260,800 additional shots cover just the starting probes. The first three campaigns used 1,739,059,200 shots in 1,200 complete optimizations. No full-search success rate is available at the enlarged budgets.
+
+**Compact circuit and classical work.** At both starting points the literal singular-value circuit uses 10 CNOT gates for the encoder and 18 for the full five-qubit query. Retaining only the measured flag reduces those figures to 7 and 15. The corresponding dense query uses 26. The compact circuit preserves the ideal cost for every input. Its synthesis also computes the full singular spectrum at every trial, enough information to minimize the cost classically at fixed frequency. A resource reduction in this circuit therefore cannot establish a computational speedup.
+
+**The crossed comparison.** At 1% readout errors with ideal CNOTs, adaptive allocation changed dense-circuit 220 successes from 6/20 to 16/20. The difference was 50 percentage points with a 95% interval of 19.2 to 69.5. Dense 221 successes stayed at 5/20. The median fraction of probe shots going to the two frequency-associated directions rose from 25% to 58–69% across settings. The median number of Aer jobs rose from 20 to 83 because the simulator groups circuits by shot count.
+
+With $\lambda=0.001$, the compact adaptive circuit reached 5/20 for 220, compared with 0/20 for dense uniform. The corresponding change was 25 points with a 95% interval of 3.8 to 46.9. For 221 the comparison went the other way, from 3/20 to 2/20. Nine compact adaptive 221 searches entered the target region and seven left it before the endpoint. All eight intervals for the circuit change alone include zero. The compact circuit saves CNOTs reliably in this compiler. Its effect on search accuracy is less certain.
+
+**The role of the variance estimates.** At $\lambda=0.001$ the compact geometry-only control gave 2/20 successes for 220 and 1/20 for 221. Adaptive minus geometry-only differences were 15 points for 220 and 5 for 221. Both intervals include zero. This exploratory result leaves the benefit of using lagged counts unresolved, even though changing the allocation away from uniform can matter.
+
+The four primary campaigns used 2,240,409,600 simulated shots across 1,520 complete searches. Including the 40 exploratory runs brings the total to 2,303,078,400 shots across 1,560 searches. The fixed-state experiments and the first-step supplement remain separate.
 
 **Physical interpretation.** The first campaign’s high-budget uniform ancilla medians lie inside the six marginal GW250114 intervals. Some are close to a boundary. For example, the median 220 frequency is about 246.72 Hz, compared with a pSEOBNR lower endpoint of 246.7 Hz. Individual runs can lie outside an interval. In the 48-seed replication, the median ideal ancilla frequency for 220 was 246.26 Hz. It falls below that full-signal interval while remaining inside the one-mode ringdown interval of 241–253 Hz. Model choice, start time and joint remnant uncertainty matter more to a physical interpretation than the precision with which a deterministic root is printed. The GW150914 comparison also uses published summaries from the same event as its remnant inputs.
 
@@ -1892,7 +2363,7 @@ The calculation demonstrates a simulated measurement-driven update with a small 
 - [Spall (1992)](https://doi.org/10.1109/9.119632) describes simultaneous perturbation gradient estimation. The schedules and limits used here are study-specific.
 - [Hicks et al. (2022)](https://doi.org/10.1103/PhysRevA.105.012419) discuss active readout-error mitigation. [Newcombe (1998)](https://pubmed.ncbi.nlm.nih.gov/9595617/) gives the independent-proportions interval.
 - The GW250114 comparisons use [the ringdown results, p. 4](https://doi.org/10.1103/kw5g-d732) and [the full-signal test, p. 5](https://doi.org/10.1103/6c61-fm1n). The GW150914 comparison uses [Ghosh, Brito & Buonanno (2021), Table II](https://doi.org/10.1103/PhysRevD.103.124041).
-- `data/` contains the earlier spin scan, cutoff tests and fixed-state records. `experiments/` separates the new full-search counts, histories, resources and scores. `optimize.py` generates measurements. `analyze.py` scores stored trajectories. The independent 48-seed runs are in `replication/`. Fixed-circuit controls are in `gates/`. See `gates/PROBES.md` and `gates/BUDGET.md` for the separate first-step calculations. The third campaign stores all query histograms, compiled resource counts and independently scored trajectories in `gate_runs/`. The `strain/` folder holds the GWOSC excerpts, source checksums, normalized display traces and profile results. See the accompanying README for the full rerun commands.
+- `data/` contains the earlier spin scan, cutoff tests and fixed-state records. `experiments/` separates the new full-search counts, histories, resources and scores. `optimize.py` generates measurements. `analyze.py` scores stored trajectories. The independent 48-seed runs are in `replication/`. Fixed-circuit controls are in `gates/`. See `gates/PROBES.md` and `gates/BUDGET.md` for the separate first-step calculations. The third campaign stores all query histograms, compiled resource counts and independently scored trajectories in `gate_runs/`. The fourth campaign uses `compact.py` and `adaptive_search.py`. See `gates/COMPACT.md` for the circuit audit and `geometry/` for the post hoc control. Its schedules and raw counts are in `allocation/`. The `strain/` folder holds the GWOSC excerpts, source checksums, normalized display traces and profile results. See the accompanying README for the full rerun commands.
 """)
 
 

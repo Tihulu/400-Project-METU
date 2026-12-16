@@ -1,0 +1,112 @@
+<section id="adaptive-search" class="section">
+<div class="eyebrow">01 &nbsp; / &nbsp; Circuit design and shot allocation</div>
+<h2>Which change helps the search?</h2>
+<p class="lead">We tried two ways to improve a noisy five-qubit search. The <a href="#compact-circuit">shorter circuit</a> cuts the starting controlled-X count from 26 to 15. The <a href="#shot-map">adaptive schedule</a> sends more measurements to selected directions. We tested each change alone and both together, keeping the total number of shots fixed.</p>
+<div class="controls noise-settings design-bar">
+<div><span class="tag">Target</span><div class="toggle" role="group" id="design-mode" aria-label="Circuit comparison mode"><button data-i="0">220</button><button data-i="1">221</button></div></div>
+<div><span class="tag">CX mixing weight λ</span><div class="toggle" role="group" id="design-dep" aria-label="Depolarization after each controlled-X gate"><button data-i="0">0 · Ideal gates</button><button data-i="1">0.001</button></div></div>
+<div class="design-note"><b>1% readout flips</b><span>Independent on each measured bit</span></div>
+</div>
+<div class="block fresh factor-board">
+<small>Qiskit Aer · density matrix · five-qubit majority vote · preconditioned paired finite differences · 1,566,720 shots per run · χ = 0.68 · 68.4 M☉</small>
+<div class="fresh-grid design-outcomes">
+<div>
+<h3>Successful searches out of 20</h3>
+<div id="design-grid" class="toggle" role="group" aria-label="Select one of four settings to inspect its measured runs">
+<span class="factor-label">Circuit</span><span class="factor-label">Uniform</span><span class="factor-label">Adaptive</span>
+<span class="factor-name">Dense<small id="dense-count"></small></span><button id="dense-uniform" data-i="0">Dense, uniform</button><button id="dense-adaptive" data-i="1">Dense, adaptive</button>
+<span class="factor-name">Compact<small id="compact-count"></small></span><button id="compact-uniform" data-i="2">Compact, uniform</button><button id="compact-adaptive" data-i="3">Compact, adaptive</button>
+</div>
+<small>Select a cell to inspect its <a href="#shot-map">trajectory and shot schedule</a>. Dots show observed success rates on a 0–100% scale. Whiskers show 95% Wilson intervals. Each ε is a median relative error.</small>
+</div>
+<div>
+<h3>Change in success rate</h3>
+<svg class="chart" role="img" id="design-effects" aria-label="Five differences in success rates in percentage points with unadjusted 95 percent intervals"></svg>
+<small>“Schedule” compares adaptive minus uniform. “Circuit” compares compact minus dense. “Both” compares compact adaptive with dense uniform. The dashed line marks zero.</small>
+</div></div>
+<p class="note" id="design-result" aria-live="polite"></p>
+<div class="math">Ω = u − iv &nbsp; · &nbsp; ε = |Ω − Ω<sub>ref</sub>| / |Ω<sub>ref</sub>| &nbsp; · &nbsp; Δ = 100 (p̂<sub>A</sub> − p̂<sub>B</sub>)</div>
+<p class="small">The <a href="#gate-search">CX noise model</a> uses mixing weight λ after each controlled-X. The final iterate succeeds if ε ≤ 1% and the target is closest among 220, 221 and 222. Each p̂ is a fraction of 20 runs. The 320 simulations use independent random streams, including a fresh dense uniform control. See the <a href="https://github.com/Tihulu/400-Project-METU/blob/main/2026/ringdown/ALLOCATION.md">experimental methods</a> and <a href="https://github.com/Tihulu/400-Project-METU/blob/main/2026/ringdown/gates/ERRORS.md">exploratory analysis of continuous endpoint errors</a>. The difference Δ is in percentage points. The 95% Newcombe intervals apply to individual comparisons without a multiple-testing correction.</p>
+<details><summary>Final errors, circuit resources and uncertainty</summary>
+<p>The four rows use the selected mode and CX mixing weight. Every endpoint counts. The errors and simulation times are medians. “Other” counts endpoints nearer a different reference root. An endpoint can miss the 1% criterion even when the target is closest.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Circuit and shot schedule results"><table id="design-scores"></table></div>
+<div class="scroll" tabindex="0" role="region" aria-label="Circuit and shot schedule resources"><table id="design-costs"></table></div>
+<small>Depth and CX ranges cover every compiled probe and monitor. Equal-size probes share an Aer job. Job counts and the probe share assigned to directions 7–8 are medians across the 20 runs. Shots per success divides the total across 20 runs by the number of successes. A dash means no successes were observed. Times are local CPU wall times.</small>
+<div class="scroll" tabindex="0" role="region" aria-label="Five independent contrasts"><table id="design-intervals"></table></div>
+<small>The comparisons share some runs. For interval equations see the <a href="#replication">independent replication</a>.</small>
+</details>
+</div>
+<div class="block fresh factor-board" id="shot-map">
+<div class="flex">
+<h3>Where did the shots go?</h3>
+<div class="controls">
+<div><label for="design-trial" class="tag">Inspect</label><select id="design-trial">
+<option value="0">Dense · uniform</option><option value="1">Dense · adaptive</option>
+<option value="2">Compact · uniform</option><option value="3">Compact · adaptive</option>
+</select></div>
+<div><label for="design-seed" class="tag">Seed</label><select id="design-seed"></select></div>
+</div>
+</div>
+<small class="mt" id="design-caption"></small>
+<div class="fresh-grid design-replay">
+<div>
+<h3>Relative error by update</h3>
+<div id="design-legend" class="key mt"></div>
+<svg id="design-path" class="chart" role="img" aria-label="Relative complex errors over the ten updates for four independently simulated runs"></svg>
+<small>The heavy line marks the selected run. Lines connect saved iterates on a log scale. Each method uses a separate random stream at the same seed label. The optimizer never sees ε.</small>
+</div>
+<div>
+<h3>Shots for each side of a probe pair</h3>
+<div id="allocation-scale" class="key mt"><span><i></i>Fewer</span><span><i></i>9,216</span><span><i></i>More</span></div>
+<svg id="allocation-map" class="chart" role="img" aria-label="Eight directions by ten updates. The outlined column shows the selected step and its exact counts."></svg>
+<small>Each column is one update. Each row is a direction in the local search. The positive and negative probes get the same shot count. Shading follows the log ratio to 9,216, saturating at one quarter and four times that budget. The numbers at right show the selected column. Select a column or move the slider below.</small>
+</div>
+</div>
+<div class="line mt"><label for="design-step">Inspect update</label><b class="numbers" id="design-position"></b></div>
+<input type="range" min="1" max="10" value="10" id="design-step">
+<p class="small" id="design-spend" aria-live="polite"></p>
+<div class="math">2 ∑<sub>i=1</sub><sup>8</sup> S<sub>i</sub> + 9,216 = 156,672 &nbsp; · &nbsp; Ĉ<sub>i,±</sub> = 4k<sub>i,±</sub>/S<sub>i</sub></div>
+<div class="scroll" tabindex="0" role="region" aria-label="Four recorded checkpoints"><table id="design-points"></table></div>
+<small>Each row shows a separate 9,216-shot monitor after the update. It records the decoded zero count k and Ĉ = 4k/9,216. The monitor has no influence on the step or the next budget. f = u/(2πt<sub>M</sub>) and τ = t<sub>M</sub>/v.</small>
+<details><summary>Inspect all 80 allocations for this run</summary>
+<div class="scroll" tabindex="0" role="region" aria-label="Shots per sign by update and direction"><table id="design-dose"></table></div>
+<p class="small">Each update spends 73,728 shots per sign across the eight directions. The budget for the two signs combined is 147,456, before the monitor.</p>
+</details>
+<details><summary>How the adaptive schedule uses earlier counts</summary>
+<p>The first step is uniform. At each subsequent step we use the previous eight probe pairs, with half a count of smoothing, to estimate the sampling variance. All ten steps have the same total budget. The <a href="#optimizer">earlier adaptive schedule</a> varied the total between steps.</p>
+<div class="math">p̃<sub>i,±</sub> = (k<sub>i,±</sub> + ½)/(S<sub>i</sub> + 1)<br>
+v<sub>i</sub> = p̃<sub>i,+</sub>(1 − p̃<sub>i,+</sub>) + p̃<sub>i,−</sub>(1 − p̃<sub>i,−</sub>)</div>
+<p>For the current update, L<sub>i</sub> is column i of the inverse QR factor used by the optimizer. The probe distance is h<sub>i</sub>. The diagonal entries of D are the reciprocals of the step limits, six for state coordinates and two for frequency. They put the coordinates on comparable scales.</p>
+<div class="math">w<sub>i</sub> = ‖DL<sub>i</sub>‖ √v<sub>i</sub>/h<sub>i</sub><br>
+S<sub>i</sub> ≈ 2,304 + 55,296 w<sub>i</sub>/∑<sub>j</sub>w<sub>j</sub></div>
+<p>We reserve 2,304 shots per sign for each direction, then divide the other 55,296 using these weights. We round down and give leftover shots to the largest fractional remainders. This rule targets fluctuations in the proposed update before clipping. It uses no exact probabilities, target frequencies or noise parameters. A rotating local basis can make the previous counts less predictive. A <a href="#geometry-control">separate exploratory control</a> tests the effect of removing this variance estimate.</p>
+</details>
+</div>
+<div class="two compact-section" id="compact-circuit">
+<div>
+<div class="eyebrow">Circuit design &nbsp; / &nbsp; Two system qubits and a flag</div>
+<h3>Which gates can we remove?</h3>
+<p>At each trial frequency a classical computer takes a singular value decomposition (SVD) of the row-normalized residual matrix scaled as B = T/2. Rotating into its right singular basis and conditioning a Y rotation on basis index j puts the singular value s<sub>j</sub> into the flag-zero amplitude.</p>
+<div class="math">B = UΣV<sup>†</sup> &nbsp; · &nbsp; Σ = diag(s₀, s₁, s₂, s₃)<br>
+α<sub>j</sub> = 2 arccos(s<sub>j</sub>)<br>
+R<sub>y</sub>(α<sub>j</sub>)|0⟩ = s<sub>j</sub>|0⟩ + √(1 − s<sub>j</sub>²)|1⟩</div>
+<p>Applying the final U produces B in the upper-left block. The experiment needs only the flag probability. The compact search omits U, leaving the block A = ΣV<sup>†</sup>. Its action on the system differs, but it yields the same ideal flag probabilities.</p>
+<div class="math">A<sup>†</sup>A = B<sup>†</sup>B = T<sup>†</sup>T/4<br>Pr(0) = ‖Aψ‖² = C/4</div>
+</div>
+<div class="flat compact-demo">
+<div class="toggle" role="group" id="encoder-pick" aria-label="Circuit synthesis"><button data-i="0">Dense</button><button data-i="1">Full SVD</button><button data-i="2">Compact</button></div>
+<svg class="circuit" id="encoder-picture" role="img" viewBox="0 0 430 185" aria-label="Schematic flag circuit"></svg>
+<small id="encoder-text"></small>
+<div class="encoder-stats" id="encoder-stats"></div>
+<p class="small" id="encoder-total"></p>
+<small class="mt">Compiled at the initial point with Rz, SX, X and CX gates, all-to-all connectivity and optimization level 1. The <a href="#vote-diagram">vote stage</a> uses two extra qubits. The full SVD version is a circuit check. The searches compare dense and compact.</small>
+</div></div>
+<p class="note" id="svd-limit"><b>Classical work matters.</b> At any fixed frequency the right singular vector for s<sub>min</sub> already gives an optimal state. The minimum cost is 4s<sub>min</sub>². Here it supplies circuit gates only. The optimizer receives neither the minimizing vector nor the cost. This small example cannot demonstrate a quantum speedup.</p>
+<details><summary>Check the probability identity and fixed-state noise response</summary>
+<p>Removing a final trace-preserving operation on the discarded systems leaves the flag statistics unchanged, provided there is no later coupling to those systems. The dense and compact circuits differ earlier, so their noisy probabilities can differ. These checks use a separate exact simulation.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Starting encoder checks"><table id="encoder-checks"></table></div>
+<p class="small">The two errors compare the compiled upper-left block with B and its Gram matrix with B<sup>†</sup>B. The compact version preserves the latter by design. See the <a href="https://github.com/Tihulu/400-Project-METU/blob/main/2026/ringdown/gates/COMPACT.md">encoder derivation and checks</a>.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Fixed-state error simulation"><table id="encoder-stress"></table></div>
+<p class="small">Each value is the model separation Δp/σ from the <a href="#rep-extra">fixed-state test</a>, using five qubits, 1% readout flips and a reference budget of 9,216 shots per candidate. Qiskit Aer used exact populations without sampled shots or optimization. The λ = 0.005 row is a separate circuit diagnostic outside this four-method search.</p>
+</details>
+</section>

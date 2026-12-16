@@ -6,6 +6,8 @@
 
 **[Kerr ringdown · GW250114](https://tihulu.github.io/400-Project-METU/2026/ringdown/)** · [Türkçe](https://tihulu.github.io/400-Project-METU/2026/ringdown/tr.html) · [Code, notebooks and data](../2026/ringdown/)
 
+[Compare compact circuits and adaptive measurements](https://tihulu.github.io/400-Project-METU/2026/ringdown/#adaptive-search) across 320 searches and 40 controls. [Inspect the method and all results](../2026/ringdown/ALLOCATION.md).
+
 [Compare three and five qubits under gate noise](https://tihulu.github.io/400-Project-METU/2026/ringdown/#gate-search) across 480 compiled searches. Follow the two decaying modes, test the overtone switch and [compare the 480 ideal-gate simulations](https://tihulu.github.io/400-Project-METU/2026/ringdown/#replication) with the original 240 searches. [Inspect GWOSC recordings and change the fit window](https://tihulu.github.io/400-Project-METU/2026/ringdown/#strain). [All four follow-up studies](https://tihulu.github.io/400-Project-METU/#new-studies) are accessible from the home page.
 
 Choose a radius, build the Hamiltonian and highlight its Pauli terms. Flip four signs to find the ground state. Then compare the prediction with [39 independent statevector fits](../further/PHYS400-39-radius.csv). The [notebook](../study/Ground-State-Energy.ipynb) and [paper](../study/paper/Ground-State-Energy.pdf) work independently of the website.

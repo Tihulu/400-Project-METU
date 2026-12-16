@@ -10,7 +10,7 @@ const root = path.dirname(__dirname);
 const file = process.argv[2] || path.join(root,'Ringdown.html');
 const html = fs.readFileSync(file,'utf8');
 const [page,js] = html.split('<script>');
-assert(js && !html.match(/__(DATA|APP|STYLE|CIRCUITS|OPTIMIZER|RADIAL|PAPER|COMPILED|NOISE|REPLICA|REPLICATION|STRAIN)__/));
+assert(js && !html.match(/__(DATA|APP|STYLE|CIRCUITS|OPTIMIZER|RADIAL|PAPER|COMPILED|NOISE|REPLICA|REPLICATION|STRAIN|ALLOCATION|FACTORIAL)__/));
 assert(!page.match(/<(script|img|iframe)[^>]+src=/));
 const attr = (s,k)=>s.match(new RegExp(k+'="([^"]*)"'))?.[1]||'';
 let width=453;
@@ -28,7 +28,7 @@ class Item {
     this._html='';
   }
   querySelectorAll(s){return s==='button'?this.controls:[]}
-  getBoundingClientRect(){return {width}}
+  getBoundingClientRect(){return {width,left:0}}
   setAttribute(k,v){this[k]=v}
   get innerHTML(){return this._html}
   set innerHTML(s){
@@ -203,3 +203,72 @@ for(const m of [220,221]){
 }
 assert.equal(compiledVisits,4800);
 console.log('Passed compiled-circuit checks for 480 runs, 4,800 monitor counts, 24 probe diagnostics, and 40 contrasts.');
+
+const factorial=vm.runInContext('D.allocation',scope);
+assert.equal(Object.keys(factorial.trace).length,320);
+assert.equal(Object.keys(factorial.schedule).length,160);
+assert.equal(factorial.contrasts.length,20);
+assert.equal(factorial.summary.reduce((n,r)=>n+r.total_shots,0),501350400);
+const sourceTable=fs.readFileSync(path.join(root,'allocation','schedule.csv'),'utf8').trim().split(/\r?\n/);
+const cols=sourceTable.shift().split(',');
+assert.equal(sourceTable.length,25600);
+const sourceDoses={};
+for(const line of sourceTable){
+  const values=line.split(',');
+  const read=k=>values[cols.indexOf(k)];
+  const key=[read('mode'),read('encoding'),read('allocation'),+read('dep'),read('seed')].join('-');
+  const raw=sourceDoses[key] ||= Array.from({length:10},()=>Array(8));
+  raw[+read('step')-1][+read('direction')-1]=+read('shots');
+}
+let allocationVisits=0;
+for(const m of [220,221]){
+  dom['design-mode'].controls[m-220].onclick();
+  for(const [j,gates] of [26,18,15].entries()){
+    dom['encoder-pick'].controls[j].onclick();
+    assert(dom['encoder-total'].textContent.includes('= '+gates+' controlled-X gates'));
+    assert(dom['encoder-picture'].innerHTML.length>240);
+  }
+  for(const [di,d] of [0,.001].entries()){
+    width=di?248:544;
+    dom['design-dep'].controls[di].onclick();
+    for(const [i,[encoder,policy]] of [['dense','uniform'],['dense','adaptive'],['compact','uniform'],['compact','adaptive']].entries()){
+      if(i%2){
+        dom['design-trial'].value=String(i);
+        dom['design-trial'].onchange();
+      }else dom['design-grid'].controls[i].onclick();
+      const summary=factorial.summary.find(r=>r.mode===m&&r.encoding===encoder&&r.allocation===policy&&r.dep===d);
+      assert(dom['design-result'].textContent.includes('in '+summary.wins+' of 20 runs'));
+      assert(dom['design-grid'].controls[i]['aria-pressed']==='true');
+      for(let seed=701;seed<=720;seed++){
+        dom['design-seed'].value=String(seed);
+        dom['design-seed'].onchange();
+        const key=[m,encoder,policy,d,seed].join('-');
+        const seq=factorial.trace[key];
+        const unpacked=vm.runInContext('aSchedule('+i+','+seed+')',scope);
+        assert.equal(JSON.stringify(unpacked),JSON.stringify(sourceDoses[key]));
+        for(let step=1;step<=10;step++){
+          dom['design-step'].value=String(step);
+          dom['design-step'].oninput();
+          const point=seq[step];
+          const chart=dom['allocation-map'];
+          const doses=sourceDoses[key][step-1];
+          assert.equal(doses.reduce((a,b)=>a+b,0),73728);
+          assert(chart['aria-label'].includes(doses.join(', ')));
+          assert(dom['design-points'].innerHTML.includes('<td>'+point[4]+'</td>'));
+          assert(dom['design-points'].innerHTML.includes('<td>'+(point[2]*100).toFixed(3)+'%</td>'));
+          allocationVisits++;
+        }
+      }
+      dom['allocation-map'].onclick({clientX:27+(width-88)*.45});
+      assert.equal(+dom['design-step'].value,5);
+    }
+  }
+}
+assert.equal(allocationVisits,3200);
+console.log('Passed 320 runs in the crossed design, 3,200 monitor readings, all 25,600 per-direction allocations, and all three encoder views.');
+
+const geo=vm.runInContext('D.geometry',scope);
+assert.equal(geo.summary.length,2);
+assert.equal(geo.summary.reduce((n,r)=>n+r.total_shots,0),62668800);
+for(const r of geo.summary)assert(dom['geometry-check'].innerHTML.includes(r.wins+'/20'));
+console.log('Verified the independent 40-run geometry control.');

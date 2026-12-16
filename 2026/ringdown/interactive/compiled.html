@@ -1,7 +1,7 @@
 <section id="gate-search" class="section">
-<div class="eyebrow">01 &nbsp; / &nbsp; Gate noise during optimization</div>
+<div class="eyebrow">02 &nbsp; / &nbsp; Gate noise during optimization</div>
 <h2>Does a majority vote still help?</h2>
-<p class="lead">Two qubits encode four coefficients of the wave. A third, the ancilla, reports a bit whose probability depends on how closely the trial satisfies the equations. Reading three correlated bits by majority vote can correct an isolated readout error. Producing those extra bits takes two more qubits and two additional controlled-X gates. Here we apply noise after each controlled-X gate throughout the search.</p>
+<p class="lead">Two qubits encode four coefficients of the wave. A third, the ancilla, reports a bit whose probability depends on how closely the trial satisfies the equations. Reading three correlated bits by majority vote can correct an isolated readout error. Producing those extra bits takes two more qubits and two additional controlled-X gates. These dense circuits use uniform shot counts. Here we vary the noise added after each controlled-X gate throughout the search.</p>
 <div class="controls noise-settings">
 <div><span class="tag">Target</span><div class="toggle" role="group" id="compiled-mode" aria-label="Gate-noise target"><button data-i="0">220</button><button data-i="1">221</button></div></div>
 <div><span class="tag">Bit flip probability e</span><div class="toggle" role="group" id="compiled-flip" aria-label="Readout flip probability"><button data-i="0">0%</button><button data-i="1">1%</button></div></div>

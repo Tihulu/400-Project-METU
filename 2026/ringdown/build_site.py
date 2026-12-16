@@ -193,6 +193,74 @@ def compiled_search():
     return gate
 
 
+def allocation_search():
+    """Compact, lossless shot schedules with checked histories for the crossed design."""
+    study = {s: load('allocation/' + s) for s in ('summary', 'contrasts')}
+    assert len(study['summary']) == 16 and len(study['contrasts']) == 20
+    assert sum(r['total_shots'] for r in study['summary']) == 501350400
+    study['checks'] = [{k: r[k] for k in ('mode', 'encoding', 'encoder_cx', 'cx', 'depth',
+                                         'gram_error', 'literal_error', 'probability_error')}
+                       for r in load('gates/compact_checks')
+                       if r['readout'] == 'vote' and r['point'] == 'start']
+    study['check_stress'] = [{k: r[k] for k in ('mode','encoding','dep','flip','z_9216')}
+                             for r in load('gates/compact_stress')
+                             if r['readout'] == 'vote' and r['flip'] == .01]
+    assert len(study['checks']) == 6 and len(study['check_stress']) == 18
+
+    def key(r, seed):
+        return f"{r['mode']}-{r['encoding']}-{r['allocation']}-{r['dep']}-{seed}"
+
+    study['fields'] = ['u', 'v', 'rel_error', 'nearest', 'k']
+    study['notes'] = ('All five-qubit vote searches use a bit-flip probability of 0.01. '
+                      'The key is mode, encoding, allocation, CX mixing and seed. '
+                      'Trace indices 0 through 10 are recorded checkpoints, with u and v '
+                      'rounded to 10 decimals and exact archived relative errors. '
+                      'k counts decoded monitor zeros in 9216 shots. Schedule entries give '
+                      'shots per sign for adaptive steps 2 through 10 in direction order. '
+                      'The eighth equals 73728 minus the first seven. Adaptive step 1 and '
+                      'all uniform steps have 9216 shots per sign in each direction.')
+    trace = {}
+    for r in sorted(load('allocation/history'), key=lambda r: r['step']):
+        seq = trace.setdefault(key(r, r['seed']), [])
+        assert r['flip'] == .01 and len(seq) == r['step']
+        assert r['budget'] == 1566720 and r['shots'] == 156672*r['step']
+        assert (r['step'] == 0 and r['k'] is None) or (
+            0 <= r['k'] <= 9216 and abs(4*r['k']/9216-r['cost']) < 1e-12)
+        seq.append([round(r['u'],10), round(r['v'],10), r['rel_error'], r['nearest'], r['k']])
+    assert len(trace) == 320 and all(len(row) == 11 for row in trace.values())
+
+    schedule = {}
+    for r in load('allocation/schedule'):
+        assert r['flip'] == .01 and r['shots'] >= 2304 and 1 <= r['step'] <= 10
+        group = (key(r, r['seed']), r['step'])
+        doses = schedule.setdefault(group, {})
+        assert r['direction'] not in doses
+        doses[r['direction']] = r['shots']
+    assert len(schedule) == 3200
+    packed = {}
+    for r in study['summary']:
+        wins = 0
+        for seed in range(701, 721):
+            trial = key(r, seed)
+            endpoint = trace[trial][-1]
+            wins += int(endpoint[2] <= .01 and endpoint[3] == r['mode'])
+            for step in range(1,11):
+                by_direction = schedule[trial,step]
+                direction = sorted(by_direction)
+                assert direction == list(range(1,9))
+                full = [by_direction[j] for j in direction]
+                assert sum(full) == 73728
+                if r['allocation'] == 'uniform' or step == 1:
+                    assert full == [9216]*8
+                else:
+                    packed.setdefault(trial,[]).append(full[:-1])
+        assert r['n'] == 20 and r['wins'] == wins
+    assert len(packed) == 160 and all(len(rows) == 9 for rows in packed.values())
+    study['trace'] = trace
+    study['schedule'] = packed
+    return study
+
+
 def page_data():
     data = {s: load('data/' + s) for s in
             ('modes', 'convergence', 'branches', 'observations', 'sampling',
@@ -212,13 +280,18 @@ def page_data():
     data['replication'] = replication()
     data['strain'] = strain()
     data['gate_runs'] = compiled_search()
+    data['allocation'] = allocation_search()
+    data['geometry'] = {s: load('geometry/' + s) for s in ('summary', 'contrasts')}
+    assert len(data['geometry']['summary']) == len(data['geometry']['contrasts']) == 2
+    assert sum(r['total_shots'] for r in data['geometry']['summary']) == 62668800
     return data
 
 
 def build():
     template = (ROOT / 'template.html').read_text(encoding='utf-8')
     for file in ('style.css', 'optimizer.html', 'circuits.html', 'radial.html', 'app.js',
-                 'replication.html', 'strain.html', 'replica.js', 'compiled.html', 'noise.js'):
+                 'replication.html', 'strain.html', 'replica.js', 'compiled.html', 'noise.js',
+                 'factorial.html', 'allocation.js'):
         path = ROOT / 'interactive' / file
         key = '__' + path.stem.upper() + '__'
         assert template.count(key) == 1

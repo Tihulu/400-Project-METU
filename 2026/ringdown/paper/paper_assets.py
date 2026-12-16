@@ -523,7 +523,286 @@ def compiled_assets():
     gate_progress(read(GATE/'history.csv'))
     gate_changes(summary,read(GATE/'contrasts.csv'))
 
+ALLOCATION=ROOT.parent/'allocation'
+ENCODERS=('dense','compact')
+POLICIES=('uniform','adaptive')
+MIX=(0.,.001)
+
+def encoder_diagram():
+    """SVD circuit and compiled cost from the start of each search."""
+    from matplotlib.patches import Rectangle
+    records=read(ROOT.parent/'gates'/'compact_checks.csv')
+    assert len(records)==36
+    # A trimmed circuit is tested by its Gram matrix, not its literal block.
+    assert max(arr(select(records,encoding='flag'),'gram_error'))<1.5e-15
+    assert min(arr(select(records,encoding='flag'),'literal_error'))>1.45
+    assert max(arr(select(records,encoding='full'),'literal_error'))<3.8e-14
+    fig,(a,b)=plt.subplots(1,2,figsize=(6.75,1.14),
+                         gridspec_kw={'width_ratios':[1.0,1.15],'wspace':.09})
+    a.set_xlim(0,10.35)
+    a.set_ylim(3.13,-.57)
+    a.axis('off')
+    a.set_title('A   Singular-value circuit',pad=5)
+    b.set_title('B   Five-qubit resource counts',pad=5)
+    # Each control word selects one Ry angle in a uniformly controlled gate.
+    for q in range(3):
+        a.text(.03,q,rf'$q_{q}$' if q<2 else 'Flag',va='center',ha='left',
+               fontsize=8,color=INK)
+        a.plot([1.28,7.86],[q,q],lw=.95,c=INK)
+    def box(x,y,w,h,lab,col,face,dash=False):
+        a.add_patch(Rectangle((x-w/2,y-h/2),w,h,facecolor=face,ec=col,lw=.92,
+                   zorder=3,linestyle=(0,(2,1.5)) if dash else '-'))
+        a.text(x,y,lab,ha='center',va='center',fontsize=8.35,color=col,zorder=4)
+    box(2.15,.5,1.22,1.66,r'$P(\theta)$',INK,'#ecf1f5')
+    box(3.66,.5,1.09,1.66,r'$V_s^\dagger$',TEAL,'#e4f4f3')
+    box(6.96,.5,1.1,1.66,r'$U_s$',RUST,'#fbf2ee',True)
+    a.plot([5.30,5.30],[-.045,2.0],lw=.95,c=TEAL)
+    for q in range(2):
+        a.plot([5.30],[q],marker='s',mfc='white',mec=TEAL,mew=.95,ms=4.5)
+    box(5.3,2,1.94,.76,r'$R_y(\alpha_j)$',TEAL,'#e4f4f3')
+    a.text(8.06,.5,'Discard',fontsize=7.6,va='center',color=MUTE)
+    a.text(8.06,2,'Vote',fontsize=7.6,va='center',color=INK,weight='bold')
+    for x,lab,col in [(2.15,'6',INK),(3.66,'3',TEAL),(5.30,'4',TEAL),
+                      (6.96,'3',RUST),(8.07,'2  CX',INK)]:
+        a.text(x,2.90,lab,color=col,fontsize=7.55,ha='left' if x>8 else 'center',va='center')
+    b.set_ylim(2.90,-.67)
+    b.set_xlim(-11.,37.5)
+    b.axis('off')
+    for k,(encoding,lab) in enumerate(zip(('dense','full','flag'),
+                                            ('Dense','Full SVD','Compact'))):
+        subset=select(records,point='start',encoding=encoding,readout='vote')
+        assert len(subset)==2
+        for key in ('encoder_cx','cx','depth'):
+            assert len(set(arr(subset,key)))==1
+        e,cx,depth=[int(subset[0][key]) for key in ('encoder_cx','cx','depth')]
+        assert e+6+2==cx
+        b.text(-11.,k,lab,ha='left',va='center',fontsize=7.55)
+        start=0
+        for count,col in [(6,MUTE),(e,TEAL),(2,PURPLE)]:
+            b.barh(k,count,left=start,color=col,height=.66)
+            b.text(start+.5*count,k,str(count),color='white',ha='center',va='center',
+                    fontsize=7.05)
+            start+=count
+        b.text(29.1,k,str(cx),va='center',ha='center',fontsize=8,weight='bold')
+        b.text(35.5,k,str(depth),va='center',ha='center',fontsize=8)
+    for x,lab in ((29.1,'CX'),(35.5,'Depth')):
+        b.text(x,2.81,lab,color=MUTE,ha='center',va='center',fontsize=7.2)
+    for left,lab,c in ((-11.,'Prepare',MUTE),(1.60,'Encode',TEAL),(13.6,'Vote',PURPLE)):
+        b.plot(left+.45,2.81,'s',ms=4.25,color=c,clip_on=False)
+        b.text(left+2.25,2.81,lab,color=c,va='center',ha='left',fontsize=7.2)
+    save(fig,'compact')
+
+def allocation_table(summary):
+    """Report all 16 arms of the crossed encoder and shot assignment study."""
+    assert len(summary)==16
+    assert sum(int(x['total_shots']) for x in summary)==501_350_400
+    lines=[]
+    for mode in (220,221):
+        for d in MIX:
+            if lines:
+                lines.append(r'\midrule')
+            for e in ENCODERS:
+                for p in POLICIES:
+                    row=one(summary,mode=mode,dep=d,flip=.01,encoding=e,allocation=p)
+                    assert int(row['n'])==20 and int(row['budget'])==HIGH
+                    assert int(row['ever'])-int(row['lost'])==int(row['wins'])
+                    def med(field):
+                        return float(row['median_'+field])
+                    first=e=='dense' and p=='uniform'
+                    fields=[str(mode) if first else '',f'{100*d:g}' if first else '',
+                            (e[0]+p[0]).upper(),f'{med("f_error"):.2f}',
+                            f'{med("tau_error"):.3f}',f'{1000*med("abs_error"):.2f}',
+                            f'{100*med("rel_error"):.2f}',f'{row["wins"]}/20',
+                            f'{100*float(row["ci_low"]):.0f}--{100*float(row["ci_high"]):.0f}',
+                            row['ever'],row['lost'],row['wrong'],
+                            f'{1000*med("final_cost"):.2f}',f'{100*med("spectral_share"):.1f}',
+                            f'{med("jobs"):g}',f'{med("seconds"):.1f}']
+                    lines.append(' & '.join(fields)+r'\\')
+    (ROOT/'allocation_results.tex').write_text('\n'.join(lines)+'\n',encoding='utf-8')
+
+def allocation_progress(history):
+    """Use raw checkpoint rows. The prescribed budget per step never changes."""
+    assert len(history)==320*11
+    fig,axes=plt.subplots(1,4,figsize=(6.75,1.27),sharey=True,
+                          gridspec_kw={'wspace':.11})
+    for a,(mode,d) in zip(axes,[(m,d) for m in (220,221) for d in MIX]):
+        a.set_title(rf'{mode}  /  $\lambda={100*d:g}\%$',pad=5)
+        a.axhline(1,lw=.95,color=INK,ls=(0,(1.8,2)))
+        a.grid(axis='y',which='major')
+        a.set(xlim=(-.28,10.28),xticks=[0,5,10],xticklabels=['0','50','100'])
+        subset=select(history,mode=mode,dep=d)
+        for e,c in zip(ENCODERS,(PURPLE,TEAL)):
+            for p,ls,mark in zip(POLICIES,('-','--'),('o','s')):
+                traces=select(subset,encoding=e,allocation=p)
+                med=[]
+                for step in range(11):
+                    samples=select(traces,step=step)
+                    assert len(samples)==20
+                    assert np.all(arr(samples,'shots')==156_672*step)
+                    med.append(np.median(arr(samples,'rel_error'))*100)
+                a.plot(range(11),med,ls=ls,marker=mark,mfc=('white' if mark=='s' else c),
+                       mew=.8,ms=2.65,color=c,lw=1.1)
+    axes[0].set_ylabel('Relative error  (%)')
+    axes[0].set_ylim(bottom=0.)
+    fig.text(.51,-.196,'Total shots used  (%)',ha='center',fontsize=8)
+    legs=[Line2D([],[],c=col,lw=1.8) for col in (PURPLE,TEAL)]+[
+          Line2D([],[],c=INK,lw=1.1,marker='o',ms=3.0),
+          Line2D([],[],c=INK,lw=1.1,ls='--',marker='s',mfc='white',ms=3.0)]
+    labels=['Dense  (D)','Compact  (C)','Uniform  (U)','Adaptive  (A)']
+    fig.legend(legs,labels,ncol=4,loc='lower center',bbox_to_anchor=(.512,-.516),
+               handlelength=2.1,columnspacing=2.1,handletextpad=.56)
+    save(fig,'allocation_progress')
+
+def allocation_changes(summary,comparisons):
+    """All within-encoder, within-allocation and combined differences."""
+    assert len(comparisons)==20
+    fig,axes=plt.subplots(1,4,figsize=(6.22,1.04),sharex=True,sharey=True,
+                          gridspec_kw={'wspace':.17})
+    ids={(e[0]+p[0]).upper():(e,p) for e in ENCODERS for p in POLICIES}
+    pairs=[('DA','DU'),('CA','CU'),('CU','DU'),('CA','DA'),('CA','DU')]
+    lim=max(40,20*np.ceil(5*np.abs([arr(comparisons,f) for f in ('low','high')]).max()))
+    used=0
+    for a,(mode,d) in zip(axes,[(m,d) for m in (220,221) for d in MIX]):
+        a.set_title(rf'{mode}  /  $\lambda={100*d:g}\%$',pad=4,fontsize=8.1)
+        a.axvline(0,color=INK,lw=.75,ls='--',zorder=1)
+        a.grid(axis='x')
+        a.spines['bottom'].set_visible(False)
+        a.tick_params(axis='x',length=0,labelsize=7.15,pad=2)
+        a.set(xlim=(-1.05*lim,1.05*lim),xticks=[-lim,0,lim],ylim=(4.5,-.5))
+        a.set_yticks(range(5),labels=[f'{l} − {r}' for l,r in pairs],fontsize=7.6)
+        for j,(left,right) in enumerate(pairs):
+            k1,p1=ids[left]
+            k2,p2=ids[right]
+            if j%2==0:
+                a.axhspan(j-.5,j+.5,facecolor='#f0f4f6',zorder=-2)
+            row=one(comparisons,mode=mode,encoding=k1,allocation=p1,dep=d,flip=.01,
+                    other_encoding=k2,other_allocation=p2)
+            used+=1
+            mid,lo,hi=[100*float(row[k]) for k in ('delta','low','high')]
+            assert lo<=mid<=hi
+            first=one(summary,mode=mode,dep=d,encoding=k1,allocation=p1)
+            second=one(summary,mode=mode,dep=d,encoding=k2,allocation=p2)
+            assert np.isclose(mid,5*(float(first['wins'])-float(second['wins'])))
+            a.errorbar(mid,j,xerr=[[mid-lo],[hi-mid]],fmt='o',ms=3.0,
+                       c=(TEAL if mode==220 else RUST),lw=1.0,capsize=1.5,capthick=.9)
+    assert used==20
+    save(fig,'allocation_changes')
+
+def allocation_assets():
+    summary=read(ALLOCATION/'summary.csv')
+    encoder_diagram()
+    allocation_table(summary)
+    allocation_progress(read(ALLOCATION/'history.csv'))
+    allocation_changes(summary,read(ALLOCATION/'contrasts.csv'))
+
+
+def trace_comparison():
+    """Ratios of summed variance traces, conditional on visited adaptive states."""
+    stats=read(ROOT.parent/'gates'/'variance_audit.csv')
+    assert len(stats)==8
+    for row in stats:
+        assert int(row['n_runs'])==20 and int(row['n_steps'])==180
+        for num,den in [('adaptive','uniform'),('geometry','uniform'),('adaptive','geometry')]:
+            ratio=float(row['sum_'+num])/float(row['sum_'+den])
+            assert np.isclose(ratio,float(row[num+'_vs_'+den]))
+    fig,axes=plt.subplots(1,3,figsize=(6.15,1.51),sharey=True,
+                          gridspec_kw={'wspace':.23})
+    specs=[('adaptive_vs_uniform','A    Adaptive / uniform'),
+           ('geometry_vs_uniform','B    Geometry / uniform'),
+           ('adaptive_vs_geometry','C    Adaptive / geometry')]
+    cells=[(m,e,d) for m in (220,221) for e in ENCODERS for d in MIX]
+    by_cell=[one(stats,mode=m,encoding=e,dep=d,flip=.01) for m,e,d in cells]
+    labels=[rf'{m}    {e[0].upper()}    {100*d:.1f}%' for m,e,d in cells]
+    def bounds(keys):
+        lo=min(1.,min(arr(stats,k+'_low').min() for k in keys))
+        hi=max(1.,max(arr(stats,k+'_high').max() for k in keys))
+        unit=10**np.floor(np.log10((hi-lo)/2.8))
+        increments=unit*np.array([1.,2.,2.5,5.,10.])
+        step=increments[np.searchsorted(increments,(hi-lo)/2.8)]
+        ticks=1+step*np.arange(-np.ceil((1-lo)/step),1+np.ceil((hi-1)/step))
+        return ticks
+    group_ticks=bounds([key for key,_ in specs[:2]])
+    for idx,(a,(key,title)) in enumerate(zip(axes,specs)):
+        t=group_ticks if idx<2 else bounds([key])
+        a.set_title(title,pad=4,fontsize=7.85)
+        a.axvline(1,color=INK,lw=.84,ls='--',zorder=1)
+        a.grid(axis='x')
+        a.spines['bottom'].set_visible(False)
+        a.tick_params(axis='x',length=0,labelsize=7.15,pad=3)
+        margin=(t[-1]-t[0])*.055
+        a.set(xlim=(t[0]-margin,t[-1]+margin),xticks=t,ylim=(7.5,-.5))
+        a.set_xticklabels([f'{x:.5g}' for x in t])
+        a.set_yticks(range(8),labels=labels,fontsize=7.4)
+        for j,row in enumerate(by_cell):
+            if j%2==0:
+                a.axhspan(j-.5,j+.5,facecolor='#f0f4f6',zorder=-2)
+            v,lo,hi=[float(row[key+suffix]) for suffix in ('','_low','_high')]
+            # Percentile intervals are not required to contain the point estimate.
+            c=TEAL if j<4 else RUST
+            a.hlines(j,lo,hi,color=c,lw=1.03)
+            a.vlines([lo,hi],j-.176,j+.176,color=c,lw=.9)
+            a.plot(v,j,marker=('o' if j<4 else 's'),ms=3.12,color=c)
+    save(fig,'trace_ratios')
+
+def geometry_table():
+    """Reuse the two matched primary controls and add only the 40 new runs."""
+    search_accounting()
+    primary=read(ALLOCATION/'summary.csv')
+    posthoc=read(ROOT.parent/'geometry'/'summary.csv')
+    assert len(posthoc)==2
+    assert sum(int(x['total_shots']) for x in posthoc)==62_668_800
+    lines=[]
+    for mode in (220,221):
+        if lines:
+            lines.append(r'\midrule')
+        for p in ['uniform','adaptive','geometry']:
+            row=one(primary+posthoc,mode=mode,dep=.001,flip=.01,
+                    encoding='compact',allocation=p)
+            assert int(row['n'])==20 and int(row['budget'])==HIGH
+            assert int(row['ever'])-int(row['lost'])==int(row['wins'])
+            def med(field):
+                return float(row['median_'+field])
+            fields=[str(mode) if p=='uniform' else '',p.title(),
+                    f'{med("f_error"):.2f}',f'{med("tau_error"):.3f}',
+                    f'{1000*med("abs_error"):.2f}',f'{100*med("rel_error"):.2f}',
+                    f'{row["wins"]}/20',
+                    f'{100*float(row["ci_low"]):.0f}--{100*float(row["ci_high"]):.0f}',
+                    row['ever'],row['lost'],row['wrong'],
+                    f'{100*med("spectral_share"):.1f}',f'{med("jobs"):g}',f'{med("seconds"):.1f}']
+            lines.append(' & '.join(fields)+r'\\')
+    (ROOT/'geometry_results.tex').write_text('\n'.join(lines)+'\n',encoding='utf-8')
+
+
+def search_accounting():
+    """Only complete end-to-end trials enter this table, without overlap."""
+    rows=[]
+    subtotal=np.zeros(3,dtype=np.int64)
+    def line(label,values):
+        return label+' & '+' & '.join(f'{v:,}' for v in values)+r'\\'
+    for folder,label,n in (('experiments','Discovery',240),
+                           ('replication','Replication',480),
+                           ('gate_runs','Gate noise',480),
+                           ('allocation','Allocation',320),
+                           ('geometry','Geometry',40)):
+        results=read(ROOT.parent/folder/'runs.csv')
+        assert len(results)==n
+        costs=np.array([n,sum(int(r['queries']) for r in results),
+                        sum(int(r['shots']) for r in results)],dtype=np.int64)
+        assert costs[1]==170*n
+        if folder=='geometry':
+            assert list(subtotal)==[1520,258400,2240409600]
+            rows.extend([r'\midrule',line('Primary',subtotal)])
+        rows.append(line(label,costs))
+        subtotal+=costs
+    assert list(subtotal)==[1560,265200,2303078400]
+    rows.extend([r'\midrule',line('Total',subtotal)])
+    (ROOT/'accounting.tex').write_text('\n'.join(rows)+'\n',encoding='utf-8')
+
+
 def main():
+    trace_comparison()
+    geometry_table()
+    allocation_assets()
     compiled_assets()
     profile_plot()
     strain_plot()

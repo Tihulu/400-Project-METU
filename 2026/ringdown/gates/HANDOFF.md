@@ -10,16 +10,28 @@ Run from the study directory with the study's Python environment. Choose mode `2
 python gates/roundtrip.py start --mode 220 --readout ancilla ../qr-example/01-probe
 ```
 
+The defaults are `--encoding dense --allocation uniform`. The five-qubit vote also supports the compact encoder and adaptive allocation, independently or together. For example, start a separate compact, adaptive run with
+
+```bash
+python gates/roundtrip.py start --mode 221 --readout vote --encoding compact --allocation adaptive ../qr-compact/01-probe
+```
+
+All subsequent commands infer these settings from the packet. Use its own directory and response in each `advance` call. The three-qubit option retains the original dense, uniform protocol.
+
 The first batch contains 16 OpenQASM 2 circuits in the order $+1,-1,\ldots,+8,-8$ for the eight local search directions. These are perturbations about the prescribed starting point. The twelve [fixed-point examples](qasm/) play no role here.
 
-* `manifest.json` lists the batch identifier, mode, readout, center, individual probe parameters, filenames, SHA-256 digests, depth and CX counts. Here $z=u-iv$ and $(a,b,c,p,q,r)$ are the six circuit angles in radians.
+* `manifest.json` lists the batch identifier, mode, readout, encoder, allocation, center, individual probe parameters, filenames, requested shots, SHA-256 digests, depth and CX counts. Here $z=u-iv$ and $(a,b,c,p,q,r)$ are the six circuit angles in radians.
 * `template.json` binds a response to this manifest. Copy the file to `../qr-example/01-probe-counts.json`. Replace each null with the histogram for the corresponding filename. Preserve the hash string and all filenames.
 
-The code uses [the same compiler and exporter](stress.py) as the fixed-circuit checks. The logical compilation assumes unrestricted connectivity, optimization level 1, seed 19 and the basis RZ, SX, X and CX. The exported U3 spelling of SX differs by a global phase. A native device compiler can change depth, routing and noise. Record the actual target, physical layout, calibration time, native gates, job identifiers, execution order and measured register mapping separately. Keep every packet and response. Hashes detect accidental file mismatches but do not authenticate the backend or prove that a shot was taken.
+The code uses the [fixed-circuit exporter](stress.py) with the same logical compilation settings. The [compact encoder](../compact.py) uses a classical singular value decomposition and omits the final system rotation. This preserves the ideal flag probability because the discarded rotation preserves norms. The resulting block differs from the original matrix. Gate noise can affect the two encoders differently. The classical decomposition already gives the minimum at each trial frequency, so the procedure demonstrates no quantum advantage. Only counts enter the QR differences. The logical compilation assumes unrestricted connectivity, optimization level 1, seed 19 and the basis RZ, SX, X and CX. The exported U3 spelling of SX differs by a global phase. A native device compiler can change depth, routing and noise. Record the actual target, physical layout, calibration time, native gates, job identifiers, execution order and measured register mapping separately. Keep every packet and response. Hashes detect accidental file mismatches but do not authenticate the backend or prove that a shot was taken.
 
 ## 2. Supply counts
 
-Each circuit requires **9,216 shots**. The top-level JSON object has exactly two fields, `manifest_sha256` and `counts`. The latter maps every listed filename to its own JSON object. The following two lines illustrate the format of a **single value** inside `counts`. They use synthetic integers to illustrate syntax only.
+Use the exact **`shots` in each entry of `manifest.json` → `circuits`**. The command also prints the count beside each filename. The uniform policy, the first adaptive batch and every monitor require 9,216 shots per circuit. For mixed sizes the batch-level `shots_per_circuit` is null. A backend that requires one size per job can group files by size. Reassemble results by the original filenames, including the final digits. A correct batch total cannot compensate for a wrong count on a single circuit. Older packets with no per-file field use 9,216 shots throughout.
+
+The [adaptive policy](../adaptive_search.py) divides 73,728 shots per sign among eight directions, with the same count for both signs of a direction. The floor is 2,304 shots per sign and direction. A smoothed estimate $(k+0.5)/(S+1)$ from the preceding probe pair enters the predicted variance of the next update, together with the current scaled QR directions. Remaining shots follow those weights with largest-remainder rounding. The packet carries the preceding probe counts and sizes in `prior_probes` through the monitor. Neither the monitor outcome nor any simulated noise rate enters the allocation.
+
+The top-level JSON object has exactly two fields, `manifest_sha256` and `counts`. The latter maps every listed filename to its own JSON object. The following two lines illustrate the format of a **single value** inside `counts`. They use synthetic integers to illustrate syntax only.
 
 ```json
 {"0": 12, "1": 9204}
@@ -51,7 +63,7 @@ The monitor never selects a state. The second probe batch uses exactly the cente
 
 At spin 0.68, [optimize.py](../optimize.py) starts at $0.50-0.08i$ for 220 or $0.50-0.24i$ for 221. The first three recurrence equations initialize the state. At each step the classical routine `paired` forms a local real Jacobian of the residual, factors it by QR and uses the pseudoinverse $L$ of the triangular factor to scale the eight directions. This preconditioning uses the model. It does not evaluate an exact cost or determine the correct mode.
 
-The only measured input is $\widehat C=4k/9216$. For step index $j=0,\ldots,9$, the classical update before clipping and state normalization is
+For each circuit with its assigned size $S$, the measured input is $\widehat C=4k/S$. For step index $j=0,\ldots,9$, the classical update before clipping and state normalization is
 
 $$
 d=-\frac{0.53}{1+0.38j}\,L\left[
@@ -67,4 +79,4 @@ With ideal dilation and readout, $P(0)=C/4$. For a faulty circuit, the uncorrect
 python -m unittest discover -s tests -p test_roundtrip.py -v
 ```
 
-The tests parse the first probe circuits in strict OpenQASM 2 mode and replay archived simulator counts from the replication study for both readouts. They compare the resulting iterate and next probes with the saved parameters. They also check malformed inputs, edited QASM, the final monitor and output isolation. This checks file handling and optimizer arithmetic. The replay does not collect new measurements.
+The tests parse the first probe circuits in strict OpenQASM 2 mode and replay archived simulator counts from the replication study for both readouts. They compare the resulting iterate and next probes with the saved parameters. One complete compact adaptive replay uses all eight histogram bins for each of the 170 recorded queries at mode 221, seed 701, with CX mixing 0.001 and 1% readout flips. It verifies all 20 batches and all ten checkpoints. A second compact adaptive test uses two-bin fixtures preserving the decoded probe counts from mode 221, seed 701, with a different monitor count. It checks the second-step schedule, rejects a one-shot transfer between circuits and reproduces the next frequency. The tests also check malformed inputs, edited QASM, the final monitor and output isolation. This checks file handling and optimizer arithmetic. The replay does not collect new measurements.

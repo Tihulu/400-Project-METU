@@ -1,6 +1,7 @@
 """Local handoff regression. Saved simulator counts are test fixtures only."""
 import csv
 import gzip
+import lzma
 from itertools import islice
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -30,6 +31,85 @@ def coords(row):
 
 
 class RoundtripTests(unittest.TestCase):
+    def test_complete_compact_replay_from_eight_bins(self):
+        # Exercise every recorded batch through the file exchange interface.
+        def chosen(r):
+            return (r["encoding"] == "compact" and r["allocation"] == "adaptive"
+                    and int(r["mode"]) == 221 and int(r["seed"]) == 701
+                    and float(r["dep"]) == .001 and float(r["flip"]) == .01)
+
+        folder = rt.ROOT / "allocation"
+        with lzma.open(folder / "counts.csv.xz", "rt") as f:
+            logs = list(islice((r for r in csv.DictReader(f) if chosen(r)), 170))
+        with (folder / "history.csv").open() as f:
+            states = [r for r in csv.DictReader(f) if chosen(r)]
+        self.assertEqual((len(logs), len(states)), (170, 11))
+        with TemporaryDirectory() as tmp:
+            src = Path(tmp) / "0"
+            packet = rt.start(src, 221, "vote", "compact", "adaptive")
+            cursor = 0
+            for batch in range(20):
+                reply = rt.read(src / "template.json")
+                self.assertEqual(len(packet["circuits"]), 1 if batch % 2 else 16)
+                for c in packet["circuits"]:
+                    row = logs[cursor]
+                    self.assertEqual(row["role"], packet["role"])
+                    self.assertEqual(c["shots"], int(row["eval_shots"]))
+                    self.assertEqual(c["cx"], int(row["cx"]))
+                    self.assertEqual(qasm2.load(str(src / c["file"]), strict=True).num_qubits, 5)
+                    reply["counts"][c["file"]] = {f"{i:03b}": int(row[f"v{i:03b}"]) for i in range(8)}
+                    if batch % 2:
+                        np.testing.assert_allclose(coords(c["parameters"]), coords(states[batch//2+1]),
+                                                   atol=2e-7, rtol=0.)
+                    cursor += 1
+                rt.write(src / "reply.json", reply)
+                nxt = Path(tmp) / str(batch+1)
+                packet = rt.advance(src, src / "reply.json", nxt)
+                src = nxt
+            self.assertEqual((cursor, packet["shots"]), (170, 1566720))
+            np.testing.assert_allclose(coords(packet["endpoint"]), coords(states[-1]), atol=2e-7, rtol=0.)
+
+    def test_compact_adaptive_shots_follow_probes(self):
+        # Decoded k, second-step shot schedule and endpoint from compact/adaptive
+        # 221, dep=.001, seed 701. The two-bin histograms are synthetic fixtures
+        # preserving those k values. Varying the monitor must leave sizes unchanged.
+        first = [59, 54, 50, 57, 47, 66, 57, 48, 59, 54, 45, 37, 48, 58, 67, 52]
+        second = [18, 13, 20, 13, 16, 9, 19, 14, 15, 19, 20, 11, 169, 140, 160, 155]
+        schedule = [2953, 2977, 2841, 2946, 3074, 2851, 26756, 29330]
+        with TemporaryDirectory() as tmp:
+            src = Path(tmp) / "01"
+            with self.assertRaisesRegex(ValueError, "vote"):
+                rt.start(src, 221, "ancilla", "compact", "adaptive")
+            packet = rt.start(src, 221, "vote", "compact", "adaptive")
+            for i, ks in enumerate([first, [0], second]):
+                response = rt.read(src / "template.json")
+                shots = [c["shots"] for c in packet["circuits"]]
+                expected = np.repeat(schedule, 2).tolist() if i == 2 else [9216]*len(ks)
+                self.assertEqual(shots, expected)
+                self.assertEqual(packet["shots_per_circuit"], None if i == 2 else 9216)
+                for c, k in zip(packet["circuits"], ks, strict=True):
+                    qc = qasm2.load(str(src / c["file"]), strict=True)
+                    self.assertEqual((qc.num_qubits, qc.count_ops()["cx"]), (5, 15))
+                    response["counts"][c["file"]] = {"000": k, "111": c["shots"] - k}
+                good = src / "reply.json"
+                rt.write(good, response)
+                nxt = Path(tmp) / f"after{i}"
+                if i == 2:
+                    # Preserve the total while assigning two individual files the wrong sizes.
+                    bins = list(response["counts"].values())
+                    bins[0]["111"] += 1
+                    bins[1]["111"] -= 1
+                    rt.write(src / "wrong.json", response)
+                    with self.assertRaisesRegex(ValueError, "2953 shots"):
+                        rt.advance(src, src / "wrong.json", nxt)
+                    self.assertFalse(nxt.exists())
+                packet = rt.advance(src, good, nxt)
+                src = nxt
+            self.assertEqual(packet["role"], "monitor")
+            self.assertEqual(packet["circuits"][0]["shots"], 9216)
+            np.testing.assert_allclose(coords(packet["state"])[:2],
+                                       [.5035144385057, .2537466745615072], atol=1e-9, rtol=0)
+
     def test_replication_probes_monitor_and_next_step(self):
         for readout, mode, width in [("ancilla", 221, 1), ("vote", 220, 3)]:
             with self.subTest(readout=readout), TemporaryDirectory() as tmp:
