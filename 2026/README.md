@@ -1,4 +1,6 @@
-# PHYS 400 · 2026
+# Particles and waves in curved space · 2026
+
+**Çağıl Benibol** · University of Cologne
 
 **English** · [Türkçe](README.tr.md)
 
@@ -27,7 +29,7 @@ Move a mirror, build the Hamiltonian from Pauli terms and test which frequencies
 
 A wave trapped between two spherical mirrors forms standing waves at specific frequencies. If we know only their ratios, can we infer where the mirrors are and which geometry lies between them?
 
-The notebook starts with the Klein–Gordon equation, constructs the radial Hamiltonian, expands it in Pauli operators and checks the circuit estimates against independent numerical solutions. Two examples also show where the factor of 1/2 enters the earlier PHYS 400 particle energy calculation.
+The notebook starts with the Klein–Gordon equation, constructs the radial Hamiltonian, expands it in Pauli operators and checks the circuit estimates against independent numerical solutions. Two examples also show where the factor of 1/2 enters the 2022 calculation of a particle’s energy.
 
 For the Turkish edition, open the [Turkish guide](README.tr.md) or go straight to the [Turkish notebook](PHYS400-2026.tr.ipynb).
 
@@ -50,10 +52,10 @@ python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 python -m pip install jupyterlab
-python -m jupyter lab PHYS400-2026.ipynb
+python -m jupyter lab
 ```
 
-Run the cells in order. Either language edition works independently, with no external data or earlier project files. Both write to the same `results/` and `paper/` directories, replacing the generated CSV files and figures. The paper text retains the values from the default run. Timings depend on the machine, and numerical libraries can affect the final digits.
+In JupyterLab, open the [English notebook](PHYS400-2026.ipynb) and run its cells in order. Either language edition works independently, with no external data or earlier project files. Both write to the same `results/` and `paper/` directories, replacing the generated CSV files and figures. The paper text retains the values from the default run. Timings depend on the machine, and numerical libraries can affect the final digits.
 
 #### What runs on the simulator?
 

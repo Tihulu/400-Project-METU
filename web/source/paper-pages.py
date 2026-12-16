@@ -14,7 +14,7 @@ from PIL import Image
 
 WEB = Path(__file__).resolve().parents[1]
 PAPERS = {
-    "corrected": "papers/Corrected-PHYS400.pdf",
+    "corrected": "papers/Corrected-Radius-Scan.pdf",
     "shell": "lab/report.pdf",
     "shell-tr": "lab/report.tr.pdf",
     "cavities": "2026/cavities/Matched-Cavities.pdf",

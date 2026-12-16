@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-only
-"""Mass, photon occupation and two geometric cross-checks for the PHYS 400 lab.
+"""Mass, photon occupation and two geometric cross-checks for the VQE lab.
 
 From the repository root run python -m lab.modes --out fresh-modes
 using lab/requirements-extended.txt. See lab/modes.ipynb for the sources.

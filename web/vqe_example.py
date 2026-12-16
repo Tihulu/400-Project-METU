@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-only
-# METU Physics 400 · Noiseless four-qubit example
+# Çağıl Benibol · University of Cologne · Noiseless four-qubit example
 # Run in the project's Python 3.12 notebook environment.
 # %% Oscillator
 import numpy as np

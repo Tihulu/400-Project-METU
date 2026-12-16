@@ -1,7 +1,8 @@
 # Why did the energy rise below r = 1?
 
-**Çağıl Benibol** · MSc student in Physics, [University of Cologne](https://physik.uni-koeln.de/en/)  
-This work builds on the PHYS 400 project I completed when I graduated from METU’s Department of Physics in 2022.
+**Çağıl Benibol** · MSc student in Physics, [University of Cologne](https://physik.uni-koeln.de/en/)
+
+I revisited the [2022 radius scan](../2022/) to separate the effect of the model from the effect of the order in which the code visited the radii.
 
 [Türkçe](README.tr.md) · [Project](../README.md) · [Worked notebook](../notebooks/radius-study.ipynb) · [My sources and slide corrections](sources.md)
 

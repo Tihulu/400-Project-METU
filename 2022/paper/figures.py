@@ -1,4 +1,4 @@
-"""Check the model and make the two figures for Corrected-PHYS400.tex.
+"""Check the model and make the two figures for Corrected-Radius-Scan.tex.
 
 Run python 2022/paper/figures.py from the repository root with NumPy and
 Matplotlib installed. Optionally pass the path to PHYS400-39-radius.csv.

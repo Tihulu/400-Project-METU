@@ -1,4 +1,6 @@
-# PHYS 400 · 2026
+# Eğri uzayda parçacıklar ve dalgalar · 2026
+
+**Çağıl Benibol** · University of Cologne
 
 [English](README.md) · **Türkçe**
 
@@ -23,7 +25,7 @@ Aynayı kaydır, Hamiltonyeni Pauli terimlerinden oluştur ve bir ölçüm simü
 
 İki küresel ayna arasına hapsolan bir dalga belirli frekanslarda duran dalgalar oluşturur. Yalnızca frekansların oranlarını biliyorsak aynaların konumunu ve aralarındaki uzayın geometrisini bulabilir miyiz?
 
-Notebook'ta Klein–Gordon denkleminden başlıyor, radyal Hamiltonyeni kuruyor, Pauli operatörlerine ayırıyor ve kuantum devrelerinin sonuçlarını bağımsız sayısal çözümlerle karşılaştırıyoruz. İki örnekte de eski PHYS 400 parçacık enerjisi hesabında 1/2 katsayısının nereden geldiğini gösteriyoruz.
+Notebook'ta Klein–Gordon denkleminden başlıyor, radyal Hamiltonyeni kuruyor, Pauli operatörlerine ayırıyor ve kuantum devrelerinin sonuçlarını bağımsız sayısal çözümlerle karşılaştırıyoruz. İki örnekte de 2022’deki parçacık enerjisi hesabında 1/2 katsayısının nereden geldiğini gösteriyoruz.
 
 İngilizce sürüm için [ana sayfaya](README.md) veya doğrudan [İngilizce notebook'a](PHYS400-2026.ipynb) geçebilirsin.
 
@@ -46,10 +48,10 @@ python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 python -m pip install jupyterlab
-python -m jupyter lab PHYS400-2026.tr.ipynb
+python -m jupyter lab
 ```
 
-Hücreleri sırayla çalıştır. İki dil sürümü de bağımsız çalışır. Dış veriye veya eski proje dosyalarına gerek yok. İkisi de aynı `results/` ve `paper/` klasörlerindeki CSV dosyalarını ve şekilleri yeniler. Makale metnindeki sayılar varsayılan deneyler içindir. Parametreleri değiştirirsen metin kendiliğinden güncellenmez. Süreler makineye, son basamaklar sayısal kütüphanelere göre değişebilir.
+JupyterLab’de [Türkçe defteri](PHYS400-2026.tr.ipynb) aç ve hücreleri sırayla çalıştır. İki dil sürümü de bağımsız çalışır. Dış veriye veya eski proje dosyalarına gerek yok. İkisi de aynı `results/` ve `paper/` klasörlerindeki CSV dosyalarını ve şekilleri yeniler. Makale metnindeki sayılar varsayılan deneyler içindir. Parametreleri değiştirirsen metin kendiliğinden güncellenmez. Süreler makineye, son basamaklar sayısal kütüphanelere göre değişebilir.
 
 #### Simülatörde hangi hesaplar yapılıyor?
 

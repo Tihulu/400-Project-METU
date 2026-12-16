@@ -1,8 +1,10 @@
 # Variational Quantum Estimation of the Ground-State Energy of a Test Particle in a Schwarzschild-Inspired Geometry
 
-**English** · [Türkçe](README.tr.md) · Çağıl Benibol · METU Physics · PHYS 400
+**Çağıl Benibol** · MSc student in Physics, [University of Cologne](https://physik.uni-koeln.de/en/)
 
-**[Try the corrected 2022 experiment](https://tihulu.github.io/400-Project-METU/#corrected)** · [Paper (PDF)](2022/paper/Corrected-PHYS400.pdf) · [Notebook](notebooks/normalization.ipynb) · [Run the code](2022/)
+**English** · [Türkçe](README.tr.md)
+
+**[Try the corrected 2022 experiment](https://tihulu.github.io/400-Project-METU/#corrected)** · [Paper (PDF)](2022/paper/Corrected-Radius-Scan.pdf) · [Notebook](notebooks/normalization.ipynb) · [Run the code](2022/)
 
 What is the lowest kinetic energy of a test particle at a given radius? I used two methods and got different curves. To see why, set the source mass to $M=5$ and visit $r=1$, $0.1$ and $1$ in that order. The old loop gives a different energy on the second visit to $r=1$. The corrected model gives **0.134281723** in model units both times.
 
@@ -33,14 +35,14 @@ For a worked example, [compare Sgr A* with the predicted peak](https://tihulu.gi
 
 ## Project guide and earlier calculations
 
-I graduated from Middle East Technical University (METU) in 2022 with this PHYS 400 project. I’m now pursuing an [MSc in Physics at the University of Cologne](https://physik.uni-koeln.de/en/). My original question was about the energy of a test particle. I’ve since added the spherical shell model, Hawking radiation experiments and comparisons with astronomical observations.
+In my 2022 undergraduate project I calculated the energy of a test particle. I revisited that calculation in 2026. The same question led me to the spherical shell model, Hawking radiation experiments and comparisons with astronomical observations.
 
 [Website](https://tihulu.github.io/400-Project-METU/) · [50-slide presentation](https://tihulu.github.io/400-Project-METU/#presentation) · [Equations](https://tihulu.github.io/400-Project-METU/#equations) · [Which simulation?](#simulation-map) · [Five targets](#radial-targets) · [2022 results](https://tihulu.github.io/400-Project-METU/#runs) · [VQE measurements](https://tihulu.github.io/400-Project-METU/#measurements)
 
-**2022 graduation project** · Department of Physics, METU · PHYS 400  
+**2022 graduation project** · Department of Physics, Middle East Technical University (METU) · PHYS 400  
 Undergraduate project advisor · Dr. Osman Barış Malcıoğlu
 
-**How does the lowest kinetic energy of a test particle change as I vary the radius?** For my PHYS 400 project I took a finite model inspired by the Schwarzschild geometry. I fixed the black hole mass at $M=5$ in code units, chose 39 values of $r$ and tried to get the same answer twice. I diagonalized a matrix with NumPy and minimized a circuit’s mean energy with a variational quantum eigensolver (VQE) in Qiskit.
+**How does the lowest kinetic energy of a test particle change as I vary the radius?** In 2022 I used a finite model inspired by the Schwarzschild geometry. I fixed the black hole mass at $M=5$ in code units, chose 39 values of $r$ and tried to get the same answer twice. I diagonalized a matrix with NumPy and minimized a circuit’s mean energy with a variational quantum eigensolver (VQE) in Qiskit.
 
 The four qubits on my poster encode a state with sixteen amplitudes. The radius is a number I supply before each run. Each point is a separate, static calculation. The vertical axis measures the energy of the encoded particle model. The curves disagreed, and going back through the equations helped me understand why.
 

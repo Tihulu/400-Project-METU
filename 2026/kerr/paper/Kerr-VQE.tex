@@ -2,6 +2,12 @@
 \documentclass[10pt,a4paper,twocolumn]{article}
 \usepackage[inner=18mm,outer=18mm,top=21mm,bottom=20mm,headheight=13pt,headsep=6mm]{geometry}
 \usepackage{amsmath,amssymb,booktabs,graphicx,fancyhdr}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Where does the energy error enter a two-qubit calculation of radial motion in Kerr spacetime?},
+  pdfauthor={Çağıl Benibol},
+  pdfsubject={University of Cologne, December 2026}
+}
 \setlength{\columnsep}{6.5mm}
 \setlength{\parindent}{1.1em}
 \setlength{\parskip}{1.5pt}
@@ -12,7 +18,7 @@
 \setlength{\emergencystretch}{1.8em}
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\small\scshape PHYS 400\quad / \quad Computational physics}
+\fancyhead[L]{\small\scshape Computational physics}
 \fancyhead[R]{\small Çağıl Benibol\quad $\cdot$\quad December 2026}
 \fancyfoot[L]{\small A two-qubit model of radial motion in Kerr spacetime}
 \fancyfoot[R]{\small\thepage}
@@ -33,7 +39,7 @@
 {\LARGE\bfseries Where does the energy error enter a two-qubit\\[3pt]
 calculation of radial motion in Kerr spacetime?}\\[9pt]
 {\large Çağıl Benibol}\\[3pt]
-{\small Independent study following the PHYS 400 undergraduate project}
+{\small University of Cologne}
 \end{center}
 \begin{minipage}{.999\textwidth}
 \small\noindent\textbf{Abstract.}
@@ -41,7 +47,7 @@ A variational circuit can reproduce the lowest eigenvalue of its Hamiltonian whi
 \end{minipage}\par\vspace{9pt}\hrule
 }]
 \major{Introduction}
-What energy does a variational quantum eigensolver (VQE) actually minimize? In my original PHYS 400 calculation, a radius entered as a parameter multiplying a fixed kinetic operator. Such a rescaling changes every energy by the same factor. It leaves the spatial shape of a nondegenerate ground state unchanged.
+What energy does a variational quantum eigensolver (VQE) actually minimize? In my 2022 study, the radius entered as a parameter multiplying a fixed kinetic operator. Such a rescaling changes every energy by the same factor. It leaves the spatial shape of a nondegenerate ground state unchanged.
 
 Here the particle can occupy different radii in a single state. The geometry varies across its wave function. I confine the particle to a finite interval so that I can compute a reference spectrum, then ask what is lost when I retain only four spatial modes. A second question follows naturally. If I can afford a fixed number of circuit measurements, where should I spend them?
 

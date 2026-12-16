@@ -1,5 +1,7 @@
 # Can we see a Hawking photon against the sky?
 
+**Çağıl Benibol** · MSc student in Physics, [University of Cologne](https://physik.uni-koeln.de/en/)
+
 [Interactive observatory](https://tihulu.github.io/400-Project-METU/observatory/) · [Türkçe](https://tihulu.github.io/400-Project-METU/observatory/tr.html) · [Executed notebook](../../notebooks/observatory.ipynb) · [Çalıştırılmış defter](../../notebooks/observatory.tr.ipynb)
 
 **[What changes at 10 solar masses?](../stellar.md)** · [Run both experiments](../../notebooks/stellar.ipynb) · [Türkçe defter](../../notebooks/stellar.tr.ipynb). The four [Gaia BH3 observations](gaia.csv) are velocities of the luminous companion in km/s, with BJD UTC epochs and quoted errors from [Table C.1](https://www.eso.org/public/archives/releases/sciencepapers/eso2408/eso2408a-panuzzo-et-al.pdf#page=14). I use them to test the orbit independently of the photon spectrum.

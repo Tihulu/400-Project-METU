@@ -1,4 +1,4 @@
-/* PHYS 400 · Interactive guide. All model calculations run on the visitor's device. */
+/* Spherical cavities · Interactive guide. All model calculations run on the visitor's device. */
 (() => {
 'use strict';
 const data=globalThis.CAVITY_DATA;
@@ -65,11 +65,11 @@ const ink='#174a6d',teal='#087d82',orange='#c35b25',violet='#745aab';
 const xfile='PHYS400-2026'+(tr?'.tr':'')+'.ipynb';
 const paper='Matched-Cavities.pdf';
 document.documentElement.lang=tr?'tr':'en';
-document.title=L('Waves in curved space','Eğri uzayda dalgalar')+' · PHYS 400';
+document.title=L('Waves in curved space','Eğri uzayda dalgalar')+' · University of Cologne';
 $('#app').innerHTML=`
 <a class="skip" href="#walls">${L('Skip to experiments','Deneylere geç')}</a>
 <header><div class="wrap top">
- <a href="#top" class="brand"><svg viewBox="0 0 42 42" fill="none" aria-hidden="true"><circle cx="21" cy="21" r="15" stroke="#88dfe5" stroke-width="1.6"/><ellipse cx="21" cy="21" rx="21" ry="7" stroke="#88dfe5" transform="rotate(-35 21 21)"/><circle cx="21" cy="21" r="6.8" stroke="#ffba7d" stroke-width="2"/><circle cx="31" cy="10" r="2.5" fill="#fff"/></svg>PHYS 400</a>
+ <a href="#top" class="brand"><svg viewBox="0 0 42 42" fill="none" aria-hidden="true"><circle cx="21" cy="21" r="15" stroke="#88dfe5" stroke-width="1.6"/><ellipse cx="21" cy="21" rx="21" ry="7" stroke="#88dfe5" transform="rotate(-35 21 21)"/><circle cx="21" cy="21" r="6.8" stroke="#ffba7d" stroke-width="2"/><circle cx="31" cy="10" r="2.5" fill="#fff"/></svg>${L('Cavity lab','Dalga deneyi')}</a>
  <nav id="nav" aria-label="${L('Chapters','Bölümler')}">${chapters.map(([id,n],i)=>`<a href="#${id}"><small>0${i+1}</small>${n}</a>`).join('')}</nav>
  <div class="opts"><a id="locale" lang="${tr?'en':'tr'}" href="?lang=${tr?'en':'tr'}">${tr?'English':'Türkçe'}</a>
  <a href="${study}" class="github" target="_blank" rel="noopener">GitHub ${up}</a>
@@ -82,7 +82,7 @@ $('#app').innerHTML=`
   <h1>${L('Waves in<br><em>curved space</em>','Eğri uzayda<br><em>dalgalar</em>')}</h1>
   <p>${L('Two spherical mirrors trap a wave. Can its frequencies tell us where the mirrors are and how gravity shapes the space between them?','İki küresel ayna bir dalgayı hapsediyor. Frekanslarına bakarak aynaların konumunu ve aralarındaki uzayın geometrisini bulabilir miyiz?')}</p>
   <div class="actions"><a class="action" href="#walls">${L('Start the experiment','Deneye başla')} ${down}</a><a href="${paper}" class="paper" target="_blank" rel="noopener">${book} ${L('Read the paper','Makaleyi oku')}</a></div>
-  <div class="by">Çağıl Benibol <span>·</span> ${L('METU Physics','ODTÜ Fizik')} <span>·</span> PHYS 400</div>
+  <div class="by">Çağıl Benibol <span>·</span> University of Cologne</div>
  </div>
  <div class="instrument">
   <div class="scene"><canvas id="orb" role="img" aria-label="${L('Schematic of a standing radial wave between two spherical walls','İki küresel duvar arasındaki radyal duran dalganın şeması')}"></canvas></div>
@@ -193,7 +193,7 @@ ${close(6)}
  <p>${L('With a known width and 0.03% frequency noise, the dipole selected the right geometry in 91.5% and 73.0% of trials for the two pairs. Another radial mode gave about 50%. If the width is uncertain, an independent measurement of the mirror separation becomes important.','Ayna aralığı bilinirken ve frekans hatası %0,03 iken dipol ölçümüyle iki çiftte sırasıyla %91,5 ve %73,0 oranında doğru geometriyi seçtik. Dördüncü radyal modda doğruluk yaklaşık %50 kaldı. Aralık belirsizse aynalar arasındaki mesafeyi bağımsız ölçmek önem kazanıyor.')}</p>
  <p class="caveat">${L('The model uses synthetic data and reflecting walls outside 2M. It cannot establish the existence of an event horizon or a wormhole throat. It does not measure Hawking radiation.','Model sentetik veriler ve 2M dışında iki yansıtıcı duvar kullanıyor. Olay ufku ya da solucan deliği boğazı bulunduğunu kanıtlayamaz. Hawking ışınımını ölçmez.')}</p>
  <div class="actions"><a class="action" href="${paper}" target="_blank" rel="noopener">${L('Read the paper','Makaleyi oku')} ${book}</a><a href="${repo}/blob/main/2026/${xfile}" class="paper">${L('Open notebook','Notebook’u aç')} ${up}</a><a class="paper" href="${study}results">${L('All 14 tables','14 sonuç tablosu')} ${up}</a></div>
- <div class="source"><a href="${repo}/blob/main/LICENSE">AGPL-3.0</a><a href="${site}${tr?'tr.html':''}">← ${L('PHYS 400 guide','PHYS 400 rehberi')}</a><a href="${repo}/tree/main/web/2026/cavities">${L('Website source','Site kaynak kodu')} ↗</a><a href="${site}2026/${tr?'tr.html':''}">${L('Kerr experiment','Kerr deneyi')} ↗</a><a href="#top">${L('Back to top','Başa dön')} ↑</a></div>
+ <div class="source"><a href="${repo}/blob/main/LICENSE">AGPL-3.0</a><a href="${site}${tr?'tr.html':''}">← ${L('All studies','Tüm çalışmalar')}</a><a href="${repo}/tree/main/web/2026/cavities">${L('Website source','Site kaynak kodu')} ↗</a><a href="${site}2026/${tr?'tr.html':''}">${L('Kerr experiment','Kerr deneyi')} ↗</a><a href="#top">${L('Back to top','Başa dön')} ↑</a></div>
  </div></section>`);
 
 

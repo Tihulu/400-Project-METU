@@ -1,4 +1,6 @@
-# PHYS 400 · Kerr geometrisinde radyal hareket
+# Kerr geometrisinde radyal hareket
+
+Çağıl Benibol · University of Cologne · 2026
 
 **[Etkileşimli deney](https://tihulu.github.io/400-Project-METU/2026/tr.html)** · [English](README.md)
 
@@ -14,7 +16,7 @@ Defterin 1–12. bölümleri makalenin tamamını adım adım yeniden üretir. T
 
 ## Temiz ortam
 
-Python 3.12 ile 2026 dizininde şu komutları çalıştır.
+Python 3.12 ile `2026/kerr/` dizininde şu komutları çalıştır.
 
 ```bash
 python3.12 -m venv .venv-kerr
@@ -34,7 +36,7 @@ cd paper
 tectonic Kerr-VQE.tex
 ```
 
-Alternatif olarak UTF-8 destekli XeLaTeX ile `xelatex Kerr-VQE.tex` komutunu iki kez çalıştırabilirsin. Kullanılan LaTeX paketleri geometry, amsmath, amssymb, booktabs, graphicx ve fancyhdr. Kaynakla birlikte kerr-figures dizinini de taşı.
+Alternatif olarak UTF-8 destekli XeLaTeX ile `xelatex Kerr-VQE.tex` komutunu iki kez çalıştırabilirsin. Kullanılan LaTeX paketleri geometry, amsmath, amssymb, booktabs, graphicx, fancyhdr ve hyperref. Kaynakla birlikte kerr-figures dizinini de taşı.
 
 ## Tablolar
 
@@ -53,6 +55,6 @@ Alternatif olarak UTF-8 destekli XeLaTeX ile `xelatex Kerr-VQE.tex` komutunu iki
 
 ## Kaynak ve kapsam
 
-Ekli PHYS400-Kerr-Lab.html dosyası 96 ideal çözümün ve karşılaştırma verilerinin kaynağıdır. Bu çalışmada ideal tarama yeniden hesaplandı. Aynı Kerr operatörüne sonlu ölçüm bütçesi uygulanarak 192 ek eğitim yapıldı. Eski kabuk benzetiminin iki kayıtlı ortalaması ve seçili saçılma noktaları defterde açıkça işaretli. Gökbilim verilerinin kaynağı ve hazır foton şablonu son bölümde verilmiştir.
+İlk Kerr deneyindeki 96 ideal çözümü burada yeniden hesapladım. [Sonuç tablosunu](kerr-results/scan.csv) etkileşimli deneyle karşılaştırabilirsin. Aynı Kerr operatörüne sonlu ölçüm bütçesi uygulanarak 192 ek eğitim yapıldı. Eski kabuk benzetiminin iki kayıtlı ortalaması ve seçili saçılma noktaları defterde açıkça işaretli. Gökbilim verilerinin kaynağı ve hazır foton şablonu son bölümde verilmiştir.
 
-Kod, Çağıl Benibol’un [PHYS 400](https://github.com/Tihulu/400-Project-METU) çalışmasının devamıdır. Projedeki kodun AGPL-3.0-only koşulları ve üçüncü tarafların kendi bildirimleri korunur. Lisans metni için [LICENSE](../../LICENSE) dosyasına bak.
+Kod, Çağıl Benibol’un [2022’deki çalışmasının](https://github.com/Tihulu/400-Project-METU/tree/main/2022) devamıdır. Projedeki kodun AGPL-3.0-only koşulları ve üçüncü tarafların kendi bildirimleri korunur. Lisans metni için [LICENSE](../../LICENSE) dosyasına bak.

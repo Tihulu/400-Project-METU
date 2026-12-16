@@ -1,8 +1,10 @@
 # Variational Quantum Estimation of the Ground-State Energy of a Test Particle in a Schwarzschild-Inspired Geometry
 
-[English](README.md) · **Türkçe** · Çağıl Benibol · ODTÜ Fizik · PHYS 400
+**Çağıl Benibol** · [University of Cologne](https://physik.uni-koeln.de/en/) · Fizik yüksek lisans öğrencisi
 
-**[Düzeltilmiş 2022 deneyini aç](https://tihulu.github.io/400-Project-METU/tr.html#corrected)** · [İngilizce makale (PDF)](2022/paper/Corrected-PHYS400.pdf) · [Defter](notebooks/normalization.tr.ipynb) · [Kodu çalıştır](2022/README.tr.md)
+[English](README.md) · **Türkçe**
+
+**[Düzeltilmiş 2022 deneyini aç](https://tihulu.github.io/400-Project-METU/tr.html#corrected)** · [İngilizce makale (PDF)](2022/paper/Corrected-Radius-Scan.pdf) · [Defter](notebooks/normalization.tr.ipynb) · [Kodu çalıştır](2022/README.tr.md)
 
 Belirli bir yarıçapta deneme parçacığının en düşük kinetik enerjisi nedir? İki yöntemle hesaplayınca farklı eğriler buldum. Nedenini görmek için kaynak kütlesini $M=5$ alıp sırayla $r=1$, $0{,}1$ ve $1$ seç. Eski döngüde $r=1$ için ikinci seferde farklı bir enerji çıkıyor. Düzeltilmiş hesapta her iki seferde de model biriminde **0,134281723** buluyoruz.
 
@@ -35,14 +37,14 @@ Böylece aynı sonlu matris için iki çözümün uyuştuğunu görüyoruz. Dör
 
 *Schwarzschild geometrisinden esinlenen bir modelde deneme parçacığının temel durum enerjisinin varyasyonel kuantum yöntemiyle kestirimi*
 
-2022’de bu PHYS 400 bitirme projesiyle Orta Doğu Teknik Üniversitesi Fizik Bölümünden mezun oldum. Şimdi [Köln Üniversitesi Fizik Bölümünde](https://physik.uni-koeln.de/en/) yüksek lisans yapıyorum. İlk çalışmada bir deneme parçacığının enerjisini hesaplamıştım. O zamandan beri projeye küresel kabuk modelini, Hawking ışıması deneylerini ve gözlemsel karşılaştırmaları ekledim.
+2022’deki bitirme projemde bir deneme parçacığının enerjisini hesapladım. 2026’da bu hesabı yeniden inceledim. Küresel kabuk modeli, Hawking ışıması deneyleri ve gözlemsel karşılaştırmalar bu ilk sorudan doğdu.
 
 [Ana sayfa](https://tihulu.github.io/400-Project-METU/tr.html) · [50 slaytlık sunum](https://tihulu.github.io/400-Project-METU/tr.html#presentation) · [Denklemler](https://tihulu.github.io/400-Project-METU/tr.html#equations) · [Hangi benzetim?](#simulation-map) · [Beş hedef](#radial-targets) · [2022 sonuçları](https://tihulu.github.io/400-Project-METU/tr.html#runs) · [VQE ölçümleri](https://tihulu.github.io/400-Project-METU/tr.html#measurements)
 
-**2022 bitirme projesi** · ODTÜ Fizik Bölümü · PHYS 400  
+**2022 bitirme projesi** · Orta Doğu Teknik Üniversitesi (ODTÜ), Fizik Bölümü · PHYS 400  
 Bitirme projesi danışmanım · Dr. Osman Barış Malcıoğlu
 
-**Yarıçapı değiştirdiğimde bir deneme parçacığının en düşük kinetik enerjisi nasıl değişir?** Fizik 400 projemde bu soruyu Schwarzschild geometrisinden esinlenen sonlu bir modelle ele aldım. Kara deliğin kütlesini kod birimlerinde $M=5$ aldım. Seçtiğim 39 yarıçapta aynı enerjiyi iki yoldan bulmaya çalıştım. NumPy ile matrisi köşegenleştirdim. Qiskit’te ise varyasyonel kuantum özdeğer çözücüsüyle (VQE) devrenin ortalama enerjisini en aza indirdim.
+**Yarıçapı değiştirdiğimde bir deneme parçacığının en düşük kinetik enerjisi nasıl değişir?** İlk çalışmada bu soruyu Schwarzschild geometrisinden esinlenen sonlu bir modelle ele aldım. Kara deliğin kütlesini kod birimlerinde $M=5$ aldım. Seçtiğim 39 yarıçapta aynı enerjiyi iki yoldan bulmaya çalıştım. NumPy ile matrisi köşegenleştirdim. Qiskit’te ise varyasyonel kuantum özdeğer çözücüsüyle (VQE) devrenin ortalama enerjisini en aza indirdim.
 
 Posterdeki dört kübit, on altı genlikli bir kuantum durumunu temsil ediyor. Her çalıştırmadan önce yarıçapı ben veriyorum. Grafikteki her nokta ayrı bir statik hesap. Düşey eksende gösterdiğim enerji bu şekilde modellediğim parçacığa ait. İki eğri uyuşmayınca denklemlere ve koduma geri döndüm.
 

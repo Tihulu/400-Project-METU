@@ -4,14 +4,15 @@
 
 [Start with the corrected 2022 experiment](https://tihulu.github.io/400-Project-METU/#corrected) · [Türkçe](https://tihulu.github.io/400-Project-METU/tr.html#corrected) · [Related studies](https://tihulu.github.io/400-Project-METU/#studies) · [Paper reader](https://tihulu.github.io/400-Project-METU/#papers)
 
-The first five steps explain why the two curves on the 2022 poster differ. The interactive chart uses the [39 saved fits](../further/PHYS400-39-radius.csv). Switch the coefficient correction and the independent construction of each Hamiltonian on and off, then reverse the order. The order changes the accumulated product only. The [corrected paper](../2022/paper/Corrected-PHYS400.pdf) and [source](../2022/paper/Corrected-PHYS400.tex) accompany the experiment.
+The first five steps explain why the two curves on the 2022 poster differ. The interactive chart uses the [39 saved fits](../further/PHYS400-39-radius.csv). Switch the coefficient correction and the independent construction of each Hamiltonian on and off, then reverse the order. The order changes the accumulated product only. The [corrected paper](../2022/paper/Corrected-Radius-Scan.pdf) and [source](../2022/paper/Corrected-Radius-Scan.tex) accompany the experiment.
 
 ## Updating the opening guide and the papers
 
 Edit [home.in](source/home.in) and [reader.in](source/reader.in) in English and Turkish. The viewer uses local previews and links to the original PDFs. After changing a paper, copy its PDF to the web path listed in [paper-pages.py](source/paper-pages.py). With Pillow, PyMuPDF and the site dependencies installed, run the following from the repository root.
 
 ```bash
-cp 2022/paper/Corrected-PHYS400.pdf web/papers/
+cp 2022/paper/Corrected-Radius-Scan.pdf web/papers/
+cp web/papers/Corrected-Radius-Scan.pdf web/papers/Corrected-PHYS400.pdf
 python3 web/source/paper-pages.py
 python3 web/source/make.py
 node web/source/bundle.cjs
@@ -118,10 +119,11 @@ Qiskit’s `StatevectorSampler` samples locally. Import `counts.json` into the s
 
 ## GitHub Pages
 
-The public site is served from the root of [`gh-pages`](https://github.com/Tihulu/400-Project-METU/tree/gh-pages). I keep the editable sources here on `main`. For a new release, build and verify locally, then publish both `web/lab/` and `web/observatory/` in full, plus the fourteen runtime files listed below at the root of `gh-pages` alongside `.nojekyll`. Keep the existing branch history. Both languages use paths relative to this project, including [tr.html](https://tihulu.github.io/400-Project-METU/tr.html#paper).
+The public site is served from the root of [`gh-pages`](https://github.com/Tihulu/400-Project-METU/tree/gh-pages). I keep the editable sources here on `main`. For a new release, build and verify locally, then publish `web/lab/`, `web/observatory/`, `web/2026/` and `web/papers/` in full, plus the runtime files listed below at the root of `gh-pages` alongside `.nojekyll`. Keep the existing branch history. Both languages use paths relative to this project, including [tr.html](https://tihulu.github.io/400-Project-METU/tr.html#paper).
 
 ```text
 index.html  tr.html  lab.js  lab-data.js  lab.css  math.css  type.css  stellar.js  stellar.css
+home.css  home.js  reader.css  reader.js
 schwarzschild.webp  orbit.svg  licenses.txt  vqe_example.py  PHYS400-Rapor.html
 ```
 

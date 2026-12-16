@@ -381,7 +381,7 @@
       const csv=[keys.join(','),...rows.map(r=>keys.map(k=>quote(r[k])).join(','))].join('\n')+'\n';
       const link=document.createElement('a');
       link.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
-      link.download='PHYS400-source-bands.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+      link.download='source-bands.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
     };
     return {draw,plot,params:p=>{
       if(!root.hidden&&point)p.set('record',point.id);else p.delete('record');

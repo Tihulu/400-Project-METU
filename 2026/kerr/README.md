@@ -1,5 +1,7 @@
 # A particle in Kerr spacetime
 
+Çağıl Benibol · University of Cologne · 2026
+
 **[Interactive experiment](https://tihulu.github.io/400-Project-METU/2026/)** · [Notebook](Kerr-VQE.ipynb) · [Paper](paper/Kerr-VQE.pdf) · [Türkçe](README.tr.md)
 
 If a quantum circuit finds the minimum of a four-mode Hamiltonian, how close is it to the original spatial energy? I place a unit-mass particle between two walls at radii 4 and 16 in equatorial Kerr coordinates. At spin 0.9 and angular momentum +3 the 16-site minimum is 0.95896832. Projecting onto four sine modes raises it to 0.95900625. The two-qubit circuit reproduces the latter.
@@ -41,4 +43,4 @@ To refresh the site from the repository root, run `python web/2026/build.py` fol
 
 The paper studies a radial model with reflecting walls. It does not predict emitted radiation. The notebook distinguishes this calculation from open-boundary wave scattering and observations. No job was sent to a physical processor.
 
-Original PHYS 400 code by Çağıl Benibol. See [AGPL-3.0-only](../../LICENSE). Published data and third-party software retain their own attribution and terms.
+Code by Çağıl Benibol. See [AGPL-3.0-only](../../LICENSE). Published data and third-party software retain their own attribution and terms.

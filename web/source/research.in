@@ -18,11 +18,11 @@
 <main id="top">
 <div class="mast"><div class="wrap hero">
 <div class="lead">
-<div class="over">«From my 2022 METU project to the VQE lab · 19 steps|2022 ODTÜ projemden VQE laboratuvarına · 19 adım»</div>
+<div class="over">«From the 2022 poster to the VQE lab · 19 steps|2022 posterinden VQE laboratuvarına · 19 adım»</div>
 <h1>«A quantum particle <em>outside a black hole</em>|Kara deliğin dışında <em>bir kuantum parçacığı</em>»</h1>
 <p>«How much energy does an electron have near a black hole? First we have to say who measures it. I start with my poster, put a particle at a radius you choose, and compare the energy of a confined state with VQE. Then I follow Hawking photons to the sky measured by EGRET.|Kara deliğin yakınındaki bir elektronun enerjisi ne kadar? Önce kimin ölçtüğünü söylemek gerekiyor. Posterimden yola çıkıp seçtiğin uzaklığa bir parçacık yerleştiriyorum. Ardından bir kabuğa hapsettiğim parçacığın enerjisini VQE ile hesaplıyor, son bölümde Hawking fotonlarını EGRET verileriyle karşılaştırıyorum.»</p>
 <div class="actions"><a class="primary" href="#control">«Start with the poster|Posterle başla» ↓</a><a href="#particle-lab">«Try an electron or proton|Elektron veya proton seç» →</a><a href="#observations">«Set a measured mass|Gözlenen bir kütleyi seç» ↓</a></div>
-<small><strong>Çağıl Benibol</strong> · «MSc student in Physics at the University of Cologne|Köln Üniversitesi · Fizik yüksek lisans öğrencisi»<br>«METU · PHYS 400 graduation project · 2022|ODTÜ · PHYS 400 bitirme projesi · 2022»</small>
+<small><strong>Çağıl Benibol</strong> · «MSc student in Physics at the University of Cologne|University of Cologne · Fizik yüksek lisans öğrencisi»</small>
 </div>
 <figure class="annulus">
 <svg id="shell" viewBox="0 0 510 324" role="img" aria-label="«Cross section of the shell with two walls and the event horizon.|Kabuğun kesiti, iki duvar ve kara deliğin ufku.»"></svg>
@@ -369,5 +369,5 @@ python -m jupyter lab lab/walkthrough.SUFFIXipynb</pre></div>
 <li><a href="https://arxiv.org/abs/2112.15508">Dhaulakhandi &amp; Behera</a> — «Origin of the scale used only in the control.|Yalnızca kontrol deneyinde kullanılan ölçeğin kaynağı.»</li>
 </ul></details></section>
 </main>
-<footer><div class="wrap row"><span>Çağıl Benibol · <a href="https://physik.uni-koeln.de/en/">«University of Cologne · Department of Physics|Köln Üniversitesi · Fizik Bölümü»</a></span><a href="../«index.html|tr.html»">«All project materials|Tüm proje belgeleri» ↗</a><a href="#top">«Back to top|Başa dön» ↑</a></div></footer>
+<footer><div class="wrap row"><span>Çağıl Benibol · <a href="https://physik.uni-koeln.de/en/">«University of Cologne · Department of Physics|University of Cologne · Fizik Bölümü»</a></span><a href="../«index.html|tr.html»">«All project materials|Tüm proje belgeleri» ↗</a><a href="#top">«Back to top|Başa dön» ↑</a></div></footer>
 </body></html>

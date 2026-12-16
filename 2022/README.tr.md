@@ -1,8 +1,10 @@
-# PHYS 400 · 2022’deki yarıçap taramasını yeniden sınamak
+# 2022’deki yarıçap taramasını yeniden sınamak
+
+**Çağıl Benibol** · [University of Cologne](https://physik.uni-koeln.de/en/) · Fizik yüksek lisans öğrencisi
 
 [English](README.md) · **Türkçe** · [Proje ana sayfası](../README.tr.md)
 
-[Etkileşimli anlatım](https://tihulu.github.io/400-Project-METU/tr.html#corrected) · [İngilizce makale (PDF)](paper/Corrected-PHYS400.pdf) · [LaTeX kaynağı](paper/Corrected-PHYS400.tex) · [Çalıştırılmış defter](../notebooks/normalization.tr.ipynb) · [39 yarıçapın sonuçları](../further/PHYS400-39-radius.csv)
+[Etkileşimli anlatım](https://tihulu.github.io/400-Project-METU/tr.html#corrected) · [İngilizce makale (PDF)](paper/Corrected-Radius-Scan.pdf) · [LaTeX kaynağı](paper/Corrected-Radius-Scan.tex) · [Çalıştırılmış defter](../notebooks/normalization.tr.ipynb) · [39 yarıçapın sonuçları](../further/PHYS400-39-radius.csv)
 
 **Bir yarıçaptaki enerji, önce hangi yarıçapı seçtiğime bağlı mı?** 2022’de her nokta için dört kübitle ayrı bir statik hesap yapıyordum. Aynı yarıçapa döndüğümde aynı enerjiyi bulmam gerekir. 2026’da [arşivdeki betiği](../hawkingrad.py) bu beklentiyle yeniden inceledim.
 

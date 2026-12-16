@@ -1,14 +1,14 @@
 <div class="mast ph-hero">
 <div class="sky"><img id="hole" src="schwarzschild.webp" fetchpriority="high" alt="«Illustration of light bending around a dark central shadow and a bright accretion disk.|Karanlık merkez çevresinde bükülen ışığın ve parlak yığılma diskinin temsili görünümü.»"></div>
 <div class="wrap lead">
-<div class="eyebrow"><span></span>«METU Physics · PHYS 400 · 2022–2026|ODTÜ Fizik · PHYS 400 · 2022–2026»</div>
+<div class="eyebrow"><span></span><div><bdi lang="en">University of Cologne</bdi> · «Physics|Fizik»</div></div>
 <h1>«A particle in|Eğri uzayda»<br><em>«curved space|bir parçacık»</em></h1>
 <p>«In 2022, I calculated the lowest energy of a particle in two ways. The curves disagreed. What happens when the matrix and the quantum circuit solve the same problem?|2022’de bir parçacığın en düşük enerjisini iki yoldan hesapladım. Eğriler uyuşmadı. Matrisle kuantum devresine aynı problemi verdiğimizde ne oluyor?»</p>
 <div class="heroactions">
 <a class="btn primary" href="#corrected">«Follow the correction|Düzeltmeyi adım adım izle» <span aria-hidden="true">↓</span></a>
 <a class="btn" href="#papers">ICON(book)«Read the papers|Makaleleri oku»</a>
 </div>
-<p class="author">Çağıl Benibol <span>·</span> «PHYS 400 graduation project and follow-up studies|PHYS 400 bitirme projesi ve devam çalışmaları»</p>
+<p class="author">Çağıl Benibol <span>·</span> «MSc student in Physics · 2026|Fizik yüksek lisans öğrencisi · 2026»</p>
 </div></div>
 <div class="ph-index"><div class="wrap">
 <a href="#corrected"><b>01</b> «2022 revisited|2022’ye dönüş»</a>
@@ -75,7 +75,7 @@
 </div>
 </div>
 <div class="ph-links">
-<a data-read-paper="corrected" href="papers/Corrected-PHYS400.pdf">ICON(file)«Read the corrected paper|Düzeltilmiş makaleyi oku»</a>
+<a data-read-paper="corrected" href="papers/Corrected-Radius-Scan.pdf">ICON(file)«Read the corrected paper|Düzeltilmiş makaleyi oku»</a>
 <a href="ROOT_URLnotebooks/normalization.SUFFIXipynb">«39-radius notebook|39 yarıçaplı defter» <svg class="ph-out" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M3 3h10v10"/></svg></a>
 <a href="ROOT_URLexamples/phys400/two-scripts.ipynb">«Two worked examples|İki örnek (İngilizce)» <svg class="ph-out" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M3 3h10v10"/></svg></a>
 <a href="ROOT_URLfurther/PHYS400-39-radius.csv">«Results|Sonuçlar» · CSV <svg class="ph-out" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M3 3h10v10"/></svg></a>

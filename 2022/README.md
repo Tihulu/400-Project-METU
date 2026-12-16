@@ -1,8 +1,10 @@
-# PHYS 400 · Rechecking the 2022 radius scan
+# Rechecking the 2022 radius scan
+
+**Çağıl Benibol** · MSc student in Physics, [University of Cologne](https://physik.uni-koeln.de/en/)
 
 **English** · [Türkçe](README.tr.md) · [Project home](../README.md)
 
-[Interactive walkthrough](https://tihulu.github.io/400-Project-METU/#corrected) · [Paper (PDF)](paper/Corrected-PHYS400.pdf) · [LaTeX source](paper/Corrected-PHYS400.tex) · [Executed notebook](../notebooks/normalization.ipynb) · [39 rows of results](../further/PHYS400-39-radius.csv)
+[Interactive walkthrough](https://tihulu.github.io/400-Project-METU/#corrected) · [Paper (PDF)](paper/Corrected-Radius-Scan.pdf) · [LaTeX source](paper/Corrected-Radius-Scan.tex) · [Executed notebook](../notebooks/normalization.ipynb) · [39 rows of results](../further/PHYS400-39-radius.csv)
 
 **Should the energy at one radius depend on which radius came before it?** Each point in my 2022 project was a separate, static four-qubit calculation. Revisiting the same radius should therefore give the same answer. The 2026 reanalysis tests that prediction against the [archived script](../hawkingrad.py).
 

@@ -8,15 +8,15 @@
 <link rel="stylesheet" href="../stellar.css"><script defer src="../stellar.js"></script><script defer src="data.js"></script><script defer src="physics.js"></script><script defer src="view.js"></script>
 </head>
 <body>
-<header><nav class="wrap"><a id="back" class="brand" href="../«index.html|tr.html»#sky-lab"><img src="../orbit.svg" alt="" width="42" height="42"><span><b>PHYS 400</b> · «Project guide|Proje rehberi»</span></a>
+<header><nav class="wrap"><a id="back" class="brand" href="../«index.html|tr.html»#sky-lab"><img src="../orbit.svg" alt="" width="42" height="42"><span><b>«Curved space|Eğri uzay»</b> «guide|rehberi»</span></a>
 <div class="links"><a href="#circuit">«Quantum circuit|Kuantum devresi»</a><a href="#ogle">OGLE</a><a href="#methods">«Methods|Yöntem»</a></div>
 <a id="language" lang="«tr|en»" href="«tr.html|index.html»">«Türkçe|English» ↗</a></nav></header>
 <main class="wrap">
 <div class="title">
-<div class="eyebrow">«Follow-up to my 2022 METU project|2022 ODTÜ projemin devamı» <span></span> «Observational tests|Gözlemsel sınamalar»</div>
+<div class="eyebrow"><bdi lang="en">University of Cologne</bdi> <span></span> «Observational tests|Gözlemsel sınamalar»</div>
 <h1>«Multi-Wavelength Hawking Observatory|Çok Dalga Boylu Hawking Gözlemevi»</h1>
 <p>«Where would Hawking photons appear? Choose a black hole to compare its predicted peak with published observations, or move the mass slider to explore the sky background.|Hawking fotonlarını hangi frekansta aramalıyız? Bir kara delik seçip hesaplanan tepeyi yayımlanmış ölçümlerle karşılaştır veya kütleyi değiştirerek gökyüzü arka planını incele.»</p>
-<small><strong>Çağıl Benibol</strong> · «MSc student in Physics at the University of Cologne|Köln Üniversitesi · Fizik yüksek lisans öğrencisi»</small>
+<small><strong>Çağıl Benibol</strong> · «MSc student in Physics at the University of Cologne|University of Cologne · Fizik yüksek lisans öğrencisi»</small>
 </div>
 <noscript>«Enable JavaScript for the plots or use the|Grafikler için JavaScript’i aç veya şu defteri kullan» <a href="https://github.com/Tihulu/400-Project-METU/blob/main/notebooks/observatory.«ipynb|tr.ipynb»">Jupyter notebook</a>.</noscript>
 <section id="sky" class="console">
@@ -159,5 +159,5 @@ STELLAR_PANEL
 <div class="links-bottom"><a href="https://github.com/Tihulu/400-Project-METU/blob/main/notebooks/observatory.«ipynb|tr.ipynb»">«Executed notebook · EN|Çalıştırılmış defter · TR» ↗</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/further/observatory.py">Python ↗</a><a href="https://github.com/Tihulu/400-Project-METU/tree/main/further/observatory">«Data and sources|Veriler ve kaynaklar» ↗</a><a href="#sky">«Back to the controls|Ayarlara dön» ↑</a></div>
 </section>
 </main>
-<footer><div class="wrap"><span>«METU · PHYS 400 graduation project · 2022|ODTÜ · PHYS 400 bitirme projesi · 2022»</span> <a href="https://github.com/Tihulu/400-Project-METU/tree/main/web/observatory">«Source code|Kaynak kod» · AGPL-3.0-only ↗</a></div></footer>
+<footer><div class="wrap"><span>Çağıl Benibol · University of Cologne</span> <a href="https://github.com/Tihulu/400-Project-METU/tree/main/web/observatory">«Source code|Kaynak kod» · AGPL-3.0-only ↗</a></div></footer>
 </body></html>

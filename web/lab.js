@@ -89,7 +89,7 @@ const study={"targets":[[0,1,0,0.09817477042468095,0.0992293822163524],[0,1,1,0.
     }
     const a=document.createElement('a');
     a.href=URL.createObjectURL(new Blob([rows.join('\n')+'\n'],{type:'text/csv;charset=utf-8'}));
-    a.download='metu-'+q+'q-M'+m+'.csv';
+    a.download='energy-'+q+'q-M'+m+'.csv';
     a.click();
     setTimeout(()=>URL.revokeObjectURL(a.href),3000);
   };
@@ -567,7 +567,7 @@ const study={"targets":[[0,1,0,0.09817477042468095,0.0992293822163524],[0,1,1,0.
       }
       const a=document.createElement('a');
       a.href=URL.createObjectURL(new Blob([out.join('\n')+'\n'],{type:'text/csv'}));
-      a.download='PHYS400-M'+m+(reverse?'-back':'-forward')+'.csv';a.click();
+      a.download='radius-scan-M'+m+(reverse?'-back':'-forward')+'.csv';a.click();
       setTimeout(()=>URL.revokeObjectURL(a.href),2000);
     };
     $('deckplot').innerHTML=svg;

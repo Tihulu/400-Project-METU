@@ -318,9 +318,9 @@ print('4,320 Aer readouts and 117 radius summaries match the two measurement pan
 # The portable report embeds the same notebook, program and results as the website.
 portable = (web / 'PHYS400-Rapor.html').read_text(encoding='utf-8')
 downloads = dict(re.findall(r'download="([^"]+)" href="data:[^"]+?;base64,([^"]+)"', portable))
-for filename, path in [('PHYS400-Normalizasyon.ipynb','notebooks/normalization.tr.ipynb'),
+for filename, path in [('Normalizasyon.ipynb','notebooks/normalization.tr.ipynb'),
                        ('hawkingrad_fixed.py','further/hawkingrad_fixed.py'),
-                       ('PHYS400-39-radius.csv','further/PHYS400-39-radius.csv')]:
+                       ('39-radius.csv','further/PHYS400-39-radius.csv')]:
     assert base64.b64decode(downloads[filename]) == (repo / path).read_bytes()
 print('Equation labels, slide roles and offline downloads OK.')
 

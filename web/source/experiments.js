@@ -198,7 +198,7 @@
       }
       const a=document.createElement('a');
       a.href=URL.createObjectURL(new Blob([out.join('\n')+'\n'],{type:'text/csv'}));
-      a.download='PHYS400-M'+m+(reverse?'-back':'-forward')+'.csv';a.click();
+      a.download='radius-scan-M'+m+(reverse?'-back':'-forward')+'.csv';a.click();
       setTimeout(()=>URL.revokeObjectURL(a.href),2000);
     };
     $('deckplot').innerHTML=svg;

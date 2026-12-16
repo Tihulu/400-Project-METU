@@ -3,7 +3,7 @@
 \usepackage{amsmath,amssymb,booktabs,graphicx,fancyhdr}
 \usepackage{xcolor}
 \usepackage[colorlinks=true,urlcolor=teal,citecolor=black,linkcolor=black]{hyperref}
-\hypersetup{pdftitle={Why two ground-state estimates disagreed in a four-qubit radius scan},pdfauthor={\c{C}a\u{g}{\i}l Benibol},pdfsubject={A reanalysis of the 2022 PHYS 400 project}}
+\hypersetup{pdftitle={Why two ground-state estimates disagreed in a four-qubit radius scan},pdfauthor={\c{C}a\u{g}{\i}l Benibol},pdfsubject={A four-qubit radius scan revisited in 2026}}
 \setlength{\columnsep}{7.3mm}
 \setlength{\parindent}{1em}
 \setlength{\parskip}{1.2pt}
@@ -18,7 +18,7 @@
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\small\itshape A four-qubit radius scan}
-\fancyhead[R]{\small\scshape PHYS 400 \enspace / \enspace 2026}
+\fancyhead[R]{\small University of Cologne \enspace $\cdot$ \enspace 2026}
 \fancyfoot[C]{\thepage}
 \newcommand{\dd}{\mathrm{d}}
 \newcommand{\ket}[1]{\lvert #1\rangle}
@@ -42,7 +42,7 @@
 {\LARGE\bfseries Why two ground-state estimates disagreed\\[3pt]
 in a four-qubit radius scan}\\[9pt]
 {\large\c{C}a\u{g}{\i}l Benibol}\\[2pt]
-{\small A reanalysis of the 2022 PHYS 400 project, Middle East Technical University}
+{\small University of Cologne}
 \end{center}
 \vspace{2pt}
 \begin{center}\begin{minipage}{0.94\textwidth}\small
@@ -52,7 +52,7 @@ In a finite particle model inspired by the Schwarzschild geometry, two calculati
 }]
 
 \section{The comparison}
-The 2022 PHYS 400 project~\cite{project} asked how the lowest kinetic energy of a test particle changes with radius. One calculation diagonalized a matrix. A second used a variational quantum eigensolver (VQE)~\cite{vqe} to search for a circuit state with low mean energy. Some of the plotted points lay well apart.
+The original 2022 study~\cite{project} asked how the lowest kinetic energy of a test particle changes with radius. One calculation diagonalized a matrix. A second used a variational quantum eigensolver (VQE)~\cite{vqe} to search for a circuit state with low mean energy. Some of the plotted points lay well apart.
 
 A simple test comes before any choice of optimizer. If we visit $r=1$, then $0.1$, then $1$ again, should the two visits to $1$ give the same answer? Each point describes a separate static problem, so the exact minimum should depend only on the current inputs. We work out that answer first.
 
@@ -222,7 +222,7 @@ The project provides the \href{https://github.com/Tihulu/400-Project-METU/blob/m
 \begingroup\small
 \begin{thebibliography}{4}
 \setlength{\itemsep}{2pt}
-\bibitem{project} \c{C}. Benibol, \href{https://github.com/Tihulu/400-Project-METU/blob/main/hawkingrad.py}{PHYS 400 project code} and \href{https://github.com/Tihulu/400-Project-METU/blob/main/Project\%20poster\%20400.pdf}{poster}, Middle East Technical University (2022).
+\bibitem{project} \c{C}. Benibol, \href{https://github.com/Tihulu/400-Project-METU/blob/main/hawkingrad.py}{original project code} and \href{https://github.com/Tihulu/400-Project-METU/blob/main/Project\%20poster\%20400.pdf}{poster}, Middle East Technical University (2022).
 \bibitem{vqe} A. Peruzzo et al., A variational eigenvalue solver on a photonic quantum processor, \href{https://doi.org/10.1038/ncomms5213}{Nat. Commun. \textbf{5}, 4213} (2014).
 \bibitem{model} R. Dhaulakhandi and B. K. Behera, Quantum Simulation of Hawking Radiation Using VQE Algorithm on IBM Quantum Computer (2021), Eqs.~(5)--(12).
 \bibitem{geometry} B. Br\"ugmann, Adaptive mesh and geodesically sliced Schwarzschild spacetime in 3+1 dimensions, \href{https://doi.org/10.1103/PhysRevD.54.7361}{Phys. Rev. D \textbf{54}, 7361} (1996).
