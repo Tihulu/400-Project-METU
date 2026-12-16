@@ -1,5 +1,5 @@
 /*
- * PHYS 400 | Normal modes between concentric spherical mirrors.
+ * Normal modes between concentric spherical mirrors.
  * Distances are in M, k = M omega, and the eigenvalue is k^2.
  * solve() uses a 20-sine Rayleigh–Ritz projection for the first four modes.
  * With N=128, 353 comparisons to the notebook's 36-sine, 768-point solver
