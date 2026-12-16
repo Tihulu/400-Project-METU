@@ -46,6 +46,6 @@ cd paper
 tectonic Matched-Cavities.tex
 ```
 
-Alternatif olarak XeLaTeX ile iki kez derle. Kaynakça metnin içindedir. spectrum.pdf ve accuracy.pdf makalenin iki şeklidir. modes.pdf defterdeki dört radyal dalgayı gösterir.
+Alternatif olarak XeLaTeX ile iki kez derle. Kaynakça metnin içindedir. İki sütunlu makalenin Methods bölümünde deneyler sekiz adımda anlatılıyor. Derleme için modes.pdf, spectrum.pdf ve accuracy.pdf dosyalarını LaTeX kaynağıyla aynı klasörde tut. İlk şekil radyal dalgaları, ikinci şekil konum taramasını, üçüncü şekil iki farklı hata deneyini gösteriyor.
 
 Bu çalışmada gökbilimsel veri kullanılmadı. Dış duvarlar arasındaki normal modlardan olay ufku, solucan deliği veya Hawking akısı gözlendiği sonucu çıkarılamaz. Sonuçlar seçilmiş parametre çiftleri ve belirtilen hata varsayımlarıyla sınırlıdır.

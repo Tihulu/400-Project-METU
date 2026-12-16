@@ -1,368 +1,393 @@
-\documentclass[11pt,a4paper]{article}
-\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=14pt]{geometry}
-\usepackage{amsmath,amssymb,booktabs,graphicx}
-\usepackage{fancyhdr}
+\documentclass[10pt,a4paper,twocolumn]{article}
+\usepackage[left=18mm,right=18mm,top=21mm,bottom=21mm,headheight=14pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,fancyhdr}
+\setlength{\columnsep}{7.3mm}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{1.2pt}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{2pt}
+\setlength{\intextsep}{10pt}
+\setlength{\textfloatsep}{10pt}
+\setlength{\dbltextfloatsep}{12pt}
+\renewcommand{\arraystretch}{1.13}
+\renewcommand{\baselinestretch}{1.035}
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\small\itshape Low modes of spherical cavities}
 \fancyhead[R]{\small\scshape PHYS 400 \enspace / \enspace 2026}
 \fancyfoot[C]{\thepage}
-\setlength{\parindent}{1.2em}
-\setlength{\parskip}{2pt}
-\setlength{\abovecaptionskip}{6pt}
-\setlength{\belowcaptionskip}{4pt}
-\setlength{\textfloatsep}{13pt}
-\setlength{\intextsep}{12pt}
-\setlength{\emergencystretch}{1.5em}
-\renewcommand{\arraystretch}{1.1}
 \newcommand{\dd}{\mathrm{d}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\av}[1]{\langle #1\rangle}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{-2.1ex plus -.4ex minus -.2ex}{.9ex}{\normalfont\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-1.6ex plus -.3ex minus -.2ex}{.65ex}{\normalfont\normalsize\bfseries}}
+\newcommand{\wideplot}[3]{%
+ \begingroup\centering
+ \includegraphics[width=.94\textwidth]{#1.pdf}\par
+ \def\@captype{figure}\small
+ \caption{#2}\label{#3}\par\endgroup\vspace{10pt}}
+\newenvironment{localtable}{\par\addvspace{8pt}\begingroup\def\@captype{table}\centering\small\setlength{\tabcolsep}{3.3pt}}{\par\endgroup\addvspace{8pt}}
+\makeatother
+\newcommand{\step}[2]{\subsection*{Step #1\enspace #2}}
+\raggedbottom
 \begin{document}
-\thispagestyle{plain}
+\twocolumn[{
 \begin{center}
-{\small\scshape Research draft \enspace $\cdot$ \enspace 16 December 2026}\\[15pt]
-{\LARGE\bfseries Resolving matched spherical cavities\\[4pt] with a dipole mode}\\[11pt]
-{\large \c{C}a\u{g}{\i}l Benibol}\\[3pt]
+{\small\scshape Research draft \enspace $\cdot$ \enspace 16 December 2026}\\[10pt]
+{\LARGE\bfseries Can a dipole mode distinguish spherical cavities\\[3pt]
+with matching radial frequency ratios?}\\[9pt]
+{\large\c{C}a\u{g}{\i}l Benibol}\\[2pt]
 {\small PHYS 400 project extension}
 \end{center}
-\begin{abstract}
-\noindent
-Can a few normal frequencies distinguish a change of position from a change of exterior metric?
-We study a massless scalar between reflecting spherical walls in Schwarzschild and Damour--Solodukhin exteriors.
-With the proper width fixed and the frequency scale unknown, we find two pairs of cavities whose first two normalized radial ratios agree.
-For these pairs the next radial ratio differs by only $2.53\times10^{-7}$ and $1.50\times10^{-8}$, whereas a dipole ratio differs by $2.42\times10^{-3}$ and $1.28\times10^{-3}$.
-With independent log-frequency errors of $3\times10^{-4}$ and radius fitted separately in each geometry, adding the dipole gives balanced accuracies of $91.5\%$ and $73.0\%$.
-Allowing the fitted width to vary by up to $5\%$ substantially reduces the noiseless separation.
-A second experiment encodes four sine functions on two qubits and tests variational circuits under finite sampling.
-Independent one-percent readout flips nearly erase the ideal dipole advantage at 4,096 shots per setting.
-These results quantify the roles of mode choice, geometry calibration and measurement noise in a finite inverse problem.
-\end{abstract}
+\vspace{2pt}
+\begin{center}\begin{minipage}{0.94\textwidth}
+\small
+\noindent\textbf{Abstract.}
+A wave trapped between two spherical mirrors can have the same frequency ratios in two different geometries.
+We ask which additional measurement best separates them.
+We first calculate the standing waves of a massless scalar field in a Schwarzschild exterior.
+We then find two pairs of Schwarzschild and Damour--Solodukhin cavities whose first three radial frequencies agree after rescaling.
+For each pair we compare two choices for a fourth measurement, the next radial frequency and the lowest dipole frequency.
+With the mirror separation known and simulated frequency errors of about $0.03\%$, the dipole identifies the correct model in $91.5\%$ and $73.0\%$ of trials. The fourth radial mode gives about $50\%$.
+Allowing the separation to vary by up to $5\%$ makes the two models much harder to distinguish.
+A separate two-qubit simulation shows how errors in reading the qubits can hide the dipole signal.
+\end{minipage}\end{center}\vspace{7pt}
+}]
+\thispagestyle{plain}
+\section{Introduction}
 
-\section{What can one clock determine?}
+Imagine two concentric spherical mirrors. A wave travels between them and reflects from both surfaces. Only certain frequencies fit between the mirrors. If we could measure a few of these frequencies, could we work out where the mirrors are and how gravity affects the wave?
 
-A single static observer can record several mode frequencies with the same unknown conversion factor.
-Dividing by the fundamental removes that factor, but two distinct cavities can then agree on the measured ratios.
-Given three radial frequencies and the option to measure one more mode, should the observer resolve the fourth radial oscillation or change angular sector?
+There is a calibration problem. An observer whose clock runs twice as fast records half the frequency for every mode. Taking ratios removes that common factor. It also discards a clue to the location of the mirrors. We therefore ask what we can learn from the \emph{pattern} of the frequencies alone.
 
-Reflecting walls have been used to regulate black-hole field thermodynamics~\cite{walls}.
-Damour and Solodukhin proposed a horizonless comparison geometry~\cite{DS}, whose wave propagation has also been studied in the context of echoes~\cite{echo}.
-Related cavity calculations compare Casimir energies across geometries~\cite{sorge}.
-The use of several angular sectors has a precedent in inverse radial spectral theory~\cite{inverse}.
-Here we restrict the data to a small number of modes and fit low-dimensional model families.
+A radial mode has the same value in every direction at a given radius. A dipole mode changes sign between opposite hemispheres. It responds to an extra term in the wave equation. This difference suggests a practical choice. Once we have three radial frequencies, should we measure a fourth radial mode or the first dipole?
 
-We first locate a nonmonotone radial ratio and construct ambiguous positions.
-We then deliberately match two radial ratios across geometries and test an extra observable.
-Finally, we quantify the numerical and measurement errors in a circuit implementation of the forward calculation.
-Only the metric between the walls enters this experiment. Nothing in that interval specifies the global continuation through the inner boundary.
+Reflecting walls have been used to study fields near black holes~\cite{walls}. The Damour--Solodukhin metric provides a related exterior with a different clock rate~\cite{DS,echo}. Earlier work also examined cavity energies in other geometries~\cite{sorge} and the use of angular modes to recover radial potentials~\cite{inverse}. Here we deliberately seek cases where a few radial measurements agree.
 
-\section{Field equation and cavity calibration}
+\section{Methods}
+\label{sec:methods}
 
-Use $G=c=\hbar=1$ and let $R$ be the areal radius. In terms of $x=R/M$ the line element is
+We first predict the frequencies from a known geometry. We then reverse the question and fit a geometry to simulated frequencies. Finally, we use simulated quantum circuits to test how accurately we can compute the ratios.
+
+All data are synthetic. We know the geometry behind each trial, so we can count how often our method recovers the correct model.
+
+\newpage
+\step{1}{Choose the geometry and the walls}
+
+We use units with $G=c=\hbar=1$. A sphere of radius $R$ has area $4\pi R^2$. We measure distance in units of a common length $M$ and write $x=R/M$. The metric is
+\begin{align}
+ \dd s^2 &=-A\,\dd t^2+\frac{\dd R^2}{B}+R^2\dd\Omega^2,\label{metric}\\
+ A(x)&=1-\frac{2p}{x},\qquad B(x)=1-\frac{2}{x}.\nonumber
+\end{align}
+Here $A$ determines the rate of a stationary clock, $B$ sets radial distances and $\dd\Omega^2$ describes a unit sphere. Coordinate time $t$ agrees with a clock at infinity.
+
+We vary $p$ while keeping $B$ fixed. For Schwarzschild (S), $p=1$. For the Damour--Solodukhin exterior (DS), $p=1/(1+\lambda^2)$ after normalizing time at infinity. We use $\lambda=0.1$ unless stated otherwise. The control $p=0$ sets all clock rates equal. The common scale $M$ comes from the spatial metric. The mass parameter inferred from distant orbits is $pM$.
+
+Both mirrors lie at $x>2$. We choose the inner radius $x_i=2+d$ and find the outer radius $x_o$ by fixing one of two lengths,
 \begin{equation}
- \dd s^2=-A\,\dd t^2+B^{-1}\dd R^2+R^2\dd\Omega^2,\qquad
- A=1-\frac{2p}{x},\qquad B=1-\frac2x .
- \label{eq:metric}
+ w=\int_{x_i}^{x_o}\frac{\dd x}{\sqrt B},\qquad
+ X=\int_{x_i}^{x_o}\frac{\dd x}{\sqrt{AB}}.
+ \label{eq:lengths}
 \end{equation}
-Schwarzschild corresponds to $p=1$. Adding $\lambda^2$ to the Schwarzschild lapse squared and normalizing it to unity at infinity gives $p=(1+\lambda^2)^{-1}$ for the Damour--Solodukhin exterior.
-We hold the spatial scale $M$ fixed. The $1/R$ coefficient of $-g_{tt}$ instead defines a Keplerian mass parameter $pM$.
-The control $p=0$ sets all static clock rates equal.
+The proper width $w=L/M$ is the distance measured with radial rulers. The optical length $X$ is the time a radial light ray takes to cross the cavity in units of $M$, as timed from infinity. The two quantities need not stay fixed together when we move the walls.
 
-For inner radius $x_i=2+d$ with $d>0$, set $x_o=2+b$ and fix either the proper width $w$ or the optical length $X$,
+\textbf{A worked example.} In Schwarzschild, set $x_i=2.2$ and $w=4$. Solving the first integral in Eq.~\eqref{eq:lengths} gives $x_o=4.50502$. Substituting these walls into the second integral gives $X=7.36050$. We return to this example when we calculate frequencies and encode the matrix on qubits.
+\twocolumn[{
+\wideplot{modes}{Standing waves between the mirrors at $x_i=2.2$ and $w=4$ in Schwarzschild. The horizontal axis measures the fraction of the optical path. (a) The dipole feels an extra potential. (b) Each radial wave is drawn about its own dotted line. The first wave has no interior zero. The fourth has three.}{fig:waves}
+}]
+
+\step{2}{Turn the wave equation into a matrix}
+
+We use a massless scalar field $\Phi$ satisfying the Klein--Gordon equation $\Box\Phi=0$. We separate its time, angular and radial dependence,
 \begin{equation}
- w=\frac{L}{M}=\int_{x_i}^{x_o}\frac{\dd x}{\sqrt B},\qquad
- \xi(x)=\int_{x_i}^{x}\frac{\dd x'}{\sqrt{A B}},\qquad X=\xi(x_o).
+ \Phi=e^{-i\omega t}Y_{\ell m}(\theta,\phi)\frac{u(R)}{R}.
 \end{equation}
-The proper-width constraint is $w=F(b)-F(d)$ with
-$F(s)=\sqrt{s(s+2)}+2\,\mathrm{arsinh}\sqrt{s/2}$. In Schwarzschild, $X=b-d+2\log(b/d)$.
-All surfaces remain outside $x=2$.
+The angular function $Y_{\ell m}$ is a spherical harmonic. We need only the radial sector $\ell=0$ and the dipole sector $\ell=1$. The factor $1/R$ simplifies the radial derivative.
 
-The massless minimally coupled field obeys $\Box\Phi=0$.
-With $\Phi=e^{-i\omega t}Y_{\ell m}u(R)/R$, the identity $\dd^2x/\dd\xi^2=(AB)'/2$ gives the dimensionless operator
+Let $\xi$ be the optical distance from the inner wall. It runs from $0$ to $X$, with $\dd x/\dd\xi=\sqrt{AB}$. Differentiating once more gives $\dd^2x/\dd\xi^2=(AB)'/2$, where the prime denotes an $x$ derivative. Substitution gives the radial Hamiltonian
 \begin{align}
  H_\ell u&=\left[-\frac{\dd^2}{\dd\xi^2}+U_\ell(x)\right]u=k^2u,
- & u(0)&=u(X)=0,\qquad k=M\omega, \label{eq:H}\\
- U_\ell(x)&=\frac{A\ell(\ell+1)}{x^2}+\frac{(AB)'}{2x}
- =\frac{A\ell(\ell+1)}{x^2}+\frac{(1+p)x-4p}{x^4} .
- \nonumber
+ \label{eq:H}\\
+ U_\ell(x)&=\frac{A\ell(\ell+1)}{x^2}+\frac{(AB)'}{2x}.
+ \label{eq:U}
 \end{align}
-The prime denotes an $x$ derivative.
-The positive square root gives a normal frequency.
-For unit lapse the spatial test-particle operator $-\Delta_\Sigma/(2m)$ has energies $k^2/(2mM^2)$.
-This distinct conversion reproduces the earlier spatial calculation at $m=1$, $M=5$, $w=4$, $x_i=2.2$ and 256 interior points, giving $0.0130380469$.
+We impose $u(0)=u(X)=0$ at the mirrors. The two angular sectors differ by $U_1-U_0=2A/x^2$ (Fig.~\ref{fig:waves}a). The dipole therefore responds directly to $A$.
 
-\subsection{The two ends of the radial scan}
+We divide the optical path into $N+1$ equal intervals of length $h=X/(N+1)$. Write $u_j=u(jh)$ and $U_j=U_\ell(x(jh))$. Approximating the second derivative with three adjacent points gives
+\begin{equation}
+ (H_\ell u)_j=\frac{2u_j-u_{j-1}-u_{j+1}}{h^2}+U_j u_j .
+ \label{eq:fd}
+\end{equation}
+Only the $N$ interior values are unknown. Each row of the matrix therefore has at most three nonzero entries.
 
-Let $k_{n\ell}$ denote radial index $n\geq1$ in angular sector $\ell$ and define
+\step{3}{Extract and check the frequencies}
+
+We sort the eigenvalues from smallest to largest. Each eigenvalue is $k^2=(M\omega)^2$, so we take its positive square root. We write $k_{n\ell}$ for the $n$th frequency in sector $\ell$, starting at $n=1$ (Fig.~\ref{fig:waves}b).
+
+To check the grid error we halve $h$ and combine the two estimates as $(4k_{h/2}-k_h)/3$. This cancels the leading error proportional to $h^2$. We also solve the continuous equation independently. Writing $u=r\sin\vartheta$ and $\dd u/\dd\xi=kr\cos\vartheta$ gives
+\begin{equation}
+ \frac{\dd\vartheta}{\dd\xi}=k-\frac{U_\ell}{k}\sin^2\vartheta .
+ \label{eq:phase}
+\end{equation}
+Starting with $\vartheta(0)=0$, we adjust $k$ until $\vartheta(X)=n\pi$. This counts half-waves directly and avoids the matrix approximation.
+
+\step{4}{Choose ratios and find matches}
+
+For a free wave between two walls, $k_{n0}=n\pi/X$. We use this simple sequence as the reference and define
 \begin{equation}
  q_n=\frac{k_{n0}}{n k_{10}},\qquad D=1-q_2,\qquad
- \chi=\frac{k_{11}}{k_{10}} .
+ \chi=\frac{k_{11}}{k_{10}}.
+ \label{eq:ratios}
 \end{equation}
-For $p=1$ and fixed $w$, $D\to0$ as $d\to\infty$ because $X\to w$ and $U_0\to0$ uniformly.
-The inner limit $d\to0$ is less immediate. The outer wall approaches a finite radius and $X\to\infty$.
-Write $y=X-\xi$ and $s=x-2$. Then $y=b-s+2\log(b/s)$ implies $s\le b\exp[(b-y)/2]$.
-Thus $U_0=2s/(2+s)^4$ decays at least exponentially in $y$, with a bound independent of small $d$.
+In our example, the first two frequencies are $0.453760$ and $0.866302$. Hence
+\[
+ q_2=\frac{0.866302}{2\times0.453760}=0.95458 .
+\]
+The second frequency is $4.54\%$ below twice the first. The dipole ratio $\chi$ compares the lowest frequencies of two angular sectors. Any common clock factor cancels from these ratios.
 
-For a normalized linear combination of the first $n$ empty-box sine modes, Cauchy--Schwarz and $|\sin z|\le |z|$ bound its squared amplitude by $2\pi^2 y^2\sum_{j=1}^n j^2/X^3$.
-Positivity of $U_0$ and the min--max principle give
+\textbf{Experiment A.} We move the inner wall and record $D$. We first keep $w=4$, then keep $X$ fixed, then repeat with equal clock rates at $w=4$.
+
+\textbf{Experiment B.} Within Schwarzschild we choose $x_i=2.001$. We look on the other side of the peak in $D$ for a second position with the same $q_2$. We then compare their $q_3$ values.
+
+\textbf{Experiment C.} We let S and DS choose different inner radii at $w=4$. We tune the two radii until both $q_2$ and $q_3$ agree. We reserve $q_4$ and $\chi$ for testing the two models after this fit.
+\clearpage
+\step{5}{Fit the models to noisy frequencies}
+
+We now ask how often an observer would choose the correct geometry in Experiment C. We use four frequencies per trial. The first three are radial. For the last measurement we choose either the fourth radial frequency or the lowest dipole frequency.
+
+We add independent Gaussian errors of mean zero and standard deviation $\sigma$ to the logarithm of each frequency. For small errors, $\sigma=0.0003$ represents a typical fractional error of $0.03\%$. We form the ratios only after adding noise.
+
+The three ratios share the same denominator. An overestimate of the fundamental therefore lowers all three ratios together. To account for this correlation, we write
+\begin{align}
+ y&=(\log q_2,\log q_3,\log f)^T,\quad f=q_4\text{ or }\chi,\nonumber\\
+ C&=\sigma^2(I+\mathbf{1}\mathbf{1}^T),\quad
+ W=I-\mathbf{1}\mathbf{1}^T/6 ,
+ \label{eq:weight}
+\end{align}
+where $\mathbf{1}=(1,1,1)^T$. Here $C$ is the covariance of $y$. Multiplying by $W$ removes the correlation because $WCW^T=\sigma^2 I$.
+
+For each model we search over the inner wall position $0.04\le d\le0.8$. We keep $w=4$ and minimize the distance
 \begin{equation}
- 0\le k_{n0}^2-\left(\frac{n\pi}{X}\right)^2
- \le \frac{2\pi^2}{X^3}\left(\sum_{j=1}^n j^2\right)
- \int_0^X y^2 U_0(y)\,\dd y .
+ \rho=\|W(y_{\rm obs}-y_{\rm model})\|_2 .
+ \label{eq:distance}
 \end{equation}
-The integral stays bounded. Hence $k_{n0}=(n\pi/X)[1+O(X^{-1})]$ for fixed $n$, so $D\to0$ also in this limit.
-A positive interior value implies an interior maximum. This argument leaves its uniqueness open.
+We choose the model with the smaller minimum. We run 2,000 trials for each true geometry and average the two correct selection rates. This is the \emph{balanced accuracy}. Guessing at random gives $50\%$ on average.
 
-\subsection{Numerical checks and the position of the peak}
+We separately test the role of the width using exact, noise-free frequencies from S. We fit DS once with $w=4$ and once with $3.8\le w\le4.2$. We compare the two minimum distances $\rho$.
 
-At spacing $h=X/(N+1)$ the centered difference matrix has diagonal $2/h^2+U_\ell$ and adjacent entries $-1/h^2$.
-We combine frequencies on $N$ and $2N+1$ interior points as $(4k_{h/2}-k_h)/3$.
-An independent continuum check integrates the Pr\"ufer equation
-$\dd\theta/\dd\xi=k-(U_\ell/k)\sin^2\theta$
-from $\theta(0)=0$ and solves $\theta(X)=n\pi$ in the variable $\log(x-2)$.
-This check avoids inversion of the optical grid.
+\step{6}{Represent the Hamiltonian on qubits}
 
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\linewidth]{spectrum.pdf}
-\caption{Left, the choice of length held fixed changes the location and height of the peak. The unit-lapse control keeps the spatial metric. Right, two Schwarzschild positions A and B have equal $q_2$ and distinct $q_3$ at $w=4$. Horizontal scales are logarithmic.}
-\label{fig:scan}
-\end{figure}
+A qubit can be measured along three axes, represented by the Pauli matrices $X$, $Y$ and $Z$. The identity $I$ leaves a qubit unchanged. In a product such as $IX=I\otimes X$, the rightmost symbol acts on the least significant bit. In this context the letter $X$ denotes the Pauli matrix.
 
-A logarithmic search over $-20\le\log d\le\log8$ followed by bounded minimization of $q_2$ on the $511/1023$ grid pair gives peak $100D$ values of $0.793$, $2.646$, $7.527$ and $17.182$ for $w=1,2,4,8$.
-At $w=4$ the peak lies near $x_i=2.008424$.
-Fixing $X=7.360496$ instead, calibrated at $x_i=2.2$ and $w=4$, gives $100D=4.650$ near $x_i=2.14074$ (Fig.~\ref{fig:scan}).
-The different maxima separate the effect of the moving optical interval from that of the potential sampled within it.
-\section{Inferring position and geometry from a few frequencies}
-\label{sec:inverse}
+We first label the grid points in binary~\cite{pauli}. With $q$ qubits we can label $N=2^q$ points. Products of $q$ Pauli or identity matrices form an orthogonal basis. This gives
+\begin{equation}
+ H=\sum_P c_P P,\qquad c_P=\frac{\operatorname{Tr}(PH)}{2^q}.
+ \label{eq:pauli}
+\end{equation}
 
-\subsection{Two positions with the same radial ratio}
+For example, four interior points correspond to $\ket{00}$, $\ket{01}$, $\ket{10}$ and $\ket{11}$. Put $t_h=1/h^2$. The terms that couple adjacent points are
+\begin{equation}
+ H_{\rm off}=-t_h\left(IX+\frac{XX+YY}{2}\right).
+ \label{eq:hopping}
+\end{equation}
+The $IX$ term connects the first two and last two points. The other terms connect the middle pair. Their contributions to the unwanted link from $\ket{00}$ to $\ket{11}$ cancel. In our example $t_h=(5/7.36050)^2=0.46145$, so the $XX$ and $YY$ coefficients are both $-0.23073$. The diagonal entries use $II$, $IZ$, $ZI$ and $ZZ$.
 
-Suppose a single clock resolves several modes but the overall frequency
-scale is unknown. The ratios $q_n=k_{n0}/(n k_{10})$ remove any common
-multiplicative calibration. This also discards information about position.
-At $w=L/M=4$ in Schwarzschild (S), we chose $x_{\rm in}=2.001$ and
-solved for a second radius with the same $q_2$ on the opposite side of
-its minimum. The second solution lies at $x_{\rm in}\simeq2.04435767$.
-Both have $q_2=0.93253457$ to eight decimal places, whereas $q_3$ takes
-the values $0.91171990$ and $0.92151203$. Thus a third radial mode
-resolves this particular ambiguity. With absolute calibration and known
-$M$, even the fundamentals $k_{10}=0.2126663$ and $0.3591863$ would
-distinguish the two positions.
+\step{7}{Estimate the first four modes}
 
-\subsection{Matching two radial ratios across geometries}
+For the variational calculation we change what the two bits label. Each of the four states now stands for a sine function that vanishes at both walls. A superposition combines those functions into a trial wave. This lets two qubits describe a wave sampled at many positions.
 
-We next allowed the two models to place their inner walls independently
-while retaining a common proper width. We compared S with the
-Damour--Solodukhin (DS) exterior at $p=(1+\lambda^2)^{-1}$ and
-$\lambda=0.1$. The models share a spatial metric at a given $x$, but
-their clock rates differ. In each model we sampled 180 logarithmically
-spaced values of $d=x_{\rm in}-2$ between $0.04$ and $0.8$. We
-interpolated the S value of $q_3$ at the DS value of $q_2$, then used
-sign changes of the residual to initialize a simultaneous root search
-in the two radii. This procedure can miss tangential intersections.
+With $K$ sines and $N=768$ points for the potential, the projected Hamiltonian is
+\begin{align}
+ S_{ia}&=\sqrt{\frac{2}{N+1}}\sin\frac{ia\pi}{N+1},\nonumber\\
+ H^{(K)}_{ij}&=\delta_{ij}\left(\frac{i\pi}{X}\right)^2+
+ \sum_{a=1}^N S_{ia}U_aS_{ja} .
+ \label{eq:sine}
+\end{align}
+Here $i,j=1,\ldots,K$ label sines and $a$ labels a grid point. Each sine has a known second derivative, which gives the first term exactly. We apply Eq.~\eqref{eq:pauli} again to this new matrix with $K=4$.
 
-We refined both matches with 36 sine functions and 768 interior
-quadrature points. Independent Pr\"ufer integration reproduced the
-individual ratios to within $2\times10^{-12}$.
-Table~\ref{tab:inv-matches} compares the next radial ratio $q_4$ with
-the dipole ratio $\chi=k_{11}/k_{10}$. The dipole samples the additional
-potential $2A/x^2$. A separate comparison of two stationary clocks
-would give $Z=\sqrt{A(x_{\rm in})/A(x_{\rm out})}$.
+There are six ways to pair four basis states. For each pair, a controlled $R_y$ rotation and basis changes mix the two amplitudes while preserving their total squared norm. We start all six angles at zero. A classical optimizer varies the angles to lower the mean of $H^{(4)}$ for the trial states.
 
-\begin{table}[htbp]
-\centering
-\small
-\setlength{\tabcolsep}{3pt}
-\caption{Matched cavities at $w=4$. Each pair shares $q_2$ and $q_3$
-to the precision shown. The absolute frequencies differ.}
-\label{tab:inv-matches}
-\begin{tabular}{@{}lrrrrrr@{}}
+The \textbf{variational quantum eigensolver (VQE)} finds the lowest mode by minimizing the mean for one state~\cite{VQE}. \textbf{Subspace search (SSVQE)} sends four mutually orthogonal starting states through the same circuit. It gives the largest weight to the first state so that lower frequencies come first~\cite{SS}. \textbf{Variational quantum deflation (VQD)} finds the modes in sequence and penalizes overlap with modes already found~\cite{VQD}.
+
+\step{8}{Simulate the final measurements}
+
+With the SSVQE angles fixed, we measure $ZZ$, $XX$, $XZ$, $ZX$ and $YY$. Each repetition gives two bits. For $ZZ$, equal bits give $+1$ and unequal bits give $-1$. We average these values, weight them by the Pauli coefficients and sum to estimate $k^2$. Taking square roots gives the frequencies used in each ratio.
+
+For this test both positions are fixed. We assign a measured ratio to the closer of the two predicted values. This isolates the effect of reading the circuit from the uncertainty in fitting a wall position.
+
+Each setting uses 256, 1,024, 4,096 or 16,384 repetitions, called shots. A ratio needs two states, so 4,096 shots per setting cost 40,960 shots for one ratio.
+
+We compare ideal readout with an independent probability $e=0.01$ of reading each bit incorrectly. A flip reverses the sign assigned to that bit. The average product of $m$ signs is multiplied by $(1-2e)^m$. We divide by this factor to test how much a perfect calibration of $e$ can recover.
+\twocolumn[{
+\wideplot{spectrum}{How the frequency pattern changes with position. (a) Fixing light travel time moves the peak to the right. The dotted curve shows the equal-clock control. (b) At A and B the blue points have the same height. The orange points separate the two positions. Both horizontal axes show $d=x_i-2$ on a logarithmic scale.}{fig:scan}
+}]
+\section{Results}
+
+\subsection{A. Moving the walls}
+
+For a proper width $w=4$, the second radial frequency falls furthest below twice the first at $x_i\simeq2.00842$. The shortfall is $7.527\%$ (Fig.~\ref{fig:scan}a). Wider cavities give larger peak values in the range we tested.
+
+\begin{localtable}
+\caption{Peak deviations for four proper widths and one fixed optical length.}
+\label{tab:peaks}
+\begin{tabular}{@{}lrrr@{}}
 \toprule
-Pair & $x_{\rm in}$ & $q_2$ & $q_3$ & $q_4$ & $\chi$ & $Z$ \\
+Fixed quantity & $x_i$ at peak & $X$ & $100D$ (\%)\\
 \midrule
-1 S  & 2.099284 & .94273451 & .93334615 & .930075658 & 1.175890 & .299830 \\
-1 DS & 2.087087 & .94273451 & .93334615 & .930075405 & 1.178312 & .312011 \\
-2 S  & 2.305035 & .96250926 & .95584117 & .953527273 & 1.140062 & .478373 \\
-2 DS & 2.293658 & .96250926 & .95584117 & .953527258 & 1.141344 & .485273 \\
+$w=1$ & 2.01213 & 5.879 & 0.793\\
+$w=2$ & 2.01194 & 8.450 & 2.646\\
+$w=4$ & 2.00842 &12.455 & 7.527\\
+$w=8$ & 2.00271 &19.744 &17.182\\
+$X=7.36050$ & 2.14074 &7.3605 &4.650\\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{localtable}
 
-We continued both roots across all nine combinations of
-$w\in\{3.8,4,4.2\}$ and $\lambda\in\{0.08,0.10,0.12\}$.
-Over the 18 retuned pairs, $|\Delta q_4|$ ranged from
-$4.55\times10^{-9}$ to $5.82\times10^{-7}$, and $|\Delta\chi|$
-from $7.57\times10^{-4}$ to $3.69\times10^{-3}$. An independent
-finite-difference calculation gave a maximum absolute mismatch below
-$5\times10^{-11}$ in the two fitted ratios. These comparisons assume that
-the width is known for each pair.
+Keeping $X$ at the value from Step 1 moves the peak to $x_i\simeq2.14074$ and lowers it to $4.650\%$. The two scans pass through the same reference cavity but move the outer wall differently.
 
-\subsection{Frequency errors and uncertainty in the width}
+Why is there a peak? Far from the central object the potential becomes weak. At the other extreme the optical path grows, while the strongest part of the potential stays near the outer wall. The waves are small there because they vanish at the wall. Both limits bring the frequency ratios back toward those of a free wave. Appendix~\ref{app:bound} gives the bound behind this argument.
 
-We modeled independent Gaussian errors of standard deviation $\sigma$
-in the logarithms of four measured frequencies. The fourth measurement
-used either the next radial mode or the first dipole. For
-$y=(\log q_2,\log q_3,\log h)^T$ with $h\in\{q_4,\chi\}$, the shared
-fundamental induces covariance
-$C=\sigma^2(I+\mathbf{1}\mathbf{1}^T)$, where $\mathbf{1}=(1,1,1)^T$.
-Applying $W=I-\mathbf{1}\mathbf{1}^T/6$ gives $WCW^T=\sigma^2 I$.
+\subsection{B. Two positions share one ratio}
 
-At $w=4$ we generated 2,000 realizations per true model, pair and
-condition, reusing the same standard normal draws across measurement
-choices and error scales. Each model independently fitted its radius by
-minimizing $\|W(y_{\rm obs}-y_{\rm model})\|_2$ along a polygonal curve
-with 1,024 segments uniform in $\log d$. We selected the nearer curve.
-Halving the segment count changed balanced accuracy by at most
-$0.075$ percentage points. The dipole improved discrimination in both
-pairs, with a larger gain in the first
-(Table~\ref{tab:inv-noise}). These synthetic errors describe frequency
-measurements independently of any circuit sampling model.
+The blue curve in Fig.~\ref{fig:scan}b takes the same value at two positions on opposite sides of its minimum. At $x_i=2.001$ and $x_i\simeq2.04435767$, the common value is $q_2\simeq0.93253457$. The two values of $q_3$ are $0.911720$ and $0.921512$. The third frequency therefore resolves this ambiguity.
 
-\begin{table}[htbp]
-\centering
-\small
-\caption{Balanced accuracy (\%) at known width, with $q_2$ and $q_3$
-in every fit. Each entry uses 4,000 trials. The Monte Carlo standard
-error is at most 0.80 percentage points.}
-\label{tab:inv-noise}
+With absolute calibration, $k_{10}$ alone separates A ($0.212666$) from B ($0.359186$).
+
+\subsection{C. Two geometries share two ratios}
+
+We found two pairs of S and DS cavities with matching $q_2$ and $q_3$. Table~\ref{tab:matches} shows the effect of adding a fourth measurement.
+
+\begin{localtable}
+\caption{Two matches at $w=4$ and $\lambda=0.1$. The last two rows compare the absolute differences between the models. The fit used only $q_2$ and $q_3$.}
+\label{tab:matches}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Quantity & Pair 1 & Pair 2\\
+\midrule
+$x_i$ in S  &2.09928395 &2.30503535\\
+$x_i$ in DS &2.08708666 &2.29365773\\
+Shared $q_2$ &0.94273451 &0.96250926\\
+Shared $q_3$ &0.93334615 &0.95584117\\
+\midrule
+$q_4$ in S &0.930075658 &0.953527273\\
+$q_4$ in DS &0.930075405 &0.953527258\\
+$\chi$ in S &1.175890 &1.140062\\
+$\chi$ in DS &1.178312 &1.141344\\
+\midrule
+$|\Delta q_4|$ &$2.53\times10^{-7}$ &$1.50\times10^{-8}$\\
+$|\Delta\chi|$ &$2.42\times10^{-3}$ &$1.28\times10^{-3}$\\
+\bottomrule
+\end{tabular}
+\end{localtable}
+
+For pair 1, the fourth radial ratios first differ in the seventh decimal place. The dipole ratios differ in the third. The dipole samples the extra angular term in Eq.~\eqref{eq:U}, which depends directly on $A$.
+
+We refitted the radii at all nine combinations of $w\in\{3.8,4,4.2\}$ and $\lambda\in\{0.08,0.10,0.12\}$. Across 18 matches, $|\Delta q_4|$ ranged from $4.55\times10^{-9}$ to $5.82\times10^{-7}$, while $|\Delta\chi|$ ranged from $7.57\times10^{-4}$ to $3.69\times10^{-3}$.
+
+An independent clock comparison would supply another observable. For pair 1 the ratio of inner to outer clock rates, $Z=\sqrt{A(x_i)/A(x_o)}$, is $0.29983$ in S and $0.31201$ in DS. We excluded this information from the frequency tests.
+\twocolumn[{
+\wideplot{accuracy}{The two experiments use different sources of error. (a) We add noise to each frequency and refit the inner radius in each model. (b) We keep both radii fixed and repeat the circuit measurements for pair 1. The horizontal dotted line marks the $50\%$ chance level.}{fig:acc}
+}]
+
+\subsection{How well does the dipole work?}
+
+With width known, we fit the position using the first three radial frequencies and one extra mode. At $\sigma=0.0003$, the dipole gives the correct geometry in about 91 out of 100 trials for pair 1 and 73 out of 100 for pair 2. A fourth radial frequency leaves both pairs near chance (Fig.~\ref{fig:acc}a).
+
+\begin{localtable}
+\caption{Balanced accuracy in percent after fitting the radius. Each entry uses 4,000 trials. The standard error from sampling is at most 0.8 percentage points.}
+\label{tab:fit}
 \begin{tabular}{@{}lrrrr@{}}
 \toprule
-& \multicolumn{2}{c}{Pair 1} & \multicolumn{2}{c}{Pair 2} \\
+&\multicolumn{2}{c}{Pair 1}&\multicolumn{2}{c}{Pair 2}\\
 \cmidrule(lr){2-3}\cmidrule(l){4-5}
-$\sigma$ & $q_4$ & $\chi$ & $q_4$ & $\chi$ \\
+$\sigma$ & $q_4$ & $\chi$ & $q_4$ & $\chi$\\
 \midrule
-$10^{-4}$       & 50.150 & 100.000 & 50.350 & 96.675 \\
-$3\times10^{-4}$ & 50.050 & 91.475 & 50.375 & 73.025 \\
-$10^{-3}$       & 49.975 & 66.125 & 50.700 & 58.525 \\
+$0.0001$ &50.15 &100.00 &50.35 &96.68\\
+$0.0003$ &50.05 &91.48 &50.38 &73.03\\
+$0.0010$ &49.98 &66.13 &50.70 &58.53\\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{localtable}
 
-Finally, we fitted DS to the noiseless S targets using the dipole.
-With only the radius free, the residual norms were $8.09\times10^{-4}$
-and $3.64\times10^{-4}$ for pairs 1 and 2. Allowing
-$3.8\leq w\leq4.2$ in a local least-squares fit reduced the norms to
-$2.775\times10^{-6}$ and $1.52\times10^{-5}$ at $w=3.91362$ and
-$3.94022$, respectively. Both residuals fall below the smallest error
-scale tested. An independent constraint on the cavity width is therefore
-important when interpreting the advantage of angular information.
-\clearpage
-\section{From the radial operator to simulated qubits}
+\subsection{What if the wall separation is uncertain?}
 
-\subsection{Two encodings and their errors}
+We now take the noise-free Schwarzschild frequencies as the target and give DS a second adjustable quantity, the proper width. For pair 1, the minimum distance $\rho$ falls from $8.09\times10^{-4}$ to $2.77\times10^{-6}$ when DS can use $w=3.91362$. For pair 2, it falls from $3.64\times10^{-4}$ to $1.52\times10^{-5}$ at $w=3.94022$.
 
-For $N=2^q$ interior points, computational basis states can label spatial addresses.
-Orthogonality of Pauli strings gives
-\begin{equation}
- H=\sum_{P\in\{I,X,Y,Z\}^{\otimes q}} c_P P,\qquad
- c_P=2^{-q}\operatorname{Tr}(P H).
-\end{equation}
-For two qubits the off-diagonal part is
-$-h^{-2}[I\otimes X+(X\otimes X+Y\otimes Y)/2]$.
-In particular, the last two products cancel the spurious $00\leftrightarrow11$ link.
-More generally, adjacent binary addresses differ on a suffix of $m$ bits.
-Each suffix contributes $2^{m-1}$ strings of $X$ and $Y$ with even $Y$ count because the hopping coefficient is constant.
-Together with at most $N$ diagonal strings the total is bounded by $2N-1$. We compute the coefficients by Walsh sums, exploiting the structure of tridiagonal matrices~\cite{pauli}.
+In both cases a change of less than $2.2\%$ in width lets DS fit the dipole data closely. The remaining distance falls below even the smallest noise scale in Table~\ref{tab:fit}. We therefore need an independent width constraint before applying the rates in Table~\ref{tab:fit}.
 
-At $x_i=2.2$, $w=4$, $p=1$, $\ell=0$, the largest relative error in the first four frequencies of the unextrapolated grid falls from $2.24\times10^{-2}$ at $q=4$ to $3.89\times10^{-7}$ at $q=12$.
-On a complex test vector at $q=12$, the relative norm difference between the Pauli sum and the original matrix action was below $10^{-11}$.
+\subsection{Does the four-sine model suffice?}
 
-For variational estimation we instead encode the first $K=4$ sine functions on two qubits.
-For $a=1,\ldots,N$ and $i=1,\ldots,K$ the projected matrix is
-\begin{equation}
- H^{(K)}_{ij}=\delta_{ij}(i\pi/X)^2+\sum_{a=1}^N S_{ia}U_\ell(x_a)S_{ja},
- \qquad S_{ia}=\sqrt{\frac{2}{N+1}}\sin\frac{ia\pi}{N+1}.
-\end{equation}
-The kinetic term is exact in this basis. We use $N=768$ for potential quadrature.
-Across the eleven test operators (the reference, A and B, and two angular sectors in each matched cavity), the largest relative error over the first four frequencies is $1.25\times10^{-4}$ at $K=4$, $1.28\times10^{-7}$ at $K=8$, and $1.60\times10^{-10}$ at $K=16$.
-At $K=4$ the pair 1 signed difference $q_4^{\rm DS}-q_4^{\rm S}$ changes from $-2.53\times10^{-7}$ to $-2.22\times10^{-7}$. Small frequency errors can therefore matter for differential measurements.
+For pair 1 the four-sine approximation changes $|\Delta q_4|$ from $2.53\times10^{-7}$ to $2.22\times10^{-7}$. The dipole gap $|\Delta\chi|$ stays at $0.002422$ to six decimal places. A small basis error matters most when the signal itself is tiny.
 
-\subsection{Variational estimators}
+\newpage
+\subsection{What survives circuit readout?}
 
-Six plane rotations, one per pair of basis states in lexicographic order, form a real orthogonal circuit $U$.
-Each uses a controlled $R_y(2\theta)$ up to basis permutations and an orientation sign.
-For $E_j=\langle j|U^\dagger H^{(4)}U|j\rangle$ the ground-state variational quantum eigensolver (VQE) minimizes $E_0$~\cite{VQE}.
-Weighted subspace search (SSVQE) minimizes $\sum_{j=0}^3(4-j)E_j$ with a common circuit, preserving orthogonality~\cite{SS}.
-Variational quantum deflation (VQD) penalizes overlaps with previously optimized states~\cite{VQD},
-\begin{equation}
- E_j+\beta\sum_{m<j}|\langle\psi_m|U|j\rangle|^2,\qquad
- \beta=1+2\sum_P|c_P| .
-\end{equation}
-This penalty exceeds the spectral range by the operator norm bound.
-We initialized all angles at zero, used BFGS with numerical gradients and evaluated the noiseless objective by direct state-vector contractions of the reconstructed Pauli matrix.
-Qiskit independently evaluated the optimized circuit expectations.
-For all three methods, the largest absolute frequency difference from direct diagonalization within the four-dimensional model was below $10^{-12}$.
-This tests the optimization separately from basis truncation.
+Here both candidates and their positions are known. We place the threshold halfway between their continuum predictions for one ratio. With ideal readout, increasing the shots per setting from 256 to 16,384 raises the dipole accuracy for pair 1 from $64.45\%$ to $99.73\%$ (Fig.~\ref{fig:acc}b).
 
-We mapped these four ground-state coefficients at $x_i=2.2$ to position amplitudes. Preparing them on 4, 8 and 12 qubits required 11, 247 and 4,083 CX gates, respectively, using a fully connected $U$, CX basis without optimization. These counts describe state loading alone.
-
-\section{What survives finite sampling?}
-
-We fixed the SSVQE angles and measured each real two-qubit Hamiltonian using the five settings $ZZ,XX,XZ,ZX,YY$.
-Each Pauli term uses the first compatible setting. All terms assigned to a setting use the same bit strings.
-One two-frequency ratio costs ten times the per-setting shot count.
-A Qiskit Aer run at 4,096 shots per setting produced raw counts for 80 circuits under each of two readout conditions.
-For repeated trials we drew multinomial counts from the exact circuit probabilities with 2,000 replicates per class, condition and budget.
-A separate readout model flips each bit independently with probability $e=0.01$.
-A parity on $m$ measured bits is attenuated by $(1-2e)^m$.
-Dividing by this factor assumes perfect knowledge of $e$ and can increase variance.
-
-\begin{table}[htbp]
-\centering
-\small
-\caption{Balanced classification accuracy (\%) for fixed pairs at 4,096 shots per setting.
-The threshold for each row is the midpoint of the two continuum predictions.
-The last column reuses the noisy counts with exact readout calibration.}
+\begin{localtable}
+\caption{Fixed-position accuracy in percent at 4,096 shots per setting. The last two columns use the same counts with a $1\%$ bit-flip probability, before and after correction.}
 \label{tab:shots}
 \begin{tabular}{@{}llrrr@{}}
 \toprule
-Targets & Observable & Ideal & 1\% flips & Corrected \\
+Targets & Ratio & Ideal & Flips & Corrected\\
 \midrule
-A, B & $q_3$ & 99.825 & 50.000 & 81.275 \\
-Pair 1 & $q_4$ & 50.300 & 50.000 & 48.825 \\
-Pair 1 & $\chi$ & 92.250 & 51.350 & 56.125 \\
-Pair 2 & $q_4$ & 48.850 & 50.000 & 49.525 \\
-Pair 2 & $\chi$ & 96.225 & 50.875 & 53.150 \\
+A, B & $q_3$ &99.83 &50.00 &81.28\\
+Pair 1 & $q_4$ &50.30 &50.00 &48.83\\
+Pair 1 & $\chi$ &92.25 &51.35 &56.13\\
+Pair 2 & $q_4$ &48.85 &50.00 &49.53\\
+Pair 2 & $\chi$ &96.23 &50.88 &53.15\\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{localtable}
 
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\linewidth]{accuracy.pdf}
-\caption{Two distinct experiments. Left, fitting the radius on each model curve under synthetic log-frequency errors. Right, classifying fixed circuit outputs for pair 1 with increasing shot budget. The dotted horizontal line denotes chance performance.}
-\label{fig:accuracy}
-\end{figure}
+Consider pair 1. Its two predicted dipole ratios are $1.17589$ and $1.17831$, so we set the threshold at $1.17710$. With a $1\%$ chance of misreading each bit, the simulated means shift to $1.16147$ and $1.16404$. Both lie below the threshold. The rule then selects S in almost every trial.
 
-For pair 1 ideal dipole accuracy rises from $64.45\%$ at 256 shots to $99.725\%$ at 16,384 shots.
-At 4,096 shots a one-percent readout error removes most of the advantage (Table~\ref{tab:shots}).
-For A and B, the uncorrected rule assigns every trial to A, producing exactly $50\%$ balanced accuracy.
-A threshold recalibrated on noisy data could perform differently.
-The ordering of the two pairs also changes between experiments. In the frequency study the radius is fitted and fractional noise is imposed externally. In the circuit study the two positions are fixed and the variances follow from their Pauli measurements (Fig.~\ref{fig:accuracy}).
+Correcting the readout restores the means to approximately $1.17582$ and $1.17861$. Yet the standard deviation within each class is about $0.0086$, more than three times the predicted separation of $0.00242$. Correcting a bias does not make an individual measurement precise.
 
+Pair 2 performs better than pair 1 in the ideal circuit test, even though its dipole gap is smaller. The circuit variance depends on the state and on the Pauli coefficients. The frequency test assigns the same fractional error to each mode and also fits a position. The two rankings therefore need not agree.
 \clearpage
-\section{Discussion}
+\section{Discussion and conclusion}
 
-The value of an extra mode depends on which properties of the cavity are independently known.
-For the matched examples the dipole probes the additional term $2A/x^2$, making it more informative than the next radial frequency at fixed width.
-Width changes of only a few percent can absorb much of that gain.
-A useful follow-up would combine a measured width distribution with an independent clock ratio $Z$ to infer both wall locations jointly.
+When the width is known and the radial ratios match, the first dipole is the more informative fourth measurement in both pairs. If the width is uncertain, measuring the mirror separation independently can help constrain the geometry.
 
-Our matches were selected to agree in two observables. They imply neither equality of the complete spectra nor universal identifiability from one angular mode.
-The boundaries exclude propagation through a throat or across a horizon.
-The computed modes are standing waves in a closed interval. No Hawking flux, quasinormal-mode damping or astronomical data enter the analysis.
+We deliberately chose difficult pairs. Other cavities may be distinguishable from radial data alone. The field only probes the region between the mirrors. It cannot establish whether a horizon or a throat lies inside. We did not model Hawking radiation or use astronomical data.
 
-The circuit study concerns the stability of a forward computation with known Hamiltonians.
-State preparation, noiseless optimization and final finite sampling are separate steps.
-No hardware execution, gate-level noise, advantage in runtime or experimental evidence for either global geometry is claimed.
-A direct tridiagonal solver remains a practical reference for this problem.
+The circuit tests cover final readout after noiseless optimization. All runs used classical simulation. They establish neither hardware performance nor a quantum speedup.
 
-\paragraph{Reproducibility.}
-The accompanying notebook \texttt{PHYS400-2026.ipynb} builds every matrix, produces both figures and writes the numerical tables to \texttt{results/}.
-It includes independent phase, grid and sine-basis checks, Qiskit 2.2.3 and Aer 0.18.4 simulations, and explicit seeds for both noise studies.
-The optional device cell is disabled.
+\appendix
+\section{Limits of the radial scan}
+\label{app:bound}
 
+In Schwarzschild at fixed $w$, moving the walls far away sends $U_0$ uniformly to zero and $X$ to $w$. Thus $q_2\to1$. In the opposite limit $d\to0$, the outer offset $b=x_o-2$ stays finite and $X=b-d+2\log(b/d)$ diverges. Put $s=x-2$ and $y=X-\xi$. Then
+\[
+ y=b-s+2\log(b/s),\qquad s\le b\,e^{(b-y)/2}.
+\]
+It follows that $U_0=2s/(2+s)^4$ decays exponentially with $y$. Its second moment $J=\int_0^X y^2 U_0\,\dd y$ stays bounded.
+
+By Cauchy--Schwarz and $|\sin z|\le |z|$, any normalized combination of the first $n$ free sine modes has squared amplitude at most $2\pi^2 y^2\sum_{j=1}^n j^2/X^3$. Using these modes in the min--max principle and $U_0\ge0$ gives
+\[
+ 0\le k_{n0}^2-\left(\frac{n\pi}{X}\right)^2
+ \le \frac{2\pi^2 J}{X^3}\sum_{j=1}^n j^2 .
+\]
+For fixed $n$, the correction falls faster than the free eigenvalue. Hence $q_2\to1$ here as well. A positive interior value of $D$ guarantees an interior maximum. The argument does not prove uniqueness.
+
+\section{Numerical checks}
+
+\textbf{Connection to PHYS 400.} With $A=1$ the earlier test-particle Hamiltonian $-\Delta_\Sigma/(2m)$ gives $E=k^2/(2mM^2)$. At $m=1$, $M=5$, $x_i=2.2$, $w=4$ and $N=256$, we recover $E=0.0130380469$. The factor $1/2$ belongs to the particle kinetic energy. The field frequency is $\sqrt{k^2}/M$.
+
+\textbf{Grids and matching.} We sampled 175 logarithmically spaced offsets from $10^{-7}$ to 50 on grids of 255 and 511 points. We refined the peaks on 511 and 1,023 points and checked them with Eq.~\eqref{eq:phase}. For Experiment C we interpolated one model's $q_3$ at the other's $q_2$ on 180 offsets. Sign changes in the difference supplied initial radii. This search can miss tangencies. We refined both ratios with 36 sines and 768 points. Independent grid checks gave residuals below $5\times10^{-11}$ across the 18 matches.
+
+\textbf{Position fits.} We used 24 sines and 384 points to generate the model curves. Each curve had 1,024 line segments spaced uniformly in $\log d$. Halving the segment count changed accuracy by at most 0.075 percentage points. The free-width test used local least squares starting at each matched pair.
+
+\textbf{Circuit checks.} We used zero initial angles and the BFGS optimizer. For SSVQE the four weights were $4,3,2,1$. For VQD we multiplied the sum of squared overlaps by $1+2\sum_P|c_P|$. All methods agreed with direct four-sine frequencies within $10^{-12}$. Across 11 Hamiltonians the largest relative error against Eq.~\eqref{eq:phase} was $1.25\times10^{-4}$ with four sines and $1.28\times10^{-7}$ with eight.
+
+\textbf{Grid encoding.} For the reference cavity the largest relative error in the first four modes fell from $2.24\times10^{-2}$ to $3.89\times10^{-7}$ as the grid grew from 4 to 12 qubits. At 12 qubits the Pauli sum and grid matrix agreed on a complex test vector to relative error below $10^{-11}$. Loading the ground state took 11, 247 and 4,083 controlled-NOT gates at 4, 8 and 12 fully connected qubits.
+
+\textbf{Sampling.} We used Qiskit 2.2.3 and Aer 0.18.4 to run 80 circuits per readout condition (16 states, five settings). For repeated trials we drew 2,000 multinomial samples per class and condition from circuit probabilities. All seeds and outputs are available in the accompanying notebook \texttt{PHYS400-2026.ipynb}.
 \begin{thebibliography}{10}
-\small
+\small\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
 \bibitem{walls}
 E. Ertu\u{g}rul, B. Debir, and L. Akant,
 Boundary effects on the thermodynamics of quantum fields near a static black hole,
