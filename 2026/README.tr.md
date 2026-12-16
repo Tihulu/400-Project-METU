@@ -4,6 +4,8 @@
 
 [English](README.md) · **Türkçe**
 
+Açık sınır koşullarıyla [Kerr titreşimlerini](https://tihulu.github.io/400-Project-METU/2026/ringdown/tr.html) inceleyen çalışma, 220 ve 221 modlarını GW250114 ile karşılaştırıyor. [Kod ve sayımlar](https://github.com/Tihulu/400-Project-METU/tree/main/2026/ringdown/) · [Jupyter defteri](https://github.com/Tihulu/400-Project-METU/blob/main/2026/ringdown/Ringdown.tr.ipynb) · [İngilizce makale](https://github.com/Tihulu/400-Project-METU/blob/main/2026/ringdown/paper/Ringdown.pdf)
+
 [İlk deneyde](https://tihulu.github.io/400-Project-METU/tr.html#study) yarıçap yalnızca enerji ölçeğini değiştiriyordu. [Küresel kabukta](https://tihulu.github.io/400-Project-METU/lab/tr.html#geometry) dalga fonksiyonu iki duvar arasına yayıldı. Şimdi bu duvarların arasına skaler bir alan yerleştirip farklı modların frekanslarını karşılaştırıyoruz.
 
 **[Eğri uzayda dalgalar · Etkileşimli laboratuvarı aç](https://tihulu.github.io/400-Project-METU/2026/cavities/?lang=tr)**

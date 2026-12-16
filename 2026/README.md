@@ -4,6 +4,8 @@
 
 **English** · [Türkçe](README.tr.md)
 
+With open boundaries, the [Kerr ringdown study](https://tihulu.github.io/400-Project-METU/2026/ringdown/) follows the 220 and 221 modes and compares them with GW250114. [Code and counts](https://github.com/Tihulu/400-Project-METU/tree/main/2026/ringdown/) · [Notebook](https://github.com/Tihulu/400-Project-METU/blob/main/2026/ringdown/Ringdown.ipynb) · [Paper](https://github.com/Tihulu/400-Project-METU/blob/main/2026/ringdown/paper/Ringdown.pdf)
+
 In the [first experiment](https://tihulu.github.io/400-Project-METU/#study) the radius only sets the energy scale. In the [spherical shell](https://tihulu.github.io/400-Project-METU/lab/#geometry) a particle can spread between two walls. Here we put a scalar field between those walls and compare its mode frequencies.
 
 **[Waves in curved space · Open the interactive lab](https://tihulu.github.io/400-Project-METU/2026/cavities/)**
