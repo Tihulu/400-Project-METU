@@ -133,7 +133,7 @@ function plot(title,series,{x='',y='',xmin,xmax,ymin,ymax,labels,marker,wide=fal
     }
  }
  svg+='<text x="'+((r+l)/2)+'" y="'+(h-3)+'" text-anchor="middle">'+x+'</text><text x="'+l+'" y="10">'+y+'</text></svg>'
- return '<div class="legend">'+series.filter(s=>s.label).map(s=>'<span style="--c:'+s.color+'">'+s.label+'</span>').join('')+'</div>'+svg
+ return '<div class="legend">'+series.filter(s=>s.label).map(s=>'<span class="'+(s.hollow?'hollow':'')+'" style="--c:'+s.color+'">'+s.label+'</span>').join('')+'</div>'+svg
 }
 function drawRing(){
  const can=$('ring'),c=can.getContext('2d')
@@ -239,8 +239,9 @@ function spinPlot(){
  for(const dir of [3,-3]){
    const rows=runs.scan.filter(r=>r.L===dir&&r.method==='Rotosolve'&&2**r.q===N)
    const color=dir===3?mint:amber
-   series.push({color,points:rows.map(r=>[r.spin,r.grid]),label:dir===3?'L = +3':'L = −3'})
-   series.push({color,points:rows.map(r=>[r.spin,r.vqe]),scatter:true,hollow:true})
+   const momentum=dir===3?'L = +3':'L = −3'
+   series.push({color,points:rows.map(r=>[r.spin,r.grid]),label:t('Grid','Izgara')+' · '+momentum})
+   series.push({color,points:rows.map(r=>[r.spin,r.vqe]),scatter:true,hollow:true,label:'VQE · '+momentum})
  }
  $('spinplot').innerHTML=plot(t('Energy against spin','Spine göre enerji'),series,{labels:spins,xmin:0,xmax:.99,x:'a',y:'E',marker:a,wide:window.innerWidth>680})
  const diff=K.box(N,a,3).grid-K.box(N,a,-3).grid
