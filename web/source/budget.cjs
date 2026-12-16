@@ -26,7 +26,7 @@ function compose(html,lang){
   before('<section class="wrap exp" id="synthesis">',panel)
   before('<a href="https://github.com/Tihulu/400-Project-METU/blob/main/lab/modes.'+suffix+'ipynb">14c',
     '<a href="https://github.com/Tihulu/400-Project-METU/blob/main/lab/budget.'+suffix+'ipynb">16b · '+t('Optimizers and shot planner','Optimizasyon ve ölçüm planı')+' ↗</a>\n')
-  before('<div class="actions"><a class="primary" href="#control">','<div class="vb-shortcut"><a href="#measurement-plan">'+t('Plan a measurement','Ölçüm planı oluştur')+' →</a></div>\n')
+  before('<div class="actions"><a class="primary" href="#control">','<div class="vb-shortcut"><a href="../2026/'+t('index.html','tr.html')+'">'+t('Kerr experiment · 2026','Kerr deneyi · 2026')+' →</a> &nbsp; <a href="#measurement-plan">'+t('Plan a measurement','Ölçüm planı oluştur')+' →</a></div>\n')
   return html
 }
 module.exports={compose,rebuild}

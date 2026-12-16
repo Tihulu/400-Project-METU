@@ -1,0 +1,266 @@
+% Compile with XeLaTeX twice or with Tectonic.
+\documentclass[10pt,a4paper,twocolumn]{article}
+\usepackage[inner=18mm,outer=18mm,top=21mm,bottom=20mm,headheight=13pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,fancyhdr}
+\setlength{\columnsep}{6.5mm}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{1.5pt}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{1.8em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\scshape PHYS 400\quad / \quad Computational physics}
+\fancyhead[R]{\small Çağıl Benibol\quad $\cdot$\quad December 2026}
+\fancyfoot[L]{\small A two-qubit model of radial motion in Kerr spacetime}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\newcommand{\Ered}{E_{\mathrm{red}}}
+\newcommand{\Hred}{H_{\mathrm{red}}}
+\newcommand{\avg}[1]{\langle #1\rangle}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\step}[1]{\par\vspace{5pt}\noindent{\bfseries #1}\par\nobreak\vspace{2pt}\noindent\ignorespaces}
+\newcommand{\major}[1]{\par\vspace{6pt}\refstepcounter{section}\noindent{\large\bfseries \thesection\quad #1}\par\nobreak\vspace{3pt}\noindent\ignorespaces}
+\newcommand{\figline}[3]{\begin{center}\vspace{-8pt}\includegraphics[width=#1\textwidth]{kerr-figures/#2.pdf}\end{center}\vspace{-7pt}
+\noindent\begin{minipage}{\textwidth}\small\refstepcounter{figure}\textbf{Figure \thefigure.} #3\end{minipage}\par\vspace{3pt}\hrule}
+\newcommand{\tinyref}[2]{\par\noindent\hangindent=1.6em\makebox[1.6em][l]{[#1]}#2\par}
+\raggedbottom
+\begin{document}
+\twocolumn[{
+\begin{center}
+{\LARGE\bfseries Where does the energy error enter a two-qubit\\[3pt]
+calculation of radial motion in Kerr spacetime?}\\[9pt]
+{\large Çağıl Benibol}\\[3pt]
+{\small Independent study following the PHYS 400 undergraduate project}
+\end{center}
+\begin{minipage}{.999\textwidth}
+\small\noindent\textbf{Abstract.}
+A variational circuit can reproduce the lowest eigenvalue of its Hamiltonian while missing the energy of the original spatial model. To locate that difference, I study a massive test particle between two reflecting walls in the equatorial plane of a Kerr black hole. I discretize its radial motion, keep four sine modes and encode their amplitudes on two qubits. Across 96 ideal optimizations, the largest discrepancy from the four-mode minimum is below $10^{-12}$ in model units. Restricting the basis costs between $1.47\times10^{-5}$ and $8.45\times10^{-4}$ on the same grids. I then use 192 additional finite-shot fits to compare three measurement plans. At spin $0.9$ and angular momentum $+3$, pilot-based allocation lowers the median training error by a factor of $3.52$ relative to equal allocation. Reversing the momentum changes both the projection error and the relative performance of the plans. An independent final measurement remains the least precise step in these tests.
+\end{minipage}\par\vspace{9pt}\hrule
+}]
+\major{Introduction}
+What energy does a variational quantum eigensolver (VQE) actually minimize? In my original PHYS 400 calculation, a radius entered as a parameter multiplying a fixed kinetic operator. Such a rescaling changes every energy by the same factor. It leaves the spatial shape of a nondegenerate ground state unchanged.
+
+Here the particle can occupy different radii in a single state. The geometry varies across its wave function. I confine the particle to a finite interval so that I can compute a reference spectrum, then ask what is lost when I retain only four spatial modes. A second question follows naturally. If I can afford a fixed number of circuit measurements, where should I spend them?
+
+I compare three quantities throughout. The first is the lowest eigenvalue on the full grid. The second is the minimum after restricting the basis. The third is the energy of the state found by the circuit. A finite set of measurements adds uncertainty to the reported value of the third quantity.
+
+\major{Methods}
+\step{2.1\quad Choose the clock and the particle}
+I use the equatorial Kerr geometry [1,2], metric signature $(-,+,+,+)$ and Boyer--Lindquist time $t$. The conserved energy is $E=-p_t$. This clock agrees with the clock of a static observer at infinity. The angular momentum $L=p_\phi$ is signed. Both belong to the test particle. The background black hole has fixed mass $M$ and spin $a=J/M^2$ in geometrized units.
+
+I set $G=c=M=1$ and choose unit particle mass $\mu$ and unit effective $\hbar$. These choices define a dimensionless model. The numerical energies include the rest term. They do not give an emission spectrum.
+
+The worked example uses spin $0.9$ and a fixed angular momentum of $+3$. Its spatial grid contains 16 sites. Four qubits would suffice to label those sites directly. In this calculation the grid stays on the classical computer. Only the four coefficients of a reduced spatial basis enter the circuit.
+For a second run I reverse the particle's angular momentum, keeping the walls and the spin fixed. This gives a direct check on which term in the energy depends on the direction of motion.
+\newpage
+\step{2.2\quad Obtain the Hamiltonian}
+Define $\Delta=r^2-2r+a^2$ and $A=(r^2+a^2)^2-a^2\Delta$. At the equator the line element is
+\begin{equation}
+ ds^2=-\alpha^2dt^2+\frac{r^2}{\Delta}dr^2+
+ g_{\phi\phi}(d\phi-\omega_d\,dt)^2,
+\end{equation}
+where $\alpha^2=r^2\Delta/A$, $g_{\phi\phi}=A/r^2$ and $\omega_d=2ar/A$. The last quantity measures frame dragging. Inverting the time and angular part of the metric gives
+\begin{align*}
+ g^{tt}&=-1/\alpha^2,\qquad g^{t\phi}=-\omega_d/\alpha^2,\\
+ g^{\phi\phi}&=1/g_{\phi\phi}-\omega_d^2/\alpha^2.
+\end{align*}
+Substituting $p_t=-E$ into $g^{ij}p_i p_j=-\mu^2$ gives
+\begin{equation}
+ -\frac{(E-\omega_d L)^2}{\alpha^2}
+ +\frac{\Delta}{r^2}p_r^2+\frac{L^2}{g_{\phi\phi}}=-\mu^2.
+\end{equation}
+For future-directed motion outside the horizon, $E-\omega_d L$ is positive. Solving for $E$ gives the coordinate-time Hamiltonian
+\begin{align}
+ H_t &= \omega_d L+\sqrt{V+B p_r^2},\\
+ V&=\frac{r^2\Delta}{A}\left(\mu^2+\frac{r^2 L^2}{A}\right),
+ & B&=\frac{\Delta^2}{A}.\nonumber
+\end{align}
+
+
+In the flat, low-momentum limit the root yields $\sqrt{\mu^2+p^2}-\mu\simeq p^2/(2\mu)$. The kinetic factor $1/2$ arises in that expansion. I keep the entire square root here. The factor used later to normalize the Pauli coefficients has a different origin.
+
+\step{A pointwise check before quantization}
+At $r=6$ and $p_r=0.2$, the frame term is $0.02427184$ and the root is $0.92192188$. The sum is approximately $0.94619373$. Using the unrounded sum in the inverse metric recovers $-1$ to twelve decimal places. This energy describes one classical point. The quantum ground state extends over many positions.
+
+Reversing $L$ leaves both $V$ and $B$ unchanged. It reverses the frame term. The two energies must therefore coincide at zero spin, and the difference at positive spin has a known sign. I use both predictions to check the matrix construction before interpreting the circuit output.
+
+
+\twocolumn[{
+\figline{.82}{modes}{\textbf{From positions to modes.} The four sine functions vanish at both walls. Each solid curve on the right is a full 16-site probability distribution at $a=0.9$. The dashed curve uses four modes. The $L=-3$ state lies closer to the inner wall and is harder to approximate with these smooth functions.}
+}]
+\step{2.3\quad Replace the interval by a grid}
+I put reflecting walls at $r=4$ and $16$, well outside the outer horizon $r_+=1+\sqrt{1-a^2}$. The wave function vanishes there. For $N$ interior points the spacing is $h=12/(N+1)$ and $r_j=4+jh$.
+
+The order of $B(r)$ and $p_r$ matters. I choose the flat radial measure $dr$ and represent $Bp_r^2$ by $-\partial_r(B\partial_r)$. At each midpoint I multiply the difference of adjacent amplitudes by the local $B$. Subtracting the two fluxes gives the real symmetric matrix
+\begin{align}
+ K_{jj}&=V_j+(B_{j-1/2}+B_{j+1/2})/h^2,\\
+ K_{j,j+1}&=K_{j+1,j}=-B_{j+1/2}/h^2.\nonumber
+\end{align}
+All other entries vanish. The positive potential and the nonnegative difference term give a positive $K$. Write $K=Q\,\mathrm{diag}(\lambda_j)Q^T$. The desired matrix is
+\begin{equation}
+ H_N=L\,\mathrm{diag}(\omega_d)+Q\,\mathrm{diag}(\sqrt{\lambda_j})Q^T .
+\end{equation}
+I take the square root of the eigenvalues before reducing the basis. Squaring the resulting root recovers $K$ within $8\times10^{-15}$ per entry for the example in Fig.~1. The ordering, measure and walls specify an effective radial model. The Kerr metric alone does not uniquely fix them.
+
+\step{2.4\quad Keep four spatial amplitudes}
+For $k=1,\ldots,4$, define
+\begin{equation}
+ S_{jk}=\sqrt{\frac{2}{N+1}}\sin\!\frac{jk\pi}{N+1},
+ \qquad \Hred=S^T H_N S.
+\end{equation}
+Since $S^T S=I_4$, a normalized vector $c$ maps to a normalized spatial state $Sc$. Minimizing over this subset gives the Rayleigh--Ritz bound $\Ered\ge E_N$, where $E_N$ denotes the smallest eigenvalue of $H_N$. This comparison holds at fixed $N$.
+
+The projected matrix for the example is shown here to five decimal places.
+\begin{center}
+\setlength{\arraycolsep}{2.4pt}
+\resizebox{.98\columnwidth}{!}{$\begin{pmatrix}
+0.96098&-0.01071&-0.00179&-0.00201\\
+-0.01071&1.02467&-0.02009&-0.00467\\
+-0.00179&-0.02009&1.11957&-0.03210\\
+-0.00201&-0.00467&-0.03210&1.23571
+\end{pmatrix}$}.
+\end{center}
+The off-diagonal entries couple different sine modes. Keeping only the first mode would give $0.96098$. The other three allow the minimum to fall to $0.95901$.
+
+\step{2.5\quad Expand the matrix in Pauli operators}
+I assign the four sine modes, in order, to $\ket{00}$, $\ket{01}$, $\ket{10}$ and $\ket{11}$. For example, $IZ=I\otimes Z$ has diagonal $(1,-1,1,-1)$, with the rightmost symbol acting on qubit zero. The 16 Pauli products satisfy $\mathrm{Tr}(P^\dagger Q)=4\delta_{PQ}$. Taking the trace of the expansion after multiplying by $P^\dagger$ leaves one coefficient,
+\begin{equation}
+ \Hred=\sum_P c_P P,\qquad
+ c_P=\tfrac14\mathrm{Tr}(P^\dagger\Hred).
+\end{equation}
+For $N=16$, $a=0.9$ and $L=3$, the four diagonal entries give
+\begin{align*}
+ 4c_{IZ}&=0.9609765-1.0246655\\
+ &\quad +1.1195651-1.2357110,\\
+ c_{IZ}&\simeq -0.0449587.
+\end{align*}
+The six products with one $Y$ have zero trace against a real symmetric matrix. Two $Y$ factors give a real product, so $YY$ survives.
+
+\begin{center}
+\small\textbf{Table 1.} Nonzero coefficients for this example.\\[4pt]
+\begin{tabular}{@{}cr@{\qquad}cr@{}}
+\toprule
+$P$ & $c_P$ & $P$ & $c_P$\\
+\midrule
+$II$ & $ 1.08522951$ & $XZ$ & $ 0.00144230$\\
+$IX$ & $-0.02140707$ & $YY$ & $-0.00904321$\\
+$IZ$ & $-0.04495871$ & $ZI$ & $-0.09240850$\\
+$XI$ & $-0.00323030$ & $ZX$ & $ 0.01069278$\\
+$XX$ & $-0.01105016$ & $ZZ$ & $ 0.01311423$\\
+\bottomrule
+\end{tabular}
+\end{center}
+I recombine the unrounded terms and compare each entry against the original matrix. I also obtain the decomposition independently with Qiskit. The maximum entrywise reconstruction error is $2.22\times10^{-16}$. The identity contributes a constant to the energy and requires no measurements.
+
+A useful check is the state $\ket{00}$. Only the diagonal terms contribute, giving $c_{II}+c_{IZ}+c_{ZI}+c_{ZZ}=0.96098$ to the precision shown. This recovers the first diagonal entry above.
+
+
+\twocolumn[{
+\figline{.85}{spin}{\textbf{Reversing the angular momentum.} Lines show full-grid minima at $N=16$. Circles show ideal Rotosolve energies for the four-mode Hamiltonian. The small separation on the left becomes visible on the logarithmic scale on the right. At zero spin, the two signs give the same Hamiltonian.}
+}]
+\step{2.6\quad Prepare and optimize a trial state}
+Starting in $\ket{00}$, I rotate qubit zero about the $y$ axis by $\theta_0$ and use it to control an $X$ on qubit one. The resulting state is
+\begin{equation}
+ \ket{\chi}=\cos(\theta_0/2)\ket{00}+\sin(\theta_0/2)\ket{11}.
+\end{equation}
+Two local rotations give $\ket{\psi}=[R_y(\theta_1)\otimes R_y(\theta_2)]\ket{\chi}$. A real two-qubit state has a real $2\times2$ amplitude matrix. Its singular value decomposition supplies two rotations and a normalized pair of signed weights. This circuit can therefore represent the real ground state of our reduced matrix.
+
+VQE [3] varies the three angles to minimize
+\begin{equation}
+ E(\theta)=\avg{\Hred}_\theta=\sum_P c_P\avg{P}_\theta .
+\end{equation}
+Each angle appears once. If I change one angle by $x$, the cost has the form $C+D\cos x+F\sin x$. Rotosolve [4] uses the three energies $z,p,m$ at shifts $0,\pi/2,-\pi/2$. The minimizing shift is
+\begin{equation}
+ x_*=\operatorname{atan2}(m-p,p+m-2z).
+\end{equation}
+I visit angles in order $2,1,0$. Twelve sweeps use 108 energy calls. I also run sequential least squares programming (SLSQP) with finite differences, tolerance $10^{-13}$ and at most 80 iterations. Both ideal runs start at zero. I compute the objective by matrix multiplication and check each final energy against a Qiskit state vector and the Pauli sum.
+
+\step{2.7\quad Read out the energy}
+Five local bases suffice. $XX$ also yields $XI$ and $IX$, and $ZZ$ yields $ZI$ and $IZ$. The remaining settings are $XZ$, $ZX$ and $YY$. I rotate $X$ into the measurement basis with a Hadamard, and $Y$ with $S^\dagger$ followed by a Hadamard. Each bit $b$ contributes $(-1)^b$ on a measured site. The weighted sum of compatible terms for one bit string defines the group outcome $v_g$.
+
+I compare three ways of allocating 2,048 shots per energy call. Equal allocation uses nearly identical counts. Range allocation weights groups by $\max v_g-\min v_g$. With independent groups and $n_g$ shots each, the conditional variance is
+\begin{equation}
+ \mathrm{Var}(\widehat E\mid n)=\sum_g \sigma_g^2/n_g .
+\end{equation}
+For known standard deviations the optimal continuous allocation is proportional to $\sigma_g$ [5]. I estimate them using 24 pilot shots per group with smoothed probabilities $(n_b+1/2)/26$. I spend the remaining 1,928 shots on fresh samples. Each plan gives every group at least two fresh shots, then rounds the remaining shares by largest remainder.
+
+\major{Results}
+\step{3.1\quad What sets the ideal error?}
+I scan $N=8,16,32,64$, spins $0,0.25,0.5,0.75,0.9,0.99$ and $L=\pm3$. Both solvers reach the projected minima within $10^{-12}$ in all 96 fits. SLSQP uses a median of 64 calls. Rotosolve runs a fixed schedule, so this is not an equal-cost contest.
+
+Table 2 tests the effect of adding modes at $a=0.9$ and $N=16$ by diagonalizing the projected matrices directly.
+
+\begin{center}
+\small\textbf{Table 2.} Errors relative to the same grid.\\[4pt]
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$L$ & $E_N$ & Four modes & Eight modes\\
+\midrule
+$+3$ & $0.95896832$ & $3.79\times10^{-5}$ & $3.87\times10^{-6}$\\
+$-3$ & $0.93556943$ & $7.92\times10^{-4}$ & $6.64\times10^{-5}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+
+At $L=+3$ the grid energy is $0.95896832$ and the four-mode minimum is $0.95900625$. At $L=-3$ these values become $0.93556943$ and $0.93636185$. The change of sign moves the mean radius from $9.22$ to $8.15$ and increases the four-mode error by a factor of about 21.
+
+Refining the grid alone leaves the restriction in place. At $N=512$ the corresponding four-mode errors are $4.70\times10^{-5}$ and $8.10\times10^{-4}$. Enlarging the basis to eight functions on the original 16 sites reduces the two errors by factors of 9.8 and 11.9.
+
+\twocolumn[{
+\figline{.83}{shots}{\textbf{Training with a fixed measurement budget.} Points are medians over 32 shared initial states per direction. Bars span the middle half of the training errors, measured exactly after optimization. Each of the 27 Rotosolve calls uses 2,048 shots, including any pilot shots. The final readout uses an independent batch.}
+}]
+\step{3.2\quad What changes with finite shots?}
+For $a=0.9$ and $N=16$, I draw 32 starting triples uniformly from $[-0.5,0.5]^3$ radians. I reuse them across both directions and all three plans, with independent sampling streams. Each of the 192 runs takes three Rotosolve sweeps. A final independent energy estimate brings the total per run to $28\times2{,}048=57{,}344$ shots.
+
+The training loop draws multinomial counts from ideal circuit probabilities. I check the returned state in Qiskit. If its exact expectation is $E_*$ and its measured value is $\widehat E$, the total discrepancy is
+\begin{align}
+ \widehat E-E_N ={}&(\Ered-E_N)+(E_*-\Ered)\nonumber\\
+                  &+(\widehat E-E_*).
+\end{align}
+The first term is the projection error. The second measures the quality of the trained state. Only the last term can be negative, apart from roundoff.
+
+\begin{center}
+\small\textbf{Table 3.} Training and final readout errors.\\[3pt]
+\begin{tabular}{@{}rlrr@{}}
+\toprule
+$L$ & Allocation & Median & Readout RMSE\\
+ & & $(10^{-6})$ & $(10^{-3})$\\
+\midrule
+$+3$ & Equal &124.4&1.77\\
+ & Range &67.1&2.27\\
+ & Adaptive &35.3&1.39\\
+\midrule
+$-3$ & Equal &180.2&2.62\\
+ & Range &67.0&2.16\\
+ & Adaptive &99.1&1.84\\
+\bottomrule
+\end{tabular}
+\end{center}
+Without sampling noise the same three sweeps give median training errors of $5.74\times10^{-10}$ and $2.15\times10^{-7}$, respectively. Using 10,000 paired bootstrap resamples of the starting indices, I obtain equal-to-adaptive median ratios of $3.52$ for $+3$ and $1.82$ for $-3$. The individual 95\% intervals are $[1.86,5.73]$ and $[1.23,3.59]$. At $-3$ the range plan has the lowest sample median. Its ratio to adaptive is $0.68$ with interval $[0.45,1.47]$, leaving their ordering unresolved.
+
+\step{3.3\quad An independent circuit check}
+For the ideal $+3$ solution, I also run five explicit measurement circuits in Qiskit Aer with 4,096 shots each. For instance, the $ZZ$ counts in binary order are $(3959,126,10,1)$. Their weighted contribution is $-0.1218395$. Adding the other four groups and the identity gives $0.9599341$. This differs from the exact expectation by about 1.94 predicted standard deviations. This one readout uses a larger budget than a training call.
+
+\major{Discussion and conclusion}
+The two-qubit solver accurately minimizes the operator it receives. The larger ideal discrepancy comes from choosing four modes. The effect depends on direction even though both states use the same circuit. When measurements are limited, the plan also affects the angles the optimizer returns. An unusually low final reading can conceal an inaccurate state.
+
+The final readout errors in Table 3 are large compared with the median training errors. For a more precise estimate I would reserve a separate, larger measurement budget after training. More shots cannot reduce the projection error. That calls for a richer basis.
+
+The matrix square root and projection are computed classically. Direct diagonalization is inexpensive here, so the small system provides a check on the whole calculation. The results are local simulations. No hardware run or quantum speedup is claimed. The reflecting walls also exclude outward radiation and horizon flux. The companion notebook treats scattering and astronomical data as separate exercises.
+
+\step{Reproducibility}
+I used Python 3.12 with NumPy 2.3.5, SciPy 1.17.0, Qiskit 2.2.3 and Aer 0.17.2. The notebook includes random seeds, circuits, raw Aer counts and code to reproduce all three figures.
+
+\step{References}
+{\small\setlength{\parskip}{1pt}
+\tinyref{1}{R. P. Kerr, Phys. Rev. Lett. \textbf{11}, 237 (1963).}
+\tinyref{2}{J. M. Bardeen, W. H. Press and S. A. Teukolsky, Astrophys. J. \textbf{178}, 347 (1972).}
+\tinyref{3}{A. Peruzzo et al., Nat. Commun. \textbf{5}, 4213 (2014).}
+\tinyref{4}{M. Ostaszewski, E. Grant and M. Benedetti, Quantum \textbf{5}, 391 (2021).}
+\tinyref{5}{L. Zhu, S. Liang, C. Yang and X. Li, J. Chem. Theory Comput. \textbf{20}, 2390 (2024).}
+}
+\end{document}
