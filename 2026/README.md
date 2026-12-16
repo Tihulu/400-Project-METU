@@ -1,18 +1,28 @@
-# PHYS 400 · Küresel boşlukların frekanslarından geometriye
+# PHYS 400 · What can a spherical cavity tell us about its geometry?
 
-[Çalıştırılmış Türkçe notebook](PHYS400-2026.ipynb) · [İngilizce makale](paper/Matched-Cavities.pdf) · [LaTeX kaynağı](paper/Matched-Cavities.tex) · [Sayısal sonuçlar](results/)
+**English** · [Türkçe](README.tr.md)
 
-İki küresel duvar arasındaki kütlesiz alanın ilk frekanslarından duvar konumunu ve dış metriği ne ölçüde çıkarabiliriz? Defter, bu soruyu üç deneyle ele alıyor. Eski PHYS 400 hesabıyla bağını birim zaman bileşeni üzerinden kuruyor ve parçacık enerjisindeki 1/2 katsayısını iki örnekle denetliyor.
+[Open the executed notebook](PHYS400-2026.ipynb) · [Read the paper](paper/Matched-Cavities.pdf) · [LaTeX source](paper/Matched-Cavities.tex) · [Results](results/)
 
-| Deney | Test | Sonuç |
+A wave trapped between two spherical mirrors forms standing waves at specific frequencies. If we know only their ratios, can we infer where the mirrors are and which geometry lies between them?
+
+The notebook starts with the Klein–Gordon equation, constructs the radial Hamiltonian, expands it in Pauli operators and checks the circuit estimates against independent numerical solutions. Two examples also show where the factor of 1/2 enters the earlier PHYS 400 particle energy calculation.
+
+For the Turkish edition, open the [Turkish guide](README.tr.md) or go straight to the [Turkish notebook](PHYS400-2026.tr.ipynb).
+
+## Three experiments
+
+| Experiment | What we change | What we find |
 |---|---|---|
-| A · Schwarzschild | Öz genişlik veya optik uzunluk sabit tutularak duvarlar kaydırılıyor. | İkinci harmonikten sapma, seçilen iki ayarda %7,527 ve %4,650 ile tepe yapıyor. |
-| B · Konum | Aynı ikinci frekans oranına sahip iki yarıçap bulunuyor. | Üçüncü oran 0,911720 ve 0,921512 değerlerini alıyor. |
-| C · Geometri | İki radyal oran Schwarzschild ve Damour–Solodukhin dış bölgelerinde eşleştiriliyor. | İlk dipol modu, bilinen genişlikte dördüncü radyal moddan daha ayırt edici. Genişlik serbest bırakıldığında ayrım zayıflıyor. |
+| A · Schwarzschild | Move the inner wall while holding either the proper width or the optical length fixed. | The second frequency falls furthest below twice the first by 7.527% and 4.650%, respectively, in the two reference scans. |
+| B · Position | Find two wall positions with the same second radial ratio. | The third radial ratio separates them, with values of 0.911720 and 0.921512. |
+| C · Geometry | Match two radial ratios in Schwarzschild and Damour–Solodukhin exteriors. | At known width, the lowest dipole mode distinguishes the models more reliably than the fourth radial mode. Allowing the width to vary makes the distinction harder. |
 
-## Çalıştırma
+In experiment C, the dipole gave 91.5% and 73.0% balanced accuracy for the two matched pairs at a simulated frequency error of about 0.03%. The fourth radial mode gave about 50% in both cases. These results depend on the chosen pairs, width and noise model.
 
-Python 3.12 ile bu klasörde bir sanal ortam oluştur. Komutlar Linux ve macOS içindir.
+## Run the notebook
+
+We used Python 3.12. On Linux or macOS, run these commands from the `2026` directory.
 
 ```bash
 python3.12 -m venv .venv
@@ -22,30 +32,36 @@ python -m pip install jupyterlab
 python -m jupyter lab PHYS400-2026.ipynb
 ```
 
-Defterin tamamını üstten aşağıya çalıştır. Eski projeyi, makaleyi veya veri dosyalarını önceden indirmek gerekmez. Kod, results ve paper klasörlerini oluşturur ve aynı adlı sayısal tablolarla şekilleri yeniler. Makale metnindeki sayılar varsayılan deneyler içindir. Parametreleri değiştirirsen metindeki sayılar kendiliğinden güncellenmez. Derleme süreleri makineye, son basamaklar sayısal kütüphanelere göre değişebilir.
+Run the cells in order. Either language edition works independently, with no external data or earlier project files. Both write to the same `results/` and `paper/` directories, replacing the generated CSV files and figures. The paper text retains the values from the default run. Timings depend on the machine, and numerical libraries can affect the final digits.
 
-**Kuantum hesabı.** Dört sinüs fonksiyonuyla kurulan iki kübitlik operatörde VQE, SSVQE ve VQD çalışır. Ayrı bir testte 4–12 kübitlik konum ızgarasında Pauli katsayıları, durum hazırlama ve devre maliyeti incelenir. Optimizasyon ideal durum vektörleriyle yapılır. Son ölçümler Qiskit Aer ve çok terimli örnekleme ile sınanır. Gerçek kuantum işlemcisine iş gönderilmedi. İsteğe bağlı cihaz hücresi varsayılan olarak kapalıdır. Bu hücre için ayrıca IBM Quantum hesabı, uygun cihaz seçimi ve uyumlu qiskit-ibm-runtime kurulumu gerekir. Erişim bilgilerini deftere koyma.
+### What runs on the simulator?
 
-## Tabloları okuma
+VQE, SSVQE and VQD use two qubits to encode four sine functions. A separate 4–12 qubit grid test checks the Pauli expansion, state preparation and gate counts. We optimize with ideal state vectors, then test final measurements with Qiskit Aer and repeated multinomial sampling.
 
-| Dosya grubu | İçerik |
+All published runs used classical simulation. The optional hardware cell is disabled. To use it, you need an IBM Quantum account, a compatible `qiskit-ibm-runtime` installation and a backend available to your account. Check your budget first and keep credentials out of the notebook.
+
+## Read the results
+
+| CSV files | Contents |
 |---|---|
-| scan, peaks, positions | Konum taraması, tepe araması ve aynı ikinci oranı veren A/B konumları |
-| matched_modes, matched_sweep | İki referans çifti, yakın parametrelerde 18 yeniden eşleşme, saat oranı ve sayısal denetimler |
-| profile_fit, frequency_noise | Genişlik ve konum uyumu, ham logaritmik frekans hatasıyla model seçimi |
-| grid_pauli, embedding | Konum bazında terim sayıları, durum hazırlama kapıları ve en büyük hata |
-| algorithms, basis_size, gap_bias | Eniyileme, sinüs sayısı ve iki model arasındaki farkın kesme hatası |
-| aer_counts, shot_trials | 80 devrenin iki koşulda ham okumaları, devre olasılıklarından yinelenen sayım denemeleri |
+| [scan](results/scan.csv), [peaks](results/peaks.csv), [positions](results/positions.csv) | Position scans, peak locations and the two positions with a common second ratio |
+| [matched_modes](results/matched_modes.csv), [matched_sweep](results/matched_sweep.csv) | Two reference pairs, 18 matches across nearby parameters, clock ratios and numerical checks |
+| [profile_fit](results/profile_fit.csv), [frequency_noise](results/frequency_noise.csv) | Fits with fixed or variable width and model selection with simulated frequency errors |
+| [grid_pauli](results/grid_pauli.csv), [embedding](results/embedding.csv) | Pauli term counts, state preparation costs and grid errors |
+| [algorithms](results/algorithms.csv), [basis_size](results/basis_size.csv), [gap_bias](results/gap_bias.csv) | Optimization error, sine basis size and the effect of truncation on the difference between models |
+| [aer_counts](results/aer_counts.csv), [shot_trials](results/shot_trials.csv) | Counts for 80 circuits under two readout conditions and repeated trials drawn from circuit probabilities |
 
-Frekanslar Mω, uzunluklar M birimindedir. CSV dosyalarında ondalık ayırıcı noktadır. balanced alanı iki sınıfın doğru seçim oranlarının ortalamasıdır ve 0–1 aralığındadır. frequency_noise verisinde konum tekrar uydurulur. shot_trials verisinde konum sabittir. Aynı satırdaki yüzdeler farklı hata modelleri arasında doğrudan çevrilemez.
+We report dimensionless frequencies as Mω and lengths in units of M. The `balanced` column gives the mean of the two class accuracies on a scale from 0 to 1. In `frequency_noise.csv` we fit each model's radius. In `shot_trials.csv` the positions are fixed. The two tests answer different questions.
 
-## Makaleyi derleme
+## Build the paper
+
+The two-column paper explains the method in eight steps. Keep the three figures [modes](paper/modes.pdf), [spectrum](paper/spectrum.pdf) and [accuracy](paper/accuracy.pdf) beside the LaTeX source.
 
 ```bash
 cd paper
 tectonic Matched-Cavities.tex
 ```
 
-Alternatif olarak XeLaTeX ile iki kez derle. Kaynakça metnin içindedir. İki sütunlu makalenin Methods bölümünde deneyler sekiz adımda anlatılıyor. Derleme için modes.pdf, spectrum.pdf ve accuracy.pdf dosyalarını LaTeX kaynağıyla aynı klasörde tut. İlk şekil radyal dalgaları, ikinci şekil konum taramasını, üçüncü şekil iki farklı hata deneyini gösteriyor.
+You can also run XeLaTeX twice. The source includes the bibliography.
 
-Bu çalışmada gökbilimsel veri kullanılmadı. Dış duvarlar arasındaki normal modlardan olay ufku, solucan deliği veya Hawking akısı gözlendiği sonucu çıkarılamaz. Sonuçlar seçilmiş parametre çiftleri ve belirtilen hata varsayımlarıyla sınırlıdır.
+The study uses synthetic data. The modes probe the region between the mirrors. They cannot establish whether a horizon or a wormhole throat lies inside the inner mirror, and they do not measure Hawking radiation.
