@@ -8,6 +8,8 @@
 
 Bu klasörde, dönen bir kara deliğin ekvatorunda iki duvar arasına koyduğum test parçacığının en düşük enerjisini hesaplıyorum. Hamiltonyeni önce konum bazında kuruyor, ardından ilk dört sinüs modunda iki kübitle temsil ediyorum. Bu iki çözüm arasındaki farkı, VQE’nin kendi hatasından ve sonlu ölçümlerin getirdiği belirsizlikten ayırıyorum.
 
+**[İki kübitle Kerr titreşim modlarını aramak](https://tihulu.github.io/400-Project-METU/2026/ringdown/tr.html)** · Devam çalışmasında iki duvar arasındaki parçacıktan kütleçekim pertürbasyonlarına geçiyor, iki modun sönümünü GW250114 ile karşılaştırıyoruz. [Jupyter defteri](../ringdown/Ringdown.tr.ipynb)
+
 ## Nasıl okurum?
 
 Defterin 1–12. bölümleri makalenin tamamını adım adım yeniden üretir. Tek başına defter dosyası yeterli. İlk çalıştırmada hiçbir çıktı dosyası yazmaz. Son hücrede spin, açısal momentum ve mod sayısı değiştirilebilir.

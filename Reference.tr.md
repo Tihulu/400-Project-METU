@@ -14,6 +14,7 @@ Bu sayfada denklemler, ek deneyler ve önceki hesapların kayıtları var. Arşi
 
 | Deney | Ne değişiyor? | Kaynaklar |
 |---|---|---|
+| [İki kübitle Kerr titreşim modlarını aramak](https://tihulu.github.io/400-Project-METU/2026/ringdown/tr.html) | Duvarları kaldır. Temel modu ve ilk üsttonu izle. Eşit ölçüm sayısıyla Pauli ve yardımcı kübit yöntemlerini karşılaştır. | [İngilizce makale](2026/ringdown/paper/Ringdown.pdf) · [Jupyter defteri](2026/ringdown/Ringdown.tr.ipynb) · [Kod ve sayımlar](2026/ringdown/README.tr.md) |
 | [Küresel kabukta parçacık](https://tihulu.github.io/400-Project-METU/lab/tr.html) | İki duvarı aralarındaki öz uzaklığı koruyarak kaydır. Dört kübit enerji farkını ayırt edebiliyor mu? | [Rapor](lab/report.tr.pdf) · [Defter](lab/walkthrough.tr.ipynb) · [Kod](lab/README.tr.md) |
 | [Eğri uzayda dalgalar](https://tihulu.github.io/400-Project-METU/2026/cavities/?lang=tr) | Parçacığın yerine bir alan koy. Frekans oranları eşleşen iki geometriyi hangi dalga ayırt ediyor? | [Makale](2026/paper/Matched-Cavities.pdf) · [Defter](2026/PHYS400-2026.tr.ipynb) · [Veriler](2026/README.tr.md) |
 | [Kerr geometrisi](https://tihulu.github.io/400-Project-METU/2026/tr.html) | Dönen bir kara deliğin yakınında parçacığın açısal momentumunu ters çevir. Enerji nasıl değişiyor? | [Makale](2026/kerr/paper/Kerr-VQE.pdf) · [Defter](2026/kerr/Kerr-VQE.tr.ipynb) · [Veriler](2026/kerr/README.tr.md) |

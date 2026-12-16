@@ -9,6 +9,7 @@
 1. **[Yarıçapı değiştir](../study/Ground-State-Energy.tr.ipynb).** Kinetik enerji matrisini kur, Pauli terimlerine ayır ve 39 yarıçap için simülasyon sonuçlarını kesin değerlerle karşılaştır.
 2. **[Parçacığı iki duvar arasına yerleştir](../lab/walkthrough.tr.ipynb).** Duvarlar arasındaki öz uzaklık aynı kalırken yerlerini değiştir. [3–8 kübitlik defterde](../lab/extended.tr.ipynb) ızgarayı sıklaştırıp sonuçları [laboratuvarda](https://tihulu.github.io/400-Project-METU/lab/tr.html) incele.
 3. **Deneyi değiştir.** [Alan modlarıyla](../2026/PHYS400-2026.tr.ipynb) iki küresel boşluğu ayırt etmeyi dene veya [Kerr geometrisinde](../2026/kerr/Kerr-VQE.tr.ipynb) parçacığın açısal momentumunu ters çevir.
+4. **[İki kübitle Kerr titreşim modlarını aramak](../2026/ringdown/Ringdown.tr.ipynb).** Duvarları kaldır. Temel modu ve ilk üsttonu izle. Eşit ölçüm sayısıyla Pauli ve yardımcı kübit yöntemlerini karşılaştır. [Kurulum](../2026/ringdown/README.tr.md)
 
 [Ölçülmüş kütlelerle yapılan hesapta](stellar.tr.ipynb) kabuk enerjilerini eV’ye çeviriyoruz. Ayrı bir hesapta altı kübitlik bir foton modunu inceliyoruz. [Etkileşimli sürümde](https://tihulu.github.io/400-Project-METU/lab/tr.html#observations) aynı ölçüm sonuçlarını kullanabilirsin.
 

@@ -9,6 +9,7 @@
 1. **[Vary the radius](../study/Ground-State-Energy.ipynb).** Build the kinetic matrix, translate it to Pauli terms and compare 39 simulated circuit fits with exact energies.
 2. **[Confine the particle](../lab/walkthrough.ipynb).** Move two walls while keeping their proper separation fixed. Refine the grid in the [3–8 qubit notebook](../lab/extended.ipynb) and explore the results in the [interactive lab](https://tihulu.github.io/400-Project-METU/lab/).
 3. **Change the experiment.** Distinguish two cavities using [field modes](../2026/PHYS400-2026.ipynb) or reverse a particle’s angular momentum in [Kerr spacetime](../2026/kerr/Kerr-VQE.ipynb).
+4. **[A Two-Qubit Search for Kerr Ringdown Modes](../2026/ringdown/Ringdown.ipynb).** Remove the walls. Track the fundamental and first overtone and compare Pauli and ancilla readout at fixed shot budgets. [Setup](../2026/ringdown/)
 
 The [stellar mass notebook](stellar.ipynb) converts shell energies to eV and studies a six-qubit photon mode in a separate calculation. Try the Gaia BH3 velocities and Sgr A* shadow comparison in the [interactive version](https://tihulu.github.io/400-Project-METU/lab/#observations).
 

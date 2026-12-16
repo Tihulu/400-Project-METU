@@ -66,14 +66,16 @@ def exercise(browser, page_name, width):
         page.locator("#next").click()
     assert page.url.endswith("#studies")
     assert page.locator("#study-shell a").get_attribute("href").endswith("#geometry")
-    assert page.locator("#studies a.go").count() == 3
+    assert page.locator("#studies a.go").count() == 4
+    assert page.locator("#new-studies .new-links a").count() == 4
+    assert page.locator("#study-ringdown a[href$='#tracking']").count() == 1
     page.locator(".langs a:not([aria-current])").click()
     page.wait_for_load_state()
     assert page.locator("#p5").is_visible()
     assert page.locator("#scan").input_value() == "39"
     assert page.locator("#views button").nth(1).get_attribute("aria-pressed") == "true"
     page.goto(root + "#papers")
-    for key, count in (("energy", 3), ("shell", 8), ("cavities", 6), ("kerr", 4)):
+    for key, count in (("energy", 3), ("shell", 8), ("cavities", 6), ("kerr", 4), ("ringdown", 4)):
         page.locator(f"#pdf-{key} .pr-cover").click()
         assert page.locator("#paper-reader").is_visible()
         for j in range(1, count+1):

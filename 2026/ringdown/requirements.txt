@@ -1,0 +1,11 @@
+numpy==2.3.5
+scipy==1.17.0
+llvmlite==0.46.0
+numba==0.63.1
+tqdm==4.70.2
+qnm==0.4.4
+qiskit==2.2.3
+qiskit-aer==0.17.2
+matplotlib==3.10.8
+ipykernel==7.4.0
+nbformat==5.10.4

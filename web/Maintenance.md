@@ -4,6 +4,20 @@
 
 ## Experiments
 
+**[Kerr ringdown](2026/ringdown/index.html) · [Kerr titreşimleri](2026/ringdown/tr.html)**
+
+Edit the English and Turkish live guides in `2026/ringdown/` under `web/`. The [study](../2026/ringdown/) contains the measurements, independent checks, notebooks, LaTeX and single-file offline guide. To refresh the data and ZIP after changing the study, run the commands below from the repository root with its Python dependencies and PyMuPDF and Pillow installed.
+
+```bash
+(cd 2026/ringdown && python check_records.py && python verify.py && python build_site.py)
+python web/source/sync-ringdown.py
+python web/source/paper-pages.py ringdown
+python web/source/build-home.py
+python web/source/check-home.py
+```
+
+Update the prose, figures and controls if the model grid or measurements change. Re-execute both notebooks and compile the paper before rebuilding an altered experiment. The ZIP is generated from named study files only.
+
 **[2026 · Waves in curved space](https://tihulu.github.io/400-Project-METU/2026/cavities/) · [Eğri uzayda dalgalar](https://tihulu.github.io/400-Project-METU/2026/cavities/?lang=tr)**
 
 The [cavity lab](2026/cavities/) computes the standing waves and the four-point Hamiltonian in the browser. The remaining experiments use the [notebook results](../2026/results/). After running the notebook, rebuild the data and check the calculations from the repository root.

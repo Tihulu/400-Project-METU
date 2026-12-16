@@ -1,0 +1,237 @@
+\documentclass[10pt,a4paper,twocolumn]{article}
+\usepackage[inner=18mm,outer=18mm,top=21mm,bottom=20mm,headheight=13pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\setlength{\columnsep}{7mm}
+\setlength{\emergencystretch}{1.7em}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{ Kerr ringdown and quantum measurement}
+\fancyhead[R]{\c{C}a\u{g}{\i}l Benibol}
+\fancyfoot[L]{ University of Cologne\quad$\cdot$\quad Research note\quad$\cdot$\quad December 2026}
+\fancyfoot[R]{\thepage}
+\newcommand{\sect}[1]{\par\addvspace{9pt}\noindent{\large\bfseries #1}\par\nobreak\smallskip\noindent\ignorespaces}
+\newcommand{\subt}[1]{\par\addvspace{7pt}\noindent{\bfseries #1}\par\nobreak\noindent\ignorespaces}
+\newcommand{\capline}[2]{\par\smallskip{\noindent\textbf{Figure #1.} #2\par}\vspace{8pt}}
+\newcommand{\Om}{\Omega}
+\newcommand{\unit}[1]{\,\mathrm{#1}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\authname}{\c{C}a\u{g}{\i}l Benibol}
+\begin{document}
+\twocolumn[{\begin{minipage}{.999\textwidth}
+\centering
+{\LARGE\bfseries A two-qubit search for Kerr ringdown modes\par}
+\vspace{5pt}
+{\large A comparison with the fundamental and first overtone of GW250114\par}
+\vspace{10pt}
+{\large\authname}\quad Department of Physics, University of Cologne, Germany\par
+\vspace{11pt}\hrule\vspace{7pt}
+\begin{minipage}{.955\textwidth}
+\textbf{Abstract.} Can a variational circuit distinguish two gravitational resonances with nearly equal oscillation frequencies? I reduce a Kerr radial recurrence to four complex amplitudes and search for zeros of its squared residual. On two simulated qubits, 46 searches across 23 spins reproduce the classical complex frequencies to within $4.1\times10^{-9}$ in mass units after resolving a branch switch. At the reference parameters of GW250114 the modes oscillate at 247.53 and 241.84 Hz but decay in 4.13 and 1.37 ms. Both agree with published marginal intervals under the stated model assumptions. A separate sampling experiment compares Pauli measurements to an additional qubit that measures the residual directly. It exposes a trade-off between sampling error and circuit depth. The study uses published event estimates, exact statevectors and ideal simulated shots.
+\end{minipage}\par\vspace{8pt}\hrule\vspace{5pt}
+\includegraphics[width=.96\textwidth]{figures/wave.pdf}
+\begin{minipage}{.99\textwidth}
+\capline{1}{Left, Kerr waveforms with the same initial amplitude and phase, for illustration. Right, LVK medians and reported intervals [1,2] in black. Diamonds mark the model at fixed mass and spin. The ideal variational estimates coincide with them at this scale. The rows use different portions of the same signal.}
+\end{minipage}
+\end{minipage}}]
+\sect{1\quad What sets the frequency?}
+A reflecting shell around a black hole would set a length scale of its own. To ask how a merger remnant rings, I remove both artificial walls. Gravitational waves can fall through the horizon and escape to infinity. As the perturbation fades, the exterior signal is approximately a sum of damped oscillations.
+\begin{equation}
+ h_n(t)=A_n e^{-\gamma_n t}\cos(2\pi f_n t+\phi_n).
+\end{equation}
+With time dependence $e^{-i\omega t}$, the complex angular frequency is $\omega=2\pi f-i\gamma$. The amplitude falls by a factor $e$ in $\tau=1/\gamma$. The labels 220 and 221 mean $\ell=m=2$ and overtone index $n=0,1$. Both have gravitational spin weight $s=-2$.
+\subt{The observer's clock}
+Let $M_z=(1+z)M_f$ denote the redshifted remnant mass. In terms of the dimensionless Kerr frequency,
+\begin{equation}
+ t_M=GM_z/c^3,\quad\Omega=t_M\omega=u-iv ,
+\end{equation}
+\begin{equation}
+ f={u\over 2\pi t_M},\quad \gamma={v\over t_M},\quad
+ \tau={t_M\over v}.
+\end{equation}
+For example, the fundamental has $u=0.523975$ and $v=0.081513$ at the event spin. Dividing by the detector clock gives the first row in the table. Doubling the mass at fixed spin halves $f$ and doubles $\tau$.
+\newpage
+\sect{2\quad A comparison with GW250114}
+I use $\chi=0.68$ and $M_z=68.4\,M_\odot$, consistent with the reference time $t_M\simeq0.337$ ms in [1]. Using the source-frame mass $62.7\,M_\odot$ directly would overestimate the observed frequency by about 9\%.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Kerr mode & $f$ (Hz) & $\gamma$ (s$^{-1}$) & $\tau$ (ms)\\
+\midrule
+220 &247.53&241.95&4.133\\
+221 &241.84&731.75&1.367\\
+\bottomrule
+\end{tabular}
+\end{center}
+The late single-mode analysis [1] starts $10.5t_M$ after the peak and reports $247^{+6}_{-6}$ Hz and $221^{+39}_{-32}$ s$^{-1}$. The first overtone in a two-mode fit at $6t_M$ gives $249^{+8}_{-9}$ Hz and $708^{+116}_{-107}$ s$^{-1}$. The latter fit imposes a common Kerr mass and spin. Its agreement is therefore conditional on that assumption.
+
+The parametrized full-signal analysis [2] gives $251.7^{+5.1}_{-5.0}$ Hz and $4.09^{+0.42}_{-0.38}$ ms for 220. The point predictions lie within all six marginal intervals. The estimates share data. Their overlap provides a descriptive comparison. I have not refitted the strain or propagated a mass--spin posterior. The intervals are quoted at 90\% credibility [1,2].
+
+\twocolumn[{\begin{minipage}{.999\textwidth}
+{\LARGE\bfseries Methods\par}\vspace{3pt}
+{\large From open boundaries to an observable on two qubits\par}
+\vspace{9pt}\hrule\vspace{6pt}
+\end{minipage}}]
+\sect{3\quad The classical reduction}
+In units $G=c=M=1$, the outer and inner radii are $r_\pm=1\pm\sqrt{1-\chi^2}$. After extracting the angle and time dependence $e^{im\varphi-i\Omega t}$, the radial Teukolsky equation for the chosen spin weight reads
+\begin{equation}
+ \Delta^{-s}{d\over dr}\left(\Delta^{s+1}{dR\over dr}\right)
+ +V R=0 ,
+\end{equation}
+\begin{align}
+ V&={K^2-2is(r-1)K\over\Delta}+4is\Omega r-\lambda ,\nonumber\\
+ K&=(r^2+\chi^2)\Omega-\chi m,\quad
+ \Delta=r^2-2r+\chi^2,\nonumber\\
+ \lambda&=A+(\chi\Omega)^2-2m\chi\Omega . 
+\end{align}
+Here $A$ is the angular separation constant. For each trial frequency, I select the angular eigenvalue closest to the spherical limit $A=4$ on the $\ell=m=2$ branch. The spin-weighted spherical expansion ends at $\ell_{\max}=12$. The calculation uses the angular solver and radial coefficients in \texttt{qnm} [3--5].
+\subt{Waves can leave the exterior}
+Write $dr_*/dr=(r^2+\chi^2)/\Delta$ and $\Omega_H=\chi/(2r_+)$. The leading radial behaviors in this convention are
+\begin{align}
+R&\sim\Delta^{-s} e^{-i(\Omega-m\Omega_H)r_*} &&(r\to r_+),\nonumber\\
+R&\sim r^{-2s-1}e^{+i\Omega r_*} &&(r\to\infty).
+\end{align}
+These are the ingoing horizon and outgoing infinity conditions. Factoring out the asymptotic behavior gives a series in $(r-r_+)/(r-r_-)$. Its coefficients satisfy
+\begin{equation}
+ \alpha_k b_{k+1}+\beta_k b_k+\eta_k b_{k-1}=0,\quad b_{-1}=0.
+\end{equation}
+With the five radial coefficients $D_j$ of [4, Eq.~31], the polynomials used in the code are
+\begin{align}
+\alpha_k&=(k+1)(k+D_0),\nonumber\\
+\beta_k&=k(-2k+D_1+2)+D_3,\nonumber\\
+\eta_k&=(k-1)(k+D_2-2)+D_4 .
+\end{align}
+\subt{Eliminate the tail}
+Set $d_N=\beta_N$ at $N=192$, corresponding to $b_{N+1}=0$ in the finite series. Eliminate rows from the bottom using
+\begin{equation}
+ d_k=\beta_k-{\alpha_k\eta_{k+1}\over d_{k+1}},
+ \qquad k=N-1,\ldots,3 .
+\end{equation}
+The cutoff acts on the expansion order. Increasing it tests convergence without placing a mirror in space.
+\newpage
+\sect{4\quad The variational search}
+The first four coefficients now obey $T_0 b=0$, with
+\begin{equation}
+ T_0=\begin{pmatrix}
+ \beta_0&\alpha_0&0&0\\
+ \eta_1&\beta_1&\alpha_1&0\\
+ 0&\eta_2&\beta_2&\alpha_2\\
+ 0&0&\eta_3&d_3
+ \end{pmatrix}.
+\end{equation}
+Divide every row by its Euclidean norm to form $T$. This keeps the null space fixed while changing how the cost weights residuals away from a root. The problem is nonlinear because the matrix depends on $\Omega$.
+\subt{What the qubits store}
+The normalized vector of four complex coefficients fits in $\ket{q_1q_0}$. Let $c_a=\cos a$ and $s_a=\sin a$, with the same shorthand for $b,c$. The circuit prepares
+\begin{equation}
+ \ket{\psi}=\begin{pmatrix}
+ c_a c_b\\c_a s_b e^{ip}\\s_a c_c e^{iq}\\s_a s_c e^{ir}
+ \end{pmatrix}.
+\end{equation}
+A rotation $R_y(2a)$ on the first qubit sets the weight in each pair. The second qubit receives $R_y(2b)$ for control zero and $R_y(2c)$ for control one. Phase gates on $q_0$ and $q_1$ add $p,q$. A controlled phase adds $r-p-q$ to the last component.
+\subt{A positive observable}
+For each trial, form a Hermitian observable as in residual-based variational methods [6],
+\begin{align}
+ H&=T^\dagger T=\sum_P c_P P,\quad
+ c_P={1\over4}\operatorname{Tr}(PH),\\
+ C&=\sum_P c_P\langle P\rangle_\psi=\|T\psi\|^2 .
+\end{align}
+Here $P$ runs over $\{I,X,Y,Z\}^{\otimes 2}$. At fixed $\Omega$ the minimum is the squared smallest singular value. At a root it vanishes. The observable measures disagreement between the radial equations. Its expectation is dimensionless, and the estimated mode is the value of $\Omega$ at the minimum.
+\subt{Division of work}
+Qiskit supplies a statevector for each trial, from which I compute the 16 expectations. BFGS updates $u,v$ and six angles. For the gradient I differentiate the amplitudes analytically and use central differences of $T$ in $u,v$ with step $2\times10^{-6}$. This part needs classical access to amplitudes. The shot experiments on page 4 test fixed-state readout separately.
+
+
+\twocolumn[{\begin{minipage}{.999\textwidth}
+{\LARGE\bfseries Numerical results\par}\vspace{3pt}
+{\large Following a mode through a change in spin\par}
+\vspace{7pt}\hrule\vspace{4pt}
+\centering\includegraphics[width=.98\textwidth]{figures/sweep.pdf}
+\begin{minipage}{.99\textwidth}
+\capline{2}{A and B show the real part and the positive damping component of $\Omega$. Classical solutions are lines, and the two-qubit results are open symbols. Green circles indicate 220 and orange squares indicate 221. The vertical line marks $\chi=0.68$. Panel C resolves the discrepancy hidden by the overlap in the first two panels.}
+\end{minipage}
+\end{minipage}}]
+\sect{5\quad Tracking and validation}
+I start at $\chi=0$ with rough trial frequencies $0.39-0.09i$ and $0.355-0.28i$. Taking $b_0=1$, I use the first three recurrence equations to initialize the other amplitudes. I then vary all eight real parameters. Each optimized frequency seeds the next spin. The sweep uses steps of 0.05 from 0 to 0.90 with four extra points at 0.67, 0.68, 0.69 and 0.875.
+
+The reference is the continued-fraction root from \texttt{qnm} for each specified overtone [5]. Its solution does not enter the optimization. The two calculations share radial coefficients and angular routines, so this tests the reduction, state preparation and search rather than every part of the Kerr model independently.
+\subt{Precision and termination}
+The 46 retained runs required 28--84 BFGS iterations and 33--129 objective calls each. Forty met the gradient tolerance $10^{-8}$. Six stopped with a precision-loss warning. I keep them and check the direct residual and complex frequency separately. The largest $\|T\psi\|^2$ was $4.63\times10^{-17}$. The largest absolute frequency errors were $1.41\times10^{-9}$ for 220 and $4.00\times10^{-9}$ for 221.
+\subt{A check on the series cutoff}
+To isolate truncation from optimization, I solve $\det T=0$ classically with the variational result as a starting point. The table shows $|\Om_N-\Om_{\rm ref}|$ at $\chi=0.68$.
+\begin{center}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+$N$ & 220 & 221\\
+\midrule
+16  & $5.77\times10^{-7}$ & $1.69\times10^{-5}$\\
+32  & $2.32\times10^{-9}$ & $1.66\times10^{-7}$\\
+64  & $1.05\times10^{-12}$& $2.53\times10^{-10}$\\
+192 & $2.69\times10^{-16}$& $6.75\times10^{-16}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\newpage
+\sect{6\quad A correct zero on the wrong branch}
+The first overtone exposes a failure that a residual check alone would miss. With a direct step from $\chi=0.85$ to $0.90$ the search reached
+\begin{equation}
+ \Om_{\rm jump}=0.659827-0.327518i .
+\end{equation}
+Its cost was $2.28\times10^{-19}$. Nevertheless its distance to the intended 221 frequency was 0.1325. It lay within $4.6\times10^{-10}$ of the second overtone, 222.
+
+I repeated the search from the same starting point, first solving at 0.875. The next step to 0.90 gave
+\begin{equation}
+ \Om_{\rm split}=0.667658-0.195252i .
+\end{equation}
+The new cost was slightly larger, $6.32\times10^{-19}$. Its distance to the 221 reference was $1.00\times10^{-10}$. Selecting the lower of the two costs would have selected the wrong overtone. The coarse trial is saved separately. The midpoint was added after observing this failure, so the grid is a corrected continuation path.
+\subt{Controls at the endpoints}
+The nonrotating 220 result is $0.373672-0.088962i$. At spins 0, 0.68 and 0.90 the largest classical root discrepancy at depth 192 was below $5.4\times10^{-15}$. Repeating the depth-384 calculation with angular cutoffs 6, 12 and 18 provides a second resolution check. These tests are local to the two branches and the sampled spins.
+\subt{Implication for the signal}
+At the event reference point the periods are approximately 4.04 and 4.14 ms. Four milliseconds after a common onset, the fractions of the initial amplitudes remaining are about 0.38 and 0.054. The rapid loss of the overtone helps explain why the analysis start time matters. Actual mode amplitudes, phases and noise determine whether the weaker component can be identified in a detector.
+
+\twocolumn[{\begin{minipage}{.999\textwidth}
+{\LARGE\bfseries Measurement and discussion\par}\vspace{3pt}
+{\large Resolving a small residual at fixed shot budgets\par}
+\vspace{7pt}\hrule\vspace{2pt}
+\centering\includegraphics[width=.90\textwidth]{figures/shots.pdf}
+\begin{minipage}{.99\textwidth}
+\capline{3}{Number of pairs in which the trial at $1.05u$ has a strictly higher measured cost than the fitted mode. Each point uses 100 pairs, with the same shot budget for each candidate. Ties count as failures. The dashed curve gives the probability of at least one ancilla zero for the detuned trial, taking the root probability to be zero.}
+\end{minipage}
+\end{minipage}}]
+\sect{7\quad Two readouts}
+I fix $\chi=0.68$ and compare each fitted state to a trial with $u$ increased by 5\% at fixed $v$. I give the latter its best possible state using a classical singular-value decomposition. The optimal detuned costs are 0.001420 for 220 and 0.000419 for 221. Qiskit Aer samples both candidates with ideal gates and four shot budgets.
+\subt{Pauli measurements}
+I divide the shots equally among nine joint settings in $\{X,Y,Z\}^2$. Single-qubit terms use the setting with $Z$ on the unused qubit. The identity is exact. Terms sharing a setting are estimated from the same bit strings. Their covariance is retained. The sum of noisy terms can be negative even though $H$ is positive.
+
+At 36,864 shots the predicted standard deviations at the roots are 0.00927 and 0.00930. Both exceed the cost gaps. The observed correct orderings were 53 and 47 out of 100. At 147,456 shots the counts were 67 and 38. The latter fluctuation deserves caution. A Gaussian approximation using the two independent cost variances predicts a 52.5\% chance of ordering 221 correctly at that budget.
+\subt{An extra qubit}
+Row normalization gives $\|T\|_F=2$, so $B=T/2$ is a contraction. I construct a block encoding [7] classically,
+\begin{equation}
+ U=\begin{pmatrix}
+ B & \sqrt{I-BB^\dagger}\\
+ \sqrt{I-B^\dagger B} & -B^\dagger
+ \end{pmatrix}.
+\end{equation}
+For an ancilla initialized in $\ket{0}$ the probability of reading zero after this unitary is $p_0=\|B\psi\|^2=C/4$. Counting $k$ zeros in $S$ shots gives $\widehat C=4k/S$.
+\newpage
+\sect{8\quad What changed?}
+At the root, $p_0$ is negligible. At a detuned point the probability to see at least one zero is $1-(1-p_0)^S$. At 36,864 shots this predicts 99.9998\% for 220 and 97.89\% for 221. The observed counts were 100 and 98 wins out of 100. At the smallest budget the 221 result fell to 24 wins, compared to 41 for the Pauli sum. Both candidates often returned no zeros.
+
+With all-to-all connectivity the Pauli circuits used 6 controlled-X gates each and the ancilla circuit used 24. A device with gate or readout errors could register spurious zeros. The dense unitary, angular calculation, tail elimination and gradient are classical. A conventional solver is simpler at this scale. This comparison provides no evidence of a quantum speedup.
+\subt{Conclusion}
+The search resolves both modes with branch tracking. Whether a shot-driven optimizer can follow the same branch on hardware remains open.
+
+A stronger test would propagate the remnant posterior and fit free complex frequencies in the strain at several start times. Our comparison alone cannot test the no-hair theorem.
+
+\subt{References and reproducibility}
+{\small\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}
+[1] LVK, Phys. Rev. Lett. \textbf{135}, 111403 (2025), pp.~3--5. DOI 10.1103/kw5g-d732.\par
+[2] LVK, Phys. Rev. Lett. \textbf{136}, 041403 (2026), p.~5. DOI 10.1103/6c61-fm1n.\par
+[3] E. W. Leaver, Proc. R. Soc. A \textbf{402}, 285 (1985).\par
+[4] G. B. Cook and M. Zalutskiy, Phys. Rev. D \textbf{90}, 124021 (2014).\par
+[5] L. C. Stein, J. Open Source Softw. \textbf{4}, 1683 (2019).\par
+[6] H. Zhao, P. Zhang and T.-C. Wei, Sci. Rep. \textbf{13}, 22313 (2023).\par
+[7] J. M. Martyn et al., PRX Quantum \textbf{2}, 040203 (2021).\par
+\smallskip
+\href{https://github.com/Tihulu/400-Project-METU/tree/main/2026/ringdown}{Code, notebook and simulated counts} $\cdot$ \href{https://tihulu.github.io/400-Project-METU/2026/ringdown/}{Interactive study}\par}
+\end{document}

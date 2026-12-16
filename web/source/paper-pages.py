@@ -20,6 +20,7 @@ PAPERS = {
     "shell-tr": "lab/report.tr.pdf",
     "cavities": "2026/cavities/Matched-Cavities.pdf",
     "kerr": "2026/Kerr-VQE.pdf",
+    "ringdown": "2026/ringdown/Ringdown.pdf",
 }
 
 

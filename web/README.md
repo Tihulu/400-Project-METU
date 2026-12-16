@@ -1,8 +1,12 @@
-# A particle in curved space
+# Particles and waves in curved space
 
 **Çağıl Benibol** · [University of Cologne](https://physik.uni-koeln.de/en/)
 
-**[Start the experiment](https://tihulu.github.io/400-Project-METU/#study)** · [Türkçe](https://tihulu.github.io/400-Project-METU/tr.html#study) · [Read all four papers](https://tihulu.github.io/400-Project-METU/#papers)
+**[Start the experiment](https://tihulu.github.io/400-Project-METU/#study)** · [Türkçe](https://tihulu.github.io/400-Project-METU/tr.html#study) · [Read all five papers](https://tihulu.github.io/400-Project-METU/#papers)
+
+**[Kerr ringdown · GW250114](https://tihulu.github.io/400-Project-METU/2026/ringdown/)** · [Türkçe](https://tihulu.github.io/400-Project-METU/2026/ringdown/tr.html) · [Code, notebooks and data](../2026/ringdown/)
+
+Follow the two decaying modes, test a switch between overtones and compare readout methods. [All four follow-up studies](https://tihulu.github.io/400-Project-METU/#new-studies) are accessible from the home page.
 
 Choose a radius, build the Hamiltonian and highlight its Pauli terms. Flip four signs to find the ground state. Then compare the prediction with [39 independent statevector fits](../further/PHYS400-39-radius.csv). The [notebook](../study/Ground-State-Energy.ipynb) and [paper](../study/paper/Ground-State-Energy.pdf) work independently of the website.
 

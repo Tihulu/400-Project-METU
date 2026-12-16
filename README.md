@@ -1,6 +1,30 @@
-# Variational Quantum Estimation of the Ground-State Energy of a Test Particle in a Schwarzschild-Inspired Geometry
+# Particles and waves in curved space
 
 **Çağıl Benibol** · [University of Cologne](https://physik.uni-koeln.de/en/) · **English** · [Türkçe](README.tr.md)
+
+**New study** · [A Two-Qubit Search for Kerr Ringdown Modes](https://tihulu.github.io/400-Project-METU/2026/ringdown/)
+
+After a merger, how fast does the remnant ring? At the reference mass and spin for GW250114, the two modes oscillate at **247.53 and 241.84 Hz**. The first overtone fades about three times as fast as the fundamental. The [two-qubit simulation](https://tihulu.github.io/400-Project-METU/2026/ringdown/#data) uses published LIGO–Virgo–KAGRA estimates for comparison. No detector strain was refitted.
+
+An optimizer can find an accurate root and still follow the wrong mode. [Try the spin step](https://tihulu.github.io/400-Project-METU/2026/ringdown/#tracking) from 0.85 to 0.90, then insert 0.875. The solution changes from 222 to the intended 221.
+
+[Interactive study](https://tihulu.github.io/400-Project-METU/2026/ringdown/) · [Paper](2026/ringdown/paper/Ringdown.pdf) · [Notebook](2026/ringdown/Ringdown.ipynb) · [Code and counts](2026/ringdown/) · [ZIP](https://tihulu.github.io/400-Project-METU/2026/ringdown/Kerr-Ringdown.zip)
+
+## From a particle to gravitational waves
+
+In the first experiment, $H(r)=s(r)K$ with $s(r)>0$. Every energy scales together, so the eigenstates and energy ratios cannot reveal how geometry varies across a wavefunction. The next experiments change the spatial model and ask what a measurement could distinguish.
+
+| Experiment | What changes? | Result |
+|---|---|---|
+| [Particle at fixed radius](#ground-state) | Vary the radius of a four-qubit model. | All 39 fits follow the same energy scaling. |
+| [Spherical shell](https://tihulu.github.io/400-Project-METU/lab/#geometry) | Move the walls at fixed proper width. | On 16 grid points, the excess over the flat ground energy falls from 5.70% to 0.10%. |
+| [Standing waves](https://tihulu.github.io/400-Project-METU/2026/cavities/) | Match two radial frequency ratios in different geometries. | With known width and 0.03% simulated frequency noise, the dipole distinguishes the two pairs with 91.5% and 73.0% balanced accuracy. |
+| [Kerr particle](https://tihulu.github.io/400-Project-METU/2026/) | Reverse the particle’s angular momentum. | Rotation splits the energies. Comparing the full grid with four modes isolates the projection error. |
+| [Kerr ringdown](https://tihulu.github.io/400-Project-METU/2026/ringdown/) | Use gravitational waves with ingoing horizon and outgoing infinity conditions. | The 220 and 221 modes have decay times of 4.13 and 1.37 ms at the reference parameters. |
+
+<a id="ground-state"></a>
+
+## Variational Quantum Estimation of the Ground-State Energy of a Test Particle in a Schwarzschild-Inspired Geometry
 
 **When we change the radius, does the ground state of a test particle change, or only its energy?**
 
@@ -16,15 +40,6 @@ In this four-qubit model, the ground state stays the same. A smaller radius incr
 4. **Test the prediction.** At each of 39 radii we minimize the energy of a simulated circuit with a variational quantum eigensolver (VQE). We compare each result with the smallest eigenvalue of the same matrix.
 
 At $M=5$ and $r=1$, the ground energy is **0.134281723** in model units. Across the [39 noiseless simulations](further/PHYS400-39-radius.csv), the largest absolute difference was $4.59\times10^{-13}$.
-
-## What changes when the particle can move?
-
-In the scan, the radius is a fixed input at each point. In the [spherical shell](https://tihulu.github.io/400-Project-METU/lab/#geometry), the particle can move between two walls. Move both walls while keeping their proper separation fixed. How does the ground energy respond?
-
-Two variations on this experiment let us test how much we can learn about the geometry.
-
-- **[Waves in curved space](https://tihulu.github.io/400-Project-METU/2026/cavities/)** — Replace the particle with a field. If two cavities give the same frequency ratios for some modes, which other mode tells them apart?
-- **[Rotation in Kerr spacetime](https://tihulu.github.io/400-Project-METU/2026/)** — Consider a particle near a rotating source. What happens to the energy when the particle’s angular momentum reverses?
 
 [Compare the studies](https://tihulu.github.io/400-Project-METU/#studies) · [Read all papers](https://tihulu.github.io/400-Project-METU/#papers)
 

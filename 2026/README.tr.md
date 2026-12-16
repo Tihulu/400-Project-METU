@@ -4,12 +4,21 @@
 
 [English](README.md) · **Türkçe** · [Ana sayfa](../README.tr.md)
 
-[İlk modelde](../study/README.tr.md) yarıçap yalnızca enerji ölçeğini belirler. [Küresel kabukta](../lab/README.tr.md) ise parçacık iki duvar arasında hareket eder. Burada iki farklı soruyu inceliyoruz. Parçacığın yerine bir alan koyarsak geometrinin izini hangi dalgalarda görebiliriz? Kaynak dönüyorsa parçacığın enerjisi nasıl değişir?
+[İlk modelde](../study/README.tr.md) yarıçap yalnızca enerji ölçeğini belirler. [Küresel kabukta](../lab/README.tr.md) ise parçacık iki duvar arasında hareket eder. Önce duvarları koruyoruz. Parçacığın yerine bir alan koyarsak geometrinin izini hangi dalgalarda görebiliriz? Kaynak dönüyorsa parçacığın enerjisi nasıl değişir?
 
 | Çalışma | Etkileşimli rehber | Notebook | Makale |
 |---|---|---|---|
+| [Kerr titreşimleri](ringdown/README.tr.md) | [GW250114](https://tihulu.github.io/400-Project-METU/2026/ringdown/tr.html) | [220 / 221](ringdown/Ringdown.tr.ipynb) | [PDF](ringdown/paper/Ringdown.pdf) |
 | Küresel boşluklar | [Eğri uzayda dalgalar](https://tihulu.github.io/400-Project-METU/2026/cavities/?lang=tr) | [Frekans oranları](PHYS400-2026.tr.ipynb) | [PDF](paper/Matched-Cavities.pdf) |
 | [Kerr geometrisi](kerr/README.tr.md) | [Dönen bir kara deliğin çevresinde](https://tihulu.github.io/400-Project-METU/2026/tr.html) | [Kerr VQE](kerr/Kerr-VQE.tr.ipynb) | [PDF](kerr/paper/Kerr-VQE.pdf) |
+
+## İki kübitle Kerr titreşim modlarını aramak
+
+Birleşmeden sonra kalan kara delik hangi frekanslarda titreşir? GW250114 için seçilen kütle ve spinde iki modun frekansları **247,53 ve 241,84 Hz**. İlk üstton, temel moddan yaklaşık üç kat hızlı sönüyor. [İki kübitlik simülasyonu](https://tihulu.github.io/400-Project-METU/2026/ringdown/tr.html#data) LIGO–Virgo–KAGRA’nın yayımladığı sonuçlarla karşılaştırdık. Ham dedektör verilerine yeniden model uydurmadık.
+
+Algoritma denklemi çok küçük bir hatayla çözüp yine de başka bir modu bulabiliyor. [Spini 0,85’ten 0,90’a çıkar](https://tihulu.github.io/400-Project-METU/2026/ringdown/tr.html#tracking), sonra 0,875 ara adımını dene. Çözüm 222’den hedeflenen 221 moduna geçiyor.
+
+[Etkileşimli çalışma](https://tihulu.github.io/400-Project-METU/2026/ringdown/tr.html) · [İngilizce makale](ringdown/paper/Ringdown.pdf) · [Jupyter defteri](ringdown/Ringdown.tr.ipynb) · [Kod ve sayımlar](ringdown/README.tr.md) · [ZIP](https://tihulu.github.io/400-Project-METU/2026/ringdown/Kerr-Ringdown.zip)
 
 ## Kerr geometrisi
 

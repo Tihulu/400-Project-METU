@@ -4,12 +4,21 @@
 
 **English** · [Türkçe](README.tr.md) · [Home](../README.md)
 
-In the [first model](../study/README.md), the radius only sets the energy scale. In the [spherical shell](../lab/README.md), the particle can move between two walls. Here we explore two changes separately. Replace the particle with a field and ask which waves reveal the geometry. Keep the particle and ask how a rotating source changes its energy.
+In the [first model](../study/README.md), the radius only sets the energy scale. In the [spherical shell](../lab/README.md), the particle can move between two walls. We first keep the walls. Replace the particle with a field and ask which waves reveal the geometry. Keep the particle and ask how a rotating source changes its energy.
 
 | Study | Interactive guide | Notebook | Paper |
 |---|---|---|---|
+| [Kerr ringdown](ringdown/) | [GW250114](https://tihulu.github.io/400-Project-METU/2026/ringdown/) | [220 / 221](ringdown/Ringdown.ipynb) | [PDF](ringdown/paper/Ringdown.pdf) |
 | Spherical cavities | [Waves in curved space](https://tihulu.github.io/400-Project-METU/2026/cavities/) | [Frequency ratios](PHYS400-2026.ipynb) | [PDF](paper/Matched-Cavities.pdf) |
 | [Kerr spacetime](kerr/) | [A particle near a rotating black hole](https://tihulu.github.io/400-Project-METU/2026/) | [Kerr VQE](kerr/Kerr-VQE.ipynb) | [PDF](kerr/paper/Kerr-VQE.pdf) |
+
+## A Two-Qubit Search for Kerr Ringdown Modes
+
+After a merger, how fast does the remnant ring? At the reference mass and spin for GW250114, the two modes oscillate at **247.53 and 241.84 Hz**. The first overtone fades about three times as fast as the fundamental. The [two-qubit simulation](https://tihulu.github.io/400-Project-METU/2026/ringdown/#data) uses published LIGO–Virgo–KAGRA estimates for comparison. No detector strain was refitted.
+
+An optimizer can find an accurate root and still follow the wrong mode. [Try the spin step](https://tihulu.github.io/400-Project-METU/2026/ringdown/#tracking) from 0.85 to 0.90, then insert 0.875. The solution changes from 222 to the intended 221.
+
+[Interactive study](https://tihulu.github.io/400-Project-METU/2026/ringdown/) · [Paper](ringdown/paper/Ringdown.pdf) · [Notebook](ringdown/Ringdown.ipynb) · [Code and counts](ringdown/) · [ZIP](https://tihulu.github.io/400-Project-METU/2026/ringdown/Kerr-Ringdown.zip)
 
 ## Kerr spacetime
 

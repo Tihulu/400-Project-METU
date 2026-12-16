@@ -1,6 +1,30 @@
-# Schwarzschild geometrisinden esinlenen bir modelde deneme parçacığının temel durum enerjisinin varyasyonel kuantum yöntemiyle kestirimi
+# Eğri uzayda parçacıklar ve dalgalar
 
 **Çağıl Benibol** · [University of Cologne](https://physik.uni-koeln.de/en/) · [English](README.md) · **Türkçe**
+
+**Yeni çalışma** · [İki kübitle Kerr titreşim modlarını aramak](https://tihulu.github.io/400-Project-METU/2026/ringdown/tr.html)
+
+Birleşmeden sonra kalan kara delik hangi frekanslarda titreşir? GW250114 için seçilen kütle ve spinde iki modun frekansları **247,53 ve 241,84 Hz**. İlk üstton, temel moddan yaklaşık üç kat hızlı sönüyor. [İki kübitlik simülasyonu](https://tihulu.github.io/400-Project-METU/2026/ringdown/tr.html#data) LIGO–Virgo–KAGRA’nın yayımladığı sonuçlarla karşılaştırdık. Ham dedektör verilerine yeniden model uydurmadık.
+
+Algoritma denklemi çok küçük bir hatayla çözüp yine de başka bir modu bulabiliyor. [Spini 0,85’ten 0,90’a çıkar](https://tihulu.github.io/400-Project-METU/2026/ringdown/tr.html#tracking), sonra 0,875 ara adımını dene. Çözüm 222’den hedeflenen 221 moduna geçiyor.
+
+[Etkileşimli çalışma](https://tihulu.github.io/400-Project-METU/2026/ringdown/tr.html) · [İngilizce makale](2026/ringdown/paper/Ringdown.pdf) · [Jupyter defteri](2026/ringdown/Ringdown.tr.ipynb) · [Kod ve sayımlar](2026/ringdown/README.tr.md) · [ZIP](https://tihulu.github.io/400-Project-METU/2026/ringdown/Kerr-Ringdown.zip)
+
+## Parçacıktan kütleçekim dalgalarına
+
+İlk deneyde $H(r)=s(r)K$ ve $s(r)>0$. Bütün enerjiler aynı katsayıyla çarpıldığı için özdurumlar ve enerji oranları, geometrinin dalga fonksiyonu boyunca nasıl değiştiğini gösteremiyor. Sonraki deneylerde uzaysal modeli değiştirip hangi farkları ölçebileceğimizi sınadık.
+
+| Deney | Ne değişiyor? | Sonuç |
+|---|---|---|
+| [Sabit yarıçapta parçacık](#ground-state) | Dört kübitlik modelde yarıçapı değiştiriyoruz. | 39 hesabın hepsi aynı enerji ölçeklemesini izliyor. |
+| [Küresel kabuk](https://tihulu.github.io/400-Project-METU/lab/tr.html#geometry) | İki duvarı aralarındaki öz uzaklığı sabit tutarak taşıyoruz. | 16 noktalı ızgarada temel enerjinin düz uzay değerini aşma oranı %5,70’ten %0,10’a düşüyor. |
+| [Duran dalgalar](https://tihulu.github.io/400-Project-METU/2026/cavities/?lang=tr) | Farklı geometrilerde iki radyal frekans oranını eşleştiriyoruz. | Genişlik bilinirken ve simüle frekans hatası %0,03 iken dipol modu iki örnek çifti %91,5 ve %73,0 dengeli doğrulukla ayırt ediyor. |
+| [Kerr geometrisinde parçacık](https://tihulu.github.io/400-Project-METU/2026/tr.html) | Açısal momentumu ters çeviriyoruz. | Dönme enerji düzeylerini ayırıyor. Tam ızgarayla karşılaştırma, dört moda indirgeme hatasını gösteriyor. |
+| [Kerr titreşimleri](https://tihulu.github.io/400-Project-METU/2026/ringdown/tr.html) | Kütleçekim dalgaları ufka giriyor ya da sonsuza yayılıyor. | Referans değerlerinde 220 ve 221 modlarının sönüm süreleri 4,13 ve 1,37 ms. |
+
+<a id="ground-state"></a>
+
+## Schwarzschild geometrisinden esinlenen bir modelde deneme parçacığının temel durum enerjisinin varyasyonel kuantum yöntemiyle kestirimi
 
 **Yarıçap değiştiğinde deneme parçacığının temel durumu da değişir mi, yoksa yalnızca enerjisi mi değişir?**
 
@@ -16,15 +40,6 @@ Bu dört kübitlik modelde temel durum aynı kalır. Yarıçap küçüldükçe H
 4. **Öngörüyü sına.** 39 yarıçapın her birinde devreyi bilgisayarda simüle ediyor, varyasyonel kuantum özdeğer çözücüsüyle (VQE) en düşük enerjiyi arıyoruz. Her sonucu aynı matrisin en küçük özdeğeriyle karşılaştırıyoruz.
 
 $M=5$ ve $r=1$ için temel durum enerjisi model birimleriyle **0,134281723**. [39 gürültüsüz simülasyonda](further/PHYS400-39-radius.csv) iki yöntem arasındaki en büyük mutlak fark $4{,}59\times10^{-13}$ oldu.
-
-## Parçacık hareket edebilirse ne değişir?
-
-İlk hesapta yarıçap her adımda sabit bir parametre. [Küresel kabukta](https://tihulu.github.io/400-Project-METU/lab/tr.html#geometry) ise parçacık iki duvar arasında hareket edebiliyor. Duvarları aralarındaki öz uzaklığı sabit tutarak birlikte kaydırırsak temel durum enerjisi nasıl değişir?
-
-Kabuk modeli bizi iki farklı soruya götürüyor.
-
-- **[Eğri uzayda dalgalar](https://tihulu.github.io/400-Project-METU/2026/cavities/?lang=tr)** — Parçacığın yerine bir alan koyalım. İki boşlukta bazı dalgaların frekans oranları eşleşiyorsa bunları ayırt etmek için başka hangi dalgayı ölçmeliyiz?
-- **[Kerr geometrisinde dönme](https://tihulu.github.io/400-Project-METU/2026/tr.html)** — Şimdi de dönen bir kaynağın yakınındaki parçacığı düşünelim. Parçacığın açısal momentumunu ters çevirirsek enerjisi nasıl değişir?
 
 [Çalışmaları karşılaştır](https://tihulu.github.io/400-Project-METU/tr.html#studies) · [Tüm makaleleri oku](https://tihulu.github.io/400-Project-METU/tr.html#papers)
 

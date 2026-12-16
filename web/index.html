@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A particle in curved space · Çağıl Benibol</title>
-<meta name="description" content="Follow a four-qubit test particle from its Hamiltonian to 39 ground-state estimates in a Schwarzschild-inspired model.">
+<title>Particles and waves in curved space · Çağıl Benibol</title>
+<meta name="description" content="Explore five quantum simulations from a particle at fixed radius to the fading vibrations of a Kerr black hole. Compare two modes with published GW250114 measurements.">
 <meta name="author" content="Çağıl Benibol">
 <link rel="alternate" hreflang="en" href="index.html">
 <link rel="alternate" hreflang="tr" href="tr.html">
 <link rel="icon" href="orbit.svg">
 <link rel="stylesheet" href="type.css?v=78976a05f248b20d">
-<link rel="stylesheet" href="home.css?v=89b3f0764fd14b11">
-<link rel="stylesheet" href="reader.css?v=cd8548ab3a75c2fc">
+<link rel="stylesheet" href="home.css?v=f0a5213f8a1313c2">
+<link rel="stylesheet" href="reader.css?v=ad6feeabb6bdd85c">
 <script defer src="home.js?v=1ab005ff68b8fcca"></script>
-<script defer src="reader.js?v=2cb862226e81051d"></script>
+<script defer src="reader.js?v=449b566d8f4ab93b"></script>
 </head>
 <body id="top">
 <a class="skip" href="#study">Skip to the experiment</a>
 <header><div class="wrap bar">
 <a class="brand" href="#top"><img src="orbit.svg" width="38" height="38" alt="">Curved Space</a>
-<nav id="menu" aria-label="Navigation"><a href="#study">Experiment</a><a href="#studies">Next studies</a><a href="#papers">Papers</a><a href="#resources">Resources</a></nav>
+<nav id="menu" aria-label="Navigation"><a href="#study">Experiment</a><a href="#new-studies">New studies</a><a href="#papers">Papers</a><a href="#resources">Resources</a></nav>
 <div class="tools"><div class="langs"><a hreflang="en" lang="en" href="index.html" aria-label="English">EN</a><a hreflang="tr" lang="tr" href="tr.html" aria-label="Türkçe">TR</a></div>
 <button id="burger" aria-controls="menu" aria-expanded="false" aria-label="Menu"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 6H22M2 12H22M2 18H22"/></svg></button></div>
 </div></header>
@@ -28,10 +28,22 @@
 <div class="sky"><img src="schwarzschild.webp" fetchpriority="high" alt=""></div>
 <div class="wrap"><div class="lead">
 <div class="eyebrow"><span></span><bdi lang="en">University of Cologne</bdi> · Physics</div>
-<h1>A particle in<br><em>curved space</em></h1>
-<p>Place a test particle at two different radii. Does its lowest-energy state change, or does only the energy change?</p>
-<div class="actions"><a class="btn primary" href="#study">Start the experiment <span>↓</span></a><a class="btn" href="papers/Ground-State-Energy.pdf" data-read-paper="energy">Read the paper</a></div>
-<p class="author">Çağıl Benibol <span>·</span> Four qubits, 39 radii</p>
+<h1>Particles &amp; waves<br><em>in curved space</em></h1>
+<p>How does a black hole shape a particle’s energy? What can its fading vibrations tell us after a merger? Explore five simulations, from a single particle to GW250114.</p>
+<div class="actions"><a class="btn primary" href="#study">Start with the particle</a><a class="btn rd-action" href="2026/ringdown/index.html">Kerr ringdown</a></div>
+<p class="author">Çağıl Benibol <span>·</span> <a href="papers/Ground-State-Energy.pdf" data-read-paper="energy">Read the first paper</a></p>
+</div></div></section>
+<section id="new-studies" aria-labelledby="latest"><div class="wrap">
+<div class="new-head"><h2 id="latest" class="eyebrow"><span></span>New studies</h2><a href="#studies">How they connect</a></div>
+<div class="new-links">
+<a href="lab/index.html#geometry" class="shell-link"><svg viewBox="0 0 56 52" aria-hidden="true"><circle cx="27" cy="26" r="20"/><circle cx="27" cy="26" r="11"/><circle cx="27" cy="26" r="3" fill="currentColor"/><path d="M37 20l7-5m-8 2 1 4 4 1m-1-8 5 1-1 5"/></svg>
+<span><strong>Spherical shell</strong><small>Move two walls at fixed width.</small></span></a>
+<a href="2026/cavities/index.html" class="waves-link"><svg viewBox="0 0 56 52" aria-hidden="true"><path d="M5 8v36M51 8v36M5 26Q16 -3 28 26T51 26"/><path opacity=".6" d="M5 26Q12 48 20 26T36 26T51 26M5 26h46" stroke-dasharray="3 3"/></svg>
+<span><strong>Wave modes</strong><small>Tell geometries apart by frequency.</small></span></a>
+<a href="2026/index.html" class="spin-link"><svg viewBox="0 0 56 52" aria-hidden="true"><circle cx="28" cy="26" r="14"/><g transform="rotate(-22 28 26)"><ellipse cx="28" cy="26" rx="26" ry="7"/><path d="M26 15l6 4-6 4M30 29l-6 4 6 4M28 1v10m0 30v10"/></g></svg>
+<span><strong>Kerr rotation</strong><small>Reverse the particle’s motion.</small></span></a>
+<a href="2026/ringdown/index.html" class="ring-link"><svg viewBox="0 0 56 52" aria-hidden="true"><path d="M1 26H55" opacity=".35"/><path d="M1 26C4 0 6 0 9 26S14 43 17 26S22 15 25 26S30 33 33 26S38 21 41 26S46 29 49 26S52 25 55 26"/></svg>
+<span><strong>Kerr ringdown</strong><small>Track two modes of GW250114.</small></span></a>
 </div></div></section>
 <section id="study" class="chapter"><div class="wrap">
 <div class="eyebrow"><span></span>01 / The experiment</div>
@@ -113,13 +125,14 @@
 </div></section>
 <section class="chapter" id="studies"><div class="wrap">
 <div class="eyebrow"><span></span>02 / Next studies</div>
-<h2>Let the particle move</h2>
-<p class="intro">So far, the particle only sees one number at a time. What would let its wavefunction feel the variation of geometry across space?</p>
+<h2>What can reveal the geometry?</h2>
+<p class="intro">In the first model, every energy level is multiplied by the same number. Ratios between levels never change. To see the influence of geometry, let the particle explore a region of space and test what changes when we move that region.</p>
 <article class="follow" id="study-shell"><div>
 <div class="eyebrow">Next experiment · Spherical shell</div>
 <h3>Give the particle room between two walls</h3>
-<p>Replace the single radius with a spherical shell. Move both walls while keeping their proper separation fixed. The particle can now spread over different radii. Compare its energy with the flat-space value for the same width.</p>
-<a class="go" href="lab/index.html#geometry">Move the walls <span>→</span></a>
+<p>Keep the proper distance between two walls fixed. Now the geometry varies across the wavefunction. We calculated the lowest energy at 40 positions and compared each with a flat shell of the same width.</p>
+<p class="evidence">On a 16-point grid, the energy was 5.70% above the flat value at the inner position (R<sub>in</sub>/M = 2.2) and 0.10% above it farther out (R<sub>in</sub>/M = 10).</p>
+<a class="go" href="lab/index.html#geometry">Move the walls</a>
 </div>
 <svg viewBox="0 0 360 218" class="shell" role="img" aria-label="A radial wavefunction confined between the inner and outer walls.">
 <defs><linearGradient id="wave" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#8fe6d5" stop-opacity=".5"/><stop offset="1" stop-color="#8fe6d5" stop-opacity="0"/></linearGradient></defs>
@@ -135,13 +148,36 @@
 <div class="branches">
 <article id="study-cavities"><div class="eyebrow">Field modes</div>
 <h3>Can two cavities sound alike?</h3>
-<p>Replace the particle with a scalar field. Match two radial frequency ratios in two cavities, then check whether the other modes can tell them apart.</p>
-<a class="go" href="2026/cavities/index.html">Compare the modes <span>→</span></a></article>
+<p>A scalar field forms standing waves between the walls. We chose two different geometries with the same two radial frequency ratios. Which extra mode can tell them apart?</p>
+<p class="evidence">With known width and 0.03% simulated frequency noise, the dipole mode gave 91.5% and 73.0% balanced accuracy for two test pairs. The fourth radial mode gave about 50%.</p>
+<a class="go" href="2026/cavities/index.html">Compare the modes</a></article>
 <article id="study-kerr"><div class="eyebrow">Rotation</div>
 <h3>Does the direction matter?</h3>
-<p>Keep the particle and use a rotating source. Reverse the particle’s angular momentum in the same Kerr geometry and measure the energy splitting.</p>
-<a class="go" href="2026/index.html">Reverse the motion <span>→</span></a></article>
-</div></div></section>
+<p>Keep the particle between the walls and let the source rotate. Compare two motions of equal angular momentum pointing in opposite directions.</p>
+<p class="evidence">At zero spin the two energies coincide. Rotation splits them. The two-qubit circuit finds the minimum for four selected modes. Comparing it with the full grid shows what the reduction leaves out.</p>
+<a class="go" href="2026/index.html">Reverse the motion</a></article>
+</div>
+<article class="rd-story" id="study-ringdown">
+<div>
+<div class="eyebrow">New · Kerr ringdown</div>
+<h3>What happens without the walls?</h3>
+<p>After two black holes merge, the remnant vibrates. Waves fall through the horizon or escape to infinity. We now search for a complex frequency. Its real part sets the oscillation rate and the negative of its imaginary part gives the decay rate.</p>
+<p class="evidence">The two-qubit simulation gives 247.53 Hz for the fundamental and 241.84 Hz for the first overtone. Both fall within the published GW250114 intervals. We used the published estimates without refitting the detector strain.</p>
+<div class="rd-links"><a class="go" href="2026/ringdown/index.html">Explore GW250114</a><a href="2026/ringdown/Ringdown.pdf" data-read-paper="ringdown">Read paper</a><a href="2026/ringdown/index.html#tracking">Try the mode switch</a></div>
+</div>
+<figure>
+<figcaption>Similar frequencies, different lifetimes</figcaption>
+<div class="curves"><span>220 · Fundamental</span><span>221 · First overtone</span></div>
+<svg viewBox="0 0 452 170" role="img" aria-label="Two model waveforms with the same starting amplitude. Mode 221 decays faster than mode 220.">
+<g stroke="#3b495d" fill="none"><path d="M15 12V142M15 77H435M155 12V142M295 12V142M435 12V142" stroke-dasharray="3 4"/><path d="M15 77H435"/></g>
+<polyline points="15.0,13.00 16.5,13.80 18.0,14.87 19.5,16.20 21.0,17.77 22.5,19.58 24.0,21.61 25.5,23.84 27.0,26.27 28.5,28.88 30.0,31.65 31.5,34.57 33.0,37.62 34.5,40.79 36.0,44.05 37.5,47.39 39.0,50.80 40.5,54.26 42.0,57.75 43.5,61.25 45.0,64.75 46.5,68.24 48.0,71.69 49.5,75.10 51.0,78.44 52.5,81.71 54.0,84.89 55.5,87.97 57.0,90.94 58.5,93.79 60.0,96.50 61.5,99.06 63.0,101.48 64.5,103.73 66.0,105.82 67.5,107.74 69.0,109.48 70.5,111.03 72.0,112.41 73.5,113.59 75.0,114.58 76.5,115.39 78.0,116.00 79.5,116.43 81.0,116.67 82.5,116.73 84.0,116.61 85.5,116.31 87.0,115.84 88.5,115.21 90.0,114.41 91.5,113.47 93.0,112.38 94.5,111.15 96.0,109.80 97.5,108.32 99.0,106.73 100.5,105.05 102.0,103.27 103.5,101.41 105.0,99.47 106.5,97.48 108.0,95.44 109.5,93.35 111.0,91.23 112.5,89.09 114.0,86.95 115.5,84.80 117.0,82.66 118.5,80.54 120.0,78.44 121.5,76.38 123.0,74.37 124.5,72.41 126.0,70.51 127.5,68.68 129.0,66.93 130.5,65.26 132.0,63.67 133.5,62.18 135.0,60.78 136.5,59.48 138.0,58.29 139.5,57.21 141.0,56.24 142.5,55.39 144.0,54.65 145.5,54.02 147.0,53.51 148.5,53.12 150.0,52.84 151.5,52.68 153.0,52.63 154.5,52.69 156.0,52.86 157.5,53.13 159.0,53.51 160.5,53.98 162.0,54.55 163.5,55.20 165.0,55.95 166.5,56.77 168.0,57.66 169.5,58.63 171.0,59.65 172.5,60.74 174.0,61.87 175.5,63.05 177.0,64.27 178.5,65.52 180.0,66.80 181.5,68.10 183.0,69.41 184.5,70.72 186.0,72.04 187.5,73.36 189.0,74.66 190.5,75.95 192.0,77.21 193.5,78.45 195.0,79.66 196.5,80.83 198.0,81.95 199.5,83.04 201.0,84.07 202.5,85.05 204.0,85.98 205.5,86.84 207.0,87.64 208.5,88.38 210.0,89.05 211.5,89.66 213.0,90.19 214.5,90.66 216.0,91.05 217.5,91.37 219.0,91.62 220.5,91.80 222.0,91.91 223.5,91.95 225.0,91.92 226.5,91.83 228.0,91.67 229.5,91.45 231.0,91.16 232.5,90.82 234.0,90.43 235.5,89.98 237.0,89.48 238.5,88.94 240.0,88.35 241.5,87.73 243.0,87.06 244.5,86.37 246.0,85.65 247.5,84.91 249.0,84.14 250.5,83.36 252.0,82.57 253.5,81.76 255.0,80.96 256.5,80.15 258.0,79.34 259.5,78.54 261.0,77.75 262.5,76.97 264.0,76.21 265.5,75.47 267.0,74.75 268.5,74.05 270.0,73.38 271.5,72.74 273.0,72.14 274.5,71.57 276.0,71.03 277.5,70.53 279.0,70.08 280.5,69.66 282.0,69.28 283.5,68.95 285.0,68.66 286.5,68.41 288.0,68.21 289.5,68.05 291.0,67.93 292.5,67.86 294.0,67.83 295.5,67.84 297.0,67.89 298.5,67.99 300.0,68.12 301.5,68.29 303.0,68.49 304.5,68.73 306.0,69.00 307.5,69.30 309.0,69.63 310.5,69.99 312.0,70.37 313.5,70.77 315.0,71.19 316.5,71.63 318.0,72.09 319.5,72.56 321.0,73.03 322.5,73.52 324.0,74.01 325.5,74.51 327.0,75.00 328.5,75.50 330.0,75.99 331.5,76.48 333.0,76.95 334.5,77.42 336.0,77.88 337.5,78.32 339.0,78.75 340.5,79.17 342.0,79.56 343.5,79.93 345.0,80.29 346.5,80.62 348.0,80.93 349.5,81.21 351.0,81.47 352.5,81.70 354.0,81.91 355.5,82.09 357.0,82.25 358.5,82.38 360.0,82.48 361.5,82.55 363.0,82.60 364.5,82.62 366.0,82.62 367.5,82.59 369.0,82.54 370.5,82.46 372.0,82.36 373.5,82.24 375.0,82.09 376.5,81.93 378.0,81.75 379.5,81.55 381.0,81.33 382.5,81.10 384.0,80.85 385.5,80.60 387.0,80.33 388.5,80.05 390.0,79.76 391.5,79.47 393.0,79.17 394.5,78.87 396.0,78.57 397.5,78.27 399.0,77.96 400.5,77.66 402.0,77.36 403.5,77.07 405.0,76.78 406.5,76.50 408.0,76.22 409.5,75.96 411.0,75.70 412.5,75.46 414.0,75.23 415.5,75.01 417.0,74.81 418.5,74.62 420.0,74.44 421.5,74.28 423.0,74.13 424.5,74.00 426.0,73.89 427.5,73.79 429.0,73.71 430.5,73.65 432.0,73.60 433.5,73.57 435.0,73.55" fill="none" stroke="#ffbf7e" stroke-width="2.7"/>
+<polyline points="15.0,13.00 16.5,15.11 18.0,17.40 19.5,19.85 21.0,22.45 22.5,25.16 24.0,27.97 25.5,30.86 27.0,33.81 28.5,36.79 30.0,39.80 31.5,42.81 33.0,45.82 34.5,48.79 36.0,51.73 37.5,54.62 39.0,57.45 40.5,60.20 42.0,62.88 43.5,65.46 45.0,67.94 46.5,70.31 48.0,72.58 49.5,74.73 51.0,76.76 52.5,78.67 54.0,80.46 55.5,82.12 57.0,83.65 58.5,85.05 60.0,86.33 61.5,87.49 63.0,88.52 64.5,89.43 66.0,90.22 67.5,90.90 69.0,91.46 70.5,91.92 72.0,92.27 73.5,92.53 75.0,92.69 76.5,92.76 78.0,92.75 79.5,92.66 81.0,92.49 82.5,92.26 84.0,91.96 85.5,91.61 87.0,91.20 88.5,90.75 90.0,90.25 91.5,89.72 93.0,89.16 94.5,88.56 96.0,87.95 97.5,87.32 99.0,86.67 100.5,86.02 102.0,85.35 103.5,84.69 105.0,84.03 106.5,83.37 108.0,82.72 109.5,82.08 111.0,81.45 112.5,80.84 114.0,80.25 115.5,79.68 117.0,79.13 118.5,78.60 120.0,78.09 121.5,77.61 123.0,77.16 124.5,76.73 126.0,76.33 127.5,75.96 129.0,75.61 130.5,75.30 132.0,75.01 133.5,74.75 135.0,74.52 136.5,74.31 138.0,74.13 139.5,73.97 141.0,73.84 142.5,73.74 144.0,73.65 145.5,73.59 147.0,73.55 148.5,73.53 150.0,73.53 151.5,73.54 153.0,73.58 154.5,73.62 156.0,73.69 157.5,73.76 159.0,73.85 160.5,73.95 162.0,74.05 163.5,74.17 165.0,74.29 166.5,74.42 168.0,74.55 169.5,74.69 171.0,74.84 172.5,74.98 174.0,75.12 175.5,75.27 177.0,75.42 178.5,75.56 180.0,75.71 181.5,75.85 183.0,75.99 184.5,76.12 186.0,76.25 187.5,76.38 189.0,76.50 190.5,76.62 192.0,76.73 193.5,76.84 195.0,76.94 196.5,77.04 198.0,77.13 199.5,77.21 201.0,77.29 202.5,77.36 204.0,77.42 205.5,77.48 207.0,77.54 208.5,77.58 210.0,77.62 211.5,77.66 213.0,77.69 214.5,77.71 216.0,77.73 217.5,77.75 219.0,77.76 220.5,77.76 222.0,77.76 223.5,77.76 225.0,77.76 226.5,77.75 228.0,77.73 229.5,77.72 231.0,77.70 232.5,77.68 234.0,77.65 235.5,77.63 237.0,77.60 238.5,77.58 240.0,77.55 241.5,77.52 243.0,77.48 244.5,77.45 246.0,77.42 247.5,77.39 249.0,77.36 250.5,77.32 252.0,77.29 253.5,77.26 255.0,77.23 256.5,77.20 258.0,77.17 259.5,77.14 261.0,77.12 262.5,77.09 264.0,77.06 265.5,77.04 267.0,77.02 268.5,77.00 270.0,76.98 271.5,76.96 273.0,76.94 274.5,76.92 276.0,76.91 277.5,76.90 279.0,76.88 280.5,76.87 282.0,76.86 283.5,76.86 285.0,76.85 286.5,76.84 288.0,76.84 289.5,76.84 291.0,76.83 292.5,76.83 294.0,76.83 295.5,76.83 297.0,76.83 298.5,76.84 300.0,76.84 301.5,76.84 303.0,76.84 304.5,76.85 306.0,76.85 307.5,76.86 309.0,76.87 310.5,76.87 312.0,76.88 313.5,76.88 315.0,76.89 316.5,76.90 318.0,76.91 319.5,76.91 321.0,76.92 322.5,76.93 324.0,76.93 325.5,76.94 327.0,76.95 328.5,76.95 330.0,76.96 331.5,76.97 333.0,76.97 334.5,76.98 336.0,76.98 337.5,76.99 339.0,76.99 340.5,77.00 342.0,77.00 343.5,77.01 345.0,77.01 346.5,77.02 348.0,77.02 349.5,77.02 351.0,77.02 352.5,77.03 354.0,77.03 355.5,77.03 357.0,77.03 358.5,77.03 360.0,77.04 361.5,77.04 363.0,77.04 364.5,77.04 366.0,77.04 367.5,77.04 369.0,77.04 370.5,77.04 372.0,77.04 373.5,77.04 375.0,77.03 376.5,77.03 378.0,77.03 379.5,77.03 381.0,77.03 382.5,77.03 384.0,77.03 385.5,77.03 387.0,77.02 388.5,77.02 390.0,77.02 391.5,77.02 393.0,77.02 394.5,77.02 396.0,77.01 397.5,77.01 399.0,77.01 400.5,77.01 402.0,77.01 403.5,77.01 405.0,77.01 406.5,77.00 408.0,77.00 409.5,77.00 411.0,77.00 412.5,77.00 414.0,77.00 415.5,77.00 417.0,77.00 418.5,77.00 420.0,77.00 421.5,77.00 423.0,76.99 424.5,76.99 426.0,76.99 427.5,76.99 429.0,76.99 430.5,76.99 432.0,76.99 433.5,76.99 435.0,76.99" fill="none" stroke="#76e5d7" stroke-width="2.7"/>
+<g text-anchor="middle" fill="#b9c9d7" font-size="14"><text x="15" y="160">0</text><text x="155" y="160">4</text><text x="295" y="160">8</text><text x="432" y="160">12</text></g></svg>
+<div class="rd-axis">Time since start of model (ms)</div>
+<p>At 4 ms the amplitude envelopes retain about <strong>38%</strong> and <strong>5%</strong> of their initial values. The curves show a Kerr model at 68.4 solar masses in the detector frame and spin 0.68.</p>
+</figure>
+</article>
+</div></section>
 <section id="papers" aria-labelledby="paper-title">
   <div class="wrap">
     <div class="eyebrow"><span></span>03 / Papers and reports</div>
@@ -180,6 +216,14 @@
           <div class="pr-links"><a data-read-paper="kerr" href="2026/Kerr-VQE.pdf">Read here</a><a href="2026/Kerr-VQE.pdf" target="_blank" rel="noopener" aria-label="Open the Kerr paper as a PDF">PDF<svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5 M6 5h13v13"/></svg></a></div>
         </div>
       </article>
+      <article id="pdf-ringdown" data-paper-file="ringdown">
+        <a class="pr-cover" data-read-paper="ringdown" href="2026/ringdown/Ringdown.pdf" aria-label="Read the ringdown paper here"><img src="papers/ringdown-1.webp" width="1200" height="1697" alt="" loading="lazy" decoding="async"></a>
+        <div class="pr-copy">
+          <div class="pr-meta">05 · Ringdown <span>EN</span></div>
+          <h3>A two-qubit search for Kerr ringdown modes</h3>
+          <div class="pr-links"><a data-read-paper="ringdown" href="2026/ringdown/Ringdown.pdf">Read here</a><a href="2026/ringdown/Ringdown.pdf" target="_blank" rel="noopener" aria-label="Open the ringdown paper as a PDF">PDF<svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5 M6 5h13v13"/></svg></a></div>
+        </div>
+      </article>
     </div>
   </div>
   <dialog id="paper-reader" aria-labelledby="pr-title">
@@ -208,17 +252,17 @@
 
 <section class="chapter" id="resources"><div class="wrap">
 <div class="eyebrow"><span></span>04 / Resources</div>
-<h2>Reproduce the experiment</h2>
-<p class="intro">The notebook builds the matrix, enumerates all 16 states and reruns the 39 fits. Its saved outputs are visible on GitHub.</p>
-<div class="actions"><a class="btn primary" href="https://github.com/Tihulu/400-Project-METU/blob/main/study/Ground-State-Energy.ipynb">Open notebook ↗</a><a class="btn" href="https://github.com/Tihulu/400-Project-METU/tree/main/study/">Code and data ↗</a></div>
-<div class="extra"><div><h3>Methods and checks</h3><a id="study-optimizers" href="lab/index.html#optimizer-lab">Optimizers and measurement budgets ↗</a>
-<a href="reference.html">Calculators and slides ↗</a>
-<a href="https://github.com/Tihulu/400-Project-METU/tree/main/2022/">Implementation history and archive ↗</a></div>
+<h2>Reproduce the results</h2>
+<p class="intro">Run the two-mode search or revisit the 39-radius scan. The Ringdown package includes the notebooks, simulated counts, checks and offline guide.</p>
+<div class="actions"><a class="btn primary" href="https://github.com/Tihulu/400-Project-METU/blob/main/2026/ringdown/Ringdown.ipynb">Ringdown notebook</a><a class="btn" href="2026/ringdown/Kerr-Ringdown.zip" download>Full study (ZIP)</a><a class="btn" href="https://github.com/Tihulu/400-Project-METU/blob/main/study/Ground-State-Energy.ipynb">Particle notebook</a></div>
+<div class="extra"><div><h3>Methods and checks</h3><a href="https://github.com/Tihulu/400-Project-METU/tree/main/2026/ringdown/">Ringdown code and data</a><a href="https://github.com/Tihulu/400-Project-METU/tree/main/study/">Particle code and data</a><a id="study-optimizers" href="lab/index.html#optimizer-lab">Optimizers and measurement budgets</a>
+<a href="reference.html">Calculators and slides</a>
+<a href="https://github.com/Tihulu/400-Project-METU/tree/main/2022/">Implementation history and archive</a></div>
 <div><h3>A separate question</h3>
 <p>What photons could a telescope see? This needs a radiation model. The particle’s ground energy gives no photon flux.</p>
-<a id="study-thermal" href="reference.html#thermal-vqe">Thermal field modes ↗</a><a id="study-mass" href="lab/index.html#observations">Stellar masses ↗</a>
-<a id="study-observatory" href="observatory/index.html#source-bands">Telescope bands ↗</a></div></div>
+<a id="study-thermal" href="reference.html#thermal-vqe">Thermal field modes</a><a id="study-mass" href="lab/index.html#observations">Stellar masses</a>
+<a id="study-observatory" href="observatory/index.html#source-bands">Telescope bands</a></div></div>
 </div></section></main>
-<footer><div class="wrap">Çağıl Benibol · University of Cologne <a href="https://github.com/Tihulu/400-Project-METU">GitHub ↗</a> <a href="licenses.txt">Credits</a></div></footer>
+<footer><div class="wrap">Çağıl Benibol · University of Cologne <a href="https://github.com/Tihulu/400-Project-METU">GitHub</a> <a href="licenses.txt">Credits</a></div></footer>
 <script id="fit-data" type="application/json">[{"r":0.1,"s":1.129050432176613,"dense":0.2216885339536522,"vqe":0.2216885339536888,"abs_error":3.660960423701454e-14,"evaluations":544},{"r":0.2,"s":0.9584146563694087,"dense":0.1881842777214329,"vqe":0.1881842777214409,"abs_error":7.993605777301127e-15,"evaluations":578},{"r":0.3,"s":0.8739351325046805,"dense":0.1715967619994203,"vqe":0.1715967619994395,"abs_error":1.915134717478395e-14,"evaluations":595},{"r":0.4,"s":0.8204545087278228,"dense":0.161095866076497,"vqe":0.1610958660764996,"abs_error":2.525757381022231e-15,"evaluations":596},{"r":0.5,"s":0.7825422900366437,"dense":0.1536518193439033,"vqe":0.153651819343971,"abs_error":6.772360450213455e-14,"evaluations":612},{"r":0.6,"s":0.7538286083107645,"dense":0.1480139011209321,"vqe":0.148013901120942,"abs_error":9.880984919163893e-15,"evaluations":629},{"r":0.7,"s":0.7311104457090247,"dense":0.1435532003251397,"vqe":0.1435532003252037,"abs_error":6.40321129452559e-14,"evaluations":629},{"r":0.8,"s":0.7125674706929496,"dense":0.1399122956947519,"vqe":0.1399122956952104,"abs_error":4.585776203214209e-13,"evaluations":629},{"r":0.9,"s":0.69707435607959,"dense":0.1368702297540917,"vqe":0.1368702297541174,"abs_error":2.5729418595688e-14,"evaluations":646},{"r":1.0,"s":0.6838911999336902,"dense":0.1342817230978994,"vqe":0.1342817230979733,"abs_error":7.382983113757291e-14,"evaluations":646},{"r":1.1,"s":0.6725080050576687,"dense":0.1320466380105935,"vqe":0.1320466380108146,"abs_error":2.211286709297156e-13,"evaluations":646},{"r":1.2,"s":0.6625598637372556,"dense":0.1300933250300263,"vqe":0.1300933250300404,"abs_error":1.412758798835512e-14,"evaluations":647},{"r":1.3,"s":0.6537776434939904,"dense":0.1283689401176228,"vqe":0.1283689401176554,"abs_error":3.261280134836397e-14,"evaluations":663},{"r":1.4,"s":0.6459578006326265,"dense":0.1268335175622798,"vqe":0.1268335175623303,"abs_error":5.045963646921336e-14,"evaluations":663},{"r":1.5,"s":0.6389431042462725,"dense":0.1254561851476214,"vqe":0.1254561851477075,"abs_error":8.609779555968089e-14,"evaluations":663},{"r":1.6,"s":0.6326098836088108,"dense":0.1242126601833585,"vqe":0.1242126601835173,"abs_error":1.587757703092052e-13,"evaluations":663},{"r":1.7,"s":0.6268593335004975,"dense":0.1230835423099603,"vqe":0.1230835423102568,"abs_error":2.965266920895715e-13,"evaluations":663},{"r":1.8,"s":0.6216114305944304,"dense":0.1220531189839312,"vqe":0.1220531189839668,"abs_error":3.56104035148519e-14,"evaluations":664},{"r":1.9,"s":0.616800579706554,"dense":0.1211085106210023,"vqe":0.1211085106210593,"abs_error":5.70238301023096e-14,"evaluations":664},{"r":2.0,"s":0.6123724356957945,"dense":0.1202390465776748,"vqe":0.1202390465777569,"abs_error":8.208711488322251e-14,"evaluations":680},{"r":2.1,"s":0.6082815425035331,"dense":0.1194358015777104,"vqe":0.1194358015778011,"abs_error":9.069134332406747e-14,"evaluations":680},{"r":2.2,"s":0.6044895515830151,"dense":0.1186912459015618,"vqe":0.1186912459016584,"abs_error":9.65755253545808e-14,"evaluations":680},{"r":2.3,"s":0.6009638585283708,"dense":0.1179989776891068,"vqe":0.1179989776891918,"abs_error":8.501532811067136e-14,"evaluations":680},{"r":2.4,"s":0.5976765464328345,"dense":0.1173535154685195,"vqe":0.1173535154685953,"abs_error":7.581435479409038e-14,"evaluations":680},{"r":2.5,"s":0.5946035575013605,"dense":0.1167501355027895,"vqe":0.1167501355028774,"abs_error":8.787415239908114e-14,"evaluations":680},{"r":2.6,"s":0.5917240367713185,"dense":0.1161847429295796,"vqe":0.1161847429296961,"abs_error":1.164901508587946e-13,"evaluations":680},{"r":2.7,"s":0.5890198071748992,"dense":0.1156537686899715,"vqe":0.115653768690127,"abs_error":1.555422457499844e-13,"evaluations":680},{"r":2.8,"s":0.5864749459430444,"dense":0.1151540863555715,"vqe":0.1151540863558117,"abs_error":2.401828735898448e-13,"evaluations":680},{"r":2.9,"s":0.5840754399994118,"dense":0.1146829444652737,"vqe":0.1146829444655806,"abs_error":3.068933995820089e-13,"evaluations":680},{"r":3.0,"s":0.5818089035011109,"dense":0.114237911064514,"vqe":0.114237911064967,"abs_error":4.530681385617186e-13,"evaluations":680},{"r":3.1,"s":0.5796643446996922,"dense":0.1138168279285309,"vqe":0.1138168279285375,"abs_error":6.619704784327496e-15,"evaluations":681},{"r":3.2,"s":0.5776319722591353,"dense":0.1134177725329928,"vqe":0.1134177725330006,"abs_error":7.799316747991725e-15,"evaluations":681},{"r":3.3,"s":0.575703033377286,"dense":0.1130390262692153,"vqe":0.1130390262692218,"abs_error":6.564193633096238e-15,"evaluations":697},{"r":3.4,"s":0.573869677721533,"dense":0.1126790477279942,"vqe":0.1126790477280033,"abs_error":9.145462165349727e-15,"evaluations":697},{"r":3.5,"s":0.5721248424548514,"dense":0.1123364501245238,"vqe":0.1123364501245343,"abs_error":1.051936315832336e-14,"evaluations":697},{"r":3.6,"s":0.5704621545987463,"dense":0.112009982127402,"vqe":0.112009982127417,"abs_error":1.505739977147869e-14,"evaluations":697},{"r":3.7,"s":0.5688758477299662,"dense":0.1116985115020703,"vqe":0.1116985115020901,"abs_error":1.978972541394342e-14,"evaluations":697},{"r":3.8,"s":0.5673606905925075,"dense":0.1114010110938159,"vqe":0.1114010110938387,"abs_error":2.28428387316626e-14,"evaluations":697},{"r":3.9,"s":0.5659119256652702,"dense":0.1111165467655542,"vqe":0.1111165467655781,"abs_error":2.392530618067212e-14,"evaluations":697}]</script>
 </body></html>

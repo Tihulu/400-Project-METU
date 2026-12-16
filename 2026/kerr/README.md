@@ -6,6 +6,8 @@
 
 If a quantum circuit finds the minimum of a four-mode Hamiltonian, how close is it to the original spatial energy? I place a unit-mass particle between two walls at radii 4 and 16 in equatorial Kerr coordinates. At spin 0.9 and angular momentum +3 the 16-site minimum is 0.95896832. Projecting onto four sine modes raises it to 0.95900625. The two-qubit circuit reproduces the latter.
 
+**[A Two-Qubit Search for Kerr Ringdown Modes](https://tihulu.github.io/400-Project-METU/2026/ringdown/)** · The follow-up replaces the confined particle with gravitational perturbations and compares the decay of two modes with GW250114. [Notebook](../ringdown/Ringdown.ipynb)
+
 ## Try it
 
 1. Set the spin to zero and reverse the angular momentum. The two energies coincide.

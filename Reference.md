@@ -14,6 +14,7 @@ This guide collects the equations, additional experiments and records of earlier
 
 | Experiment | What changes? | Materials |
 |---|---|---|
+| [A Two-Qubit Search for Kerr Ringdown Modes](https://tihulu.github.io/400-Project-METU/2026/ringdown/) | Remove the walls. Track the fundamental and first overtone and compare Pauli and ancilla readout at fixed shot budgets. | [Paper](2026/ringdown/paper/Ringdown.pdf) · [Notebook](2026/ringdown/Ringdown.ipynb) · [Code and counts](2026/ringdown/) |
 | [Particle in a shell](https://tihulu.github.io/400-Project-METU/lab/) | Hold the proper width fixed and move both walls. Can four qubits resolve the energy shift? | [Report](lab/report.pdf) · [Notebook](lab/walkthrough.ipynb) · [Code](lab/README.md) |
 | [Waves in curved space](https://tihulu.github.io/400-Project-METU/2026/cavities/) | Replace the particle with a field. Which wave distinguishes two geometries with matching frequency ratios? | [Paper](2026/paper/Matched-Cavities.pdf) · [Notebook](2026/PHYS400-2026.ipynb) · [Data](2026/) |
 | [Kerr spacetime](https://tihulu.github.io/400-Project-METU/2026/) | Add rotation. How does reversing the particle’s angular momentum affect its energy? | [Paper](2026/kerr/paper/Kerr-VQE.pdf) · [Notebook](2026/kerr/Kerr-VQE.ipynb) · [Data](2026/kerr/) |
