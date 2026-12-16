@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Particles and waves in curved space · Çağıl Benibol</title>
-<meta name="description" content="Explore five quantum simulations from a particle at fixed radius to the fading vibrations of a Kerr black hole. Compare 1,200 simulated searches, inspect LIGO data and test for the effects of gate noise.">
+<meta name="description" content="Explore five quantum simulations from a particle at fixed radius to the fading vibrations of a Kerr black hole. Compare 1,560 simulated searches, inspect LIGO data and compare circuit designs and shot budgets.">
 <meta name="author" content="Çağıl Benibol">
 <link rel="alternate" hreflang="en" href="index.html">
 <link rel="alternate" hreflang="tr" href="tr.html">
@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="home.css?v=f0a5213f8a1313c2">
 <link rel="stylesheet" href="reader.css?v=ad6feeabb6bdd85c">
 <script defer src="home.js?v=1ab005ff68b8fcca"></script>
-<script defer src="reader.js?v=0ca752f1cb1fd254"></script>
+<script defer src="reader.js?v=c7941e3bef996687"></script>
 </head>
 <body id="top">
 <a class="skip" href="#study">Skip to the experiment</a>
@@ -29,8 +29,8 @@
 <div class="wrap"><div class="lead">
 <div class="eyebrow"><span></span><bdi lang="en">University of Cologne</bdi> · Physics</div>
 <h1>Particles &amp; waves<br><em>in curved space</em></h1>
-<p>How does a black hole shape a particle’s energy? How does the remnant of a merger ring? Explore LIGO recordings and 1,200 simulated searches for two Kerr modes.</p>
-<div class="actions"><a class="btn primary" href="#study">Start with the particle</a><a class="btn rd-action" href="2026/ringdown/index.html#gate-search">Kerr ringdown · Gate noise</a></div>
+<p>How does a black hole shape a particle’s energy? How does the remnant of a merger ring? Explore LIGO recordings and 1,560 simulated searches for two Kerr modes.</p>
+<div class="actions"><a class="btn primary" href="#study">Start with the particle</a><a class="btn rd-action" href="2026/ringdown/index.html#adaptive-search">Kerr ringdown · Adaptive search</a></div>
 <p class="author">Çağıl Benibol <span>·</span> <a href="papers/Ground-State-Energy.pdf" data-read-paper="energy">Read the first paper</a></p>
 </div></div></section>
 <section id="new-studies" aria-labelledby="latest"><div class="wrap">
@@ -43,7 +43,7 @@
 <a href="2026/index.html" class="spin-link"><svg viewBox="0 0 56 52" aria-hidden="true"><circle cx="28" cy="26" r="14"/><g transform="rotate(-22 28 26)"><ellipse cx="28" cy="26" rx="26" ry="7"/><path d="M26 15l6 4-6 4M30 29l-6 4 6 4M28 1v10m0 30v10"/></g></svg>
 <span><strong>Kerr rotation</strong><small>Reverse the particle’s motion.</small></span></a>
 <a href="2026/ringdown/index.html" class="ring-link"><svg viewBox="0 0 56 52" aria-hidden="true"><path d="M1 26H55" opacity=".35"/><path d="M1 26C4 0 6 0 9 26S14 43 17 26S22 15 25 26S30 33 33 26S38 21 41 26S46 29 49 26S52 25 55 26"/></svg>
-<span><strong>Kerr ringdown</strong><small>Test how gate errors affect a search.</small></span></a>
+<span><strong>Kerr ringdown</strong><small>Compare 26 and 15 CNOT gates.</small></span></a>
 </div></div></section>
 <section id="study" class="chapter"><div class="wrap">
 <div class="eyebrow"><span></span>01 / The experiment</div>
@@ -159,11 +159,11 @@
 </div>
 <article class="rd-story" id="study-ringdown">
 <div>
-<div class="eyebrow">New · Gate noise in a Kerr search</div>
+<div class="eyebrow">New · Shorter circuits for Kerr modes</div>
 <h3>What happens without the walls?</h3>
 <p>After two black holes merge, the remnant vibrates. Waves fall through the horizon or escape to infinity. We now search for a complex frequency. Its real part sets the oscillation rate and the negative of its imaginary part gives the decay rate.</p>
-<p class="evidence">Can two extra qubits protect a measurement? With 1% readout error and ideal gates, voting raised the number of successful searches for the fundamental from 1 to 6 out of 20. With a mixing weight of 0.001 per controlled-X gate, both circuits succeeded in 4 of 20 trials.</p>
-<div class="rd-links"><a class="go" href="2026/ringdown/index.html">Explore GW250114</a><a href="2026/ringdown/index.html#gate-search" lang="en">Explore gate noise</a><a href="2026/ringdown/index.html#replication" lang="en">Compare readouts</a><a href="2026/ringdown/index.html#profile-view" lang="en">Fit the strain</a><a href="2026/ringdown/Ringdown.pdf" data-read-paper="ringdown">Read paper</a><a href="2026/ringdown/index.html#tracking">Try the mode switch</a></div>
+<p class="evidence">We cut the circuit from 26 to 15 CNOT gates. With 1% readout errors and a mixing weight of 0.001 per CNOT, the shorter circuit found the fundamental in 5 of 20 searches with adaptive measurements and 1 of 20 with an equal allocation.</p>
+<div class="rd-links"><a class="go" href="2026/ringdown/index.html">Explore GW250114</a><a href="2026/ringdown/index.html#adaptive-search" lang="en">Compare shot schedules</a><a href="2026/ringdown/index.html#gate-search" lang="en">Explore gate noise</a><a href="2026/ringdown/index.html#replication" lang="en">Compare readouts</a><a href="2026/ringdown/index.html#profile-view" lang="en">Fit the strain</a><a href="2026/ringdown/Ringdown.pdf" data-read-paper="ringdown">Read paper</a><a href="2026/ringdown/index.html#tracking">Try the mode switch</a></div>
 </div>
 <figure>
 <figcaption>Similar frequencies, different lifetimes</figcaption>
@@ -253,8 +253,8 @@
 <section class="chapter" id="resources"><div class="wrap">
 <div class="eyebrow"><span></span>04 / Resources</div>
 <h2>Reproduce the results</h2>
-<p class="intro">Run the two-mode search or revisit the 39-radius scan. The Ringdown archive includes the executed notebook, all three search experiments, public strain excerpts, OpenQASM tools, tests and the offline guide.</p>
-<div class="actions"><a class="btn primary" href="https://github.com/Tihulu/400-Project-METU/blob/main/2026/ringdown/Ringdown.ipynb">Ringdown notebook</a><a class="btn" href="https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/2026/ringdown/Kerr-Ringdown.zip">Full study (ZIP)</a><a class="btn" href="https://github.com/Tihulu/400-Project-METU/blob/main/study/Ground-State-Energy.ipynb">Particle notebook</a></div>
+<p class="intro">Run the two-mode search or revisit the 39-radius scan. The Ringdown archive includes the executed notebook, four experiments and 40 additional controls, public strain excerpts, OpenQASM tools, tests and the offline guide.</p>
+<div class="actions"><a class="btn primary" href="https://github.com/Tihulu/400-Project-METU/blob/main/2026/ringdown/Ringdown.ipynb">Ringdown notebook</a><a class="btn" href="https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/2026/ringdown/Kerr-Ringdown.zip">Study and counts (ZIP)</a><a class="btn" href="https://github.com/Tihulu/400-Project-METU/blob/main/study/Ground-State-Energy.ipynb">Particle notebook</a></div>
 <div class="extra"><div><h3>Methods and checks</h3><a href="https://github.com/Tihulu/400-Project-METU/tree/main/2026/ringdown/">Ringdown code and data</a><a href="https://github.com/Tihulu/400-Project-METU/tree/main/study/">Particle code and data</a><a id="study-optimizers" href="lab/index.html#optimizer-lab">Optimizers and measurement budgets</a>
 <a href="reference.html">Calculators and slides</a>
 <a href="https://github.com/Tihulu/400-Project-METU/tree/main/2022/">Implementation history and archive</a></div>
