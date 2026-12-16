@@ -1,20 +1,94 @@
-# A two-qubit search for Kerr ringdown modes
+# A Two-Qubit Search for Kerr Ringdown Modes
 
-Çağıl Benibol · University of Cologne · December 2026
+**Çağıl Benibol** · Department of Physics, University of Cologne, Germany · December 2026
 
-**English** · [Türkçe](README.tr.md) · [Interactive study](https://tihulu.github.io/400-Project-METU/2026/ringdown/) · [ZIP](https://tihulu.github.io/400-Project-METU/2026/ringdown/Kerr-Ringdown.zip)
+[Explore the measurements](https://tihulu.github.io/400-Project-METU/2026/ringdown/#optimizer) · [Offline site](Ringdown.html) · [Paper](paper/Ringdown.pdf) · [LaTeX](paper/Ringdown.tex) · [Executed notebook](Ringdown.ipynb) · [Full archive](https://tihulu.github.io/400-Project-METU/2026/ringdown/Kerr-Ringdown.zip)
 
-After a merger, how fast does the remnant oscillate, and how long does each oscillation survive? Here I use gravitational Kerr perturbations with a future horizon and outgoing waves at infinity. There is no reflecting cavity.
+After a merger, waves cross the future horizon or escape to infinity. The remnant rings at complex frequencies. We follow the fundamental quadrupole mode (220) and its first overtone (221) without a reflecting wall. This 2026 study continues a 2022 undergraduate project on particles in curved space. The open wave problem changes both the operator and its boundary conditions.
 
-- Open [Ringdown.html](Ringdown.html) in a browser to change the mass and spin, compare three observational analyses, and try the high-spin branch switch. The page works offline and contains the paper and numerical summaries.
-- Read [Ringdown.pdf](paper/Ringdown.pdf) for the physics, methods, measurement experiment and limitations. The [LaTeX source](paper/Ringdown.tex) and vector figures are included.
-- Open [Ringdown.ipynb](Ringdown.ipynb) to work through the equations and run the two event searches. The notebook has saved outputs. Run it from this directory so that its imports and data files resolve.
+## Can sampled bits guide the whole search?
 
-An optimizer can find an accurate root and still follow the wrong mode. [Try the spin step](https://tihulu.github.io/400-Project-METU/2026/ringdown/#tracking) from 0.85 to 0.90, then insert 0.875. The solution changes from 222 to the intended 221.
+We varied the complex frequency **and** the state at each update. Two qubits encode four Leaver amplitudes. The ancilla circuit uses one extra qubit to measure their residual. All shot counts are from Qiskit Aer simulations. No hardware was used.
 
-## Choosing the mode and measuring the residual
+The table reports final success counts out of 12 for each target, plus median relative complex error at the higher budget. Each run has the same 170 objective evaluations. Success requires proximity to the intended branch and at most 1% relative error in the **complex** dimensionless frequency. A zero count by itself does not meet that criterion.
 
-Two qubits encode the first four complex amplitudes of the Leaver expansion. A classical continued fraction accounts for the remaining terms. The search minimizes the expectation of $T(\omega)^\dagger T(\omega)$. Two different physical modes can both have nearly zero residual, so the branch label needs its own check.
+| Readout and update | 97,920 shots (220, 221) | 1,566,720 shots (220, 221) | High-budget median errors (220, 221) |
+|---|---:|---:|---:|
+| 2 qubits, Pauli, paired directions | 1, 1 | 0, 1 | 4.633%, 3.663% |
+| 3 qubits, ancilla, paired directions | 0, 0 | **8, 6** | 0.762%, 1.016% |
+| 3 qubits, ancilla, adaptive allocation | 0, 0 | 6, 6 | 0.969%, 0.924% |
+| 3 qubits, ancilla, SPSA | 0, 3 | 0, 0 | 4.417%, 2.469% |
+
+At the higher budget, ideal uniform ancilla readout reduced median absolute frequency errors to 0.813 and 1.766 Hz and median absolute damping-time errors to 0.151 and 0.0155 ms. The 95% Wilson intervals for 8/12 and 6/12 are approximately 39–86% and 25–75%. This sample cannot distinguish small differences between allocations. The starting errors were 4.53% and 2.40%. Several methods often ended farther from the root than they started.
+
+**How a search fails.** At the higher budget, ten uniform ancilla runs targeting 221 reached the threshold at some checkpoint. Four moved out again. Eleven final monitors measured zero ancilla-zero outcomes, including five misses. Picking each run's best checkpoint using its distance to the classical root would leak the answer. We always report the last iterate. All 240 final points were closest to their requested root among 220, 221 and 222. This local proxy cannot exclude other modes. In the separate [high-spin continuation](https://tihulu.github.io/400-Project-METU/2026/ringdown/#tracking), a direct step from 0.85 to 0.90 found 222. Inserting 0.875 recovered 221.
+
+**Readout sensitivity.** With independent 1% symmetric bit flips at the higher budget, uniform ancilla success fell to 1/12 and 0/12. Pauli gave 0/12 and 1/12. For ancilla zero probability $p$, the noisy probability becomes $0.01 + 0.98p$. The reported noisy costs use the uncorrected counts. Gate noise, routing and drift are outside this stress test.
+
+## What the optimizer knows
+
+At spin 0.68 all starts are fixed by target, $z=0.50-0.08i$ for 220 and $0.50-0.24i$ for 221. The first three recurrence equations supply the initial angles at that trial frequency. This uses prior information about the spectral region. We do not search globally.
+
+- [optimize.py](optimize.py) constructs a row-normalized four-by-four matrix $T$ at each trial using classical angular eigenvalues and radial elimination. Its Frobenius norm is two, so $B=T/2$ is a contraction. The upper left block of the dilation is $B$ and the lower left block is $\sqrt{I-B^\dagger B}$. With $k$ zeros in $S$ measured shots, the estimator is $4k/S$. The alternative uses 16 Pauli coefficients of $T^\dagger T$ and nine product bases, sharing the same total shots. Its linear estimator can be negative and is never clipped.
+- **Paired directions** use classical access to the state chart, derivatives of the matrix and a QR factorization of the real residual Jacobian to scale probe directions. Only the sampled positive and negative probes determine the descent signal. No exact center cost, exact cost gradient, reference frequency or exact line search enters the updates. This substantial classical preprocessing has a cost.
+- **SPSA** draws simultaneous random signs and uses two sampled costs for each of 80 updates. It uses no residual Jacobian. The recurrence preparation, circuit synthesis, normalization and coordinate scales remain classical. All methods use ten fresh monitors. The adaptive variant changes the remaining allocation using the preceding measured zero count. The other methods do not use monitors for decisions. See [method notes](METHODS.md).
+- [analyze.py](analyze.py) computes reference distances after the runs. Its two matched-start BFGS baselines use Qiskit Statevector with exact expectations and classical gradients. They use zero shots and reach absolute complex errors of $2.51\times10^{-10}$ and $1.41\times10^{-9}$. The qnm reference and variational model share the angular and radial kernels.
+
+## Files and measurement ledger
+
+The new production study contains **240 runs, 40,800 objective calls, 138,720 measured circuit instances and 235,008,000 simulated shots**. The first budget accounts for 96 runs and the second for 144 including 48 noise trials. The 12 seed labels are 101 through 112. Each method uses a separate random stream. This study measures repeatability under shot noise at a fixed start for each target.
+
+| Path in experiments/ | What to inspect |
+|---|---|
+| [counts.csv.gz](experiments/counts.csv.gz) | Every probe and monitor. One row per objective call. For ancilla, k and one count the two outcomes. For Pauli, XX_00 through ZZ_11 give all histograms in Qiskit bit order. eval_shots is per objective. shots is cumulative. job_seed and job_index identify each Aer batch and the parameter point within it. |
+| [history.csv](experiments/history.csv), [runs.csv](experiments/runs.csv) | Starting point, ten checkpoint states, final answers, six circuit angles in radians, errors, branch and wall time. Group by method, mode, budget, seed and noise. The run time is repeated on each checkpoint row. |
+| [summary.csv](experiments/summary.csv), [convergence.csv](experiments/convergence.csv) | Terminal and checkpoint statistics, quartiles, Wilson intervals and success at an alternative 2% threshold. For adaptive runs the horizontal budget coordinate is a median. |
+| [diagnostics.csv](experiments/diagnostics.csv) | Post hoc counts of improvements, any checkpoint hit, subsequent loss and zero-count failures. Shots per observed success divides all spent shots by final hits and is blank for zero hits. |
+| [resources.csv](experiments/resources.csv) | Circuits transpiled at each start, optimization level 1, seed 19, unrestricted connectivity. Pauli uses depth 26–28 and 6 CX per basis. Ancilla uses depth 109 and 24 CX. The Aer runs use native unitary instructions. |
+| [references.csv](experiments/references.csv), [baseline.csv](experiments/baseline.csv), [baseline_history.csv](experiments/baseline_history.csv) | Classical reference modes and the two matched-start Statevector BFGS searches. |
+| [second_event.csv](experiments/second_event.csv), [second_event_history.csv](experiments/second_event_history.csv) | GW150914, mode 220, classical and ideal BFGS only. See [inputs and interpretation](SECOND_EVENT.md). |
+
+All time measurements are machine-specific. Multiple processes shared the CPU. The first reference queries can include mode-sequence generation. Neither simulator times nor single-circuit gate counts constitute a quantum speed comparison.
+
+## Run and verify
+
+Extract the download and enter `2026/ringdown/`. Open the HTML directly or read the saved notebook outputs. To execute the notebook, keep the Python modules and both data folders alongside it. Use Python 3.12. The recorded environment is in [requirements-lock.txt](requirements-lock.txt). No IBM credentials or external mode tables are required.
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+export QISKIT_PARALLEL=FALSE
+python verify.py
+python -m unittest discover -s tests -v
+node interactive/check_site.cjs
+```
+
+The optional last command needs Node.js. The Python suite checks all 40,800 objective estimates, replays all updates from archived counts using an independent recurrence implementation with the same update code, and repeats selected Aer batches. For a minimal standard-library audit use `python -m unittest discover -s tests -p test_counts.py -v` and `python -m unittest discover -s tests -p test_results.py -v`. See [the recorded validation run](validation.txt).
+
+For a complete regeneration, use a **working copy**. This sequence replaces derived tables, reports and figures. The six-worker run may take several minutes. Elapsed times, PDF metadata, gzip timestamps and floating-point details may vary. Compare numerical records after decompression.
+
+```bash
+python optimize.py --workers 6
+python analyze.py
+python diagnostics.py
+python second_event.py
+python second_event.py --history > experiments/second_event_history.csv
+python -m unittest discover -s tests -v
+python make_notebook.py
+python paper/paper_assets.py
+(cd paper && tectonic Ringdown.tex)
+python build_site.py
+node interactive/check_site.cjs
+python package_release.py
+```
+
+The notebook generator runs each cell through IPython. An alternative is to open the existing notebook in JupyterLab with the same environment and run all cells. Regenerating the PDF requires Tectonic or XeLaTeX. The web builder embeds the local PDF into the offline HTML. If you change parameters, revise fixed prose, figure ranges and regression tests as well. Run `python study.py` and `python readout.py` in a separate copy to regenerate the original scan and fixed-state data. They are unnecessary for the new searches.
+
+## Previous study and observational context
+
+The [archived original](legacy/ARCHIVE.md) preserves the initial release. The corrected comparison below uses the previous spin-continuation records in [data](data/). The 156,672,000 fixed-candidate shots, notebook demonstrations, software checks, pilot experiments and superseded seed-collision runs are separate from the 235,008,000-shot search ledger.
 
 [At 36,864 shots per candidate](https://tihulu.github.io/400-Project-METU/2026/ringdown/#shots), we ranked two fixed candidates in 100 paired trials. One had a 5% higher frequency at the same decay rate.
 
@@ -40,41 +114,6 @@ The digits above show numerical agreement. The physical inputs have much less pr
 - [LVK 2026, PRL 136, 041403](https://doi.org/10.1103/6c61-fm1n), p. 5. The pSEOBNR analysis uses the full signal and reconstructs the dominant frequency and damping time from a parametrized model.
 - The six rows are hand-transcribed numerical summaries. The bounds are the central values minus and plus the published uncertainties. No detector strain or posterior samples were refitted. Unit-amplitude curves are theoretical illustrations.
 
-## Reproduce the calculations
-
-Use Python 3.12. Run these commands from the extracted directory. The first import of qnm may take a little time to compile numerical kernels. No IBM credentials, QPU or external mode cache are needed.
-
-```bash
-python3.12 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
-export QISKIT_PARALLEL=FALSE
-python verify.py
-```
-
-For the notebook, select this virtual environment as the kernel in your editor, or install JupyterLab with `python -m pip install jupyterlab` and run `python -m jupyterlab Ringdown.ipynb`.
-
-To recompute the saved runs, work in a copy. The following commands overwrite the generated tables, figures and web export. They leave the source observations untouched.
-
-```bash
-python study.py
-python readout.py
-python verify.py
-python figures.py
-(cd paper && tectonic Ringdown.tex)
-python build_site.py
-```
-
-The paper requires a LaTeX installation such as Tectonic. An existing PDF is included for users without LaTeX. The web builder embeds that PDF, the figures are generated from CSV data, and the manuscript text summarizes this specific run. If you change parameters, revise those fixed descriptions, the graph ranges and validation checks too.
-
-## What runs where
-
-1. [ringdown.py](ringdown.py) uses the angular solver and radial coefficients in [qnm](https://doi.org/10.21105/joss.01683). The continued fraction accounts for the higher series coefficients through the last diagonal element of a four-row block. The gravitational boundary conditions follow [Leaver](https://doi.org/10.1098/rspa.1985.0119) and [Cook and Zalutskiy](https://doi.org/10.1103/PhysRevD.90.124021).
-2. [study.py](study.py) starts at spin zero, prepares the first four amplitudes on two qubits, and searches jointly over six gate angles and two frequency coordinates. Every objective call uses a Qiskit statevector. Gradients use classical access to amplitudes and a two-sided derivative of the radial matrix. The continued-fraction reference is computed separately with shared coefficient routines.
-3. For each of two modes, measure an optimized state and a state at a frequency 5% too high with the damping rate held fixed. The latter is the best singular vector for that trial and is supplied classically. The two-qubit experiment uses nine Pauli bases. [readout.py](readout.py) adds a third qubit to measure the squared residual through an 8 × 8 unitary. Each candidate gets 2,304, 9,216, 36,864 or 147,456 shots per repetition, with 100 repetitions per setting. The two experiments together contain 156,672,000 simulated shots. The short notebook measurements are separate.
-4. [verify.py](verify.py) reconstructs all Pauli estimates from their count records, checks the ancillary outcomes, validates the gradients and matrices, compares both branches with the reference and checks the event intervals.
-
 ## Data map and limitations
 
 |CSV in data/|Contents|
@@ -87,17 +126,15 @@ The paper requires a LaTeX installation such as Tectonic. An existing PDF is inc
 |counts, sampling, ordering|Raw Pauli basis counts by bit string, seeds and statistics, and counts of correct orderings. The shots column is per basis.|
 |ancilla_counts, ancilla|Ancilla bit counts, probabilities, seeds, compilation counts and summary statistics. The budget column is the total per candidate.|
 
-Six of 46 BFGS searches returned SciPy status 2 (precision loss). All retained solutions passed independent residual and branch checks. The extra midpoint was chosen after seeing a branch switch. Changes in numerical libraries can affect local optimization and the coarse step. Compare numerical tolerances and branch labels before interpreting a different answer. The simulation includes no gate noise. The sampling exercise concerns two fixed states and is separate from the ideal optimization. It makes no claim of quantum speedup.
+Six of 46 BFGS searches returned SciPy status 2 (precision loss). All retained solutions passed independent residual and branch checks. The extra midpoint was chosen after seeing a branch switch. Changes in numerical libraries can affect local optimization and the coarse step. Compare numerical tolerances and branch labels before interpreting a different answer. The original simulation includes no gate noise. Its sampling exercise concerns two fixed states and is separate from the ideal optimization. It makes no claim of quantum speedup.
 
 At 36,864 shots the 220 and 221 Pauli readouts ordered the candidates correctly in 53 and 47 pairs out of 100. The extra qubit yielded 100 and 98 wins. At 2,304 shots it yielded just 24 wins for 221 because ties count as failures. Near a 50% win probability, 100 trials give a standard error of roughly five percentage points. The all-to-all transpilation used 6 controlled-X gates for the Pauli circuits and 24 for the ancillary ones. Compiling a dense unitary can become costly as the problem grows.
-
-A follow-up could propagate joint remnant posterior samples, reanalyze strain over a range of start times, and benchmark a fully shot-driven frequency search on a noisy device.
 
 ## What distinguishes this calculation?
 
 [Leaver’s method](https://doi.org/10.1098/rspa.1985.0119) and the [classical qnm solver](https://doi.org/10.21105/joss.01683) provide the spectral framework. [Xie et al.](https://doi.org/10.1007/s11467-023-1382-3) use a related squared residual for non-Hermitian eigenproblems. [qnmlab 0.1.1](https://pypi.org/project/qnmlab/0.1.1/) describes a variational search for singular Leaver matrices in Schwarzschild spacetime.
 
-Here we follow two **rotating Kerr** branches, retain the failed coarse step and compare two ways to measure the residual at a fixed shot budget. These are reproducible case studies. They establish neither priority nor quantum speedup.
+Here we follow two **rotating Kerr** branches, retain the failed coarse step and compare both readouts in full optimization loops at matched budgets. These are reproducible case studies. They establish neither priority nor quantum speedup.
 
 ### Check the records without installing Qiskit
 

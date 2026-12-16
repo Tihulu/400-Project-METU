@@ -1,80 +1,181 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How a black hole rings · Kerr spectroscopy</title>
-<meta name="description" content="Compare two gravitational modes of GW250114 with a Kerr calculation and a two-qubit variational simulation.">
+<title>A Two-Qubit Search for Kerr Ringdown Modes · Çağıl Benibol</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2310272f'/%3E%3Cpath d='M1 16Q6 -8 11 16T20 16T27 16H31' fill='none' stroke='%238be4d0' stroke-width='2'/%3E%3C/svg%3E">
+<meta name="author" content="Çağıl Benibol"><meta name="description" content="Explore Kerr quasinormal modes, compare GW250114 with a two-qubit variational search, and replay finite-shot optimizations with and without a third qubit.">
 <style>
 :root{--ink:#172832;--dim:#4d636a;--nav:#10272f;--ice:#8be4d0;--blue:#006957;--orange:#a64124;--gold:#ffac7b;--f:#f6f5ee;--rule:#c9d4cd;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:12px}body{margin:0;color:var(--ink);background:var(--f);font:16px/1.6 system-ui,sans-serif;font-variant-numeric:tabular-nums}a{color:inherit;text-underline-offset:.23em}a:hover{opacity:.79}header{background:var(--nav);color:#fffdf3;padding:0 0 46px}main,nav,.hero,footer{max-width:1180px;width:92%;margin:auto}nav,.flex,.line,.key,.subnav{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}nav{border-bottom:1px solid #ffffff35;padding:19px 0;font-size:14px}.brand,.eyebrow,.tag{font:600 12px/1.55 var(--mono);letter-spacing:.105em;text-transform:uppercase}.brand{display:flex;align-items:center;gap:12px;color:var(--ice)}.brand svg{width:37px}.subnav{gap:20px}.subnav a{text-decoration:none}.paper{border:1px solid #a1c0c5;border-radius:4px;padding:7px 14px;text-decoration:none}.hero{padding-top:46px}.intro{display:grid;grid-template-columns:1.35fr 1fr;gap:6%;align-items:end;margin-bottom:32px}h1,h2,h3,p{margin:0}h1,h2,.big{font:normal clamp(48px,6.35vw,88px)/1.01 Georgia,serif;letter-spacing:-.043em;text-wrap:balance}h1 em{color:var(--ice)}h2{font-size:clamp(35px,4.4vw,54px);max-width:800px}h3{font-size:19px;line-height:1.26;letter-spacing:-.02em}h3+p,p+p{margin-top:.7em}header .intro p{max-width:510px;font-size:18px;color:#d4e4e6}.eyebrow{color:var(--blue);margin-bottom:14px}header .eyebrow{color:var(--ice)}.lab{display:grid;grid-template-columns:minmax(0,1.96fr) minmax(265px,1fr);gap:30px;border-top:1px solid #ffffff35;padding-top:24px}.lab>div+div{padding-left:26px;border-left:1px solid #ffffff35}.key{justify-content:flex-start;gap:18px;font-size:13px;font-weight:600}.key span{display:inline-flex;align-items:center;gap:8px}.key i{width:22px;border-top:3px solid currentColor}.key .alt i{border-top-style:dashed}.mint{color:var(--ice)}.peach{color:var(--gold)}.chart{width:100%;display:block;overflow:visible}.chart text{font:12px var(--mono);fill:currentColor}header .chart{color:#c3d6d7}small,.small,figcaption{display:block;color:var(--dim);font-size:13px;line-height:1.55}header small{color:#bad0d4}output{color:var(--ice);font:600 15px var(--mono)}label{font-weight:550;font-size:14px}input[type=range]{width:100%;margin:12px 0 18px;accent-color:var(--ice);cursor:pointer}button,select{font:600 14px system-ui;color:inherit;background:transparent;border:1px solid #82989c;border-radius:5px;padding:9px 14px;cursor:pointer}button:hover,select:hover{border-color:currentColor}button.active{background:var(--ink);color:white}header button{font-size:13px}header button.active{background:var(--ice);color:var(--nav)}:focus-visible{outline:3px solid #ef9149;outline-offset:3px}.toggle{display:flex;gap:7px;flex-wrap:wrap}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:15px 0 5px;padding:18px 0;border-top:1px solid #ffffff35}.stats b{font:normal clamp(23px,3vw,34px) Georgia,serif;display:block}.stats span{font-size:14px}.math{font:normal 20px/1.52 Georgia,serif;overflow-wrap:anywhere;letter-spacing:.012em;margin:14px 0}.math sub,.math sup{font-size:.72em}.line{gap:5px}.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.actions a{font-size:14px}.section{border-bottom:1px solid var(--rule);padding:56px 0}.lead{max-width:830px;color:var(--dim);margin-top:16px;font-size:17px}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin-top:27px}.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}.block{margin-top:25px;padding:24px;background:#fffef9;border:1px solid var(--rule);border-radius:8px}.block p{max-width:780px}.teal{color:var(--blue)}.rust{color:var(--orange)}.tag{color:var(--dim);font-weight:500;letter-spacing:.04em}.numbers{font-family:var(--mono);font-size:13px}.note{border-left:3px solid var(--blue);padding:1px 0 1px 17px;margin-top:22px;max-width:910px}.obs{margin-top:12px}.obs .chart{margin:10px 0}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px}th,td{text-align:right;border-bottom:1px solid var(--rule);padding:11px 9px}th:first-child,td:first-child{text-align:left;padding-left:0}th{font-size:13px;color:var(--dim)}.mt{margin-top:18px}details{margin-top:15px}summary{cursor:pointer;color:var(--blue);font-weight:650}summary+p{margin-top:10px}.flat{background:#e5eee7;padding:25px;border-radius:6px}.dark{background:var(--nav);color:#fff;padding:24px;border-radius:6px}.dark small{color:#c1d8d5}.dark button.active{background:var(--ice);color:var(--ink)}.big{font-size:42px;letter-spacing:-.02em}.grid{height:12px;background:#d7e2db;border-radius:2px;overflow:hidden}.grid div{height:100%;background:var(--blue)}.grid .other{background:var(--orange)}.progress{margin-top:12px}.progress .line{margin:8px 0;font:14px var(--mono)}.muted{color:var(--dim)}#coefs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}#coefs span{padding:9px 0;text-align:center;font:13px/1.6 var(--mono);border-radius:4px}footer{padding:32px 0 60px}footer p{max-width:900px}footer a{color:var(--blue)}.sr{position:absolute;left:-10000px}
 @media(max-width:850px){.intro,.two,.lab{grid-template-columns:1fr;gap:22px}.lab>div+div{border:0;border-top:1px solid #ffffff35;padding:20px 0 0}.hero{padding-top:29px}header .intro p{font-size:16px;max-width:650px}.section{padding:38px 0}.block,.flat,.dark{padding:16px}.subnav{gap:12px}.pair{grid-template-columns:1fr}#coefs span{font-size:12px}nav{gap:10px;padding:12px 0}.key{gap:12px}h1{font-size:clamp(49px,10.5vw,71px)}.stats b{font-size:28px}.math{font-size:18px}.intro{margin-bottom:20px}.subnav a{font-size:13px}.paper{padding:4px 8px}}
 @media(max-width:420px){.subnav{gap:10px}.subnav a{font-size:12px}.key{font-size:12px}.block{padding:13px}#coefs span{font-size:11px}button{padding:8px 10px}.lead{font-size:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.crumbs,.study-links,.brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.crumbs a,.study-links a{font-size:14px;text-decoration:none}
+.crumbs a:hover,.study-links a:hover,.subnav a:hover{text-decoration:underline}
+.crumbs{gap:20px;justify-content:space-between;font-weight:550}
+.crumbs a:first-child{color:var(--ice)}
+nav{gap:16px;padding:17px 0}
+#language{font-weight:620;color:var(--ice);letter-spacing:.02em}
+#language svg{vertical-align:-3px;margin-right:4px}
+.brand{font-family:system-ui,sans-serif;text-transform:none;font-weight:550;font-size:13px;letter-spacing:0;color:#d4e4e6;gap:8px}
+.brand svg{height:26px;color:var(--ice);width:32px}
+.series{display:flex;align-items:start;gap:14px 32px;flex-wrap:wrap;justify-content:space-between;margin:0 auto 28px;padding-top:20px;max-width:1180px;width:92%}
+.series p{max-width:71ch;font-size:15px;line-height:1.55;color:#d5e7e8}
+.series p b{color:var(--ice);font-weight:600}
+.hero{padding-top:2px}
+footer .study-links{padding-top:22px;border-top:1px solid var(--rule);margin-top:22px;gap:23px}
+.stats b{font-size:clamp(22px,2.4vw,32px)}
+.chart text{font-size:11.5px}
+button,input,summary,.paper{-webkit-tap-highlight-color:transparent}
+@media(max-width:980px){
+  nav{align-items:flex-start;gap:13px}.crumbs{width:100%;justify-content:start}.subnav{gap:16px}
+  .series{padding-top:15px;margin-bottom:22px;gap:10px}.series p{font-size:14px}
+}
+@media(max-width:600px){
+  .series .brand{display:none}.series p{font-size:13px;line-height:1.55}.hero{padding-top:0}
+  .crumbs a{font-size:13px}.crumbs{gap:8px 13px}.crumbs #language{margin-left:auto}
+  .subnav{width:100%;gap:8px 12px}.subnav a{font-size:13px}
+  nav{padding:13px 0}.stats b{font-size:clamp(21px,5.75vw,28px)}
+  .stats{gap:10px}h1{font-size:clamp(40px,11vw,61px)}h2{font-size:32px}
+  .big{font-size:34px}.chart text{font-size:11px}.actions{gap:7px 12px}
+  .math{letter-spacing:0}footer .study-links{gap:5px 16px}.scroll{font-size:12px}
+}
+@media(max-width:380px){
+  .subnav a,.crumbs a{font-size:12px}
+  .subnav{column-gap:8px}.crumbs{column-gap:9px}
+  #language svg{display:none}.key{gap:8px}.key i{width:14px}
+  #coefs span{font-size:11px}.stats b{font-size:21px}
+}
+footer .actions{flex-wrap:wrap}footer .actions a{font-size:14px}#tracking{scroll-margin-top:28px}.chart text{font-size:12px}
+__STYLE__
 </style></head>
 <body>
-<header id="start"><nav><div class="brand"><svg viewBox="0 0 48 31" aria-hidden="true"><path d="M1 16H5Q10 -12 15 16T25 16T33 16T39 16T45 16H48" stroke="currentColor" fill="none" stroke-width="2.6"/></svg>Kerr spectroscopy</div><div class="subnav"><a href="#data">Event</a><a href="#solver">Solver</a><a href="#shots">Readout</a><a href="#notes">Sources</a><a class="paper" href="Ringdown.pdf" download="Ringdown.pdf">Paper ↓</a></div></nav>
-<div class="hero"><div class="intro"><div><div class="eyebrow">GW250114 &nbsp; / &nbsp; Gravitational waves</div><h1>How a black<br>hole <em>rings</em></h1></div>
-<p>Two modes of the same remnant oscillate at nearly the same rate. One fades three times faster. Can a two-qubit calculation recover both, and how close are they to the measured signal?</p></div>
+<header id="start">
+<nav aria-label="Study navigation">
+  <div class="crumbs">
+    <a href="../../index.html#studies">All studies</a>
+    <a href="../index.html">Kerr particle</a>
+    <a href="#tracking">Mode switch</a>
+  </div>
+  <div class="subnav">
+    <a class="mint" href="#optimizer">Optimizer</a>
+    <a href="#circuits">Circuits</a>
+    <a href="#data">Event</a>
+    <a href="#solver">Solver</a>
+    <a href="#shots">Readout</a>
+    <a href="#notes">Sources</a>
+    <a class="paper" href="Ringdown.pdf" download="Ringdown.pdf">Paper</a>
+  </div>
+</nav>
+<div class="series">
+  <p>In the previous study, two mirrors confined a particle around a Kerr black hole. <b>Here the waves escape</b> to infinity or fall through the horizon. How long do the vibrations last?</p>
+  <div class="brand"><svg viewBox="0 0 48 31" aria-hidden="true"><path d="M1 16H5Q10 -12 15 16T25 16T33 16T39 16T45 16H48" stroke="currentColor" fill="none" stroke-width="2.6"/></svg>Çağıl Benibol · <span lang="en">University of Cologne</span></div>
+</div>
+<div class="hero"><div class="intro"><div><div class="eyebrow">GW250114 &nbsp; / &nbsp; Kerr ringdown</div><h1>How a black<br>hole <em>rings</em></h1></div>
+<div><p>Two modes ring at nearly the same frequency. The first overtone fades three times as fast. Can a circuit recover both from a sequence of one-bit measurements?</p>
+<a class="explore" href="#optimizer">Explore the three-qubit search <span aria-hidden="true">↓</span></a></div></div>
 <div class="lab"><div><div class="key"><span class="mint"><i></i>220 · Fundamental</span><span class="peach alt"><i></i>221 · First overtone</span></div>
 <svg class="chart" id="wave" role="img" aria-label="Two model ringdowns versus detector time in milliseconds"></svg>
 <div class="line"><label for="time">Time after model onset</label><output id="timeVal"></output></div><input id="time" type="range" min="0" max="200" value="40">
 <small id="remain"></small>
-<small class="mt">Unit initial amplitudes and zero phases for comparison. These curves show the Kerr model. The observational summaries appear below.</small></div>
+<small class="mt">Classical qnm · no circuits or shots. Unit amplitudes and zero phases isolate the two decay rates. These are model waveforms. <a href="#data">See the LVK intervals</a>.</small></div>
 <div><div class="line"><label for="mass">Redshifted mass M<sub>z</sub></label><output id="mv"></output></div><input id="mass" type="range" min="100" max="1500" value="684" step="1">
 <div class="line"><label for="spin">Spin χ</label><output id="sv"></output></div><input id="spin" type="range" min="0" max="22" value="15">
 <div class="toggle"><button id="reset" class="active">GW250114</button><button id="zero">Zero spin</button><button id="twice">136.8 M☉</button></div>
 <div class="stats" id="stats"></div><small id="scale"></small>
-<div class="math">h<sub>n</sub>(t) = e<sup>−γ<sub>n</sub> t</sup> cos(2πf<sub>n</sub>t)</div><small>Each slider position uses a solved spin. Mass rescales the stored dimensionless modes. No interpolation or cloud computing is required.</small></div></div></div></header>
-<main><noscript>Enable JavaScript to explore the calculations. All results are also in the paper.</noscript>
-<section class="section" id="data"><div class="eyebrow">01 &nbsp; / &nbsp; Observation</div><h2>What did the detectors hear?</h2>
-<p class="lead">After two black holes merged on 14 January 2025, the LIGO–Virgo–KAGRA collaboration (LVK) inferred how fast the remnant oscillated and how quickly the signal decayed. Select one of three published estimates. The bars stay fixed as you change the model.</p>
-<div class="block"><div class="flex"><div class="toggle" id="analysis"><button data-i="0" class="active">220 · Late</button><button data-i="1">221 · Early</button><button data-i="2">220 · Full signal</button></div><button id="restore">Reset model</button></div>
+<div class="math">h<sub>n</sub>(t) = e<sup>−γ<sub>n</sub> t</sup> cos(2πf<sub>n</sub>t)</div><small>Choose one of 23 computed spins. Mass rescales f ∝ 1/M<sub>z</sub> and τ ∝ M<sub>z</sub>. The optimizer runs below use fixed event parameters.</small></div></div></div></header>
+<main><noscript>Enable JavaScript to explore the calculations. The paper also describes the results.</noscript>
+__OPTIMIZER__
+__CIRCUITS__
+<section class="section" id="data"><div class="eyebrow">03 &nbsp; / &nbsp; Observation</div><h2>What did the detectors hear?</h2>
+<p class="lead">On 14 January 2025, gravitational waves from two merging black holes reached Earth. The LIGO–Virgo–KAGRA collaboration (LVK) inferred how fast the remnant oscillated and how quickly the signal decayed. Select one of three published estimates. The bars stay fixed as you change the model.</p>
+<div class="block"><div class="flex"><div class="toggle" id="analysis" role="group" aria-label="GW250114 analysis"><button data-i="0" class="active">220 · Late</button><button data-i="1">221 · Early</button><button data-i="2">220 · Full signal</button></div><button id="restore">Reset model</button></div>
 <p class="mt" id="context"></p>
+<div class="math">Ω = u − iv &nbsp; · &nbsp; f = u/(2πt<sub>M</sub>) &nbsp; · &nbsp; γ = v/t<sub>M</sub> &nbsp; · &nbsp; τ = t<sub>M</sub>/v</div>
+<small>Classical qnm and two-qubit BFGS · Qiskit Statevector · zero shots. The symbols overlap horizontally. <a href="#event-runs">Compare finite-shot searches</a>.</small>
 <div class="key mt"><span class="teal"><i></i>LVK interval and median</span><span class="rust">◆ Kerr prediction</span><span>○ Two-qubit search</span></div>
 <div class="pair obs" id="observations"></div><div class="scroll"><table id="readings"></table></div>
-<p class="note" id="verdict"></p><small class="mt">Published marginal summaries from the same event. They share data and assumptions. The comparison uses a fixed mass and spin, with no joint posterior or new fit to detector strain. <a href="#notes">Sources 1 and 2</a>.</small></div>
+<p class="note" id="verdict"></p><small class="mt">Published marginal summaries from the same event. They share data and assumptions. These comparisons use point estimates of mass and spin, with no joint posterior or new fit to detector strain. The published late damping interval extends 32 s⁻¹ below 221 s⁻¹, giving a lower endpoint of 189 s⁻¹. <a href="#notes">Sources 1 and 2</a>.</small></div>
+<div class="block" id="second-card">
+<div class="flex"><h3>A second remnant · GW150914</h3><span class="tag">220 · full signal</span></div>
+<p class="mt">A separate calculation fixes the detector-frame mass at 67.3 M☉ and χ at 0.67. Both values are medians inferred with SEOBNR. The pSEOBNR estimates below come from the same signal. They provide a consistency check with a different event.</p>
+<small class="mt">Classical qnm and two-qubit BFGS · Qiskit Statevector · zero shots · Ω₀ = 0.50 − 0.085i. No finite-shot search was run for this event.</small>
+<div class="pair obs" id="second-bars"></div>
+<div class="math">f = u/(2πt<sub>M</sub>) &nbsp; · &nbsp; τ = t<sub>M</sub>/v</div>
+<small>Shading shows a published central 90% credible interval. <a href="https://doi.org/10.1103/PhysRevD.103.124041">Ghosh, Brito &amp; Buonanno (2021), Table II</a>. The mass and spin sliders leave this comparison unchanged.</small>
+</div>
 <div class="two"><div><h3>Why there are no mirrors</h3><p>A reflecting shell would trap the waves and set its own resonance frequencies. Here, a perturbation can fall through the future horizon or travel out to infinity. The exterior field loses amplitude. Its natural frequencies are complex.</p>
 <div class="math">ω = ω<sub>R</sub> − iγ &nbsp; · &nbsp; e<sup>−iωt</sup> = e<sup>−γt</sup>e<sup>−iω<sub>R</sub>t</sup></div>
 <p>With the convention e<sup>−iωt</sup>, a positive γ gives decay. The amplitude drops to 1/e after τ = 1/γ. The rate γ is measured in inverse seconds. Only the oscillation term needs the factor 2π.</p></div>
 <div class="flat"><h3>From Kerr units to the detector</h3>
 <div class="math">M<sub>z</sub> = (1 + z) M<sub>f</sub> &nbsp; · &nbsp; t<sub>M</sub> = GM<sub>z</sub>/c³<br>Ω = t<sub>M</sub>ω = u − iv<br>f = u/(2πt<sub>M</sub>) &nbsp; · &nbsp; γ = v/t<sub>M</sub></div>
 <p id="work"></p><p class="small">The three digits label angular indices ℓ = m = 2 and overtone index n = 0 or 1. We use gravitational perturbations with spin weight −2. The source-frame mass of 62.7 M☉ would miss cosmological time dilation.</p></div></div></section>
-<section class="section" id="solver"><div class="eyebrow">02 &nbsp; / &nbsp; Quantum algorithm</div><h2>Find the frequency that makes four equations agree.</h2>
+<section class="section" id="solver"><div class="eyebrow">04 &nbsp; / &nbsp; Quantum algorithm</div><h2>Find the frequency that makes four equations agree.</h2>
 <div class="two"><div><h3>1 &nbsp; Keep the open boundaries</h3><p>Leaver’s series factors the ingoing wave at the horizon and the outgoing wave at infinity out of the radial solution. Its coefficients b<sub>k</sub> satisfy a three-term recurrence.</p>
 <div class="math">α<sub>k</sub>b<sub>k+1</sub> + β<sub>k</sub>b<sub>k</sub> + η<sub>k</sub>b<sub>k−1</sub> = 0</div>
+__RADIAL__
 <p>For each trial Ω, the computer calculates the angular eigenvalue and combines rows 192 through 4 into the last diagonal element of a 4 × 4 matrix T. Each remaining row is normalized. The truncation is in a series index, with no wall at a finite radius.</p>
 <details><summary>How the tail is retained</summary><div class="math">d<sub>192</sub> = β<sub>192</sub><br>d<sub>k</sub> = β<sub>k</sub> − α<sub>k</sub>η<sub>k+1</sub>/d<sub>k+1</sub></div><p>Work backwards to d₃ and replace β₃ with d₃ before row normalization. The classical reference solves the continued fraction using the <em>qnm</em> package. Both routes use the same angular and radial kernels.</p></details></div>
 <div><h3>2 &nbsp; Measure a residual</h3><p>The two qubits encode the first four series coefficients, up to scale and a global phase. At a mode, some normalized state ψ makes Tψ vanish.</p>
 <div class="math">H = T<sup>†</sup>T = ∑<sub>P</sub> Tr(PH) P / 4<br>C = ⟨ψ|H|ψ⟩ = ‖Tψ‖²</div>
-<p>Qiskit evaluates the 16 Pauli expectations. A classical BFGS optimizer changes u, v and six state angles together, using simulator gradients. The target value is zero for every mode. We read the complex frequency from the optimized u and v.</p>
+<p>In the original search, Qiskit evaluates the 16 Pauli expectations exactly. A classical BFGS optimizer changes u, v and six state angles together, using simulator gradients. The target value is zero for every mode. We read the complex frequency from the optimized u and v.</p>
 <p class="small">H measures inconsistency between equations. Its expectation has no units of energy. These are local statevector simulations with classical preprocessing.</p></div></div>
-<div class="block"><div class="flex"><h3>All 46 searches</h3><div class="toggle" id="mode"><button class="active" data-i="0">220</button><button data-i="1">221</button></div></div>
+<div class="block"><div class="flex"><h3>46 statevector searches</h3><div class="toggle" id="mode"><button class="active" data-i="0">220</button><button data-i="1">221</button></div></div>
+<small class="mt">Two qubits · BFGS · Qiskit Statevector · zero shots. Circles mark saved runs. The line joins classical qnm values to guide the eye. f = u/(2πt<sub>M</sub>).</small>
 <div class="pair"><div><small class="mt">Frequency vs spin at the selected mass · Hz</small><svg class="chart" id="sweep" role="img" aria-label="Kerr frequencies and simulated estimates across spin"></svg><div class="key"><span class="teal"><i></i>Kerr</span><span class="rust">○ Variational</span></div></div>
 <div><small class="mt">Complex frequency error |Ω<sub>var</sub> − Ω<sub>Kerr</sub>| · log scale</small><svg class="chart" id="errors" role="img" aria-label="Absolute error in dimensionless complex frequencies"></svg><small id="err"></small></div></div>
 <div class="line mt"><label for="spin2">Inspect a solved spin</label><b class="numbers" id="sv2"></b></div><input style="accent-color:var(--blue)" id="spin2" type="range" min="0" max="22" value="15">
 <div class="scroll"><table id="solverTable"></table></div><small class="mt" id="stop"></small>
 <details><summary>Inspect the Pauli coefficients and circuit</summary><div class="two"><div><div class="tag" id="coefftitle"></div><div id="coefs" class="mt"></div></div><div><h3>From |00⟩ to four amplitudes</h3><div class="math">ψ = (cos a cos b, cos a sin b e<sup>ip</sup>, sin a cos c e<sup>iq</sup>, sin a sin c e<sup>ir</sup>)</div><p>A Y rotation sets the weight of each pair. Two conditional Y rotations split the pairs. Two phase gates and one controlled phase set the three relative phases. Labels use |q₁q₀⟩.</p><p class="numbers" id="angles"></p></div></div></details></div>
-<div class="two"><div><h3>3 &nbsp; Check which root you found</h3><p>At high spin the optimizer found a different overtone with an excellent residual. Try the shorter step. Both roots satisfy the equations, but they describe different decay rates.</p><p class="small">This control always ends at χ = 0.90. Its clock uses your mass setting. The two-qubit state can represent either root.</p></div>
-<div class="dark"><div class="toggle" id="jump"><button data-i="0" class="active">0.85 → 0.90</button><button data-i="1">Via 0.875</button></div><div class="big mt" id="found"></div><div class="math" id="root"></div><small id="branch"></small></div></div></section>
-<section class="section" id="shots"><div class="eyebrow">03 &nbsp; / &nbsp; Measurement experiment</div><h2>Can a circuit tell if the frequency is 5% too high?</h2>
-<p class="lead">At χ = 0.68, compare a fitted mode with a second trial at 1.05u and the same v. A classical singular-value decomposition gives the detuned trial its best state. We measure both fixed states 100 times per budget in Qiskit Aer.</p>
-<div class="block"><div class="flex"><div class="toggle" id="sampleMode"><button class="active" data-i="0">220</button><button data-i="1">221</button></div><div class="tag">Fixed event parameters · ideal gates</div></div>
+<div class="two" id="tracking"><div><h3>3 &nbsp; Check which root you found</h3><p>At high spin the optimizer found a different overtone with an excellent residual. The lower cost belongs to 222. Add the midpoint to recover 221. We chose the midpoint after seeing the switch. Both roots satisfy the equations, but they describe different decay rates.</p><p class="small">This control always ends at χ = 0.90. Its clock uses your mass setting. Two qubits · BFGS · Qiskit Statevector · zero shots. The distance is |Ω − Ω₂₂₁|. The lifetime is t<sub>M</sub>/v.</p></div>
+<div class="dark"><div class="toggle" id="jump"><button data-i="0" class="active">0.85 to 0.90</button><button data-i="1">Via 0.875</button></div><div class="big mt" id="found"></div><div class="math" id="root"></div><small id="branch"></small></div></div></section>
+<section class="section" id="shots"><div class="eyebrow">05 &nbsp; / &nbsp; Earlier fixed-state readout</div><h2>Can a circuit tell if the frequency is 5% too high?</h2>
+<p class="lead">Here the optimizer has already stopped. At χ = 0.68, compare a fitted mode with a second trial at 1.05u and the same v. A classical singular-value decomposition gives the detuned trial its best state. We measure both fixed states 100 times per budget in Qiskit Aer.</p>
+<div class="block"><div class="flex"><div class="toggle" id="sampleMode"><button class="active" data-i="0">220</button><button data-i="1">221</button></div><div class="tag">Qiskit Aer · fixed states · no optimizer</div></div>
 <div class="line mt"><label for="budget">Shots per trial frequency</label><b class="numbers" id="nshots"></b></div><input id="budget" style="accent-color:var(--blue)" type="range" min="0" max="3" value="2" step="1">
 <div class="pair"><div><h3 class="teal">Two qubits · Pauli sum</h3><div class="math">Ĉ = ∑<sub>P</sub> c<sub>P</sub> ⟨P⟩<sub>sample</sub></div><p>Divide the budget across nine joint X, Y and Z settings. The estimate can be negative when large terms nearly cancel.</p>
 <div class="progress"><div class="line"><span>Correct ordering</span><strong id="ratep"></strong></div><div class="grid"><div id="bp"></div></div></div><small class="mt" id="pdetail"></small></div>
-<div><h3 class="rust">Three qubits · Ancilla</h3><div class="math">B = T/2 &nbsp; · &nbsp; Pr(0) = ‖Bψ‖² = C/4</div><p>Add a third qubit and encode B in a unitary circuit. Count zeros on the extra qubit. A root ideally produces none.</p>
+<div><h3 class="rust">Three qubits · Ancilla</h3><div class="math">B = T/2 &nbsp; · &nbsp; p₀ = ‖Bψ‖² = C/4<br>Pr(k ≥ 1) = 1 − (1 − p₀)<sup>S</sup></div><p>Add a third qubit and encode B in a unitary circuit. Count zeros on the extra qubit. A root ideally produces none.</p>
 <div class="progress"><div class="line"><span>Correct ordering</span><strong id="ratea"></strong></div><div class="grid"><div class="other" id="ba"></div></div></div><small class="mt" id="adetail"></small></div></div>
 <p class="note" id="shotNote"></p><small class="mt">A success means the detuned estimate is strictly larger. Ties count as failures. Equal shot counts do not equalize gate costs. Each 100-pair batch has sampling uncertainty. Near a 50% win probability, a typical standard error is five wins. These experiments test readout at fixed states and do not estimate the accuracy of a shot-driven optimization.</small>
 <details><summary>All shot budgets and the cost of the extra qubit</summary><div class="scroll"><table class="mt" id="shottable"></table></div><p class="small mt" id="gate"></p></details></div>
 </section>
-<section class="section" id="discussion"><div class="eyebrow">04 &nbsp; / &nbsp; Discussion</div><h2>What we can conclude</h2>
-<div class="two"><div><h3>One remnant, two lifetimes</h3><p>At 68.4 solar masses and spin 0.68 the two predicted frequencies differ by just 5.68 Hz. By 4 ms the 220 envelope retains about 38% of its initial amplitude. The 221 envelope retains about 5%. An early fit can include an overtone that a later fit struggles to resolve.</p><p>The rounded Kerr prediction falls inside each displayed interval. The early two-mode fit already assumes a common Kerr remnant, so agreement there is a consistency check. It cannot independently establish the Kerr hypothesis.</p></div>
-<div><h3>Where the quantum test ends</h3><p>The statevector search reproduces the classical reference to within 4.1 × 10⁻⁹ in dimensionless complex frequency. The small matrix is easy to solve classically. The useful comparison is how different measurements behave close to a zero.</p><p>A stronger test would propagate posterior samples for the mass and spin, fit the strain at several start times with free complex frequencies and run the complete frequency search under realistic gate and readout noise.</p></div></div>
+<section class="section" id="discussion"><div class="eyebrow">06 &nbsp; / &nbsp; Discussion</div><h2>What we can conclude</h2>
+<div id="results-text" class="flat">
+<h3>What changed when the optimizer had to use counts?</h3>
+<p>In the fixed-state test, 98 of 100 ancilla trials identified the higher-cost 221 candidate at 36,864 shots per candidate. Optimizing the frequency and the state from a local start posed a harder problem. At 97,920 shots per search, uniform ancilla updates missed the 1% criterion in all 12 runs for each mode.</p>
+<p>At 1,566,720 shots with ideal readout, uniform ancilla reached the target in <b>8 of 12 runs for 220</b> and <b>6 of 12 for 221</b>. Pauli reached it in 0 and 1. Adaptive allocation produced six successes for each mode. The larger budget helped the preconditioned ancilla search, while the SPSA configuration had no successes at that budget. Twelve trials leave wide uncertainty around these rates.</p>
+<p>The trajectory matters. At the higher budget with ideal readout, 10 of the 12 uniform ancilla searches for 221 reached the 1% threshold at least once. Four later drifted out. Eleven final monitors recorded k = 0, yet five of those eleven runs missed the target. A zero estimate would be an unreliable stopping rule.</p>
+<p>With 1% readout flips, uniform ancilla fell to one success for 220 and none for 221. The error creates a floor in the expected zero count. Circuit depth also matters. The initial ancilla circuit needs 24 CX gates, compared with six per Pauli circuit. We have no evidence of a hardware speedup or a quantum advantage.</p>
+</div>
+<div class="two"><div><h3>One remnant, two lifetimes</h3><p>At 68.4 solar masses and spin 0.68 the two predicted frequencies differ by just 5.68 Hz. By 4 ms the 220 envelope retains about 38% of its initial amplitude. The 221 envelope retains about 5%. An early fit can include an overtone that a later fit struggles to resolve.</p><p>At these reference values, the Kerr prediction falls inside each displayed interval. The early two-mode fit already assumes a common Kerr remnant, so agreement there is a consistency check. It cannot independently establish the Kerr hypothesis.</p></div>
+<div><h3>Where the quantum test ends</h3><p>The statevector search reproduces the classical reference to within 4.1 × 10⁻⁹ in dimensionless complex frequency. All 240 finite-shot endpoints were closest to the intended reference mode. The <a href="#tracking">high-spin branch switch</a> remains a separate warning. Local starts at one spin cannot test global branch tracking.</p><p>A stronger test would propagate posterior samples for the mass and spin, fit the strain at several start times with free complex frequencies and run the complete frequency search under realistic gate and readout noise.</p></div></div>
 </section>
-</main><footer id="notes"><div class="eyebrow">Study files &amp; sources</div><div class="flex"><h3>Çağıl Benibol · University of Cologne</h3><div class="actions"><a class="paper" href="Ringdown.pdf" download="Ringdown.pdf">English paper ↓</a><button id="export">Study data ↓</button></div></div>
-<p class="small mt">1 &nbsp; LVK, <a href="https://doi.org/10.1103/kw5g-d732">Physical Review Letters 135, 111403 (2025)</a>, pp. 3–5. Mass, spin and time-domain analyses.<br>2 &nbsp; LVK, <a href="https://doi.org/10.1103/6c61-fm1n">Physical Review Letters 136, 041403 (2026)</a>, p. 5. Full-signal pSEOBNR estimates.<br>3 &nbsp; <a href="https://doi.org/10.1098/rspa.1985.0119">Leaver (1985)</a> · <a href="https://doi.org/10.1103/PhysRevD.90.124021">Cook &amp; Zalutskiy (2014)</a> · <a href="https://doi.org/10.21105/joss.01683">Stein, qnm (2019)</a>.<br>4 &nbsp; <a href="https://doi.org/10.1038/s41598-023-49662-5">Variational non-Hermitian eigensolving</a> · <a href="https://doi.org/10.1103/PRXQuantum.2.040203">Block encoding</a>.</p>
-<p class="small mt">Local Qiskit simulations · Numerical study of gravitational ringdown · <a href="#start">Back to the model ↑</a></p></footer>
+<section class="section" id="related"><h2>Reproduce the search</h2><p class="lead">The archive contains 240 finite-shot searches, 40,800 objective evaluations and 235,008,000 simulated measurements. The earlier fixed-state experiments used another 156,672,000 shots. The notebook and Python scripts separate these two records. Download the source archive below for count histograms, angles, seeds and automated checks.</p><p class="small mt">Related work includes the <a href="https://doi.org/10.1007/s11467-023-1382-3">variational residual method</a> for non-Hermitian problems and <a href="https://pypi.org/project/qnmlab/0.1.1/">qnmlab’s Schwarzschild search</a>.</p></section>
+</main><footer id="notes">
+<div class="eyebrow">A Two-Qubit Search for Kerr Ringdown Modes</div>
+<div class="flex">
+<h3>Çağıl Benibol · <span lang="en">University of Cologne</span></h3>
+<div class="actions">
+  <a class="paper" href="Ringdown.pdf" download="Ringdown.pdf">English paper</a>
+  <a href="https://github.com/Tihulu/400-Project-METU/blob/main/2026/ringdown/Ringdown.ipynb">Notebook</a>
+  <a href="Kerr-Ringdown.zip" download>Source and counts (ZIP)</a>
+  <button id="export">Export chart data</button>
+</div></div>
+<p class="small mt">1 &nbsp; LVK, <a href="https://doi.org/10.1103/kw5g-d732">Physical Review Letters 135, 111403 (2025)</a>, pp. 3–5. Mass, spin and time-domain analyses.<br>
+2 &nbsp; LVK, <a href="https://doi.org/10.1103/6c61-fm1n">Physical Review Letters 136, 041403 (2026)</a>, p. 5. Full-signal pSEOBNR estimates.<br>
+3 &nbsp; <a href="https://doi.org/10.1098/rspa.1985.0119">Leaver (1985)</a> · <a href="https://doi.org/10.1103/PhysRevD.90.124021">Cook &amp; Zalutskiy (2014)</a> · <a href="https://doi.org/10.21105/joss.01683">Stein, qnm (2019)</a>.<br>
+4 &nbsp; <a href="https://doi.org/10.1038/s41598-023-49662-5">Variational non-Hermitian eigensolving</a> · <a href="https://doi.org/10.1103/PRXQuantum.2.040203">Block encoding</a>.</p>
+<p class="small mt">Department of Physics, University of Cologne, Germany · Undergraduate project, 2022 · Research continuation, 2026</p>
+<div class="study-links"><a href="../../index.html#studies">All studies</a><a href="../index.html">Particle in Kerr spacetime</a><a href="#start">Back to the model</a></div>
+</footer>
 <script>
+'use strict';
 const D=__DATA__, $=id=>document.getElementById(id);
-const F=(x,n=2)=>Number(x).toFixed(n), E=x=>Number(x).toExponential(2), commas=x=>x.toLocaleString("en-US");
+const decimal=s=>String(s);
+const F=(x,n=2)=>decimal(Number(x).toFixed(n)), E=x=>decimal(Number(x).toExponential(2));
+const commas=x=>x.toLocaleString("en-US"), pct=x=>x+'%';
+const interval=d=>decimal(d.low)+' – '+decimal(d.high);
 const teal='#006957',rust='#a64124',gold='#ffac7b',ice='#8be4d0',ink='#172832',spins=D.modes.filter(d=>d.mode===220).map(d=>d.spin);
 let M=68.4,spin=.68,sel=0,mode=0,jump=0,sm=0;
 function record(m=mode,s=spin){return D.modes.find(r=>r.mode===220+m&&r.spin===s)}
@@ -86,67 +187,154 @@ function path(d,c,w=2,dash=''){return '<path d="M'+d.map(p=>p.join(',')).join(' 
 function frame(id,h){let el=$(id),w=Math.max(235,el.getBoundingClientRect().width);el.setAttribute('viewBox','0 0 '+w+' '+h);return [el,w]}
 function tab(cols,rows){return '<thead><tr>'+cols.map(c=>'<th scope="col">'+c+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map((v,i)=>i?'<td>'+v+'</td>':'<th scope="row">'+v+'</th>').join('')+'</tr>').join('')+'</tbody>'}
 function waves(){
- let [el,w]=frame('wave',259),x=t=>34+(w-49)*t/20,y=a=>118-94*a,t=+$('time').value/10,html='',env=[];
- for(let a of [-1,-.5,0,.5,1])html+=line(x(0),y(a),x(20),y(a),a===0?'#84a2a4':'#32505a')+txt(27,y(a)+4,a,'end');
- for(let i=0;i<=20;i+=5)html+=line(x(i),y(-1),x(i),y(1),'#32505a')+txt(x(i),231,i);
- html+=txt((w+20)/2,252,'Detector time (ms)');
- $('stats').innerHTML=[0,1].map((n)=>{
- let v=phys(record(n)),c=n?gold:ice,g=a=>Math.exp(-a/v.tau),h=a=>g(a)*Math.cos(2*Math.PI*v.f*a/1000);
- html+=path(Array.from({length:901},(_,i)=>[x(i/45),y(h(i/45))]),c,2.4,n?'6 4':'');
- html+=dot(x(t),y(h(t)),c,4,c);env.push(F(g(t)*100,2)+'%');
- return '<div class="'+(n?'peach':'mint')+'"><small>'+(220+n)+' · f and τ</small><b>'+F(v.f)+' Hz</b><span>'+F(v.tau,3)+' ms</span></div>'}).join('');
- el.innerHTML=html+line(x(t),y(1),x(t),y(-1),'#ebf3e8',1,'3 4');
- $('timeVal').textContent=F(t,1)+' ms';$('remain').textContent='Envelope remaining at '+F(t,1)+' ms   ·   220  '+env[0]+'   /   221  '+env[1]+'.';
- $('scale').textContent='The first overtone decays '+F(phys(record(0)).tau/phys(record(1)).tau)+' times as fast as the fundamental.';
+  const [el,w]=frame('wave',259),x=t=>34+(w-49)*t/20,y=a=>118-94*a,t=+$('time').value/10,env=[];
+  let html='';
+  for(const a of [-1,-.5,0,.5,1])html+=line(x(0),y(a),x(20),y(a),a===0?'#84a2a4':'#32505a')+txt(27,y(a)+4,decimal(a),'end');
+  for(let i=0;i<=20;i+=5)html+=line(x(i),y(-1),x(i),y(1),'#32505a')+txt(x(i),231,i);
+  html+=txt((w+20)/2,252,'Detector time (ms)');
+  $('stats').innerHTML=[0,1].map(n=>{
+    const v=phys(record(n)),c=n?gold:ice,g=a=>Math.exp(-a/v.tau),h=a=>g(a)*Math.cos(2*Math.PI*v.f*a/1000);
+    html+=path(Array.from({length:901},(_,i)=>[x(i/45),y(h(i/45))]),c,2.4,n?'6 4':'');
+    html+=dot(x(t),y(h(t)),c,4,c);env.push(pct(F(g(t)*100,2)));
+    return '<div class="'+(n?'peach':'mint')+'"><small>'+(220+n)+' · f and τ</small><b>'+F(v.f)+' Hz</b><span>'+F(v.tau,3)+' ms</span></div>';
+  }).join('');
+  el.innerHTML=html+line(x(t),y(1),x(t),y(-1),'#ebf3e8',1,'3 4');
+  $('timeVal').textContent=F(t,1)+' ms';
+  $('time').setAttribute('aria-valuetext',$('timeVal').textContent);
+  $('remain').textContent=`Envelope remaining at ${F(t,1)} ms   ·   220  ${env[0]}   /   221  ${env[1]}`;
+  const factor=F(phys(record(0)).tau/phys(record(1)).tau);
+  $('scale').textContent=`The first overtone decays ${factor} times as fast as the fundamental.`;
 }
 function obs(){
- let n=sel===1?1:0,r=record(n),v=phys(r),vq=phys(r,true),data=D.observations.slice(2*sel,2*sel+2);
- $('context').textContent=['A one-mode fit began 10.5 tM (about 3.54 ms) after the peak. The late signal is dominated by the fundamental.','A two-mode fit began 6 tM (about 2.02 ms) after the peak. Both frequencies and damping rates are constrained by a shared Kerr mass and spin.','The pSEOBNR analysis uses the full signal and allows departures from Kerr mode values. This row reports a damping time directly.'][sel];
- $('observations').innerHTML=data.map((d,i)=>'<div><h3>'+({f:'Frequency · Hz',gamma:'Damping rate · s⁻¹',tau:'Lifetime · ms'})[d.quantity]+'</h3><svg class="chart" role="img" aria-label="Published interval with Kerr and variational markers" id="bar'+i+'"></svg></div>').join('');
- let rows=[],inside=0;
- data.forEach((d,i)=>{
- let [el,w]=frame('bar'+i,104),a=v[d.quantity],b=vq[d.quantity],lo=Math.min(d.low,a,b),hi=Math.max(d.high,a,b),x=k=>26+(w-52)*(k-lo)/(hi-lo),c=F(a,2);
- el.innerHTML=line(20,41,w-20,41,'#cad7cf')+line(x(d.low),41,x(d.high),41,teal,6)+dot(x(d.median),41,teal,5,'#fff')+txt(x(d.median),21,d.median)+(x(d.high)-x(d.low)<68?txt(Math.min(w-56,Math.max(56,x(d.median))),68,d.low+' – '+d.high):txt(x(d.low),65,d.low)+txt(x(d.high),65,d.high))+line(x(a),24,x(a),52,rust,2)+path([[x(a),24],[x(a)+5,30],[x(a),36],[x(a)-5,30],[x(a),24]],rust,2)+dot(x(b),50,ink,4)+txt(w/2,93,'Model  '+c);
- if(a>=d.low&&a<=d.high)inside++;
- rows.push([d.quantity==='gamma'?'γ (s⁻¹)':d.quantity==='tau'?'τ (ms)':'f (Hz)',d.median+' ['+d.low+', '+d.high+']',F(a,6),F(b,6),F(a-d.median,2)])});
- $('readings').innerHTML=tab(['Quantity','LVK · 90% interval','Kerr','Two qubits','Kerr − median'],rows);
- $('verdict').textContent='At '+F(M,1)+' M☉ and χ = '+spin+', '+['neither prediction falls within its interval.','one of the two predictions falls within its interval.','both predictions fall within their intervals.'][inside]+(spin===.68&&M===68.4?' This is a consistency check at the event reference point.':' You changed the remnant. The LVK measurements still refer to GW250114.');
- $('work').textContent='For '+r.mode+' at these settings, tM = '+F(M*.0049254909476412675,5)+' ms. With u = '+F(r.u_ref,6)+' and v = '+F(r.v_ref,6)+', the detector sees '+F(v.f)+' Hz and γ = '+F(v.gamma)+' s⁻¹. The lifetime is '+F(v.tau,3)+' ms.';
+  const n=sel===1?1:0,r=record(n),v=phys(r),vq=phys(r,true),data=D.observations.slice(2*sel,2*sel+2);
+  $('context').textContent=[
+    'A one-mode fit began 10.5 tM (about 3.54 ms) after the peak. The late signal is dominated by the fundamental.',
+    'A two-mode fit began 6 tM (about 2.02 ms) after the peak. Both frequencies and damping rates are constrained by a shared Kerr mass and spin.',
+    'The pSEOBNR analysis uses the full signal and allows departures from Kerr mode values. This row reports a damping time directly.'
+  ][sel];
+  const titles={f:'Frequency · Hz',gamma:'Damping rate · s⁻¹',tau:'Lifetime · ms'};
+  $('observations').innerHTML=data.map((d,i)=>'<div><h3>'+titles[d.quantity]+'</h3><svg class="chart" role="img" aria-label="Published interval with Kerr and variational markers" id="bar'+i+'"></svg></div>').join('');
+  const rows=[];
+  let inside=0;
+  data.forEach((d,i)=>{
+    const [el,w]=frame('bar'+i,104),a=v[d.quantity],b=vq[d.quantity],lo=Math.min(d.low,a,b),hi=Math.max(d.high,a,b),x=k=>26+(w-52)*(k-lo)/(hi-lo);
+    el.innerHTML=line(20,41,w-20,41,'#cad7cf')+line(x(d.low),41,x(d.high),41,teal,6)
+      +dot(x(d.median),41,teal,5,'#fff')+txt(x(d.median),17,decimal(d.median))
+      +(x(d.high)-x(d.low)<68?txt(Math.min(w-56,Math.max(56,x(d.median))),68,interval(d)):txt(x(d.low),65,decimal(d.low))+txt(x(d.high),65,decimal(d.high)))
+      +line(x(a),24,x(a),52,rust,2)+path([[x(a),24],[x(a)+5,30],[x(a),36],[x(a)-5,30],[x(a),24]],rust,2)+dot(x(b),50,ink,4)+txt(w/2,93,'Model  '+F(a,2));
+    if(a>=d.low&&a<=d.high)inside++;
+    rows.push([d.quantity==='gamma'?'γ (s⁻¹)':d.quantity==='tau'?'τ (ms)':'f (Hz)',decimal(d.median)+' ['+interval(d)+']',F(a,6),F(b,6),F(a-d.median,2)]);
+  });
+  $('readings').innerHTML=tab(['Quantity','LVK · 90% interval','Kerr','Two qubits','Kerr − median'],rows);
+  const statement=['both predictions lie outside their respective intervals.',
+    'one prediction lies within its interval.',
+    'both predictions fall within their intervals.'][inside];
+  $('verdict').textContent=`At ${F(M,1)} M☉ and χ = ${decimal(spin)}, ${statement} `+
+    (spin===.68&&M===68.4?'This checks consistency at the event reference point.':
+    'You changed the remnant. The LVK measurements still refer to GW250114.');
+  $('work').textContent=`For ${r.mode} at these settings, tM = ${F(M*.0049254909476412675,5)} ms. With u = ${F(r.u_ref,6)} and v = ${F(r.v_ref,6)}, the detector sees ${F(v.f)} Hz and γ = ${F(v.gamma)} s⁻¹. The lifetime is ${F(v.tau,3)} ms.`;
 }
 function charts(){
- let data=D.modes.filter(r=>r.mode===mode+220);
- for(let err of [false,true]){
- let [el,w]=frame(err?'errors':'sweep',224),x=s=>54+(w-72)*s/.9,a=err?-11:Math.floor(phys(data[0]).f*.93),b=err?-8:Math.ceil(phys(data.at(-1)).f*1.04),y=z=>185-(z-a)*166/(b-a),s='';
- for(let i=0;i<4;i++){let k=a+(b-a)*i/3;s+=line(54,y(k),w-18,y(k),'#d0dad4')+txt(47,y(k)+4,err?'1e'+Math.round(k):F(k,0),'end')}
- for(let f of [0,.3,.6,.9])s+=txt(x(f),202,f);
- s+=txt((w+40)/2,220,'Spin χ')+line(x(spin),12,x(spin),185,'#60787b',1.2,'3 3');
- if(!err)s+=path(data.map(r=>[x(r.spin),y(phys(r).f)]),teal,2.3);
- for(let r of data)s+=dot(x(r.spin),y(err?Math.log10(r.abs_error):phys(r,true).f),rust,spin===r.spin?5:3,spin===r.spin?rust:'#fffef9');
- el.innerHTML=s}
- let r=record();$('err').textContent='At χ = '+spin+' the error is '+E(r.abs_error)+'. The largest on this branch is '+E(Math.max(...data.map(x=>x.abs_error)))+'.';
- $('sv2').textContent='χ = '+spin;
- $('solverTable').innerHTML=tab(['Method','u','v','f (Hz)','γ (s⁻¹)','τ (ms)'],['ref','vqe'].map((l,i)=>[i?'BFGS · 2 qubits':'Kerr · qnm',F(r['u_'+l],9),F(r['v_'+l],9),...Object.values(phys(r,!!i)).map(x=>F(x,6))]));
- $('stop').textContent='Mode '+r.mode+'   ·   '+r.nit+' BFGS iterations   ·   '+r.nfev+' energy calls   ·   C = '+E(r.loss)+'   ·   '+(r.status?'Precision-loss warning. The independent root comparison is retained.':'Gradient tolerance met.')+' Six of 46 searches flagged precision loss. All were checked against the classical solver.';
- $('coefftitle').textContent='Mode '+r.mode+' · χ = '+spin;
- $('coefs').innerHTML=D.coeff[mode+220+'_'+spin].map(([l,c])=>'<span style="background:'+(c>=0?'#dcece4':'#fbe2d5')+'">'+l+'<br>'+F(c,5)+'</span>').join('');
- $('angles').textContent='Angles a, b, c, p, q, r (rad) = '+['u','v','w','p','q','r'].map(k=>F(r[k],5)).join(', ')+'.';
+  const data=D.modes.filter(r=>r.mode===mode+220);
+  for(const err of [false,true]){
+    const [el,w]=frame(err?'errors':'sweep',224),x=s=>54+(w-72)*s/.9,a=err?-11:Math.floor(phys(data[0]).f*.93),b=err?-8:Math.ceil(phys(data.at(-1)).f*1.04),y=z=>185-(z-a)*166/(b-a);
+    let s='';
+    for(let i=0;i<4;i++){const k=a+(b-a)*i/3;s+=line(54,y(k),w-18,y(k),'#d0dad4')+txt(47,y(k)+4,err?'1e'+Math.round(k):F(k,0),'end')}
+    for(const f of [0,.3,.6,.9])s+=txt(x(f),202,decimal(f));
+    s+=txt((w+40)/2,220,'Spin χ')+line(x(spin),12,x(spin),185,'#60787b',1.2,'3 3');
+    if(!err)s+=path(data.map(r=>[x(r.spin),y(phys(r).f)]),teal,2.3);
+    for(const r of data)s+=dot(x(r.spin),y(err?Math.log10(r.abs_error):phys(r,true).f),rust,spin===r.spin?5:3,spin===r.spin?rust:'#fffef9');
+    el.innerHTML=s;
+  }
+  const r=record(),errMax=E(Math.max(...data.map(x=>x.abs_error)));
+  $('err').textContent=`At χ = ${decimal(spin)} the error is ${E(r.abs_error)}. The largest on this branch is ${errMax}.`;
+  $('sv2').textContent='χ = '+decimal(spin);
+  $('solverTable').innerHTML=tab(['Method','u','v','f (Hz)','γ (s⁻¹)','τ (ms)'],['ref','vqe'].map((l,i)=>[i?'BFGS · 2 qubits':'Kerr · qnm',F(r['u_'+l],9),F(r['v_'+l],9),...Object.values(phys(r,!!i)).map(x=>F(x,6))]));
+  $('stop').textContent=`Mode ${r.mode}   ·   ${r.nit} BFGS iterations   ·   ${r.nfev} cost evaluations   ·   C = ${E(r.loss)}   ·   `+
+    (r.status?'Precision-loss warning.':'Gradient tolerance met.')+
+    ' Six of 46 searches flagged precision loss. All were checked against the classical solver.';
+  $('coefftitle').textContent=`Mode ${r.mode} · χ = ${decimal(spin)}`;
+  $('coefs').innerHTML=D.coeff[mode+220+'_'+spin].map(([l,c])=>'<span style="background:'+(c>=0?'#dcece4':'#fbe2d5')+'">'+l+'<br>'+F(c,5)+'</span>').join('');
+  $('angles').textContent='Angles a, b, c, p, q, r (rad) = '+['u','v','w','p','q','r'].map(k=>F(r[k],5)).join(' · ')+'.';
 }
-function branch(){let r=D.branches[jump];$('found').textContent=jump?'221 · Target':'222 · Wrong branch';$('root').textContent='Ω = '+F(r.u,6)+' − '+F(r.v,6)+' i';$('branch').textContent='C = '+E(r.loss)+'   ·   Distance to 221 = '+E(r.distance_221)+'   ·   τ = '+F(M*.0049254909476412675/r.v,3)+' ms.'}
+function branch(){
+  const r=D.branches[jump];
+  $('found').textContent=jump?'221 · Target':'222 · Wrong branch';
+  $('root').textContent='Ω = '+F(r.u,6)+' − '+F(r.v,6)+' i';
+  $('branch').textContent='C = '+E(r.loss)+'   ·   Distance to 221 = '+E(r.distance_221)+'   ·   τ = '+F(M*.0049254909476412675/r.v,3)+' ms.';
+}
 function shots(){
- let budget=9*[256,1024,4096,16384][+$('budget').value];
- let p=D.sampling.filter(r=>r.mode===sm+220&&r.shots===budget/9),a=D.ancilla.filter(r=>r.mode===sm+220&&r.budget===budget),o=D.ordering.filter(r=>r.mode===sm+220),b=o.find(r=>r.shots===budget/9);
- $('nshots').textContent=commas(budget);$('ratep').textContent=b.ordered+' / 100';$('ratea').textContent=a[1].positive+' / 100';$('bp').style.width=b.ordered+'%';$('ba').style.width=a[1].positive+'%';
- $('pdetail').textContent=commas(budget/9)+' shots per setting. At the root, '+p[0].negative+' estimates were negative. Standard deviation = '+E(p[0].sd)+'.';
- $('adetail').textContent='Detuned Pr(0) = '+E(a[1].p0)+'. Predicted chance of at least one zero = '+F(100*a[1].prob_any,2)+'%. At the root, '+a[0].positive+' batches had a zero.';
- $('shotNote').textContent='The true difference in cost is '+E(p[1].truth-p[0].truth)+'. At this budget the Pauli standard deviation at the root is '+F(p[0].sd/p[1].truth,1)+' times this difference. '+(a[1].positive>b.ordered?'The ancilla preserved the ordering more often here.':'The ancilla did not improve the strict ordering count here.'); 
- $('shottable').innerHTML=tab(['Total shots','Pauli wins','Ancilla wins','Predicted ≥ 1 zero'],o.map(r=>{let v=D.ancilla.find(t=>t.mode===sm+220&&t.budget===r.shots*9&&t.detune);return [commas(r.shots*9),r.ordered,v.positive,F(100*v.prob_any,2)+'%']}));
- $('gate').textContent='In this compilation, '+a[1].cx_pauli+' controlled-X gates per Pauli circuit versus '+a[1].cx_dilation+' for the detuned ancilla circuit. A dense 8 × 8 unitary was built classically. Hardware errors could reverse the advantage seen with ideal gates.';
+  const budget=9*[256,1024,4096,16384][+$('budget').value];
+  const p=D.sampling.filter(r=>r.mode===sm+220&&r.shots===budget/9),a=D.ancilla.filter(r=>r.mode===sm+220&&r.budget===budget),o=D.ordering.filter(r=>r.mode===sm+220),b=o.find(r=>r.shots===budget/9);
+  $('nshots').textContent=commas(budget);$('ratep').textContent=b.ordered+' / 100';$('ratea').textContent=a[1].positive+' / 100';
+  $('bp').style.width=b.ordered+'%';$('ba').style.width=a[1].positive+'%';
+  $('budget').setAttribute('aria-valuetext',commas(budget));
+  $('pdetail').textContent=`${commas(budget/9)} shots per setting. At the root, ${p[0].negative} estimates were negative. Standard deviation = ${E(p[0].sd)}.`;
+  $('adetail').textContent=`Detuned Pr(0) = ${E(a[1].p0)}. Predicted chance of at least one zero = ${pct(F(100*a[1].prob_any,2))}. At the root, ${a[0].positive} batches had a zero.`;
+  const gap=p[1].truth-p[0].truth;
+  $('shotNote').textContent=`The true difference in cost is ${E(gap)}. At this budget the Pauli standard deviation at the root is ${F(p[0].sd/gap,1)} times this difference. `+
+    (a[1].positive>b.ordered?'The ancilla preserved the ordering more often here.':'The ancilla did not improve the strict ordering count here.');
+  $('shottable').innerHTML=tab(['Total shots','Pauli wins','Ancilla wins','Predicted ≥ 1 zero'],o.map(r=>{
+    const v=D.ancilla.find(t=>t.mode===sm+220&&t.budget===r.shots*9&&t.detune);
+    return [commas(r.shots*9),r.ordered,v.positive,pct(F(100*v.prob_any,2))];
+  }));
+  $('gate').textContent=`In this compilation, each Pauli circuit uses ${a[1].cx_pauli} controlled-X gates. The detuned ancilla circuit uses ${a[1].cx_dilation}. A dense 8 × 8 unitary was built classically. Hardware errors could reverse the advantage seen with ideal gates.`;
 }
-function all(){M=+$('mass').value/10;spin=spins[+$('spin').value];$('spin2').value=$('spin').value;$('mv').textContent=F(M,1)+' M☉';$('sv').textContent=spin;$('reset').classList.toggle('active',M===68.4&&spin===.68);$('zero').classList.toggle('active',spin===0);$('twice').classList.toggle('active',M===136.8);waves();obs();charts();branch();shots()}
-function tog(id,fn){let bs=[...$(id).querySelectorAll('button')];bs.forEach((b,i)=>{b.setAttribute('aria-pressed',i===0);b.onclick=()=>{bs.forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',x===b)});fn(i)}})}
-tog('analysis',i=>{sel=i;obs()});tog('mode',i=>{mode=i;charts()});tog('jump',i=>{jump=i;branch()});tog('sampleMode',i=>{sm=i;shots()});
-$('spin2').oninput=()=>{$('spin').value=$('spin2').value;all()};$('spin').oninput=$('mass').oninput=all;$('time').oninput=waves;$('budget').oninput=shots;
-$('reset').onclick=$('restore').onclick=()=>{$('mass').value=684;$('spin').value=spins.indexOf(.68);all()};$('zero').onclick=()=>{$('spin').value=0;all()};$('twice').onclick=()=>{$('mass').value=1368;all()};
-$('export').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D,null,2)],{type:'application/json'}));a.download='Kerr-ringdown-data.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
-$('spin').value=spins.indexOf(.68);all();window.addEventListener('resize',()=>requestAnimationFrame(all));
+const sliders=['mass','spin','time','budget'];
+const params=new URLSearchParams(location.search);
+function all(){
+  M=+$('mass').value/10;
+  spin=spins[+$('spin').value];
+  $('spin2').value=$('spin').value;
+  $('mv').textContent=F(M,1)+' M☉';
+  $('mass').setAttribute('aria-valuetext',$('mv').textContent);
+  $('sv').textContent=decimal(spin);
+  for(const id of ['spin','spin2'])$(id).setAttribute('aria-valuetext',decimal(spin));
+  $('reset').classList.toggle('active',M===68.4&&spin===.68);
+  $('zero').classList.toggle('active',spin===0);
+  $('twice').classList.toggle('active',M===136.8);
+  waves();obs();charts();branch();shots();
+}
+function tog(id,fn){
+  const buttons=[...$(id).querySelectorAll('button')];
+  const initial=buttons[+params.get(id)]||buttons[0];
+  const draw=b=>buttons.forEach(x=>{
+    x.classList.toggle('active',x===b);
+    x.setAttribute('aria-pressed',String(x===b));
+  });
+  buttons.forEach((b,i)=>b.onclick=()=>{draw(b);fn(i)});
+  draw(initial);
+  return buttons.indexOf(initial);
+}
+sel=tog('analysis',i=>{sel=i;obs()});
+mode=tog('mode',i=>{mode=i;charts()});
+jump=tog('jump',i=>{jump=i;branch()});
+sm=tog('sampleMode',i=>{sm=i;shots()});
+$('spin2').oninput=()=>{$('spin').value=$('spin2').value;all()};
+$('spin').oninput=$('mass').oninput=all;
+$('time').oninput=()=>{waves()};
+$('budget').oninput=()=>{shots()};
+$('reset').onclick=$('restore').onclick=()=>{$('mass').value=684;$('spin').value=spins.indexOf(.68);all()};
+$('zero').onclick=()=>{$('spin').value=0;all()};
+$('twice').onclick=()=>{$('mass').value=1368;all()};
+$('export').onclick=()=>{
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(D,null,2)],{type:'application/json'}));
+  a.download='Kerr-ringdown-data.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+$('spin').value=spins.indexOf(.68);
+for(const id of sliders){
+  const el=$(id), value=+params.get(id);
+  if(params.has(id)&&Number.isInteger(value)&&value>=+el.min&&value<=+el.max)el.value=value;
+}
+document.querySelectorAll('details').forEach((el,i)=>{
+  el.open=params.get('d'+i)==='1';
+
+});
+__APP__
+all();
+initExperiment();
+window.addEventListener('resize',()=>requestAnimationFrame(()=>{all();renderExperiment()}));
+
+__PAPER__
 </script></body></html>

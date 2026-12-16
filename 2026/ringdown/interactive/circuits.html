@@ -1,0 +1,66 @@
+<section id="circuits" class="section">
+<div class="eyebrow">02 &nbsp; / &nbsp; Quantum circuits</div>
+<h2>Where the extra qubit enters</h2>
+<p class="lead">Both circuits encode four complex series coefficients on q₁ and q₀. A third qubit can flag a residual directly. That reduces the number of measurement settings, at the cost of a deeper circuit.</p>
+<div class="block">
+<div class="pair prepare">
+<div>
+<h3>Prepare the two-qubit state</h3>
+<svg class="circuit" role="img" aria-label="State preparation. On q1 apply Ry of twice a. On q0 apply Ry of twice b controlled on zero and Ry of twice c controlled on one. Apply phases q and p and controlled phase r minus p minus q." viewBox="0 0 464 132">
+<path d="M56 35H461M56 96H461M171 35V96M249 35V96M401 35V96"/>
+<text x="26" y="35">q₁ |0⟩</text><text x="26" y="96">q₀ |0⟩</text>
+<rect x="61" y="17" width="72" height="36" rx="4"/><text x="97" y="35">Rᵧ(2a)</text>
+<circle cx="171" cy="35" r="6" class="open"/>
+<rect x="135" y="78" width="72" height="36" rx="4"/><text x="171" y="96">Rᵧ(2b)</text>
+<circle cx="249" cy="35" r="6"/>
+<rect x="213" y="78" width="72" height="36" rx="4"/><text x="249" y="96">Rᵧ(2c)</text>
+<rect x="291" y="17" width="53" height="36" rx="4"/><text x="317" y="35">P(q)</text>
+<rect x="291" y="78" width="53" height="36" rx="4"/><text x="317" y="96">P(p)</text>
+<circle cx="401" cy="35" r="6"/>
+<rect x="351" y="78" width="100" height="36" rx="4"/><text x="401" y="96">P(r−p−q)</text>
+</svg>
+<small>Read from left to right. The open control acts on 0, the filled controls on 1. P(φ) = diag(1, e<sup>iφ</sup>).</small>
+</div>
+<div>
+<h3>Six real angles</h3>
+<div class="math">|ψ⟩ = cos a (cos b |00⟩ + e<sup>ip</sup> sin b |01⟩)<br> &nbsp; &nbsp; + sin a (e<sup>iq</sup> cos c |10⟩ + e<sup>ir</sup> sin c |11⟩)</div>
+<p class="small">The first three angles set the amplitudes. The last three set relative phases in the |q₁q₀⟩ basis. The optimizer varies all six along with u and v. See <a href="#solver">how the matrix T is built</a>.</p>
+</div></div></div>
+<div class="two">
+<div>
+<h3 class="teal">Pauli · two measured qubits</h3>
+<svg class="circuit" role="img" aria-label="Two qubits prepared together then rotated to the example XY basis. H on q1, S dagger then H on q0. Both qubits measured." viewBox="0 0 430 165">
+<path d="M55 58H405M55 116H405"/>
+<text x="26" y="58">q₁ |0⟩</text><text x="26" y="116">q₀ |0⟩</text>
+<rect x="65" y="39" width="92" height="96" rx="4"/><text x="111" y="87">Prepare ψ</text>
+<rect x="176" y="98" width="46" height="36" rx="4"/><text x="199" y="116">S†</text>
+<rect x="241" y="40" width="46" height="36" rx="4"/><text x="264" y="58">H</text>
+<rect x="241" y="98" width="46" height="36" rx="4"/><text x="264" y="116">H</text>
+<rect x="311" y="40" width="60" height="36" rx="4"/><rect x="311" y="98" width="60" height="36" rx="4"/>
+<path d="M323 64Q341 38 359 64M341 67L351 45M323 122Q341 96 359 122M341 125L351 103"/>
+<text x="411" y="58">x</text><text x="411" y="116">y</text></svg>
+<p>For the XY setting, use a Hadamard on q₁ and S† followed by a Hadamard on q₀. Z needs no rotation. Each parity gives a sample of the two-body Pauli product.</p>
+<div class="math">H = T<sup>†</sup>T &nbsp; · &nbsp; c<sub>P</sub> = Tr(PH)/4<br>Ĉ = ∑<sub>P</sub> c<sub>P</sub> ⟨P⟩<sub>sample</sub><br>⟨XY⟩<sub>sample</sub> = ∑<sub>j</sub> (−1)<sup>xⱼ+yⱼ</sup> / S<sub>XY</sub></div>
+<p class="small">Nine joint settings cover all 16 terms, including the identity with known mean 1. Large contributions can cancel near a root. Sampling can produce a negative estimate of the nonnegative cost.</p>
+</div>
+<div>
+<h3 class="rust">Ancilla · one measured qubit of three</h3>
+<svg class="circuit aux" role="img" aria-label="Prepare q1 and q0, add q2 in state zero, apply the block unitary U to all qubits and measure q2. Count zero outcomes." viewBox="0 0 430 165">
+<path d="M55 28H374M55 84H400M55 140H400"/>
+<text x="26" y="28">q₂ |0⟩</text><text x="26" y="84">q₁ |0⟩</text><text x="26" y="140">q₀ |0⟩</text>
+<rect x="65" y="65" width="92" height="93" rx="4"/><text x="111" y="112">Prepare ψ</text>
+<rect x="190" y="9" width="94" height="149" rx="4"/><text x="237" y="84">U(Ω)</text>
+<rect x="311" y="10" width="60" height="36" rx="4"/>
+<path d="M323 34Q341 8 359 34M341 37L351 15"/><text x="400" y="28">0/1</text>
+</svg>
+<p>The rows of T have unit norm, so ‖T‖₂ ≤ ‖T‖<sub>F</sub> = 2. B = T/2 is a contraction. A classical routine forms the unitary U at each trial frequency.</p>
+<div class="math unitary">U = <span class="matrix"><span>B</span><span>√(I − BB<sup>†</sup>)</span><span>√(I − B<sup>†</sup>B)</span><span>−B<sup>†</sup></span></span></div>
+<div class="math">Pr(q₂ = 0) = ‖Bψ‖² = C/4<br>k ∼ Binomial(S, C/4) &nbsp; · &nbsp; Ĉ = 4k/S</div>
+<p class="small">With ideal readout, Var(Ĉ) = 16p₀(1 − p₀)/S. At a root the ideal zero count vanishes. A finite batch can contain no zeros even away from a root.</p>
+</div>
+</div>
+<details class="block"><summary>Compiled depth and controlled-X gates at the starting points</summary>
+<p>These snapshots use all-to-all connectivity, Qiskit optimization level 1, seed 19 and the basis Rz, SX, X, CX. Depth includes the final measurement. Each row describes one logical setting. Gate counts can change with parameters and device layout.</p>
+<div class="scroll"><table id="circuit-table"></table></div>
+</details>
+</section>

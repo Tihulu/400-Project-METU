@@ -1,0 +1,29 @@
+Python 3.12.16
+All 46 eigenfrequencies, Pauli reconstructions, circuits and unit conversions passed.
+Classical gradients, depth controls and root labels passed.
+3,200 estimates rebuilt from 16,000 simulated circuit count records.
+Reference point inside all six published marginal intervals.
+test_compiled_resources (test_circuits.CircuitTests.test_compiled_resources) ... ok
+test_nine_joint_bases (test_circuits.CircuitTests.test_nine_joint_bases) ... ok
+test_original_dilation (test_circuits.CircuitTests.test_original_dilation) ... ok
+test_search_dilation (test_circuits.CircuitTests.test_search_dilation) ... ok
+test_histograms_costs_and_allocation (test_counts.CountTests.test_histograms_costs_and_allocation) ... ok
+test_archived_original (test_diagnostics.Diagnostics.test_archived_original) ... ok
+test_retention_and_shots (test_diagnostics.Diagnostics.test_retention_and_shots) ... ok
+test_decisions_from_raw_histograms (test_replay.ReplayTests.test_decisions_from_raw_histograms) ... ok
+test_flat_measurements_cannot_move_a_search (test_replay.ReplayTests.test_flat_measurements_cannot_move_a_search) ... ok
+test_live_aer_seeded_batches (test_replay.ReplayTests.test_live_aer_seeded_batches)
+Reproduce first probe jobs for all method, mode, budget and noise cells. ... ok
+test_scoring_can_reject_a_wrong_mode (test_replay.ReplayTests.test_scoring_can_reject_a_wrong_mode) ... ok
+test_baseline (test_results.ArchiveTests.test_baseline) ... ok
+test_convergence_includes_every_seed (test_results.ArchiveTests.test_convergence_includes_every_seed) ... ok
+test_design_and_budgets (test_results.ArchiveTests.test_design_and_budgets) ... ok
+test_original_branch_switch_and_readout (test_results.ArchiveTests.test_original_branch_switch_and_readout) ... ok
+test_scores_and_starts (test_results.ArchiveTests.test_scores_and_starts) ... ok
+test_second_event (test_results.ArchiveTests.test_second_event) ... ok
+test_summary_includes_every_seed (test_results.ArchiveTests.test_summary_includes_every_seed) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 29.256s
+
+OK

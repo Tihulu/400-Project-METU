@@ -2,9 +2,11 @@
 
 **Çağıl Benibol** · [University of Cologne](https://physik.uni-koeln.de/en/) · **English** · [Türkçe](README.tr.md)
 
-**New study** · [A Two-Qubit Search for Kerr Ringdown Modes](https://tihulu.github.io/400-Project-METU/2026/ringdown/)
+**New results** · [A Two-Qubit Search for Kerr Ringdown Modes](https://tihulu.github.io/400-Project-METU/2026/ringdown/)
 
 After a merger, how fast does the remnant ring? At the reference mass and spin for GW250114, the two modes oscillate at **247.53 and 241.84 Hz**. The first overtone fades about three times as fast as the fundamental. The [two-qubit simulation](https://tihulu.github.io/400-Project-METU/2026/ringdown/#data) uses published LIGO–Virgo–KAGRA estimates for comparison. No detector strain was refitted.
+
+**Can measurements guide the search from start to finish?** [Replay 240 optimizations](https://tihulu.github.io/400-Project-METU/2026/ringdown/#optimizer) with the same initial conditions for each mode. At 1,566,720 simulated shots per run, the three-qubit ancilla method reached 1% relative complex-frequency accuracy in **8/12** searches for 220 and **6/12** for 221. Two-qubit Pauli sampling reached it in **0/12** and **1/12**. Adding a 1% readout error reduced ancilla success to **1/12** and **0/12**. The [complete records](https://tihulu.github.io/400-Project-METU/2026/ringdown/Kerr-Ringdown.zip) include failed runs, seeds, circuit parameters and raw counts.
 
 An optimizer can find an accurate root and still follow the wrong mode. [Try the spin step](https://tihulu.github.io/400-Project-METU/2026/ringdown/#tracking) from 0.85 to 0.90, then insert 0.875. The solution changes from 222 to the intended 221.
 

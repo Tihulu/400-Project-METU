@@ -75,7 +75,7 @@ def exercise(browser, page_name, width):
     assert page.locator("#scan").input_value() == "39"
     assert page.locator("#views button").nth(1).get_attribute("aria-pressed") == "true"
     page.goto(root + "#papers")
-    for key, count in (("energy", 3), ("shell", 8), ("cavities", 6), ("kerr", 4), ("ringdown", 4)):
+    for key, count in (("energy", 3), ("shell", 8), ("cavities", 6), ("kerr", 4), ("ringdown", 7)):
         page.locator(f"#pdf-{key} .pr-cover").click()
         assert page.locator("#paper-reader").is_visible()
         for j in range(1, count+1):

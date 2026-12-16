@@ -1,0 +1,13 @@
+<details><summary>Radial equation and boundary conditions</summary>
+<p>In units G = c = M = 1 take s = −2, ℓ = m = 2 and a time factor e<sup>−iΩt</sup>. With a prime denoting d/dr, the radial Teukolsky equation is</p>
+<div class="math">Δ<sup>−s</sup>(Δ<sup>s+1</sup>R′)′ + VR = 0<br>
+V = [K² − 2is(r − 1)K]/Δ + 4isΩr − λ<br>
+K = (r² + χ²)Ω − χm<br>
+Δ = r² − 2r + χ²<br>
+λ = A + (χΩ)² − 2mχΩ.</div>
+<p>The angular solver selects A closest to 4 with ℓ<sub>max</sub> = 12. Define r<sub>±</sub> = 1 ± √(1 − χ²), Ω<sub>H</sub> = χ/(2r<sub>+</sub>) and dr<sub>*</sub>/dr = (r² + χ²)/Δ. The two limits impose inward and outward propagation respectively.</p>
+<div class="math">R ∼ Δ<sup>−s</sup>e<sup>−i(Ω−mΩ<sub>H</sub>)r<sub>*</sub></sup> &nbsp; as r → r<sub>+</sub><br>
+R ∼ r<sup>−2s−1</sup>e<sup>iΩr<sub>*</sub></sup> &nbsp; as r → ∞.</div>
+<p>After factoring out the asymptotic behavior, expand in (r − r<sub>+</sub>)/(r − r<sub>−</sub>). With b<sub>−1</sub> = 0 the recurrence uses the five radial coefficients D<sub>j</sub>.</p>
+<div class="math">α<sub>k</sub> = (k + 1)(k + D₀)<br>β<sub>k</sub> = k(−2k + D₁ + 2) + D₃<br>η<sub>k</sub> = (k − 1)(k + D₂ − 2) + D₄.</div>
+</details>

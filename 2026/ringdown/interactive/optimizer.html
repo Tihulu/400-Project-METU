@@ -1,0 +1,114 @@
+<section id="optimizer" class="section">
+<div class="eyebrow">01 &nbsp; / &nbsp; End-to-end optimization</div>
+<h2>Can measurements guide the search?</h2>
+<p class="lead">The earlier <a href="#shots">readout test</a> compared two fixed answers. Here each update of the frequency and quantum state depends on outcomes sampled by Qiskit Aer. The classical reference enters only when we score the saved runs. Every point below comes from a recorded simulation. The controls select those runs without interpolating between budgets.</p>
+<div class="block results">
+<div class="controls">
+<div><span class="tag">Target</span><div class="toggle" id="target" role="group" aria-label="Optimizer target"><button data-i="0">220</button><button data-i="1">221</button></div></div>
+<div><span class="tag">Shots per complete run</span><div class="toggle" id="total" role="group" aria-label="Shots per optimization"><button data-i="0">97,920</button><button data-i="1">1,566,720</button></div></div>
+<div><label for="readout" class="tag">Readout</label><select id="readout"><option value="0">Ideal</option><option value="0.01">1% bit flips</option></select></div>
+</div>
+<small class="mt" id="setting"></small>
+<div class="two">
+<div>
+<h3>Success across seeds</h3>
+<svg class="chart" id="wins" role="img" aria-label="Fractions of successful runs with 95 percent Wilson score intervals"></svg>
+<small>Points show successes in 12 runs. Whiskers show 95% Wilson intervals over independent simulations. Scores use the last iterate, including every failure.</small>
+</div>
+<div>
+<h3>Final complex frequency error</h3>
+<svg class="chart" id="distribution" role="img" aria-label="All endpoint relative errors on a logarithmic scale with median marks"></svg>
+<small>Each dot represents one seed. Vertical strokes mark medians. The dashed line marks 1% error. Compare the endpoints with the initial error reported below.</small>
+</div>
+</div>
+<div class="math">Ω = u − iv &nbsp; · &nbsp; ε = |Ω − Ω<sub>ref</sub>| / |Ω<sub>ref</sub>| &nbsp; · &nbsp; |ΔΩ| = √[(Δu)² + (Δv)²]</div>
+<p class="small">Success requires ε ≤ 1% and the target to be the closest of 220, 221 and 222 in the complex plane. “Other” counts endpoints nearer another mode. Proximity alone cannot establish convergence to that root.</p>
+<div class="key mt" id="methods"></div>
+<div class="scroll"><table id="comparison"></table></div>
+<small class="mt">Median absolute errors and interquartile range of ε over seeds. The BFGS row is a single noiseless Qiskit Statevector search from the same start, with classical gradients and no shots. Times are local wall times under shared CPU load.</small>
+<p class="note" aria-live="polite" id="outcome"></p>
+<details id="progress"><summary>Median convergence and exact BFGS history</summary>
+<div class="two">
+<div><h3>Finite-shot trials</h3>
+<small class="mt" id="progress-info"></small>
+<div class="key mt" id="progress-key"></div>
+<svg class="chart" id="progress-plot" role="img" aria-label="Median relative errors at ten recorded checkpoints"></svg>
+<small>Each marker gives the median accumulated shots and median relative error at a checkpoint. The adaptive medians can come from different seeds. Lines connect adjacent checkpoints.</small>
+</div>
+<div><h3>Exact expectations</h3>
+<small class="mt" id="bfgs-info"></small>
+<svg class="chart" id="bfgs-plot" role="img" aria-label="Relative error at each exact BFGS iterate"></svg>
+<small>The horizontal scale is the BFGS iteration index. Classical derivatives of T and the state supply the gradient. Intermediate errors can rise even when the residual decreases.</small>
+</div></div>
+<div class="math">ε = |Ω − Ω<sub>ref</sub>| / |Ω<sub>ref</sub>| &nbsp; · &nbsp; C = ‖T(Ω)ψ‖²</div>
+</details>
+<details><summary>How often did a run reach the target and drift away?</summary>
+<p>“Reached” counts runs inside the 1% criterion at any saved checkpoint. “Lost” counts those that finished outside. The reference gives these labels only after the run. Selecting a checkpoint this way during optimization would reveal the answer.</p>
+<div class="scroll"><table id="diagnostic-table"></table></div>
+<p class="small">Zero counts refer to the final ancilla monitor. “Zero and missed” counts failures among runs with k = 0. Shots per observed success = total shots over 12 trials divided by final successes. A dash means no observed success or no ancilla readout for that column.</p>
+</details>
+<details><summary>How to read the uncertainty</summary>
+<p>The same seed labels use separate simulation streams. Each error interval in the table spans the 25th to 75th percentiles. The win fraction p̂ = k/n uses n = 12 trials. The 95% Wilson bounds are</p>
+<div class="math">[p̂ + z²/(2n) ± z√(p̂(1 − p̂)/n + z²/(4n²))] / (1 + z²/n), &nbsp; z ≈ 1.96.</div>
+<p>Even 0 of 12 wins leaves an upper bound near 24%. These intervals describe resampling at one initialization. They exclude uncertainty in the astrophysical parameters and alternative optimizer tuning.</p>
+</details>
+<details><summary>What the optimizer knows</summary>
+<div class="two">
+<div>
+<h3>Finite differences with a classical preconditioner</h3>
+<p>We set the gains and step limits after pilot trials, before evaluating seeds 101–112. All searches start at Ω = 0.50 − 0.08i for 220 or 0.50 − 0.24i for 221. We set the six angles by satisfying the first three recurrence rows once. The fourth row remains unconstrained. Each update acts on six local state directions Q and two frequency coordinates.</p>
+<div class="math">J = [TQ, (∂<sub>u</sub>T)ψ, (∂<sub>v</sub>T)ψ]<br>stack(Re J, Im J) = Q<sub>R</sub>R &nbsp; · &nbsp; L = R<sup>+</sup><br>
+g<sub>i</sub> = (Ĉ<sub>i,+</sub> − Ĉ<sub>i,−</sub>)/(2h<sub>i</sub>)<br>
+δ = −0.265 Lg / (1 + 0.38t)</div>
+<p>Classical centered differences of T and a QR factorization of the stacked real and imaginary rows select the probe directions L<sub>i</sub>. R<sup>+</sup> is the pseudoinverse. The nominal h<sub>i</sub> = 0.033 × 0.94<sup>t</sup> shrinks further to cap each state probe at 0.08 and frequency probe at 0.012. We sample cost pairs at ±h<sub>i</sub>L<sub>i</sub> for i = 1,…,8. At step t = 0,…,9 we rescale the update to cap the state step at 0.095/(1 + 0.25t) and the frequency step at 0.014/(1 + 0.29t). We normalize ψ and clip u and v to the search box. This supplies local geometry without evaluating an exact loss.</p>
+</div>
+<div>
+<h3>Adaptive allocation and SPSA</h3>
+<p>Pauli and uniform ancilla runs use an equal shot count for each of 170 queries. The adaptive ancilla run gives later steps more weight and increases the next allocation when the previous monitor found few zeros.</p>
+<div class="math">w<sub>j</sub> = j<sup>0.65</sup> &nbsp; · &nbsp; j = 1,…,10<br>a<sub>j</sub> = clip(√[2/(k<sub>j−1</sub> + ½)], 0.85, 1.35)<br>S<sub>j</sub> ≈ (B<sub>left</sub>/17) a<sub>j</sub>w<sub>j</sub> / (a<sub>j</sub>w<sub>j</sub> + ∑<sub>t&gt;j</sub>w<sub>t</sub>)</div>
+<p>The first multiplier is 1. Rounding reserves shots for all remaining steps. The last step spends the balance. Each group uses 16 probes plus an independent monitor.</p>
+<p>SPSA uses random signs Δ and fixed coordinate scales D in place of J. After the same initialization, only two sampled costs determine each direction. Eight such updates and one monitor form a checkpoint, giving 80 updates in total.</p>
+<div class="math">g = Δ(Ĉ<sub>+</sub> − Ĉ<sub>−</sub>)/(2c)<br>δ = −η Dg / 0.055²</div>
+<p class="small">Probes use ±cDΔ. With i starting at zero, c = 0.45/(i + 1)<sup>0.101</sup> and η = 0.12/(1 + i/5)<sup>0.70</sup>. D scales the state by 0.055 and frequency by 0.012. The state and frequency step limits are 0.026 and 0.005. Every method uses 0.25 ≤ u ≤ 0.8 and 0.025 ≤ v ≤ 0.65.</p>
+</div></div>
+</details>
+</div>
+<div class="block">
+<div class="flex">
+<h3>Replay one seed</h3>
+<div class="controls">
+<div><label class="tag" for="method">Highlight</label><select id="method"></select></div>
+<div><label class="tag" for="seed">Seed</label><select id="seed"></select></div>
+</div></div>
+<small id="replay-info" class="mt"></small>
+<div class="replay">
+<div>
+<div class="key mt" id="replay-key"></div>
+<svg id="trajectory" class="chart" role="img" aria-label="Saved relative errors by cumulative shot count"></svg>
+<div class="line"><label for="step">Inspect a checkpoint</label><b class="numbers" id="position"></b></div>
+<input type="range" min="0" max="10" value="10" step="1" id="step">
+<small>Circles show recorded iterates at cumulative shots. Segments connect them for readability. The optimizer never sees ε. Adaptive checkpoints may have different shot counts at the same step.</small>
+</div>
+<div class="dark inspection">
+<span id="monitor-kind" class="tag"></span>
+<div class="big" id="monitor-number"></div>
+<div id="monitor-equation" class="math"></div>
+<small id="monitor-details"></small>
+<div id="point-report"></div>
+</div>
+</div>
+<details><summary>Inspect the circuit parameters and monitor counts</summary>
+<p id="parameters" class="numbers"></p>
+<div class="scroll"><table id="raw-monitor"></table></div>
+<p class="small">Each monitor measures the current state separately from the probes. The full archive includes probe counts, job seeds and circuit parameters. The displayed value is one noisy measurement batch.</p>
+</details>
+<details><summary>All endpoints for the selected method</summary><div class="scroll"><table id="endpoints"></table></div></details>
+</div>
+<div id="event-runs" class="block">
+<div class="flex"><h3>GW250114 · where did the searches finish?</h3><a href="#optimizer">Change run settings ↑</a></div>
+<small class="mt" id="fixed-info"></small>
+<div class="pair obs" id="event-models"></div>
+<div class="math">t<sub>M</sub> = GM<sub>z</sub>/c³ &nbsp; · &nbsp; f = u/(2πt<sub>M</sub>) &nbsp; · &nbsp; γ = v/t<sub>M</sub> &nbsp; · &nbsp; τ = 1/γ</div>
+<small>Shading shows a published 90% marginal credible interval. The points below are classical qnm, two-qubit BFGS and finite-shot medians. Each simulation whisker spans the middle 50% of seeds. These two types of uncertainty have different meanings. See <a href="#data">the event analyses</a> for assumptions and sources.</small>
+</div>
+</section>

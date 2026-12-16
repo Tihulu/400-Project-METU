@@ -1,0 +1,217 @@
+"""Rebuild the manuscript's vector figures and table rows from saved records.
+
+Run with Python from the local project environment. All paths are relative to
+this file. These plots do not rerun optimizers or interpolate new experiments.
+"""
+import csv
+from pathlib import Path
+import numpy as np
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+from matplotlib.lines import Line2D
+from matplotlib.ticker import FixedLocator
+
+ROOT = Path(__file__).resolve().parent
+FIG = ROOT / 'figures'
+FIG.mkdir(exist_ok=True)
+DATA = ROOT.parent / 'data'
+EXP = ROOT.parent / 'experiments'
+INK = '#17334A'
+TEAL = '#007c79'
+RUST = '#BA4B24'
+MUTE = '#536574'
+GOLD = '#996516'
+PURPLE = '#6455AC'
+GRID = '#dae2e5'
+plt.rcParams.update({
+    'font.size': 8.3, 'font.family': 'DejaVu Sans', 'pdf.fonttype': 42,
+    'text.color': INK, 'axes.titlelocation': 'left', 'axes.titlesize': 8.6,
+    'axes.titleweight': 'bold', 'axes.labelcolor': INK,
+    'xtick.color': MUTE, 'ytick.color': MUTE, 'axes.edgecolor': GRID,
+    'axes.spines.top': False, 'axes.spines.right': False,
+    'axes.spines.left': False, 'axes.linewidth': .7, 'axes.axisbelow': True,
+    'grid.color': GRID, 'grid.linewidth': .55, 'lines.linewidth': 1.4,
+    'xtick.major.size': 2.5, 'ytick.major.size': 0, 'xtick.labelsize': 7.7,
+    'ytick.labelsize': 7.7, 'legend.frameon': False, 'legend.fontsize': 7.8,
+    'axes.labelsize': 8.2, 'axes.labelpad': 3, 'mathtext.fontset': 'dejavusans'
+})
+def read(file):
+    with open(file, encoding='utf-8-sig', newline='') as stream:
+        return list(csv.DictReader(stream))
+
+def select(records, **kwargs):
+    return [r for r in records if all(
+        r[k] == v if isinstance(v,str) else float(r[k]) == v
+        for k,v in kwargs.items())]
+
+def arr(rows, key):
+    return np.array([float(r[key]) for r in rows])
+
+def one(records, **kwargs):
+    result = select(records, **kwargs)
+    assert len(result)==1, (kwargs,len(result))
+    return result[0]
+
+def save(fig, name):
+    fig.savefig(FIG/(name+'.pdf'), bbox_inches='tight', pad_inches=.025,
+                metadata={'CreationDate':None,'ModDate':None,'Title':name})
+    plt.close(fig)
+
+modes = read(DATA/'modes.csv')
+def physical_modes():
+    fig,ax = plt.subplots(1,3,figsize=(6.65,1.52),width_ratios=[1.43,1,1],
+                            gridspec_kw={'wspace':.31})
+    for a,title in zip(ax,('A   Strain  /  initial amplitude',
+                           r'B   Oscillation  $u$',
+                           r'C   Damping  $v$')):
+        a.set_title(title, pad=6)
+        a.grid(axis='y')
+    for a in ax[1:]:
+        a.axvline(.68,color=MUTE,alpha=.75,ls=':',lw=.9)
+        a.set(xlim=(-.015,.916),xticks=[0,.3,.6,.9],xlabel=r'Spin  $\chi$')
+    time = np.linspace(0,12,601)
+    for mode,c,mk in [(220,TEAL,'o'),(221,RUST,'s')]:
+        vals = select(modes, mode=mode)
+        row = one(vals,spin=.68)
+        f,tau = float(row['f_ref']),float(row['tau_ref'])
+        wave = np.exp(-time/tau)*np.cos(2*np.pi*f*time/1000)
+        ax[0].plot(time,wave,color=c,label=str(mode))
+        for a,k in zip(ax[1:],('u','v')):
+            a.plot(arr(vals,'spin'),arr(vals,k+'_ref'),color=c,lw=1.25)
+            a.plot(arr(vals,'spin'),arr(vals,k+'_vqe'),color=c,marker=mk,
+                linestyle='none',mec=c,mfc='white',mew=.8,ms=3)
+    ax[0].set(xlim=(0,12),xticks=[0,3,6,9,12],ylim=(-.70,1.10),
+              yticks=[-.5,0,.5,1.0],xlabel='Time from onset  (ms)')
+    ax[0].legend(loc='upper right',handletextpad=.45,borderaxespad=.12)
+    ax[1].set(ylim=(.31,.71),yticks=[.35,.45,.55,.65])
+    ax[2].set(ylim=(.04,.30),yticks=[.05,.10,.15,.20,.25,.30])
+    save(fig,'spectrum')
+
+def ordering():
+    obs,anc=read(DATA/'ordering.csv'),read(DATA/'ancilla.csv')
+    fig,ax=plt.subplots(1,2,figsize=(3.22,1.20),sharey=True,
+                   gridspec_kw={'wspace':.17})
+    for a,mode in zip(ax,[220,221]):
+        x=select(obs,mode=mode)
+        y=select(anc,mode=mode,detune=.05)
+        shots=arr(y,'budget')
+        assert np.all(shots==9*arr(x,'shots'))
+        a.set_title(str(mode), pad=4)
+        a.grid(axis='y')
+        a.plot(shots,arr(x,'ordered'),'s-',ms=3,c=RUST,label='Pauli')
+        a.plot(shots,arr(y,'positive'),'o-',ms=3,c=TEAL,label='Ancilla')
+        a.set_xscale('log',base=4)
+        a.set_xticks(shots,labels=['2.3','9.2','36.9','147'])
+        a.set(xlim=(1800,189000),ylim=(0,107),yticks=[0,25,50,75,100])
+    ax[0].set_ylabel('Wins  /  100',fontsize=8)
+    fig.text(.53,-.19,'Shots per candidate  (thousands)',ha='center',fontsize=8)
+    ax[0].legend(loc='lower center',bbox_to_anchor=(.50,-.07),framealpha=1,
+                 borderpad=0,handlelength=1,handletextpad=.4,labelspacing=.25,
+                 fontsize=7.1)
+    save(fig,'ordering')
+
+METHODS = ('pauli','ancilla','adaptive','spsa')
+LABELS = ('Pauli · 2q', 'Ancilla · 3q', 'Adaptive · 3q', 'SPSA · 3q')
+COLORS = (RUST, TEAL, PURPLE, GOLD)
+MARKS = ('s','o','D','^')
+LOW, HIGH = 97920, 1566720
+def convergence(history):
+    fig,axes = plt.subplots(1,4,figsize=(6.58,1.51),sharey=True,
+                       gridspec_kw={'wspace':.16})
+    for a,(mode,budget) in zip(axes,[(m,b) for m in (220,221) for b in (LOW,HIGH)]):
+        a.set_title(f'{mode}  /  {budget:,}',fontsize=8.3,pad=6)
+        a.set_yscale('log')
+        a.axhline(1,lw=.85,color=MUTE,ls='--')
+        a.grid(axis='y',which='major')
+        a.set(xlim=(-.03,1.03),xticks=[0,.5,1],xticklabels=['0','50','100'])
+        for method,color,mk in zip(METHODS,COLORS,MARKS):
+            sub = select(history, mode=mode,budget=budget,noise=0,method=method)
+            x=[]; y=[]
+            for step in range(11):
+                rows=select(sub,step=step)
+                assert len(rows)==12
+                x.append(np.median(arr(rows,'shots'))/budget)
+                y.append(np.percentile(arr(rows,'rel_error')*100,[25,50,75]))
+            lo,mid,hi=np.asarray(y).T
+            a.fill_between(x,lo,hi,color=color,alpha=.10,lw=0)
+            a.plot(x,mid,marker=mk,mfc='white',mew=.85,ms=2.6,c=color,lw=1.1)
+    axes[0].set_ylabel('Relative error  (%)')
+    fig.text(.512,-.145,'Fraction of shot budget used  (%)',ha='center',fontsize=8)
+    fig.legend([Line2D([],[],c=col,marker=mk,mfc='white',mew=1,ms=4)
+               for col,mk in zip(COLORS,MARKS)],LABELS,ncol=4,loc='lower center',
+               bbox_to_anchor=(.507,-.40),handlelength=1.8,columnspacing=2.4)
+    save(fig,'progress')
+
+def event_plot(summary):
+    obs=read(DATA/'observations.csv') + read(EXP/'second_event.csv')
+    fig,axes=plt.subplots(1,3,figsize=(6.65,1.55),gridspec_kw={'wspace':.43},
+                          width_ratios=[1.95,1,1.03])
+    # Match the ordering of the source records, including the second event last.
+    labels=['220 · late', '221 · early', '220 · full', '220 · 2015']
+    for a,key,title,ticks,labs in zip(axes,('f','gamma','tau'),
+         (r'A   $f$  (Hz)', r'B   $\gamma$  (s$^{-1}$)',r'C   $\tau$  (ms)'),
+         ([240,250,260,270],[200,500,800],[3.5,4.5,5.5]),
+         (labels,labels[:2],labels[2:])):
+        rows=select(obs,quantity=key)
+        a.set_title(title,pad=7)
+        a.grid(axis='x')
+        a.spines['bottom'].set_visible(False)
+        a.set_yticks(range(len(rows)),labels=labs,fontsize=7.0)
+        a.set_xticks(ticks)
+        a.set_ylim(len(rows)-.6,-.52)
+        for i,row in enumerate(rows):
+            mode=int(row['mode'])
+            med,low,hi = map(float,(row['median'],row['low'],row['high']))
+            a.errorbar(med,i, xerr=[[med-low],[hi-med]],fmt='o',ms=3.25,
+                      color=INK,lw=1.1,capsize=2,capthick=1)
+            if row.get('event','')=='GW150914':
+                ref=float(row['ref'])
+            else:
+                ref=float(one(modes,mode=mode,spin=.68)[key+'_ref'])
+                fit=one(summary,mode=mode,budget=HIGH,noise=0,method='ancilla')
+                a.plot(float(fit['median_'+key]),i+.18,'^',ms=4.2,color=RUST)
+            a.plot(ref,i-.18,'D',mfc='white',mec=TEAL,ms=3.5,mew=1.05)
+    fig.legend([Line2D([],[],color=INK,marker='o',ms=3.4,lw=1.1),
+                Line2D([],[],color=TEAL,mfc='white',marker='D',ms=3.5,lw=0),
+                Line2D([],[],color=RUST,marker='^',ms=4.0,lw=0)],
+                ['Published median and 90% interval','Kerr / exact VQE',
+                 'Ancilla · 3q, median'],ncol=3,loc='lower center',
+                bbox_to_anchor=(.49,-.29),columnspacing=1.7,handletextpad=.35)
+    save(fig,'events')
+
+def table(summary):
+    rows=[]
+    for budget,noise,label in ((LOW,0,'97,920'),(HIGH,0,'1,566,720'),(HIGH,.01,'1,566,720$^*$')):
+        if rows:
+            rows.append(r'\midrule')
+        for mode in (220,221):
+            for j,method in enumerate(METHODS[:2] if noise else METHODS):
+                r=one(summary,method=method,mode=mode,budget=budget,noise=noise)
+                assert int(r['n'])==12
+                if mode==221 and j==0:
+                    rows.append(r'\addlinespace[2pt]')
+                def med(key):
+                    return float(r['median_'+key])
+                vals=[label if j==0 and mode==220 else '',str(mode) if j==0 else '',
+                      ('Pauli','Ancilla','Adaptive','SPSA')[j],
+                      f'{med("f_error"):.2f}',f'{med("tau_error"):.3f}',
+                      f'{1000*med("abs_error"):.2f}',f'{100*med("rel_error"):.2f}',
+                      f'{r["wins"]}/12',
+                      '$'+f'{100*float(r["ci_low"]):.0f}' +r'\text{--}'+
+                      f'{100*float(r["ci_high"]):.0f}$',
+                      r['wrong'],f'{med("seconds"):.2f}']
+                rows.append(' & '.join(vals)+r'\\')
+    (ROOT/'outcomes.tex').write_text('\n'.join(rows)+'\n',encoding='utf-8')
+
+def main():
+    summary=read(EXP/'summary.csv')
+    history=read(EXP/'history.csv')
+    physical_modes()
+    ordering()
+    convergence(history)
+    event_plot(summary)
+    table(summary)
+
+if __name__=='__main__':
+    main()

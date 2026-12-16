@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="home.css?v=f0a5213f8a1313c2">
 <link rel="stylesheet" href="reader.css?v=ad6feeabb6bdd85c">
 <script defer src="home.js?v=1ab005ff68b8fcca"></script>
-<script defer src="reader.js?v=449b566d8f4ab93b"></script>
+<script defer src="reader.js?v=6646c396a90360b9"></script>
 </head>
 <body id="top">
 <a class="skip" href="#study">Skip to the experiment</a>
@@ -29,7 +29,7 @@
 <div class="wrap"><div class="lead">
 <div class="eyebrow"><span></span><bdi lang="en">University of Cologne</bdi> · Physics</div>
 <h1>Particles &amp; waves<br><em>in curved space</em></h1>
-<p>How does a black hole shape a particle’s energy? What can its fading vibrations tell us after a merger? Explore five simulations, from a single particle to GW250114.</p>
+<p>How does a black hole shape a particle’s energy? Can a quantum circuit find the frequencies of a ringing black hole? Explore five studies and replay 240 searches guided by simulated measurements.</p>
 <div class="actions"><a class="btn primary" href="#study">Start with the particle</a><a class="btn rd-action" href="2026/ringdown/index.html">Kerr ringdown</a></div>
 <p class="author">Çağıl Benibol <span>·</span> <a href="papers/Ground-State-Energy.pdf" data-read-paper="energy">Read the first paper</a></p>
 </div></div></section>
@@ -43,7 +43,7 @@
 <a href="2026/index.html" class="spin-link"><svg viewBox="0 0 56 52" aria-hidden="true"><circle cx="28" cy="26" r="14"/><g transform="rotate(-22 28 26)"><ellipse cx="28" cy="26" rx="26" ry="7"/><path d="M26 15l6 4-6 4M30 29l-6 4 6 4M28 1v10m0 30v10"/></g></svg>
 <span><strong>Kerr rotation</strong><small>Reverse the particle’s motion.</small></span></a>
 <a href="2026/ringdown/index.html" class="ring-link"><svg viewBox="0 0 56 52" aria-hidden="true"><path d="M1 26H55" opacity=".35"/><path d="M1 26C4 0 6 0 9 26S14 43 17 26S22 15 25 26S30 33 33 26S38 21 41 26S46 29 49 26S52 25 55 26"/></svg>
-<span><strong>Kerr ringdown</strong><small>Track two modes of GW250114.</small></span></a>
+<span><strong>Kerr ringdown</strong><small>Replay 240 quantum searches.</small></span></a>
 </div></div></section>
 <section id="study" class="chapter"><div class="wrap">
 <div class="eyebrow"><span></span>01 / The experiment</div>
@@ -159,11 +159,11 @@
 </div>
 <article class="rd-story" id="study-ringdown">
 <div>
-<div class="eyebrow">New · Kerr ringdown</div>
+<div class="eyebrow">New · Kerr ringdown with three qubits</div>
 <h3>What happens without the walls?</h3>
 <p>After two black holes merge, the remnant vibrates. Waves fall through the horizon or escape to infinity. We now search for a complex frequency. Its real part sets the oscillation rate and the negative of its imaginary part gives the decay rate.</p>
-<p class="evidence">The two-qubit simulation gives 247.53 Hz for the fundamental and 241.84 Hz for the first overtone. Both fall within the published GW250114 intervals. We used the published estimates without refitting the detector strain.</p>
-<div class="rd-links"><a class="go" href="2026/ringdown/index.html">Explore GW250114</a><a href="2026/ringdown/Ringdown.pdf" data-read-paper="ringdown">Read paper</a><a href="2026/ringdown/index.html#tracking">Try the mode switch</a></div>
+<p class="evidence">The ideal simulation gives 247.53 Hz and 241.84 Hz. With 1,566,720 simulated shots, an extra qubit guided 8 of 12 searches for the fundamental and 6 of 12 for the overtone to within 1% of the complex Kerr frequency. See how readout errors change the result.</p>
+<div class="rd-links"><a class="go" href="2026/ringdown/index.html">Explore GW250114</a><a href="2026/ringdown/index.html#optimizer" lang="en">Replay 240 runs</a><a href="2026/ringdown/Ringdown.pdf" data-read-paper="ringdown">Read paper</a><a href="2026/ringdown/index.html#tracking">Try the mode switch</a></div>
 </div>
 <figure>
 <figcaption>Similar frequencies, different lifetimes</figcaption>
@@ -220,7 +220,7 @@
         <a class="pr-cover" data-read-paper="ringdown" href="2026/ringdown/Ringdown.pdf" aria-label="Read the ringdown paper here"><img src="papers/ringdown-1.webp" width="1200" height="1697" alt="" loading="lazy" decoding="async"></a>
         <div class="pr-copy">
           <div class="pr-meta">05 · Ringdown <span>EN</span></div>
-          <h3>A two-qubit search for Kerr ringdown modes</h3>
+          <h3>A Two-Qubit Search for Kerr Ringdown Modes</h3>
           <div class="pr-links"><a data-read-paper="ringdown" href="2026/ringdown/Ringdown.pdf">Read here</a><a href="2026/ringdown/Ringdown.pdf" target="_blank" rel="noopener" aria-label="Open the ringdown paper as a PDF">PDF<svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5 M6 5h13v13"/></svg></a></div>
         </div>
       </article>
@@ -253,7 +253,7 @@
 <section class="chapter" id="resources"><div class="wrap">
 <div class="eyebrow"><span></span>04 / Resources</div>
 <h2>Reproduce the results</h2>
-<p class="intro">Run the two-mode search or revisit the 39-radius scan. The Ringdown package includes the notebooks, simulated counts, checks and offline guide.</p>
+<p class="intro">Run the two-mode search or revisit the 39-radius scan. The Ringdown archive includes the executed notebook, all measured counts, optimization histories, tests and offline guide.</p>
 <div class="actions"><a class="btn primary" href="https://github.com/Tihulu/400-Project-METU/blob/main/2026/ringdown/Ringdown.ipynb">Ringdown notebook</a><a class="btn" href="2026/ringdown/Kerr-Ringdown.zip" download>Full study (ZIP)</a><a class="btn" href="https://github.com/Tihulu/400-Project-METU/blob/main/study/Ground-State-Energy.ipynb">Particle notebook</a></div>
 <div class="extra"><div><h3>Methods and checks</h3><a href="https://github.com/Tihulu/400-Project-METU/tree/main/2026/ringdown/">Ringdown code and data</a><a href="https://github.com/Tihulu/400-Project-METU/tree/main/study/">Particle code and data</a><a id="study-optimizers" href="lab/index.html#optimizer-lab">Optimizers and measurement budgets</a>
 <a href="reference.html">Calculators and slides</a>
