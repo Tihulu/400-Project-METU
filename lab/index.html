@@ -4,8 +4,8 @@
 <title>VQE Lab · A quantum particle outside a black hole · Çağıl Benibol</title>
 <meta name="description" content="Measure the ground energy in a Schwarzschild shell with four qubits. Explore 3,840 Qiskit Aer fits alongside exact diagonalization.">
 <link rel="icon" href="../orbit.svg"><link rel="stylesheet" href="../type.css?v=78976a05f248b20d"><link rel="stylesheet" href="../math.css?v=b7a8cd5fca2d63a3">
-<link rel="stylesheet" href="study.css?v=fc906e6a4fb0123a"><link rel="stylesheet" href="extended.css?v=e07b874df2d0fa56"><link rel="stylesheet" href="course.css?v=febe3e442e9a9929"><link rel="stylesheet" href="../stellar.css?v=5934bb189bf53c74"><script defer src="../stellar.js?v=12ecf10b960b9cd1"></script><script defer src="tables.js?v=c6845ba5b3ad1e20"></script><script defer src="aer.js?v=fa46bcd372cad033"></script><script defer src="physics.js?v=b83d366546bc7403"></script><script defer src="charts.js?v=246a29e4325afbaa"></script><script defer src="study.js?v=ead144161b3a262a"></script>
-<script defer src="extension.js?v=12451a7503cc2762"></script><script defer src="extended.js?v=48b2dc51bd2050f7"></script><script defer src="course.js?v=4ccdc59947fa0378"></script>
+<link rel="stylesheet" href="study.css?v=fc906e6a4fb0123a"><link rel="stylesheet" href="extended.css?v=e07b874df2d0fa56"><link rel="stylesheet" href="course.css?v=febe3e442e9a9929"><link rel="stylesheet" href="../stellar.css?v=a39353c5000423c8"><script defer src="../stellar.js?v=2e30c3f187888b3c"></script><script defer src="tables.js?v=c6845ba5b3ad1e20"></script><script defer src="aer.js?v=fa46bcd372cad033"></script><script defer src="physics.js?v=b83d366546bc7403"></script><script defer src="charts.js?v=246a29e4325afbaa"></script><script defer src="study.js?v=ead144161b3a262a"></script>
+<script defer src="extension.js?v=12451a7503cc2762"></script><script defer src="extended.js?v=48b2dc51bd2050f7"></script><script defer src="course.js?v=12121649117ed4e1"></script>
 <link rel="stylesheet" href="planner.css?v=7f5ae6bf1282ba24"><script defer src="benchmarks.js?v=f2f4df553eda7933"></script><script defer src="planner.js?v=f562df8c6febf667"></script>
 </head><body>
 <header><div class="wrap bar">
@@ -14,7 +14,7 @@
 <a id="prevStep" href="#top" aria-label="Previous step">←</a>
 <select id="courseSteps" aria-label="Go to a step"><option value="top">VQE Lab</option><option value="control">01 · Poster · normalization</option><option value="particle-lab">02 · Particle energy</option><option value="packet-lab">03 · Wave packet</option><option value="geometry">04 · Shell geometry</option><option value="circuit">05 · Position and circuit</option><option value="fit">06 · Energy from counts</option><option value="results">07 · VQE and theory</option><option value="counts">08 · A single run</option><option value="accuracy">09 · Errors</option><option value="discussion">10 · What can we resolve?</option><option value="resolution">11 · 3–8 qubits</option><option value="readout">12 · Aer and fresh fits</option><option value="hawking">13 · Hawking modes</option><option value="sky-lab">14 · Photon flux and stellar masses</option><option value="observation">15 · Recorded spectra</option><option value="quantum-bridge">16 · Qiskit experiments</option><option value="optimizer-lab">16b · Optimizers and shot planner</option><option value="synthesis">17 · Discussion</option><option value="conclusion">18 · Conclusion</option><option value="reproduce">19 · Code and data</option></select>
 <a id="nextStep" href="#control" aria-label="Next step">→</a></nav>
-<div class="tools"><a class="lang" id="lang" href="tr.html" lang="tr">Türkçe</a><a class="pdf" href="report.pdf?v=cbce198601240e00">Report ↓</a></div>
+<div class="tools"><a class="lang" id="lang" href="tr.html" lang="tr">Türkçe</a><a class="pdf" href="report.pdf?v=f8e84683eed01462">Report ↓</a></div>
 </div></header>
 <main id="top">
 <div class="mast"><div class="wrap hero">
@@ -40,7 +40,7 @@
 <div><small>4-qubit shell · Aer</small><b>3,840 local simulations</b></div>
 <div><small>Shift from flat space</small><b id="hero-shift"></b></div>
 </div>
-<noscript><div class="wrap">For the interactive plots enable JavaScript or open the <a href="report.pdf?v=cbce198601240e00">illustrated report</a>.</div></noscript>
+<noscript><div class="wrap">For the interactive plots enable JavaScript or open the <a href="report.pdf?v=f8e84683eed01462">illustrated report</a>.</div></noscript>
 <div class="wrap course-map">
 <a href="#particle-lab"><b>02–03</b> Particle &amp; packet</a>
 <a href="#geometry"><b>04–10</b> 4-qubit VQE</a>
@@ -890,7 +890,7 @@ M1001 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <div id="sk-fallback"><p>If the interactive spectrum does not load, see the <a href="https://github.com/Tihulu/400-Project-METU/blob/main/notebooks/sky.ipynb">executed comparison</a>.</p></div>
 <div class="sk-box" hidden>
 <div class="sk-top">
-<div class="sk-group"><button id="sk-star">10 M☉</button><button data-star="21.2">Cygnus X-1</button><button data-star="32.7">Gaia BH3</button><button data-star="4297000">Sgr A*</button><button id="sk-hot">10¹² kg</button><button id="sk-default">2 × 10¹² kg</button></div>
+<div class="sk-group"><button id="sk-star">10 M☉</button><button data-star="9">V404 Cyg</button><button data-star="21.2">Cygnus X-1</button><button data-star="32.7">Gaia BH3</button><button data-star="4297000">Sgr A*</button><button data-star="6500000000">M87*</button><button id="sk-hot">10¹² kg</button><button id="sk-default">2 × 10¹² kg</button></div>
 <label>Black hole mass (kg) <input id="sk-mass" value="2e12" type="number" step="any" min="1" max="1e50"></label>
 <button id="sk-reset">↺ Reset</button>
 </div>
@@ -1118,7 +1118,7 @@ M1001 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <h2>What can a telescope check?</h2>
 <p>Start with a mass from an orbit. It sets the size of the box and, in a separate calculation, the Hawking temperature. The two quantum experiments share this mass scale. The observations below test the orbit or light bending. Try moving the inner wall and watch which numbers stay fixed.</p>
 <div class="st-select">
-<div class="st-row"><div class="st-bar"><button data-star="10">10 M☉</button><button data-star="21.2">Cygnus X-1</button><button data-star="32.7">Gaia BH3</button><button data-star="4297000">Sgr A*</button></div><div class="st-controls"><label>Mass · M☉ <input type="number" step="any" value="10" min="1" max="1e19" id="st-suns"></label>
+<div class="st-row"><div class="st-bar"><button data-star="10">10 M☉</button><button data-star="9">V404 Cyg</button><button data-star="21.2">Cygnus X-1</button><button data-star="32.7">Gaia BH3</button><button data-star="4297000">Sgr A*</button><button data-star="6500000000">M87*</button></div><div class="st-controls"><label>Mass · M☉ <input type="number" step="any" value="10" min="1" max="1e19" id="st-suns"></label>
 <label>Shell shots <select id="st-samples"><option>256</option><option>1024</option><option selected>4096</option></select></label></div></div>
 <input type="range" id="st-sweep" aria-label="Mass in solar units, logarithmic" min="0" max="10" step="any" value="1">
 <div class="st-row"><small>1 M☉</small><small id="st-max">10¹⁰ M☉</small></div>
@@ -1128,6 +1128,34 @@ M1001 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <div id="stellar" class="st-root" hidden>
 <div class="st-head"><b id="st-title"></b><span id="st-tag"></span></div>
 <p id="st-context"></p>
+<div id="source-bands" class="st-band" aria-labelledby="st-band-heading">
+<div class="st-row"><div class="st-tag">Source observations · 29 records</div>
+<a href="https://github.com/Tihulu/400-Project-METU/blob/main/notebooks/source-bands.ipynb">Worked notebook ↗</a></div>
+<h3 id="st-band-heading">How far is the signal from the Hawking peak?</h3>
+<div id="st-band-tabs" class="st-bar" role="group" aria-label="Comparison plot">
+<button id="st-gap" aria-pressed="true">Frequency gaps</button>
+<button id="st-sed" aria-pressed="false">Observed spectra</button>
+</div>
+<svg id="st-band-plot" role="img" aria-labelledby="st-band-heading" aria-describedby="st-key"></svg>
+<small id="st-key"></small>
+<div class="st-band-pick">
+<label>Observed system<select id="st-object"></select></label>
+<label>Instrument and band<select id="st-sample"></select></label>
+<button id="st-adopt">Use this mass</button>
+</div>
+<div class="st-stats" aria-live="polite">
+<div><span id="st-kind"></span><b id="st-value"></b></div>
+<div>Source model · ν*<b id="st-srcpeak"></b></div>
+<div>Frequency ratio · ν/ν*<b id="st-ratio"></b></div>
+</div>
+<p id="st-band-info"></p><small id="st-band-note"></small>
+<div class="st-row"><a id="st-paper" href="https://github.com/Tihulu/400-Project-METU/tree/main/further/observatory#source-bands" target="_blank" rel="noopener"></a><a id="st-mass-paper" href="https://github.com/Tihulu/400-Project-METU/tree/main/further/observatory#source-bands" target="_blank" rel="noopener">Mass estimate ↗</a></div>
+<div class="st-mm"><strong>Near 220 GHz</strong><span id="st-mmresult"></span></div>
+<details id="st-band-data"><summary id="st-caption"></summary><div class="st-formula" tabindex="0">
+<table><thead><tr><th>Instrument</th><th>Epoch</th><th>Band</th><th>Quantity</th><th>Value</th><th>ν/ν*</th></tr></thead><tbody id="st-band-rows"></tbody></table>
+</div></details>
+<div class="st-row st-actions"><button id="st-bands-csv">All 29 records ↓ CSV</button><a href="https://github.com/Tihulu/400-Project-METU/tree/main/further/observatory#source-bands">Data and method ↗</a></div>
+</div>
 <div id="st-shell" hidden>
 <div class="st-tag">01  /  Four qubits · Energy in the cavity</div>
 <div class="st-row"><label for="st-wall">Inner wall · Rᵢₙ/r<sub>g</sub> <output id="st-x"></output></label><span id="st-size"></span></div>
@@ -1242,7 +1270,7 @@ c-1 5-5 9-11 9h-2L532 67 19 159h-2c-5 0-9-4-11-9l-5-22c-1-6 2-12 8-13z"/></svg><
 <p>In 14b I sampled both the training settings and the final state. Here I fix the circuit for each of three frequencies. Try doubling the distance. The flux drops by a factor of four while the circuit still represents the same occupation.</p>
 <div class="journey-box">
 <div class="handoff">
-<button data-mode-source="demo">10 M☉ · 1 kpc</button><button data-mode-source="cygnus">Cygnus X-1</button><button data-mode-source="gaia">Gaia BH3</button><button data-mode-source="hundred">100 M☉ · 1 kpc</button><button data-mode-source="m87">M87*</button>
+<button data-mode-source="demo">10 M☉ · 1 kpc</button><button data-mode-source="v404">V404 Cyg</button><button data-mode-source="cygnus">Cygnus X-1</button><button data-mode-source="gaia">Gaia BH3</button><button data-mode-source="hundred">100 M☉ · 1 kpc</button><button data-mode-source="sgr">Sgr A*</button><button data-mode-source="m87">M87*</button>
 </div>
 <p class="note">The mass and plasma density follow <a href="#observations">14b</a>. A preset here also sets the distance for this calculation. I use a nonrotating, uncharged model for all objects.</p>
 <div class="handoff mo-inputs">
@@ -1278,6 +1306,7 @@ M1001 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <p id="mo-medium"></p><p id="mo-bg" class="note"></p>
 <p class="minor">The electron density is a local example. I use Voyager 1’s density scale with quasi-neutral hydrogen. A cold unmagnetized plasma allows a transverse wave only above its local cutoff. A real line of sight also requires the density profile, magnetic field and absorption.</p>
 <h3>How does this compare with observations?</h3>
+<p class="note"><a href="#source-bands">Compare the measured bands in 14b ↑</a> · <a href="https://arxiv.org/abs/0910.5253">V404 Cyg · 2.39 kpc</a> · <a href="https://arxiv.org/abs/2112.07478">Sgr A* · 8.277 kpc</a></p>
 <div id="mo-geometry" class="way-value"></div>
 <p id="mo-context"></p>
 <p class="note" id="mo-lensing"></p>
@@ -1588,6 +1617,7 @@ M1001 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <div class="course-links">
 <a href="https://github.com/Tihulu/400-Project-METU/blob/main/lab/budget.ipynb">16b · Optimizers and shot planner ↗</a>
 <a href="https://github.com/Tihulu/400-Project-METU/blob/main/lab/modes.ipynb">14c · Three modes and M87* ↗</a>
+<a href="https://github.com/Tihulu/400-Project-METU/blob/main/notebooks/source-bands.ipynb">14b · Observed source bands ↗</a>
 <a href="https://github.com/Tihulu/400-Project-METU/blob/main/notebooks/stellar.ipynb">14b · Stellar masses, orbits and the shadow ↗</a>
 <a href="https://github.com/Tihulu/400-Project-METU/blob/main/workingcopyofharmonicosc.ipynb">Oscillator check · 0.500000093 ↗</a>
 <a href="https://github.com/Tihulu/400-Project-METU/tree/main/examples/phys400">Original and corrected scripts ↗</a>
@@ -1599,7 +1629,7 @@ M1001 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <a href="https://github.com/Tihulu/400-Project-METU/tree/main/lab/data">Raw counts and spectra ↗</a>
 <a href="https://github.com/Tihulu/400-Project-METU/blob/main/lab/README.md">Reproduction guide ↗</a></div>
 <div class="downloads">
-<a href="report.pdf?v=cbce198601240e00"><strong>Read the report ↓</strong>PDF · Theory and results</a>
+<a href="report.pdf?v=f8e84683eed01462"><strong>Read the report ↓</strong>PDF · Theory and results</a>
 <a href="https://github.com/Tihulu/400-Project-METU/blob/main/lab/walkthrough.ipynb"><strong>Open the notebook ↗</strong>Jupyter · Executed cells</a>
 <a href="https://github.com/Tihulu/400-Project-METU/tree/main/lab"><strong>Get the code and data ↗</strong>Python · Qiskit · CSV</a>
 </div>

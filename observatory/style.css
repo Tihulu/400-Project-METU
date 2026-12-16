@@ -127,3 +127,6 @@ footer{padding:32px 0;color:var(--muted);font-size:14px}
   th,td{padding:6px}
 }
 @media(max-width:365px){.brand span{max-width:120px}.brand{font-size:13px}.console{padding:13px}.actions button{padding-inline:6px}.source-grid label{font-size:13px}.auto select{padding-inline:4px}h1{font-size:34px}}
+.source-shortcut{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px;padding:12px 0 8px;border-top:1px solid var(--line);font-size:14px}
+.source-shortcut span{color:var(--muted);font-size:13px}
+#open-bands{color:#87e6de;font-weight:600}
