@@ -1,18 +1,16 @@
-# Variational Quantum Estimation of the Ground-State Energy of a Test Particle in a Schwarzschild-Inspired Geometry
+# Executed Jupyter notebooks
 
-**Çağıl Benibol** · MSc student in Physics, [University of Cologne](https://physik.uni-koeln.de/en/)
+**Çağıl Benibol** · MSc student in Physics, [University of Cologne](https://physik.uni-koeln.de/en/) · [Türkçe](README.tr.md) · [Home](../README.md)
 
-Start with the [corrected radius scan](../2022/), then use the notebooks below to explore particle motion, field modes and astronomical data.
+**[Start with the ground-state calculation](../study/Ground-State-Energy.ipynb)** · [Installation](../study/README.md#run) · [Paper (PDF)](../study/paper/Ground-State-Energy.pdf)
 
 ## Experiments with saved results
 
-**[Türkçe](README.tr.md)** · [2022 poster](../Project%20poster%20400.pdf) · [Slides](../Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf) · [Theory](../docs/model.md)
+1. **[Vary the radius](../study/Ground-State-Energy.ipynb).** Build the kinetic matrix, translate it to Pauli terms and compare 39 simulated circuit fits with exact energies.
+2. **[Confine the particle](../lab/walkthrough.ipynb).** Move two walls while keeping their proper separation fixed. Refine the grid in the [3–8 qubit notebook](../lab/extended.ipynb) and explore the results in the [interactive lab](https://tihulu.github.io/400-Project-METU/lab/).
+3. **Change the experiment.** Distinguish two cavities using [field modes](../2026/PHYS400-2026.ipynb) or reverse a particle’s angular momentum in [Kerr spacetime](../2026/kerr/Kerr-VQE.ipynb).
 
-**[Start with the complete study](stellar.ipynb).** I run the four-qubit shell, put its energies in eV, then switch to a six-qubit photon mode. Try the four velocities from Gaia BH3 and the Sgr A* shadow comparison. The [interactive version](https://tihulu.github.io/400-Project-METU/lab/#observations) uses the same saved counts. For a closer look at the matrix, see the [shell walkthrough](../lab/walkthrough.ipynb).
-
-In [the 3–8 qubit notebook](../lab/extended.ipynb), section 11 carries any of five fitting methods through to the same masses. I use a mean over eight readouts there and a median over 32 fits in [the four-qubit walkthrough](../lab/walkthrough.ipynb). You can explore both in [the 19-step lab](https://tihulu.github.io/400-Project-METU/lab/).
-
-For the spike in my 2022 plot, open [the radius study](radius-study.ipynb). To build the circuit, start with [the bases](bases-to-device.ipynb). For larger registers see [variable width](variable-width.ipynb).
+The [stellar mass notebook](stellar.ipynb) converts shell energies to eV and studies a six-qubit photon mode in a separate calculation. Try the Gaia BH3 velocities and Sgr A* shadow comparison in the [interactive version](https://tihulu.github.io/400-Project-METU/lab/#observations).
 
 | Start here | What to try |
 |---|---|
@@ -28,7 +26,7 @@ For the spike in my 2022 plot, open [the radius study](radius-study.ipynb). To b
 | **[Which Hamiltonian?](hamiltonian-check.ipynb)** | Compare Eqs. (5), (11) and (12), turn off the source mass and test the old loop. Start from the particle action and solve a separate eigenvalue problem in a spherical shell. |
 | **[Is dividing by two enough?](normalization.ipynb)** | Change the coefficients and the loop separately. Compare the four minima and run 39 independent VQE optimizations on the corrected Hamiltonian. |
 | **[Four modes or sixteen positions?](modes.ipynb)** | Reconstruct the four-mode matrix on a simulator, then check how a missed site affects the energy in sample-based quantum diagonalization. |
-| **[Does a falling electron gain energy?](particle.ipynb)** | Compare one freely falling electron with electrons prepared at rest at different radii. Compute the local energy and the energy at infinity. [Change the particle and distance](https://tihulu.github.io/400-Project-METU/#particle-lab) · [Hamiltonian in Python](../further/particle.py) |
+| **[Does a falling electron gain energy?](particle.ipynb)** | Compare one freely falling electron with electrons prepared at rest at different radii. Compute the local energy and the energy at infinity. [Change the particle and distance](https://tihulu.github.io/400-Project-METU/reference.html#particle-lab) · [Hamiltonian in Python](../further/particle.py) |
 
 **A key to the notation.** The equation numbers come from [Dhaulakhandi and Behera](https://arxiv.org/pdf/2112.15508#page=2). $M$ is the source mass, $r$ the radius parameter and $K$ the four-qubit kinetic matrix. Equation 5 defines the energy. Equation 11 drops the inner halves. Equation 12 measures the same operator as 11. I halve its coefficients when comparing with 5.
 
@@ -45,20 +43,22 @@ For four qubits $k_0=\lambda_{\min}(K)=\pi/16$. The index $i$ counts steps from 
 
 ### How to read the plots
 
+[2022 poster](../Project%20poster%20400.pdf) · [Slides](../Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf) · [Theory](../docs/model.md)
+
 | Calculation | Operator or output | How I get the number |
 |---|---|---|
-| [Poster curve](https://tihulu.github.io/400-Project-METU/#model) | $E_i=s_i k_0$ | Lowest eigenvalue on the selected grid. At four qubits I can also try all 16 X sign patterns. |
-| [Eq. 12 once](https://tihulu.github.io/400-Project-METU/#check) | $2s_i k_0$ | Minimum with the original eight coefficients at just this radius. |
-| [2022 loop](https://tihulu.github.io/400-Project-METU/#runs) | $2k_0\prod_{j=1}^i s_j$ | Exact minimum of the accumulated matrix. The red points estimate its energy and were read from saved plots. |
-| [Halve the coefficients only](https://tihulu.github.io/400-Project-METU/#check) | $k_0\prod_{j=1}^i s_j$ | This control keeps the scan history. At zero mass, every extra step still halves the energy. |
+| [Poster curve](https://tihulu.github.io/400-Project-METU/reference.html#model) | $E_i=s_i k_0$ | Lowest eigenvalue on the selected grid. At four qubits I can also try all 16 X sign patterns. |
+| [Eq. 12 once](https://tihulu.github.io/400-Project-METU/reference.html#check) | $2s_i k_0$ | Minimum with the original eight coefficients at just this radius. |
+| [2022 loop](https://tihulu.github.io/400-Project-METU/reference.html#runs) | $2k_0\prod_{j=1}^i s_j$ | Exact minimum of the accumulated matrix. The red points estimate its energy and were read from saved plots. |
+| [Halve the coefficients only](https://tihulu.github.io/400-Project-METU/reference.html#check) | $k_0\prod_{j=1}^i s_j$ | This control keeps the scan history. At zero mass, every extra step still halves the energy. |
 | [Fit K once](../notebooks/VQE.ipynb) | $s_i\langle K\rangle_{\theta_*}$ | Each optimizer fits K once. The 39 points reuse that fit because all scales are positive. |
 | [39 independent VQE runs](../notebooks/normalization.ipynb) | $\langle s_i K\rangle_{\theta_i^*}$ | I reset the matrix and restart SLSQP from the same angles at every radius. I compare each estimate with $s_i k_0$. |
 
 **What do the run labels mean?** SLSQP and SPSA choose circuit angles. In my saved notebook plots, Aer labels the sampled stage. The statevector stage starts at the fitted angles and optimizes again using ideal expectations. Both stages simulate the circuit. The exact minimum of the loop is calculated independently of either stage.
 
-[Equations and experiments](https://tihulu.github.io/400-Project-METU/#simulation-map) · [Open the slides](https://tihulu.github.io/400-Project-METU/#presentation-equations) · [All outputs](../docs/model.md#simulation-map)
+[Equations and experiments](https://tihulu.github.io/400-Project-METU/reference.html#simulation-map) · [Open the slides](https://tihulu.github.io/400-Project-METU/reference.html#presentation-equations) · [All outputs](../docs/model.md#simulation-map)
 
-[Try three radii](https://tihulu.github.io/400-Project-METU/#equations)
+[Try three radii](https://tihulu.github.io/400-Project-METU/reference.html#equations)
 
 **For the original Python scripts** I wrote a separate [English walkthrough](../examples/phys400/two-scripts.ipynb). It reads the 2022 Pauli coefficients from both files and checks them against the new implementations. [Get the originals or run the examples](../examples/phys400/).
 
@@ -112,7 +112,7 @@ The [29 rows](../further/observatory/sources.csv) record the epoch, units, uncer
 
 **[From a Hawking photon to a sky measurement](observatory.ipynb)** · [Open the observatory](https://tihulu.github.io/400-Project-METU/observatory/). I start with one source at 1 pc and a radio beam. I then use Galactic and cosmological populations for SPI, COMPTEL and EGRET, check the six-qubit occupation against the Bose prediction and interpolate three OGLE limits that use gravitational lensing. Run `python further/observatory.py` from the repository root for the numerical checks.
 
-In the **[sky notebook](sky.ipynb)** I switch from a scalar field to photons. I integrate the predicted primary photon intensity from primordial black holes over the same ten energy bins as the [EGRET extragalactic background estimates](../further/egret.csv). [Vary the black hole mass and fraction of dark matter](https://tihulu.github.io/400-Project-METU/#sky-lab). In which bin does the model come closest to the measured background? The comparison alone cannot establish a detection of Hawking radiation.
+In the **[sky notebook](sky.ipynb)** I switch from a scalar field to photons. I integrate the predicted primary photon intensity from primordial black holes over the same ten energy bins as the [EGRET extragalactic background estimates](../further/egret.csv). [Vary the black hole mass and fraction of dark matter](https://tihulu.github.io/400-Project-METU/reference.html#sky-lab). In which bin does the model come closest to the measured background? The comparison alone cannot establish a detection of Hawking radiation.
 
 ## What can I learn from the counts?
 
@@ -122,13 +122,13 @@ $$
 \widehat n=\frac{1}{S}\sum_{n=0}^7 n\,c_n.
 $$
 
-[Open the plots](https://tihulu.github.io/400-Project-METU/#measurements) at $M\omega=0.12$. Change the shots per setting from 256 to 4,096. Then turn on the 1% readout error. Which part of the spread shrinks, and where does the centre of the distribution settle? [Check the explanation and raw counts](../further/README.md#measurements).
+[Open the plots](https://tihulu.github.io/400-Project-METU/reference.html#measurements) at $M\omega=0.12$. Change the shots per setting from 256 to 4,096. Then turn on the 1% readout error. Which part of the spread shrinks, and where does the centre of the distribution settle? [Check the explanation and raw counts](../further/README.md#measurements).
 
 ## How do I bring my own counts back to the calculator?
 
-The **[Qiskit notebook](quantum-bridge.ipynb)** walks through two circuits. In the [four-qubit Gaussian packet](https://tihulu.github.io/400-Project-METU/#packet-lab), change the phase and read the signed momentum mode after the inverse QFT. In the [six-qubit photon circuit](https://tihulu.github.io/400-Project-METU/#qsky-panel), the three low bits give the occupation. I set the angles from $q=e^{-8\pi w}$ directly, skipping VQE training. I calculate the particle energy and integrate the sky model classically.
+The **[Qiskit notebook](quantum-bridge.ipynb)** walks through two circuits. In the [four-qubit Gaussian packet](https://tihulu.github.io/400-Project-METU/reference.html#packet-lab), change the phase and read the signed momentum mode after the inverse QFT. In the [six-qubit photon circuit](https://tihulu.github.io/400-Project-METU/reference.html#qsky-panel), the three low bits give the occupation. I set the angles from $q=e^{-8\pi w}$ directly, skipping VQE training. I calculate the particle energy and integrate the sky model classically.
 
-1. [Select the experiment](https://tihulu.github.io/400-Project-METU/#quantum-bridge) and download `experiment.json` into the repository root.
+1. [Select the experiment](https://tihulu.github.io/400-Project-METU/reference.html#quantum-bridge) and download `experiment.json` into the repository root.
 2. Run [the script](../further/quantum_bridge.py) with `python further/quantum_bridge.py experiment.json --out counts.json`. This uses Qiskit’s local `StatevectorSampler`.
 3. Import `counts.json` into the same panel without changing the controls. Save both files to reproduce the comparison.
 
@@ -136,11 +136,11 @@ To submit a real job, use the [IBM environment](#ibm), save your account locally
 
 ## Read or rerun the experiments
 
-[Interactive guide](https://tihulu.github.io/400-Project-METU/#guide) · [Short Python example](../web/vqe_example.py) · [Compare the saved scans](https://tihulu.github.io/400-Project-METU/#runs)
+[Interactive guide](https://tihulu.github.io/400-Project-METU/reference.html#guide) · [Short Python example](../web/vqe_example.py) · [Compare the saved scans](https://tihulu.github.io/400-Project-METU/reference.html#runs)
 
 I saved the figures and outputs in all twenty notebooks. **Keep the full checkout, including the files in `further/`, for these experiments.** The radius study reads the original radial notebook and imports the [five analysis scripts](../further/README.md). I rerun selected cases inside Jupyter and load the complete tables from CSV. The [reproduction commands](../further/README.md#reproduce-the-five-calculations) include the 120 optimizer comparisons, 13 widths, 90 scattering calculations and both new measurement sweeps.
 
-In **[From bases to a device](bases-to-device.ipynb)**, each code cell follows the equation it implements. Sections 1–3 compare the oscillator with the discrete Fourier grid, 4–6 build and solve the Pauli operator, 7–9 train and measure the circuit, and 10 tests the radius sweep. Try changing the relative phase [in your browser](https://tihulu.github.io/400-Project-METU/#step-2) before opening section 3.
+In **[From bases to a device](bases-to-device.ipynb)**, each code cell follows the equation it implements. Sections 1–3 compare the oscillator with the discrete Fourier grid, 4–6 build and solve the Pauli operator, 7–9 train and measure the circuit, and 10 tests the radius sweep. Try changing the relative phase [in your browser](https://tihulu.github.io/400-Project-METU/reference.html#step-2) before opening section 3.
 
 The [notebook requirements](requirements.txt) include Qiskit Aer 0.17.2 for the six-qubit readout experiment. From the repository root in an activated Python 3.12 environment, run
 

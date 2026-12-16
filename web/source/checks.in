@@ -1,5 +1,5 @@
 <div class="wrap course-checks" id="poster-tests">
-<h3>«What did I change after the poster?|Posterden sonra neyi değiştirdim?»</h3>
+<h3>«Does the direction of the scan matter?|Taramanın yönü sonucu etkiler mi?»</h3>
 <p>«In the first plot I fixed M at 5. Here I can repeat the scan in either direction and even set M to zero. Each row has its own VQE fit. Only the two rows with a product can remember the previous radii.|İlk grafikte M’yi 5 aldım. Burada taramayı iki yönde de yapabiliyor, hatta M’yi sıfırlayabiliyorum. Her satır için ayrı bir VQE çözümü var. Yalnızca çarpım içeren iki satır önceki yarıçaplardan etkilenebilir.»</p>
 <div class="eq">[[tex:\psi=1+\frac{M}{2r},\qquad s=\frac{\psi^{1/4}}{2}]][[tex:H=aK,\qquad E_0=a\,\frac{\pi}{16}]]</div>
 <div class="handoff">
@@ -18,7 +18,7 @@
 <details><summary>«Where did the fifth row come from?|Beşinci satır nereden geldi?»</summary>
 <p>«I froze the isotropic radius ρ = r in the spatial metric. Each inverse metric component contributes ψ⁻⁴. I kept the canonical momentum grid and used unit mass. Moving the particle through space requires a choice of observer. This is the reason for step 02.|Uzaysal metrikte izotropik yarıçapı ρ = r değerinde sabitledim. Ters metriğin her köşegen bileşeninden ψ⁻⁴ geliyor. Kanonik momentum ızgarasını korudum ve birim kütle kullandım. Parçacığın hareketine geçerken gözlemciyi seçmem gerekiyor. İkinci adıma bunun için geçiyorum.»</p>
 <div class="eq">[[tex:d\ell^2=\psi^4 d\mathbf{x}^2,\quad H_\Sigma=\psi^{-4}K]][[tex:R=\rho\left(1+\frac{M}{2\rho}\right)^2]]</div>
-<p>«R has a minimum at ρ = M/2 for M &gt; 0. Below that value decreasing ρ increases R on the other exterior branch. The poster scan is not an infalling trajectory.|M &gt; 0 iken R en küçük değerini ρ = M/2’de alıyor. Bunun altında ρ azaldıkça diğer dış dalda R artıyor. Poster taramasından içeri düşen bir parçacığın yörüngesini okuyamam.»</p>
+<p>«For M &gt; 0 the minimum of R occurs at ρ = M/2. Decreasing ρ below this value increases R on the other exterior branch. The scan compares independent radii. To trace a falling particle we would need its equation of motion.|M &gt; 0 iken R en küçük değerini ρ = M/2’de alıyor. Bunun altında ρ azaldıkça diğer dış dalda R artıyor. Tarama bağımsız yarıçapları karşılaştırıyor. Düşen bir parçacığın yörüngesini bulmak için hareket denklemini çözmek gerekir.»</p>
 <a href="REPO/blob/main/further/hamiltonian.SUFFIXmd">«Derivation|Türetim» ↗</a> · <a href="REPO/blob/main/further/radial_targets.csv">3 003 «operators|operatör» ↗</a>
 </details>
 <details><summary>«Which optimizer worked on K? · 4 qubits|K için hangi yöntem işe yaradı? · 4 kübit»</summary>

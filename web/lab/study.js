@@ -120,7 +120,7 @@
       ${leader(inner,-.18,127,t('Inner wall','İç duvar'),'#a3eee3')}
       ${leader(horizon,.64,241,t('Horizon','Ufuk'),'#ffbd7d')}
       <text x="400" y="266" fill="#ffbd7d" font-size="14">R = 2M</text>`;
-    for(const id of ['radius','wall']) {
+    for(const id of ['radius','wall','shell-wall']) {
       $(id).value=index;
       set(id+'-val',n(row.x));
       $(id).setAttribute('aria-valuetext',n(row.x));
@@ -321,7 +321,7 @@
       [t('Old 2022 code · cumulative','Eski 2022 kodu · birikimli'),sci(Math.PI*product/8)]]);
     updateLink();
   }
-  for(const id of ['radius','wall']) $(id).oninput=e=>{index=+e.target.value;sweep();};
+  for(const id of ['radius','wall','shell-wall']) $(id).oninput=e=>{index=+e.target.value;sweep();};
   for(const button of document.querySelectorAll('[data-mode]')) button.onclick=()=>{mode=button.dataset.mode;sweep();};
   $('shots').onchange=sweep;
   $('backend').onchange=()=>{live=null;step=3;manual=null;sweep();};

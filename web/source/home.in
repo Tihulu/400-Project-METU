@@ -1,145 +1,161 @@
-<div class="mast ph-hero">
-<div class="sky"><img id="hole" src="schwarzschild.webp" fetchpriority="high" alt="«Illustration of light bending around a dark central shadow and a bright accretion disk.|Karanlık merkez çevresinde bükülen ışığın ve parlak yığılma diskinin temsili görünümü.»"></div>
-<div class="wrap lead">
-<div class="eyebrow"><span></span><div><bdi lang="en">University of Cologne</bdi> · «Physics|Fizik»</div></div>
-<h1>«A particle in|Eğri uzayda»<br><em>«curved space|bir parçacık»</em></h1>
-<p>«In 2022, I calculated the lowest energy of a particle in two ways. The curves disagreed. What happens when the matrix and the quantum circuit solve the same problem?|2022’de bir parçacığın en düşük enerjisini iki yoldan hesapladım. Eğriler uyuşmadı. Matrisle kuantum devresine aynı problemi verdiğimizde ne oluyor?»</p>
-<div class="heroactions">
-<a class="btn primary" href="#corrected">«Follow the correction|Düzeltmeyi adım adım izle» <span aria-hidden="true">↓</span></a>
-<a class="btn" href="#papers">ICON(book)«Read the papers|Makaleleri oku»</a>
-</div>
-<p class="author">Çağıl Benibol <span>·</span> «MSc student in Physics · 2026|Fizik yüksek lisans öğrencisi · 2026»</p>
-</div></div>
-<div class="ph-index"><div class="wrap">
-<a href="#corrected"><b>01</b> «2022 revisited|2022’ye dönüş»</a>
-<a href="#studies"><b>02</b> «Related experiments|Bağlantılı deneyler»</a>
-<a href="#papers"><b>03</b> «Papers &amp; reports|Makaleler ve raporlar»</a>
-<a href="#explore"><b>04</b> «Full lab|Tüm araçlar»</a>
-</div></div>
-<section class="wrap ph-chapter" id="corrected" aria-labelledby="ph-start">
-<div class="eyebrow"><span></span>«01 / The corrected 2022 calculation|01 / Düzeltilmiş 2022 hesabı»</div>
-<h2 id="ph-start">«Why did the two curves disagree?|İki eğri neden uyuşmadı?»</h2>
-<p class="ph-lede">«The original experiment varied a radius and estimated the lowest kinetic energy. Two choices in the code changed the operator passed to the circuit. Work through the five steps, then switch each correction on and off.|İlk deneyde yarıçapı değiştirip en düşük kinetik enerjiyi tahmin ettim. Kodda iki ayrı işlem devreye verilen operatörü değiştiriyordu. Beş adımı incele, sonra iki düzeltmeyi ayrı ayrı açıp kapat.»</p>
-<div class="ph-work">
-<div id="ph-steps">
-<details name="ph-course" open><summary><span>1</span>«Define one radius at a time|Her seferinde tek yarıçap seç»</summary><div>
-<p>«Set the source mass to M = 5 in model units. Choose one radius r. The particle is described by 16 amplitudes on four qubits. The radius is an input to a static calculation. Moving the slider starts a new problem.|Model birimlerinde kaynak kütlesini M = 5 al. Bir r yarıçapı seç. Parçacığı dört kübitte 16 genlikle temsil ediyoruz. Yarıçap statik hesabın girdisidir. Kaydırıcıyı oynatınca yeni bir problem başlar.»</p>
-<div class="ph-eq">s(r) = ½ (1 + M / (2r))<sup>1/4</sup></div>
-<p>«This scale factor is an assumption of the poster model. It multiplies all energy levels by the same number.|Bu çarpan poster modelinde bir varsayımdır. Bütün enerji düzeylerini aynı oranda değiştirir.»</p>
-<a href="#model">«Change the mass and radius|Kütleyi ve yarıçapı değiştir» →</a>
-</div></details>
-<details name="ph-course"><summary><span>2</span>«Build the reference matrix|Referans matrisini kur»</summary><div>
-<p>«For each direction, Fourier transform a four-point grid to obtain the momentum matrix P. Square it to get B. Place three copies of B on neighboring qubit pairs. The pairs share qubits.|Her yön için dört noktalı ızgaradan Fourier dönüşümüyle P momentum matrisini elde et. Karesini alarak B’yi bul. B’nin üç kopyasını komşu kübit çiftlerine yerleştir. Bu çiftler ortak kübit kullanır.»</p>
-<div class="ph-eq">K = (B<sub>x</sub> + B<sub>y</sub> + B<sub>z</sub>) / 2<br>H(r) = s(r) K</div>
-<p>«The smallest eigenvalue of K is π/16. Multiplying it by s gives the reference energy for this finite model.|K’nın en küçük özdeğeri π/16. Bunu s ile çarptığında sonlu modelin referans enerjisini elde edersin.»</p>
-<a href="#pairmin">«Inspect the three pairs|Üç kübit çiftini incele» →</a>
-</div></details>
-<details name="ph-course"><summary><span>3</span>«Check the Pauli coefficients|Pauli katsayılarını kontrol et»</summary><div>
-<p>«The circuit measures products of one-qubit operators. For four qubits the coefficient of a Pauli string W is its matrix overlap with K divided by 16. Eight strings have nonzero weights.|Devre, tek kübitlik operatörlerin çarpımlarını ölçüyor. Dört kübit için her W Pauli dizisinin katsayısını K ile çarpımının izini 16’ya bölerek buluyoruz. Sekiz katsayı sıfırdan farklı.»</p>
-<div class="ph-eq">c<sub>W</sub> = Tr(WK) / 16<br>K = Σ<sub>W</sub> c<sub>W</sub> W</div>
-<p>«The archived radial coefficients summed to 2K. Halve those coefficients once. Keep the ½ inside s. The separate oscillator script omitted the trace divisor 16, which changed its exact minimum from ½ to 8.|Arşivdeki radyal katsayılar 2K veriyordu. Bu katsayıları bir kez ikiye böl. s içindeki ½ kalsın. Ayrı harmonik osilatör betiğinde iz 16’ya bölünmediği için tam minimum ½ yerine 8 çıkıyordu.»</p>
-<a href="#equations">«See all eight strings|Sekiz diziyi gör» →</a>
-</div></details>
-<details name="ph-course"><summary><span>4</span>«Remove the effect of earlier radii|Önceki yarıçapın etkisini kaldır»</summary><div>
-<p>«The old loop multiplied its last matrix by the next factor. Even after fixing the coefficients, step two still carried the first factor. Rebuild H from K at every step.|Eski döngü son matrisi bir sonraki çarpanla çarpıyordu. Katsayıları düzeltsek de ikinci adımda ilk çarpan kalıyordu. Her adımda H’yi baştan K ile kur.»</p>
-<div class="ph-eq">s₂ (s₁ K) &nbsp; → &nbsp; s₂ K</div>
-<p>«Visit r = 1, then 0.1, then 1 again. The corrected energy is 0.134281723 on both visits to 1. Try reversing the scan with and without the reset.|Sırayla r = 1, 0,1 ve tekrar 1 değerlerine git. İki kez de 1’de düzeltilmiş enerji 0,134281723 olur. Her yarıçapta baştan kurma seçeneğini açıp kapatarak taramayı tersine çevir.»</p>
-<a href="#check">«Compare all five operators|Beş operatörü karşılaştır» →</a>
-</div></details>
-<details name="ph-course"><summary><span>5</span>«Compare 39 independent fits|39 bağımsız sonucu karşılaştır»</summary><div>
-<p>«The variational quantum eigensolver (VQE) varies rotation angles to lower the circuit’s mean energy. For every radius, restart from the same 16 angles. Compare the final energy with direct diagonalization.|Varyasyonel kuantum özdeğer çözücüsü (VQE), devrenin ortalama enerjisini düşürmek için dönüş açılarını değiştirir. Her yarıçapta aynı 16 açıdan başla. Son enerjiyi doğrudan köşegenleştirme ile karşılaştır.»</p>
-<div class="ph-eq">«Largest gap|En büyük fark» &nbsp; ≈ «4.59|4,59» × 10<sup>−13</sup></div>
-<p>«These are noiseless statevector simulations. They test the finite matrix. They provide no measurement of Hawking radiation or evidence of hardware speedup.|Bu gürültüsüz durum vektörü simülasyonları sonlu matrisi sınar. Hawking ışınımı ölçümü veya donanımda hızlanma kanıtı sunmaz.»</p>
-<p>«What about the poster peak? At r = 0.2 the old operator’s minimum was 0.425, while the plotted estimate was about 1.84. The two fixes explain the change of operator. The original run history is too incomplete to explain the remaining gap.|Posterdeki tepeye ne oldu? r = 0,2 için eski operatörün minimumu 0,425 iken posterdeki tahmin yaklaşık 1,84’tü. İki düzeltme operatördeki farkı açıklıyor. Kalan farkın kaynağını belirlemek için eski çalıştırma kayıtları yetersiz.»</p>
-<a href="#normalization">«Inspect the saved fits|Kayıtlı sonuçları incele» →</a>
-</div></details>
-<button type="button" class="ph-next" id="ph-next">«Next step|Sonraki adım» <span>→</span></button>
-</div>
-<div id="ph-test">
-<div class="ph-theader"><h3>«Energy vs. radius|Enerji ve yarıçap»</h3><span>M = 5 &nbsp;·&nbsp; «4 qubits|4 kübit»</span></div>
-<div class="ph-switches">
-<label><input id="ph-half" type="checkbox" checked>«Halve the old coefficients|Eski katsayıları ikiye böl»</label>
-<label><input id="ph-fresh" type="checkbox" checked>«Rebuild at each radius|Her yarıçapta baştan kur»</label>
-</div>
-<div class="ph-key"><span>«Reference|Referans»</span><span>«Selected operator|Seçilen operatör»</span><span>«Corrected VQE|Düzeltilmiş VQE»</span></div>
-<div id="ph-chart"></div>
-<div class="ph-slider"><label for="ph-radius">«Radius|Yarıçap» <i>r</i> <output id="ph-val">«1.0|1,0»</output></label><input id="ph-radius" type="range" min="1" max="39" step="1" value="10"></div>
-<div class="ph-readout" aria-live="polite">
-<div>«Reference|Referans»<strong id="ph-ref">«0.13428172|0,13428172»</strong></div>
-<div>«Selected|Seçilen»<strong id="ph-picked">«0.13428172|0,13428172»</strong></div>
-<div>«VQE fit|VQE sonucu»<strong id="ph-fit">«0.13428172|0,13428172»</strong></div>
-</div>
-<p id="ph-why">«Both changes give H = sK. The three series overlap.|İki düzeltmeyle H = sK elde edilir. Üç seri üst üste gelir.»</p>
-<div class="ph-opts"><label><input type="checkbox" id="ph-reverse">«Reverse scan|Ters tarama»</label><button type="button" id="ph-original">«Try the old loop|Eski döngüyü dene»</button><button type="button" id="ph-reset">«Reset|Sıfırla» ↺</button></div>
-<div class="ph-note">«Model energy units. Lines show exact minima. Dots show the 39 saved, independent VQE fits to the corrected matrix. Reversing the order recalculates the products only.|Modelin enerji birimleri kullanılıyor. Çizgiler kesin minimumları, noktalar düzeltilmiş matris için kaydedilen 39 bağımsız VQE sonucunu gösterir. Sıra değişince yalnızca çarpımlar yeniden hesaplanır.»</div>
-</div>
-</div>
-<div class="ph-links">
-<a data-read-paper="corrected" href="papers/Corrected-Radius-Scan.pdf">ICON(file)«Read the corrected paper|Düzeltilmiş makaleyi oku»</a>
-<a href="ROOT_URLnotebooks/normalization.SUFFIXipynb">«39-radius notebook|39 yarıçaplı defter» <svg class="ph-out" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M3 3h10v10"/></svg></a>
-<a href="ROOT_URLexamples/phys400/two-scripts.ipynb">«Two worked examples|İki örnek (İngilizce)» <svg class="ph-out" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M3 3h10v10"/></svg></a>
-<a href="ROOT_URLfurther/PHYS400-39-radius.csv">«Results|Sonuçlar» · CSV <svg class="ph-out" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M3 3h10v10"/></svg></a>
-</div>
-</section>
-<section id="studies" class="ph-chapter" aria-labelledby="ph-studies-title"><div class="wrap">
-<div class="eyebrow"><span></span>«02 / Related experiments|02 / Bağlantılı deneyler»</div>
-<h2 id="ph-studies-title">«Where does the calculation lead?|Bu hesap bizi nereye götürüyor?»</h2>
-<p class="ph-lede">«Select a study to see what changes in the model, what to try and where to find the calculation.|Modelde neyin değiştiğini, hangi deneyi yapabileceğini ve hesabın nerede olduğunu görmek için bir çalışma seç.»</p>
-<div class="ph-paths">
-<details class="ph-path" name="ph-topics" id="study-shell" style="--row:1" open>
-<summary><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><ellipse cx="22" cy="22" rx="18" ry="13"/><ellipse cx="22" cy="22" rx="11" ry="7"/><path d="M22 9V2m0 40v-7M4 22h7m22 0h7"/></svg>«Particles in a spherical shell|Küresel kabukta parçacık»<span aria-hidden="true">→</span></summary>
-<div class="ph-route">
-<div class="ph-tag">01 / 07 &nbsp; · &nbsp; «Particles in a spherical shell|Küresel kabukta parçacık»</div>
-<h3>«In the poster, the radius only rescales the energy. What changes if the particle can move between two walls?|Posterde yarıçap yalnızca enerjinin ölçeğini değiştiriyordu. Parçacık iki duvar arasında hareket ederse ne değişir?»</h3>
-<ol><li>«Hold the proper distance between the walls fixed. Moving them together changes the curvature the particle samples.|Duvarların arasındaki öz uzaklığı sabit tut. İkisini birlikte kaydırınca parçacığın gördüğü eğrilik değişir.»</li><li>«Divide the interval into 16 interior points. Compare the lowest matrix energy with the value for a flat box.|Aralığa 16 iç nokta yerleştir. Matrisin en düşük enerjisini düz uzaydaki kutuyla karşılaştır.»</li><li>«Inspect the spread over 32 repeats at each measurement budget. Can you distinguish the curvature shift from the variation between runs?|Her ölçüm bütçesi için 32 tekrarın dağılımını incele. Eğrilik etkisini deneyler arasındaki dalgalanmadan ayırabiliyor musun?»</li></ol>
-<div class="ph-route-links"><a class="btn primary" href="«lab/index.html|lab/tr.html»#geometry">«Open experiment|Deneyi aç» <svg class="ph-out" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M3 3h10v10"/></svg></a><a href="lab/«report.pdf|report.tr.pdf»" data-read-paper="shell">«Read here|Burada oku» · PDF</a><a href="ROOT_URLlab/walkthrough.SUFFIXipynb">«Notebook|Defter» <svg class="ph-out" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M3 3h10v10"/></svg></a></div>
-</div></details>
-<details class="ph-path" name="ph-topics" id="study-cavities" style="--row:2">
-<summary><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 6v32m36-32v32M4 22c6-23 12-23 18 0s12 23 18 0M4 22c6 23 12 23 18 0s12-23 18 0"/><path d="M4 22h36" stroke-dasharray="2 4"/></svg>«Waves in curved space|Eğri uzayda dalgalar»<span aria-hidden="true">→</span></summary>
-<div class="ph-route">
-<div class="ph-tag">02 / 07 &nbsp; · &nbsp; «Waves in curved space|Eğri uzayda dalgalar»</div>
-<h3>«Keep the two walls and replace the particle with a massless field. Can you identify the geometry from the sound of the cavity?|İki duvarı koruyup parçacığın yerine kütlesiz alan koy. Boşluğun titreşimlerinden geometriyi tanıyabilir misin?»</h3>
-<ol><li>«Move one mirror. Count the zeros of a standing wave and compare the first four frequencies.|Bir aynayı kaydır. Duran dalganın düğümlerini say ve ilk dört frekansı karşılaştır.»</li><li>«Pick two positions with the same second frequency ratio. The third mode separates them. Now let two different geometries match both ratios.|İkinci frekans oranı aynı olan iki konum seç. Üçüncü mod onları ayırır. Şimdi iki farklı geometride her iki oranı da eşleştir.»</li><li>«With the width known and 0.03% frequency noise, the first dipole identifies the geometry in 91.5% and 73.0% of trials for the two pairs. Try the fourth radial mode instead.|Genişlik bilinirken ve frekans hatası %0,03 iken ilk dipolle iki çiftte %91,5 ve %73,0 doğruluk elde ettik. Bir de dördüncü radyal modu dene.»</li></ol>
-<div class="ph-route-links"><a class="btn primary" href="«2026/cavities/index.html|2026/cavities/index.html?lang=tr»">«Open experiment|Deneyi aç» <svg class="ph-out" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M3 3h10v10"/></svg></a><a href="2026/cavities/Matched-Cavities.pdf" data-read-paper="cavities">«Read here|Burada oku» · PDF</a><a href="ROOT_URL2026/PHYS400-2026.SUFFIXipynb">«Notebook|Defter» <svg class="ph-out" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M3 3h10v10"/></svg></a></div>
-</div></details>
-<details class="ph-path" name="ph-topics" id="study-kerr" style="--row:3">
-<summary><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="22" cy="22" r="10"/><ellipse cx="22" cy="22" rx="21" ry="6" transform="rotate(-27 22 22)"/><path d="M6 17A17 17 0 0 1 32 8l-1-5m1 5-6 1M38 27A17 17 0 0 1 12 36l1 5m-1-5 6-1"/></svg>«A rotating black hole|Dönen kara delik»<span aria-hidden="true">→</span></summary>
-<div class="ph-route">
-<div class="ph-tag">03 / 07 &nbsp; · &nbsp; «A rotating black hole|Dönen kara delik»</div>
-<h3>«Return to the particle and give the central source a spin. Does the direction of motion matter now?|Parçacığa geri dön ve merkezdeki kaynağa dönme ekle. Şimdi hareketin yönü önemli mi?»</h3>
-<ol><li>«Set the spin to zero and reverse the angular momentum. Check that the two energies agree.|Spini sıfırla ve açısal momentumu ters çevir. İki enerjinin aynı olduğunu kontrol et.»</li><li>«Increase the spin to 0.9 and repeat. Opposite directions now give different energies.|Spini 0,9’a çıkarıp tekrarla. Zıt yönler artık farklı enerjiler veriyor.»</li><li>«Project the 16-site problem onto four modes. Compare the two-qubit estimate with both matrices to isolate the error from this projection.|16 noktalı problemi dört moda izdüşür. İki kübitlik tahmini iki matrisle de karşılaştırarak izdüşüm hatasını ayır.»</li></ol>
-<div class="ph-route-links"><a class="btn primary" href="2026/«index.html|tr.html»">«Open experiment|Deneyi aç» <svg class="ph-out" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M3 3h10v10"/></svg></a><a href="2026/Kerr-VQE.pdf" data-read-paper="kerr">«Read here|Burada oku» · PDF</a><a href="ROOT_URL2026/kerr/Kerr-VQE.SUFFIXipynb">«Notebook|Defter» <svg class="ph-out" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M3 3h10v10"/></svg></a></div>
-</div></details>
-<details class="ph-path" name="ph-topics" id="study-optimizers" style="--row:4">
-<summary><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 8v28h36M7 10l6 12 6-4 5 10 5-3 5 5h6M8 16l8 13 10 2h13" /><circle cx="19" cy="18" r="2"/></svg>«Optimizers and measurements|Optimizasyon ve ölçüm»<span aria-hidden="true">→</span></summary>
-<div class="ph-route">
-<div class="ph-tag">04 / 07 &nbsp; · &nbsp; «Optimizers and measurements|Optimizasyon ve ölçüm»</div>
-<h3>«An accurate trial state can still give a noisy measurement. How should you spend a fixed number of shots?|Deneme durumu doğru olsa bile ölçüm gürültülü olabilir. Sınırlı sayıdaki ölçümü nasıl paylaştırırsın?»</h3>
-<ol><li>«Compare six optimizers on the four-qubit poster circuit using the same starting angles.|Posterdeki dört kübitli devrede aynı başlangıç açılarıyla altı optimizasyon yöntemini karşılaştır.»</li><li>«Separate the energy of the trained state from the uncertainty in a fresh readout.|Eğitilen durumun enerjisini yeni bir ölçümün belirsizliğinden ayır.»</li><li>«Set a precision target in the shot planner. Export the measurement plan as a CSV.|Ölçüm planlayıcısında hedef hassasiyeti seç. Planı CSV olarak indir.»</li></ol>
-<div class="ph-route-links"><a class="btn primary" href="lab/«index.html|tr.html»#optimizer-lab">«Open experiment|Deneyi aç» <svg class="ph-out" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M3 3h10v10"/></svg></a><a href="ROOT_URLlab/budget.SUFFIXipynb">«Notebook|Defter» <svg class="ph-out" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M3 3h10v10"/></svg></a></div>
-</div></details>
-<details class="ph-path" name="ph-topics" id="study-thermal" style="--row:5">
-<summary><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 36h38M4 34c6 0 8-27 13-27s6 27 24 27M4 34c7 0 13-15 17-15s10 15 20 15"/></svg>«Hawking radiation|Hawking ışınımı»<span aria-hidden="true">→</span></summary>
-<div class="ph-route">
-<div class="ph-tag">05 / 07 &nbsp; · &nbsp; «Hawking radiation|Hawking ışınımı»</div>
-<h3>«The radius scan gives one particle energy. A radiation spectrum needs the occupation of many field modes.|Yarıçap taraması tek bir parçacık enerjisi verir. Işınım tayfı için çok sayıda alan modunun doluluklarını bilmek gerekir.»</h3>
-<ol><li>«Choose a dimensionless frequency Mω. The Hawking temperature sets the expected occupation of that mode.|Boyutsuz bir Mω frekansı seç. Hawking sıcaklığı bu modun beklenen doluluğunu belirler.»</li><li>«Use the paired qubits to represent a thermal distribution truncated to eight levels. Compare it with the untruncated result.|Sekiz düzeyde kesilen ısıl dağılımı kübit çiftleriyle temsil et. Tam dağılımla karşılaştır.»</li><li>«Include the chance that the wave crosses the curvature barrier. Inspect how this changes the outgoing spectrum.|Dalganın eğrilik engelini geçme olasılığını ekle. Dışarı giden tayfın nasıl değiştiğini incele.»</li></ol>
-<div class="ph-route-links"><a class="btn primary" href="#thermal-vqe">«Open experiment|Deneyi aç» →</a><a href="ROOT_URLnotebooks/hawking-vqe.SUFFIXipynb">«Notebook|Defter» <svg class="ph-out" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M3 3h10v10"/></svg></a></div>
-</div></details>
-<details class="ph-path" name="ph-topics" id="study-mass" style="--row:6">
-<summary><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="15" cy="22" r="10"/><circle cx="15" cy="22" r="4"/><path d="M29 12q9 10 0 20M34 7q13 15 0 30"/></svg>«From mass to frequency|Kütleden frekansa»<span aria-hidden="true">→</span></summary>
-<div class="ph-route">
-<div class="ph-tag">06 / 07 &nbsp; · &nbsp; «From mass to frequency|Kütleden frekansa»</div>
-<h3>«What would the same radiation model predict for a stellar black hole and for Sagittarius A*?|Aynı ışınım modeli yıldız kütleli bir kara delik ile Sagittarius A* için ne öngörür?»</h3>
-<ol><li>«Start with ten solar masses. The predicted photon count per unit frequency peaks near 737 Hz in vacuum.|On Güneş kütlesiyle başla. Boşlukta birim frekans başına foton sayısının tahmini tepesi 737 Hz civarındadır.»</li><li>«Switch to Sagittarius A*. A larger mass lowers the Hawking temperature and moves the peak to lower frequencies.|Sagittarius A*’a geç. Kütle arttıkça Hawking sıcaklığı azalır ve tepe düşük frekanslara kayar.»</li><li>«In step 14c, double the distance. The predicted flux drops to a quarter while the emission peak stays at the same frequency.|14c adımında uzaklığı ikiye katla. Işınım tepesinin frekansı aynı kalırken beklenen akı dörtte bire iner.»</li></ol>
-<div class="ph-route-links"><a class="btn primary" href="lab/«index.html|tr.html»#observations">«Open experiment|Deneyi aç» <svg class="ph-out" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M3 3h10v10"/></svg></a><a href="ROOT_URLnotebooks/stellar.SUFFIXipynb">«Notebook|Defter» <svg class="ph-out" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M3 3h10v10"/></svg></a></div>
-</div></details>
-<details class="ph-path" name="ph-topics" id="study-observatory" style="--row:7">
-<summary><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 18L32 5l6 13-27 12zM3 23l-2 1 3 6 6-3M20 26l-8 14m8-14 8 14M34 4l6 14"/></svg>«Telescope bands and limits|Teleskop bantları ve sınırlar»<span aria-hidden="true">→</span></summary>
-<div class="ph-route">
-<div class="ph-tag">07 / 07 &nbsp; · &nbsp; «Telescope bands and limits|Teleskop bantları ve sınırlar»</div>
-<h3>«Do the available observations cover the predicted photon peak?|Mevcut gözlemler beklenen foton tepesini kapsıyor mu?»</h3>
-<ol><li>«Select one of five systems and locate its predicted vacuum peak.|Beş sistemden birini seç ve boşlukta beklenen tepeyi bul.»</li><li>«Compare it with the telescope bands. Check the observation date, units and whether each point is a measurement or an upper limit.|Teleskop bantlarıyla karşılaştır. Tarihi, birimleri ve her noktanın ölçüm mü üst sınır mı olduğunu kontrol et.»</li><li>«The 29 records lie above the predicted peak in frequency. They constrain the sources and do not establish a detection of Hawking radiation.|29 kayıt da beklenen tepeden yüksek frekanslarda yer alır. Bunlar kaynakları sınırlar. Hawking ışınımının gözlendiğini göstermez.»</li></ol>
-<div class="ph-route-links"><a class="btn primary" href="observatory/«index.html|tr.html»#source-bands">«Open experiment|Deneyi aç» <svg class="ph-out" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M3 3h10v10"/></svg></a><a href="ROOT_URLnotebooks/source-bands.SUFFIXipynb">«Notebook|Defter» <svg class="ph-out" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M3 3h10v10"/></svg></a></div>
-</div></details>
+<!doctype html>
+<html lang="«en|tr»">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>«A particle in curved space|Eğri uzayda bir parçacık» · Çağıl Benibol</title>
+<meta name="description" content="«Follow a four-qubit test particle from its Hamiltonian to 39 ground-state estimates in a Schwarzschild-inspired model.|Schwarzschild geometrisinden esinlenen dört kübitlik bir test parçacığını Hamiltonyenden 39 taban enerjisi tahminine kadar incele.»">
+<meta name="author" content="Çağıl Benibol">
+<link rel="alternate" hreflang="en" href="index.html">
+<link rel="alternate" hreflang="tr" href="tr.html">
+<link rel="icon" href="orbit.svg">
+<link rel="stylesheet" href="type.css">
+<link rel="stylesheet" href="home.css">
+<link rel="stylesheet" href="reader.css">
+<script defer src="home.js"></script>
+<script defer src="reader.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#study">«Skip to the experiment|Deneye geç»</a>
+<header><div class="wrap bar">
+<a class="brand" href="#top"><img src="orbit.svg" width="38" height="38" alt="">«Curved Space|Eğri Uzay»</a>
+<nav id="menu" aria-label="«Navigation|Gezinme»"><a href="#study">«Experiment|Deney»</a><a href="#studies">«Next studies|Devam çalışmaları»</a><a href="#papers">«Papers|Makaleler»</a><a href="#resources">«Resources|Kaynaklar»</a></nav>
+<div class="tools"><div class="langs"><a hreflang="en" lang="en" href="index.html" aria-label="English">EN</a><a hreflang="tr" lang="tr" href="tr.html" aria-label="Türkçe">TR</a></div>
+<button id="burger" aria-controls="menu" aria-expanded="false" aria-label="«Menu|Menü»"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 6H22M2 12H22M2 18H22"/></svg></button></div>
+</div></header>
+<main>
+<section class="hero">
+<div class="sky"><img src="schwarzschild.webp" fetchpriority="high" alt=""></div>
+<div class="wrap"><div class="lead">
+<div class="eyebrow"><span></span><bdi lang="en">University of Cologne</bdi> · «Physics|Fizik»</div>
+<h1>«A particle in<br><em>curved space</em>|Eğri uzayda<br><em>bir parçacık</em>»</h1>
+<p>«Place a test particle at two different radii. Does its lowest-energy state change, or does only the energy change?|Bir test parçacığını iki farklı yarıçapa yerleştirelim. En düşük enerjili durum mu değişir, yoksa yalnızca enerjisi mi?»</p>
+<div class="actions"><a class="btn primary" href="#study">«Start the experiment|Deneye başla» <span>↓</span></a><a class="btn" href="papers/Ground-State-Energy.pdf" data-read-paper="energy">«Read the paper|Makaleyi oku»</a></div>
+<p class="author">Çağıl Benibol <span>·</span> «Four qubits, 39 radii|Dört kübit, 39 yarıçap»</p>
 </div></div></section>
+<section id="study" class="chapter"><div class="wrap">
+<div class="eyebrow"><span></span>«01 / The experiment|01 / Deney»</div>
+<h2>«What changes with radius?|Yarıçapla ne değişir?»</h2>
+<div id="steps" role="tablist" aria-label="«Experiment steps|Deneyin adımları»">
+<button role="tab" id="t1" aria-controls="p1" aria-selected="true"><b>01</b>«Radius|Yarıçap»</button>
+<button role="tab" id="t2" aria-controls="p2" aria-selected="false"><b>02</b>«Hamiltonian|Hamiltonyen»</button>
+<button role="tab" id="t3" aria-controls="p3" aria-selected="false"><b>03</b>«Pauli terms|Pauli terimleri»</button>
+<button role="tab" id="t4" aria-controls="p4" aria-selected="false"><b>04</b>«Ground state|Taban durumu»</button>
+<button role="tab" id="t5" aria-controls="p5" aria-selected="false"><b>05</b>VQE</button>
+</div>
+<noscript>«Enable JavaScript for the controls or|Kontroller için JavaScript’i aç veya» <a href="papers/Ground-State-Energy.pdf">«read the complete paper|makaleyi oku»</a>.</noscript>
+<section id="p1" role="tabpanel" aria-labelledby="t1">
+<div class="copy">
+<h3>«Move the particle|Parçacığı taşı»</h3>
+<p>«First choose a radius <i>r</i>. We hold the source mass at <i>M</i> = 5 and use dimensionless model units. Each position defines a separate experiment.|Önce bir <i>r</i> yarıçapı seç. Kaynak kütlesini <i>M</i> = 5 değerinde tutuyoruz. Tüm sayılar boyutsuz model birimlerinde. Her konum ayrı bir deneye karşılık geliyor.»</p>
+<div class="eq">s(r) = ½ (1 + M / (2r))<sup>¼</sup></div>
+<p>«We use this positive factor to model how the local energy scale depends on radius. The form is inspired by Schwarzschild geometry. The particle cannot move between radii within one calculation.|Yerel enerji ölçeğinin yarıçapa bağlılığını bu pozitif çarpanla modelliyoruz. Biçimini Schwarzschild geometrisinden esinlenerek seçtik. Tek bir hesap içinde parçacık yarıçaplar arasında hareket edemiyor.»</p>
+<details><summary>«Does the particle cross a horizon?|Parçacık ufku geçiyor mu?»</summary><p>«No. The slider picks a parameter in a family of matrices. Even in isotropic Schwarzschild coordinates, a smaller coordinate radius need not mean a smaller sphere. The paper compares two radii that give the same surface area.|Hayır. Sürgüyle bir matris ailesinin parametresini seçiyoruz. Schwarzschild geometrisinin izotropik koordinatlarında bile daha küçük bir yarıçap koordinatı her zaman daha küçük bir küreye karşılık gelmez. Makalede aynı yüzey alanını veren iki yarıçapı karşılaştırıyoruz.»</p></details>
+</div>
+<div class="visual"><div class="vizhead"><strong>«Energy scale|Enerji ölçeği»</strong><output id="scale"></output></div>
+<svg id="scales" class="chart" viewBox="0 0 480 210" role="img" aria-label="«The scale decreases as the radius increases.|Yarıçap arttıkça ölçek küçülüyor.»"></svg>
+<label for="radius">«Radius|Yarıçap» <output class="r"></output></label>
+<input id="radius" type="range" min="1" max="39" step="1" value="10"><div class="ends"><span>«0.1|0,1»</span><span>«3.9|3,9»</span></div></div>
+</section>
+<section id="p2" role="tabpanel" aria-labelledby="t2" hidden>
+<div class="copy">
+<h3>«Build the energy operator|Enerji operatörünü kur»</h3>
+<p>«The Hamiltonian <i>H</i> assigns energies to states. Start with four momentum values, square them and change to the position basis with a discrete Fourier transform. The resulting matrix <i>B</i> represents squared momentum along one axis.|Hamiltonyen <i>H</i>, durumların enerjilerini belirler. Dört momentum değerinin karelerini alıp ayrık Fourier dönüşümüyle konum bazına geçiyoruz. Elde ettiğimiz <i>B</i> matrisi tek eksendeki momentumun karesini temsil ediyor.»</p>
+<div class="eq">K = ½ (B<sub>x</sub> + B<sub>y</sub> + B<sub>z</sub>)<br>H(r) = s(r) K</div>
+<p>«We set the particle mass to one, so each kinetic term carries ½. Three two-qubit operators share a four-qubit register. Follow the links to see where they overlap.|Parçacığın kütlesini bir aldığımız için her kinetik terime ½ çarpanı geliyor. İkişer kübitlik üç operatörü dört kübite yerleştiriyoruz. Çizgiler hangi kübitlerin ortak olduğunu gösteriyor.»</p>
+</div>
+<div class="visual">
+<div class="vizhead"><strong>«Three overlapping pairs|İç içe geçen üç çift»</strong><output class="r"></output></div>
+<svg class="chain" viewBox="0 0 440 170" role="img" aria-label="«Bx acts on qubits 3 and 2, By on 2 and 1, Bz on 1 and 0.|Bx, 3 ve 2’ye, By, 2 ve 1’e, Bz ise 1 ve 0’a etki eder.»">
+<path d="M55 86Q110 -18 165 86" stroke="#ffbf7e"/><path d="M165 86Q220 191 275 86" stroke="#8fe6d5"/><path d="M275 86Q330 -18 385 86" stroke="#a8c9fa"/>
+<text x="110" y="23" fill="#ffbf7e">Bₓ</text><text x="220" y="161" fill="#8fe6d5">Bᵧ</text><text x="330" y="23" fill="#a8c9fa">B<tspan dy="4" font-size="15">z</tspan></text>
+<g><circle cx="55" cy="86" r="26"/><circle cx="165" cy="86" r="26"/><circle cx="275" cy="86" r="26"/><circle cx="385" cy="86" r="26"/></g>
+<g fill="#f5f3ee"><text x="55" y="92">q₃</text><text x="165" y="92">q₂</text><text x="275" y="92">q₁</text><text x="385" y="92">q₀</text></g></svg>
+<div class="mathnote">D = √(π/8) diag(−2, −1, 0, 1)<br>F<sub>jk</sub> = exp(2πijk/4) / 2 &nbsp; · &nbsp; B = F<sup>†</sup>D²F</div>
+<p class="note">«Each shared qubit must serve two axes. That constraint will set the minimum energy.|Her ortak kübit iki eksene birden hizmet ediyor. Minimum enerjiyi bu kısıt belirleyecek.»</p>
+</div></section>
+<section id="p3" role="tabpanel" aria-labelledby="t3" hidden>
+<div class="copy"><h3>«Translate the matrix into qubits|Matrisi kübit diline çevir»</h3>
+<p>«The identity <i>I</i> leaves a bit alone. Pauli <i>X</i> flips it. In a pair, <i>XI</i> flips the first bit and <i>IX</i> the second. Choose a term to see which entries it contributes to <i>B</i>.|Birim matris <i>I</i> biti olduğu gibi bırakır. Pauli <i>X</i> ise tersine çevirir. Bir çiftte <i>XI</i> ilk biti, <i>IX</i> ikinciyi çevirir. Bir terim seçip <i>B</i> matrisinde hangi elemanlara katkı verdiğini gör.»</p>
+<div class="eq">B = <span>π/16</span> (3II + XI + 2IX + 2XX)</div>
+<p>«Insert each pair at its two positions and fill the other slots with <i>I</i>. Add equal strings. For instance, the second qubit receives weights 2 and 1 from neighboring pairs.|Her çifti yerine koyup kalan konumları <i>I</i> ile dolduruyoruz. Aynı dizileri topluyoruz. Örneğin soldan ikinci kübit komşu çiftlerden 2 ve 1 ağırlıklarını alıyor.»</p>
+<details><summary>«All eight terms of K|K’nın sekiz terimi»</summary><code>K = (π/32) [9IIII + XIII + 3IXII + 3IIXI + 2IIIX + 2XXII + 2IXXI + 2IIXX]</code><p>«For any four-qubit Pauli string W, its weight in K is Tr(WK)/16. Multiply by s(r) to obtain the weight in H.|Dört kübitlik her W Pauli dizisinin K’daki katsayısı Tr(WK)/16’dır. H’deki katsayıyı bulmak için s(r) ile çarp.»</p></details></div>
+<div class="visual"><div class="vizhead"><strong>«Matrix entries|Matris elemanları»</strong><span>16B / π</span></div>
+<div class="matrix" id="matrix"></div>
+<div class="choices" id="weights"><button>3II</button><button>XI</button><button>2IX</button><button>2XX</button></div>
+<p class="note" id="matrix-explain" aria-live="polite"></p>
+</div></section>
+<section id="p4" role="tabpanel" aria-labelledby="t4" hidden>
+<div class="copy"><h3>«Find the lowest energy|En düşük enerjiyi bul»</h3>
+<p>«All terms contain only I and X, so they share a basis. Give each qubit one of the two X eigenvalues, +1 or −1. That leaves only 16 sign patterns to try.|Tüm terimler yalnızca I ve X içerdiği için ortak bir baz kullanabiliriz. Her kübite X’in iki özdeğerinden birini, +1 veya −1’i ver. Denenecek yalnızca 16 işaret dizisi var.»</p>
+<div class="eq">f(a,b) = (3 + a + 2b + 2ab) / 2</div>
+<p>«Each adjacent pair contributes <i>f</i> units of πs/16. Only (+, −) costs zero. Can all three pairs take that value at once?|Her komşu çift, πs/16 biriminde <i>f</i> kadar katkı verir. Yalnızca (+, −) çifti sıfır verir. Üç çift aynı anda bu değeri alabilir mi?»</p>
+<button id="minimum" class="inline">«Show the minimum|Minimumu göster» ↓</button>
+<details><summary>«What if we use six qubits?|Altı kübit kullansak ne olur?»</summary><p>«Give each axis its own pair. The state (+, −, +, −, +, −) then makes all three costs zero. The positive minimum in this model comes from sharing qubits.|Her eksene ayrı bir çift ver. Bu kez (+, −, +, −, +, −) durumu üç katkıyı da sıfırlıyor. Bu modelde pozitif minimum, kübitlerin ortak kullanılmasından kaynaklanıyor.»</p></details></div>
+<div class="visual"><div class="vizhead"><strong>«Tap a sign to flip it|Değiştirmek için işarete dokun»</strong><output class="r"></output></div>
+<div id="signs"><button>+</button><button>+</button><button>+</button><button>+</button></div>
+<div class="paircost"><span id="fx"></span><span id="fy"></span><span id="fz"></span></div>
+<div id="energy" class="eq"></div>
+<p class="note" id="verdict" aria-live="polite"></p></div></section>
+<section id="p5" role="tabpanel" aria-labelledby="t5" hidden>
+<div class="copy"><h3>«Test the prediction|Öngörüyü sına»</h3>
+<p>«The signs (+, −, +, −) give pair costs 0 + 1 + 0. No two neighboring pairs can both cost zero. The smallest possible sum is therefore one.|Seçtiğimiz (+, −, +, −) dizisi çiftler için 0 + 1 + 0 verir. Komşu iki çift aynı anda sıfır olamaz. Dolayısıyla en küçük toplam birdir.»</p>
+<div class="eq">E<sub>0</sub>(r) = π s(r) / 16</div>
+<p>«A variational quantum eigensolver (VQE) prepares a trial state and a classical optimizer adjusts its angles to lower the energy. We repeated the fit independently at each radius and checked it against direct diagonalization.|Varyasyonel kuantum özdeğer çözücüsü (VQE) bir deneme durumu hazırlar. Klasik bir eniyileyici, enerjiyi azaltmak için devre açılarını değiştirir. Her yarıçapta bu aramayı bağımsız yürütüp sonucu doğrudan köşegenleştirmeyle karşılaştırdık.»</p>
+<details><summary>«How the 39 fits were run|39 hesap nasıl yapıldı?»</summary><p>«Qiskit evaluated ideal statevectors locally. We used 16 rotation angles, three layers of CZ gates and the SLSQP optimizer. The largest absolute difference was 4.59 × 10⁻¹³ in model units. These calculations used neither sampling noise nor a physical quantum processor.|Qiskit ile yerel olarak ideal durum vektörlerini hesapladık. 16 dönme açısı, üç CZ katmanı ve SLSQP kullandık. En büyük mutlak fark model birimlerinde 4,59 × 10⁻¹³ oldu. Bu simülasyonlarda örnekleme gürültüsü ve fiziksel kuantum işlemcisi yok.»</p></details>
+</div>
+<div class="visual"><div class="choices" id="views"><button>«Energy|Enerji»</button><button>«Absolute difference|Mutlak fark»</button></div>
+<svg id="result" class="chart" viewBox="0 0 480 210" role="img" aria-label="«Ground energy from direct diagonalization and 39 independent simulations.|Doğrudan köşegenleştirme ve 39 bağımsız simülasyondan taban enerjisi.»"></svg>
+<label for="scan">«Radius|Yarıçap» <output class="r"></output></label><input id="scan" type="range" min="1" max="39" step="1" value="10">
+<div class="legend"><span>«Direct|Doğrudan» <b id="direct"></b></span><span>VQE <b id="fit"></b></span><span>|ΔE| <b id="error"></b></span></div></div></section>
+<div class="move"><button class="btn" id="prev">← «Back|Geri»</button><span id="count"></span><button class="btn primary" id="next">«Next|İleri» →</button></div>
+<div class="result"><div class="eyebrow"><span></span>«Finding|Sonuç»</div><p>«The energy falls as the radius grows. The ground state stays the same. Multiplying the whole Hamiltonian by one positive number changes every energy by the same proportion.|Yarıçap büyüdükçe enerji düşüyor. Taban durumu aynı kalıyor. Hamiltonyenin tamamını pozitif bir sayıyla çarptığımız için bütün enerjiler aynı oranda değişiyor.»</p></div>
+</div></section>
+<section class="chapter" id="studies"><div class="wrap">
+<div class="eyebrow"><span></span>«02 / Next studies|02 / Devam çalışmaları»</div>
+<h2>«Let the particle move|Parçacık hareket ederse»</h2>
+<p class="intro">«So far, the particle only sees one number at a time. What would let its wavefunction feel the variation of geometry across space?|Şimdiye kadar parçacık her hesapta tek bir sayı gördü. Dalga fonksiyonunun uzay boyunca değişen geometriyi hissedebilmesi için ne gerekir?»</p>
+<article class="follow" id="study-shell"><div>
+<div class="eyebrow">«Next experiment · Spherical shell|Sıradaki deney · Küresel kabuk»</div>
+<h3>«Give the particle room between two walls|İki duvar arasında hareket alanı aç»</h3>
+<p>«Replace the single radius with a spherical shell. Move both walls while keeping their proper separation fixed. The particle can now spread over different radii. Compare its energy with the flat-space value for the same width.|Tek bir yarıçapın yerine küresel bir kabuk koy. İki duvarı aralarındaki öz uzaklığı sabit tutarak taşı. Parçacık artık farklı yarıçaplara yayılabilir. Enerjisini aynı genişlikteki düz uzay sonucuyla karşılaştır.»</p>
+<a class="go" href="lab/«index.html|tr.html»#geometry">«Move the walls|Duvarları taşı» <span>→</span></a>
+</div>
+<svg viewBox="0 0 360 218" class="shell" role="img" aria-label="«A radial wavefunction confined between the inner and outer walls.|İç ve dış duvar arasına hapsolmuş radyal dalga fonksiyonu.»">
+<defs><linearGradient id="wave" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#8fe6d5" stop-opacity=".5"/><stop offset="1" stop-color="#8fe6d5" stop-opacity="0"/></linearGradient></defs>
+<path d="M33 154H329M79 25V159M281 25V159" stroke="#7c939b" fill="none"/>
+<g fill="none" stroke="#83a6ae" stroke-dasharray="2 5" opacity=".65"><path d="M79 52H281M79 86H281M79 120H281"/></g>
+<path d="M79 154Q170 -61 281 154Z" fill="url(#wave)"/>
+<path d="M79 154Q170 -61 281 154" fill="none" stroke="#8fe6d5" stroke-width="2.6"/>
+<path d="M79 180v10m0 -5H281m0 -5v10" stroke="#8fe6d5"/>
+<g font-size="13" fill="#c6d6de" text-anchor="middle"><text x="79" y="16">«Inner wall|İç duvar»</text><text x="281" y="16">«Outer wall|Dış duvar»</text><text x="180" y="207">«Fixed proper width|Sabit öz genişlik»</text><text x="321" y="146">ℓ</text></g>
+<text x="183" y="33" fill="#8fe6d5" font-size="20" text-anchor="middle">ψ</text></svg>
+</article>
+<p class="fork">«Once the walls are in place, we can change what is inside them or let the source rotate.|Duvarları kurduktan sonra içerideki sistemi değiştirebiliriz. Bir başka seçenek de kaynağı döndürmek.»</p>
+<div class="branches">
+<article id="study-cavities"><div class="eyebrow">«Field modes|Alan modları»</div>
+<h3>«Can two cavities sound alike?|İki kovuk aynı sesi verebilir mi?»</h3>
+<p>«Replace the particle with a scalar field. Match two radial frequency ratios in two cavities, then check whether the other modes can tell them apart.|Parçacığın yerine skaler bir alan koy. İki kovukta iki radyal frekans oranını eşleştir. Diğer modları kullanarak aralarındaki farkı bulmayı dene.»</p>
+<a class="go" href="2026/cavities/index.html«|?lang=tr»">«Compare the modes|Modları karşılaştır» <span>→</span></a></article>
+<article id="study-kerr"><div class="eyebrow">«Rotation|Dönme»</div>
+<h3>«Does the direction matter?|Hareketin yönü önemli mi?»</h3>
+<p>«Keep the particle and use a rotating source. Reverse the particle’s angular momentum in the same Kerr geometry and measure the energy splitting.|Parçacığı koru ve dönen bir kaynak kullan. Aynı Kerr geometrisinde parçacığın açısal momentumunu ters çevirip enerji farkını ölç.»</p>
+<a class="go" href="2026/«index.html|tr.html»">«Reverse the motion|Yönü ters çevir» <span>→</span></a></article>
+</div></div></section>
+@reader
+<section class="chapter" id="resources"><div class="wrap">
+<div class="eyebrow"><span></span>«04 / Resources|04 / Kaynaklar»</div>
+<h2>«Reproduce the experiment|Deneyi tekrarla»</h2>
+<p class="intro">«The notebook builds the matrix, enumerates all 16 states and reruns the 39 fits. Its saved outputs are visible on GitHub.|Defter matrisi kuruyor, 16 durumun hepsini tarıyor ve 39 hesabı yeniden çalıştırıyor. Kayıtlı çıktıları GitHub’da görebilirsin.»</p>
+<div class="actions"><a class="btn primary" href="@repo/blob/main/study/Ground-State-Energy.«|tr.»ipynb">«Open notebook|Defteri aç» ↗</a><a class="btn" href="@repo/«tree/main/study/|blob/main/study/README.tr.md»">«Code and data|Kod ve veriler» ↗</a></div>
+<div class="extra"><div><h3>«Methods and checks|Yöntem ve kontroller»</h3><a id="study-optimizers" href="lab/«index.html|tr.html»#optimizer-lab">«Optimizers and measurement budgets|Eniyileyiciler ve ölçüm bütçesi» ↗</a>
+<a href="«reference.html|reference.tr.html»">«Calculators and slides|Hesaplayıcılar ve sunum» ↗</a>
+<a href="@repo/«tree/main/2022/|blob/main/2022/README.tr.md»">«Implementation history and archive|Uygulama geçmişi ve arşiv» ↗</a></div>
+<div><h3>«A separate question|Ayrı bir soru»</h3>
+<p>«What photons could a telescope see? This needs a radiation model. The particle’s ground energy gives no photon flux.|Bir teleskop hangi fotonları görebilir? Bunun için bir ışınım modeli gerekir. Parçacığın taban enerjisi bize foton akısını vermez.»</p>
+<a id="study-thermal" href="«reference.html|reference.tr.html»#thermal-vqe">«Thermal field modes|Isıl alan modları» ↗</a><a id="study-mass" href="lab/«index.html|tr.html»#observations">«Stellar masses|Yıldız kütleleri» ↗</a>
+<a id="study-observatory" href="observatory/«index.html|tr.html»#source-bands">«Telescope bands|Teleskop bantları» ↗</a></div></div>
+</div></section></main>
+<footer><div class="wrap">Çağıl Benibol · University of Cologne <a href="@repo">GitHub ↗</a> <a href="licenses.txt">«Credits|Katkılar»</a></div></footer>
+<script id="fit-data" type="application/json">@fits</script>
+</body></html>

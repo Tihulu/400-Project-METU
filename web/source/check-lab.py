@@ -43,7 +43,7 @@ def run(p, root, name):
         if "LAB_SNAPSHOTS" in os.environ:
             p.screenshot(path=str(Path(os.environ["LAB_SNAPSHOTS"]) / f"{name}-{step}.png"))
 
-    p.goto(root + name + ".html")
+    p.goto(root + ("reference.html" if name == "index" else "reference.tr.html"))
     p.evaluate("document.fonts.ready")
     p.locator('a[href="#presentation-shell"]').first.click()
     p.locator('#presentation-shell').wait_for(state="visible")
@@ -53,7 +53,7 @@ def run(p, root, name):
     snapshot('slide')
     p.keyboard.press("Escape")
     p.locator("#deck").wait_for(state="hidden")
-    p.locator('.heroactions a[href^="lab/"]').click()
+    p.locator('.ref-index a[href^="lab/"]').click()
     loaded()
     assert p.locator("#backend").input_value() == "aer"
     assert p.locator("#shots").input_value() == "4096"

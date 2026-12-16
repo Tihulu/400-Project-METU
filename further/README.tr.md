@@ -1,22 +1,24 @@
-# Yarıçap 1’in altına inince enerji neden yükseldi?
+# Ek hesaplar ve sayısal kontroller
 
 **Çağıl Benibol** · [University of Cologne](https://physik.uni-koeln.de/en/) · Fizik yüksek lisans öğrencisi
 
-[2022’deki yarıçap taramasını](../2022/README.tr.md) yeniden inceledim. Enerjideki değişimin ne kadarı modelden, ne kadarı kodun yarıçapları işleme sırasından kaynaklanıyor?
+[Ana çalışmada](../study/README.tr.md) her yarıçap için temel durum enerjisini hesaplıyoruz. Burada hesap sırasının sonucu etkileyip etkilemediğini, devre ölçümlerinin hassasiyetini ve bir alanın ışımasını ayrı ayrı inceliyoruz.
 
-[English](README.md) · [Proje](../README.tr.md) · [Adım adım Jupyter defteri](../notebooks/radius-study.tr.ipynb) · [Kaynaklarım ve slaytlara ilişkin düzeltmelerim](sources.tr.md)
+[English](README.md) · [Proje](../README.tr.md) · [Arşiv grafikleri ve operatörler](../notebooks/radius-study.tr.ipynb) · [Kaynaklarım ve slaytlara ilişkin düzeltmelerim](sources.tr.md)
 
 **[Yıldız kütlelerindeki çalışma](../notebooks/stellar.tr.ipynb)** · [Veriler ve yöntem](stellar.md) · [Etkileşimli deney](https://tihulu.github.io/400-Project-METU/lab/tr.html#observations). Kabuk deneyindeki saçılmayı gözlenen kütlenin belirsizliğiyle karşılaştırdım, Gaia BH3’ün yörüngesini sınadım ve ayrı bir ısıl mod için [96 VQE koşusu ve 96 kontrol](peak_vqe.csv) yaptım.
 
 **[Teleskoplar hangi bantlarda ölçüm yaptı?](https://tihulu.github.io/400-Project-METU/observatory/tr.html?mass=8.54419721439e36#source-bands)** 10 M☉ için 736,7 Hz olan foton sayısı tayfının tepesi, Sgr A* kütlesinde 1,715 mHz’e iner. [Gözlem defterinde](../notebooks/source-bands.tr.ipynb) V404 Cyg, Cygnus X-1, Gaia BH3, Sgr A* ve M87* için [29 ölçüm ve üst sınırı](observatory/sources.csv) karşılaştırıyorum. 10 M☉, ölçüm atamadığım bir referans kütle.
 
-[Isıl VQE defteri](../notebooks/hawking-vqe.tr.ipynb) · [Dört mod ve örnekleme defteri](../notebooks/modes.tr.ipynb) · [Hawking ışıması için dört yeni deney](#hawking-studies) · [VQE ölçümleri](#measurements) · [Deneyleri GitHub Pages’te aç](https://tihulu.github.io/400-Project-METU/tr.html#further)
+[Isıl VQE defteri](../notebooks/hawking-vqe.tr.ipynb) · [Dört mod ve örnekleme defteri](../notebooks/modes.tr.ipynb) · [Hawking ışıması için dört yeni deney](#hawking-studies) · [VQE ölçümleri](#measurements) · [Deneyleri GitHub Pages’te aç](https://tihulu.github.io/400-Project-METU/reference.tr.html#further)
+
+## Arşiv grafiğini nasıl okumalı?
 
 [2022’deki sunumumun](../Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf) 15. slaytında özellikle küçük yarıçaplardaki sapmalara dikkat çekmiştim. Grafiğe yeniden baktığımda üç ayrı etki görüyorum. **Mavi ve kırmızı eğriler için farklı operatörler kullanmışım. Kırmızı eğri tarama sırasına bağlı. Bazı deneme durumlarının enerjisi de kendi operatörlerinin alt sınırının epey üzerinde kalmış.** Posterdeki modelde $r=1$ noktasında bir eşik yok. $r$ değerini [izotropik koordinat](https://arxiv.org/pdf/gr-qc/9608050#page=4) olarak yorumlasam bile bu taramada boğaz $r=M/2=2{,}5$ noktasında.
 
 ## VQE’den hangi enerjiyi bulmasını istedim?
 
-[M ve r’yi değiştir](https://tihulu.github.io/400-Project-METU/tr.html#check) · [Etkileşimli slayt](https://tihulu.github.io/400-Project-METU/tr.html#presentation-targets) · [Düz uzay kontrolü](https://tihulu.github.io/400-Project-METU/tr.html#presentation-flat) · [Çalıştırılmış defter](../notebooks/radial-targets.tr.ipynb) · [Python](radial_targets.py) · [Sayımlar ve açılar](radial_targets.csv)
+[M ve r’yi değiştir](https://tihulu.github.io/400-Project-METU/reference.tr.html#check) · [Etkileşimli slayt](https://tihulu.github.io/400-Project-METU/reference.tr.html#presentation-targets) · [Düz uzay kontrolü](https://tihulu.github.io/400-Project-METU/reference.tr.html#presentation-flat) · [Çalıştırılmış defter](../notebooks/radial-targets.tr.ipynb) · [Python](radial_targets.py) · [Sayımlar ve açılar](radial_targets.csv)
 
 Eskiden tek bir mavi eğriyle kırmızı noktaları karşılaştırmışım. Şimdi her devreyi kendi operatörünün kesin minimumuyla karşılaştırıyorum. $M=5$ ve $r=1$ için $0{,}1$’den başlayınca onuncu adıma geliyorum. Kodumda her seferinde tek bir şeyi değiştirirsem ne olur?
 
@@ -35,7 +37,7 @@ $$
 
 “Old 2022 code” satırında o zamanki döngümün ürettiği matrisi kullandım. İki VQE sütunu da yeni Qiskit benzetimlerinden geliyor. Kırmızı çarpıları 2022’deki SLSQP durum vektörü grafiğinden okuyabildiğim noktalara koydum. Örneğin $r=1$ için görüntüden yaklaşık 0,0445 okuyorum. Son satırda ise fiziksel soruyu değiştiriyorum. $r=\rho$ ve $m=1$ alıp koordinat momentumlarını sabit tutunca ters uzay metriği $\gamma^{ab}=\psi^{-4}\delta^{ab}$ bana [karesel kinetik terimi](hamiltonian.tr.md) veriyor. Her hesapta metriği o yarıçapta sabitliyorum. Bu eğri uzay kesitindeki deneme parçacığına ait. Işıma spektrumu için ayrıca alan hesabı gerekiyor.
 
-Her hedef için [Rotosolve](https://arxiv.org/abs/1905.09692) ile biri kesin ortalamalarla, diğeri örneklemeyle iki ayrı optimizasyon yaptım. Tüm terimler X bazında köşegen olduğundan temel duruma dört bağımsız dönmeyle ulaşabiliyorum. Eğitimde 12 ayar, son okumada ayrı bir ayar kullandım. Örneklemeli hesapta her ayarda 1.024 ölçüm aldım. Her hücrede tek bir çalıştırma var. Düzeltilmiş hedef için sonuçların ne kadar dağıldığını [tekrarlı ölçümlerde](https://tihulu.github.io/400-Project-METU/tr.html#measurements) gösteriyorum.
+Her hedef için [Rotosolve](https://arxiv.org/abs/1905.09692) ile biri kesin ortalamalarla, diğeri örneklemeyle iki ayrı optimizasyon yaptım. Tüm terimler X bazında köşegen olduğundan temel duruma dört bağımsız dönmeyle ulaşabiliyorum. Eğitimde 12 ayar, son okumada ayrı bir ayar kullandım. Örneklemeli hesapta her ayarda 1.024 ölçüm aldım. Her hücrede tek bir çalıştırma var. Düzeltilmiş hedef için sonuçların ne kadar dağıldığını [tekrarlı ölçümlerde](https://tihulu.github.io/400-Project-METU/reference.tr.html#measurements) gösteriyorum.
 
 İki birikimli kontrolü iki yönde de çalıştırdım. Diğer üç hedef yalnızca $M$ ve $r$’ye bağlı. Her koşuya yeni açılarla başladım. Kütle 0’dan 10’a kadar tüm tamsayıları alıyor.
 
@@ -80,11 +82,11 @@ $$
 python further/hawkingrad_fixed.py --source hawkingrad.py --out results
 ```
 
-[Karşılaştırma](https://tihulu.github.io/400-Project-METU/tr.html#normalization) · [Çalıştırılmış defter](../notebooks/normalization.tr.ipynb) · [İki slayt](https://tihulu.github.io/400-Project-METU/tr.html#presentation-normalization)
+[Karşılaştırma](https://tihulu.github.io/400-Project-METU/reference.tr.html#normalization) · [Çalıştırılmış defter](../notebooks/normalization.tr.ipynb) · [İki slayt](https://tihulu.github.io/400-Project-METU/reference.tr.html#presentation-normalization)
 
 ## Hangi deneyde neyi hesaplıyorum?
 
-[Denklemler ve deneyler](https://tihulu.github.io/400-Project-METU/tr.html#simulation-map) · [Sunumda aç](https://tihulu.github.io/400-Project-METU/tr.html#presentation-equations) · [Rehber](../docs/model.tr.md#simulation-map)
+[Denklemler ve deneyler](https://tihulu.github.io/400-Project-METU/reference.tr.html#simulation-map) · [Sunumda aç](https://tihulu.github.io/400-Project-METU/reference.tr.html#presentation-equations) · [Rehber](../docs/model.tr.md#simulation-map)
 
 
 | Hesap | Nicelik | Neyi karşılaştırıyorum? |
@@ -92,7 +94,7 @@ python further/hawkingrad_fixed.py --source hawkingrad.py --out results
 | [Osilatör](../examples/phys400/runhamiltonian.py) | $H=(P^2+Q^2)/2$ | Bilinen $E_0=1/2$ değeriyle iz normalizasyonunu sınıyorum. |
 | [Optimizasyon](optimizers.py) | $\lvert\langle K\rangle-\pi/16\rvert$ | Altı yöntem kesin veya örneklemeli ortalama kullanıyor. Bulunan durumu $s$ ile çarpmadan değerlendiriyorum. |
 | [Kübit sayısı](../notebooks/variable-width.tr.ipynb) · [Lanczos](lanczos.py) | $\lambda_{\min}(K_q)$ | 4–8 kübit için VQE ve matris çözümü. Klasik Lanczos ile matrisi saklamadan 16 kübitlik ızgaraya çıkıyorum. |
-| [Tersinirlik](https://tihulu.github.io/400-Project-METU/tr.html#purity) | $\mathrm{Tr}(\rho_A^2)$ | $e^{-i\tau K}$ evriminde iki kübitin saflığı. Hangi kübitleri izleyeceğimi ben seçiyorum. |
+| [Tersinirlik](https://tihulu.github.io/400-Project-METU/reference.tr.html#purity) | $\mathrm{Tr}(\rho_A^2)$ | $e^{-i\tau K}$ evriminde iki kübitin saflığı. Hangi kübitleri izleyeceğimi ben seçiyorum. |
 | [Parçacık eylemi](hamiltonian.py) · [Modlar](modern.py) | $T_\Sigma=K/(m\psi^4)$, $H_{\rm shell}u=(-u''+Mu/R^3)/(2m)$ | Önce yarıçapı sabit tutuyorum. Kabukta dalga fonksiyonu tüm aralığa yayılıyor. Modlarla ve örneklenen alt uzaylarla kabuğun en düşük enerjisini bulmaya çalışıyorum. |
 | [Dalgalar](scattering.py) · [Paket](wave_packet.py) | $\Gamma_\ell(\omega)$ | Tek frekansta geçen akı oranı ve paketin frekans dağılımına göre ortalanmış geçiş olasılığı. |
 | [Isıl VQE](pair_vqe.py) · [Eğitim](thermal_optimizers.py) | $\langle H_{\rm prep}\rangle$, $\bar n=\langle N_A\rangle$ | $T_H=1/(8\pi M)$ sıcaklığını veriyorum. Hazırlama maliyetini en aza indirip doluluğu ayrıca ölçüyorum. |
@@ -141,7 +143,7 @@ T_0&=k_0/(m\psi^4).
 \end{aligned}
 $$
 
-[Türetim ve sonuçlar](hamiltonian.tr.md) · [Etkileşimli karşılaştırma](https://tihulu.github.io/400-Project-METU/tr.html#hamiltonian) · [Python](hamiltonian.py) · [100 yarıçap](hamiltonian.csv) · [Yedi ızgara](shell.csv)
+[Türetim ve sonuçlar](hamiltonian.tr.md) · [Etkileşimli karşılaştırma](https://tihulu.github.io/400-Project-METU/reference.tr.html#hamiltonian) · [Python](hamiltonian.py) · [100 yarıçap](hamiltonian.csv) · [Yedi ızgara](shell.csv)
 
 ## 1 · Arşivdeki altı grafikten ne okuyabiliyorum?
 
@@ -217,7 +219,7 @@ F_N(w)=\frac{d^2N}{dt\,d\omega}\simeq
 \quad M\frac{d^2E}{dt\,d\omega}=wF_N(w),\quad w=M\omega.
 $$
 
-[30 noktalı ızgarada](hawking.csv) sayı spektrumu 0,08’de, enerji spektrumu 0,12’de en yüksek değerini alıyor. $wF_N$’nin 0,02 ile 0,60 arasındaki integrali için yamuk kuralıyla $M^2P_{\rm bant}=7{,}4011\times10^{-5}$, Simpson kuralıyla $7{,}4128\times10^{-5}$ buldum. Aradaki fark yalnızca sayısal integrasyonla ilgili. Kütle değişince fiziksel frekans aralığı da değişiyor. Daha yüksek açısal modları ve bant dışını toplama katmadım. Geometriyi sabit tuttum. Bu hesapta dört kübitten bulduğum enerji hiç kullanılmıyor. [Spektrumu incele](https://tihulu.github.io/400-Project-METU/tr.html#hawking) · [Kod ve kontroller](hawking.py)
+[30 noktalı ızgarada](hawking.csv) sayı spektrumu 0,08’de, enerji spektrumu 0,12’de en yüksek değerini alıyor. $wF_N$’nin 0,02 ile 0,60 arasındaki integrali için yamuk kuralıyla $M^2P_{\rm bant}=7{,}4011\times10^{-5}$, Simpson kuralıyla $7{,}4128\times10^{-5}$ buldum. Aradaki fark yalnızca sayısal integrasyonla ilgili. Kütle değişince fiziksel frekans aralığı da değişiyor. Daha yüksek açısal modları ve bant dışını toplama katmadım. Geometriyi sabit tuttum. Bu hesapta dört kübitten bulduğum enerji hiç kullanılmıyor. [Spektrumu incele](https://tihulu.github.io/400-Project-METU/reference.tr.html#hawking) · [Kod ve kontroller](hawking.py)
 
 ## 6 · Küçük bir devrede ısıl dağılımı elde edebilir miyim?
 
@@ -250,7 +252,7 @@ Varsayılan **altı kübit** için $D=8$. 30 frekansta ideal devreyle sonlu dağ
 
 İdeal devre ortalamasını ve aynı yamuk kuralını kullanınca $M^2P_{\rm bant}=7{,}3964571\times10^{-5}$ buldum. Bu değer aynı ızgaradaki sınırsız Bose sonucundan yaklaşık %0,063 düşük. $T_H$ bağıntısı ve geçiş çarpanları bu hesabın girdileri. Burada ısıl bir modu nasıl temsil ettiğimi sınadım. Bu sonuçla Hawking sıcaklığını bağımsız olarak türetmiş olmuyorum. Bilgi kaybı konusunda da bir çıkarım yapamıyorum.
 
-[Çalıştırılmış defter](../notebooks/hawking-vqe.tr.ipynb) · [Kod](pair_vqe.py) · [Veri](pair_vqe.csv) · [Düzey sayısını değiştir](https://tihulu.github.io/400-Project-METU/tr.html#thermal-vqe) · [Testler](test_pair_vqe.py)
+[Çalıştırılmış defter](../notebooks/hawking-vqe.tr.ipynb) · [Kod](pair_vqe.py) · [Veri](pair_vqe.csv) · [Düzey sayısını değiştir](https://tihulu.github.io/400-Project-METU/reference.tr.html#thermal-vqe) · [Testler](test_pair_vqe.py)
 
 ## 7 · Bazı değiştirince ne kazanıyorum?
 
@@ -262,7 +264,7 @@ $$
 
 Dört modla 0,007884176710, 16 noktalı ızgaranın tamamında 0,007884175626 elde ettim. Hata, iki modlu VQE hatasının yaklaşık ellide biri. Ölçümde gördüğüm konumlarda örneklemeye dayalı köşegenleştirmeyi de denedim. 64 ölçümden sonra artık vektörüne bakarak iki konum eklediğimde çoğu kez tüm baza ulaştım. Yalnızca ortancayı verirsem kötü sonuçları gözden kaçırabilirim. [Ayrıntılı karşılaştırmada](modern.tr.md) yüzde 90’lık dilime de bakabilirsin. Bu hesapların hepsini yerel benzetimde yaptım.
 
-[Defter](../notebooks/modes.tr.ipynb) · [Kod](modern.py) · [Veri](modern.csv) · [Ölçüm sayısını değiştir](https://tihulu.github.io/400-Project-METU/tr.html#sampling) · [Testler](test_modern.py)
+[Defter](../notebooks/modes.tr.ipynb) · [Kod](modern.py) · [Veri](modern.csv) · [Ölçüm sayısını değiştir](https://tihulu.github.io/400-Project-METU/reference.tr.html#sampling) · [Testler](test_modern.py)
 
 <a name="hawking-studies"></a>
 
@@ -372,7 +374,7 @@ $w=0{,}12$ ve $\ell=0$ için momentum dağılımı dar paketi 12 kübitlik ızga
 
 ## 12 · Daha çok ölçüm yaparsam okuma hatası gider mi?
 
-[Ayarları değiştir](https://tihulu.github.io/400-Project-METU/tr.html#measurements) · [Defteri çalıştır](../notebooks/measurements.tr.ipynb) · [Grafikleri çiz](plot_measurements.py)
+[Ayarları değiştir](https://tihulu.github.io/400-Project-METU/reference.tr.html#measurements) · [Defteri çalıştır](../notebooks/measurements.tr.ipynb) · [Grafikleri çiz](plot_measurements.py)
 
 Optimizasyonda yalnızca ölçüm sonuçlarını kullandım. Açıları belirledikten sonra devreyi bu açılarda yeniden ölçtüm. **Her devre ayarı için** $S=256$, $1\,024$ veya $4\,096$ ölçüm yaptım. Grafikteki her nokta, son okuma da dahil olmak üzere baştan sona tekrarladığım deneylerin özeti. Bantlar 10. ile 90. yüzdelikler arasını gösteriyor. Buradan deneyi tekrarladığımda sonuçların ne kadar değişebileceğini görebiliyorum.
 
@@ -440,7 +442,7 @@ buluyorum. Ölçüm sayısını artırdığımda 32 denemenin ortancası sıras�
 
 ## 13 · Düşen elektronun enerjisi gözlemciye göre nasıl değişir?
 
-[Parçacığı ve uzaklığı değiştir](https://tihulu.github.io/400-Project-METU/tr.html#particle-lab) · [Defter](../notebooks/particle.tr.ipynb) · [Hesaplayıcı](particle.py) · [15 yarıçap](particle.csv)
+[Parçacığı ve uzaklığı değiştir](https://tihulu.github.io/400-Project-METU/reference.tr.html#particle-lab) · [Defter](../notebooks/particle.tr.ipynb) · [Hesaplayıcı](particle.py) · [15 yarıçap](particle.csv)
 
 Burada alan yarıçapını kullanıyorum, $R>R_s=2GM/c^2$. $\alpha=\sqrt{1-R_s/R}$ yazarsam sabit bir gözlemcinin ölçtüğü radyal momentum $\alpha p_R$, enine momentum ise $L/R$ olur. [Schwarzschild zamanına göre Hamiltonyen](https://arxiv.org/pdf/1801.02378#page=5), durgunluk enerjisi dâhil sonsuzdaki gözlemciye göre toplam enerjiyi verir.
 
@@ -463,7 +465,7 @@ python further/particle.py --particle 1.5e6 --proper-m 50000 --p-transverse 2000
 
 ## 14 · İlksel kara deliklerin gama ışını arka planına katkısı ne kadar olabilir?
 
-[Kütleyi ve karanlık maddedeki payı değiştir](https://tihulu.github.io/400-Project-METU/tr.html#sky-lab) · [Defter](../notebooks/sky.tr.ipynb) · [Foton geçişi](photon_barrier.py) · [Gökyüzü integrali](sky.py) · [Sonuçlar](sky.csv)
+[Kütleyi ve karanlık maddedeki payı değiştir](https://tihulu.github.io/400-Project-METU/reference.tr.html#sky-lab) · [Defter](../notebooks/sky.tr.ipynb) · [Foton geçişi](photon_barrier.py) · [Gökyüzü integrali](sky.py) · [Sonuçlar](sky.csv)
 
 [Geçiş olasılıklarını](photon_barrier.csv) spin 1 için yeniden hesapladım. Fotonun iki kutuplanması var ve ışıma yapan ilk mod $\ell=1$. Yayım anındaki foton enerjisine $E'$, boyutsuz frekansa $w=GME'/(\hbar c^3)$ dersem bir kara deliğin doğrudan yaydığı fotonların sayı spektrumunu şöyle buluyorum.
 

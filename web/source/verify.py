@@ -57,17 +57,21 @@ class Reader(HTMLParser):
 example = (web / "vqe_example.py").read_text(encoding="utf-8")
 blocks = [s.strip() for s in re.split(r"^# %% [^\n]+\n", example, flags=re.M)[1:]]
 assert len(blocks) == 7 and "RUN_ON_QPU = False" in blocks[-1]
-for page in ["index.html", "tr.html"]:
+for page in ["reference.html", "reference.tr.html"]:
     parser = Reader()
     html = (web / page).read_text(encoding="utf-8")
     # Verify both languages against the final files, including the CSS bundle.
-    for name in ('type.css', 'math.css', 'lab.css', 'lab-data.js', 'lab.js', 'stellar.js', 'stellar.css', 'home.css', 'home.js', 'reader.css', 'reader.js'):
+    for name in ('type.css', 'math.css', 'lab.css', 'lab-data.js', 'lab.js', 'stellar.js', 'stellar.css', 'reference.css'):
         revision = hashlib.sha256((web/name).read_bytes()).hexdigest()[:16]
         assert html.count(f'"{name}?v={revision}"') == 1, (page, name)
         assert f'"{name}"' not in html, (page, name)
     parser.feed(html)
     parser.close()
-    assert {"corrected","ph-chart","studies","papers","paper-reader","explore","present"} <= parser.ids
+    assert {"explore","present","menu","burger","archive-links","model","guide","notebooks","runs"} <= parser.ids
+    assert not ({"corrected","ph-chart","studies","papers","paper-reader"} & parser.ids)
+    home = "tr.html" if page == "reference.tr.html" else "index.html"
+    assert f"{home}#study" in parser.links
+    assert {"reference.html", "reference.tr.html"} <= set(parser.links)
     assert {"check", "nomass", "backscan", "equations", "eq-five", "eq-twelve", "eq-scale"} <= parser.ids
     assert {"normalization", "norm-r", "norm-vqe", "presentation-normalization"} <= parser.ids
     assert {'quantum-bridge','packet-lab','qsky-panel','qp-counts','pt-fallback',
@@ -236,11 +240,11 @@ for i, d in enumerate(norm, start=1):
                     rtol=3e-13, atol=0)
     assert_allclose(abs(d['vqe']-d['dense']), d['abs_error'], rtol=0, atol=1e-15)
     assert d['abs_error'] < 4.59e-13
-for page in ('index.html','tr.html'):
+for page in ('reference.html','reference.tr.html'):
     slide = (web/page).read_text(encoding='utf-8').split('id="presentation-normalization"')[1].split('</article>')[1]
     for key in ('old_loop','half_only','reset_only','fixed'):
         value = format(norm[9][key], '.8f')
-        assert (value.replace('.', ',') if page == 'tr.html' else value) in slide
+        assert (value.replace('.', ',') if page == 'reference.tr.html' else value) in slide
 print('39 radii, four operator controls, VQE estimates and both slides verified.')
 
 # Reconcile every control in the Hawking lab with its saved calculation.
@@ -307,12 +311,12 @@ for d in particles:
     ref=np.pi/32*(1+2.5/d['r'])**.25
     assert_allclose([d['exact'],d['first']], [ref,(ref/2)*(counts@scores)/d['shots']],rtol=3e-14)
     assert d['exact']-1e-14 <= d['p10'] <= d['median'] <= d['p90']
-for page in ('index.html','tr.html'):
+for page in ('reference.html','reference.tr.html'):
     text=(web/page).read_text().split('id="presentation-shots"')[1].split('</article>')[0]
     example=next(d for d in field if d['w']==.12 and d['error']==.01 and d['shots']==1024)
     for k in ('median','corr_median','target'):
         value=format(example[k],'.5f')
-        assert (value.replace('.',',') if page=='tr.html' else value) in text
+        assert (value.replace('.',',') if page=='reference.tr.html' else value) in text
 print('4,320 Aer readouts and 117 radius summaries match the two measurement panels.')
 
 # The portable report embeds the same notebook, program and results as the website.

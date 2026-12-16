@@ -24,11 +24,15 @@ const crypto=require('node:crypto')
 function revision(name) {
   return crypto.createHash('sha256').update(fs.readFileSync(dst+name)).digest('hex').slice(0,16)
 }
-for(let page of ['index','tr']){
+for(let page of ['reference','reference.tr']){
  let raw=read(page+'.in')
- raw=raw.replace(/(href|src)="(lab(?:-data)?\.js|(?:lab|math|type)\.css|(?:stellar|home|reader)\.(?:js|css))"/g,
+ raw=raw.replace(/(href|src)="(lab(?:-data)?\.js|(?:lab|math|type)\.css|stellar\.(?:js|css)|reference\.css)"/g,
     (_,attr,name)=>attr+'="'+name+'?v='+revision(name)+'"')
  raw=raw.replace(/\[\[tex:(.*?)\]\]/gs,(_,s)=>k.renderToString(s.trim(),{displayMode:true,throwOnError:true}))
  raw=raw.replace(/\[\[py:(.*?)\]\]/gs,(_,s)=>hl.highlight(s.trim(),{language:"python"}).value)
  write(page+'.html',raw)
 }
+
+// Build the study last so it can fingerprint the shared assets.
+const python = process.env.PYTHON || (process.platform === 'win32' ? 'python' : 'python3')
+require('node:child_process').execFileSync(python, ['build-home.py'], {stdio:'inherit'})

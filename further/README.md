@@ -1,22 +1,24 @@
-# Why did the energy rise below r = 1?
+# Additional calculations and numerical checks
 
 **Çağıl Benibol** · MSc student in Physics, [University of Cologne](https://physik.uni-koeln.de/en/)
 
-I revisited the [2022 radius scan](../2022/) to separate the effect of the model from the effect of the order in which the code visited the radii.
+The [main study](../study/README.md) computes the ground energy at each radius. Here we test whether the order of the calculation matters, examine the precision of circuit measurements and calculate radiation in a separate field model.
 
-[Türkçe](README.tr.md) · [Project](../README.md) · [Worked notebook](../notebooks/radius-study.ipynb) · [My sources and slide corrections](sources.md)
+[Türkçe](README.tr.md) · [Project](../README.md) · [Archived plots and operators](../notebooks/radius-study.ipynb) · [My sources and slide corrections](sources.md)
 
 **[Study at stellar masses](stellar.md)** · [Notebook](../notebooks/stellar.ipynb) · [Interactive experiment](https://tihulu.github.io/400-Project-METU/lab/#observations). I compare the scale of the shell measurement with uncertainty in an observed mass, test the orbit of Gaia BH3, and measure a separate thermal mode in [96 VQE fits and 96 controls](peak_vqe.csv).
 
 **[Which frequencies did the telescopes measure?](https://tihulu.github.io/400-Project-METU/observatory/?mass=8.54419721439e36#source-bands)** The photon number peak moves from 736.7 Hz at 10 M☉ to 1.715 mHz at the mass of Sgr A*. Open the [comparison notebook](../notebooks/source-bands.ipynb) or [Türkçe defter](../notebooks/source-bands.tr.ipynb) to check the separation from [29 measurements and limits](observatory/README.md#source-bands) for V404 Cyg, Cygnus X-1, Gaia BH3, Sgr A* and M87*. From the project root, run `python further/source_bands.py` to reproduce the frequency ratios.
 
-[Thermal VQE notebook](../notebooks/hawking-vqe.ipynb) · [Four-mode and sampling notebook](../notebooks/modes.ipynb) · [Four new Hawking studies](#hawking-studies) · [VQE measurements](#measurements) · [Try the experiments on GitHub Pages](https://tihulu.github.io/400-Project-METU/#further)
+[Thermal VQE notebook](../notebooks/hawking-vqe.ipynb) · [Four-mode and sampling notebook](../notebooks/modes.ipynb) · [Four new Hawking studies](#hawking-studies) · [VQE measurements](#measurements) · [Try the experiments on GitHub Pages](https://tihulu.github.io/400-Project-METU/reference.html#further)
+
+## How to read the archived plot
 
 On slide 15 of my [2022 presentation](../Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf), I drew attention to the deviations at small radii. I can now separate three contributions to that plot. **The blue and red calculations used different operators, the red calculation depended on scan order, and some trial states were far above the minimum of their own operator.** The poster model has no threshold at $r=1$. Even if I identify $r$ with the [isotropic coordinate](https://arxiv.org/pdf/gr-qc/9608050#page=4), the throat lies at $r=M/2=2.5$ for this scan.
 
 ## Which energy did I ask VQE to find?
 
-[Change M and r](https://tihulu.github.io/400-Project-METU/#check) · [Interactive slide](https://tihulu.github.io/400-Project-METU/#presentation-targets) · [Flat-space test](https://tihulu.github.io/400-Project-METU/#presentation-flat) · [Executed notebook](../notebooks/radial-targets.ipynb) · [Python](radial_targets.py) · [Counts and angles](radial_targets.csv)
+[Change M and r](https://tihulu.github.io/400-Project-METU/reference.html#check) · [Interactive slide](https://tihulu.github.io/400-Project-METU/reference.html#presentation-targets) · [Flat-space test](https://tihulu.github.io/400-Project-METU/reference.html#presentation-flat) · [Executed notebook](../notebooks/radial-targets.ipynb) · [Python](radial_targets.py) · [Counts and angles](radial_targets.csv)
 
 I used to compare one blue line with one set of red points. I now give each circuit its own reference. At $M=5$, $r=1$, the scan from $0.1$ has reached step ten. What happens if I change just one line of my code at a time?
 
@@ -35,7 +37,7 @@ $$
 
 “Old 2022 code” uses the matrix my loop actually produced. Both VQE columns are new Qiskit simulations. The red crosses are the points I could read from the 2022 SLSQP statevector plot. For example, I read about 0.0445 at $r=1$. The last row changes the physical question. For $r=\rho$, $m=1$ and fixed coordinate momenta, the inverse spatial metric $\gamma^{ab}=\psi^{-4}\delta^{ab}$ gives the [quadratic kinetic term](hamiltonian.md). I keep the metric constant within each calculation. This curve describes a test particle on a spatial slice. The radiation spectrum requires a separate field calculation.
 
-I ran [Rotosolve](https://arxiv.org/abs/1905.09692) twice per target, once with exact means and once with samples. All terms share an X basis. Four independent rotations are enough to reach the ground state. There are 12 training settings and a separate readout. Each sampled setting uses 1,024 shots. Each cell reports one run. The [repeated measurement study](https://tihulu.github.io/400-Project-METU/#measurements) measures the spread for the corrected operator.
+I ran [Rotosolve](https://arxiv.org/abs/1905.09692) twice per target, once with exact means and once with samples. All terms share an X basis. Four independent rotations are enough to reach the ground state. There are 12 training settings and a separate readout. Each sampled setting uses 1,024 shots. Each cell reports one run. The [repeated measurement study](https://tihulu.github.io/400-Project-METU/reference.html#measurements) measures the spread for the corrected operator.
 
 I train the two history controls in both directions. The three local targets depend only on $M$ and $r$. Each fit starts from fresh angles. The mass takes all integer values from 0 to 10.
 
@@ -80,11 +82,11 @@ In [the original script](../hawkingrad.py#L59-L89), $B=P^2$ and $K=(B_x+B_y+B_z)
 python further/hawkingrad_fixed.py --source hawkingrad.py --out results
 ```
 
-[Explore the comparison](https://tihulu.github.io/400-Project-METU/#normalization) · [Executed notebook](../notebooks/normalization.ipynb) · [Two slides](https://tihulu.github.io/400-Project-METU/#presentation-normalization)
+[Explore the comparison](https://tihulu.github.io/400-Project-METU/reference.html#normalization) · [Executed notebook](../notebooks/normalization.ipynb) · [Two slides](https://tihulu.github.io/400-Project-METU/reference.html#presentation-normalization)
 
 ## What do I calculate in each experiment?
 
-[Equations and experiments](https://tihulu.github.io/400-Project-METU/#simulation-map) · [Open the slides](https://tihulu.github.io/400-Project-METU/#presentation-equations) · [Guide](../docs/model.md#simulation-map)
+[Equations and experiments](https://tihulu.github.io/400-Project-METU/reference.html#simulation-map) · [Open the slides](https://tihulu.github.io/400-Project-METU/reference.html#presentation-equations) · [Guide](../docs/model.md#simulation-map)
 
 
 | Calculation | Quantity | What I compare |
@@ -92,7 +94,7 @@ python further/hawkingrad_fixed.py --source hawkingrad.py --out results
 | [Oscillator](../examples/phys400/runhamiltonian.py) | $H=(P^2+Q^2)/2$ | I check the trace normalization with the known value $E_0=1/2$. |
 | [Optimizers](optimizers.py) | $\lvert\langle K\rangle-\pi/16\rvert$ | Six methods use exact or sampled means. I score the fitted state before applying $s$. |
 | [Width](../notebooks/variable-width.ipynb) · [Lanczos](lanczos.py) | $\lambda_{\min}(K_q)$ | VQE and dense solutions for 4–8 qubits. Classical matrix-free Lanczos extends the grid to 16 qubits. |
-| [Reversibility](https://tihulu.github.io/400-Project-METU/#purity) | $\mathrm{Tr}(\rho_A^2)$ | Purity of two qubits under $e^{-i\tau K}$. The split is a choice of subsystem. |
+| [Reversibility](https://tihulu.github.io/400-Project-METU/reference.html#purity) | $\mathrm{Tr}(\rho_A^2)$ | Purity of two qubits under $e^{-i\tau K}$. The split is a choice of subsystem. |
 | [Particle action](hamiltonian.py) · [Modes](modern.py) | $T_\Sigma=K/(m\psi^4)$, $H_{\rm shell}u=(-u''+Mu/R^3)/(2m)$ | Fixed-radius kinetic energy versus a wavefunction spanning the shell. Projected and sampled subspaces approximate the latter. |
 | [Waves](scattering.py) · [Packet](wave_packet.py) | $\Gamma_\ell(\omega)$ | Stationary flux transmission and a packet’s transmitted probability averaged over its bandwidth. |
 | [Thermal VQE](pair_vqe.py) · [Training](thermal_optimizers.py) | $\langle H_{\rm prep}\rangle$, $\bar n=\langle N_A\rangle$ | I supply $T_H=1/(8\pi M)$, minimize the preparation cost and measure occupation independently. |
@@ -141,7 +143,7 @@ T_0&=k_0/(m\psi^4).
 \end{aligned}
 $$
 
-[Derivation and results](hamiltonian.md) · [Interactive comparison](https://tihulu.github.io/400-Project-METU/#hamiltonian) · [Python](hamiltonian.py) · [100 radii](hamiltonian.csv) · [Seven meshes](shell.csv)
+[Derivation and results](hamiltonian.md) · [Interactive comparison](https://tihulu.github.io/400-Project-METU/reference.html#hamiltonian) · [Python](hamiltonian.py) · [100 radii](hamiltonian.csv) · [Seven meshes](shell.csv)
 
 ## 1 · What the six archived plots preserve
 
@@ -217,7 +219,7 @@ F_N(w)=\frac{d^2N}{dt\,d\omega}\simeq
 \quad M\frac{d^2E}{dt\,d\omega}=wF_N(w),\quad w=M\omega.
 $$
 
-On this [30-point grid](hawking.csv) the count spectrum peaks at 0.08 and the energy spectrum at 0.12. I integrate $wF_N$ between 0.02 and 0.60, obtaining $M^2P_{\rm band}=7.4011\times10^{-5}$ with trapezoids and $7.4128\times10^{-5}$ with Simpson's rule. That difference tests quadrature only. The limits move in physical frequency when $M$ changes. Higher modes and the rest of the spectrum are omitted. I keep the background fixed and never use the four-qubit energy here. [Explore the spectrum](https://tihulu.github.io/400-Project-METU/#hawking) · [Source and checks](hawking.py)
+On this [30-point grid](hawking.csv) the count spectrum peaks at 0.08 and the energy spectrum at 0.12. I integrate $wF_N$ between 0.02 and 0.60, obtaining $M^2P_{\rm band}=7.4011\times10^{-5}$ with trapezoids and $7.4128\times10^{-5}$ with Simpson's rule. That difference tests quadrature only. The limits move in physical frequency when $M$ changes. Higher modes and the rest of the spectrum are omitted. I keep the background fixed and never use the four-qubit energy here. [Explore the spectrum](https://tihulu.github.io/400-Project-METU/reference.html#hawking) · [Source and checks](hawking.py)
 
 ## 6 · Can a small circuit reproduce the thermal factor?
 
@@ -250,7 +252,7 @@ For the default **six qubits**, $D=8$. Across 30 frequencies the largest absolut
 
 Using the ideal circuit mean and the same trapezoid rule I obtain $M^2P_{\rm band}=7.3964571\times10^{-5}$, about 0.063% below the unbounded Bose result on the same grid. The law for $T_H$ and the transmission factors are inputs. This calculation tests the representation of a thermal mode. It gives no independent derivation of the Hawking temperature or evidence of information loss.
 
-[Executed notebook](../notebooks/hawking-vqe.ipynb) · [Source](pair_vqe.py) · [Data](pair_vqe.csv) · [Change the cutoff](https://tihulu.github.io/400-Project-METU/#thermal-vqe) · [Tests](test_pair_vqe.py)
+[Executed notebook](../notebooks/hawking-vqe.ipynb) · [Source](pair_vqe.py) · [Data](pair_vqe.csv) · [Change the cutoff](https://tihulu.github.io/400-Project-METU/reference.html#thermal-vqe) · [Tests](test_pair_vqe.py)
 
 ## 7 · What do we gain by changing the basis?
 
@@ -262,7 +264,7 @@ $$
 
 The four-mode result is 0.007884176710, compared with 0.007884175626 on the full 16-site grid. Its error is about 50 times smaller than in the two-mode VQE. I also ran a sample-based diagonalization on the measured sites. At 64 shots, adding two sites by a residual test often recovered the whole basis. The median alone hides the failures. See the 90th percentile in the [full comparison](modern.md). All these tests used local simulations.
 
-[Notebook](../notebooks/modes.ipynb) · [Source](modern.py) · [Data](modern.csv) · [Adjust the shot budget](https://tihulu.github.io/400-Project-METU/#sampling) · [Tests](test_modern.py)
+[Notebook](../notebooks/modes.ipynb) · [Source](modern.py) · [Data](modern.csv) · [Adjust the shot budget](https://tihulu.github.io/400-Project-METU/reference.html#sampling) · [Tests](test_modern.py)
 
 <a name="hawking-studies"></a>
 
@@ -372,7 +374,7 @@ At $w=0.12$, $\ell=0$ the narrow packet on a 12-qubit grid gives **0.481854** af
 
 ## 12 · Can more shots fix a readout error?
 
-[Change the settings](https://tihulu.github.io/400-Project-METU/#measurements) · [Run the notebook](../notebooks/measurements.ipynb) · [Plot the data](plot_measurements.py)
+[Change the settings](https://tihulu.github.io/400-Project-METU/reference.html#measurements) · [Run the notebook](../notebooks/measurements.ipynb) · [Plot the data](plot_measurements.py)
 
 I let the optimizer see only counts. Once it chose the angles, I measured the fitted circuit again. I used $S=256$, $1{,}024$ or $4{,}096$ shots **per circuit setting**. Each point in the plots summarizes repeated fits, including that final independent readout. The bands cover the 10th to 90th percentiles across runs. They describe the spread I would expect on repeating an experiment.
 
@@ -440,7 +442,7 @@ The medians across the 32 fits were 0.139265, 0.135200 and 0.134593 in order of 
 
 ## 13 · What does a stationary observer measure as an electron falls past?
 
-[Change the particle and distance](https://tihulu.github.io/400-Project-METU/#particle-lab) · [Notebook](../notebooks/particle.ipynb) · [Calculator](particle.py) · [15 radii](particle.csv)
+[Change the particle and distance](https://tihulu.github.io/400-Project-METU/reference.html#particle-lab) · [Notebook](../notebooks/particle.ipynb) · [Calculator](particle.py) · [15 radii](particle.csv)
 
 Here I use the areal radius $R>R_s=2GM/c^2$. With $\alpha=\sqrt{1-R_s/R}$, a stationary observer measures radial momentum $\alpha p_R$ and transverse momentum $L/R$. The [Schwarzschild time Hamiltonian](https://arxiv.org/pdf/1801.02378#page=5) gives the energy at infinity, including rest energy.
 
@@ -463,7 +465,7 @@ python further/particle.py --particle 1.5e6 --proper-m 50000 --p-transverse 2000
 
 ## 14 · How bright would a population of primordial black holes be?
 
-[Change the population](https://tihulu.github.io/400-Project-METU/#sky-lab) · [Notebook](../notebooks/sky.ipynb) · [Photon transmission](photon_barrier.py) · [Sky integral](sky.py) · [Results](sky.csv)
+[Change the population](https://tihulu.github.io/400-Project-METU/reference.html#sky-lab) · [Notebook](../notebooks/sky.ipynb) · [Photon transmission](photon_barrier.py) · [Sky integral](sky.py) · [Results](sky.csv)
 
 I recalculated the [transmission probabilities](photon_barrier.csv) for spin 1. Photons have two polarizations and their first radiating mode has $\ell=1$. For emitted energy $E'$ and $w=GME'/(\hbar c^3)$, my primary photon rate per black hole is
 

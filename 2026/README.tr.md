@@ -2,7 +2,9 @@
 
 **Çağıl Benibol** · University of Cologne
 
-[English](README.md) · **Türkçe**
+[English](README.md) · **Türkçe** · [Ana sayfa](../README.tr.md)
+
+[İlk modelde](../study/README.tr.md) yarıçap yalnızca enerji ölçeğini belirler. [Küresel kabukta](../lab/README.tr.md) ise parçacık iki duvar arasında hareket eder. Burada iki farklı soruyu inceliyoruz. Parçacığın yerine bir alan koyarsak geometrinin izini hangi dalgalarda görebiliriz? Kaynak dönüyorsa parçacığın enerjisi nasıl değişir?
 
 | Çalışma | Etkileşimli rehber | Notebook | Makale |
 |---|---|---|---|

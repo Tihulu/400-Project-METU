@@ -1,9 +1,9 @@
 <section class="wrap" id="optimizer-lab">
 <div class="over">16b &nbsp; / &nbsp; «Optimizer comparison and shot planning|Optimizasyon ve ölçüm planı»</div>
 <h2>«Where should I spend the next thousand shots?|Bir sonraki bin ölçümü nerede kullanayım?»</h2>
-<p>«In 2022 I tried SLSQP and SPSA. I went back to the same four-qubit operator to separate the choice of optimizer from the noise in the energy estimate. Use the five views to follow the comparison from the poster to the thermal circuit.|2022’de SLSQP ve SPSA’yı denemiştim. Yöntem seçimiyle enerji ölçümündeki belirsizliği ayırmak için aynı dört kübitli operatöre geri döndüm. Beş görünümde posterden ısıl devreye kadar karşılaştırmayı izleyebilirsin.»</p>
+<p>«Start with the same four-qubit operator. How much does the optimizer matter once each energy estimate is noisy? Compare the radius scan, the shell and a thermal circuit, then plan the number of shots for each.|Aynı dört kübitli operatörle başlayalım. Enerji tahminlerinde ölçüm belirsizliği varken optimizasyon yöntemi sonucu ne kadar etkiler? Yarıçap taramasını, kabuğu ve ısıl devreyi karşılaştırıp her biri için ölçüm sayısını planla.»</p>
 <nav class="vb-nav" aria-label="«Comparison views|Karşılaştırma görünümleri»">
-<a href="#optimizer-lab">01 · «Poster|Poster»</a><a href="#shell-errors">02 · «Shell|Kabuk»</a><a href="#thermal-fit">03 · «Thermal fit|Isıl devre»</a><a href="#readout-cost">04 · «Cost|Maliyet»</a><a href="#measurement-plan">05 · «Shot planner|Ölçüm planı»</a>
+<a href="#optimizer-lab">01 · «Radius scan|Yarıçap taraması»</a><a href="#shell-errors">02 · «Shell|Kabuk»</a><a href="#thermal-fit">03 · «Thermal fit|Isıl devre»</a><a href="#readout-cost">04 · «Cost|Maliyet»</a><a href="#measurement-plan">05 · «Shot planner|Ölçüm planı»</a>
 </nav>
 <div class="vb-board">
 <article id="vb-poster">
@@ -105,7 +105,7 @@
 <div class="course-links">
 <a href="REPO/blob/main/lab/budget.SUFFIXipynb">«Executed notebook|Çalıştırılmış defter» ↗</a>
 <a href="REPO/blob/main/lab/budget.py">Python ↗</a>
-<a href="REPO/blob/main/further/optimizers.csv">«Poster fits|Poster deneyleri» ↗</a>
+<a href="REPO/blob/main/further/optimizers.csv">«Radius scan fits|Yarıçap taraması sonuçları» ↗</a>
 <a href="REPO/tree/main/lab/data">«Shell and readouts|Kabuk ve okumalar» ↗</a>
 <a href="REPO/blob/main/further/thermal_optimizers.csv">«Thermal fits|Isıl deneyler» ↗</a>
 <a href="REPO/blob/main/further/peak_vqe.csv">«Peak runs|Tepe deneyleri» ↗</a>

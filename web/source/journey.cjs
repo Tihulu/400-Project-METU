@@ -3,7 +3,7 @@
 const fs=require('node:fs')
 module.exports=function build({table,read,out}){
   const steps=[
-    ['top','VQE Lab','VQE Lab'],['control','Poster · normalization','Poster · normalizasyon'],
+    ['top','VQE Lab','VQE Lab'],['control','Radius scan','Yarıçap taraması'],
     ['particle-lab','Particle energy','Parçacık enerjisi'],['packet-lab','Wave packet','Dalga paketi'],
     ['geometry','Shell geometry','Kabuk geometrisi'],['circuit','Position and circuit','Konum ve devre'],
     ['fit','Energy from counts','Sayımlardan enerji'],['results','VQE and theory','VQE ve teori'],

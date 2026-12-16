@@ -1,0 +1,221 @@
+\documentclass[10pt,a4paper,twocolumn]{article}
+\usepackage[left=18mm,right=18mm,top=21mm,bottom=21mm,headheight=14pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,fancyhdr}
+\usepackage{xcolor}
+\definecolor{sea}{HTML}{006E77}
+\usepackage[colorlinks=true,urlcolor=sea,citecolor=black,linkcolor=black]{hyperref}
+\hypersetup{pdftitle={Variational Quantum Estimation of the Ground-State Energy of a Test Particle in a Schwarzschild-Inspired Geometry},pdfauthor={Çağıl Benibol},pdfsubject={A four-qubit study of the radius dependence of a kinetic Hamiltonian}}
+\setlength{\columnsep}{7.3mm}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{1.2pt}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\abovecaptionskip}{4pt}
+\setlength{\belowcaptionskip}{2pt}
+\renewcommand{\arraystretch}{1.11}
+\renewcommand{\baselinestretch}{1.035}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Ground-state energy of a test particle}
+\fancyhead[R]{\small University of Cologne \enspace $\cdot$ \enspace 2026}
+\fancyfoot[C]{\thepage}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\av}[1]{\langle #1\rangle}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{-2.1ex plus -.4ex minus -.2ex}{.9ex}{\normalfont\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-1.6ex plus -.3ex minus -.2ex}{.65ex}{\normalfont\normalsize\bfseries}}
+\newcommand{\wideplot}[3]{%
+ \begingroup\centering
+ \includegraphics[width=.98\textwidth]{#1.pdf}\par
+ \def\@captype{figure}\small
+ \caption{#2}\label{#3}\par\endgroup\vspace{10pt}}
+\newenvironment{localtable}{\par\addvspace{8pt}\begingroup\def\@captype{table}\centering\small\setlength{\tabcolsep}{4.2pt}}{\par\endgroup\addvspace{8pt}}
+\makeatother
+\newcommand{\step}[2]{\subsection*{\textcolor{sea}{Step #1}\enspace #2}}
+\raggedbottom
+\begin{document}
+\twocolumn[{
+\begin{center}
+{\LARGE\bfseries Variational Quantum Estimation of the\\[3pt]
+Ground-State Energy of a Test Particle\\[3pt]
+in a Schwarzschild-Inspired Geometry}\\[9pt]
+{\large\c{C}a\u{g}{\i}l Benibol}\\[3pt]
+{\small University of Cologne \enspace $\cdot$ \enspace 16 December 2026}
+\end{center}
+\vspace{2pt}
+\begin{center}\begin{minipage}{0.94\textwidth}\small
+\noindent\textbf{Abstract.}
+Does the ground state of a test particle change as we vary its radius? We represent three squared momenta on overlapping pairs of four qubits and let the source mass $M$ and radius $r$ set a common energy scale. The Pauli expansion gives a unique ground state with energy $E_0=(\pi/32)\bigl(1+M/(2r)\bigr)^{1/4}$ in model units. Its quantum state is the same at every radius. Giving each momentum its own pair of qubits reduces the minimum to zero, identifying the origin of the finite energy. At $M=5$, we compare 39 noiseless simulations of a variational quantum eigensolver with direct diagonalization. The largest absolute difference is $4.59\times10^{-13}$. The calculation separates the radial dependence assumed in the model from the constraint imposed by sharing qubits.
+\end{minipage}\end{center}\vspace{9pt}
+}]
+
+\section{The physical question}
+A test particle probes the gravitational field of a massive source while its own effect on that field is negligible. Suppose we assign the particle a kinetic Hamiltonian at a given radius. If we repeat the calculation farther away, will the particle favor a different quantum state, or will the same state simply have a different energy?
+
+We address this question in a finite model. The Hamiltonian is a matrix whose lowest eigenvalue gives the smallest possible mean energy. A corresponding eigenvector specifies a ground state. Here the matrix is small enough to solve by hand, so we can also test a variational quantum eigensolver (VQE)~\cite{vqe} against a known answer.
+
+\section{Method}
+\step{1}{Specify the Hamiltonian}
+We fix the particle mass to unity and use model units with $G=1$. The mass $M\geq0$ belongs to the source. Following the energy prescription in Eq.~(5) of Ref.~\cite{model}, we assign each $r>0$ the scale
+\begin{equation}
+ \psi=1+\frac{M}{2r},\qquad s(r,M)=\frac12\psi^{1/4}.
+ \label{eq:scale}
+\end{equation}
+Write $B_x,B_y,B_z$ for the three squared momentum terms. The Hamiltonian is
+\begin{equation}
+ H(r,M)=s(r,M)K,\qquad K=\frac{B_x+B_y+B_z}{2}.
+ \label{eq:target}
+\end{equation}
+The factor $1/2$ in $K$ converts squared momentum to kinetic energy. The other $1/2$ belongs to the chosen scale. The radius is an external input. The particle does not move along a radial grid in this model.
+
+\step{2}{Build a momentum operator}
+For $j,k=0,\ldots,3$, define a diagonal momentum grid $D$ and a discrete Fourier transform $F$,
+\begin{equation}
+ D_{jj}=\sqrt{\frac{\pi}{8}}(j-2),\qquad
+ F_{jk}=\tfrac12 e^{2\pi i jk/4}.
+\end{equation}
+The four values range from $-2\sqrt{\pi/8}$ to $\sqrt{\pi/8}$ and include zero at $j=2$. The transform changes the basis in which we write the momentum. We obtain $P=F^\dagger D F$ and, since $F$ is unitary,
+\begin{equation}
+ B=P^2=F^\dagger D^2 F=\frac{\pi}{16}
+ \begin{pmatrix}
+ 3&2&1&2\\
+ 2&3&2&1\\
+ 1&2&3&2\\
+ 2&1&2&3
+ \end{pmatrix}.
+ \label{eq:B}
+\end{equation}
+Two qubits provide four basis states. We order four qubits from $q_3$ to $q_0$ and place $B$ on the pairs $(3,2)$, $(2,1)$ and $(1,0)$. For the single-qubit identity $I$,
+\begin{align}
+ B_x&=B\otimes I\otimes I,\qquad
+ B_y=I\otimes B\otimes I,\nonumber\\
+ B_z&=I\otimes I\otimes B.
+\end{align}
+This gives a 16-dimensional space. The labels $x,y,z$ distinguish the terms. Adjacent pairs share a qubit, so they cannot represent three independent coordinates.
+
+\step{3}{Express the matrix in Pauli operators}
+The Pauli matrix $X$ flips a bit. In the first row of Eq.~\eqref{eq:B}, the four entries connect $00$ to $00,01,10,11$. The associated operations are $II,IX,XI,XX$, where $IX$ means $I\otimes X$. These flips also reproduce the remaining rows. Thus
+\begin{equation}
+ B=\frac{\pi}{16}\left(3II+XI+2IX+2XX\right).
+\end{equation}
+Inserting each pair into Eq.~\eqref{eq:target} and combining equal terms gives the full Pauli expansion
+\begin{equation}
+\begin{aligned}
+ K=\frac{\pi}{32}\big[&9IIII+XIII+3IXII\\
+                      &+3IIXI+2IIIX+2XXII\\
+                      &+2IXXI+2IIXX\big].
+\end{aligned}
+\label{eq:pauli}
+\end{equation}
+Every term contains only $I$ and $X$. All eight terms therefore commute and admit a common eigenbasis.
+
+\clearpage
+\renewcommand{\baselinestretch}{1.00}\normalsize
+\twocolumn[{
+\wideplot{registers}{(a) Circles give ground-state $X$ eigenvalues. Each link contributes $B_a$ in units of $\pi/8$. (b) Counting all sign patterns gives the multiplicity of each energy. Only independent pairs allow zero energy.}{fig:registers}
+}]
+\step{4}{Find the lowest-energy state}
+The two states $\ket{\pm}=(\ket{0}\pm\ket{1})/\sqrt{2}$ satisfy $X\ket{\pm}=\pm\ket{\pm}$. A string of four signs now specifies an eigenstate of $K$. For any pair with signs $a,b\in\{+1,-1\}$, the corresponding value of $B$ in units of $\pi/8$ is
+\begin{equation}
+ f(a,b)=\frac{3+a+2b+2ab}{2}.
+\end{equation}
+Evaluating four possibilities gives
+\[
+\begin{array}{c|rrrr}
+(a,b)&(+,+)&(+,-)&(-,+)&(-,-)\\ \hline
+ f(a,b)&4&0&1&1
+\end{array}
+\]
+The only way to get zero is to choose $+$ on the left and $-$ on the right. Two adjacent pairs cannot both do this. Their shared qubit would have to take both signs.
+
+The sum of the three contributions is therefore at least one. Achieving one requires two zero terms. Only the two outer pairs can both vanish, fixing the pattern uniquely to $\ket{+{-}+{-}}$. The middle pair then contributes one unit (Fig.~\ref{fig:registers}a). With the half in $K$, the minimum is $k_0=\pi/16$.
+
+\step{5}{Predict the radius dependence}
+If $K\ket{u}=k\ket{u}$, then $H\ket{u}=sk\ket{u}$. Since $s$ is positive, multiplying by it preserves the ordering of all levels. In particular,
+\begin{equation}
+ \boxed{E_0(r,M)=\frac{\pi}{32}\left(1+\frac{M}{2r}\right)^{1/4}.}
+ \label{eq:ground}
+\end{equation}
+At $M=5$ and $r=1$, the scale is $s=0.68389120$ and the predicted minimum is $0.13428172$. We also diagonalize the dense Fourier construction of $H$ at each radius. This gives a numerical reference independent of how we group the Pauli terms.
+
+The next level in Fig.~\ref{fig:registers}b has $k_1=2\pi/16$. The energy gap $E_1-E_0$ therefore equals $E_0$. Both levels move with radius while their ratio stays at two. Since all eigenvectors can be chosen independently of $r$, a circuit that prepares the ground state at one radius can be reused at any other.
+
+\newpage
+\step{6}{Optimize a quantum circuit}
+For $M=5$ we choose 39 radii $r_i=i/10$, $i=1,\ldots,39$. For each one we form $H_i=s(r_i,5)K$ from Eq.~\eqref{eq:pauli}. The circuit prepares a normalized trial state $\ket{\phi(\theta)}$. Its energy is
+\begin{equation}
+ \mathcal{E}_i(\theta)=
+ \langle\phi(\theta)|H_i|\phi(\theta)\rangle\ge E_0(r_i,5).
+\end{equation}
+This inequality follows because the mean energy is an average of the eigenvalues, weighted by the probabilities of the corresponding eigenstates. The optimizer tries to bring this mean down to the lowest eigenvalue.
+
+Starting from $\ket{0000}$, we apply four layers of single-qubit $R_y$ rotations. Between consecutive layers we apply controlled-$Z$ gates to all six qubit pairs. Each rotation has its own angle. The circuit can reach the exact answer using only the last layer, with angles $\pm\pi/2$ chosen according to the four signs.
+
+We restart every fit with the same 16 angles drawn uniformly from $[-\pi,\pi]$ using NumPy's default generator with seed 50. No fitted angles pass between radii. SciPy's sequential least squares programming optimizer uses a tolerance of $10^{-12}$ and at most 1,000 iterations. Qiskit supplies the statevector for each trial, and a matrix product gives the mean energy without sampling noise.
+
+\section{Results}
+The fits use 25,761 energy evaluations. Each call computes the mean for one set of trial angles. At all 39 radii the VQE and dense energies agree to eight decimal places (Table~\ref{tab:scan}).
+
+\begin{localtable}
+\caption{Selected energies for $M=5$. We compute $\epsilon=|E_{\rm VQE}-E_{\rm dense}|$ before rounding.}\label{tab:scan}
+\begin{tabular}{rrrrr}
+\toprule
+$r$ & $E_{\rm dense}$ & $E_{\rm VQE}$ & $\epsilon$ & Calls\\
+\midrule
+0.1 & 0.22168853 & 0.22168853 & $3.66\times10^{-14}$ & 544\\
+0.8 & 0.13991230 & 0.13991230 & $4.59\times10^{-13}$ & 629\\
+1.0 & 0.13428172 & 0.13428172 & $7.38\times10^{-14}$ & 646\\
+2.5 & 0.11675014 & 0.11675014 & $8.79\times10^{-14}$ & 680\\
+3.9 & 0.11111655 & 0.11111655 & $2.39\times10^{-14}$ & 697\\
+\bottomrule
+\end{tabular}
+\end{localtable}
+
+\clearpage
+\renewcommand{\baselinestretch}{1.00}\normalsize
+\twocolumn[{
+\wideplot{scan}{(a) Solid curve from Eq.~\eqref{eq:ground} and 39 independent fits at $M=5$. The dashed line marks the $M=0$ limit. (b) Absolute energy differences on a logarithmic scale in model units. The largest occurs at $r=0.8$.}{fig:scan}
+}]
+The minimum falls from $0.22168853$ to $0.11111655$ across the scan (Fig.~\ref{fig:scan}a). Dividing by $s$ removes this trend. The median residual is $5.70\times10^{-14}$ and the maximum is $4.59\times10^{-13}$ (Fig.~\ref{fig:scan}b). These residuals describe noiseless simulation with one initialization. Hardware uncertainties remain untested.
+
+\subsection*{What sets the nonzero minimum?}
+As a control we assign each squared momentum its own two qubits. The space grows from $2^4=16$ to $4^3=64$ dimensions. Now $\ket{+{-}}^{\otimes 3}$ minimizes all three terms at once, giving $E_0=0$ for every $r$ and $M$. The positive minimum in the four-qubit calculation comes from the shared register. Even with the source removed, the four-qubit energy remains $\pi/32$.
+
+\section{Physical interpretation}
+\subsection*{Mass and radius enter together}
+Equation~\eqref{eq:ground} depends only on $M/r$. Doubling $M$ while holding $r$ fixed has the same effect as halving $r$ at fixed $M$. Doubling both leaves the energy unchanged. For $M>0$ the logarithmic response is
+\begin{equation}
+ \frac{\partial\ln E_0}{\partial\ln M}
+ =-\frac{\partial\ln E_0}{\partial\ln r}
+ =\frac{M}{4(2r+M)} .
+\end{equation}
+A single ground energy cannot distinguish a change in source mass from a change in radius. Ratios of levels remove the common scale altogether.
+
+\subsection*{Which radius describes a sphere?}
+The fourth root in Eq.~\eqref{eq:scale} is an assumption. For a Schwarzschild spatial slice in isotropic coordinates, the metric is $\gamma_{ab}=\psi^4\delta_{ab}$, so its inverse carries $\psi^{-4}$~\cite{geometry}. The inverse metric alone does not produce the fourth root used here.
+
+If we identify $r$ with isotropic radius, the area of a sphere is $4\pi R^2$ with
+\begin{equation}
+ R=r\left(1+\frac{M}{2r}\right)^2 .
+\end{equation}
+\newpage
+The areal radius $R$ reaches its minimum $2M$ at $r=M/2$. Smaller isotropic radii trace a second exterior branch on this slice. The scan does not follow a particle through the horizon.
+
+For example, at $M=5$ the inputs $r=2$ and $r=3.125$ both give $R=10.125$. Yet Eq.~\eqref{eq:ground} assigns the first a ground energy $(5/4)^{1/4}$ times the second, a difference of $5.74\%$. This analytic comparison shows why the plotted curve cannot be interpreted as a function of sphere area alone.
+
+\section{Conclusion and outlook}
+Sharing qubits selects the ground state and fixes a positive kinetic minimum. The radial factor scales its energy. Direct enumeration solves this problem in a product basis, so the VQE test establishes no computational advantage.
+
+The next step is to let the wavefunction vary between two spherical walls and move them at fixed proper separation. A wave cavity allows a test with frequency ratios, which cancel any common scale. Rotation introduces a comparison between opposite angular momenta. Radiation requires a separate calculation of field occupations.
+
+\subsection*{Reproducibility}
+The \href{https://github.com/Tihulu/400-Project-METU/blob/main/study/Ground-State-Energy.ipynb}{notebook} builds the Hamiltonian and checks the results. The \href{https://github.com/Tihulu/400-Project-METU/blob/main/study/paper/figures.py}{figure script} verifies both spectra and reads the \href{https://github.com/Tihulu/400-Project-METU/blob/main/further/PHYS400-39-radius.csv}{39 saved fits}. The \href{https://github.com/Tihulu/400-Project-METU/tree/main/2022}{implementation archive} records the origin of the register layout.
+
+\begingroup\small
+\begin{thebibliography}{3}
+\setlength{\itemsep}{2pt}
+\bibitem{vqe} A. Peruzzo et al., A variational eigenvalue solver on a photonic quantum processor, \href{https://doi.org/10.1038/ncomms5213}{Nat. Commun. \textbf{5}, 4213} (2014).
+\bibitem{model} R. Dhaulakhandi and B. K. Behera, Quantum Simulation of Hawking Radiation Using VQE Algorithm on IBM Quantum Computer (2021), Eq.~(5).
+\bibitem{geometry} B. Br\"ugmann, Adaptive mesh and geodesically sliced Schwarzschild spacetime in 3+1 dimensions, \href{https://doi.org/10.1103/PhysRevD.54.7361}{Phys. Rev. D \textbf{54}, 7361} (1996).
+\end{thebibliography}\endgroup
+\end{document}
+

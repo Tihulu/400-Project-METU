@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-only
-"""Run the built homepage in Playwright Chromium. Set CHROMIUM to override the browser."""
+"""Test the released bilingual study and paper reader. Set CHROMIUM to override the browser."""
+import math
 import os
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -7,101 +8,102 @@ from playwright.sync_api import sync_playwright
 WEB = Path(__file__).resolve().parents[1]
 
 
-def check(browser, width, slug):
-    tr = slug == 'tr'
-    page = browser.new_page(viewport={'width': width, 'height': 850}, reduced_motion='reduce')
+def exercise(browser, page_name, width):
+    tr = page_name == "tr"
+    page = browser.new_page(viewport={"width": width, "height": 900}, reduced_motion="reduce")
     errors = []
-    page.on('pageerror', lambda e: errors.append(str(e)))
-    page.on('requestfailed', lambda req: errors.append(req.url[:120]))
-    page.set_default_timeout(25000)
-    page.goto((WEB / (slug + '.html')).as_uri(), timeout=90000)
-    page.evaluate('document.fonts.ready')
-    assert page.evaluate('document.body.scrollWidth <= innerWidth')
-    assert page.evaluate('document.querySelectorAll("[id]").length === new Set([...document.querySelectorAll("[id]")].map(e=>e.id)).size')
-    assert page.locator('#ph-chart circle').count() == 41
-    assert page.locator('#ph-steps details').count() == 5
-
-    def picked():
-        return float(page.locator('#ph-picked').text_content().replace(',', '.'))
-
-    assert picked() == 0.13428172
-    page.locator('#ph-original').click()
-    assert picked() == 0.04463915
-    page.locator('#ph-half').check()
-    assert picked() == 0.02231957
-    page.locator('#ph-reverse').check()
-    assert picked() < 0.001
-    page.locator('#ph-fresh').check()
-    assert picked() == 0.13428172
-    page.locator('#ph-half').uncheck()
-    assert picked() == 0.26856345
-    page.locator('#ph-radius').press('Home')
-    assert picked() == 0.44337707
-    page.locator('#ph-reset').click()
-    assert picked() == 0.13428172
-    assert page.evaluate("""() => {
-        const input = document.getElementById('ph-radius');
-        for (const [i,row] of study.normalization.entries()) {
-          input.value=i+1;
-          input.dispatchEvent(new Event('input'));
-          const value=Number(document.getElementById('ph-picked').textContent.replace(',','.'));
-          if(Math.abs(row.dense-value)>5.1e-9) return false;
-        }
-        return true;
-    }""")
-    page.locator('#ph-next').click()
-    for i in [3, 4, 5, 1]:
-        page.locator('#ph-next').evaluate('e=>e.click()')
-        assert page.locator('#ph-steps details[open] summary span').all_text_contents() == [str(i)]
-    assert page.locator('#studies .ph-path').count() == 7
-    for route in page.locator('.ph-path').all():
-        route.locator('summary').evaluate('e=>{if(!e.parentElement.open)e.click()}')
-        page.evaluate('new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve())))')
-        assert page.locator('.ph-path[open]').count() == 1
-        assert route.locator('ol li').count() == 3
-        assert route.locator('.ph-route').is_visible()
-        assert route.locator('.ph-route').evaluate("""e => {
-            const box=e.getBoundingClientRect();
-            return box.right <= innerWidth+1 && box.bottom <= document.getElementById("papers").getBoundingClientRect().top+1;
-        }""")
-    print(width, slug, 'energy and study controls passed', flush=True)
-    for paper, count in [('corrected', 3), ('shell', 8), ('cavities', 6), ('kerr', 4)]:
-        card = page.locator('#pdf-' + paper)
-        expected = card.get_attribute('data-paper-file')
-        assert expected == ('shell-tr' if tr and paper == 'shell' else paper)
-        pdf = card.locator('.pr-cover').get_attribute('href')
-        assert (WEB / pdf).read_bytes().startswith(b'%PDF')
-        card.locator('.pr-cover').click()
-        page.locator('#paper-reader[open]').wait_for()
-        assert page.locator('#pr-save').get_attribute('href') == pdf
-        for index in range(1, count+1):
-            if index > 1:
-                page.locator('#pr-next').evaluate('el=>el.click()')
-            page.locator('#pr-page').evaluate('el=>el.decode()')
-            assert page.locator('#pr-page').get_attribute('src') == f'papers/{expected}-{index}.webp'
-            assert page.locator('#pr-pdf').get_attribute('href') == pdf + '#page=' + str(index)
-        assert page.locator('#pr-next').is_disabled()
-        page.keyboard.press('ArrowLeft')
-        assert page.locator('#pr-pdf').get_attribute('href').endswith('#page='+str(count-1))
-        page.locator('#pr-more').click()
-        assert '125' in page.locator('#pr-fit').text_content()
-        page.keyboard.press('Escape')
-        page.wait_for_function("!location.hash.startsWith('#pdf-') && !document.querySelector('dialog[open]')")
-    page.locator('#present').click()
-    assert page.locator('#deck[open]').count() == 1
-    assert page.locator('#number').text_content() == '01 / 50'
-    page.keyboard.press('Escape')
-    page.locator('#study-thermal summary').evaluate('e=>{if(!e.parentElement.open)e.click()}')
-    page.locator('#study-thermal .btn').click()
-    page.locator('#thermal-vqe').wait_for()
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.on("requestfailed", lambda req: errors.append(req.url) if "ERR_FILE_NOT_FOUND" in (req.failure or "") else None)
+    root = (WEB / (page_name + ".html")).as_uri()
+    page.goto(root)
+    page.evaluate("document.fonts.ready")
+    assert page.locator("html").get_attribute("lang") == ("tr" if tr else "en")
+    assert "2022" not in page.locator("main").inner_text()
+    assert "University of Cologne" in page.locator("main").text_content()
+    assert page.locator('role=tab').count() == 5
+    assert len(page.evaluate("JSON.parse(document.getElementById('fit-data').textContent)")) == 39
+    page.locator(".hero .primary").click()
+    assert page.url.endswith("#study")
+    assert page.locator("#prev").is_disabled()
+    for i in range(1, 6):
+        assert page.locator("#p" + str(i)).is_visible()
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        if i == 1:
+            page.locator("#radius").press("End")
+            assert "3.9" in page.locator("#p1 output.r").inner_text().replace(",", ".")
+            page.locator("#radius").press("Home")
+            assert "1.129050" in page.locator("#scale").inner_text().replace(",", ".")
+            page.evaluate("let r = document.getElementById('radius'); r.value = 10; r.dispatchEvent(new Event('input'))")
+        if i == 3:
+            for j, mask in enumerate([0, 2, 1, 3]):
+                page.locator("#weights button").nth(j).click()
+                cells = page.locator("#matrix").evaluate("m=>[...m.children].flatMap((c,j)=>c.classList.contains('lit')?[j]:[])")
+                assert cells == [6+row*5+(row ^ mask) for row in range(4)]
+        if i == 4:
+            for n in range(16):
+                value = page.evaluate("""n=>{
+                    const buttons = [...document.querySelectorAll('#signs button')];
+                    buttons.forEach((b,j)=>{if((b.textContent === '−') !== Boolean(n & (8 >> j))) b.click()});
+                    return document.getElementById('energy').textContent;
+                }""", n)
+                signs = [1-2*int(bit) for bit in f"{n:04b}"]
+                costs = sum((3+a+2*b+2*a*b)//2 for a,b in zip(signs,signs[1:]))
+                assert value.startswith(f"E = {costs} ×")
+            page.locator("#minimum").click()
+            assert "0.13428172" in page.locator("#energy").inner_text().replace(",", ".")
+        if i == 5:
+            assert page.locator("#result circle").count() == 40
+            assert page.locator("#scan").input_value() == "10"
+            for j in range(1, 40):
+                actual = page.evaluate("""j=>{
+                    const slider = document.getElementById('scan');
+                    slider.value = j; slider.dispatchEvent(new Event('input'));
+                    return document.getElementById('fit').textContent;
+                }""", j)
+                assert abs(float(actual.replace(",", ".")) - math.pi/32*(1+25/j)**.25) < 5.1e-10
+            page.locator("#views button").nth(1).click()
+            assert "10⁻¹⁵" in page.locator("#result").text_content()
+        page.locator("#next").click()
+    assert page.url.endswith("#studies")
+    assert page.locator("#study-shell a").get_attribute("href").endswith("#geometry")
+    assert page.locator("#studies a.go").count() == 3
+    page.locator(".langs a:not([aria-current])").click()
+    page.wait_for_load_state()
+    assert page.locator("#p5").is_visible()
+    assert page.locator("#scan").input_value() == "39"
+    assert page.locator("#views button").nth(1).get_attribute("aria-pressed") == "true"
+    page.goto(root + "#papers")
+    for key, count in (("energy", 3), ("shell", 8), ("cavities", 6), ("kerr", 4)):
+        page.locator(f"#pdf-{key} .pr-cover").click()
+        assert page.locator("#paper-reader").is_visible()
+        for j in range(1, count+1):
+            page.locator("#pr-page").evaluate("img=>img.decode()")
+            assert page.locator("#pr-page").get_attribute("src").endswith(f"-{j}.webp")
+            if j < count:
+                page.keyboard.press("ArrowRight")
+        assert page.locator("#pr-next").is_disabled()
+        page.keyboard.press("Escape")
+        page.wait_for_url("**#papers")
+    page.goto(root + "#pdf-corrected")
+    page.locator("#paper-reader[open]").wait_for()
+    assert "Ground-State-Energy.pdf" in page.locator("#pr-pdf").get_attribute("href")
+    page.keyboard.press("Escape")
+    page.wait_for_url("**#papers")
+    page.goto(root + "#corrected")
+    page.wait_for_url("**#study")
+    page.goto(root + "?skyMass=star#sky-lab")
+    page.wait_for_url("**/reference" + (".tr" if tr else "") + ".html?skyMass=star#sky-lab")
+    page.locator("#sky-lab").wait_for(state="attached")
     assert not errors, errors
-    print(width, slug, 'all reader pages, original slides and thermal experiment passed', flush=True)
     page.close()
+    print(page_name, width, "OK", flush=True)
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     with sync_playwright() as pw:
-        browser = pw.chromium.launch(executable_path=os.environ.get('CHROMIUM'))
-        for test in [(1280, 'index'), (390, 'tr')]:
-            check(browser, *test)
+        browser = pw.chromium.launch(executable_path=os.getenv("CHROMIUM"))
+        for page_name in ("index", "tr"):
+            for width in (1280, 360):
+                exercise(browser, page_name, width)
         browser.close()
+

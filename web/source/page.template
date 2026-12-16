@@ -1,47 +1,64 @@
 <!doctype html>
 <html lang="LANG"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>«A particle in curved space|Eğri uzayda bir parçacık» · Çağıl Benibol · University of Cologne</title>
-<meta name="description" content="«Explore the corrected 2022 four-qubit experiment. Test two fixes over 39 radii, follow the related experiments and read the papers.|2022’deki dört kübitli deneyi adım adım incele. İki düzeltmeyi 39 yarıçapta dene, bağlantılı deneylere geç ve makaleleri oku.»">
+<title>«Technical reference|Teknik kılavuz» · Çağıl Benibol · University of Cologne</title>
+<meta name="description" content="«Explore the four-qubit Hamiltonian, compare its spectrum with circuit estimates and reproduce the calculations in Python.|Dört kübitli Hamiltonyeni incele, spektrumu devreden elde edilen tahminlerle karşılaştır ve hesapları Python’da tekrarla.»">
 <meta name="theme-color" content="#070a10"><link rel="icon" href="orbit.svg">
 <link rel="stylesheet" href="type.css"><link rel="stylesheet" href="math.css"><link rel="stylesheet" href="lab.css">
 <link rel="stylesheet" href="stellar.css"><script defer src="stellar.js"></script><script defer src="lab-data.js"></script><script defer src="lab.js"></script>
-<link rel="stylesheet" href="home.css"><link rel="stylesheet" href="reader.css">
-<script defer src="home.js"></script><script defer src="reader.js"></script></head>
+<link rel="stylesheet" href="reference.css"></head>
 <body>
-<a class="skip" href="#corrected">«Skip to the correction|Düzeltmeye geç»</a>
+<a class="skip" href="#explore">«Skip to reference|Kılavuza geç»</a>
 <header><div class="wrap bar">
-<a class="brand" href="#top"><img src="orbit.svg" width="40" height="40" alt=""><div><b>«Curved|Eğri»</b> <span>«Space|Uzay»</span></div></a>
-<nav id="menu"><a href="#corrected">«2022 correction|2022 düzeltmesi»</a><a href="#studies">«Studies|Deneyler»</a><a href="#papers">«Papers|Makaleler»</a><a href="#explore">«Tools|Araçlar»</a><a href="#runs">«Archive|Arşiv»</a><a href="#notebooks">«Notebooks|Defterler»</a></nav>
-<div class="tools"><div class="lang"><a lang="en" href="./">EN</a><i></i><a lang="tr" href="tr.html">TR</a></div>
+<a class="brand" href="«index.html|tr.html»#study"><img src="orbit.svg" width="40" height="40" alt=""><div><b>«Curved|Eğri»</b> <span>«Space|Uzay»</span></div></a>
+<nav id="menu"><a href="«index.html|tr.html»#study">«Study|Çalışma»</a><a href="#explore">«Index|İçindekiler»</a><a href="#model">«Model|Model»</a><a href="#guide">«Code|Kod»</a><a href="#notebooks">«Notebooks|Defterler»</a><a href="#archive-links">«Archive|Arşiv»</a></nav>
+<div class="tools"><div class="lang"><a lang="en" href="reference.html">EN</a><i></i><a lang="tr" href="reference.tr.html">TR</a></div>
 <a class="github" href="REPO_URL" aria-label="GitHub">ICON(github)<span>GitHub</span></a>
 <button id="burger" aria-controls="menu" aria-expanded="false" aria-label="«Navigation|Gezinme»">ICON(menu)</button></div>
 </div></header>
 <main id="top">
-HOME_CONTENT
-PAPER_READER
-<section id="explore" class="wrap ph-chapter" aria-labelledby="ph-all">
-<div class="eyebrow"><span></span>«04 / Full lab|04 / Tüm araçlar»</div>
-<h2 id="ph-all">«Explore the model and the archive|Modeli ve arşivi keşfet»</h2>
-<p class="ph-lede">«Use the controls below to repeat the calculations. The 2022 poster and slides retain the original curves so you can trace the discrepancy.|Aşağıdaki araçlarla hesapları tekrarla. Farkın kaynağını izleyebilmen için 2022’deki poster ve slaytlarda ilk eğriler korunuyor.»</p>
-<div class="ph-links">
-<button type="button" id="present">ICON(play)«SLIDECOUNT-slide presentation|SLIDECOUNT slaytlık sunum»</button>
-<a href="#model">«Model|Model»</a>
+<section id="explore" class="wrap" aria-labelledby="ph-all">
+<a class="ref-back" href="«index.html|tr.html»#study">← «Back to the study|Çalışmaya dön»</a>
+<div class="ref-heading">
+<h1 id="ph-all">«Technical reference|Teknik kılavuz»</h1>
+<button type="button" id="present">ICON(play)«Open presentation · SLIDECOUNT slides|Sunumu aç · SLIDECOUNT slayt»</button>
+</div>
+<p class="ref-intro">«Change the mass or radius in the model below. Then trace the energy from the Hamiltonian to the measurements on four qubits.|Aşağıdaki modelde kütleyi veya yarıçapı değiştir. Ardından enerjinin Hamiltonyenden başlayıp dört kübit üzerindeki ölçümlerle nasıl hesaplandığını izle.»</p>
+<div class="ref-index">
+<div>
+<h2>«Model and method|Model ve yöntem»</h2>
+<a href="#model">«Mass, radius and energy|Kütle, yarıçap ve enerji»</a>
 <a href="#paper">«Hamiltonian|Hamiltonyen»</a>
-<a href="#equations">«Pauli terms|Pauli terimleri»</a>
-<a href="#runs">«2022 results|2022 sonuçları»</a>
-<a href="#measurements">«Measurements|Ölçümler»</a>
-<a href="#further">«Further experiments|Ek deneyler»</a>
+<a href="#equations">«Pauli decomposition|Pauli ayrışımı»</a>
+<a href="#check">«Exact and variational energies|Tam ve varyasyonel enerjiler»</a>
+<a href="#measurements">«Measurement uncertainty|Ölçüm belirsizliği»</a>
+</div>
+<div>
+<h2>«Related experiments|Bağlantılı deneyler»</h2>
+<a href="#further">«Alternative Hamiltonians|Alternatif Hamiltonyenler»</a>
+<a href="#particle-lab">«Particle energy|Parçacık enerjisi»</a>
+<a href="#packet-lab">«Wave packets|Dalga paketleri»</a>
 <a href="#hawking-lab">«Hawking radiation|Hawking ışınımı»</a>
-<a href="#particle-lab">«Wave packets|Dalga paketleri»</a>
 <a href="#sky-lab">«Observations|Gözlemler»</a>
+</div>
+<div>
+<h2>«Code and results|Kod ve sonuçlar»</h2>
+<a href="#simulation-map">«Equations and programs|Denklemler ve programlar»</a>
 <a href="#quantum-bridge">«Quantum circuits|Kuantum devreleri»</a>
-<a href="#guide">«Theory and code|Kuram ve kod»</a>
+<a href="#guide">«Python walkthrough|Adım adım Python»</a>
 <a href="#notebooks">«Notebooks|Defterler»</a>
-<a href="#presentation-shell">«Shell results|Kabuk sonuçları»</a>
+<div class="ref-shell"><a href="lab/«index.html|tr.html»">«Shell model|Kabuk modeli»</a> · <a href="#presentation-shell" aria-label="«Shell results, slides 49 and 50|Kabuk sonuçları, 49. ve 50. slaytlar»">«Slides 49–50|Slayt 49–50»</a></div>
+</div>
+</div>
+<details id="archive-links">
+<summary>«Historical records and error analysis · 2022|Eski kayıtlar ve hata analizi · 2022»</summary>
+<p>«The original curves below used doubled Pauli coefficients and carried the scale factor from one radius to the next. The study uses the intended coefficients and rebuilds the Hamiltonian at each radius.|İlk eğrilerde Pauli katsayıları iki katına çıkmış ve her yarıçapın ölçek çarpanı bir sonraki adıma taşınmıştı. Çalışmada doğru katsayıları kullanıyor ve Hamiltonyeni her yarıçapta yeniden kuruyoruz.»</p>
+<div><a href="#normalization">«Check both errors|İki hatayı incele»</a>
+<a href="#runs">«Original runs|İlk hesaplar»</a>
 <a href="ROOT_URLProject%20poster%20400.pdf">«Original poster|İlk poster» · PDF</a>
-<a href="ROOT_URLEstimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf">«2022 slides|2022 slaytları» · PDF</a>
-</div></section>
+<a href="ROOT_URLEstimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf">«Original slides|İlk sunum» · PDF</a></div>
+</details>
+</section>
 <section id="model" class="wrap">
 <div class="lab">
 <div class="labhead"><div class="flex">ICON(wave)<h2>«Model parameters|Model parametreleri»</h2></div><button id="reset">ICON(reset)«Reset|Sıfırla»</button></div>

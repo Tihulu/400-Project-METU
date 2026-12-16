@@ -2,7 +2,7 @@
 
 **Çağıl Benibol** · [University of Cologne](https://physik.uni-koeln.de/en/) · Fizik yüksek lisans öğrencisi · [English](README.md)
 
-[2022’deki yarıçap taramasında](../2022/README.tr.md) yarıçap, enerjinin ölçeğini belirliyordu. Bu deneyde parçacık iki küresel duvar arasında hareket ediyor. İki duvarı birlikte kaydırdığımda enerjinin nasıl değiştiğini hesaplıyorum.
+[İlk modelde](../study/README.tr.md) yarıçap yalnızca enerji ölçeğini belirler. Bu deneyde parçacık iki küresel duvar arasında hareket edebiliyor. Duvarları aralarındaki öz uzaklığı sabit tutarak birlikte kaydırdığımızda temel durum enerjisi nasıl değişir?
 
 | | Etkileşimli laboratuvar | Sekiz sayfalık rapor | Çalıştırılmış defter |
 |---|---|---|---|

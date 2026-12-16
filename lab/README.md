@@ -2,7 +2,7 @@
 
 **Çağıl Benibol** · MSc student in Physics, [University of Cologne](https://physik.uni-koeln.de/en/) · [Türkçe](README.tr.md)
 
-In the [2022 radius scan](../2022/), the radius sets the energy scale. Here I let the particle move between two spherical walls and calculate how the energy changes when I move both walls together.
+In the [four-qubit model](../study/README.md), the radius sets the energy scale. Here the particle can move between two spherical walls. What happens to its ground energy if we move both walls while keeping their proper separation fixed?
 
 | | Interactive lab | Eight-page report | Executed notebook |
 |---|---|---|---|

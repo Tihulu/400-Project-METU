@@ -2,7 +2,9 @@
 
 **Çağıl Benibol** · University of Cologne
 
-**English** · [Türkçe](README.tr.md)
+**English** · [Türkçe](README.tr.md) · [Home](../README.md)
+
+In the [first model](../study/README.md), the radius only sets the energy scale. In the [spherical shell](../lab/README.md), the particle can move between two walls. Here we explore two changes separately. Replace the particle with a field and ask which waves reveal the geometry. Keep the particle and ask how a rotating source changes its energy.
 
 | Study | Interactive guide | Notebook | Paper |
 |---|---|---|---|

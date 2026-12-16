@@ -1,18 +1,16 @@
-# Variational Quantum Estimation of the Ground-State Energy of a Test Particle in a Schwarzschild-Inspired Geometry
+# Çalıştırılmış Jupyter defterleri
 
-**Çağıl Benibol** · [University of Cologne](https://physik.uni-koeln.de/en/) · Fizik yüksek lisans öğrencisi
+**Çağıl Benibol** · [University of Cologne](https://physik.uni-koeln.de/en/) · Fizik yüksek lisans öğrencisi · [English](README.md) · [Ana sayfa](../README.tr.md)
 
-Önce [düzeltilmiş yarıçap taramasını](../2022/README.tr.md) incele. Ardından aşağıdaki defterlerle parçacık hareketini, alan modlarını ve gökbilim verilerini araştırabilirsin.
+**[Temel durum enerjisi hesabıyla başla](../study/Ground-State-Energy.tr.ipynb)** · [Kurulum](../study/README.tr.md#run) · [Makale (İngilizce PDF)](../study/paper/Ground-State-Energy.pdf)
 
 ## Kayıtlı sonuçlarıyla deneyler
 
-**[English](README.md)** · [2022 posteri](../Project%20poster%20400.pdf) · [Sunum](../Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf) · [Kuramsal açıklama](../docs/model.tr.md)
+1. **[Yarıçapı değiştir](../study/Ground-State-Energy.tr.ipynb).** Kinetik enerji matrisini kur, Pauli terimlerine ayır ve 39 yarıçap için simülasyon sonuçlarını kesin değerlerle karşılaştır.
+2. **[Parçacığı iki duvar arasına yerleştir](../lab/walkthrough.tr.ipynb).** Duvarlar arasındaki öz uzaklık aynı kalırken yerlerini değiştir. [3–8 kübitlik defterde](../lab/extended.tr.ipynb) ızgarayı sıklaştırıp sonuçları [laboratuvarda](https://tihulu.github.io/400-Project-METU/lab/tr.html) incele.
+3. **Deneyi değiştir.** [Alan modlarıyla](../2026/PHYS400-2026.tr.ipynb) iki küresel boşluğu ayırt etmeyi dene veya [Kerr geometrisinde](../2026/kerr/Kerr-VQE.tr.ipynb) parçacığın açısal momentumunu ters çevir.
 
-**[Temiz çalışmayı baştan sona izle](stellar.tr.ipynb).** Dört kübitli kabuk deneyini çalıştırıp enerjileri eV’ye çeviriyorum. Ardından altı kübitli foton moduna geçiyor, Gaia BH3’ün dört hız ölçümünü ve Sgr A* gölgesini inceliyorum. [Etkileşimli sürüm](https://tihulu.github.io/400-Project-METU/lab/tr.html#observations) aynı sayımları kullanıyor. Matrisin türetimi için [kabuk defterini](../lab/walkthrough.tr.ipynb) açabilirsin.
-
-[3–8 kübitlik defterde](../lab/extended.tr.ipynb) 11. bölüm aynı hesabı beş yöntemle denemeye açıyor. Burada sekiz tekrarın ortalamasını alıyorum. [Dört kübitli temel deneyde](../lab/walkthrough.tr.ipynb) 32 tekrarın ortancasını kullanıyorum. İki deneyi de [19 adımlı laboratuvarda](https://tihulu.github.io/400-Project-METU/lab/tr.html) inceleyebilirsin.
-
-2022 grafiğindeki sıçrama için [yarıçap taramasını](radius-study.tr.ipynb), devreyi kurmak için [bazlardan işlemciye giden defteri](bases-to-device.tr.ipynb), daha fazla kübit için [değişken genişlik deneyini](variable-width.tr.ipynb) açabilirsin.
+[Ölçülmüş kütlelerle yapılan hesapta](stellar.tr.ipynb) kabuk enerjilerini eV’ye çeviriyoruz. Ayrı bir hesapta altı kübitlik bir foton modunu inceliyoruz. [Etkileşimli sürümde](https://tihulu.github.io/400-Project-METU/lab/tr.html#observations) aynı ölçüm sonuçlarını kullanabilirsin.
 
 | Nereden başlamalı? | Neler deneyebilirsin? |
 |---|---|
@@ -28,7 +26,7 @@
 | **[Hangi Hamiltonyen?](hamiltonian-check.tr.ipynb)** | Makalenin (5), (11) ve (12) numaralı denklemlerini karşılaştır. Eski döngüyü kütleyi sıfırlayarak sına. Parçacığın eyleminden başlayıp küresel kabukta ayrı bir özdeğer problemi çöz. |
 | **[İkiye bölmek yeterli mi?](normalization.tr.ipynb)** | Eski Pauli katsayılarını ve döngüyü ayrı ayrı değiştir. Dört minimumu karşılaştır, düzeltilmiş Hamiltonyenle 39 bağımsız VQE hesabı yap. |
 | **[Dört mod mu, on altı konum mu?](modes.tr.ipynb)** | Dört modlu matrisi benzetimde kur. Örneklemeye dayalı kuantum köşegenleştirmede tek bir eksik konumun enerjiyi nasıl değiştirdiğini incele. |
-| **[Düşen elektronun enerjisi artar mı?](particle.tr.ipynb)** | Serbest düşen tek bir elektronla her yarıçapta durgun hazırlanan elektronları karşılaştır. Yerel enerjiyi ve sonsuzdaki gözlemciye göre enerjiyi hesapla. [Parçacığı ve uzaklığı değiştir](https://tihulu.github.io/400-Project-METU/tr.html#particle-lab) · [Hamiltonyenin Python kodu](../further/particle.py) |
+| **[Düşen elektronun enerjisi artar mı?](particle.tr.ipynb)** | Serbest düşen tek bir elektronla her yarıçapta durgun hazırlanan elektronları karşılaştır. Yerel enerjiyi ve sonsuzdaki gözlemciye göre enerjiyi hesapla. [Parçacığı ve uzaklığı değiştir](https://tihulu.github.io/400-Project-METU/reference.tr.html#particle-lab) · [Hamiltonyenin Python kodu](../further/particle.py) |
 
 **Denklemleri okurken.** Numaralar [Dhaulakhandi ve Behera’nın makalesinden](https://arxiv.org/pdf/2112.15508#page=2). $M$ kaynak kütlesi, $r$ yarıçap parametresi, $K$ dört kübitli kinetik enerji matrisi. 5. denklem enerjiyi tanımlıyor. 11’de içteki yarım çarpanlar kayboluyor. 12. denklem 11 ile aynı operatörü ölçüme uygun biçimde veriyor. 5 ile karşılaştırırken katsayıları yarıya indiriyorum.
 
@@ -45,20 +43,22 @@ Dört kübit için $k_0=\lambda_{\min}(K)=\pi/16$. Burada $i$ seçilen taramanı
 
 ### Grafikler nasıl okunur?
 
+[2022 posteri](../Project%20poster%20400.pdf) · [Sunum](../Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf) · [Kuramsal açıklama](../docs/model.tr.md)
+
 | Hesap | Operatör veya çıktı | Sayıyı nasıl buluyorum? |
 |---|---|---|
-| [Poster eğrisi](https://tihulu.github.io/400-Project-METU/tr.html#model) | $E_i=s_i k_0$ | Seçilen ızgaranın en küçük özdeğeri. Dört kübitte 16 X işaret düzenini tek tek de deneyebilirim. |
-| [Denklem 12, tek adım](https://tihulu.github.io/400-Project-METU/tr.html#check) | $2s_i k_0$ | Özgün sekiz katsayıyla yalnızca o yarıçap için hesaplanan minimum. |
-| [2022 döngüsü](https://tihulu.github.io/400-Project-METU/tr.html#runs) | $2k_0\prod_{j=1}^i s_j$ | Birikimli matrisin kesin minimumu. Kırmızı noktalar kayıtlı grafiklerden okuduğum VQE tahminleri. |
-| [Yalnızca katsayıları yarıya indir](https://tihulu.github.io/400-Project-METU/tr.html#check) | $k_0\prod_{j=1}^i s_j$ | Bu kontrolde geçmiş çarpanları korudum. Kütle sıfırken bile her yeni adım enerjiyi yarıya indiriyor. |
+| [Poster eğrisi](https://tihulu.github.io/400-Project-METU/reference.tr.html#model) | $E_i=s_i k_0$ | Seçilen ızgaranın en küçük özdeğeri. Dört kübitte 16 X işaret düzenini tek tek de deneyebilirim. |
+| [Denklem 12, tek adım](https://tihulu.github.io/400-Project-METU/reference.tr.html#check) | $2s_i k_0$ | Özgün sekiz katsayıyla yalnızca o yarıçap için hesaplanan minimum. |
+| [2022 döngüsü](https://tihulu.github.io/400-Project-METU/reference.tr.html#runs) | $2k_0\prod_{j=1}^i s_j$ | Birikimli matrisin kesin minimumu. Kırmızı noktalar kayıtlı grafiklerden okuduğum VQE tahminleri. |
+| [Yalnızca katsayıları yarıya indir](https://tihulu.github.io/400-Project-METU/reference.tr.html#check) | $k_0\prod_{j=1}^i s_j$ | Bu kontrolde geçmiş çarpanları korudum. Kütle sıfırken bile her yeni adım enerjiyi yarıya indiriyor. |
 | [K’yı bir kez çöz](../notebooks/VQE.tr.ipynb) | $s_i\langle K\rangle_{\theta_*}$ | Her yöntem K’yı bir kez en aza indiriyor. Tüm çarpanlar pozitif olduğu için 39 noktada aynı sonucu ölçekliyorum. |
 | [39 bağımsız VQE hesabı](../notebooks/normalization.tr.ipynb) | $\langle s_i K\rangle_{\theta_i^*}$ | Her yarıçapta matrisi yeniden kurup SLSQP’yi aynı açılardan başlatıyorum. Her tahmini $s_i k_0$ ile karşılaştırıyorum. |
 
 **Çalıştırma adları ne anlama geliyor?** Devre açılarını SLSQP ve SPSA seçiyor. Defterimdeki grafiklerde Aer, örneklemeli aşamanın etiketi. İkinci aşamada bulunan açılardan başlayıp ideal durum vektörünün beklenti değerleriyle yeniden optimizasyon yapıyorum. Her iki aşama da benzetim. Döngünün kesin minimumunu bunlardan bağımsız hesaplıyorum.
 
-[Denklemler ve deneyler](https://tihulu.github.io/400-Project-METU/tr.html#simulation-map) · [Sunumda aç](https://tihulu.github.io/400-Project-METU/tr.html#presentation-equations) · [Tüm çıktılar](../docs/model.tr.md#simulation-map)
+[Denklemler ve deneyler](https://tihulu.github.io/400-Project-METU/reference.tr.html#simulation-map) · [Sunumda aç](https://tihulu.github.io/400-Project-METU/reference.tr.html#presentation-equations) · [Tüm çıktılar](../docs/model.tr.md#simulation-map)
 
-[Üç yarıçapta dene](https://tihulu.github.io/400-Project-METU/tr.html#equations)
+[Üç yarıçapta dene](https://tihulu.github.io/400-Project-METU/reference.tr.html#equations)
 
 **İki eski Python betiği için** ayrıca [İngilizce bir uygulama defteri](../examples/phys400/two-scripts.ipynb) hazırladım. 2022’de kullandığım Pauli katsayılarını doğrudan dosyalardan okuyup yeni hesaplarla karşılaştırıyorum. [Eski sürümler ve çalıştırma komutları](../examples/phys400/).
 
@@ -112,7 +112,7 @@ python -m jupyterlab lab/modes.tr.ipynb
 
 **[Hawking fotonlarını hangi teleskopla arardım?](observatory.tr.ipynb)** · [Gözlemevini aç](https://tihulu.github.io/400-Project-METU/observatory/tr.html). Radyo örneğinde 1 pc uzaktaki tek bir kaynaktan başlıyorum. SPI, COMPTEL ve EGRET için Galaksi içindeki ve evrendeki kara delik topluluklarına geçiyorum. Altı kübitli devreyi Bose dağılımıyla sınayıp aynı kütlede OGLE’nin üç mikro merceklenme sınırını hesaplıyorum. Sayısal örnekler için depo kökünde `python further/observatory.py` çalıştırabilirsin.
 
-**[Gökyüzü defterinde](sky.tr.ipynb)** skaler alandan fotonlara geçiyorum. İlksel kara deliklerin doğrudan yaydığı fotonların beklenen şiddetini [EGRET’in galaksi dışı gama ışını verilerindeki](../further/egret.csv) on enerji aralığında hesaplıyorum. [Kara delik kütlesini ve karanlık maddedeki payını değiştir](https://tihulu.github.io/400-Project-METU/tr.html#sky-lab). Modelin hangi aralıkta gözlenen arka plana yaklaştığını incele. Bu karşılaştırma tek başına Hawking ışımasının gözlendiğini göstermez.
+**[Gökyüzü defterinde](sky.tr.ipynb)** skaler alandan fotonlara geçiyorum. İlksel kara deliklerin doğrudan yaydığı fotonların beklenen şiddetini [EGRET’in galaksi dışı gama ışını verilerindeki](../further/egret.csv) on enerji aralığında hesaplıyorum. [Kara delik kütlesini ve karanlık maddedeki payını değiştir](https://tihulu.github.io/400-Project-METU/reference.tr.html#sky-lab). Modelin hangi aralıkta gözlenen arka plana yaklaştığını incele. Bu karşılaştırma tek başına Hawking ışımasının gözlendiğini göstermez.
 
 ## Sayımlardan ne öğrenebilirim?
 
@@ -122,13 +122,13 @@ $$
 \widehat n=\frac{1}{S}\sum_{n=0}^7 n\,c_n.
 $$
 
-[Grafikleri aç](https://tihulu.github.io/400-Project-METU/tr.html#measurements). $M\omega=0{,}12$ için ayar başına ölçüm sayısını 256’dan 4.096’ya çıkar. Ardından %1 okuma hatasını aç. Dağılım ne kadar daralıyor, ortanca hangi değere yaklaşıyor? [Açıklamayı ve ham sayımları incele](../further/README.tr.md#measurements).
+[Grafikleri aç](https://tihulu.github.io/400-Project-METU/reference.tr.html#measurements). $M\omega=0{,}12$ için ayar başına ölçüm sayısını 256’dan 4.096’ya çıkar. Ardından %1 okuma hatasını aç. Dağılım ne kadar daralıyor, ortanca hangi değere yaklaşıyor? [Açıklamayı ve ham sayımları incele](../further/README.tr.md#measurements).
 
 ## Kendi sayımlarımı hesaplayıcıda nasıl kullanırım?
 
-**[Qiskit defterinde](quantum-bridge.tr.ipynb)** iki devre kuruyorum. [Dört kübitli Gauss dalga paketinde](https://tihulu.github.io/400-Project-METU/tr.html#packet-lab) fazı değiştirip ters kuantum Fourier dönüşümünden sonra momentum modunun işaretine bak. [Altı kübitli foton devresinde](https://tihulu.github.io/400-Project-METU/tr.html#qsky-panel) en düşük basamaklı üç bit doluluğu veriyor. VQE eğitimini atlayıp açıları doğrudan $q=e^{-8\pi w}$ ile belirliyorum. Parçacığın enerjisini ve gökyüzü modelinin integralini klasik olarak hesaplıyorum.
+**[Qiskit defterinde](quantum-bridge.tr.ipynb)** iki devre kuruyorum. [Dört kübitli Gauss dalga paketinde](https://tihulu.github.io/400-Project-METU/reference.tr.html#packet-lab) fazı değiştirip ters kuantum Fourier dönüşümünden sonra momentum modunun işaretine bak. [Altı kübitli foton devresinde](https://tihulu.github.io/400-Project-METU/reference.tr.html#qsky-panel) en düşük basamaklı üç bit doluluğu veriyor. VQE eğitimini atlayıp açıları doğrudan $q=e^{-8\pi w}$ ile belirliyorum. Parçacığın enerjisini ve gökyüzü modelinin integralini klasik olarak hesaplıyorum.
 
-1. [Deneyi seç](https://tihulu.github.io/400-Project-METU/tr.html#quantum-bridge) ve `experiment.json` dosyasını deponun ana klasörüne indir.
+1. [Deneyi seç](https://tihulu.github.io/400-Project-METU/reference.tr.html#quantum-bridge) ve `experiment.json` dosyasını deponun ana klasörüne indir.
 2. [Betiği](../further/quantum_bridge.py) `python further/quantum_bridge.py experiment.json --out counts.json` komutuyla çalıştır. Qiskit’in `StatevectorSampler` benzetimi bilgisayarında çalışır.
 3. Ayarları değiştirmeden aynı panelde `counts.json` dosyasını içe aktar. Karşılaştırmayı tekrarlamak için iki dosyayı da sakla.
 
@@ -136,11 +136,11 @@ Gerçek işlemci kullanmak istersen [IBM ortamını](#ibm) kur, hesabını bilgi
 
 ## Deneyleri incele veya yeniden çalıştır
 
-[Etkileşimli rehber](https://tihulu.github.io/400-Project-METU/tr.html#guide) · [Kısa Python örneği](../web/vqe_example.py) · [Arşiv taramalarını karşılaştır](https://tihulu.github.io/400-Project-METU/tr.html#runs)
+[Etkileşimli rehber](https://tihulu.github.io/400-Project-METU/reference.tr.html#guide) · [Kısa Python örneği](../web/vqe_example.py) · [Arşiv taramalarını karşılaştır](https://tihulu.github.io/400-Project-METU/reference.tr.html#runs)
 
 Yirmi defterin de çıktıları kayıtlı. **Deneyler için `further/` klasörüyle birlikte deponun tamamını indir.** Yarıçap incelemesinde özgün defterdeki görselleri okuyup [beş hesaplama betiğini](../further/README.tr.md) içe aktarıyorum. Seçtiğim örnekleri defterde yeniden hesaplıyorum. Taramaların tamamını CSV dosyalarından okuyorum. 120 optimizasyonu, 13 farklı kübit sayısıyla yaptığım hesabı, 90 saçılma hesabını ve iki yeni ölçüm taramasını [bu komutlarla](../further/README.tr.md#beş-hesabı-yeniden-çalıştırma) tekrarlayabilirsin.
 
-**[Bazlardan işlemciye](bases-to-device.tr.ipynb)** defterinde her kod hücresinden önce uyguladığı denklem var. 1–3. bölümlerde osilatör ve ayrık Fourier ızgarası, 4–6. bölümlerde Pauli ayrışımı ve kesin çözüm, 7–9. bölümlerde devre optimizasyonu ve ölçüm, 10. bölümde yarıçap taraması inceleniyor. 3. bölüme geçmeden önce [tarayıcıda bağıl fazı değiştir](https://tihulu.github.io/400-Project-METU/tr.html#step-2).
+**[Bazlardan işlemciye](bases-to-device.tr.ipynb)** defterinde her kod hücresinden önce uyguladığı denklem var. 1–3. bölümlerde osilatör ve ayrık Fourier ızgarası, 4–6. bölümlerde Pauli ayrışımı ve kesin çözüm, 7–9. bölümlerde devre optimizasyonu ve ölçüm, 10. bölümde yarıçap taraması inceleniyor. 3. bölüme geçmeden önce [tarayıcıda bağıl fazı değiştir](https://tihulu.github.io/400-Project-METU/reference.tr.html#step-2).
 
 Altı kübitli okuma deneyi için Qiskit Aer 0.17.2’yi [kurulum listesine](requirements.txt) ekledim. Depo kökünde etkinleştirilmiş bir Python 3.12 ortamında şu komutları çalıştır.
 
