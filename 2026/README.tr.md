@@ -4,6 +4,8 @@
 
 [English](README.md) · **Türkçe**
 
+[İlk deneyde](https://tihulu.github.io/400-Project-METU/tr.html#study) yarıçap yalnızca enerji ölçeğini değiştiriyordu. [Küresel kabukta](https://tihulu.github.io/400-Project-METU/lab/tr.html#geometry) dalga fonksiyonu iki duvar arasına yayıldı. Şimdi bu duvarların arasına skaler bir alan yerleştirip farklı modların frekanslarını karşılaştırıyoruz.
+
 **[Eğri uzayda dalgalar · Etkileşimli laboratuvarı aç](https://tihulu.github.io/400-Project-METU/2026/cavities/?lang=tr)**
 
 Aynayı kaydır, Hamiltonyeni Pauli terimlerinden oluştur ve bir ölçüm simülasyonunda hangi frekansların iki geometriyi ayırt etmeye yaradığını dene.
