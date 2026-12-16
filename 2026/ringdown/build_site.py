@@ -89,6 +89,56 @@ def ensemble():
     return exp
 
 
+def replication():
+    """Compact replay data from freshly scored tables, with three-bit monitor counts."""
+    rep = {s: load('replication/' + s)
+           for s in ('summary', 'contrasts', 'resources', 'classical')}
+    rep['stress'] = load('gates/stress')
+    rep['trace'] = {}
+    votes = {}
+    with gzip.open(ROOT / 'replication/counts-vote.csv.gz', 'rt', encoding='utf-8', newline='') as f:
+        for r in csv.DictReader(f):
+            if r['role'] != 'monitor':
+                continue
+            bins = [int(r[f'v{i:03b}']) for i in range(8)]
+            assert sum(bins) == 9216
+            assert bins[0]+bins[1]+bins[2]+bins[4] == int(r['k'])
+            votes[int(r['mode']), int(r['seed']), int(r['step'])] = bins
+    rep['fields'] = ['u', 'v', 'rel_error', 'nearest', 'k_or_pauli_cost', 'vote_counts']
+    for r in sorted(load('replication/history'), key=lambda r: r['step']):
+        arm, m, seed, t = r['arm'], r['mode'], r['seed'], r['step']
+        seq = rep['trace'].setdefault(f'{m}-{arm}-{seed}', [])
+        assert len(seq) == t
+        row = [r[k] for k in ('u', 'v', 'rel_error', 'nearest')]
+        row.append(r['cost'] if arm == 'pauli' else r['k'])
+        if arm == 'vote' and t:
+            row.append(votes[m, seed, t])
+        seq.append(row)
+    assert len(votes) == 960 and len(rep['trace']) == 480
+    for s in rep['summary']:
+        hits = 0
+        for seed in range(301,349):
+            seq = rep['trace'][f"{s['mode']}-{s['arm']}-{seed}"]
+            assert len(seq) == 11
+            hits += int(seq[-1][2] <= .01 and seq[-1][3] == s['mode'])
+        assert hits == s['wins']
+    return rep
+
+
+def strain():
+    data = {s: load('strain/' + s) for s in ('summary', 'controls', 'profile')}
+    data['trace'] = {}
+    for r in load('strain/trace'):
+        data['trace'].setdefault(r['event'], []).append(
+            [r['time_ms'], round(r['H1'], 6), round(r['L1'], 6)])
+    assert all(len(seq) == 1024 for seq in data['trace'].values())
+    data['fields'] = ['time_ms', 'H1', 'L1']
+    data['notes'] = ('Derived GWOSC data · LIGO, Virgo and KAGRA · CC BY 4.0. '
+                     '10.7935/1g4j-2028 and 10.7935/82H3-HH23. Approximate whitening, '
+                     'bandpass and normalization to off-source RMS. Traces rounded to six decimals.')
+    return data
+
+
 def page_data():
     data = {s: load('data/' + s) for s in
             ('modes', 'convergence', 'branches', 'observations', 'sampling',
@@ -102,15 +152,18 @@ def page_data():
         'mass_detector_solar': 68.4, 'event_spin': .68, 'reference': 'qnm 0.4.4',
         'vqe': 'Qiskit Statevector BFGS with classical gradients. Finite-shot runs use Qiskit Aer.',
         'units': 'f Hz, gamma inverse seconds, tau ms. u_ref and v_ref are dimensionless frequencies.',
-        'observations': 'Published marginal summaries with no strain refit. See DOI fields.'}
+        'observations': 'Published marginals. See strain.profile separately for the exploratory GW250114 grid fit.'}
     assert all(r['positive'] == 0 for r in data['ancilla'] if not r['detune'])
     data['experiment'] = ensemble()
+    data['replication'] = replication()
+    data['strain'] = strain()
     return data
 
 
 def build():
     template = (ROOT / 'template.html').read_text(encoding='utf-8')
-    for file in ('style.css', 'optimizer.html', 'circuits.html', 'radial.html', 'app.js'):
+    for file in ('style.css', 'optimizer.html', 'circuits.html', 'radial.html', 'app.js',
+                 'replication.html', 'strain.html', 'replica.js'):
         path = ROOT / 'interactive' / file
         key = '__' + path.stem.upper() + '__'
         assert template.count(key) == 1
@@ -133,7 +186,7 @@ def render(embed=True, hosted=None):
                   "document.querySelectorAll('a.paper').forEach(x=>x.href=url);")
         html = html.replace('href="../../index.html', 'href="' + PROJECT + 'index.html')
         html = html.replace('href="../index.html', 'href="' + PROJECT + '2026/index.html')
-        html = html.replace('href="Kerr-Ringdown.zip"', 'href="' + PROJECT + '2026/ringdown/Kerr-Ringdown.zip"')
+        html = html.replace('href="Kerr-Ringdown.zip"', 'href="https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/2026/ringdown/Kerr-Ringdown.zip"')
     (ROOT / "Ringdown.html").write_text(html.replace('__PAPER__', script), encoding='utf-8')
 
 

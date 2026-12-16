@@ -1,0 +1,62 @@
+<section id="strain" class="section">
+<div class="eyebrow">02 &nbsp; / &nbsp; Public detector strain</div>
+<h2>What is in the recorded signal?</h2>
+<p class="lead">These traces come from the Hanford and Livingston detectors. Select a merger and a detector to compare the quarter second around the catalog time with nearby, equal-length windows. The quantum searches above use the Kerr equations alone. <a href="#profile-view">Jump to the one-mode fit for GW250114</a>.</p>
+<div class="block fresh">
+<div class="controls">
+<div><span class="tag">Merger</span><div class="toggle" role="group" id="strain-event" aria-label="Gravitational-wave event"><button data-i="0">GW250114</button><button data-i="1">GW150914</button></div></div>
+<div><span class="tag">Detector</span><div class="toggle" role="group" id="strain-site" aria-label="Detector"><button data-i="0">H1 · Hanford</button><button data-i="1">L1 · Livingston</button></div></div>
+</div>
+<div class="fresh-grid drill">
+<div>
+<h3>Filtered strain</h3>
+<small class="mt" id="strain-caption"></small>
+<svg class="chart" id="strain-trace" role="img" aria-label="Recorded whitened strain relative to catalog time in off-source RMS units"></svg>
+<div class="line"><label for="strain-t">Sample time</label><b class="numbers" id="strain-reading"></b></div>
+<input type="range" min="0" max="1023" value="512" id="strain-t">
+<small>Time zero is the sample nearest to the catalog GPS epoch. The curve joins 1,024 samples at 4,096 Hz. The detector clocks have no arrival-time correction here.</small>
+</div>
+<div>
+<h3>Mean square relative to controls</h3>
+<small class="mt">One event window and 22 nearby controls</small>
+<svg class="chart" id="strain-controls" role="img" aria-label="Normalized window mean square versus time offset, showing the event and the off-source windows"></svg>
+<div class="key"><span class="rust">● Event</span><span class="teal">○ Controls</span><span>Dashed · control median</span></div>
+<p class="mt" id="strain-ratio"></p>
+</div></div>
+<div class="math">P<sub>j</sub> = ∑<sub>i</sub> x<sub>ji</sub>² / 1,024 &nbsp; · &nbsp; R = P<sub>on</sub> / median(P<sub>off</sub>)</div>
+<p class="small">Here x is the filtered strain. The trace divides x by √median(P<sub>off</sub>). The event window contains the merger and its surroundings. This power ratio gives a descriptive comparison. It cannot establish a detection significance or separate 220 from 221.</p>
+<details><summary>Processing and data attribution</summary>
+<p>For each 16-second excerpt we estimate the noise power spectral density using Welch averages from the first and last four seconds, with one-second Hann segments and 50% overlap. Dividing by the square root of that spectrum gives approximate whitening. A taper rises from 35 to 50 Hz and falls from 335 to 350 Hz.</p>
+<div class="math">H(f) = W(f) / √S<sub>n</sub>(f) &nbsp; · &nbsp; x(t) = (h * strain)(t)</div>
+<p>We truncate the symmetric impulse response h to ±250 ms, apply a Tukey window and remove the DC response. This filter mixes earlier and later samples. The controls are centered 1 to 3.5 seconds before and after the event in steps of 0.25 seconds. Adjacent windows can share filtered noise.</p>
+<p>Processed from <a href="https://gwosc.org/">GWOSC</a> strain by LIGO, Virgo and KAGRA, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Data releases for <a href="https://doi.org/10.7935/1g4j-2028">GW250114</a> and <a href="https://doi.org/10.7935/82H3-HH23">GW150914</a>. The ZIP contains the original excerpts and processing code.</p>
+</details>
+</div>
+<div id="profile-view" class="block fresh">
+<div class="eyebrow">GW250114 &nbsp; / &nbsp; Exploratory strain fit</div>
+<h3>How sensitive is one damped oscillation to its start time?</h3>
+<p>We return to the calibrated samples before the display filter. We fit one decaying sinusoid with a common frequency and damping rate and separate amplitudes and phases for the two detectors. This classical grid search takes no frequencies from the Kerr solver or quantum circuits.</p>
+<div class="controls mt">
+<div><label class="tag" for="fit-det">Data</label><select id="fit-det"><option value="network">H1 + L1</option><option value="H1">H1</option><option value="L1">L1</option></select></div>
+<div><label class="tag" for="fit-size">Window</label><select id="fit-size"><option value="64">15.625 ms</option><option value="128" selected>31.25 ms</option><option value="256">62.5 ms</option></select></div>
+<div><label class="tag" for="fit-time">Start after peak</label><select id="fit-time"><option value="6">6 tM</option><option value="10.5" selected>10.5 tM</option><option value="15">15 tM</option><option value="20">20 tM</option></select></div>
+</div>
+<div class="math">h<sub>d</sub>(t) = e<sup>−γt</sup>[a<sub>d</sub> cos(2πft) + b<sub>d</sub> sin(2πft)] &nbsp; · &nbsp; τ = 1/γ</div>
+<div class="key" id="fit-key"></div>
+<div class="pair obs" id="fit-curves">
+<div><h3>Frequency · Hz</h3><svg class="chart" role="img" id="fit-f" aria-label="Grid frequency estimates by onset and window"></svg></div>
+<div><h3>Damping rate · s⁻¹</h3><svg class="chart" role="img" id="fit-gamma" aria-label="Grid damping estimates by onset and window"></svg></div>
+</div>
+<small>Circles show grid optima. The highlighted point uses your selected window and onset. Shading gives the published LVK 90% marginal intervals for their 10.5 t<sub>M</sub> one-mode fit. These are external benchmarks. The grid scan has no posterior intervals.</small>
+<p class="note" id="fit-report" aria-live="polite"></p>
+<p>The 12 network windows overlap. Changing the start can change the fitted decay rate considerably. A single damped sinusoid cannot determine an overtone or establish a test of general relativity. The control windows provide context for the fit score without assigning a detection significance.</p>
+<details><summary>Fit equations, timing and controls</summary>
+<p>As a sensitivity check, we injected the fitted 248 Hz, γ = 210 s⁻¹ network tone into each of the 22 control windows. With the same 31.25 ms length and 10.5 t<sub>M</sub> delay, the grid recovered 242–256 Hz and 170–250 s⁻¹. These ranges depend on the injected amplitudes and chosen noise samples. They have no confidence or credible level.</p>
+<p>The peak GPS times from <a href="https://doi.org/10.1103/kw5g-d732">LVK, supplementary Table II</a>, are 1420878141.2190118 s for H1 and 1420878141.2165165 s for L1. We start at the first sample on or after each peak plus the delay, with t<sub>M</sub> = 0.337 ms. A scan covers 120 to 400 Hz in 2 Hz steps and 50 to 800 s⁻¹ in 10 s⁻¹ steps.</p>
+<p>Second differences D remove linear drift from the data and both template columns within the window. We estimate the local covariance C of differenced data from overlapping windows in the outer four seconds at each end. A small diagonal term stabilizes the Cholesky factor L.</p>
+<div class="math">Dx<sub>j</sub> = x<sub>j+2</sub> − 2x<sub>j+1</sub> + x<sub>j</sub><br>LLᵀ = C + 10<sup>−8</sup> tr(C) I / (N − 2)<br>y<sub>d</sub> = L<sub>d</sub><sup>−1</sup>D x<sub>d</sub> &nbsp; · &nbsp; G(f,γ) = ∑<sub>d</sub> ‖Q<sub>d</sub>ᵀ y<sub>d</sub>‖²</div>
+<p>Q contains an orthonormal basis for the two whitened templates at each grid point. Maximizing G profiles out both linear coefficients in each detector. We repeat the scan in 22 time-shifted controls. The following rows use your selected detector and start.</p>
+<div class="scroll"><table id="fit-summary"></table></div>
+</details>
+</div>
+</section>

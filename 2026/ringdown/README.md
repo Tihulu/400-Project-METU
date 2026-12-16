@@ -2,11 +2,35 @@
 
 **Çağıl Benibol** · Department of Physics, University of Cologne, Germany · December 2026
 
-[Explore the measurements](https://tihulu.github.io/400-Project-METU/2026/ringdown/#optimizer) · [Offline site](Ringdown.html) · [Paper](paper/Ringdown.pdf) · [LaTeX](paper/Ringdown.tex) · [Executed notebook](Ringdown.ipynb) · [Full archive](https://tihulu.github.io/400-Project-METU/2026/ringdown/Kerr-Ringdown.zip)
+[Compare 480 new searches](https://tihulu.github.io/400-Project-METU/2026/ringdown/#replication) · [Fit the recorded signal](https://tihulu.github.io/400-Project-METU/2026/ringdown/#profile-view) · [Offline site](Ringdown.html) · [Paper](paper/Ringdown.pdf) · [LaTeX](paper/Ringdown.tex) · [Executed notebook](Ringdown.ipynb) · [Full archive](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/2026/ringdown/Kerr-Ringdown.zip)
 
 After a merger, waves cross the future horizon or escape to infinity. The remnant rings at complex frequencies. We follow the fundamental quadrupole mode (220) and its first overtone (221) without a reflecting wall. This 2026 study continues a 2022 undergraduate project on particles in curved space. The open wave problem changes both the operator and its boundary conditions.
 
-## Can sampled bits guide the whole search?
+## What changed when we repeated the experiment?
+
+We ran **480 additional searches**, with 48 fresh seeds in each of ten settings. Each search used 1,566,720 simulated measurements on Qiskit Aer. The original 240 runs remain available separately. In both sets a successful final frequency had to be within 1% of the complex Kerr root, with the correct mode closest among 220, 221 and 222.
+
+| Method | Fundamental 220 | Overtone 221 |
+|---|---:|---:|
+| Two-qubit Pauli | 2/48 | 3/48 |
+| Three-qubit ancilla | **32/48** | **28/48** |
+| Ancilla without classical QR scaling | 0/48 | 0/48 |
+| Ancilla with 1% readout flips | 3/48 | 2/48 |
+| Five-qubit majority vote with 1% flips | **27/48** | **12/48** |
+
+All five comparisons use ideal gates. Under these update settings the classical preconditioner matters. Voting reduces independent readout errors but adds two qubits and two CX gates. A separate [gate noise simulation](gates/README.md) shows that the distinction between fixed candidate states deteriorates even at small depolarizing strengths. The [12 OpenQASM probes](gates/qasm/) have been tested in simulation. No quantum hardware was used.
+
+A [direct classical solve](replication/classical.csv) reached the same roots to numerical precision in a few milliseconds. The small test problem offers no evidence of quantum advantage. See [replication methods, intervals and records](REPLICATION.md).
+
+## What do the detectors record?
+
+We included calibrated Hanford and Livingston strain excerpts for GW250114 and GW150914. [Compare both events with their surroundings](strain/README.md). For GW250114 only, a separate [classical fit to the strain](PROFILE.md) profiles a single damped sinusoid. In the 31.25 ms window starting at the nominal 10.5 mass-time delay, the joint optimum is **248 Hz and 4.76 ms**. Varying the onset changes the result. The grid fit is exploratory and does not resolve an overtone or provide a test of general relativity. The quantum searches solve the Kerr equations without using measured strain.
+
+The excerpts and derived detector tables are credited to GWOSC, LIGO, Virgo and KAGRA, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Source files, changes and licensing](strain/README.md#data-attribution-and-reuse) · [Full profile grid](strain/profile.csv) · [Recovery checks](strain/injection.csv)
+
+## First experiment · 240 searches
+
+
 
 We varied the complex frequency **and** the state at each update. Two qubits encode four Leaver amplitudes. The ancilla circuit uses one extra qubit to measure their residual. All shot counts are from Qiskit Aer simulations. No hardware was used.
 
@@ -34,9 +58,9 @@ At spin 0.68 all starts are fixed by target, $z=0.50-0.08i$ for 220 and $0.50-0.
 - **SPSA** draws simultaneous random signs and uses two sampled costs for each of 80 updates. It uses no residual Jacobian. The recurrence preparation, circuit synthesis, normalization and coordinate scales remain classical. All methods use ten fresh monitors. The adaptive variant changes the remaining allocation using the preceding measured zero count. The other methods do not use monitors for decisions. See [method notes](METHODS.md).
 - [analyze.py](analyze.py) computes reference distances after the runs. Its two matched-start BFGS baselines use Qiskit Statevector with exact expectations and classical gradients. They use zero shots and reach absolute complex errors of $2.51\times10^{-10}$ and $1.41\times10^{-9}$. The qnm reference and variational model share the angular and radial kernels.
 
-## Files and measurement ledger
+## First experiment files and measurement ledger
 
-The new production study contains **240 runs, 40,800 objective calls, 138,720 measured circuit instances and 235,008,000 simulated shots**. The first budget accounts for 96 runs and the second for 144 including 48 noise trials. The 12 seed labels are 101 through 112. Each method uses a separate random stream. This study measures repeatability under shot noise at a fixed start for each target.
+The first study contains **240 runs, 40,800 objective calls, 138,720 measured circuit instances and 235,008,000 simulated shots**. The first budget accounts for 96 runs and the second for 144 including 48 noise trials. The 12 seed labels are 101 through 112. Each method uses a separate random stream. This study measures repeatability under shot noise at a fixed start for each target.
 
 | Path in experiments/ | What to inspect |
 |---|---|
@@ -52,7 +76,7 @@ All time measurements are machine-specific. Multiple processes shared the CPU. T
 
 ## Run and verify
 
-Extract the download and enter `2026/ringdown/`. Open the HTML directly or read the saved notebook outputs. To execute the notebook, keep the Python modules and both data folders alongside it. Use Python 3.12. The recorded environment is in [requirements-lock.txt](requirements-lock.txt). No IBM credentials or external mode tables are required.
+Extract the download and enter `2026/ringdown/`. Open the HTML directly or read the saved notebook outputs. To execute the notebook, keep the Python modules and all data folders alongside it. Use Python 3.12. The recorded environment is in [requirements-lock.txt](requirements-lock.txt). No IBM credentials or external mode tables are required.
 
 ```bash
 python3.12 -m venv .venv
@@ -61,18 +85,27 @@ python -m pip install -r requirements.txt
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
 export QISKIT_PARALLEL=FALSE
 python verify.py
+python strain/check_strain.py
+python gates/test_stress.py
 python -m unittest discover -s tests -v
 node interactive/check_site.cjs
 ```
 
-The optional last command needs Node.js. The Python suite checks all 40,800 objective estimates, replays all updates from archived counts using an independent recurrence implementation with the same update code, and repeats selected Aer batches. For a minimal standard-library audit use `python -m unittest discover -s tests -p test_counts.py -v` and `python -m unittest discover -s tests -p test_results.py -v`. See [the recorded validation run](validation.txt).
+The optional last command needs Node.js. The Python suite checks all 122,400 objective estimates, replays both campaigns from recorded counts and repeats selected Aer batches. The first replay uses the original update code with a separate recurrence implementation. The replication replay independently implements the update as well. For a minimal standard-library audit use `python -m unittest discover -s tests -p test_counts.py -v` and `python -m unittest discover -s tests -p test_results.py -v`. See [the recorded validation run](validation.txt).
 
-For a complete regeneration, use a **working copy**. This sequence replaces derived tables, reports and figures. The six-worker run may take several minutes. Elapsed times, PDF metadata, gzip timestamps and floating-point details may vary. Compare numerical records after decompression.
+For a complete regeneration, use a **working copy**. This sequence replaces derived tables, reports and figures. The two campaigns may take several minutes on multiple CPU cores. Elapsed times, PDF metadata, gzip timestamps and floating-point details may vary. Compare numerical records after decompression.
 
 ```bash
 python optimize.py --workers 6
 python analyze.py
 python diagnostics.py
+python replicate.py --workers 7
+python score_replication.py
+python benchmark.py
+python strain/check_strain.py --write
+python fit_strain.py
+python recovery.py
+python gates/stress.py
 python second_event.py
 python second_event.py --history > experiments/second_event_history.csv
 python -m unittest discover -s tests -v
@@ -112,7 +145,7 @@ The digits above show numerical agreement. The physical inputs have much less pr
 
 - [LVK 2025, PRL 135, 111403](https://doi.org/10.1103/kw5g-d732), pp. 3–5. I used the rounded reference clock and spin, the late single-mode estimate at 10.5 mass times, and the 221 estimate at 6 mass times from a common-Kerr two-mode fit. Decay rates quoted in Hz are recorded as inverse seconds.
 - [LVK 2026, PRL 136, 041403](https://doi.org/10.1103/6c61-fm1n), p. 5. The pSEOBNR analysis uses the full signal and reconstructs the dominant frequency and damping time from a parametrized model.
-- The six rows are hand-transcribed numerical summaries. The bounds are the central values minus and plus the published uncertainties. No detector strain or posterior samples were refitted. Unit-amplitude curves are theoretical illustrations.
+- The six rows are hand-transcribed numerical summaries. The bounds are the central values minus and plus the published uncertainties. This comparison alone uses published values. The separate [profile fit](PROFILE.md) uses public strain. Unit-amplitude curves are theoretical illustrations.
 
 ## Data map and limitations
 

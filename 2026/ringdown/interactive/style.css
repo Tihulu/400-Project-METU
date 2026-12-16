@@ -86,3 +86,61 @@ select:disabled{opacity:.7;cursor:default}
  .explore:hover span{transform:translateY(3px)}
  .explore span{transition:transform .18s ease-out}
 }
+.hero-links{display:flex;align-items:baseline;gap:12px 18px;flex-wrap:wrap;font-size:14px}
+.hero-links a:last-child{color:var(--ice)}
+.fresh-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:38px;align-items:start;margin-top:24px;padding-top:22px;border-top:1px solid var(--rule)}
+.fresh #rep-scores>div+div{margin-top:19px}
+#rep-scores strong{font:normal clamp(27px,3vw,34px)/1.22 Georgia,serif;letter-spacing:-.03em}
+#rep-scores .grid{margin:8px 0 7px;height:8px}
+#rep-scores b{font-size:16px}
+#rep-scores .grid div{height:100%}
+#rep-scores small{font-size:13px}
+#replication .chart,#strain .chart{margin:8px 0 13px}
+#replication small,#replication .small,#strain small,#strain .small{font-size:14px}
+#replication .controls>div,#strain .controls>div{max-width:100%}
+#replication .scroll{margin-top:12px}
+#replication .math,#strain .math{font-size:19px}
+#replication input,#strain input{accent-color:var(--blue)}
+#rep-point th,#rep-point td{padding:9px 5px}
+#rep-point th:first-child{padding-left:0}
+#replication .seed-picker{display:flex;align-items:center;gap:12px}
+#replication .vote-row .flat{align-self:start}
+#replication .drill{grid-template-columns:minmax(0,1.36fr) minmax(0,1fr)}
+#replication .drill .key{margin-top:7px}
+#replication .drill .scroll{margin-top:0}
+#replication .drill .chart{margin-bottom:16px}
+#replication .drill .key .alt i{border-top-style:dashed}
+#replication .key i,#strain .key i{width:16px}
+#replication .vote-row{margin-top:34px}
+#replication .vote-row>div:first-child{padding:14px 0}
+#replication .vote-row .circuit{max-width:385px}
+#replication .vote-row .flat{padding:24px}
+#replication .numbers,#strain .numbers{font-size:13px}
+#replication details summary+p{margin-top:16px}
+#replication .fresh .test-pick select{min-width:215px}
+#replication .tag,#strain .tag{font-size:12px}
+#replication .note{max-width:84ch}
+#replication .drill .chart text{font-size:11.5px}
+#replication .drill .scroll p{font-size:14px}
+#replication .scroll+small{margin-top:12px}
+#replication .fresh .controls,#strain .controls{gap:14px 28px}
+@media(max-width:850px){
+  .fresh-grid,#replication .drill{grid-template-columns:minmax(0,1fr);gap:22px}
+  #replication .vote-row .flat{padding:16px}
+  #replication .vote-row{gap:12px}
+  #replication .vote-row .circuit{margin-bottom:12px}
+  #replication .drill .chart text{font-size:11px}
+}
+@media(max-width:600px){
+  #replication small,#replication .small,#strain small,#strain .small{font-size:13px}
+  #replication .chart text,#strain .chart text,#replication .drill .chart text{font-size:10.4px}
+  #replication .math,#strain .math{font-size:17px}
+  .hero-links{gap:8px 14px}
+  .hero-links a:last-child{font-size:13px}
+  #rep-point th,#rep-point td{font-size:12px}
+  #replication .fresh .test-pick select{min-width:0}
+  #replication .fresh .controls,#strain .controls{gap:12px 18px}
+  #replication .controls button,#strain .controls button, #replication select{font-size:13px}
+}
+#strain .drill{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}
+@media(max-width:850px){#strain .drill{grid-template-columns:minmax(0,1fr)}}

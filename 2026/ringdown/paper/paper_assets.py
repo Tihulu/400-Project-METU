@@ -10,7 +10,6 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
-from matplotlib.ticker import FixedLocator
 
 ROOT = Path(__file__).resolve().parent
 FIG = ROOT / 'figures'
@@ -144,8 +143,9 @@ def convergence(history):
     save(fig,'progress')
 
 def event_plot(summary):
+    fresh=read(REPL/'summary.csv')
     obs=read(DATA/'observations.csv') + read(EXP/'second_event.csv')
-    fig,axes=plt.subplots(1,3,figsize=(6.65,1.55),gridspec_kw={'wspace':.43},
+    fig,axes=plt.subplots(1,3,figsize=(6.65,1.62),gridspec_kw={'wspace':.51},
                           width_ratios=[1.95,1,1.03])
     # Match the ordering of the source records, including the second event last.
     labels=['220 · late', '221 · early', '220 · full', '220 · 2015']
@@ -159,7 +159,7 @@ def event_plot(summary):
         a.spines['bottom'].set_visible(False)
         a.set_yticks(range(len(rows)),labels=labs,fontsize=7.0)
         a.set_xticks(ticks)
-        a.set_ylim(len(rows)-.6,-.52)
+        a.set_ylim(len(rows)-.46,-.42)
         for i,row in enumerate(rows):
             mode=int(row['mode'])
             med,low,hi = map(float,(row['median'],row['low'],row['high']))
@@ -170,13 +170,16 @@ def event_plot(summary):
             else:
                 ref=float(one(modes,mode=mode,spin=.68)[key+'_ref'])
                 fit=one(summary,mode=mode,budget=HIGH,noise=0,method='ancilla')
-                a.plot(float(fit['median_'+key]),i+.18,'^',ms=4.2,color=RUST)
+                a.plot(float(fit['median_'+key]),i+.175,'^',ms=3.7,color=RUST)
+                extra=one(fresh,mode=mode,arm='ancilla')
+                a.plot(float(extra['median_'+key]),i+.345,'s',ms=3.2,color=PURPLE)
             a.plot(ref,i-.18,'D',mfc='white',mec=TEAL,ms=3.5,mew=1.05)
     fig.legend([Line2D([],[],color=INK,marker='o',ms=3.4,lw=1.1),
                 Line2D([],[],color=TEAL,mfc='white',marker='D',ms=3.5,lw=0),
-                Line2D([],[],color=RUST,marker='^',ms=4.0,lw=0)],
-                ['Published median and 90% interval','Kerr / exact VQE',
-                 'Ancilla · 3q, median'],ncol=3,loc='lower center',
+                Line2D([],[],color=RUST,marker='^',ms=4.0,lw=0),
+                Line2D([],[],color=PURPLE,marker='s',ms=3.5,lw=0)],
+                ['Published 90% interval','Kerr / exact VQE',
+                 'Ancilla · 12 runs','Ancilla · 48 runs'],ncol=4,loc='lower center',
                 bbox_to_anchor=(.49,-.29),columnspacing=1.7,handletextpad=.35)
     save(fig,'events')
 
@@ -204,13 +207,167 @@ def table(summary):
                 rows.append(' & '.join(vals)+r'\\')
     (ROOT/'outcomes.tex').write_text('\n'.join(rows)+'\n',encoding='utf-8')
 
+REPL = ROOT.parent/'replication'
+NAMES = {'ancilla':'Ancilla','pauli':'Pauli','identity':'Identity',
+         'flip':'Flip','vote':'Vote'}
+ARMS = list(NAMES)
+REPL_PAIRS = [('ancilla','pauli'),('ancilla','identity'),('ancilla','flip'),
+              ('vote','flip'),('ancilla','vote')]
+
+def replication_assets():
+    """Generated rows and absolute success-rate contrasts, excluding discovery."""
+    contrasts=read(REPL/'contrasts.csv')
+    summary=read(REPL/'summary.csv')
+    assert len(summary)==len(contrasts)==10
+    assert sum(int(x['total_shots']) for x in summary)==752_025_600
+    fig,axes=plt.subplots(1,2,figsize=(6.55,1.35),sharey=True,
+                          gridspec_kw={'wspace':.15})
+    rows=[]
+    for a,mode,color,marker in zip(axes,(220,221),(TEAL,RUST),('o','s')):
+        a.set_title(f'{mode}   /   difference in success rate',fontsize=8.4)
+        a.axvline(0,c=INK,lw=.85,ls='--',zorder=1)
+        a.grid(axis='x')
+        a.spines['bottom'].set_visible(False)
+        a.tick_params(axis='x',length=0)
+        a.set(xlim=(-24,161),xticks=[0,40,80],ylim=(4.5,-.5))
+        a.set_yticks(range(5),labels=[NAMES[x]+' − '+NAMES[y] for x,y in REPL_PAIRS])
+        for j,(x,y) in enumerate(REPL_PAIRS):
+            row=one(contrasts,mode=mode,a=x,b=y)
+            mid,lo,hi=[100*float(row[k]) for k in ('delta','low','high')]
+            assert lo<=mid<=hi
+            first,second=(one(summary,arm=k,mode=mode) for k in [x,y])
+            truth=(float(first['wins'])-float(second['wins']))/48
+            assert np.isclose(mid/100,truth)
+            a.errorbar(mid,j,xerr=[[mid-lo],[hi-mid]],fmt=marker,
+                     ms=3.8,c=color,lw=1.3,capsize=2,capthick=1)
+            lab=f'{mid:+.1f} [{lo:.1f}, {hi:.1f}]'.replace('-','−')
+            a.text(95,j,lab,ha='left',va='center',fontsize=7.1)
+        if rows:
+            rows.append(r'\midrule')
+        for arm in ARMS:
+            r=one(summary,mode=mode,arm=arm)
+            assert int(r['n'])==48 and int(r['budget'])==HIGH
+            def med(k):
+                return float(r['median_'+k])
+            vals=[str(mode) if arm=='ancilla' else '',NAMES[arm],
+                  {'pauli':'2','vote':'5'}.get(arm,'3'),
+                  f'{med("f_error"):.2f}',f'{med("tau_error"):.3f}',
+                  f'{1000*med("abs_error"):.2f}',f'{100*med("rel_error"):.2f}',
+                  f'{r["wins"]}/48',f'{100*float(r["success_rate"]):.1f}',
+                  f'{100*float(r["ci_low"]):.0f}--{100*float(r["ci_high"]):.0f}',
+                  str(r['ever']),str(r['lost']),str(r['wrong'])]
+            rows.append(' & '.join(vals)+r'\\')
+    fig.text(.53,-.147,'Percentage points   /   positive values favor the first protocol',
+             ha='center',fontsize=8)
+    save(fig,'contrasts')
+    (ROOT/'replication.tex').write_text('\n'.join(rows)+'\n',encoding='utf-8')
+
+def strain_plot():
+    traces=read(ROOT.parent/'strain'/'trace.csv')
+    fig,axes=plt.subplots(2,2,figsize=(6.55,1.47),sharex=True,sharey=True,
+                          gridspec_kw={'wspace':.09,'hspace':.16})
+    for j,event in enumerate(('GW250114','GW150914')):
+        rows=select(traces,event=event)
+        assert len(rows)==1024
+        x=arr(rows,'time_ms')
+        for i,(detector,col) in enumerate((('H1',TEAL),('L1',RUST))):
+            a=axes[i,j]
+            if not i:
+                a.set_title(event,pad=4)
+            if not j:
+                a.set_ylabel(detector,color=col,labelpad=2)
+            a.axvline(0,c=MUTE,ls=':',lw=.85)
+            a.grid(axis='y')
+            a.plot(x,arr(rows,detector),lw=.68,c=col)
+            a.set_xlim(-125,125)
+            a.set_xticks([-100,-50,0,50,100])
+            if not i:
+                a.tick_params(axis='x',length=0)
+    fig.text(.49,-.195,'Time relative to the catalog event sample  (ms)',
+             ha='center',fontsize=8)
+    save(fig,'strain')
+
+def gate_plot():
+    records=read(ROOT.parent/'gates'/'stress.csv')
+    fig,axes=plt.subplots(1,2,figsize=(3.31,1.06),sharey=True,
+                         gridspec_kw={'wspace':.10})
+    for j,(a,mode) in enumerate(zip(axes,[220,221])):
+        a.set_title(str(mode),pad=4)
+        a.grid(axis='y')
+        a.axhline(0,lw=.6,color=MUTE)
+        for k,(key,col) in enumerate((('ancilla',TEAL),('vote',PURPLE))):
+            signal=[float(one(records,mode=mode,readout=key,dep=l,flip=.01)['z_9216'])
+                    for l in [0,.001,.005]]
+            a.bar(np.arange(3)+.19*(2*k-1),signal,width=.35,color=col)
+        a.set_xticks([0,1,2],labels=['0','0.1','0.5'])
+        a.set_xlim(-.5,2.5)
+    axes[0].set_ylabel('Gap  /  SD')
+    fig.text(.512,-.25,'CNOT depolarization  (%)',ha='center',fontsize=8)
+    save(fig,'gates')
+
+def matched_benchmarks():
+    timings=read(REPL/'classical.csv')
+    lines=[]
+    for mode in [220,221]:
+        for key in ['determinant','bfgs']:
+            r=one(timings,mode=mode,method=key)
+            line=[str(mode) if key=='determinant' else '',
+                  'Determinant' if key=='determinant' else 'BFGS',
+                  str(int(float(r['nfev']))),f'{float(r["median_ms"]):.1f}',
+                  f'{float(r["q25_ms"]):.1f}--{float(r["q75_ms"]):.1f}']
+            lines.append(' & '.join(line)+r'\\')
+    (ROOT/'benchmarks.tex').write_text('\n'.join(lines)+'\n',encoding='utf-8')
+
+def event_rows(summary):
+    rows=[]
+    fresh=read(REPL/'summary.csv')
+    for mode in (220,221):
+        if rows:
+            rows.append(r'\addlinespace[2pt]')
+        kerr=one(modes,mode=mode,spin=.68)
+        old=one(summary,mode=mode,method='ancilla',noise=0,budget=HIGH)
+        rep=one(fresh,mode=mode,arm='ancilla')
+        for label,r in (('Kerr',kerr),('Ancilla 12',old),('Ancilla 48',rep)):
+            def value(k):
+                return float(r[k+'_ref' if label=='Kerr' else 'median_'+k])
+            vals=[str(mode) if label=='Kerr' else '',label,
+                  f'{value("f"):.6f}',f'{value("gamma"):.2f}',f'{value("tau"):.6f}']
+            rows.append(' & '.join(vals)+r'\\')
+    (ROOT/'event_rows.tex').write_text('\n'.join(rows)+'\n',encoding='utf-8')
+
+def profile_plot():
+    rows=read(ROOT.parent/'strain'/'profile.csv')
+    fig,axes=plt.subplots(1,2,figsize=(3.25,1.08),sharex=True,
+                           gridspec_kw={'wspace':.34})
+    for a,key,title in zip(axes,('f','gamma'),(r'$f$ (Hz)',r'$\gamma$ (s$^{-1}$)')):
+        a.set_title(title,pad=4)
+        a.grid(axis='y')
+        for n,color,marker,offset in [(64,TEAL,'o',-.1),(128,RUST,'s',0),(256,PURPLE,'^',.1)]:
+            data=select(rows,detector='network',samples=n)
+            assert len(data)==4 and (arr(data,'delay')==[6,10.5,15,20]).all()
+            a.plot(np.arange(4)+offset,arr(data,key),ls='none',marker=marker,
+                   c=color,ms=3.25,mew=.4)
+        a.set_xlim(-.36,3.36)
+        a.set_xticks(np.arange(4),labels=['6','10.5','15','20'])
+        a.tick_params(axis='both',labelsize=7.1)
+    axes[0].set(ylim=(230,256),yticks=[230,240,250])
+    axes[1].set(ylim=(180,290),yticks=[200,240,280])
+    fig.text(.51,-.25,r'Start delay  /  $t_M$',ha='center',fontsize=8)
+    save(fig,'profile')
+
 def main():
+    profile_plot()
+    strain_plot()
+    gate_plot()
+    matched_benchmarks()
+    replication_assets()
     summary=read(EXP/'summary.csv')
     history=read(EXP/'history.csv')
     physical_modes()
     ordering()
     convergence(history)
     event_plot(summary)
+    event_rows(summary)
     table(summary)
 
 if __name__=='__main__':

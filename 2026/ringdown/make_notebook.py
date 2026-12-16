@@ -35,9 +35,9 @@ section("frequencies", r"""
 
 A black hole formed in a merger relaxes through damped gravitational waves. The 220 and 221 modes have nearly the same frequency at the reference parameters of GW250114. They lose amplitude on very different timescales. Can the measured residual of the wave equation identify both complex frequencies?
 
-This study continues a 2022 undergraduate project. The first open-boundary calculation optimized a statevector and measured selected states afterwards. Here we also give a finite number of simulated measurements to the optimizer itself. We compare how close each search comes to its target, including runs that miss it.
+This study continues a 2022 undergraduate project. The first open-boundary calculation optimized a statevector and measured selected states afterwards. Here we give a finite number of simulated measurements to the optimizer itself. The first 240 searches compare optimization and shot allocation. A separate set of 480 searches examines classical preconditioning, estimator choice and readout errors. We compare calculated frequencies to published estimates, then inspect open detector strain and fit a single damped oscillation to GW250114 with a separate classical model.
 
-**Running this notebook.** Extract `Kerr-Ringdown.zip`, install `requirements.txt` and open the notebook in `2026/ringdown` with that Python environment. Run the cells in order. The notebook rebuilds the operators, samples circuits and repeats selected optimizations. The full ensemble and the previous spin scan are read from the accompanying records. The checks do not overwrite the data. All quantum circuits run in simulation.
+**Running this notebook.** Extract `Kerr-Ringdown.zip`, install `requirements.txt` and open the notebook in `2026/ringdown` with that Python environment. Run the cells in order. The notebook rebuilds the operators, samples circuits and repeats selected optimizations. Local strain excerpts support an offline analysis without a data download. The full ensemble and the previous spin scan are read from the accompanying records. The checks do not overwrite the data. All quantum circuits run in simulation.
 
 ### 1 · A clock for the remnant
 
@@ -636,7 +636,7 @@ show_table(["Step","Total shots","220 · Ω","k/S","Ĉ","221 · Ω","k/S","Ĉ"],
 """)
 
 section("budget", r"""
-### 14 · The shot ledger and its adaptive alternative
+### 14 · The first 240 searches and adaptive shot allocation
 
 Each seed label from 101 through 112 is used for every treatment. The random stream also depends on method, mode, budget and readout noise. Matching labels balances replication without forcing distinct circuits to share the same random draws. We use 12 realizations per condition.
 
@@ -814,7 +814,7 @@ def checkpoint(method,m,budget,i):
     block = segments[(method,m,budget,0),i]
     assert len(block)==len(opt.SEEDS)
     return (np.median(col(block,"shots"))/1000,*np.quantile(100*col(block,"rel_error"),[.25,.5,.75]))
-fig,axes = plt.subplots(2,2,figsize=(10,6.6),sharey=True,layout="constrained")
+fig,axes = plt.subplots(2,2,figsize=(10,6.6),dpi=99,sharey=True,layout="constrained")
 for j,m in enumerate(modes):
     for i,budget in enumerate((lo,hi)):
         ax = axes[j,i]
@@ -936,8 +936,313 @@ show_table(["Mode","Solver","Exact or 97,920","1,566,720","1,566,720 · 1% flips
            "Recorded seconds per search · single exact runs and medians for sampled searches")
 """)
 
+section("replication-design", r"""
+### 19 · A separate replication and three controls
+
+The first campaign used twelve random seeds per setting. We retain those results, then test the high-budget paired search with **48 new seeds per mode and condition**. We do not pool the two campaigns. The spin, detector-frame mass, starting points, end criterion, step schedule and shot budget remain fixed. All five methods take ten steps of sixteen probes and one monitor,
+
+$$
+N_{\mathrm{runs}}=2\times5\times48,\qquad
+N_{\mathrm{queries}}=170N_{\mathrm{runs}},\qquad
+N_{\mathrm{shots}}=9216N_{\mathrm{queries}}.
+$$
+
+The ideal **ancilla** and **Pauli** arms repeat the paired optimizer in section 12. The **identity** control replaces $L=R^+$ with $L=I_8$ in both the probes and the update. Thus $\ell_j$ is simply the $j$th unit vector. We leave the gains and limits unchanged. This tests the contribution of the preconditioner within this fixed procedure. It cannot determine the best performance after separately tuning the unpreconditioned method.
+
+The **flip** and **vote** arms apply 1% independent symmetric readout errors to each measured bit. Both use $L=R^+$. The former reads one bit. The latter uses three bits per shot and adds two qubits. Step decisions in every arm use only sampled costs. Inputs for calculating the preconditioner and the common local starting points have the same limitations as before.
+""", r"""
+import replicate as rp
+repdir = Path("replication")
+armname = {"ancilla":"Ancilla", "pauli":"Pauli", "identity":"Identity",
+           "flip":"Flip", "vote":"Vote"}
+qubit_n = dict(ancilla=3, pauli=2, identity=3, flip=3, vote=5)
+arm_label = {a:f"{qubit_n[a]}q {armname[a]}" for a in rp.ARMS}
+plan = set(rp.settings())
+assert rp.BUDGET==hi and rp.Q==9216 and len(plan)==480 and set(rp.SEEDS).isdisjoint(opt.SEEDS)
+fresh_jobs = {rp.seed_for(*cfg,j) for cfg in plan for j in range(20)}
+assert len(fresh_jobs)==20*len(plan) and fresh_jobs.isdisjoint(job_ids)
+assert all(j%256==0 for j in fresh_jobs)
+print(f"New seeds {min(rp.SEEDS)}–{max(rp.SEEDS)} · {len(plan)} runs · "
+      f"{170*len(plan):,} queries · {len(plan)*rp.BUDGET:,} simulated shots")
+show_table(["Arm","Preconditioner","Settings/query","Bits/shot","Flip rate/bit"],
+           [[arm_label[a],"Identity" if a=="identity" else "R pseudoinverse",
+             9 if a=="pauli" else 1,{"vote":3,"pauli":2}.get(a,1),
+             "1%" if a in ("flip","vote") else "0%"] for a in rp.ARMS],
+           "Independent Aer jobs · 9,216 shots per query · 1,024 shots in each Pauli basis")
+""")
+
+section("majority-vote", r"""
+### 20 · Run the five-qubit search and decode the measured bits
+
+Let $|\phi_0\rangle=B|\psi\rangle$ and $|\phi_1\rangle=\sqrt{I-B^\dagger B}|\psi\rangle$ be the unnormalized system vectors from the dilation. Two CNOT gates, controlled by $q_2$ and targeting fresh $q_3$ and $q_4$, extend the output to
+
+$$
+|000\rangle|\phi_0\rangle+|111\rangle|\phi_1\rangle .
+$$
+
+The three bits carry the same computational-basis outcome before readout. They are correlated and give one vote per shot. There is no copying of arbitrary states. For independent bit flips with probability $\epsilon$, a majority error requires at least two flips,
+
+$$
+\epsilon_{\rm maj}=3\epsilon^2(1-\epsilon)+\epsilon^3=3\epsilon^2-2\epsilon^3,
+\qquad
+p_{\rm decoded}=\epsilon_{\rm maj}+(1-2\epsilon_{\rm maj})C/4.
+$$
+
+For a histogram $n_b$ of three-bit strings, the optimizer receives
+
+$$
+k_{\rm maj}=n_{000}+n_{001}+n_{010}+n_{100},\qquad
+\widehat C_{\rm maj}=4k_{\rm maj}/S .
+$$
+
+At an ideal residual zero the expected number of decoded zero outcomes is $S\epsilon_{\rm maj}$. Voting reduces this floor for independent readout errors. An earlier error on the control can propagate to both targets. Ideal gates are assumed throughout the five-arm searches.
+
+We now run the overtone search with the first new seed and rebuild every vote from the eight bins. This repeats an archived configuration. The replay shots are excluded from the ensemble total.
+""", r"""
+bitkeys = ["v"+format(i,"03b") for i in range(8)]
+def vote_hist(r):
+    bins = [int(r[q]) for q in bitkeys]
+    assert sum(bins)==rp.Q
+    k = sum(bins[j] for j in (0,1,2,4))
+    assert k==int(r["k"]) and int(r["one"])==rp.Q-k and float(r["cost"])==4*k/rp.Q
+    return bins
+flip_probability = .01
+eff_flip = 3*flip_probability**2-2*flip_probability**3
+print(f"Effective independent flip probability {eff_flip:.6f}  ·  "
+      f"Expected k at C = 0  {rp.Q*eff_flip:.3f}  ·  Mean cost floor {4*eff_flip:.6f}")
+live_vote = {}
+for m in (221,):
+    h5,r5,_ = rp.run("vote",m,min(rp.SEEDS))
+    assert len(h5)==11 and len(r5)==170 and h5[-1]["shots"]==hi
+    live_vote[m] = [vote_hist(r) for r in r5]
+    _,first_update = opt.paired(opt.init(m),0)
+    recovered = first_update([4*r["k"]/rp.Q for r in r5[:16]])
+    np.testing.assert_allclose(recovered,[h5[1][k] for k in fields],atol=1e-14,rtol=0)
+show_table(["Mode","Step",*[k[1:] for k in bitkeys],"Majority 0"],
+           [[m,i,*live_vote[m][17*i-1],sum(live_vote[m][17*i-1][q] for q in (0,1,2,4))]
+            for m in live_vote for i in (1,5,10)],
+           "5q vote · seed 301 · 1% errors per bit · 9,216 shots in each monitor batch")
+""")
+
+
+section("replication-scores", r"""
+### 21 · Reconstruct the fresh outcomes
+
+One seed is a full trajectory. The 170 queries in that trajectory are dependent because each update changes the later states. The binary outcome for seed $s$ is
+
+$$
+I_s=\mathbf 1\{e_{s,10}\leq0.01\}
+\mathbf 1\{\mathrm{nearest}(\Omega_{s,10})=\mathrm{target}\},
+\qquad \widehat p=\frac{1}{48}\sum_{s=301}^{348} I_s.
+$$
+
+We score the last point against the references after each run. Medians include unsuccessful runs. The script below checks the records and all 170 histograms of the live replay. Wilson intervals describe the success probability across independent seeds for this fixed search.
+""", r"""
+new_runs = rows(repdir/"runs.csv")
+new_steps = rows(repdir/"history.csv")
+new_summary = rows(repdir/"summary.csv")
+def new_key(r):
+    return r["arm"],int(r["mode"]),int(r["seed"])
+assert len(new_runs)==len(plan) and {new_key(r) for r in new_runs}==plan
+assert len(new_steps)==11*len(new_runs)
+new_groups,new_paths = defaultdict(list),defaultdict(list)
+for r in new_runs:
+    score_check(r)
+    assert int(r["shots"])==hi and int(r["queries"])==170
+    new_groups[new_key(r)[:2]].append(r)
+for r in new_steps:
+    new_paths[new_key(r)].append(r)
+assert set(new_paths)==plan
+for cfg,path in new_paths.items():
+    path.sort(key=lambda r:int(r["step"]))
+    assert [int(r["shots"]) for r in path]==[17*rp.Q*i for i in range(11)]
+    np.testing.assert_allclose([float(path[0][q]) for q in fields],opt.init(cfg[1]),atol=1e-12)
+rechecked = 0
+with gzip.open(repdir/"counts-vote.csv.gz","rt",newline="") as src:
+    for row in csv.DictReader(src):
+        if new_key(row)==("vote",221,min(rp.SEEDS)):
+            assert vote_hist(row)==live_vote[221][int(row["query"])-1]
+            rechecked += 1
+assert rechecked==170
+print(f"Verified {len(new_runs)} endpoints, {len(new_steps)} checkpoints including starts,"
+      f" and {rechecked} replayed three-bit histograms.")
+def replication_metrics(arm,m):
+    subset = new_groups[arm,m]
+    record = next(r for r in new_summary if r["arm"]==arm and int(r["mode"])==m)
+    wins = int(sum(col(subset,"success")))
+    n = len(subset)
+    assert n==48 and wins==int(record["wins"])
+    ci = bounds(wins,n)
+    np.testing.assert_allclose(ci,[float(record[q]) for q in ("ci_low","ci_high")],atol=1e-13)
+    columns = ("f_error","tau_error","abs_error","rel_error")
+    medians = [np.median(col(subset,q)) for q in columns]
+    np.testing.assert_allclose(medians,[float(record["median_"+q]) for q in columns])
+    f,t,d,e = medians
+    return (m,arm_label[arm],f"{wins}/{n}",f"{100*wins/n:.1f}%",
+            f"{100*max(0,ci[0]):.1f}–{100*min(1,ci[1]):.1f}%",
+            f"{f:.3f}",f"{t:.4f}",f"{d:.5f}",f"{100*e:.3f}%",record["wrong"])
+show_table(["Mode","Arm","Wins","Rate","95% CI","E_f Hz","E_τ ms","E_Ω","e","Wrong"],
+           [replication_metrics(a,m) for m in modes for a in rp.ARMS],
+           "New seeds only · 1,566,720 shots per run · median errors and nearest-label warnings")
+""")
+
+section("contrasts", r"""
+### 22 · Compare methods with independent simulation streams
+
+The replicate labels run from 301 to 348 in each arm, but individual simulation streams are independent across arms. For two success rates $\hat p_A,\hat p_B$ with Wilson intervals $[l_A,h_A]$ and $[l_B,h_B]$, the [Newcombe interval](https://pubmed.ncbi.nlm.nih.gov/9595617/) for $\Delta=\hat p_A-\hat p_B$ uses
+
+$$
+\begin{aligned}
+\Delta_{\rm low}&=\Delta-\sqrt{(\hat p_A-l_A)^2+(h_B-\hat p_B)^2},\\
+\Delta_{\rm high}&=\Delta+\sqrt{(h_A-\hat p_A)^2+(\hat p_B-l_B)^2}.
+\end{aligned}
+$$
+
+The sign follows the order in each row. Positive values favor the first arm. The intervals are marginal 95% intervals without adjustment across comparisons. They are descriptive and share some of their underlying runs. An interval crossing zero leaves the direction of the difference uncertain.
+""", r"""
+contrasts = rows(repdir/"contrasts.csv")
+def success_and_bounds(arm,m):
+    samples = col(new_groups[arm,m],"success")
+    return samples.mean(),*bounds(samples.sum(),len(samples))
+def contrast(a,b,m):
+    pa,la,ha = success_and_bounds(a,m)
+    pb,lb,hb = success_and_bounds(b,m)
+    change = pa-pb
+    return np.array([change,change-np.hypot(pa-la,hb-pb),change+np.hypot(ha-pa,pb-lb)])
+pairs = [("ancilla","pauli"),("ancilla","identity"),("ancilla","flip"),("vote","flip"),("ancilla","vote")]
+fig,ax = plt.subplots(figsize=(9.5,4.0),dpi=96,layout="constrained")
+for m,shift,color,mark in [(220,-.13,teal,"o"),(221,.13,blue,"D")]:
+    for j,(a,b) in enumerate(pairs):
+        point = contrast(a,b,m)
+        stored = next(r for r in contrasts if (r["a"],r["b"],int(r["mode"]))==(a,b,m))
+        np.testing.assert_allclose(point,[float(stored[q]) for q in ("delta","low","high")],atol=1e-13)
+        delta,left,right = 100*point
+        ax.errorbar(delta,j+shift,xerr=[[delta-left],[right-delta]],color=color,fmt=mark,
+                    capsize=3,lw=1.8,ms=5,label=str(m) if not j else None)
+ax.set(yticks=np.arange(len(pairs)),yticklabels=[f"{arm_label[a]}  −  {arm_label[b]}" for a,b in pairs],
+       ylim=(len(pairs)-.5,-.5),xlabel="Difference in final success rates (percentage points)")
+ax.grid(axis="x")
+ax.axvline(0,color=ink,lw=1.1,ls="--")
+ax.set_title("Paired updates · Aer · 48 seeds per arm · 1,566,720 shots per run",fontsize=11)
+fig.legend(*ax.get_legend_handles_labels(),loc="outside lower center",ncols=2)
+plt.show()
+""")
+
+section("replication-paths", r"""
+### 23 · Follow success through the ten checkpoints
+
+At each step $i$ we count how many of the 48 trajectories fall inside the acceptance region,
+
+$$
+P_i=\frac{1}{48}\sum_s I_{s,i},\qquad
+N_{\mathrm{lost}}=\sum_s \mathbf 1\{\max_i I_{s,i}=1,\ I_{s,10}=0\}.
+$$
+
+Every method spends $17\times9216=156{,}672$ shots per step. Only the recorded checkpoints are evaluated. A useful search should both reach the region and remain there. The table also reports how often a final monitor returned $k=0$ despite a failed endpoint. Pauli estimates have no corresponding zero-bit variable.
+""", r"""
+new_colors = {"ancilla":teal,"pauli":rust,"identity":"#687684","flip":"#96517B","vote":blue}
+new_markers = {"ancilla":"o","pauli":"^","identity":"s","flip":"x","vote":"D"}
+retained = []
+fig,axes = plt.subplots(1,2,figsize=(10,3.8),dpi=96,sharey=True,layout="constrained")
+for ax,m in zip(axes,modes):
+    for a in rp.ARMS:
+        paths0 = [new_paths[a,m,seed] for seed in rp.SEEDS]
+        hits = np.stack([col(p,"success") for p in paths0]).astype(bool)
+        current = hits[:,-1]
+        visited = hits.any(axis=1)
+        lost = visited & ~current
+        record = next(r for r in new_summary if (r["arm"],int(r["mode"]))==(a,m))
+        assert [int(record[k]) for k in ("ever","lost","wins")]==[visited.sum(),lost.sum(),current.sum()]
+        zero_count = failed_count = "—"
+        if a!="pauli":
+            zero = np.array([int(p[-1]["k"])==0 for p in paths0])
+            zero_count,failed_count = zero.sum(),(zero & ~current).sum()
+        retained.append([m,arm_label[a],visited.sum(),lost.sum(),current.sum(),zero_count,failed_count])
+        ax.plot(np.arange(11),100*hits.mean(axis=0),marker=new_markers[a],ms=4,color=new_colors[a],
+                lw=1.6,label=arm_label[a])
+    ax.set(title=f"Mode {m}",xlabel="Checkpoint",xticks=np.arange(11),ylim=(-3,103))
+    ax.grid(axis="y")
+axes[0].set_ylabel("Inside 1% region (%)")
+fig.suptitle("Aer · paired updates · 48 fresh seeds · 156,672 shots per checkpoint",weight="bold")
+fig.legend(*axes[0].get_legend_handles_labels(),loc="outside lower center",ncols=5)
+plt.show()
+show_table(["Mode","Arm","Ever","Lost","Final","Zero count","Zero and failed"],retained,
+           "Threshold crossings and final monitor counts · 48 runs per row")
+""")
+
+
+section("cost-controls", r"""
+### 24 · Compare with direct solution of the reduced problem
+
+On a four-by-four matrix a practical classical baseline is the two-dimensional system
+
+$$
+\Re\det T(u-iv)=0,\qquad \Im\det T(u-iv)=0.
+$$
+
+We use the same frequency starts as the shot-based searches. The archived comparison measures twenty solves per method and mode with warmed kernels. It alternates method order and clears the matrix cache before each timing. Its two-qubit BFGS comparator also optimizes six state angles and uses the exact simulator gradient. The timings are local measurements of specific implementations. The spread in timings reflects repeat measurements on one machine.
+
+For the shot-based runs the initial compiled circuits show how costs differ even when $S_{\rm tot}$ agrees. Gate counts can change as the parameters change. Simulator time also depends on batching and CPU load.
+""", r"""
+timing = rows(repdir/"classical.csv")
+for m in modes:
+    direct = rd.check_depth(chi,start[m],192,12)
+    assert abs(direct-ref[m])<1e-10
+show_table(["Mode","Method","Repeats","Median ms","Middle 50% ms","Calls","|ΔΩ|"],
+           [[r["mode"],r["method"],r["n"],f"{float(r['median_ms']):.3f}",
+             f"{float(r['q25_ms']):.3f}–{float(r['q75_ms']):.3f}",r["nfev"],f"{float(r['abs_error']):.2e}"]
+            for r in timing],"Warm classical determinant and exact statevector searches · no shots")
+rsc = rows(repdir/"resources.csv")
+def new_resources(arm):
+    readout = arm if arm in ("pauli","vote") else "ancilla"
+    group0 = [r for r in rsc if r["readout"]==readout]
+    def distinct(field):
+        return "–".join(str(k) for k in sorted({int(r[field]) for r in group0}))
+    return [arm_label[arm],distinct("depth"),distinct("cx"),9 if arm=="pauli" else 1,
+            *[f"{np.median(col(new_groups[arm,m],'seconds')):.3f}" for m in modes]]
+show_table(["Arm","Depth range","CX/circuit","Settings","220 seconds","221 seconds"],
+           [new_resources(a) for a in rp.ARMS],
+           "Compiled start resources · median Aer search times across the 48 new seeds")
+""")
+
+section("compiled-stress", r"""
+### 24a · How much can voting help if CNOT gates are noisy?
+
+The five-arm optimizer comparison uses ideal gates. A separate density-matrix calculation examines **fixed circuits only**. Following each compiled CNOT on qubits $A,B$, we apply a two-qubit depolarizing channel
+
+$$
+\mathcal D_\lambda(\rho)=(1-\lambda)\rho+
+\lambda\left(\frac{I_{AB}}{4}\otimes\operatorname{Tr}_{AB}\rho\right).
+$$
+
+Qiskit Aer gives the output populations. We then apply independent readout flips analytically and decode the majority for the five-qubit circuit. Compare a BFGS solution with the best singular vector at $1.05u-iv$ as in section 9. With zero probabilities $p_f$ and $p_d$ for the fitted and detuned states, the table gives the modeled separation
+
+$$
+Z_S=\frac{p_d-p_f}
+{\sqrt{[p_f(1-p_f)+p_d(1-p_d)]/S}},\qquad S=9216 .
+$$
+
+This ratio uses the binomial standard deviation expected for that shot count. The underlying populations were calculated without sampling. It measures separation relative to sampling noise, with no hypothesis test. The two circuits can have different systematic biases. A larger raw gap might therefore coexist with poorer discrimination.
+""", r"""
+stress = rows("gates/stress.csv")
+def modeled_separation(r):
+    pfit,pdet = float(r["p_fit"]),float(r["p_detuned"])
+    return (pdet-pfit)/np.sqrt((pfit*(1-pfit)+pdet*(1-pdet))/rp.Q)
+for r in stress:
+    assert np.isclose(modeled_separation(r),float(r["z_9216"]),rtol=1e-10)
+def stress_value(m,readout,dep,flip):
+    row = next(r for r in stress if (int(r["mode"]),r["readout"],float(r["dep"]),float(r["flip"]))
+               ==(m,readout,dep,flip))
+    return f"{modeled_separation(row):.3f}"
+show_table(["Per-CX λ","Per-bit ε","220 · 3q","220 · 5q","221 · 3q","221 · 5q"],
+           [[f"{dep:.3f}",f"{error:.0%}",*[stress_value(m,a,dep,error) for m in modes
+             for a in ("ancilla","vote")]] for error in (0,.01) for dep in (0,.001,.005)],
+           "Aer density matrix · fixed states · modeled separation at 9,216 shots per candidate")
+""")
+
+
 section("observations", r"""
-### 19 · Compare with published ringdown estimates
+### 25 · Compare with published ringdown estimates
 
 For GW250114, the [LVK ringdown analysis](https://doi.org/10.1103/kw5g-d732) reports one-mode 220 results at $10.5t_M$ after the reference peak and two-mode, shared-Kerr 221 results at $6t_M$. These estimates have different model assumptions and start times. The 220 damping rate is $221^{+39}_{-32}\,\mathrm{s}^{-1}$, or $[189,260]\,\mathrm{s}^{-1}$. This corrects the former transcription of the lower uncertainty as 38. The [full-signal analysis](https://doi.org/10.1103/6c61-fm1n) gives a separate pSEOBNR comparison for 220. We keep the original variables because $\tau=1/\gamma$ is nonlinear.
 
@@ -949,7 +1254,7 @@ $$
 D(x)=\frac{x-m}{h-l}.
 $$
 
-Zero is the published median. A unit on the horizontal axis is the full reported interval width. The vertical line marks the median even if the endpoints are asymmetric. The separate seed ranges show numerical scatter under ideal readout at fixed mass and spin. We do not fit strains, propagate the remnant posterior, combine correlated analyses or test general relativity independently.
+Zero is the published median. A unit on the horizontal axis is the full reported interval width. The vertical line marks the median even if the endpoints are asymmetric. The separate seed ranges show numerical scatter under ideal readout at fixed mass and spin. This comparison uses published summaries only. It does not propagate the remnant posterior, combine correlated analyses or test general relativity independently. Section 27 separately fits detector strain. The 12-seed results use the first campaign, with the fresh 48-seed comparison shown separately.
 """, r"""
 observations = table("observations")
 second = rows(exp/"second_event.csv")
@@ -1000,11 +1305,150 @@ ax.set(yticks=np.arange(len(plot)),yticklabels=labels,ylim=(len(plot)-.5,-.5),
 ax.set_title("2q statevector BFGS · 3q Aer paired updates · 1,566,720 shots · 12 seeds",fontsize=11)
 fig.legend(*ax.get_legend_handles_labels(),loc="outside lower center",ncols=3)
 plt.show()
+def fresh_physical(r):
+    m,q = int(r["mode"]),r["quantity"]
+    lower,upper = float(r["low"]),float(r["high"])
+    results = []
+    for arm in ("ancilla","vote"):
+        vals = col(new_groups[arm,m],q)
+        q1,q2,q3 = np.quantile(vals,[.25,.5,.75])
+        results.append(f"{q2:.3f} [{q1:.3f}, {q3:.3f}]")
+    return [m,r["model"],symbol[q],f"[{lower:g}, {upper:g}]",*results]
+show_table(["Mode","Model","Quantity","Published 90%","3q ideal [IQR]","5q vote [IQR]"],
+           [fresh_physical(r) for r in observations],
+           "GW250114 · 48 new seeds · median and IQR · vote includes 1% readout errors")
+""")
+
+
+section("strain", r"""
+### 26 · A separate check with real detector strain
+
+This cell uses public data from the Gravitational Wave Open Science Center (GWOSC), supplied by the LIGO, Virgo and KAGRA collaborations. The included 16-second Hanford (H1) and Livingston (L1) excerpts are cut from the 4,096 Hz releases for [GW250114](https://doi.org/10.7935/1g4j-2028) and [GW150914](https://doi.org/10.7935/82H3-HH23). Data and derived traces are attributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The code verifies the local excerpts by hash before filtering them. No network request is needed.
+
+For each detector, the outer four seconds at each end of the record estimate the noise power spectral density $\widehat S_h(f)$ by Welch averaging with 1-second Hann windows and 50% overlap. We form an approximate whitening filter,
+
+$$
+H(f)=W(f)/\sqrt{\widehat S_h(f)},\qquad
+W(f)=
+\begin{cases}
+0,& f<35\ \mathrm{Hz}\ \text{or}\ f>350\ \mathrm{Hz},\\
+(f-35)/15,&35\le f<50,\\
+1,&50\le f\le335,\\
+(350-f)/15,&335<f\le350.
+\end{cases}
+$$
+
+Here $f$ in the piecewise expression is in Hz. The symmetric impulse response is truncated at $\pm250$ ms, tapered with a Tukey window ($\alpha=0.25$) and adjusted for zero DC response. For filtered samples $y$ in a quarter-second window centered on the sample nearest the catalog time, we compute
+
+$$
+E_j=\frac{1}{1024}\sum_{a=1}^{1024}y_{j,a}^2,\qquad
+B_{\rm off}=\operatorname{median}_{j\in\mathrm{off}} E_j,\qquad
+R=\frac{E_{\rm on}}{B_{\rm off}}.
+$$
+
+The 22 comparison windows are centered at offsets of $\pm1.00,\pm1.25,\ldots,\pm3.50$ s. The traces show $y/\sqrt{B_{\rm off}}$ separately for each detector, without time shifts or sign alignment. Their windows contain the merger. The symmetric filter mixes earlier and later samples and can correlate adjacent control windows. These ratios cannot provide a false-alarm probability, a ringdown fit or a measurement of either mode.
+""", r"""
+from strain.check_strain import analyze as analyze_strain
+measured,controls,traces = analyze_strain()
+for name,records in [("summary",measured),("controls",controls),("trace",traces)]:
+    archived = rows(Path("strain")/(name+".csv"))
+    assert len(records)==len(archived)
+    for field in records[0]:
+        if isinstance(records[0][field],str):
+            assert [r[field] for r in records]==[r[field] for r in archived]
+        else:
+            np.testing.assert_allclose(col(records,field),col(archived,field),rtol=1e-8,atol=1e-8)
+show_table(["Event","Detector","GPS center (s)","On/off ratio","Controls ≥ on"],
+           [[r["event"],r["detector"],r["gps"],f"{r['ratio']:.4f}",
+             f"{r['exceedances']}/{r['controls']}"] for r in measured],
+           "Real GWOSC strain · quarter-second mean squares · off-source median baseline")
+fig,axes = plt.subplots(2,2,figsize=(9.6,4.5),dpi=91,sharex=True,sharey=True,layout="constrained")
+for j,event in enumerate(("GW250114","GW150914")):
+    segment = [r for r in traces if r["event"]==event]
+    for i,(detector,color) in enumerate((("H1",teal),("L1",blue))):
+        ax = axes[i,j]
+        y = col(segment,detector)
+        record = next(r for r in measured if r["event"]==event and r["detector"]==detector)
+        assert np.isclose(np.mean(y**2),record["ratio"])
+        ax.plot(col(segment,"time_ms"),y,color=color,lw=.8)
+        ax.axvline(0,color=ink,ls="--",lw=.8)
+        ax.set_title(f"{event}  ·  {detector}  ·  R = {record['ratio']:.2f}",loc="left",fontsize=10)
+        ax.grid(axis="y")
+        ax.set_xlim(-125,125)
+        if i:
+            ax.set_xlabel("Time from catalog center (ms)")
+        if not j:
+            ax.set_ylabel("Filtered strain\n(off-source RMS)")
+fig.suptitle("GWOSC detector data · 35–350 Hz taper · 4,096 samples per second",weight="bold")
+plt.show()
+""")
+
+
+section("profile-fit", r"""
+### 27 · Fit one damped oscillation directly to GW250114
+
+We return to the **unfiltered calibrated samples**, so the symmetric display filter in section 26 never enters this fit. This is a separate classical analysis. The quantum searches and the `qnm` roots provide no grid points, priors or input frequencies.
+
+For H1 and L1 use the detector peak times from [LVK, extended manuscript, supplementary Table II](https://pure.mpg.de/pubman/item/item_3669008_2/component/file_3669009/2509.08054v1.pdf#page=29), respectively 0.2190118 s and 0.2165165 s after GPS 1420878141. Each window begins at the first sample on or after the peak plus $d\times0.337$ ms, with $d\in\{6,10.5,15,20\}$. The three window lengths are $N=64,128,256$ samples. At the nominal $10.5t_M$ delay our 4,096 Hz grid starts 0.22265625 s (H1) and 0.22021484375 s (L1) after the same GPS second. We share the nominal delay with the published comparison. Its sample alignment differs.
+
+For detector $j$, fit a shared frequency and damping rate with independent real quadratures,
+
+$$
+h_j(t)=e^{-\gamma t}\left[a_j\cos(2\pi ft)+b_j\sin(2\pi ft)\right].
+$$
+
+Apply a second difference $D x_i=x_{i+2}-2x_{i+1}+x_i$ within each window to suppress constant and linear trends. For each detector and length, the outer four seconds at each end supply overlapping off-source windows. Let $C$ be their mean outer product after differencing. We whiten with
+
+$$
+LL^\mathsf{T}=C+10^{-8}\frac{\operatorname{tr}C}{N-2} I,\qquad
+y_j=L_j^{-1} D x_j,\qquad
+Q_j=\operatorname{orth}(L_j^{-1}D X_{f,\gamma}).
+$$
+
+The columns of $X$ are the damped cosine and sine. Optimizing over the linear amplitudes reduces the whitened residual sum of squares by
+
+$$
+G(f,\gamma)=\sum_{j=\mathrm{H1,L1}}\left\|Q_j^\mathsf{T}y_j\right\|^2 .
+$$
+
+We maximize $G$ on a grid from 120 to 400 Hz in 2 Hz steps and from 50 to 800 $\mathrm{s}^{-1}$ in steps of 10 $\mathrm{s}^{-1}$. Each control is optimized on the same grid at the corresponding time offset. The two detector terms share only $f$ and $\gamma$. This simple sum allows independent phases and amplitudes and imposes no coherent sky-response model.
+
+For a sensitivity check, take the fitted signal at $N=128$ and delay $10.5t_M$ and add it to each off-source window, retaining the detector-specific fitted amplitudes. In whitened coordinates, the test input is $y_{j,k}^{\rm off}+Q_jQ_j^\mathsf{T}y_j^{\rm on}$ at the selected grid point. Search the same grid again. The recovery range is conditional on this one injected tone and these noise samples.
+
+The window choices overlap and are strongly correlated. The variation in the results diagnoses sensitivity to timing. It gives neither a posterior interval nor a calibrated significance. The fit assumes one damped sinusoid and does not resolve a 221 overtone.
+""", r"""
+import fit_strain as fs
+from recovery import recovery
+profiles,background = fs.analyze()
+for filename,records in [("profile",profiles),("profile_controls",background)]:
+    archived = rows(Path("strain")/(filename+".csv"))
+    assert [r["detector"] for r in archived]==[r["detector"] for r in records]
+    for q in ("samples","delay","f","gamma","gain"):
+        np.testing.assert_allclose(col(records,q),col(archived,q),rtol=1e-7,atol=1e-7)
+assert len(profiles)==36 and len(background)==36*22
+network = [r for r in profiles if r["detector"]=="network"]
+def profile_row(r):
+    return [r["detector"],f"{r['duration_ms']:g}",f"{r['delay']:g}",f"{r['f']:.0f}",
+            f"{r['gamma']:.0f}",f"{r['tau']:.3f}",f"{r['gain']:.2f}",f"{r['largest_control']:.2f}"]
+head = ["Detector","Window ms","Delay / tM","f Hz","γ s⁻¹","τ ms","Gain","Max control"]
+show_table(head,[profile_row(r) for r in profiles if r["samples"]==128 and r["delay"]==10.5],
+           "GW250114 · single oscillation · common frequency and damping · 31.25 ms window")
+show_table(head,[profile_row(r) for r in network],
+           "All twelve window choices · H1 and L1 summed profile · 22 off-source controls each")
+print(f"Grid points per window {len(fs.F):,}   ·   Network fits at a grid boundary "
+      f"{sum(r['edge'] for r in network)}/{len(network)}")
+injections = recovery()
+for field in ("f","gamma","injected_f","injected_gamma","offset_s"):
+    np.testing.assert_allclose(col(injections,field),col(rows("strain/injection.csv"),field))
+show_table(["Quantity","Injected","Minimum","Median","Maximum"],
+           [[symbol[q],f"{injections[0]['injected_'+q]:g}",
+             *[f"{v:g}" for v in np.quantile(col(injections,q),[0,.5,1])]] for q in ("f","gamma")],
+           "22 conditional single-tone recoveries · observed ranges only")
 """)
 
 
 section("discussion", r"""
-### 20 · Discussion and conclusions
+### 28 · Discussion and conclusions
 
 **An easier measurement problem can still leave a difficult search.** In the earlier experiment, 36,864 shots per fixed candidate gave the ancilla the correct ordering in 100/100 pairs for 220 and 98/100 for 221. In a search, each small cost difference must guide a move in eight variables. At 97,920 total shots, each uniform query gets only 576. Neither paired ancilla schedule produced a single 1% success for either mode at that budget. SPSA reached 3/12 on 221 there, but 0/12 at the larger budget. More shots cannot correct every limitation of the update rule.
 
@@ -1012,18 +1456,27 @@ section("discussion", r"""
 
 **A zero count needs context.** At the higher ideal budget, 10 of 12 uniform ancilla searches for 221 reached the target band at a checkpoint. Four of them had drifted out by the final step. Eleven searches recorded no zero bit in the last monitor batch, yet five of those eleven missed the target. For 220, three of eight such zero-count runs missed the target. With a 1% bit-flip probability, uniform ancilla successes fell to 1/12 and 0/12. A deep circuit with realistic gate errors could behave differently again.
 
-**Branch tracking is a separate problem.** All final points in this local shot campaign were nearest to their intended reference among the three checked roots. No inference about global branch stability follows. The retained BFGS continuation experiment directly exhibits a jump to 222. A small residual alone does not determine the overtone.
+**Branch tracking is a separate problem.** All final points in the initial 240 searches were nearest to their intended reference among the three checked roots. No inference about global branch stability follows. The retained BFGS continuation experiment directly exhibits a jump to 222. A small residual alone does not determine the overtone.
 
-**Physical interpretation.** The high-budget uniform ancilla medians lie inside the six marginal GW250114 intervals. Some are close to a boundary. For example, the median 220 frequency is about 246.72 Hz, compared with a pSEOBNR lower endpoint of 246.7 Hz. Individual runs can lie outside an interval. Model choice, start time and joint remnant uncertainty matter more to a physical interpretation than the precision with which a deterministic root is printed. The GW150914 comparison also uses published summaries from the same event as its remnant inputs.
+**What replicated.** On fresh seeds the ideal ancilla search succeeded in 32/48 runs for 220 and 28/48 for 221. The Pauli search with the same preconditioner reached 2/48 and 3/48. The differences in success rates were 62.5 and 52.1 percentage points. Replacing the preconditioner with the identity produced zero final successes in both modes. The strong classical contribution matters when interpreting the three-qubit result. For 221, even with preconditioning, 36 ideal ancilla trajectories entered the 1% region and eight drifted out. Fifteen of the 36 searches with zero final counts missed the threshold.
 
-The calculation demonstrates a simulated measurement-driven update with a small classically constructed operator. The angular eigensolve, radial elimination, state preparation parameters, dilation and optional preconditioner still involve classical work. Direct classical solution of this four-dimensional residual is straightforward. The experiment establishes no quantum advantage. A useful next test would vary the initial frequencies independently of the optimizer tuning, then repeat the comparison with gate noise and calibration uncertainty.
+**Readout redundancy.** At 1% independent bit errors, voting changed the number of successes from 3 to 27 for 220 and from 2 to 12 for 221, out of 48 in each condition. Relative to the ideal three-qubit search, the 220 gap has a 95% difference interval spanning zero. That does not establish equivalence. For 221 the observed deficit is 33.3 percentage points with a 95% interval of 13.6 to 49.6 points. Voting spends two additional qubits, two additional CNOT gates and three measured bits per shot in total.
+
+**Circuit noise.** With 1% readout errors, the five-qubit fixed-circuit control gave modeled separation ratios of 1.105 for 220 and 0.380 for 221 with ideal gates. A depolarizing parameter of 0.001 per CNOT reduced the ratios to 0.284 and 0.084. These numbers concern two fixed candidates. Only a separate noisy optimization could quantify the effect on search success.
+
+**Physical interpretation.** The first campaign’s high-budget uniform ancilla medians lie inside the six marginal GW250114 intervals. Some are close to a boundary. For example, the median 220 frequency is about 246.72 Hz, compared with a pSEOBNR lower endpoint of 246.7 Hz. Individual runs can lie outside an interval. In the 48-seed replication, the median ideal ancilla frequency for 220 was 246.26 Hz. It falls below that full-signal interval while remaining inside the one-mode ringdown interval of 241–253 Hz. Model choice, start time and joint remnant uncertainty matter more to a physical interpretation than the precision with which a deterministic root is printed. The GW150914 comparison also uses published summaries from the same event as its remnant inputs.
+
+**The strain analysis asks a different question.** Both events have greater filtered mean square in the central quarter second than in any of the 22 comparison windows at either detector. The windows include the merger. For GW250114 the single-oscillation fit at a delay of 10.5 mass times and a duration of 31.25 ms gives a joint grid optimum of 248 Hz and 210 s⁻¹, or 4.76 ms. Over the four starts at that duration the frequency moves from 236 to 252 Hz and the damping rate from 200 to 240 s⁻¹. This variation makes it important to report the window along with the optimum. Adding the 248 Hz, 210 s⁻¹ tone to the 22 comparison windows gave recoveries from 242 to 256 Hz and 170 to 250 s⁻¹. These ranges depend on the assumed tone and noise excerpts. The fit neither identifies a second tone nor reproduces the published analysis.
+
+The calculation demonstrates a simulated measurement-driven update with a small classically constructed operator. The angular eigensolve, radial elimination, state preparation parameters, dilation and optional preconditioner still involve classical work. Direct classical solution of this four-dimensional residual required only 14 determinant evaluations for 220 and 12 for 221 from the same frequency starts. The experiment establishes no quantum advantage. A useful next test would vary the initial frequencies independently of the optimizer tuning, then repeat the comparison with gate noise and calibration uncertainty.
 
 ### Sources and data
 
 - [Teukolsky (1973)](https://doi.org/10.1086/152444), [Leaver (1985)](https://doi.org/10.1098/rspa.1985.0119), [Cook & Zalutskiy (2014)](https://doi.org/10.1103/PhysRevD.90.124021) and [Stein (2019)](https://doi.org/10.21105/joss.01683) provide the perturbation theory, continued fraction and numerical conventions.
 - [Spall (1992)](https://doi.org/10.1109/9.119632) describes simultaneous perturbation gradient estimation. The schedules and limits used here are study-specific.
+- [Hicks et al. (2022)](https://doi.org/10.1103/PhysRevA.105.012419) discuss active readout-error mitigation. [Newcombe (1998)](https://pubmed.ncbi.nlm.nih.gov/9595617/) gives the independent-proportions interval.
 - The GW250114 comparisons use [the ringdown results, p. 4](https://doi.org/10.1103/kw5g-d732) and [the full-signal test, p. 5](https://doi.org/10.1103/6c61-fm1n). The GW150914 comparison uses [Ghosh, Brito & Buonanno (2021), Table II](https://doi.org/10.1103/PhysRevD.103.124041).
-- `data/` contains the earlier spin scan, cutoff tests and fixed-state records. `experiments/` separates the new full-search counts, histories, resources and scores. `optimize.py` generates measurements. `analyze.py` scores stored trajectories. See the accompanying README for the full rerun commands.
+- `data/` contains the earlier spin scan, cutoff tests and fixed-state records. `experiments/` separates the new full-search counts, histories, resources and scores. `optimize.py` generates measurements. `analyze.py` scores stored trajectories. The independent 48-seed runs are in `replication/`. Compiled-circuit controls are in `gates/`. The `strain/` folder holds the GWOSC excerpts, source checksums, normalized display traces and profile results. See the accompanying README for the full rerun commands.
 """)
 
 

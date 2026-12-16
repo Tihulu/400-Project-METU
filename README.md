@@ -4,13 +4,13 @@
 
 **New results** · [A Two-Qubit Search for Kerr Ringdown Modes](https://tihulu.github.io/400-Project-METU/2026/ringdown/)
 
-After a merger, how fast does the remnant ring? At the reference mass and spin for GW250114, the two modes oscillate at **247.53 and 241.84 Hz**. The first overtone fades about three times as fast as the fundamental. The [two-qubit simulation](https://tihulu.github.io/400-Project-METU/2026/ringdown/#data) uses published LIGO–Virgo–KAGRA estimates for comparison. No detector strain was refitted.
+**What can we recover from a fading signal?** [Explore the Hanford and Livingston recordings](https://tihulu.github.io/400-Project-METU/2026/ringdown/#strain) of GW250114 and GW150914. For GW250114 a [single damped sinusoid](https://tihulu.github.io/400-Project-METU/2026/ringdown/#profile-view) fitted to a 31.25 ms window gives **248 Hz and 4.76 ms** at a nominal delay of 3.54 ms after the peak. Move the start time to see how much the result changes. This exploratory classical fit uses public GWOSC strain.
 
-**Can measurements guide the search from start to finish?** [Replay 240 optimizations](https://tihulu.github.io/400-Project-METU/2026/ringdown/#optimizer) with the same initial conditions for each mode. At 1,566,720 simulated shots per run, the three-qubit ancilla method reached 1% relative complex-frequency accuracy in **8/12** searches for 220 and **6/12** for 221. Two-qubit Pauli sampling reached it in **0/12** and **1/12**. Adding a 1% readout error reduced ancilla success to **1/12** and **0/12**. The [complete records](https://tihulu.github.io/400-Project-METU/2026/ringdown/Kerr-Ringdown.zip) include failed runs, seeds, circuit parameters and raw counts.
+**Can measured qubits find the same Kerr modes?** [Compare 480 new simulations](https://tihulu.github.io/400-Project-METU/2026/ringdown/#replication) with the [first 240 runs](https://tihulu.github.io/400-Project-METU/2026/ringdown/#optimizer). At a fixed mass and spin, the two Kerr frequencies are 247.53 and 241.84 Hz. With 1,566,720 shots per run, the three-qubit search finished within 1% of the complex frequency in **32/48** fundamental and **28/48** overtone trials. Removing classical QR scaling gave **0/48** for each mode under the same settings. With 1% readout errors, a five-qubit vote partially restored performance. A direct classical solver remained faster than our simulated algorithms.
 
 An optimizer can find an accurate root and still follow the wrong mode. [Try the spin step](https://tihulu.github.io/400-Project-METU/2026/ringdown/#tracking) from 0.85 to 0.90, then insert 0.875. The solution changes from 222 to the intended 221.
 
-[Interactive study](https://tihulu.github.io/400-Project-METU/2026/ringdown/) · [Paper](2026/ringdown/paper/Ringdown.pdf) · [Notebook](2026/ringdown/Ringdown.ipynb) · [Code and counts](2026/ringdown/) · [ZIP](https://tihulu.github.io/400-Project-METU/2026/ringdown/Kerr-Ringdown.zip)
+[Interactive study](https://tihulu.github.io/400-Project-METU/2026/ringdown/) · [Paper](2026/ringdown/paper/Ringdown.pdf) · [Notebook](2026/ringdown/Ringdown.ipynb) · [Code and counts](2026/ringdown/) · [ZIP](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/2026/ringdown/Kerr-Ringdown.zip)
 
 ## From a particle to gravitational waves
 

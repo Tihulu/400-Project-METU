@@ -1,6 +1,6 @@
 # GW150914 • Fundamental quadrupole mode
 
-A second event lets us check the conversion to detector units at a different mass and spin. We compute one Kerr mode, $(\ell,m,n)=(2,2,0)$, using the classical solver and the original two-qubit statevector algorithm. This calculation uses zero shots. The finite-shot optimizer study is confined to the GW250114 reference configuration.
+The broadband [strain check](strain/README.md) is a separate analysis. A second event lets us check the conversion to detector units at a different mass and spin. We compute one Kerr mode, $(\ell,m,n)=(2,2,0)$, using the classical solver and the original two-qubit statevector algorithm. This calculation uses zero shots. The finite-shot optimizer study is confined to the GW250114 reference configuration.
 
 ## Which quantities come from observations?
 

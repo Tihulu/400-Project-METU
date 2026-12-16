@@ -1,4 +1,6 @@
-# Design decisions and reproducibility notes
+# Original 240-run design and reproducibility notes
+
+See [the 480-run replication](REPLICATION.md) for the new controls and [the exploratory fit](PROFILE.md) for the separate detector analysis.
 
 ## Objective and updates
 

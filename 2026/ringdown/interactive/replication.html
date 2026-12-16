@@ -1,0 +1,115 @@
+<section id="replication" class="section">
+<div class="eyebrow">01 &nbsp; / &nbsp; Replication · 480 fresh searches</div>
+<h2>Which part of the search helps?</h2>
+<p class="lead">Two qubits encode the wave. A third, the ancilla, produces a bit whose probability depends on the wave-equation residual. We repeated the <a href="#optimizer">first experiment</a> with fresh seeds, then changed the measurement, the classical step calculation or the readout errors. Choose two methods to see how often each recovered the intended mode.</p>
+<div class="block fresh">
+<div class="controls">
+<div><span class="tag">Target</span><div class="toggle" id="rep-mode" role="group" aria-label="Replication target"><button data-i="0">220</button><button data-i="1">221</button></div></div>
+<div class="test-pick"><label class="tag" for="contrast">Compare</label><select id="contrast">
+<option value="ancilla-pauli">Ancilla vs Pauli</option>
+<option value="ancilla-identity">With vs without QR</option>
+<option value="ancilla-flip">Ideal vs 1% flips</option>
+<option value="vote-flip">Vote vs 1% flips</option>
+<option value="ancilla-vote">Ideal vs vote</option>
+</select></div>
+</div>
+<small class="mt" id="rep-meta"></small>
+<div class="fresh-grid">
+<div>
+<div id="rep-scores"></div>
+<p class="small mt" id="rep-choice"></p>
+</div>
+<div>
+<h3>Change in success rate</h3>
+<svg id="rep-effects" class="chart" role="img" aria-label="Changes in success rate in percentage points with unadjusted 95 percent intervals"></svg>
+<small id="rep-effect-text" aria-live="polite"></small>
+</div>
+</div>
+<div class="math">ε = |Ω − Ω<sub>ref</sub>| / |Ω<sub>ref</sub>| &nbsp; · &nbsp; Ω = u − iv &nbsp; · &nbsp; Δ = 100 (p̂<sub>A</sub> − p̂<sub>B</sub>)</div>
+<p class="small">Each method has 48 independent runs per mode. Success requires ε ≤ 1% at the final checkpoint and the intended mode to be closest among 220, 221 and 222. The difference is in percentage points. Whiskers show unadjusted 95% <a href="https://pubmed.ncbi.nlm.nih.gov/9595617/">Newcombe intervals</a> for independent proportions. The vertical line marks zero difference.</p>
+<details><summary>All five methods and their errors</summary>
+<div class="scroll"><table id="rep-table"></table></div>
+<p class="small">Median absolute errors over all 48 final iterates per row. The individual win intervals use the Wilson method. “Other” counts endpoints nearer another reference branch. This diagnostic cannot prove which root a search would ultimately reach. The wall times include simulation overhead.</p>
+<div class="math">p̂ = wins / 48 &nbsp; · &nbsp; d = p̂<sub>A</sub> − p̂<sub>B</sub><br>
+d<sub>lo</sub> = d − √[(p̂<sub>A</sub> − L<sub>A</sub>)² + (U<sub>B</sub> − p̂<sub>B</sub>)²]<br>
+d<sub>hi</sub> = d + √[(U<sub>A</sub> − p̂<sub>A</sub>)² + (p̂<sub>B</sub> − L<sub>B</sub>)²]</div>
+<p class="small">[L, U] denotes a 95% Wilson interval. The five comparisons share runs. Their intervals describe separate contrasts without a familywise adjustment.</p>
+</details>
+</div>
+<div class="block fresh">
+<div class="flex">
+<h3>Follow the two searches</h3>
+<div class="seed-picker"><label for="rep-seed">Seed</label><select id="rep-seed"></select></div>
+</div>
+<small id="rep-seed-info" class="mt"></small>
+<div class="fresh-grid drill">
+<div>
+<div id="rep-path-key" class="key"></div>
+<svg class="chart" id="rep-path" role="img" aria-label="Relative frequency error for a selected seed at all ten recorded steps"></svg>
+<div class="line"><label for="rep-step">Checkpoint</label><b class="numbers" id="rep-pos"></b></div>
+<input id="rep-step" type="range" min="0" max="10" value="10" step="1">
+<small>Each dot is a recorded iterate. Dashed horizontal marks show 1% relative error. Search updates use sampled costs, with the classical reference reserved for scoring.</small>
+</div>
+<div>
+<div class="scroll"><table id="rep-point"></table></div>
+<p class="small mt" id="rep-explain"></p>
+</div></div>
+<div class="math">t<sub>M</sub> = GM<sub>z</sub>/c³ &nbsp; · &nbsp; f = u/(2πt<sub>M</sub>) &nbsp; · &nbsp; τ = t<sub>M</sub>/v</div>
+<details><summary>How the searches are matched</summary>
+<p>Each run uses 10 updates with 16 paired finite-difference probes and one fresh monitor per step. Each call uses 9,216 simulated shots. Pauli splits them over nine bases, 1,024 shots each. Trials share starting angles and frequencies, with Ω₀ = 0.50 − 0.08i for 220 and Ω₀ = 0.50 − 0.24i for 221. Independent simulation streams distinguish methods even when their seed labels match.</p>
+<p>The QR preconditioner uses classical derivatives of the matrix T to scale trial directions. In the control called “No QR” the inverse triangular factor becomes the identity, with the same gains and step limits. This tests that substitution under the chosen tuning. See the <a href="#optimizer">finite-difference equations</a> and <a href="#circuits">circuit definitions</a>.</p>
+</details>
+</div>
+<div class="two vote-row">
+<div>
+<h3>What does a five-qubit vote buy?</h3>
+<p>Two extra qubits start in |0⟩. Controlled-X gates correlate their computational-basis outcomes with the ancilla. All three are measured. We count a zero if at least two measured bits are zero. The three bits share the same underlying ancilla outcome.</p>
+<svg class="circuit aux" role="img" aria-label="Ancilla q2 controls CX gates on two fresh bits q3 and q4 before three independent measurements and a majority vote" viewBox="0 0 430 153">
+<path d="M75 26H297M75 76H297M75 126H297M113 26V76M166 26V126"/>
+<text x="34" y="26">q₂ out</text><text x="34" y="76">q₃ |0⟩</text><text x="34" y="126">q₄ |0⟩</text>
+<circle cx="113" cy="26" r="5"/><circle cx="166" cy="26" r="5"/><circle class="open" cx="113" cy="76" r="12"/><circle class="open" cx="166" cy="126" r="12"/>
+<path d="M101 76H125M113 64V88M154 126H178M166 114V138"/>
+<rect x="203" y="8" width="54" height="36" rx="4"/><rect x="203" y="58" width="54" height="36" rx="4"/><rect x="203" y="108" width="54" height="36" rx="4"/>
+<path d="M213 32Q230 6 247 32M230 34L240 14M213 82Q230 56 247 82M230 84L240 64M213 132Q230 106 247 132M230 134L240 114"/>
+<rect x="297" y="8" width="105" height="136" rx="5"/><text x="350" y="66">Majority</text><text x="350" y="89">vote</text>
+</svg>
+<div class="math">e<sub>vote</sub> = 3e²(1 − e) + e³ = 3e² − 2e³<br>p<sub>obs</sub> = e<sub>vote</sub> + (1 − 2e<sub>vote</sub>)C/4</div>
+<p class="small">If the gates are ideal and each measured bit flips independently with probability e = 1%, the effective error is 0.0298%. Every shot now reads three bits. Extra gate errors or correlated readout can change this result.</p>
+</div>
+<div class="flat">
+<h3>Count the votes</h3>
+<small class="mt" id="vote-info"></small>
+<svg class="chart" id="vote-plot" role="img" aria-label="Measured three-bit strings in one majority vote monitor batch"></svg>
+<div class="math">k = n₀₀₀ + n₀₀₁ + n₀₁₀ + n₁₀₀<br>Ĉ = 4k/S</div>
+<p id="vote-summary"></p>
+<small class="mt">The logarithmic count axis keeps rare strings visible. Empty bins have no marker. Change the mode, seed or checkpoint above to inspect another vote.</small>
+</div>
+</div>
+<div class="block fresh" id="rep-extra">
+<div class="flex">
+<h3>What if the CX gates also make errors?</h3>
+<div class="seed-picker"><label for="gate-flip">Bit flips</label><select id="gate-flip"><option value="0.01">1%</option><option value="0">0%</option></select></div>
+</div>
+<small class="mt" id="stress-meta"></small>
+<div class="fresh-grid">
+<div>
+<div class="key"><span class="teal"><i></i>Ancilla · 3q</span><span class="rust alt"><i></i>Vote · 5q</span></div>
+<svg class="chart" id="gate-plot" role="img" aria-label="Fixed-state separation in standard deviations by CX depolarization"></svg>
+<small>Qiskit Aer density matrix with analytic readout flips. Points show exact probabilities converted to model separation at 9,216 hypothetical shots per candidate. Lines connect the simulated settings.</small>
+</div>
+<div>
+<p>Compare a fitted state with the best state at a 5% higher frequency. The CX depolarization parameter λ replaces the two gate qubits with a maximally mixed pair with weight λ.</p>
+<div class="math">Δp = p<sub>detuned</sub> − p<sub>fit</sub><br>σ² = [p<sub>fit</sub>(1 − p<sub>fit</sub>) + p<sub>detuned</sub>(1 − p<sub>detuned</sub>)] / 9,216<br>Separation = Δp / σ</div>
+<p class="small">Gate errors can bias each state differently. A wider probability gap can coexist with worse separation. This fixed-state calculation has no optimizer, sampled shots or significance interpretation.</p>
+</div></div>
+<details><summary>Inspect the probabilities and circuit costs</summary>
+<div class="scroll"><table id="gate-table"></table></div>
+<p class="small">Depth and CX counts refer to the compiled starting point. The five-qubit circuit also records three bits per shot. See <a href="https://doi.org/10.1103/PhysRevA.105.012419">Hicks et al.</a> on improving readout through redundancy.</p>
+</details>
+<details><summary>Compare two classical runtime measurements</summary>
+<p>Classical root finding solves Re det T = Im det T = 0. Statevector BFGS minimizes ‖Tψ‖² using exact quantum simulation. We warmed up the kernels, cleared the matrix cache and alternated the order over 20 repeats per mode at the matched starts.</p>
+<div class="scroll"><table id="timing-table"></table></div>
+<p class="small">The timing interval spans the 25th to 75th percentiles on the test CPU. Evaluation counts refer to the respective objective or vector equation. Neither method samples circuits. The comparison gives no hardware speedup estimate.</p>
+</details>
+</div>
+</section>

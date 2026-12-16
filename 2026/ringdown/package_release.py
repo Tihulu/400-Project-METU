@@ -4,7 +4,7 @@ from pathlib import Path
 
 HERE=Path(__file__).resolve().parent
 BASE=HERE.parents[1]
-FILES="""README.md SECOND_EVENT.md METHODS.md Ringdown.html Ringdown.ipynb
+FILES="""PROFILE.md REPLICATION.md replicate.py score_replication.py benchmark.py fit_strain.py recovery.py README.md SECOND_EVENT.md METHODS.md Ringdown.html Ringdown.ipynb
 analyze.py build_site.py check_records.py diagnostics.py figures.py make_notebook.py
 optimize.py package_release.py readout.py requirements.txt requirements-lock.txt ringdown.py
 second_event.py study.py template.html validation.txt verify.py
@@ -16,13 +16,25 @@ TABLES="""baseline baseline_history convergence diagnostics history references r
 runs second_event second_event_history summary""".split()
 LEGACY="""modes convergence branches observations sampling ordering ancilla trace
 ancilla_counts counts pauli""".split()
-FIGS="spectrum ordering progress events".split()
+ADDITIONS=('paper/*.tex','paper/*.py','paper/figures/*.pdf',
+           'replication/*.csv','replication/counts-*.csv.gz',
+           'interactive/*.js','interactive/*.cjs','interactive/*.html','interactive/*.css',
+           'gates/*.py','gates/*.md','gates/*.csv','gates/qasm/*.qasm',
+           'strain/*.py','strain/*.csv','strain/*.npz','strain/*.md')
 def members():
     names=FILES+['experiments/'+s+'.csv' for s in TABLES]+['experiments/counts.csv.gz']
     names+=['data/'+s+'.csv' for s in LEGACY]
-    names+=['paper/figures/'+s+'.pdf' for s in FIGS]
+    for pattern in ADDITIONS:
+        names.extend(s.relative_to(HERE).as_posix() for s in HERE.glob(pattern)
+                     if not s.name.startswith(('tmp','testbuild','preview-')) and s.is_file())
+    for name in ('replication/summary.csv','replication/contrasts.csv','replication/classical.csv',
+                 'gates/stress.csv','strain/profile.csv','strain/injection.csv','strain/README.md'):
+        if name not in names:raise ValueError('Missing '+name)
+    if sum(s.endswith('.npz') for s in names)!=4 or sum(s.endswith('.qasm') for s in names)!=12:
+        raise ValueError('Missing strain segments or device probes')
+    if sum(s.startswith('replication/counts-') for s in names)!=5:raise ValueError('Missing counts')
     names+=['tests/'+s.name for s in sorted((HERE/'tests').glob('test_*.py'))]
-    return [BASE/'LICENSE']+[HERE/n for n in sorted(names)]
+    return [BASE/'LICENSE']+[HERE/n for n in sorted(set(names))]
 
 def release(path):
     if path.resolve() in members():raise ValueError("Choose a destination outside the archive inputs")

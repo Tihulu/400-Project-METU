@@ -9,7 +9,7 @@
 Edit the English guide in `2026/ringdown/template.html` and `2026/ringdown/interactive/` at the repository root. The Turkish page in `web/2026/ringdown/` preserves the earlier fixed-state study and links to the English follow-up. The [study](../2026/ringdown/) contains the measurements, independent checks, notebooks, LaTeX and single-file offline guide. To refresh the data and ZIP after changing the study, run the commands below from the repository root with its Python dependencies and PyMuPDF and Pillow installed.
 
 ```bash
-(cd 2026/ringdown && python verify.py && python -m unittest discover -s tests -v)
+(cd 2026/ringdown && python verify.py && python strain/check_strain.py && python gates/test_stress.py && python -m unittest discover -s tests -v)
 python web/source/sync-ringdown.py
 python web/source/paper-pages.py ringdown
 python web/source/build-home.py
@@ -206,3 +206,7 @@ Ana klasörde yukarıdaki yerel sunucu komutunu çalıştırıp [Türkçe sayfay
 ## Licensing
 
 Original site code, documentation and illustration are provided under [AGPL-3.0-only](../LICENSE). The [project license scope](../README.md#license) applies to archived material. See [licenses.txt](licenses.txt) for KaTeX, Highlight.js, DM Sans and Newsreader. GitHub’s mark identifies the linked repository.
+
+## Archive distribution
+
+Publish the complete `web/2026/ringdown/Kerr-Ringdown.zip` at the second public site before preparing the optional two-file mirror. Run `python web/source/pages-downloads.py` last for GitHub Pages. The primary buttons serve the complete archive. The GitHub Pages mirror divides the same files into study materials and six raw histogram logs. Unpack both into a shared directory and verify the combined tree with `sha256sum -c SHA256SUMS.txt`. A repository checkout already includes every file under `2026/ringdown`.

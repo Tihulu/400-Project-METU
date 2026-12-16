@@ -3,6 +3,18 @@ All 46 eigenfrequencies, Pauli reconstructions, circuits and unit conversions pa
 Classical gradients, depth controls and root labels passed.
 3,200 estimates rebuilt from 16,000 simulated circuit count records.
 Reference point inside all six published marginal intervals.
+{'event': 'GW250114', 'detector': 'H1', 'gps': 1420878141.2, 'ratio': 3.6781447846918747, 'controls': 22, 'exceedances': 0}
+{'event': 'GW250114', 'detector': 'L1', 'gps': 1420878141.2, 'ratio': 4.731796688788638, 'controls': 22, 'exceedances': 0}
+{'event': 'GW150914', 'detector': 'H1', 'gps': 1126259462.4, 'ratio': 3.3267334694404207, 'controls': 22, 'exceedances': 0}
+{'event': 'GW150914', 'detector': 'L1', 'gps': 1126259462.4, 'ratio': 2.192892030914753, 'controls': 22, 'exceedances': 0}
+test_external_decoder (__main__.StressTest.test_external_decoder) ... ok
+test_populations_and_separation (__main__.StressTest.test_populations_and_separation) ... ok
+test_strict_roundtrip_and_parameters (__main__.StressTest.test_strict_roundtrip_and_parameters) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.370s
+
+OK
 test_compiled_resources (test_circuits.CircuitTests.test_compiled_resources) ... ok
 test_nine_joint_bases (test_circuits.CircuitTests.test_nine_joint_bases) ... ok
 test_original_dilation (test_circuits.CircuitTests.test_original_dilation) ... ok
@@ -10,11 +22,25 @@ test_search_dilation (test_circuits.CircuitTests.test_search_dilation) ... ok
 test_histograms_costs_and_allocation (test_counts.CountTests.test_histograms_costs_and_allocation) ... ok
 test_archived_original (test_diagnostics.Diagnostics.test_archived_original) ... ok
 test_retention_and_shots (test_diagnostics.Diagnostics.test_retention_and_shots) ... ok
+test_least_squares (test_profile.StrainProfile.test_least_squares) ... ok
+test_noise_free_signal (test_profile.StrainProfile.test_noise_free_signal) ... ok
+test_onsets (test_profile.StrainProfile.test_onsets) ... ok
+test_rebuild_profiles (test_profile.StrainProfile.test_rebuild_profiles) ... ok
+test_recoveries (test_profile.StrainProfile.test_recoveries) ... ok
 test_decisions_from_raw_histograms (test_replay.ReplayTests.test_decisions_from_raw_histograms) ... ok
 test_flat_measurements_cannot_move_a_search (test_replay.ReplayTests.test_flat_measurements_cannot_move_a_search) ... ok
 test_live_aer_seeded_batches (test_replay.ReplayTests.test_live_aer_seeded_batches)
 Reproduce first probe jobs for all method, mode, budget and noise cells. ... ok
 test_scoring_can_reject_a_wrong_mode (test_replay.ReplayTests.test_scoring_can_reject_a_wrong_mode) ... ok
+test_checkpoint_statistics (test_replication.ReplicationTests.test_checkpoint_statistics) ... ok
+test_histograms_decisions_and_disjoint_streams (test_replication.ReplicationTests.test_histograms_decisions_and_disjoint_streams) ... ok
+test_newcombe_contrasts (test_replication.ReplicationTests.test_newcombe_contrasts) ... ok
+test_retention_and_summary_statistics (test_replication.ReplicationTests.test_retention_and_summary_statistics) ... ok
+test_scoring_and_all_endpoints (test_replication.ReplicationTests.test_scoring_and_all_endpoints) ... ok
+test_live_first_jobs (test_replication_circuits.ReplicationCircuits.test_live_first_jobs) ... ok
+test_production_updater_with_zero_information (test_replication_circuits.ReplicationCircuits.test_production_updater_with_zero_information) ... ok
+test_replication_resources (test_replication_circuits.ReplicationCircuits.test_replication_resources) ... ok
+test_vote_register_and_effective_flip (test_replication_circuits.ReplicationCircuits.test_vote_register_and_effective_flip) ... ok
 test_baseline (test_results.ArchiveTests.test_baseline) ... ok
 test_convergence_includes_every_seed (test_results.ArchiveTests.test_convergence_includes_every_seed) ... ok
 test_design_and_budgets (test_results.ArchiveTests.test_design_and_budgets) ... ok
@@ -22,8 +48,9 @@ test_original_branch_switch_and_readout (test_results.ArchiveTests.test_original
 test_scores_and_starts (test_results.ArchiveTests.test_scores_and_starts) ... ok
 test_second_event (test_results.ArchiveTests.test_second_event) ... ok
 test_summary_includes_every_seed (test_results.ArchiveTests.test_summary_includes_every_seed) ... ok
+test_matched_benchmarks (test_timings.TimingAudit.test_matched_benchmarks) ... ok
 
 ----------------------------------------------------------------------
-Ran 18 tests in 29.256s
+Ran 33 tests in 65.744s
 
 OK

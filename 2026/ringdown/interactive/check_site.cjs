@@ -51,6 +51,11 @@ if(pdf){
   assert(Buffer.from(pdf[1],'base64').equals(fs.readFileSync(path.join(root,'paper/Ringdown.pdf'))));
 }else assert(page.includes('href="Ringdown.pdf"'));
 dom.readout.value='0';
+dom.contrast.value='ancilla-pauli';
+dom['gate-flip'].value='0.01';
+dom['fit-det'].value='network';
+dom['fit-size'].value='128';
+dom['fit-time'].value='10.5';
 const document={getElementById(k){assert(dom[k],k);return dom[k]},documentElement:{lang:'en'},querySelectorAll(){return []}};
 const scope=vm.createContext({document,window:{addEventListener(){}},location:{search:''},URL,URLSearchParams,Blob,atob});
 vm.runInContext(script,scope);
@@ -94,3 +99,41 @@ for(const key of ['progress-plot','bfgs-plot','wave','bar0','bar1','errors','tra
   assert(dom[key].innerHTML.length>160,key);
 }
 console.log('Passed static DOM checks for '+exp.runs.length+' optimization runs, '+checkpoints+' checkpoints, and legacy controls.');
+
+const replica=vm.runInContext('D.replication',scope);
+assert.equal(Object.keys(replica.trace).length,480);
+let replayed=0;
+for(const i of [0,1]){
+  dom['rep-mode'].controls[i].onclick();
+  for(const noise of ['0','0.01']){dom['gate-flip'].value=noise; dom['gate-flip'].onchange()}
+  for(const key of ['ancilla-pauli','ancilla-identity','ancilla-flip','vote-flip','ancilla-vote']){
+    dom.contrast.value=key;
+    dom.contrast.onchange();
+    for(let s=301;s<=348;s++){
+      dom['rep-seed'].value=String(s);
+      dom['rep-seed'].onchange();
+      for(let j=0;j<=10;j++){
+        dom['rep-step'].value=String(j);
+        dom['rep-step'].oninput();
+        const point=replica.trace[[220+i,'vote',s].join('-')][j];
+        if(j)assert(dom['vote-summary'].innerHTML.includes(point[4].toLocaleString('en-US')+' voted zeros'));
+        replayed++;
+      }
+    }
+  }
+}
+for(const event of dom['strain-event'].controls){
+  event.onclick();
+  for(const detector of dom['strain-site'].controls){
+    detector.onclick();
+    for(const i of [0,512,1023]){dom['strain-t'].value=i;dom['strain-t'].oninput()}
+  }
+}
+for(const det of ['H1','L1','network'])for(const n of [64,128,256])for(const t of [6,10.5,15,20]){
+  dom['fit-det'].value=det;
+  dom['fit-size'].value=n;
+  dom['fit-time'].value=t;
+  dom['fit-time'].onchange();
+  if(det==='network'&&n===128&&t===10.5)assert(dom['fit-report'].textContent.includes('248 Hz and γ = 210'));
+}
+console.log('Passed '+replayed+' comparisons of fresh search checkpoints, 4 detector traces, and 36 grid fits.');
