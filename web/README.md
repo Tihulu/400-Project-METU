@@ -4,6 +4,17 @@
 
 I graduated from METU in 2022 with this PHYS 400 project. The interactive guide follows that work from my original poster to the experiments I’ve added since.
 
+**[2026 · Waves in curved space](https://tihulu.github.io/400-Project-METU/2026/cavities/) · [Eğri uzayda dalgalar](https://tihulu.github.io/400-Project-METU/2026/cavities/?lang=tr)**
+
+The [cavity lab](2026/cavities/) computes the standing waves and the four-point Hamiltonian in the browser. The remaining experiments use the [notebook results](../2026/results/). After running the notebook, rebuild the data and check the calculations from the repository root.
+
+```bash
+python3 web/2026/cavities/build_data.py
+node web/2026/cavities/check.js
+```
+
+Copy `2026/paper/Matched-Cavities.pdf` to `web/2026/cavities/Matched-Cavities.pdf` when you revise the paper. Publish `web/2026/cavities/` alongside the shared `web/type.css`.
+
 **[Compare measured source bands](https://tihulu.github.io/400-Project-METU/observatory/?mass=8.54419721439e36#source-bands) · [Kaynakların gözlem bantlarını karşılaştır](https://tihulu.github.io/400-Project-METU/observatory/tr.html?mass=8.54419721439e36#source-bands)**
 
 The guide, observatory and lab share one [source comparison](source/source-bands.js). Orange points show the photon number peak in vacuum. The observed spectrum displays $\nu F_\nu$ with the epochs, flux limits and integrated measurements available in the table. The chart excludes per-beam limits and integrated fluxes. The [29 published data points and limits](../further/observatory/README.md#source-bands) keep their own masses while the trial mass changes. Choose **Use this mass** to move the trial to the selected source. The CSV export includes both band edges where published.

@@ -1,5 +1,14 @@
 # PHYS 400 · 2026
 
+**English** · [Türkçe](README.tr.md)
+
+| Study | Interactive guide | Notebook | Paper |
+|---|---|---|---|
+| Spherical cavities | [Waves in curved space](https://tihulu.github.io/400-Project-METU/2026/cavities/) | [Frequency ratios](PHYS400-2026.ipynb) | [PDF](paper/Matched-Cavities.pdf) |
+| [Kerr spacetime](kerr/) | [A particle near a rotating black hole](https://tihulu.github.io/400-Project-METU/2026/) | [Kerr VQE](kerr/Kerr-VQE.ipynb) | [PDF](kerr/paper/Kerr-VQE.pdf) |
+
+## Kerr spacetime
+
 **[Explore the Kerr experiment](https://tihulu.github.io/400-Project-METU/2026/)** · [Türkçe](https://tihulu.github.io/400-Project-METU/2026/tr.html)
 
 How much energy does a confined particle gain when I reverse its angular momentum near a rotating black hole? The [Kerr study](kerr/) follows a state from the metric to an actual bit-count table from a Qiskit Aer simulation.
@@ -8,4 +17,72 @@ How much energy does a confined particle gain when I reverse its angular momentu
 - [Paper](kerr/paper/Kerr-VQE.pdf) · [LaTeX source](kerr/paper/Kerr-VQE.tex)
 - [Simulation data](kerr/kerr-results/) · [Interactive guide source](../web/2026/)
 
-The [spherical cavity study on the 2026 branch](https://github.com/Tihulu/400-Project-METU/tree/2026/2026) asks a separate question about what mode frequencies reveal about geometry.
+## What can a spherical cavity tell us about its geometry?
+
+**[Waves in curved space · Open the interactive lab](https://tihulu.github.io/400-Project-METU/2026/cavities/)**
+
+Move a mirror, build the Hamiltonian from Pauli terms and test which frequencies can distinguish two geometries in a simulated measurement.
+
+[Open the executed notebook](PHYS400-2026.ipynb) · [Read the paper](paper/Matched-Cavities.pdf) · [LaTeX source](paper/Matched-Cavities.tex) · [Results](results/)
+
+A wave trapped between two spherical mirrors forms standing waves at specific frequencies. If we know only their ratios, can we infer where the mirrors are and which geometry lies between them?
+
+The notebook starts with the Klein–Gordon equation, constructs the radial Hamiltonian, expands it in Pauli operators and checks the circuit estimates against independent numerical solutions. Two examples also show where the factor of 1/2 enters the earlier PHYS 400 particle energy calculation.
+
+For the Turkish edition, open the [Turkish guide](README.tr.md) or go straight to the [Turkish notebook](PHYS400-2026.tr.ipynb).
+
+### Three experiments
+
+| Experiment | What we change | What we find |
+|---|---|---|
+| A · Schwarzschild | Move the inner wall while holding either the proper width or the optical length fixed. | The second frequency falls furthest below twice the first by 7.527% and 4.650%, respectively, in the two reference scans. |
+| B · Position | Find two wall positions with the same second radial ratio. | The third radial ratio separates them, with values of 0.911720 and 0.921512. |
+| C · Geometry | Match two radial ratios in Schwarzschild and Damour–Solodukhin exteriors. | At known width, the lowest dipole mode distinguishes the models more reliably than the fourth radial mode. Allowing the width to vary makes the distinction harder. |
+
+In experiment C, the dipole gave 91.5% and 73.0% balanced accuracy for the two matched pairs at a simulated frequency error of about 0.03%. The fourth radial mode gave about 50% in both cases. These results depend on the chosen pairs, width and noise model.
+
+### Run the notebook
+
+We used Python 3.12. On Linux or macOS, run these commands from the `2026` directory.
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m pip install jupyterlab
+python -m jupyter lab PHYS400-2026.ipynb
+```
+
+Run the cells in order. Either language edition works independently, with no external data or earlier project files. Both write to the same `results/` and `paper/` directories, replacing the generated CSV files and figures. The paper text retains the values from the default run. Timings depend on the machine, and numerical libraries can affect the final digits.
+
+#### What runs on the simulator?
+
+VQE, SSVQE and VQD use two qubits to encode four sine functions. A separate 4–12 qubit grid test checks the Pauli expansion, state preparation and gate counts. We optimize with ideal state vectors, then test final measurements with Qiskit Aer and repeated multinomial sampling.
+
+All published runs used classical simulation. The optional hardware cell is disabled. To use it, you need an IBM Quantum account, a compatible `qiskit-ibm-runtime` installation and a backend available to your account. Check your budget first and keep credentials out of the notebook.
+
+### Read the results
+
+| CSV files | Contents |
+|---|---|
+| [scan](results/scan.csv), [peaks](results/peaks.csv), [positions](results/positions.csv) | Position scans, peak locations and the two positions with a common second ratio |
+| [matched_modes](results/matched_modes.csv), [matched_sweep](results/matched_sweep.csv) | Two reference pairs, 18 matches across nearby parameters, clock ratios and numerical checks |
+| [profile_fit](results/profile_fit.csv), [frequency_noise](results/frequency_noise.csv) | Fits with fixed or variable width and model selection with simulated frequency errors |
+| [grid_pauli](results/grid_pauli.csv), [embedding](results/embedding.csv) | Pauli term counts, state preparation costs and grid errors |
+| [algorithms](results/algorithms.csv), [basis_size](results/basis_size.csv), [gap_bias](results/gap_bias.csv) | Optimization error, sine basis size and the effect of truncation on the difference between models |
+| [aer_counts](results/aer_counts.csv), [shot_trials](results/shot_trials.csv) | Counts for 80 circuits under two readout conditions and repeated trials drawn from circuit probabilities |
+
+We report dimensionless frequencies as Mω and lengths in units of M. The `balanced` column gives the mean of the two class accuracies on a scale from 0 to 1. In `frequency_noise.csv` we fit each model's radius. In `shot_trials.csv` the positions are fixed. The two tests answer different questions.
+
+### Build the paper
+
+The two-column paper explains the method in eight steps. Keep the three figures [modes](paper/modes.pdf), [spectrum](paper/spectrum.pdf) and [accuracy](paper/accuracy.pdf) beside the LaTeX source.
+
+```bash
+cd paper
+tectonic Matched-Cavities.tex
+```
+
+You can also run XeLaTeX twice. The source includes the bibliography.
+
+The study uses synthetic data. The modes probe the region between the mirrors. They cannot establish whether a horizon or a wormhole throat lies inside the inner mirror, and they do not measure Hawking radiation.

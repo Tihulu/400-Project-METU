@@ -6,6 +6,8 @@ I graduated from Middle East Technical University (METU) in 2022 with this PHYS 
 
 [Türkçe](README.tr.md) · **[Open the VQE lab](https://tihulu.github.io/400-Project-METU/lab/)** · [Eight-page report](lab/report.pdf) · [Executed notebook](lab/walkthrough.ipynb) · [Code and data](lab/README.md) · **[Hawking Observatory](https://tihulu.github.io/400-Project-METU/observatory/)**
 
+**[2026 · Waves in curved space](https://tihulu.github.io/400-Project-METU/2026/cavities/)** · [Study and data](2026/) · [Executed notebook](2026/PHYS400-2026.ipynb) · [Paper](2026/paper/Matched-Cavities.pdf)
+
 **[2026 · A particle in Kerr spacetime](https://tihulu.github.io/400-Project-METU/2026/)** · [Study directory](2026/kerr/) · [Executed notebook](2026/kerr/Kerr-VQE.ipynb) · [Paper](2026/kerr/paper/Kerr-VQE.pdf)
 
 **[Compare Sgr A* with the Hawking peak](https://tihulu.github.io/400-Project-METU/observatory/?mass=8.54419721439e36#source-bands)** · [Five systems in one notebook](notebooks/source-bands.ipynb) · [29 measurements and limits](further/observatory/sources.csv)

@@ -8,6 +8,8 @@
 
 [English](README.md) · **[VQE laboratuvarını aç](https://tihulu.github.io/400-Project-METU/lab/tr.html)** · [Sekiz sayfalık rapor](lab/report.tr.pdf) · [Çalıştırılmış Jupyter defteri](lab/walkthrough.tr.ipynb) · [Kod ve veriler](lab/README.tr.md) · **[Hawking Gözlemevi](https://tihulu.github.io/400-Project-METU/observatory/tr.html)**
 
+**[2026 · Eğri uzayda dalgalar](https://tihulu.github.io/400-Project-METU/2026/cavities/?lang=tr)** · [Çalışma ve veriler](2026/README.tr.md) · [Çalıştırılmış Türkçe defter](2026/PHYS400-2026.tr.ipynb) · [İngilizce makale](2026/paper/Matched-Cavities.pdf)
+
 **[2026 · Kerr geometrisinde bir parçacık](https://tihulu.github.io/400-Project-METU/2026/tr.html)** · [Çalışma klasörü](2026/kerr/README.tr.md) · [Çalıştırılmış defter](2026/kerr/Kerr-VQE.tr.ipynb) · [Makale](2026/kerr/paper/Kerr-VQE.pdf)
 
 **[Sgr A* gözlemlerini Hawking tayfının tepesiyle karşılaştır](https://tihulu.github.io/400-Project-METU/observatory/tr.html?mass=8.54419721439e36#source-bands)** · [Beş sistem tek defterde](notebooks/source-bands.tr.ipynb) · [29 ölçüm ve üst sınır](further/observatory/sources.csv)
