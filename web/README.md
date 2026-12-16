@@ -2,7 +2,7 @@
 
 **Çağıl Benibol** · MSc student in Physics, [University of Cologne](https://physik.uni-koeln.de/en/)
 
-I graduated from METU in 2022 with this PHYS 400 project. The interactive guide follows that work from my original poster to the experiments I’ve added since.
+The interactive guide traces the [corrected 2022 radius scan](https://tihulu.github.io/400-Project-METU/#corrected) and the [later experiments](https://tihulu.github.io/400-Project-METU/#studies). [Read the papers online](https://tihulu.github.io/400-Project-METU/#papers).
 
 **[Compare measured source bands](https://tihulu.github.io/400-Project-METU/observatory/?mass=8.54419721439e36#source-bands) · [Kaynakların gözlem bantlarını karşılaştır](https://tihulu.github.io/400-Project-METU/observatory/tr.html?mass=8.54419721439e36#source-bands)**
 

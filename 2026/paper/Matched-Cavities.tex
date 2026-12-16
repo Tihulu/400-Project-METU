@@ -1,6 +1,12 @@
 \documentclass[10pt,a4paper,twocolumn]{article}
 \usepackage[left=18mm,right=18mm,top=21mm,bottom=21mm,headheight=14pt,headsep=6mm,footskip=11mm]{geometry}
 \usepackage{amsmath,amssymb,booktabs,graphicx,fancyhdr}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Can a dipole mode distinguish spherical cavities with matching radial frequency ratios?},
+  pdfauthor={Çağıl Benibol},
+  pdfsubject={University of Cologne, 2026}
+}
 \setlength{\columnsep}{7.3mm}
 \setlength{\parindent}{1em}
 \setlength{\parskip}{1.2pt}
@@ -15,7 +21,7 @@
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\small\itshape Low modes of spherical cavities}
-\fancyhead[R]{\small\scshape PHYS 400 \enspace / \enspace 2026}
+\fancyhead[R]{\small University of Cologne \enspace / \enspace 2026}
 \fancyfoot[C]{\thepage}
 \newcommand{\dd}{\mathrm{d}}
 \newcommand{\ket}[1]{\lvert #1\rangle}
@@ -39,7 +45,7 @@
 {\LARGE\bfseries Can a dipole mode distinguish spherical cavities\\[3pt]
 with matching radial frequency ratios?}\\[9pt]
 {\large\c{C}a\u{g}{\i}l Benibol}\\[2pt]
-{\small PHYS 400 project extension}
+{\small University of Cologne}
 \end{center}
 \vspace{2pt}
 \begin{center}\begin{minipage}{0.94\textwidth}
@@ -375,7 +381,7 @@ For fixed $n$, the correction falls faster than the free eigenvalue. Hence $q_2\
 
 \section{Numerical checks}
 
-\textbf{Connection to PHYS 400.} With $A=1$ the earlier test-particle Hamiltonian $-\Delta_\Sigma/(2m)$ gives $E=k^2/(2mM^2)$. At $m=1$, $M=5$, $x_i=2.2$, $w=4$ and $N=256$, we recover $E=0.0130380469$. The factor $1/2$ belongs to the particle kinetic energy. The field frequency is $\sqrt{k^2}/M$.
+\textbf{Particle energy.} With $A=1$ the earlier test-particle Hamiltonian $-\Delta_\Sigma/(2m)$ gives $E=k^2/(2mM^2)$. At $m=1$, $M=5$, $x_i=2.2$, $w=4$ and $N=256$, we recover $E=0.0130380469$. The factor $1/2$ belongs to the particle kinetic energy. The field frequency is $\sqrt{k^2}/M$.
 
 \textbf{Grids and matching.} We sampled 175 logarithmically spaced offsets from $10^{-7}$ to 50 on grids of 255 and 511 points. We refined the peaks on 511 and 1,023 points and checked them with Eq.~\eqref{eq:phase}. For Experiment C we interpolated one model's $q_3$ at the other's $q_2$ on 180 offsets. Sign changes in the difference supplied initial radii. This search can miss tangencies. We refined both ratios with 36 sines and 768 points. Independent grid checks gave residuals below $5\times10^{-11}$ across the 18 matches.
 
@@ -385,7 +391,7 @@ For fixed $n$, the correction falls faster than the free eigenvalue. Hence $q_2\
 
 \textbf{Grid encoding.} For the reference cavity the largest relative error in the first four modes fell from $2.24\times10^{-2}$ to $3.89\times10^{-7}$ as the grid grew from 4 to 12 qubits. At 12 qubits the Pauli sum and grid matrix agreed on a complex test vector to relative error below $10^{-11}$. Loading the ground state took 11, 247 and 4,083 controlled-NOT gates at 4, 8 and 12 fully connected qubits.
 
-\textbf{Sampling.} We used Qiskit 2.2.3 and Aer 0.18.4 to run 80 circuits per readout condition (16 states, five settings). For repeated trials we drew 2,000 multinomial samples per class and condition from circuit probabilities. All seeds and outputs are available in the accompanying notebook \texttt{PHYS400-2026.ipynb}.
+\textbf{Sampling.} We used Qiskit 2.2.3 and Aer 0.18.4 to run 80 circuits per readout condition (16 states, five settings). For repeated trials we drew 2,000 multinomial samples per class and condition from circuit probabilities. All seeds and outputs are available in the \href{https://github.com/Tihulu/400-Project-METU/blob/main/2026/PHYS400-2026.ipynb}{accompanying notebook}.
 \begin{thebibliography}{10}
 \small\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
 \bibitem{walls}

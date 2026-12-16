@@ -1,8 +1,8 @@
 # Kara deliğin dışında bir kuantum parçacığı
 
-**Çağıl Benibol** · [Köln Üniversitesi](https://physik.uni-koeln.de/en/) · Fizik yüksek lisans öğrencisi · [English](README.md)
+**Çağıl Benibol** · [University of Cologne](https://physik.uni-koeln.de/en/) · Fizik yüksek lisans öğrencisi · [English](README.md)
 
-Bu çalışma 2022’de ODTÜ Fizik Bölümünden mezun olurken hazırladığım PHYS 400 bitirme projesinin devamı.
+[2022’deki yarıçap taramasında](https://github.com/Tihulu/400-Project-METU/blob/main/2022/README.tr.md) yarıçap, enerjinin ölçeğini belirliyordu. Bu deneyde parçacık iki küresel duvar arasında hareket ediyor. İki duvarı birlikte kaydırdığımda enerjinin nasıl değiştiğini hesaplıyorum.
 
 | | Etkileşimli laboratuvar | Sekiz sayfalık rapor | Çalıştırılmış defter |
 |---|---|---|---|
@@ -191,8 +191,8 @@ Tüm devrelerde kapılar ideal. Rastgelelik sonlu sayıda ölçüm almaktan geli
 Depo kökünden başlayarak laboratuvarı deponun yanına yeni bir klasöre kopyala. Hedef klasör zaten varsa yeni bir ad seç. Kopyanın içinde Python 3.12 ortamını kurup kayıtlı verileri denetle.
 
 ```bash
-python3.12 -c "import shutil; shutil.copytree('lab', '../metu-lab-run', ignore=shutil.ignore_patterns('.venv', '__pycache__'))"
-cd ../metu-lab-run
+python3.12 -c "import shutil; shutil.copytree('lab', '../shell-lab-run', ignore=shutil.ignore_patterns('.venv', '__pycache__'))"
+cd ../shell-lab-run
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt

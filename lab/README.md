@@ -2,7 +2,7 @@
 
 **Çağıl Benibol** · MSc student in Physics, [University of Cologne](https://physik.uni-koeln.de/en/) · [Türkçe](README.tr.md)
 
-This work builds on the PHYS 400 project I completed when I graduated from METU’s Department of Physics in 2022.
+In the [2022 radius scan](https://github.com/Tihulu/400-Project-METU/tree/main/2022/), the radius sets the energy scale. Here I let the particle move between two spherical walls and calculate how the energy changes when I move both walls together.
 
 | | Interactive lab | Eight-page report | Executed notebook |
 |---|---|---|---|
@@ -191,8 +191,8 @@ In [measured.csv](measured.csv), find `x=2.2, shots=4096, seed=0`. The `seed` co
 From the repository root, copy the lab into a new sibling directory. Choose a fresh name if the destination already exists. In the copy, create a Python 3.12 environment and check the bundled data.
 
 ```bash
-python3.12 -c "import shutil; shutil.copytree('lab', '../metu-lab-run', ignore=shutil.ignore_patterns('.venv', '__pycache__'))"
-cd ../metu-lab-run
+python3.12 -c "import shutil; shutil.copytree('lab', '../shell-lab-run', ignore=shutil.ignore_patterns('.venv', '__pycache__'))"
+cd ../shell-lab-run
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt

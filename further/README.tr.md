@@ -1,7 +1,8 @@
 # Yarıçap 1’in altına inince enerji neden yükseldi?
 
-**Çağıl Benibol** · [Köln Üniversitesi](https://physik.uni-koeln.de/en/) · Fizik yüksek lisans öğrencisi  
-Bu çalışma 2022’de ODTÜ Fizik Bölümünden mezun olurken hazırladığım PHYS 400 bitirme projesinin devamı.
+**Çağıl Benibol** · [University of Cologne](https://physik.uni-koeln.de/en/) · Fizik yüksek lisans öğrencisi
+
+[2022’deki yarıçap taramasını](https://github.com/Tihulu/400-Project-METU/blob/main/2022/README.tr.md) yeniden inceledim. Enerjideki değişimin ne kadarı modelden, ne kadarı kodun yarıçapları işleme sırasından kaynaklanıyor?
 
 [English](README.md) · [Proje](../README.tr.md) · [Adım adım Jupyter defteri](../notebooks/radius-study.tr.ipynb) · [Kaynaklarım ve slaytlara ilişkin düzeltmelerim](sources.tr.md)
 

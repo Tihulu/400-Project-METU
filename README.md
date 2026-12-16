@@ -1,8 +1,10 @@
 # Variational Quantum Estimation of the Ground-State Energy of a Test Particle in a Schwarzschild-Inspired Geometry
 
-**Çağıl Benibol**
+**Çağıl Benibol** · MSc student in Physics, [University of Cologne](https://physik.uni-koeln.de/en/)
 
-I graduated from Middle East Technical University (METU) in 2022 with this PHYS 400 project. I’m now pursuing an [MSc in Physics at the University of Cologne](https://physik.uni-koeln.de/en/). My original question was about the energy of a test particle. I’ve since added the spherical shell model, Hawking radiation experiments and comparisons with astronomical observations.
+[2026 studies](2026/) · [Corrected 2022 experiment](https://tihulu.github.io/400-Project-METU/#corrected) · [Read the papers](https://tihulu.github.io/400-Project-METU/#papers)
+
+In my 2022 undergraduate project I calculated the energy of a test particle. I revisited that calculation in 2026. The same question led me to the spherical shell model, Hawking radiation experiments and comparisons with astronomical observations.
 
 [Türkçe](README.tr.md) · **[Open the VQE lab](https://tihulu.github.io/400-Project-METU/lab/)** · [Eight-page report](lab/report.pdf) · [Executed notebook](lab/walkthrough.ipynb) · [Code and data](lab/README.md) · **[Hawking Observatory](https://tihulu.github.io/400-Project-METU/observatory/)**
 
@@ -135,10 +137,10 @@ At $w=0.228$, **922** ideal shots give a 95% chance of seeing at least one excit
 **Project website · [https://tihulu.github.io/400-Project-METU/](https://tihulu.github.io/400-Project-METU/)**  
 [Türkçe](README.tr.md) · [50-slide presentation](https://tihulu.github.io/400-Project-METU/#presentation) · [Equations](https://tihulu.github.io/400-Project-METU/#equations) · [Which simulation?](#simulation-map) · [Five targets](#radial-targets) · [39-radius check](https://tihulu.github.io/400-Project-METU/#normalization) · [2022 results](https://tihulu.github.io/400-Project-METU/#runs) · [VQE measurements](https://tihulu.github.io/400-Project-METU/#measurements) · [Hawking lab](https://tihulu.github.io/400-Project-METU/#hawking-lab) · [Reproduce the results](#reproduce-the-results) · [Archive](#the-2022-archive)
 
-**2022 graduation project** · Department of Physics, METU · PHYS 400  
+**2022 graduation project** · Department of Physics, Middle East Technical University (METU) · PHYS 400  
 Undergraduate project advisor · Dr. Osman Barış Malcıoğlu
 
-**How does the lowest kinetic energy of a test particle change as I vary the radius?** For my PHYS 400 project I took a finite model inspired by the Schwarzschild geometry. I fixed the black hole mass at $M=5$ in code units, chose 39 values of $r$ and tried to get the same answer twice. I diagonalized a matrix with NumPy and minimized a circuit’s mean energy with a variational quantum eigensolver (VQE) in Qiskit.
+**How does the lowest kinetic energy of a test particle change as I vary the radius?** In 2022 I used a finite model inspired by the Schwarzschild geometry. I fixed the black hole mass at $M=5$ in code units, chose 39 values of $r$ and tried to get the same answer twice. I diagonalized a matrix with NumPy and minimized a circuit’s mean energy with a variational quantum eigensolver (VQE) in Qiskit.
 
 The four qubits on my poster encode a state with sixteen amplitudes. The radius is a number I supply before each run. Each point is a separate, static calculation. The vertical axis measures the energy of the encoded particle model. The curves disagreed, and going back through the equations helped me understand why.
 

@@ -26,6 +26,8 @@ else:
 from further.source_bands import records, peak_hz
 
 ROOT = Path(__file__).resolve().parent
+AUTHOR = 'Çağıl Benibol'
+AFFILIATION = 'University of Cologne'
 W, H = A4
 L, R = 44, W-44
 D = R-L
@@ -113,7 +115,9 @@ def report(tr):
     assert len(data)==40 and len(ctl)==39
     pdf=Canvas(str(ROOT/t('report.pdf','report.tr.pdf')),pagesize=A4,
                invariant=1,pageCompression=1)
-    pdf.setAuthor('Çağıl Benibol')
+    pdf.setAuthor(AUTHOR)
+    pdf.setSubject(AFFILIATION + ' · ' + t('Schwarzschild shell', 'Schwarzschild kabuğu'))
+    pdf.setCreator('ReportLab · lab/report.py')
     pdf.setTitle(t('Ground-state energy in a Schwarzschild shell',
                    'Schwarzschild geometrisinde temel durum enerjisi'))
     web=WEB+t('','tr.html')
@@ -176,18 +180,10 @@ def report(tr):
     def page(i,section,title):
         pdf.bookmarkPage(str(i))
         pdf.addOutlineEntry(title,str(i))
-        top = 26 if i == 1 else 35
-        label(L,top,t('VQE   /   SCHWARZSCHILD SHELL','VQE   /   SCHWARZSCHILD KABUĞU'),8,BOLD,MINT)
-        label(R,top,'Çağıl Benibol',9,TEXT,GRAY,'right')
-        if i == 1:
-            label(L,42,t('I graduated from Middle East Technical University (METU) in 2022 with this PHYS 400 project.',
-                         '2022’de bu PHYS 400 projesiyle Orta Doğu Teknik Üniversitesi (ODTÜ) Fizik Bölümünden mezun oldum.'),
-                  9,TEXT,GRAY)
-            label(L,55,t('I’m now pursuing an MSc in Physics at the University of Cologne and continuing this work.',
-                         'Şimdi Köln Üniversitesi Fizik Bölümünde yüksek lisans yapıyorum. Projeyi geliştirmeyi sürdürüyorum.'),
-                  9,TEXT,GRAY)
-        rule(L,64 if i == 1 else 47,R,64 if i == 1 else 47)
-        label(L,81 if i == 1 else 77,'0'+str(i)+'    /    '+section,9,BOLD,RUST)
+        label(L,35,t('VQE   /   SCHWARZSCHILD SHELL','VQE   /   SCHWARZSCHILD KABUĞU'),8,BOLD,MINT)
+        label(R,35,f'{AUTHOR}  ·  {AFFILIATION}',9,TEXT,GRAY,'right')
+        rule(L,47,R,47)
+        label(L,77,'0'+str(i)+'    /    '+section,9,BOLD,RUST)
         label(L,113,title,23,TITLE)
         rule(L,792,R,792)
         label(L,811,'NumPy · 1024 ↗',8.7,BOLD,MINT,url=numpy_url)

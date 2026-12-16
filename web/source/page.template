@@ -2,14 +2,14 @@
 <html lang="LANG"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Variational Quantum Estimation of the Ground-State Energy of a Test Particle in a Schwarzschild-Inspired Geometry</title>
-<meta name="description" content="«My PHYS 400 experiment on the lowest kinetic energy of a test particle in a Schwarzschild-inspired model. Check the paper and repeat the radius scan. Çağıl Benibol.|Schwarzschild geometrisinden esinlenen bir modelde deneme parçacığının en düşük kinetik enerjisini VQE ile hesapladım. Makaledeki denklemleri sınayıp yarıçap taramasını tekrarla. Çağıl Benibol.»">
+<meta name="description" content="«My four-qubit experiment on the lowest kinetic energy of a test particle in a Schwarzschild-inspired model. Check the paper and repeat the radius scan. Çağıl Benibol.|Schwarzschild geometrisinden esinlenen bir modelde deneme parçacığının en düşük kinetik enerjisini VQE ile hesapladım. Makaledeki denklemleri sınayıp yarıçap taramasını tekrarla. Çağıl Benibol.»">
 <meta name="theme-color" content="#070a10"><link rel="icon" href="orbit.svg">
 <link rel="stylesheet" href="type.css"><link rel="stylesheet" href="math.css"><link rel="stylesheet" href="lab.css">
 <link rel="stylesheet" href="stellar.css"><script defer src="stellar.js"></script><script defer src="lab-data.js"></script><script defer src="lab.js"></script></head>
 <body>
 <a class="skip" href="#model">«Go to model|Modele geç»</a>
 <header><div class="wrap bar">
-<a class="brand" href="#top"><img src="orbit.svg" width="40" height="40" alt=""><div lang="en"><b>METU</b> <span>Physics Graduate Project</span></div></a>
+<a class="brand" href="#top"><img src="orbit.svg" width="40" height="40" alt=""><div><b>«Curved|Eğri»</b> <span>«Space|Uzay»</span></div></a>
 <nav id="menu"><a href="#model">«Model|Model»</a><a href="#paper">«Equations|Denklemler»</a><a href="#runs">«2022 results|2022 sonuçları»</a><a href="#further">«Further work|Yeni deneyler»</a><a href="#guide">«Theory &amp; code|Kuram ve kod»</a><a href="#notebooks">«Notebooks|Defterler»</a></nav>
 <div class="tools"><div class="lang"><a lang="en" href="./">EN</a><i></i><a lang="tr" href="tr.html">TR</a></div>
 <a class="github" href="REPO_URL" aria-label="GitHub">ICON(github)<span>GitHub</span></a>
@@ -19,11 +19,11 @@
 <div class="mast">
 <div class="sky"><img id="hole" src="schwarzschild.webp" fetchpriority="high" alt="«Illustration of light bending around a dark central shadow and a bright accretion disk.|Karanlık merkez çevresinde bükülen ışığın ve parlak yığılma diskinin temsili görünümü.»"></div>
 <div class="wrap lead">
-<div class="eyebrow"><span></span>«METU · PHYS 400 · 2022 graduation project and follow-up|ODTÜ · PHYS 400 · 2022 bitirme projesi ve devamı»</div>
+<div class="eyebrow"><span></span><div><bdi lang="en">University of Cologne</bdi> · «Physics|Fizik»</div></div>
 <h1 lang="en">Variational Quantum Estimation of the <span class="term">Ground-State</span> Energy of a Test Particle in a <em><span class="term">Schwarzschild-Inspired</span> Geometry</em></h1>
 <p>«How much does curved space change the energy of a confined particle? I tested this with four qubits and 3,840 local Qiskit Aer fits. <a href="#presentation-shell">What did the measurements resolve? ↗</a>|Eğri uzay, iki duvar arasındaki parçacığın enerjisini ne kadar değiştirir? Dört kübitle Qiskit Aer’de 3.840 yerel VQE denemesi yaptım. <a href="#presentation-shell">Ölçümler hangi farkı gösterebildi? ↗</a>»</p>
 <div class="heroactions"><a class="btn primary" href="lab/«index.html|tr.html»">ICON(chart)«New VQE lab|Yeni VQE deneyleri»</a><a class="btn" href="#paper">ICON(book)«What I measured|Neyi ölçtüm?»</a><button type="button" class="btn" id="present">ICON(play)«Presentation|Sunum»</button><a class="btn" href="#hawking-lab">«Hawking lab|Hawking deneyleri»</a></div>
-<p class="author">Çağıl Benibol <span>·</span> «MSc student in Physics at the University of Cologne|Köln Üniversitesi · Fizik yüksek lisans öğrencisi»</p>
+<p class="author">Çağıl Benibol <span>·</span> «MSc student in Physics at the University of Cologne|University of Cologne · Fizik yüksek lisans öğrencisi»</p>
 <div class="hero-labs"><a class="ms-jump" href="#measurements">«Earlier VQE scans|Önceki VQE taramaları» ↓</a><a class="ms-jump" href="#particle-lab">«Particle calculator|Parçacık hesabı» ↓</a><a class="ms-jump" href="lab/«index.html|tr.html»#observations">«From VQE to the sky|VQE’den gökyüzüne» ↗</a><a class="ms-jump" href="#sky-lab">«Compare with EGRET|EGRET ile karşılaştır» ↓</a><a class="ms-jump" href="observatory/«index.html|tr.html»">«Multi-Wavelength Observatory|Çok dalga boylu gözlemevi» ↗</a><a class="ms-jump" href="#quantum-bridge">«Run on a QPU|Kuantum işlemcisinde çalıştır» ↓</a></div>
 </div></div>
 <section id="model" class="wrap">
@@ -101,11 +101,11 @@ IBMSET
 </div></section>
 </main>
 <footer><div class="wrap">
-<div><strong>Çağıl Benibol</strong> · <a href="https://physik.uni-koeln.de/en/">«MSc student in Physics at the University of Cologne|Köln Üniversitesi · Fizik yüksek lisans öğrencisi»</a><br>«METU · PHYS 400 graduation project · 2022|ODTÜ · PHYS 400 bitirme projesi · 2022»<br>«Undergraduate project advisor|Bitirme projesi danışmanı» · Dr. Osman Barış Malcıoğlu<br><a href="ROOT_URLweb/source/render_hero.py">«Cover illustration · Schwarzschild light paths, stylized disk|Kapak görseli · Schwarzschild ışık yolları, temsili disk»</a></div>
+<div><strong>Çağıl Benibol</strong> · <a href="https://physik.uni-koeln.de/en/">«MSc student in Physics at the University of Cologne|University of Cologne · Fizik yüksek lisans öğrencisi»</a><br>«Advisor for the original 2022 project|2022 bitirme projesinin danışmanı» · Dr. Osman Barış Malcıoğlu<br><a href="ROOT_URLweb/source/render_hero.py">«Cover illustration · Schwarzschild light paths, stylized disk|Kapak görseli · Schwarzschild ışık yolları, temsili disk»</a></div>
 <div><a href="ROOT_URLLICENSE">AGPL-3.0-only</a> · <a href="licenses.txt">«Third-party licenses|Üçüncü taraf lisansları»</a><br><a href="#top">«Back to top|Başa dön»</a></div>
 </div></footer>
 <dialog id="deck" aria-label="«Project presentation|Proje sunumu»">
-<div class="deckbox"><div class="flex spread decktop"><div class="flex"><img src="orbit.svg" width="36" height="36" alt="">«PHYS 400 · Project and follow-up|PHYS 400 · Proje ve devamı»</div>
+<div class="deckbox"><div class="flex spread decktop"><div class="flex"><img src="orbit.svg" width="36" height="36" alt="">«Curved space · University of Cologne|Eğri uzay · University of Cologne»</div>
 <button id="close" aria-label="«Close|Kapat»">ICON(close)</button></div>
 <div id="slides">SLIDES</div>
 <div class="deckfoot"><progress value="1" max="SLIDECOUNT"></progress><div class="flex spread"><div id="number" aria-live="polite"></div><div class="flex">

@@ -88,7 +88,7 @@
     }
     const a=document.createElement('a');
     a.href=URL.createObjectURL(new Blob([rows.join('\n')+'\n'],{type:'text/csv;charset=utf-8'}));
-    a.download='metu-'+q+'q-M'+m+'.csv';
+    a.download='energy-'+q+'q-M'+m+'.csv';
     a.click();
     setTimeout(()=>URL.revokeObjectURL(a.href),3000);
   };

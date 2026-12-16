@@ -96,7 +96,7 @@ function plan(){
  table('zT',[t('Shots','Ölçüm'),t('Expected empty','Beklenen boş okuma'),t('Observed empty','Gözlenen boş okuma'),t('Mean occupation','Ortalama doluluk')],z.map((v,i)=>[integer(v.S),n(theory[i],4),v.zero+' / 32',n(v.mean,6)]));
  csv='M_solar,w,frequency_Hz,probability_target,minimum_shots,relative_rmse_target,precision_shots,chosen_shots,p_excited_chosen,relative_rmse_chosen,recorded_shots,batches,expected_all_vacuum,recorded_all_vacuum,mean_aer,vqe_mean,bose_mean\n'+z.map((v,i)=>[M,w,f,conf,need,eps,prec,S,-Math.expm1(log0*S),Math.sqrt(variance/S)/mean,v.S,32,theory[i],v.zero,v.mean,v.vqe,v.bose].join(',')).join('\n')+'\n'
 }
-$('download').onclick=()=>{const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));l.download='PHYS400-shot-plan.csv';l.click();setTimeout(()=>URL.revokeObjectURL(l.href),1500)};
+$('download').onclick=()=>{const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));l.download='shot-plan.csv';l.click();setTimeout(()=>URL.revokeObjectURL(l.href),1500)};
 const nav=[...root.querySelectorAll('.vb-nav a')], panels=[...root.querySelectorAll('article')], renders=[poster,shell,thermal,peak,plan];
 const fields=[...root.querySelectorAll('input,select')],defaults=fields.map(el=>el.value),initial=new URLSearchParams(location.search);
 fields.forEach((el,i)=>{
