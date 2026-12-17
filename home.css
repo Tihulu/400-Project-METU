@@ -353,3 +353,35 @@ footer a:first-child{margin-left:auto}
 @media(min-width:681px) and (max-width:1130px) {
   .sky:after {background:linear-gradient(to right,#070a10 9%,#070a10cb 34%,#070a1099 50%,transparent 65%),linear-gradient(to bottom,#070a10b3,transparent 16%,transparent 75%,#070a10 100%)}
 }
+
+/* Companion code catalogue. */
+#menu .source-link,.lead .author .source-link {color:#a7e6d9!important}
+#menu .source-link:hover {text-decoration:underline}
+.lead .author {display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 1px}
+.code-guide {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:20px;
+  padding:clamp(20px,3vw,34px);
+  margin:27px 0 34px;
+  background:linear-gradient(110deg,#10242b,#0d181f);
+  border:1px solid #335953;
+  border-radius:14px;
+}
+.code-guide h3 {font-size:clamp(28px,2.4vw,36px);color:#aff0e2}
+.code-guide p {font-size:16px;margin-top:8px;max-width:60ch}
+.code-guide .btn {color:#08231e;background:#a7e6d9;border:0}
+.code-guide .btn:hover {background:#d2f6ef}
+@media(min-width:896px) and (max-width:1075px) {
+  nav {gap:16px}
+  nav a {font-size:14px}
+  .bar {gap:15px}
+  .brand {font-size:18px;gap:7px}
+}
+@media(max-width:480px) {
+  .lead .author span:last-of-type {display:none}
+  .lead .author .source-link {flex-basis:100%}
+  .code-guide .btn {width:100%}
+}

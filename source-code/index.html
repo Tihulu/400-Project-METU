@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Step-by-step code · Curved Space</title>
+<meta name="author" content="Çağıl Benibol">
+<meta name="description" content="Search the Python scripts and Jupyter notebooks for curved-space particle models, black hole ringdown, Hawking radiation and quantum measurement experiments.">
+<meta name="theme-color" content="#090e16">
+<link rel="icon" href="../orbit.svg">
+<link rel="stylesheet" href="../type.css">
+<style>
+:root{color-scheme:dark;--bg:#090e16;--ink:#f6f5f0;--soft:#c3cfde;--line:#2c3849;--muted:#a8b7c8;--gold:#ffbf7e;--mint:#9ae3d5;--serif:'Newsreader Variable',Georgia,serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.53 'DM Sans Variable',Arial,sans-serif}
+a{color:inherit;text-underline-offset:.25em}
+input,button,select{font:inherit;color:inherit;min-width:0}
+button,select{cursor:pointer}
+a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #ffdb9d;outline-offset:3px}
+a:hover{text-decoration:underline}
+.wrap{width:min(90%,1170px);margin-inline:auto}
+header{border-bottom:1px solid var(--line);background:#070b12}
+nav,.brand,.links,.intro,.toolbar,.search,.heading,.files,.item-head,.foot{display:flex;align-items:center}
+nav,.intro,.heading,.foot{justify-content:space-between}
+nav{min-height:74px;gap:14px}
+.brand,.links a,.files a,.download{text-decoration:none}
+.brand{font-size:1.2rem;letter-spacing:-.03em;font-weight:650;gap:.65rem}
+.links,.files,.toolbar{gap:12px}
+.links{gap:clamp(16px,2.4vw,36px);color:var(--soft);font-size:.94rem}
+.links a{padding:.55rem 0}
+.intro{gap:30px;padding:clamp(34px,4.2vw,64px) 0}
+.intro>div{max-width:680px}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:var(--serif);font-weight:440;line-height:1.1;letter-spacing:-.04em}
+h1{font-size:clamp(2.8rem,5.6vw,5.1rem);margin-bottom:13px}
+h2{font-size:clamp(1.7rem,2.6vw,2.2rem);line-height:1.2;text-wrap:balance}
+h3{font-size:1.12rem;font-weight:620;letter-spacing:-.02em;line-height:1.3}
+.intro p{font-size:1.08rem;line-height:1.52;color:var(--soft);max-width:60ch;text-wrap:pretty}
+.download,.files a{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-size:.94rem;border-radius:8px;font-weight:610;min-height:46px;padding:9px 16px}
+.download{background:var(--gold);color:#281604;white-space:nowrap;margin-right:2px}
+.download:hover{background:#ffdbad;text-decoration:none}
+.toolbar{align-items:stretch}
+.search,.pick{position:relative;background:#121d2b;border:1px solid #435771;border-radius:10px;display:flex;align-items:center;min-width:0}
+.search{width:100%;padding:0 12px 0 17px;gap:13px}
+.search svg{flex:none;color:var(--mint)}
+.search:focus-within,.pick:focus-within{border-color:var(--mint);outline:2px solid #9ae3d541}
+.search input{flex:1;padding:13px 0;background:transparent;border:0;outline:none}
+.search input::placeholder{color:#adbacb;opacity:1}
+kbd{font:1rem/1.2 ui-monospace,monospace;display:grid;place-items:center;min-width:1.7rem;height:1.7rem;color:var(--muted);border:1px solid #475972;border-radius:4px}
+.pick{display:none}
+.pick select{appearance:none;outline:0;width:100%;border:0;background:none;font-size:.96rem;padding:11px 42px 11px 15px}
+.pick option{background:var(--bg)}
+.pick svg{pointer-events:none;position:absolute;right:14px}
+.heading{gap:14px;margin:12px 0 26px;color:var(--muted);font-size:.91rem;min-height:32px}
+.heading button{border:0;background:none;color:var(--mint);padding:4px;text-decoration:underline;text-underline-offset:4px}
+.layout{display:grid;grid-template-columns:clamp(215px,22%,265px) minmax(0,1fr);gap:clamp(30px,5vw,75px);align-items:start}
+aside{position:sticky;top:24px}
+aside h2{color:var(--muted);font:600 .94rem/1.5 'DM Sans Variable',Arial,sans-serif;letter-spacing:0;margin:0 0 12px 12px}
+#topics{display:grid;gap:4px}
+#topics button{display:flex;align-items:baseline;justify-content:space-between;gap:12px;text-align:left;background:none;border:1px solid transparent;color:var(--soft);font-size:.94rem;line-height:1.4;padding:11px 12px;border-radius:8px}
+#topics button:hover{background:#14202d}
+#topics button[aria-pressed=true]{border-color:#355e60;background:#122e31;color:var(--mint)}
+#topics small{font-size:.87rem;font-variant-numeric:tabular-nums}
+.hint{margin:25px 10px 0;color:var(--muted);font-size:.93rem}
+.hint a,.foot a{color:var(--mint)}
+section+section{margin-top:42px}
+section h2{border-bottom:1px solid #40536a;padding:0 0 13px;color:#ffdaaf}
+article{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:24px;align-items:center;border-bottom:1px solid var(--line);padding:20px 0}
+article p{color:var(--soft);margin-top:6px;max-width:65ch;line-height:1.48}
+.item-head{gap:5px 13px;flex-wrap:wrap}
+.item-head span{font-size:.88rem;color:var(--muted);white-space:nowrap}
+.files{gap:8px}
+.files a{font-size:.9rem;min-height:43px;line-height:1.3;padding:10px 14px;white-space:nowrap;border:1px solid #435467;color:#d7e4f2;background:#101a27}
+.files a:first-child{color:var(--mint);border-color:#32585b;background:#102527}
+.files a:hover{color:#fff;border-color:#8498ac;text-decoration:none}
+#none{padding:20px 0 40px;color:var(--soft)}
+#none h2{padding:0 0 12px}
+.foot{flex-wrap:wrap;gap:14px;border-top:1px solid var(--line);padding:25px 0 36px;margin-top:55px;color:var(--muted);font-size:.94rem}
+@media(max-width:1000px){article{grid-template-columns:1fr;gap:14px}.intro{gap:25px}.layout{gap:30px}}
+@media(max-width:800px){
+ .intro{display:block}.intro p{font-size:1rem}.download{margin-top:18px}
+ .layout{display:block}aside{display:none}.pick{display:flex;flex:0 0 min(41%,315px)}.search kbd{display:none}
+}
+@media(max-width:650px){
+ .links a:first-child{display:none}.links{font-size:.9rem}.brand{font-size:1.03rem;gap:.45rem}.brand img{width:31px;height:31px}
+ nav{min-height:64px}.intro{padding:29px 0 24px}.toolbar{flex-direction:column;gap:9px}.pick{flex-basis:auto}
+ .search{padding-left:13px;gap:10px}.search input{padding:11px 0}.heading{margin:7px 0 22px}
+ h1{font-size:clamp(2.3rem,9.3vw,3.8rem)}h3{font-size:1.07rem}
+ article{padding:17px 0 19px}.files a{flex:auto}.foot{margin-top:32px}
+}
+@media(max-width:380px){.brand img{width:26px;height:26px}.links{gap:10px;font-size:.86rem}.brand{font-size:.98rem}.files a{padding:9px 8px}}
+</style>
+</head>
+<body id="top">
+<header><nav class="wrap" aria-label="Project links">
+<a class="brand" href="../index.html"><img src="../orbit.svg" width="38" height="38" alt="">Curved Space</a>
+<div class="links"><a href="../index.html#papers">Papers</a><a href="https://github.com/Tihulu/400-Project-METU/tree/main/walkthroughs/">Setup guide</a><a href="https://github.com/Tihulu/400-Project-METU">GitHub</a></div>
+</nav></header>
+<main class="wrap">
+<div class="intro">
+<div><h1>Step-by-step code</h1>
+<p>Follow the equations and saved results in a Jupyter notebook, or run the same calculation as a Python script. To keep the data paths intact, extract the full project before running either file.</p></div>
+<a class="download" href="https://github.com/Tihulu/400-Project-METU/archive/refs/heads/main.zip"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Full project (ZIP)</a>
+</div>
+<div class="toolbar" hidden>
+<label class="search">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+<input type="search" aria-label="Search by topic, title or filename" placeholder="Search by topic, title or filename" id="query" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+</label>
+<label class="pick"><select id="topic" aria-label="Filter by topic"><option value="">All topics (41)</option>
+<option value="Black hole ringdown">Black hole ringdown (3)</option>
+<option value="Black hole geometry">Black hole geometry (7)</option>
+<option value="Foundations and controls">Foundations and controls (12)</option>
+<option value="Hawking radiation and observations">Hawking radiation and observations (11)</option>
+<option value="Numerical pilots">Numerical pilots (5)</option>
+<option value="Historical reconstructions">Historical reconstructions (3)</option></select>
+<svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m4 7 6 6 6-6"/></svg></label>
+</div>
+<div class="heading"><span id="status" role="status" aria-live="polite">41 notebook and script pairs</span><button id="reset" type="button" hidden>Clear filters</button></div>
+<div class="layout">
+<aside hidden>
+<h2>Topics</h2>
+<div id="topics" role="group" aria-label="Filter by topic"><button type="button" value=""><span>All topics</span><small>41</small></button>
+<button type="button" value="Black hole ringdown"><span>Black hole ringdown</span><small>3</small></button>
+<button type="button" value="Black hole geometry"><span>Black hole geometry</span><small>7</small></button>
+<button type="button" value="Foundations and controls"><span>Foundations and controls</span><small>12</small></button>
+<button type="button" value="Hawking radiation and observations"><span>Hawking radiation and observations</span><small>11</small></button>
+<button type="button" value="Numerical pilots"><span>Numerical pilots</span><small>5</small></button>
+<button type="button" value="Historical reconstructions"><span>Historical reconstructions</span><small>3</small></button></div>
+<p class="hint">Each pair lives in <a href="https://github.com/Tihulu/400-Project-METU/tree/main/walkthroughs/">walkthroughs</a>. A step corresponds to one notebook code cell.</p>
+</aside>
+<div id="entries">
+<section data-group="Black hole ringdown"><h2>Black hole ringdown</h2>
+<article data-source="2026/spectral-barriers/Spectral-Barriers.py" data-steps="20"><div><div class="item-head"><h3>Kerr–Newman spectral barriers</h3><span>20 steps</span></div><p>Build both operators, replay a QSP search and check the bounds on weighted contrast.</p></div><div class="files"><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/2026/spectral-barriers/Spectral-Barriers.ipynb" aria-label="Jupyter notebook for Kerr–Newman spectral barriers">Notebook</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/2026/spectral-barriers/Spectral-Barriers.py" aria-label="Python script for Kerr–Newman spectral barriers">Python</a></div></article>
+<article data-source="2026/ringdown/Ringdown.py" data-steps="42"><div><div class="item-head"><h3>Kerr ringdown with two and three qubits</h3><span>42 steps</span></div><p>Follow the 220 and 221 branches, compare readouts and replay noisy and adaptive searches.</p></div><div class="files"><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/2026/ringdown/Ringdown.ipynb" aria-label="Jupyter notebook for Kerr ringdown with two and three qubits">Notebook</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/2026/ringdown/Ringdown.py" aria-label="Python script for Kerr ringdown with two and three qubits">Python</a></div></article>
+<article data-source="2026/crossover/Crossover.py" data-steps="15"><div><div class="item-head"><h3>Circuit crossover</h3><span>15 steps</span></div><p>Count gates in dense and sparse encoders and test whether a smaller circuit improves recovery.</p></div><div class="files"><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/2026/crossover/Crossover.ipynb" aria-label="Jupyter notebook for Circuit crossover">Notebook</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/2026/crossover/Crossover.py" aria-label="Python script for Circuit crossover">Python</a></div></article>
+</section>
+<section data-group="Black hole geometry"><h2>Black hole geometry</h2>
+<article data-source="study/Ground-State-Energy.py" data-steps="12"><div><div class="item-head"><h3>Ground-state energy at fixed radius</h3><span>12 steps</span></div><p>Derive the kinetic matrix and verify the corrected four-qubit energy at 39 radii.</p></div><div class="files"><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/study/Ground-State-Energy.ipynb" aria-label="Jupyter notebook for Ground-state energy at fixed radius">Notebook</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/study/Ground-State-Energy.py" aria-label="Python script for Ground-state energy at fixed radius">Python</a></div></article>
+<article data-source="lab/walkthrough.py" data-steps="19"><div><div class="item-head"><h3>A particle between two walls</h3><span>19 steps</span></div><p>Construct the radial operator, change the wall position and compare with a flat shell.</p></div><div class="files"><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/lab/walkthrough.ipynb" aria-label="Jupyter notebook for A particle between two walls">Notebook</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/lab/walkthrough.py" aria-label="Python script for A particle between two walls">Python</a></div></article>
+<article data-source="lab/extended.py" data-steps="14"><div><div class="item-head"><h3>Shell geometry and radiation</h3><span>14 steps</span></div><p>Trace grid convergence, measured energies and the separate radiation model.</p></div><div class="files"><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/lab/extended.ipynb" aria-label="Jupyter notebook for Shell geometry and radiation">Notebook</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/lab/extended.py" aria-label="Python script for Shell geometry and radiation">Python</a></div></article>
+<article data-source="lab/modes.py" data-steps="9"><div><div class="item-head"><h3>Modes and photon spectra</h3><span>9 steps</span></div><p>Follow how field modes and source parameters affect predicted photon counts.</p></div><div class="files"><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/lab/modes.ipynb" aria-label="Jupyter notebook for Modes and photon spectra">Notebook</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/lab/modes.py" aria-label="Python script for Modes and photon spectra">Python</a></div></article>
+<article data-source="lab/budget.py" data-steps="7"><div><div class="item-head"><h3>Where to spend the next shots</h3><span>7 steps</span></div><p>Separate discretization, training and measurement errors in a fixed budget.</p></div><div class="files"><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/lab/budget.ipynb" aria-label="Jupyter notebook for Where to spend the next shots">Notebook</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/lab/budget.py" aria-label="Python script for Where to spend the next shots">Python</a></div></article>
+<article data-source="2026/PHYS400-2026.py" data-steps="35"><div><div class="item-head"><h3>Waves in spherical cavities</h3><span>35 steps</span></div><p>Solve for standing waves and compare geometry recovery, VQE, VQD and SSVQE.</p></div><div class="files"><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/2026/PHYS400-2026.ipynb" aria-label="Jupyter notebook for Waves in spherical cavities">Notebook</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/2026/PHYS400-2026.py" aria-label="Python script for Waves in spherical cavities">Python</a></div></article>
+<article data-source="2026/kerr/Kerr-VQE.py" data-steps="25"><div><div class="item-head"><h3>A particle in Kerr spacetime</h3><span>25 steps</span></div><p>Resolve rotation and angular momentum effects with a finite box and a four-mode projection.</p></div><div class="files"><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/2026/kerr/Kerr-VQE.ipynb" aria-label="Jupyter notebook for A particle in Kerr spacetime">Notebook</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/2026/kerr/Kerr-VQE.py" aria-label="Python script for A particle in Kerr spacetime">Python</a></div></article>
+</section>
+<section data-group="Foundations and controls"><h2>Foundations and controls</h2>
+<article data-source="examples/phys400/two-scripts.py" data-steps="12"><div><div class="item-head"><h3>The two 2022 programs revisited</h3><span>12 steps</span></div><p>Rebuild the original particle and oscillator calculations with explicit controls.</p></div><div class="files"><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/examples/phys400/two-scripts.ipynb" aria-label="Jupyter notebook for The two 2022 programs revisited">Notebook</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/examples/phys400/two-scripts.py" aria-label="Python script for The two 2022 programs revisited">Python</a></div></article>
+<article data-source="notebooks/bases-to-device.py" data-steps="21"><div><div class="item-head"><h3>From a change of basis to a circuit</h3><span>21 steps</span></div><p>Transform states, project Pauli terms and check bit order on a simulated processor.</p></div><div class="files"><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/bases-to-device.ipynb" aria-label="Jupyter notebook for From a change of basis to a circuit">Notebook</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/bases-to-device.py" aria-label="Python script for From a change of basis to a circuit">Python</a></div></article>
+<article data-source="notebooks/VQE.py" data-steps="20"><div><div class="item-head"><h3>The four-qubit VQE calculation</h3><span>20 steps</span></div><p>Derive the commuting energy scores and compare SLSQP with SPSA.</p></div><div class="files"><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/VQE.ipynb" aria-label="Jupyter notebook for The four-qubit VQE calculation">Notebook</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/VQE.py" aria-label="Python script for The four-qubit VQE calculation">Python</a></div></article>
+<article data-source="notebooks/normalization.py" data-steps="6"><div><div class="item-head"><h3>The missing factor of two</h3><span>6 steps</span></div><p>Test coefficient normalization and the accumulated radius update independently.</p></div><div class="files"><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/normalization.ipynb" aria-label="Jupyter notebook for The missing factor of two">Notebook</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/normalization.py" aria-label="Python script for The missing factor of two">Python</a></div></article>
+<article data-source="notebooks/hamiltonian-check.py" data-steps="11"><div><div class="item-head"><h3>Which Hamiltonian is being measured?</h3><span>11 steps</span></div><p>Check the Fourier transform, the original coefficients and the zero-mass control.</p></div><div class="files"><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/hamiltonian-check.ipynb" aria-label="Jupyter notebook for Which Hamiltonian is being measured?">Notebook</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/hamiltonian-check.py" aria-label="Python script for Which Hamiltonian is being measured?">Python</a></div></article>
+<article data-source="notebooks/hamiltonian.py" data-steps="9"><div><div class="item-head"><h3>From the action to the Hamiltonian</h3><span>9 steps</span></div><p>Use the spatial metric and lapse, then solve a shell problem in two coordinates.</p></div><div class="files"><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/hamiltonian.ipynb" aria-label="Jupyter notebook for From the action to the Hamiltonian">Notebook</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/hamiltonian.py" aria-label="Python script for From the action to the Hamiltonian">Python</a></div></article>
+<article data-source="notebooks/radial-targets.py" data-steps="6"><div><div class="item-head"><h3>Five radial energy targets</h3><span>6 steps</span></div><p>Reset the optimizer, compare shot estimates and switch off the source.</p></div><div class="files"><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/radial-targets.ipynb" aria-label="Jupyter notebook for Five radial energy targets">Notebook</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/radial-targets.py" aria-label="Python script for Five radial energy targets">Python</a></div></article>
+<article data-source="notebooks/radius-study.py" data-steps="12"><div><div class="item-head"><h3>Auditing the original radius scan</h3><span>12 steps</span></div><p>Trace the historical plots through the optimizer, the grid and the scattering extension.</p></div><div class="files"><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/radius-study.ipynb" aria-label="Jupyter notebook for Auditing the original radius scan">Notebook</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/radius-study.py" aria-label="Python script for Auditing the original radius scan">Python</a></div></article>
+<article data-source="notebooks/variable-width.py" data-steps="11"><div><div class="item-head"><h3>Growing the quantum register</h3><span>11 steps</span></div><p>Compare four to eight qubits and examine how the encoding changes the Hamiltonian.</p></div><div class="files"><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/variable-width.ipynb" aria-label="Jupyter notebook for Growing the quantum register">Notebook</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/variable-width.py" aria-label="Python script for Growing the quantum register">Python</a></div></article>
+<article data-source="notebooks/modes.py" data-steps="6"><div><div class="item-head"><h3>Four modes or sixteen positions?</h3><span>6 steps</span></div><p>Project a shell Hamiltonian and diagnose a missing site in sampled subspaces.</p></div><div class="files"><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/modes.ipynb" aria-label="Jupyter notebook for Four modes or sixteen positions?">Notebook</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/modes.py" aria-label="Python script for Four modes or sixteen positions?">Python</a></div></article>
+<article data-source="notebooks/particle.py" data-steps="8"><div><div class="item-head"><h3>Local and conserved particle energy</h3><span>8 steps</span></div><p>Compare free fall and static preparations, then simulate a redshift measurement.</p></div><div class="files"><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/particle.ipynb" aria-label="Jupyter notebook for Local and conserved particle energy">Notebook</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/particle.py" aria-label="Python script for Local and conserved particle energy">Python</a></div></article>
+<article data-source="notebooks/quantum-bridge.py" data-steps="5"><div><div class="item-head"><h3>From a web experiment to Qiskit</h3><span>5 steps</span></div><p>Decode two experiment settings and verify energies, occupations and shot errors.</p></div><div class="files"><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/quantum-bridge.ipynb" aria-label="Jupyter notebook for From a web experiment to Qiskit">Notebook</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/quantum-bridge.py" aria-label="Python script for From a web experiment to Qiskit">Python</a></div></article>
+</section>
+<section data-group="Hawking radiation and observations"><h2>Hawking radiation and observations</h2>
+<article data-source="notebooks/wave-packet.py" data-steps="9"><div><div class="item-head"><h3>Scattering a wave packet</h3><span>9 steps</span></div><p>Propagate a localized packet and track how much crosses the potential barrier.</p></div><div class="files"><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/wave-packet.ipynb" aria-label="Jupyter notebook for Scattering a wave packet">Notebook</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/wave-packet.py" aria-label="Python script for Scattering a wave packet">Python</a></div></article>
+<article data-source="notebooks/horizon-qft.py" data-steps="7"><div><div class="item-head"><h3>Thermal ratios from the horizon</h3><span>7 steps</span></div><p>Relate the near-horizon calculation to the outgoing occupation and flux.</p></div><div class="files"><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/horizon-qft.ipynb" aria-label="Jupyter notebook for Thermal ratios from the horizon">Notebook</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/horizon-qft.py" aria-label="Python script for Thermal ratios from the horizon">Python</a></div></article>
+<article data-source="notebooks/hawking-vqe.py" data-steps="11"><div><div class="item-head"><h3>Thermal mode preparation</h3><span>11 steps</span></div><p>Construct a finite bosonic mode and compare the six-qubit preparation with its thermal target.</p></div><div class="files"><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/hawking-vqe.ipynb" aria-label="Jupyter notebook for Thermal mode preparation">Notebook</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/hawking-vqe.py" aria-label="Python script for Thermal mode preparation">Python</a></div></article>
+<article data-source="notebooks/thermal-optimizers.py" data-steps="9"><div><div class="item-head"><h3>Optimizers at fixed shot budget</h3><span>9 steps</span></div><p>Separate the shots used to train the state from the independent final readout.</p></div><div class="files"><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/thermal-optimizers.ipynb" aria-label="Jupyter notebook for Optimizers at fixed shot budget">Notebook</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/thermal-optimizers.py" aria-label="Python script for Optimizers at fixed shot budget">Python</a></div></article>
+<article data-source="notebooks/squeezing.py" data-steps="9"><div><div class="item-head"><h3>Pair creation from the vacuum</h3><span>9 steps</span></div><p>Simulate a truncated two-mode squeezed state and check the reduced distribution.</p></div><div class="files"><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/squeezing.ipynb" aria-label="Jupyter notebook for Pair creation from the vacuum">Notebook</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/squeezing.py" aria-label="Python script for Pair creation from the vacuum">Python</a></div></article>
+<article data-source="notebooks/measurements.py" data-steps="9"><div><div class="item-head"><h3>How sampling affects the spectrum</h3><span>9 steps</span></div><p>Track measurement noise, readout bias and the resulting change in band power.</p></div><div class="files"><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/measurements.ipynb" aria-label="Jupyter notebook for How sampling affects the spectrum">Notebook</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/measurements.py" aria-label="Python script for How sampling affects the spectrum">Python</a></div></article>
+<article data-source="further/peak_vqe.py" data-steps="11"><div><div class="item-head"><h3>Photon peak training and readout</h3><span>11 steps</span></div><p>Fit the circuit at the photon peak and compare with a direct preparation.</p></div><div class="files"><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/further/peak_vqe.ipynb" aria-label="Jupyter notebook for Photon peak training and readout">Notebook</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/further/peak_vqe.py" aria-label="Python script for Photon peak training and readout">Python</a></div></article>
+<article data-source="notebooks/sky.py" data-steps="9"><div><div class="item-head"><h3>Gamma rays from primordial black holes</h3><span>9 steps</span></div><p>Compare the predicted flux and published telescope bands under explicit source assumptions.</p></div><div class="files"><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/sky.ipynb" aria-label="Jupyter notebook for Gamma rays from primordial black holes">Notebook</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/sky.py" aria-label="Python script for Gamma rays from primordial black holes">Python</a></div></article>
+<article data-source="notebooks/observatory.py" data-steps="11"><div><div class="item-head"><h3>A multiwavelength observatory</h3><span>11 steps</span></div><p>Locate the photon peak, choose an observing band and compare population constraints.</p></div><div class="files"><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/observatory.ipynb" aria-label="Jupyter notebook for A multiwavelength observatory">Notebook</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/observatory.py" aria-label="Python script for A multiwavelength observatory">Python</a></div></article>
+<article data-source="notebooks/stellar.py" data-steps="13"><div><div class="item-head"><h3>Stellar black holes</h3><span>13 steps</span></div><p>Translate a stellar mass into a temperature, characteristic energy and observing scale.</p></div><div class="files"><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/stellar.ipynb" aria-label="Jupyter notebook for Stellar black holes">Notebook</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/stellar.py" aria-label="Python script for Stellar black holes">Python</a></div></article>
+<article data-source="notebooks/source-bands.py" data-steps="6"><div><div class="item-head"><h3>Source and instrument bands</h3><span>6 steps</span></div><p>Compare the Hawking scale with measured source bands and their physical origins.</p></div><div class="files"><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/source-bands.ipynb" aria-label="Jupyter notebook for Source and instrument bands">Notebook</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/source-bands.py" aria-label="Python script for Source and instrument bands">Python</a></div></article>
+</section>
+<section data-group="Numerical pilots"><h2>Numerical pilots</h2>
+<article data-source="pilots/Kerr-Advantage.py" data-steps="9"><div><div class="item-head"><h3>Reducing a Kerr search</h3><span>9 steps</span></div><p>Separate the cost of classical preprocessing from the remaining measurement problem.</p></div><div class="files"><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/pilots/Kerr-Advantage.ipynb" aria-label="Jupyter notebook for Reducing a Kerr search">Notebook</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/pilots/Kerr-Advantage.py" aria-label="Python script for Reducing a Kerr search">Python</a></div></article>
+<article data-source="pilots/Coupled-QNM.py" data-steps="8"><div><div class="item-head"><h3>Coupled perturbations</h3><span>8 steps</span></div><p>Test a two-field recurrence with a classical Schur complement and sampled readout.</p></div><div class="files"><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/pilots/Coupled-QNM.ipynb" aria-label="Jupyter notebook for Coupled perturbations">Notebook</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/pilots/Coupled-QNM.py" aria-label="Python script for Coupled perturbations">Python</a></div></article>
+<article data-source="pilots/Phase-and-Kerr-Newman.py" data-steps="10"><div><div class="item-head"><h3>Complex residuals and Kerr–Newman modes</h3><span>10 steps</span></div><p>Measure residual quadratures and check the separated equations.</p></div><div class="files"><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/pilots/Phase-and-Kerr-Newman.ipynb" aria-label="Jupyter notebook for Complex residuals and Kerr–Newman modes">Notebook</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/pilots/Phase-and-Kerr-Newman.py" aria-label="Python script for Complex residuals and Kerr–Newman modes">Python</a></div></article>
+<article data-source="pilots/Kerr-Newman-Schur-Free.py" data-steps="8"><div><div class="item-head"><h3>Searching without the Schur step</h3><span>8 steps</span></div><p>Use measured filter probabilities to update the frequency and angular parameter.</p></div><div class="files"><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/pilots/Kerr-Newman-Schur-Free.ipynb" aria-label="Jupyter notebook for Searching without the Schur step">Notebook</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/pilots/Kerr-Newman-Schur-Free.py" aria-label="Python script for Searching without the Schur step">Python</a></div></article>
+<article data-source="pilots/Kerr-Newman-Filters.py" data-steps="9"><div><div class="item-head"><h3>Filter choices and gate costs</h3><span>9 steps</span></div><p>Compare signal processing, clock and rational filters under explicit cost assumptions.</p></div><div class="files"><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/pilots/Kerr-Newman-Filters.ipynb" aria-label="Jupyter notebook for Filter choices and gate costs">Notebook</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/pilots/Kerr-Newman-Filters.py" aria-label="Python script for Filter choices and gate costs">Python</a></div></article>
+</section>
+<section data-group="Historical reconstructions"><h2>Historical reconstructions</h2>
+<article data-source="history/workingcopyofharmonicosc.py" data-steps="7"><div><div class="item-head"><h3>Harmonic oscillator calibration</h3><span>7 steps</span></div><p>Reconstruct the calibration in a finite basis and inspect the truncation error.</p></div><div class="files"><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/history/workingcopyofharmonicosc.ipynb" aria-label="Jupyter notebook for Harmonic oscillator calibration">Notebook</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/history/workingcopyofharmonicosc.py" aria-label="Python script for Harmonic oscillator calibration">Python</a></div></article>
+<article data-source="history/Qiskit-Pauli_decomposing.py" data-steps="6"><div><div class="item-head"><h3>Reconstructing Pauli coefficients</h3><span>6 steps</span></div><p>Derive the operator expansion from traces and check the reconstructed matrix.</p></div><div class="files"><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/history/Qiskit-Pauli_decomposing.ipynb" aria-label="Jupyter notebook for Reconstructing Pauli coefficients">Notebook</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/history/Qiskit-Pauli_decomposing.py" aria-label="Python script for Reconstructing Pauli coefficients">Python</a></div></article>
+<article data-source="history/hawkingradipytsim.py" data-steps="7"><div><div class="item-head"><h3>The original simulation revisited</h3><span>7 steps</span></div><p>Revisit the legacy calculation offline and compare the old update with its corrected form.</p></div><div class="files"><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/history/hawkingradipytsim.ipynb" aria-label="Jupyter notebook for The original simulation revisited">Notebook</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/history/hawkingradipytsim.py" aria-label="Python script for The original simulation revisited">Python</a></div></article>
+</section>
+<div id="none" hidden><h2>No matches</h2><p>Try a shorter search or choose a different topic.</p></div>
+</div>
+</div>
+<noscript><style>.layout{display:block}</style></noscript>
+</main>
+<footer class="wrap foot"><span>Çağıl Benibol · University of Cologne</span><a href="#top">Back to top</a></footer>
+<script>
+(() => {
+  const get = id => document.getElementById(id);
+  const input = get('query'), topic = get('topic'), reset = get('reset');
+  const buttons = [...document.querySelectorAll('#topics button')];
+  const clean = value => value.toLocaleLowerCase('en').normalize('NFKD').replace(/[^a-z0-9]+/g,' ').trim();
+  const groups = [...document.querySelectorAll('#entries section')].map(section => ({
+    section, group: section.dataset.group,
+    rows: [...section.querySelectorAll('article')].map(row => ({
+      row, text: clean(section.dataset.group+' '+row.textContent+' '+row.dataset.source+' '+row.dataset.source.slice(0,-3)+'.ipynb')
+    }))
+  }));
+  const total = groups.reduce((n, group) => n + group.rows.length, 0);
+  const params = new URLSearchParams(location.search);
+  input.value = params.get('q') || '';
+  topic.value = params.get('topic') || '';
+  if (topic.selectedIndex < 0) topic.value = '';
+  function render() {
+    const words = clean(input.value).split(' ').filter(Boolean);
+    let shown = 0, steps = 0;
+    for (const {section, group, rows} of groups) {
+      let matches = 0;
+      for (const {row,text} of rows) {
+        const match = (!topic.value || group === topic.value) && words.every(word => text.includes(word));
+        row.hidden = !match;
+        if (match) { matches++; steps += Number(row.dataset.steps); }
+      }
+      section.hidden = matches === 0;
+      shown += matches;
+    }
+    for (const b of buttons) b.setAttribute('aria-pressed',String(b.value === topic.value));
+    get('status').textContent = (shown === total ? total : shown+' of '+total)+' pairs · '+steps+' code steps';
+    get('none').hidden = shown > 0;
+    reset.hidden = !topic.value && !input.value;
+    if (/^https?:$/.test(location.protocol)) {
+      const url = new URL(location.href);
+      for (const [k,v] of [['q',input.value],['topic',topic.value]]) {
+        if (v) url.searchParams.set(k,v);
+        else url.searchParams.delete(k);
+      }
+      history.replaceState(null,'',url);
+    }
+  }
+  input.addEventListener('input',render);
+  topic.addEventListener('change',render);
+  for (const button of buttons) button.addEventListener('click',() => {
+    topic.value=button.value;
+    render();
+    if (get('entries').getBoundingClientRect().top < 0) get('entries').scrollIntoView();
+  });
+  reset.addEventListener('click',() => {input.value='';topic.value='';render();input.focus()});
+  document.addEventListener('keydown',e => {
+    if (e.key==='/' && !e.ctrlKey && !e.altKey && !e.metaKey && document.activeElement!==input) {
+      e.preventDefault();input.focus();input.select();
+    }
+  });
+  document.querySelector('.toolbar').hidden = false;
+  document.querySelector('aside').hidden = false;
+  render();
+})();
+</script>
+</body>
+</html>
