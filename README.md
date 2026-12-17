@@ -2,6 +2,8 @@
 
 **Çağıl Benibol** · [University of Cologne](https://physik.uni-koeln.de/en/) · **English** · [Türkçe](README.tr.md)
 
+[9 interactive studies](https://tihulu.github.io/400-Project-METU/#contents) · [7 papers and companion sites](https://tihulu.github.io/400-Project-METU/#papers) · [Corrected VQE](https://tihulu.github.io/400-Project-METU/#study) · [Search all 41 studies](https://tihulu.github.io/400-Project-METU/#all-studies)
+
 **[Step-by-step source code](https://tihulu.github.io/400-Project-METU/source-code/)** · [All 41 notebook and Python pairs](walkthroughs/) · [Environment](walkthroughs/requirements.txt)
 
 Each study includes an executed notebook and a Python script with the same calculations and explanatory comments. For *Kerr–Newman spectral barriers*, open the [notebook](walkthroughs/2026/spectral-barriers/Spectral-Barriers.ipynb) or the [Python source](walkthroughs/2026/spectral-barriers/Spectral-Barriers.py).
@@ -85,7 +87,7 @@ At $M=5$ and $r=1$, the ground energy is **0.134281723** in model units. Across 
 
 ## Reproduce the results
 
-[Run the study](study/README.md#run) · [Additional commands](Reference.md#reproduce-the-results) · [Resources](https://tihulu.github.io/400-Project-METU/#resources) · [Technical reference and archive](Reference.md)
+[Run the study](study/README.md#run) · [Additional commands](Reference.md#reproduce-the-results) · [Resources](https://tihulu.github.io/400-Project-METU/#resources) · [Technical reference and archive](Reference.md) · [2022 archive](https://tihulu.github.io/400-Project-METU/#origins)
 
 ## License
 

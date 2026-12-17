@@ -2,6 +2,8 @@
 
 **Çağıl Benibol** · [University of Cologne](https://physik.uni-koeln.de/en/) · [English](README.md) · **Türkçe**
 
+[9 etkileşimli çalışma](https://tihulu.github.io/400-Project-METU/tr.html#contents) · [7 makale ve siteleri](https://tihulu.github.io/400-Project-METU/tr.html#papers) · [Düzeltilmiş VQE](https://tihulu.github.io/400-Project-METU/tr.html#study) · [41 çalışmada ara](https://tihulu.github.io/400-Project-METU/tr.html#all-studies)
+
 **[Adım adım kaynak kodları](https://tihulu.github.io/400-Project-METU/source-code/)** · [41 çalışmanın tamamı](walkthroughs/) · [Kurulum](walkthroughs/requirements.txt)
 
 Her çalışma aynı hesapları içeren bir Jupyter notebook’u ve açıklamalı bir Python betiğiyle sunuluyor. 493 kod hücresinin çıktıları kayıtlı. Kerr–Newman spectral barriers için [notebook’u aç](walkthroughs/2026/spectral-barriers/Spectral-Barriers.ipynb) veya [Python kodunu incele](walkthroughs/2026/spectral-barriers/Spectral-Barriers.py).
@@ -28,7 +30,7 @@ Birleşmeden sonra kalan kara delik hangi frekanslarda titreşir? GW250114 için
 
 Algoritma denklemi çok küçük bir hatayla çözüp yine de başka bir modu bulabiliyor. [Spini 0,85’ten 0,90’a çıkar](https://tihulu.github.io/400-Project-METU/2026/ringdown/tr.html#tracking), sonra 0,875 ara adımını dene. Çözüm 222’den hedeflenen 221 moduna geçiyor.
 
-[Etkileşimli çalışma](https://tihulu.github.io/400-Project-METU/2026/ringdown/tr.html) · [İngilizce makale](2026/ringdown/paper/Ringdown.pdf) · [Jupyter defteri](2026/ringdown/Ringdown.tr.ipynb) · [Kod ve sayımlar](2026/ringdown/README.tr.md) · [ZIP](https://tihulu.github.io/400-Project-METU/2026/ringdown/Kerr-Ringdown.zip)
+[Etkileşimli çalışma](https://tihulu.github.io/400-Project-METU/2026/ringdown/tr.html) · [İngilizce makale](2026/ringdown/paper/Ringdown.pdf) · [Jupyter defteri](2026/ringdown/Ringdown.tr.ipynb) · [Kod ve sayımlar](2026/ringdown/README.tr.md) · [Tam ZIP](https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/2026/ringdown/Kerr-Ringdown.zip)
 
 ## Parçacıktan kütleçekim dalgalarına
 
@@ -71,7 +73,7 @@ $M=5$ ve $r=1$ için temel durum enerjisi model birimleriyle **0,134281723**. [3
 
 ## Sonuçları yeniden üret
 
-[Bilgisayarında çalıştır](study/README.tr.md#run) · [Ek komutlar](Reference.tr.md#sonuçları-yeniden-üret) · [Kaynaklar](https://tihulu.github.io/400-Project-METU/tr.html#resources) · [Teknik başvuru ve arşiv](Reference.tr.md)
+[Bilgisayarında çalıştır](study/README.tr.md#run) · [Ek komutlar](Reference.tr.md#sonuçları-yeniden-üret) · [Kaynaklar](https://tihulu.github.io/400-Project-METU/tr.html#resources) · [Teknik başvuru ve arşiv](Reference.tr.md) · [2022 arşivi](https://tihulu.github.io/400-Project-METU/tr.html#origins)
 
 ## Lisans
 
