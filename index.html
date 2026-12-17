@@ -4,22 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Particles and waves in curved space · Çağıl Benibol</title>
-<meta name="description" content="Explore black hole physics from the 2022 particle experiment to Hawking radiation, Kerr ringdown and quantum algorithms. Find all 41 studies, papers and notebooks.">
+<meta name="description" content="Explore nine interactive experiments in black hole physics, from a corrected four-qubit energy calculation to Kerr–Newman modes. Read the papers and run the code.">
 <meta name="author" content="Çağıl Benibol">
 <link rel="alternate" hreflang="en" href="index.html">
 <link rel="alternate" hreflang="tr" href="tr.html">
 <link rel="icon" href="orbit.svg">
 <link rel="stylesheet" href="type.css?v=78976a05f248b20d">
-<link rel="stylesheet" href="home.css?v=a446cba4d51792cd">
-<link rel="stylesheet" href="reader.css?v=936639410bc554dc">
-<script defer src="home.js?v=c7a1267af56d365c"></script>
-<script defer src="reader.js?v=0bd3537bdd37b241"></script>
+<link rel="stylesheet" href="home.css?v=28cdf32a743a68c5">
+<link rel="stylesheet" href="reader.css?v=cb251dae134d246b">
+<script defer src="home.js?v=ace2918a388f956d"></script>
+<script defer src="reader.js?v=db9b43f0c9683a44"></script>
 </head>
 <body id="top">
 <a class="skip" href="#contents">Skip to topics</a>
 <header><div class="wrap bar">
 <a class="brand" href="#top"><img src="orbit.svg" width="38" height="38" alt="">Curved Space</a>
-<nav id="menu" aria-label="Navigation"><a href="#contents">Studies</a><a href="#study">Experiment</a><a href="#new-studies">Latest research</a><a href="#papers">Papers</a><a class="source-link" href="#resources">Code &amp; data</a></nav>
+<nav id="menu" aria-label="Navigation"><a href="#contents">Experiments</a><a href="#papers">Papers</a><a href="#physics">Physics guide</a><a href="#resources">Code &amp; data</a><a class="source-link" href="#all-studies">All 41 studies</a></nav>
 <div class="tools"><div class="langs"><a hreflang="en" lang="en" href="index.html" aria-label="English">EN</a><a hreflang="tr" lang="tr" href="tr.html" aria-label="Türkçe">TR</a></div>
 <button id="burger" aria-controls="menu" aria-expanded="false" aria-label="Menu"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 6H22M2 12H22M2 18H22"/></svg></button></div>
 </div></header>
@@ -27,41 +27,38 @@
 <section class="hero">
 <div class="sky"><img src="schwarzschild.webp" fetchpriority="high" alt=""></div>
 <div class="wrap"><div class="lead">
-<div class="eyebrow"><span></span>Black hole physics · 2022–2026</div>
+<div class="eyebrow"><span></span>Black hole physics · Quantum algorithms</div>
 <h1>Particles &amp; waves<br><em>in curved space</em></h1>
-<p>How does gravity change a particle’s energy? Follow the experiments from four qubits to Hawking radiation and the vibrations of a black hole.</p>
-<div class="actions"><a class="btn primary" href="#origins">Start in 2022</a><a class="btn" href="#contents">Browse all studies</a></div>
+<p>How does gravity change a particle’s energy? How fast does a black hole stop ringing? Explore the models and compare them with measurements.</p>
+<div class="actions"><a class="btn primary" href="#contents">Explore experiments</a><a class="btn" href="#papers">Read the papers</a></div>
 <p class="author">Çağıl Benibol <span>·</span> <bdi lang="en">University of Cologne</bdi></p>
 </div></div></section>
+<div id="studies">
 <section id="contents" aria-labelledby="topics-heading"><div class="wrap">
 <div class="index-head">
-<h2 id="topics-heading">Explore by topic</h2>
+<h2 id="topics-heading">Interactive studies</h2>
 <a class="find-link" href="#all-studies"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>Search all 41 studies</a>
 </div>
-<ol class="topic-grid">
-<li><a href="#origins">
-<svg viewBox="0 0 66 64" aria-hidden="true"><path opacity=".5" d="M8 5v48h53M8 40h52M8 27h52M8 14h52" stroke-width="1"/><path d="M9 29 18 13 27 16 36 26 45 39 55 48" stroke-dasharray="3 4"/><path d="M9 9Q14 21 24 28T58 38"/><circle cx="18" cy="13" r="3" fill="currentColor"/></svg>
-<span><b>The 2022 project</b><small>Why did the first energy curve peak?</small></span></a></li>
-<li><a href="#study">
-<svg viewBox="0 0 66 64" aria-hidden="true"><path d="M3 11h10m14 0h36M3 25h60M3 39h60M3 53h38m14 0h8M34 11v28M20 25v28"/><rect x="13" y="5" width="14" height="12" rx="2"/><rect x="41" y="47" width="14" height="12" rx="2"/><circle cx="34" cy="39" r="5"/><circle cx="20" cy="53" r="5"/><g fill="currentColor"><circle cx="34" cy="11" r="2"/><circle cx="20" cy="25" r="2"/></g></svg>
-<span><b>Four-qubit VQE</b><small>Build the Hamiltonian and find its lowest energy.</small></span></a></li>
-<li><a href="#studies">
-<svg viewBox="0 0 66 64" aria-hidden="true"><circle cx="32" cy="32" r="23"/><circle cx="32" cy="32" r="13"/><circle cx="32" cy="32" r="3" fill="currentColor"/><ellipse cx="32" cy="32" rx="31" ry="9" transform="rotate(-32 32 32)" opacity=".7"/><path d="M52 11l7 1-3 6"/></svg>
-<span><b>Geometry and waves</b><small>Move the walls, compare waves and reverse the motion.</small></span></a></li>
-<li><a href="#thermal-story">
-<svg viewBox="0 0 66 64" aria-hidden="true"><path d="M7 6v47h54" opacity=".55"/><path d="M7 53C15 53 16 10 24 10S34 53 60 53"/><path d="M7 53C20 53 24 23 33 23S43 53 61 53" opacity=".7"/><path d="M7 53C30 53 33 34 44 34S53 53 61 53" opacity=".5"/></svg>
-<span><b>Hawking radiation</b><small>How does mass change what a telescope could see?</small></span></a></li>
-<li><a href="#study-ringdown">
-<svg viewBox="0 0 66 64" aria-hidden="true"><path d="M2 32H64" opacity=".35"/><path d="M2 32C5 0 9 0 13 32S20 51 24 32S31 17 35 32S42 43 46 32S53 26 57 32T64 32"/><path d="M4 5Q27 26 64 29M4 59Q27 38 64 35" opacity=".5" stroke-dasharray="2 4"/></svg>
-<span><b>Kerr ringdown</b><small>Follow two fading modes after the GW250114 merger.</small></span></a></li>
-<li><a href="#new-studies">
-<svg viewBox="0 0 66 64" aria-hidden="true"><g opacity=".55"><path d="M7 6v47h54M11 45 58 11" stroke-dasharray="2 4"/></g><path d="M8 44Q36 44 56 6M8 48 57 26"/><circle cx="36" cy="35.5" r="3.1" fill="currentColor"/></svg>
-<span><b>Quantum advantage</b><small>Do smaller circuits make the search faster?</small></span></a></li>
-</ol>
+<div class="topic-grid">
+<div><h3>Particles and gravity</h3>
+<a href="#study"><svg viewBox="0 0 66 64" aria-hidden="true"><path d="M3 11h10m14 0h36M3 25h60M3 39h60M3 53h38m14 0h8M34 11v28M20 25v28"/><rect x="13" y="5" width="14" height="12" rx="2"/><rect x="41" y="47" width="14" height="12" rx="2"/><circle cx="34" cy="39" r="5"/><circle cx="20" cy="53" r="5"/><g fill="currentColor"><circle cx="34" cy="11" r="2"/><circle cx="20" cy="25" r="2"/></g></svg><span><b>Four-qubit VQE</b><small>Corrected energy at 39 radii</small></span></a>
+<a href="lab/index.html#geometry"><svg viewBox="0 0 66 64" aria-hidden="true"><circle cx="33" cy="32" r="26"/><circle cx="33" cy="32" r="14"/><circle cx="33" cy="32" r="3" fill="currentColor"/><path d="M33 18V6M30 9l3-3 3 3m-6 6 3 3 3-3"/><path d="M33 32h27M33 32L13 14" stroke-dasharray="3 4" opacity=".65"/></svg><span><b>Spherical shell</b><small>Move two walls at fixed width</small></span></a>
+<a href="2026/index.html"><svg viewBox="0 0 66 64" aria-hidden="true"><circle cx="32" cy="32" r="23"/><circle cx="32" cy="32" r="13"/><circle cx="32" cy="32" r="3" fill="currentColor"/><ellipse cx="32" cy="32" rx="31" ry="9" transform="rotate(-32 32 32)" opacity=".7"/><path d="M52 11l7 1-3 6"/></svg><span><b>Kerr rotation</b><small>Reverse the particle’s motion</small></span></a>
+</div>
+<div><h3>Waves and radiation</h3>
+<a href="2026/cavities/index.html"><svg viewBox="0 0 66 64" aria-hidden="true"><path d="M6 8v48M60 8v48M6 32h54" opacity=".6"/><path d="M6 32Q19 -4 33 32T60 32"/><path d="M6 32Q15 63 24 32T42 32T60 32" stroke-dasharray="3 4"/></svg><span><b>Wave cavities</b><small>Compare standing wave frequencies</small></span></a>
+<a href="reference.html#hawking-lab"><svg viewBox="0 0 66 64" aria-hidden="true"><path d="M7 6v47h54" opacity=".55"/><path d="M7 53C15 53 16 10 24 10S34 53 60 53"/><path d="M7 53C20 53 24 23 33 23S43 53 61 53" opacity=".7"/><path d="M7 53C30 53 33 34 44 34S53 53 61 53" opacity=".5"/></svg><span><b>Hawking radiation</b><small>Follow particle pairs from the horizon</small></span></a>
+<a href="observatory/index.html"><svg viewBox="0 0 66 64" aria-hidden="true"><g transform="rotate(-26 32 25)"><path d="M12 19h13v13H12zM25 14h30v23H25zM55 11v29M5 22h7v7H5z"/><path d="M30 14v23" opacity=".55"/></g><path d="M34 34 19 58M34 34 49 58M34 34v25"/><circle cx="34" cy="34" r="3" fill="currentColor"/></svg><span><b>Observatory</b><small>Compare predictions with sky data</small></span></a>
+</div>
+<div><h3>Ringdown and quantum cost</h3>
+<a href="2026/ringdown/index.html"><svg viewBox="0 0 66 64" aria-hidden="true"><path d="M2 32H64" opacity=".35"/><path d="M2 32C5 0 9 0 13 32S20 51 24 32S31 17 35 32S42 43 46 32S53 26 57 32T64 32"/><path d="M4 5Q27 26 64 29M4 59Q27 38 64 35" opacity=".5" stroke-dasharray="2 4"/></svg><span><b>Kerr ringdown</b><small>Track two modes in GW250114</small></span></a>
+<a href="2026/crossover/index.html" hreflang="en"><svg viewBox="0 0 66 64" aria-hidden="true"><g opacity=".55"><path d="M7 6v47h54M11 45 58 11" stroke-dasharray="2 4"/></g><path d="M8 44Q36 44 56 6M8 48 57 26"/><circle cx="36" cy="35.5" r="3.1" fill="currentColor"/></svg><span><b>Circuit crossover</b><small>Compare gate counts as circuits grow</small></span></a>
+<a href="2026/spectral-barriers/index.html" hreflang="en"><svg viewBox="0 0 66 64" aria-hidden="true"><path d="M5 52h56M5 40h56M5 28h56M5 16h56" opacity=".3" stroke-dasharray="3 4"/><path d="M5 52q5 0 8-8t7-22q5-17 10 0t8 22q3 8 8 8h15"/><path d="M10 52h20q6 0 10-19t8 0 10 19" stroke-dasharray="3 3"/><path d="M25 7v48M44 21v34" opacity=".5"/></svg><span><b>Kerr–Newman<em>Latest</em></b><small>Test the limits of quantum filters</small></span></a>
+</div>
+</div>
 <div class="quick-paths">
 <a href="reference.html">Technical guide</a>
-<a href="lab/index.html">Laboratory</a>
-<a href="observatory/index.html">Observatory</a>
+<a href="lab/index.html">Full laboratory</a>
 <a href="reference.html#presentation">Slides</a>
 <a href="source-code/index.html" hreflang="en">Python &amp; Jupyter</a>
 </div>
@@ -70,18 +67,11 @@
 <div class="finder">
 <div class="filter-row">
 <input type="search" id="find-study" aria-label="Find a study" placeholder="Search by title or topic…" autocomplete="off">
-<select id="choose-topic" aria-label="Filter by topic"><option value="">All topics</option><option value="1">The 2022 project (7)</option><option value="2">Four-qubit VQE (7)</option><option value="3">Geometry and waves (7)</option><option value="4">Hawking radiation (12)</option><option value="5">Kerr ringdown (1)</option><option value="6">Quantum advantage (7)</option></select>
+<select id="choose-topic" aria-label="Filter by topic"><option value="">All topics</option><option value="2">Four-qubit VQE (7)</option><option value="3">Geometry and waves (7)</option><option value="4">Hawking radiation (12)</option><option value="5">Kerr ringdown (1)</option><option value="6">Quantum advantage (7)</option><option value="1">Archive and corrections (7)</option></select>
 <button type="button" class="reset-find" hidden>Clear</button>
 </div>
 <p class="find-help"><span id="find-count" role="status">41 / 41</span> Select a title to open its experiment or research notes. Code is in English.</p>
-<div class="find-list"><div data-topic="1"><h3>The 2022 project</h3><ul><li data-terms="history/workingcopyofharmonicosc.py 2022 METU ODTÜ oscillator ground state taban enerjisi Harmonic oscillator calibration Harmonik osilatörle kalibrasyon Reconstruct the calibration in a finite basis and inspect the truncation error."><a href="reference.html#ar-oscillator">Harmonic oscillator calibration</a><span><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/history/workingcopyofharmonicosc.ipynb" aria-label="Harmonic oscillator calibration · Jupyter">.ipynb</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/history/workingcopyofharmonicosc.py" aria-label="Harmonic oscillator calibration · Python">.py</a></span></li>
-<li data-terms="history/Qiskit-Pauli_decomposing.py 2022 Qiskit decomposition matrix trace matris izi ayrıştırma Reconstructing Pauli coefficients Pauli katsayılarının yeniden hesaplanması Derive the operator expansion from traces and check the reconstructed matrix."><a href="reference.html#equations">Reconstructing Pauli coefficients</a><span><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/history/Qiskit-Pauli_decomposing.ipynb" aria-label="Reconstructing Pauli coefficients · Jupyter">.ipynb</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/history/Qiskit-Pauli_decomposing.py" aria-label="Reconstructing Pauli coefficients · Python">.py</a></span></li>
-<li data-terms="history/hawkingradipytsim.py 2022 Schwarzschild source mass radius kütle yarıçap The original simulation revisited İlk simülasyona dönüş Revisit the legacy calculation offline and compare the old update with its corrected form."><a href="reference.html#model">The original simulation revisited</a><span><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/history/hawkingradipytsim.ipynb" aria-label="The original simulation revisited · Jupyter">.ipynb</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/history/hawkingradipytsim.py" aria-label="The original simulation revisited · Python">.py</a></span></li>
-<li data-terms="notebooks/radius-study.py 2022 poster peak SLSQP Aer arşiv tepe grafiği Auditing the original radius scan İlk yarıçap taramasının incelenmesi Trace the historical plots through the optimizer, the grid and the scattering extension."><a href="reference.html#runs">Auditing the original radius scan</a><span><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/radius-study.ipynb" aria-label="Auditing the original radius scan · Jupyter">.ipynb</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/radius-study.py" aria-label="Auditing the original radius scan · Python">.py</a></span></li>
-<li data-terms="notebooks/normalization.py 2022 correction Pauli 1/2 normalization düzeltme çarpan tarama sırası The missing factor of two Eksik ½ çarpanı Test coefficient normalization and the accumulated radius update independently."><a href="reference.html#normalization">The missing factor of two</a><span><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/normalization.ipynb" aria-label="The missing factor of two · Jupyter">.ipynb</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/normalization.py" aria-label="The missing factor of two · Python">.py</a></span></li>
-<li data-terms="notebooks/hamiltonian-check.py Eq 5 11 12 Fourier Pauli Hamiltonian denklem sıfır kütle Which Hamiltonian is being measured? Hangi Hamiltonyen ölçülüyor? Check the Fourier transform, the original coefficients and the zero-mass control."><a href="reference.html#simulation-map">Which Hamiltonian is being measured?</a><span><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/hamiltonian-check.ipynb" aria-label="Which Hamiltonian is being measured? · Jupyter">.ipynb</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/hamiltonian-check.py" aria-label="Which Hamiltonian is being measured? · Python">.py</a></span></li>
-<li data-terms="examples/phys400/two-scripts.py 2022 graduation thesis METU ODTÜ lisans projesi poster osilatör The two 2022 programs revisited 2022’deki iki programın yeniden incelenmesi Rebuild the original particle and oscillator calculations with explicit controls."><a href="#origins">The two 2022 programs revisited</a><span><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/examples/phys400/two-scripts.ipynb" aria-label="The two 2022 programs revisited · Jupyter">.ipynb</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/examples/phys400/two-scripts.py" aria-label="The two 2022 programs revisited · Python">.py</a></span></li></ul></div>
-<div data-topic="2"><h3>Four-qubit VQE</h3><ul><li data-terms="study/Ground-State-Energy.py Schwarzschild VQE 39 radii four qubits dört kübit temel durum Ground-state energy at fixed radius Sabit yarıçapta taban durum enerjisi Derive the kinetic matrix and verify the corrected four-qubit energy at 39 radii."><a href="#study">Ground-state energy at fixed radius</a><span><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/study/Ground-State-Energy.ipynb" aria-label="Ground-state energy at fixed radius · Jupyter">.ipynb</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/study/Ground-State-Energy.py" aria-label="Ground-state energy at fixed radius · Python">.py</a></span></li>
+<div class="find-list"><div data-topic="2"><h3>Four-qubit VQE</h3><ul><li data-terms="study/Ground-State-Energy.py Schwarzschild VQE 39 radii four qubits dört kübit temel durum Ground-state energy at fixed radius Sabit yarıçapta taban durum enerjisi Derive the kinetic matrix and verify the corrected four-qubit energy at 39 radii."><a href="#study">Ground-state energy at fixed radius</a><span><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/study/Ground-State-Energy.ipynb" aria-label="Ground-state energy at fixed radius · Jupyter">.ipynb</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/study/Ground-State-Energy.py" aria-label="Ground-state energy at fixed radius · Python">.py</a></span></li>
 <li data-terms="notebooks/bases-to-device.py Fourier Pauli Qiskit bit order hardware donanım ölçüm From a change of basis to a circuit Baz değişiminden kuantum devresine Transform states, project Pauli terms and check bit order on a simulated processor."><a href="reference.html#guide">From a change of basis to a circuit</a><span><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/bases-to-device.ipynb" aria-label="From a change of basis to a circuit · Jupyter">.ipynb</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/bases-to-device.py" aria-label="From a change of basis to a circuit · Python">.py</a></span></li>
 <li data-terms="notebooks/VQE.py variational SLSQP SPSA qubits optimizer varyasyonel optimizasyon The four-qubit VQE calculation Dört kübitli VQE hesabı Derive the commuting energy scores and compare SLSQP with SPSA."><a href="reference.html#optimizers">The four-qubit VQE calculation</a><span><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/VQE.ipynb" aria-label="The four-qubit VQE calculation · Jupyter">.ipynb</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/VQE.py" aria-label="The four-qubit VQE calculation · Python">.py</a></span></li>
 <li data-terms="notebooks/radial-targets.py VQE five fits Hamiltonian flat space düz uzay karşılaştırma Five radial energy targets Yarıçapa bağlı beş enerji hedefi Reset the optimizer, compare shot estimates and switch off the source."><a href="reference.html#check">Five radial energy targets</a><span><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/radial-targets.ipynb" aria-label="Five radial energy targets · Jupyter">.ipynb</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/radial-targets.py" aria-label="Five radial energy targets · Python">.py</a></span></li>
@@ -114,38 +104,153 @@
 <li data-terms="pilots/Phase-and-Kerr-Newman.py phase residual amplification dCS QNM pilot faz genlik yükseltme Complex residuals and Kerr–Newman modes Karmaşık artıklar ve Kerr–Newman modları Measure residual quadratures and check the separated equations."><a href="https://github.com/Tihulu/400-Project-METU/blob/main/2026/research-notes/2026-12-17/LAB-NOTES.md#first-checkpoint">Complex residuals and Kerr–Newman modes</a><span><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/pilots/Phase-and-Kerr-Newman.ipynb" aria-label="Complex residuals and Kerr–Newman modes · Jupyter">.ipynb</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/pilots/Phase-and-Kerr-Newman.py" aria-label="Complex residuals and Kerr–Newman modes · Python">.py</a></span></li>
 <li data-terms="pilots/Kerr-Newman-Schur-Free.py Kerr Newman QNM probability filter pilot süzgeç olasılık Searching without the Schur step Schur adımı olmadan mod araması Use measured filter probabilities to update the frequency and angular parameter."><a href="https://github.com/Tihulu/400-Project-METU/blob/main/2026/research-notes/2026-12-17/SCHUR-FREE.md">Searching without the Schur step</a><span><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/pilots/Kerr-Newman-Schur-Free.ipynb" aria-label="Searching without the Schur step · Jupyter">.ipynb</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/pilots/Kerr-Newman-Schur-Free.py" aria-label="Searching without the Schur step · Python">.py</a></span></li>
 <li data-terms="pilots/Kerr-Newman-Filters.py Kerr Newman QNM QSP rational clock pilot rasyonel filtre Filter choices and gate costs Filtre seçimi ve kapı maliyeti Compare signal processing, clock and rational filters under explicit cost assumptions."><a href="https://github.com/Tihulu/400-Project-METU/blob/main/2026/research-notes/2026-12-17/FILTERS.md">Filter choices and gate costs</a><span><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/pilots/Kerr-Newman-Filters.ipynb" aria-label="Filter choices and gate costs · Jupyter">.ipynb</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/pilots/Kerr-Newman-Filters.py" aria-label="Filter choices and gate costs · Python">.py</a></span></li>
-<li data-terms="2026/spectral-barriers/Spectral-Barriers.py QNM QSP CNOT spectral overlap quantum advantage yüklü kara delik kuantum avantajı örtüşme Kerr–Newman spectral barriers Kerr–Newman modlarında spektral engeller Build both operators, replay a QSP search and check the bounds on weighted contrast."><a href="2026/spectral-barriers/index.html">Kerr–Newman spectral barriers</a><span><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/2026/spectral-barriers/Spectral-Barriers.ipynb" aria-label="Kerr–Newman spectral barriers · Jupyter">.ipynb</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/2026/spectral-barriers/Spectral-Barriers.py" aria-label="Kerr–Newman spectral barriers · Python">.py</a></span></li></ul></div></div>
+<li data-terms="2026/spectral-barriers/Spectral-Barriers.py QNM QSP CNOT spectral overlap quantum advantage yüklü kara delik kuantum avantajı örtüşme Kerr–Newman spectral barriers Kerr–Newman modlarında spektral engeller Build both operators, replay a QSP search and check the bounds on weighted contrast."><a href="2026/spectral-barriers/index.html">Kerr–Newman spectral barriers</a><span><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/2026/spectral-barriers/Spectral-Barriers.ipynb" aria-label="Kerr–Newman spectral barriers · Jupyter">.ipynb</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/2026/spectral-barriers/Spectral-Barriers.py" aria-label="Kerr–Newman spectral barriers · Python">.py</a></span></li></ul></div>
+<div data-topic="1"><h3>Archive and corrections</h3><ul><li data-terms="history/workingcopyofharmonicosc.py 2022 METU ODTÜ oscillator ground state taban enerjisi Harmonic oscillator calibration Harmonik osilatörle kalibrasyon Reconstruct the calibration in a finite basis and inspect the truncation error."><a href="reference.html#ar-oscillator">Harmonic oscillator calibration</a><span><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/history/workingcopyofharmonicosc.ipynb" aria-label="Harmonic oscillator calibration · Jupyter">.ipynb</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/history/workingcopyofharmonicosc.py" aria-label="Harmonic oscillator calibration · Python">.py</a></span></li>
+<li data-terms="history/Qiskit-Pauli_decomposing.py 2022 Qiskit decomposition matrix trace matris izi ayrıştırma Reconstructing Pauli coefficients Pauli katsayılarının yeniden hesaplanması Derive the operator expansion from traces and check the reconstructed matrix."><a href="reference.html#equations">Reconstructing Pauli coefficients</a><span><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/history/Qiskit-Pauli_decomposing.ipynb" aria-label="Reconstructing Pauli coefficients · Jupyter">.ipynb</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/history/Qiskit-Pauli_decomposing.py" aria-label="Reconstructing Pauli coefficients · Python">.py</a></span></li>
+<li data-terms="history/hawkingradipytsim.py 2022 Schwarzschild source mass radius kütle yarıçap The original simulation revisited İlk simülasyona dönüş Revisit the legacy calculation offline and compare the old update with its corrected form."><a href="reference.html#model">The original simulation revisited</a><span><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/history/hawkingradipytsim.ipynb" aria-label="The original simulation revisited · Jupyter">.ipynb</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/history/hawkingradipytsim.py" aria-label="The original simulation revisited · Python">.py</a></span></li>
+<li data-terms="notebooks/radius-study.py 2022 poster peak SLSQP Aer arşiv tepe grafiği Auditing the original radius scan İlk yarıçap taramasının incelenmesi Trace the historical plots through the optimizer, the grid and the scattering extension."><a href="reference.html#runs">Auditing the original radius scan</a><span><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/radius-study.ipynb" aria-label="Auditing the original radius scan · Jupyter">.ipynb</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/radius-study.py" aria-label="Auditing the original radius scan · Python">.py</a></span></li>
+<li data-terms="notebooks/normalization.py 2022 correction Pauli 1/2 normalization düzeltme çarpan tarama sırası The missing factor of two Eksik ½ çarpanı Test coefficient normalization and the accumulated radius update independently."><a href="reference.html#normalization">The missing factor of two</a><span><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/normalization.ipynb" aria-label="The missing factor of two · Jupyter">.ipynb</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/normalization.py" aria-label="The missing factor of two · Python">.py</a></span></li>
+<li data-terms="notebooks/hamiltonian-check.py Eq 5 11 12 Fourier Pauli Hamiltonian denklem sıfır kütle Which Hamiltonian is being measured? Hangi Hamiltonyen ölçülüyor? Check the Fourier transform, the original coefficients and the zero-mass control."><a href="reference.html#simulation-map">Which Hamiltonian is being measured?</a><span><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/hamiltonian-check.ipynb" aria-label="Which Hamiltonian is being measured? · Jupyter">.ipynb</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/hamiltonian-check.py" aria-label="Which Hamiltonian is being measured? · Python">.py</a></span></li>
+<li data-terms="examples/phys400/two-scripts.py 2022 graduation thesis METU ODTÜ lisans projesi poster osilatör The two 2022 programs revisited 2022’deki iki programın yeniden incelenmesi Rebuild the original particle and oscillator calculations with explicit controls."><a href="#origins">The two 2022 programs revisited</a><span><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/examples/phys400/two-scripts.ipynb" aria-label="The two 2022 programs revisited · Jupyter">.ipynb</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/examples/phys400/two-scripts.py" aria-label="The two 2022 programs revisited · Python">.py</a></span></li></ul></div></div>
 <button type="button" class="fold-list">Close list ↑</button>
 </div>
 </details>
 </div></section>
-
-<section id="origins" class="chapter"><div class="wrap">
-<div class="eyebrow"><span></span>01 / The 2022 project</div>
-<div class="two-col">
-<div>
-<h2>Why did the energy change at the same radius?</h2>
-<p>In my undergraduate project I used four qubits to estimate the lowest energy of a test particle. The curve rose to a peak at <i>r</i> = 0.2 and then fell. In 2026 I tried a simple check. What happens if I calculate the same point twice, with a different radius in between?</p>
-<p>The original loop multiplied each new scale factor into the previous Hamiltonian. The order of the visits changed the answer. I also found that the Pauli coefficients were twice as large as intended. Halving them and starting each calculation from the same kinetic matrix restores the same energy on both visits.</p>
-<div class="story-links"><a href="reference.html#runs">Inspect the original curve →</a><a href="reference.html#normalization">Check both corrections →</a></div>
 </div>
-<figure class="inset">
-<figcaption>Return to the starting radius</figcaption>
-<div class="curves"><span>Original loop</span><span>Corrected</span></div>
-<svg id="repeat-graph" viewBox="0 0 450 222" role="img"></svg>
-<label for="middle-r">Middle radius <output id="middle-out" for="middle-r"></output></label>
-<input id="middle-r" type="range" min="1" max="39" value="1" step="1">
-<p id="repeat-text" aria-live="polite"></p>
-<p class="fine">Exact operator minima in model units, M = 5. The graph connects three evaluations in visit order. No hardware measurements enter this check.</p>
-</figure>
-</div>
-<div class="shelf"><strong>2022 archive</strong><a href="https://github.com/Tihulu/400-Project-METU/blob/main/Project%20poster%20400.pdf">Original poster (PDF)</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf">Original slides (PDF)</a><a href="https://github.com/Tihulu/400-Project-METU/tree/main/2022/">Implementation notes</a><a href="reference.html#ar-oscillator">Oscillator calibration</a></div>
-</div></section>
 
+<section id="papers" aria-labelledby="paper-title">
+  <div class="wrap">
+    <div class="eyebrow"><span></span>Research library</div>
+    <h2 id="paper-title">Papers and interactive sites</h2>
+    <p class="pr-intro">Read a paper here, open the PDF or try the experiment on its companion site.</p>
+    <div class="pr-list">
+      <article id="pdf-energy" data-paper-file="energy">
+        <a class="pr-cover" data-read-paper="energy" href="papers/Ground-State-Energy.pdf" aria-label="Read the particle study here"><img src="papers/energy-1.webp" width="1200" height="1697" alt="" loading="lazy" decoding="async"></a>
+        <div class="pr-copy">
+          <div class="pr-meta">01 · Corrected model <span>EN</span></div>
+          <h3>Ground-state energy at fixed radius</h3>
+          <div class="pr-links">
+            <a data-read-paper="energy" href="papers/Ground-State-Energy.pdf" aria-label="Read here · Ground-state energy at fixed radius">Read here</a>
+            <a href="papers/Ground-State-Energy.pdf" target="_blank" rel="noopener" aria-label="PDF · Ground-state energy at fixed radius">PDF ↗</a>
+          </div>
+          <a class="pr-site" href="#study" aria-label="Interactive site · Ground-state energy at fixed radius">Interactive site<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        </div>
+      </article>
+      <article id="pdf-shell" data-paper-file="shell">
+        <a class="pr-cover" data-read-paper="shell" href="lab/report.pdf" aria-label="Read the shell report here"><img src="papers/shell-1.webp" width="1200" height="1697" alt="" loading="lazy" decoding="async"></a>
+        <div class="pr-copy">
+          <div class="pr-meta">02 · Shell <span>EN</span></div>
+          <h3>A particle in a curved shell</h3>
+          <div class="pr-links">
+            <a data-read-paper="shell" href="lab/report.pdf" aria-label="Read here · A particle in a curved shell">Read here</a>
+            <a href="lab/report.pdf" target="_blank" rel="noopener" aria-label="PDF · A particle in a curved shell">PDF ↗</a>
+          </div>
+          <a class="pr-site" href="lab/index.html#geometry" aria-label="Interactive site · A particle in a curved shell">Interactive site<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        </div>
+      </article>
+      <article id="pdf-cavities" data-paper-file="cavities">
+        <a class="pr-cover" data-read-paper="cavities" href="2026/cavities/Matched-Cavities.pdf" aria-label="Read the cavity paper here"><img src="papers/cavities-1.webp" width="1200" height="1697" alt="" loading="lazy" decoding="async"></a>
+        <div class="pr-copy">
+          <div class="pr-meta">03 · Field <span>EN</span></div>
+          <h3>Waves in curved space</h3>
+          <div class="pr-links">
+            <a data-read-paper="cavities" href="2026/cavities/Matched-Cavities.pdf" aria-label="Read here · Waves in curved space">Read here</a>
+            <a href="2026/cavities/Matched-Cavities.pdf" target="_blank" rel="noopener" aria-label="PDF · Waves in curved space">PDF ↗</a>
+          </div>
+          <a class="pr-site" href="2026/cavities/index.html" aria-label="Interactive site · Waves in curved space">Interactive site<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        </div>
+      </article>
+      <article id="pdf-kerr" data-paper-file="kerr">
+        <a class="pr-cover" data-read-paper="kerr" href="2026/Kerr-VQE.pdf" aria-label="Read the Kerr paper here"><img src="papers/kerr-1.webp" width="1200" height="1697" alt="" loading="lazy" decoding="async"></a>
+        <div class="pr-copy">
+          <div class="pr-meta">04 · Rotation <span>EN</span></div>
+          <h3>A particle in Kerr spacetime</h3>
+          <div class="pr-links">
+            <a data-read-paper="kerr" href="2026/Kerr-VQE.pdf" aria-label="Read here · A particle in Kerr spacetime">Read here</a>
+            <a href="2026/Kerr-VQE.pdf" target="_blank" rel="noopener" aria-label="PDF · A particle in Kerr spacetime">PDF ↗</a>
+          </div>
+          <a class="pr-site" href="2026/index.html" aria-label="Interactive site · A particle in Kerr spacetime">Interactive site<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        </div>
+      </article>
+      <article id="pdf-ringdown" data-paper-file="ringdown">
+        <a class="pr-cover" data-read-paper="ringdown" href="2026/ringdown/Ringdown.pdf" aria-label="Read the ringdown paper here"><img src="papers/ringdown-1.webp" width="1200" height="1697" alt="" loading="lazy" decoding="async"></a>
+        <div class="pr-copy">
+          <div class="pr-meta">05 · Ringdown <span>EN</span></div>
+          <h3>A two-qubit search for Kerr ringdown modes</h3>
+          <div class="pr-links">
+            <a data-read-paper="ringdown" href="2026/ringdown/Ringdown.pdf" aria-label="Read here · A two-qubit search for Kerr ringdown modes">Read here</a>
+            <a href="2026/ringdown/Ringdown.pdf" target="_blank" rel="noopener" aria-label="PDF · A two-qubit search for Kerr ringdown modes">PDF ↗</a>
+          </div>
+          <a class="pr-site" href="2026/ringdown/index.html" aria-label="Interactive site · A two-qubit search for Kerr ringdown modes">Interactive site<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        </div>
+      </article>
+      <article id="pdf-crossover" data-paper-file="crossover">
+        <a class="pr-cover" data-read-paper="crossover" href="2026/crossover/Crossover.pdf" aria-label="Read the crossover paper here"><img src="papers/crossover-1.webp" width="1200" height="1697" alt="" loading="lazy" decoding="async"></a>
+        <div class="pr-copy">
+          <div class="pr-meta">06 · Circuit scaling <span>EN</span></div>
+          <h3>Circuit costs in Kerr ringdown searches</h3>
+          <div class="pr-links">
+            <a data-read-paper="crossover" href="2026/crossover/Crossover.pdf" aria-label="Read here · Circuit costs in Kerr ringdown searches">Read here</a>
+            <a href="2026/crossover/Crossover.pdf" target="_blank" rel="noopener" aria-label="PDF · Circuit costs in Kerr ringdown searches">PDF ↗</a>
+          </div>
+          <a class="pr-site" href="2026/crossover/index.html" hreflang="en" aria-label="Interactive site · Circuit costs in Kerr ringdown searches">Interactive site<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        </div>
+      </article>
+      <article id="pdf-spectral-barriers" data-paper-file="spectral-barriers">
+        <a class="pr-cover" data-read-paper="spectral-barriers" href="2026/spectral-barriers/Spectral-Barriers.pdf" aria-label="Read the Kerr–Newman paper here"><img src="papers/spectral-barriers-1.webp" width="1200" height="1697" alt="" loading="lazy" decoding="async"></a>
+        <div class="pr-copy">
+          <div class="pr-meta">07 · Kerr–Newman · Latest <span>EN</span></div>
+          <h3>Spectral barriers in Kerr–Newman searches</h3>
+          <div class="pr-links">
+            <a data-read-paper="spectral-barriers" href="2026/spectral-barriers/Spectral-Barriers.pdf" aria-label="Read here · Spectral barriers in Kerr–Newman searches">Read here</a>
+            <a href="2026/spectral-barriers/Spectral-Barriers.pdf" target="_blank" rel="noopener" aria-label="PDF · Spectral barriers in Kerr–Newman searches">PDF ↗</a>
+          </div>
+          <a class="pr-site" href="2026/spectral-barriers/index.html" hreflang="en" aria-label="Interactive site · Spectral barriers in Kerr–Newman searches">Interactive site<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        </div>
+      </article>
+    </div>
+  </div>
+  <dialog id="paper-reader" aria-labelledby="pr-title">
+    <div class="pr-toolbar">
+      <h3 id="pr-title"></h3>
+      <a id="pr-site" href="#study">Interactive site</a>
+      <a id="pr-pdf" href="papers/Ground-State-Energy.pdf" target="_blank" rel="noopener" aria-label="Open full PDF in another tab">PDF<svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5 M6 5h13v13"/></svg></a>
+      <a id="pr-save" href="papers/Ground-State-Energy.pdf" download aria-label="Download PDF" title="Download PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="19" height="19" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
+      <button id="pr-close" type="button" aria-label="Close reader" title="Close reader" autofocus>×</button>
+    </div>
+    <div id="pr-window" role="region" aria-label="Paper page. Scroll to read or use the arrow keys to change pages." tabindex="0">
+      <img id="pr-page" alt="" width="1200" height="1697">
+      <p id="pr-error" role="alert" hidden>The preview could not load. Use the PDF link above to read the paper.</p>
+    </div>
+    <div class="pr-toolbar pr-controls">
+      <button id="pr-back" type="button" aria-label="Previous page">←</button>
+      <output id="pr-index" aria-live="polite" aria-atomic="true"></output>
+      <button id="pr-next" type="button" aria-label="Next page">→</button>
+      <div class="pr-zoom">
+        <button id="pr-less" type="button" aria-label="Zoom out">−</button>
+        <button id="pr-fit" type="button" aria-label="Fit page to width" title="Fit page to width">100%</button>
+        <button id="pr-more" type="button" aria-label="Zoom in">+</button>
+      </div>
+    </div>
+  </dialog>
+</section>
+
+<div id="physics" class="guide-block">
+<div class="wrap guide-heading">
+<h2>Physics guide</h2>
+<div class="guide-links" role="navigation" aria-label="Choose a chapter">
+<a href="#study">Corrected VQE</a>
+<a href="#geometry-guide">Geometry</a>
+<a href="#thermal-story">Hawking radiation</a>
+<a href="#study-ringdown">Ringdown</a>
+<a href="#new-studies">Quantum advantage</a>
+</div>
+</div>
+<div class="guide-parts">
 <section id="study" class="chapter"><div class="wrap">
-<div class="eyebrow"><span></span>02 / Four-qubit experiment</div>
+<div class="eyebrow"><span></span>Four-qubit VQE · Corrected model</div>
 <h2>What changes with radius?</h2>
-<p class="intro">Start each calculation from the same matrix. Use the variational quantum eigensolver (VQE) to estimate the ground energy, then compare the result with a direct calculation at 39 radii.</p>
+<p class="intro">At each radius we rebuild the Hamiltonian from the same kinetic matrix, using the corrected Pauli coefficients. Find the ground energy with a variational quantum eigensolver (VQE) and compare it with direct diagonalization at 39 radii.</p>
 <div id="steps" role="tablist" aria-label="Experiment steps">
 <button role="tab" id="t1" aria-controls="p1" aria-selected="true"><b>01</b>Radius</button>
 <button role="tab" id="t2" aria-controls="p2" aria-selected="false"><b>02</b>Hamiltonian</button>
@@ -227,8 +332,8 @@
 <a href="lab/index.html#measurement-plan">Plan the shots</a>
 <a href="papers/Ground-State-Energy.pdf" data-read-paper="energy">Read the paper</a></div>
 </div></section>
-<section class="chapter" id="studies"><div class="wrap">
-<div class="eyebrow"><span></span>03 / Geometry and waves</div>
+<section class="chapter" id="geometry-guide"><div class="wrap">
+<div class="eyebrow"><span></span>Geometry and waves</div>
 <h2>What can reveal the geometry?</h2>
 <p class="intro">In the first model, every energy level is multiplied by the same number. Ratios between levels never change. To see the influence of geometry, let the particle explore a region of space and test what changes when we move that region.</p>
 <article class="follow" id="study-shell"><div>
@@ -264,7 +369,7 @@
 <div class="shelf"><strong>Further experiments</strong><a href="lab/index.html#particle-lab">Local and conserved energy</a><a href="lab/index.html#packet-lab">Scatter a wave packet</a><a href="lab/index.html#resolution">Change the register size</a></div>
 </div></section>
 <section id="thermal-story" class="chapter"><div class="wrap">
-<div class="eyebrow"><span></span>04 / Hawking radiation and observations</div>
+<div class="eyebrow"><span></span>Hawking radiation and observations</div>
 <div class="two-col">
 <div>
 <h2>What could a telescope see?</h2>
@@ -296,7 +401,7 @@
 </div></section>
 
 <section class="chapter" id="study-ringdown"><div class="wrap">
-<div class="eyebrow"><span></span>05 / Kerr ringdown · GW250114</div>
+<div class="eyebrow"><span></span>Kerr ringdown · GW250114</div>
 <h2>What happens without the walls?</h2>
 <article class="rd-story"><div>
 <h3>Two tones in the remnant’s signal</h3>
@@ -322,7 +427,7 @@
 <div class="shelf"><strong>Quantum search</strong><a href="2026/ringdown/index.html#optimizer">Compare optimizers</a><a href="2026/ringdown/index.html#adaptive-search">Allocate shots</a><a href="2026/ringdown/index.html#gate-search">Gate noise</a><a href="2026/ringdown/index.html#replication">Compare readouts</a><a href="2026/ringdown/Ringdown.pdf" data-read-paper="ringdown">Read the paper</a></div>
 </div></section>
 <section id="new-studies" class="chapter" aria-labelledby="latest"><div class="wrap">
-<div class="eyebrow"><span></span>06 / Latest research</div>
+<div class="eyebrow"><span></span>Circuit cost and accuracy</div>
 <h2 id="latest">Can a quantum search cost less?</h2>
 <p class="intro">First compare two circuits for the same Kerr problem. Then add electric charge and test how well a filter can distinguish nearby modes. Neither study demonstrates an overall speedup over a classical solver.</p>
 <article class="crossover-feature" id="latest-crossover">
@@ -384,100 +489,10 @@
     <p class="kn-method">6 qubits · QSP · Five-point search · NumPy simulation · 100 × 64 shots per search</p>
   </div>
 </article>
-<div class="shelf"><strong>Pilot studies</strong><a href="https://github.com/Tihulu/400-Project-METU/tree/main/2026/research-notes/2026-12-17/">Read the lab notes</a><a href="https://github.com/Tihulu/400-Project-METU/tree/main/walkthroughs/pilots/">Five worked examples</a><a href="#contents">Back to topics ↑</a></div>
+<div class="shelf"><strong>Pilot studies</strong><a href="https://github.com/Tihulu/400-Project-METU/tree/main/2026/research-notes/2026-12-17/">Read the lab notes</a><a href="https://github.com/Tihulu/400-Project-METU/tree/main/walkthroughs/pilots/">Five worked examples</a><a href="#contents">All experiments ↑</a></div>
 </div></section>
-<section id="papers" aria-labelledby="paper-title">
-  <div class="wrap">
-    <div class="eyebrow"><span></span>Papers and reports</div>
-    <h2 id="paper-title">Read the studies</h2>
-    <p class="pr-intro">Select a cover to read every page here. Open the PDF for searchable text and full-resolution figures.</p>
-    <div class="pr-list">
-      <article id="pdf-energy" data-paper-file="energy">
-        <a class="pr-cover" data-read-paper="energy" href="papers/Ground-State-Energy.pdf" aria-label="Read the particle study here"><img src="papers/energy-1.webp" width="1200" height="1697" alt="" loading="lazy" decoding="async"></a>
-        <div class="pr-copy">
-          <div class="pr-meta">01 · Particle <span>EN</span></div>
-          <h3>A particle at fixed radius</h3>
-          <div class="pr-links"><a data-read-paper="energy" href="papers/Ground-State-Energy.pdf">Read here</a><a href="papers/Ground-State-Energy.pdf" target="_blank" rel="noopener" aria-label="Open the particle paper as a PDF">PDF<svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5 M6 5h13v13"/></svg></a></div>
-        </div>
-      </article>
-      <article id="pdf-shell" data-paper-file="shell">
-        <a class="pr-cover" data-read-paper="shell" href="lab/report.pdf" aria-label="Read the shell report here"><img src="papers/shell-1.webp" width="1200" height="1697" alt="" loading="lazy" decoding="async"></a>
-        <div class="pr-copy">
-          <div class="pr-meta">02 · Shell <span>EN</span></div>
-          <h3>A particle in a curved shell</h3>
-          <div class="pr-links"><a data-read-paper="shell" href="lab/report.pdf">Read here</a><a href="lab/report.pdf" target="_blank" rel="noopener" aria-label="Open the shell report as a PDF">PDF<svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5 M6 5h13v13"/></svg></a></div>
-        </div>
-      </article>
-      <article id="pdf-cavities" data-paper-file="cavities">
-        <a class="pr-cover" data-read-paper="cavities" href="2026/cavities/Matched-Cavities.pdf" aria-label="Read the cavity paper here"><img src="papers/cavities-1.webp" width="1200" height="1697" alt="" loading="lazy" decoding="async"></a>
-        <div class="pr-copy">
-          <div class="pr-meta">03 · Field <span>EN</span></div>
-          <h3>Waves in curved space</h3>
-          <div class="pr-links"><a data-read-paper="cavities" href="2026/cavities/Matched-Cavities.pdf">Read here</a><a href="2026/cavities/Matched-Cavities.pdf" target="_blank" rel="noopener" aria-label="Open the cavity paper as a PDF">PDF<svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5 M6 5h13v13"/></svg></a></div>
-        </div>
-      </article>
-      <article id="pdf-kerr" data-paper-file="kerr">
-        <a class="pr-cover" data-read-paper="kerr" href="2026/Kerr-VQE.pdf" aria-label="Read the Kerr paper here"><img src="papers/kerr-1.webp" width="1200" height="1697" alt="" loading="lazy" decoding="async"></a>
-        <div class="pr-copy">
-          <div class="pr-meta">04 · Rotation <span>EN</span></div>
-          <h3>A particle in Kerr spacetime</h3>
-          <div class="pr-links"><a data-read-paper="kerr" href="2026/Kerr-VQE.pdf">Read here</a><a href="2026/Kerr-VQE.pdf" target="_blank" rel="noopener" aria-label="Open the Kerr paper as a PDF">PDF<svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5 M6 5h13v13"/></svg></a></div>
-        </div>
-      </article>
-      <article id="pdf-ringdown" data-paper-file="ringdown">
-        <a class="pr-cover" data-read-paper="ringdown" href="2026/ringdown/Ringdown.pdf" aria-label="Read the ringdown paper here"><img src="papers/ringdown-1.webp" width="1200" height="1697" alt="" loading="lazy" decoding="async"></a>
-        <div class="pr-copy">
-          <div class="pr-meta">05 · Ringdown <span>EN</span></div>
-          <h3>A Two-Qubit Search for Kerr Ringdown Modes</h3>
-          <div class="pr-links"><a data-read-paper="ringdown" href="2026/ringdown/Ringdown.pdf">Read here</a><a href="2026/ringdown/Ringdown.pdf" target="_blank" rel="noopener" aria-label="Open the ringdown paper as a PDF">PDF<svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5 M6 5h13v13"/></svg></a></div>
-        </div>
-      </article>
-      <article id="pdf-crossover" data-paper-file="crossover">
-        <a class="pr-cover" data-read-paper="crossover" href="2026/crossover/Crossover.pdf" aria-label="Read the crossover paper here"><img src="papers/crossover-1.webp" width="1200" height="1697" alt="" loading="lazy" decoding="async"></a>
-        <div class="pr-copy">
-          <div class="pr-meta">06 · Circuit scaling <span>EN</span></div>
-          <h3>Circuit Costs in Kerr Ringdown Searches</h3>
-          <div class="pr-links"><a data-read-paper="crossover" href="2026/crossover/Crossover.pdf">Read here</a><a href="2026/crossover/Crossover.pdf" target="_blank" rel="noopener">PDF</a></div>
-        </div>
-      </article>
-      <article id="pdf-spectral-barriers" data-paper-file="spectral-barriers">
-        <a class="pr-cover" data-read-paper="spectral-barriers" href="2026/spectral-barriers/Spectral-Barriers.pdf" aria-label="Read the Kerr–Newman paper here"><img src="papers/spectral-barriers-1.webp" width="1200" height="1697" alt="" loading="lazy" decoding="async"></a>
-        <div class="pr-copy">
-          <div class="pr-meta">07 · Kerr–Newman · Latest <span>EN</span></div>
-          <h3>Spectral barriers in Kerr–Newman searches</h3>
-          <div class="pr-links">
-            <a data-read-paper="spectral-barriers" href="2026/spectral-barriers/Spectral-Barriers.pdf">Read here</a>
-            <a href="2026/spectral-barriers/Spectral-Barriers.pdf" target="_blank" rel="noopener" aria-label="Open the Kerr–Newman paper as a PDF">PDF<svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5 M6 5h13v13"/></svg></a>
-            <a href="2026/spectral-barriers/index.html" hreflang="en">Interactive study →</a>
-          </div>
-        </div>
-      </article>
-    </div>
-  </div>
-  <dialog id="paper-reader" aria-labelledby="pr-title">
-    <div class="pr-toolbar">
-      <h3 id="pr-title"></h3>
-      <a id="pr-pdf" href="papers/Ground-State-Energy.pdf" target="_blank" rel="noopener" aria-label="Open full PDF in another tab">PDF<svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5 M6 5h13v13"/></svg></a>
-      <a id="pr-save" href="papers/Ground-State-Energy.pdf" download aria-label="Download PDF" title="Download PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="19" height="19" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
-      <button id="pr-close" type="button" aria-label="Close reader" title="Close reader" autofocus>×</button>
-    </div>
-    <div id="pr-window" role="region" aria-label="Paper page. Scroll to read or use the arrow keys to change pages." tabindex="0">
-      <img id="pr-page" alt="" width="1200" height="1697">
-      <p id="pr-error" role="alert" hidden>The preview could not load. Use the PDF link above to read the paper.</p>
-    </div>
-    <div class="pr-toolbar pr-controls">
-      <button id="pr-back" type="button" aria-label="Previous page">←</button>
-      <output id="pr-index" aria-live="polite" aria-atomic="true"></output>
-      <button id="pr-next" type="button" aria-label="Next page">→</button>
-      <div class="pr-zoom">
-        <button id="pr-less" type="button" aria-label="Zoom out">−</button>
-        <button id="pr-fit" type="button" aria-label="Fit page to width" title="Fit page to width">100%</button>
-        <button id="pr-more" type="button" aria-label="Zoom in">+</button>
-      </div>
-    </div>
-  </dialog>
-</section>
-
+</div>
+</div>
 <section class="chapter" id="resources"><div class="wrap">
 <div class="eyebrow"><span></span>Code and resources</div>
 <h2>Reproduce the results</h2>
@@ -485,14 +500,39 @@
 <p>All 41 studies include a Jupyter notebook with saved outputs and a Python script with the same calculations and comments.</p></div>
 <a class="btn" href="source-code/index.html" hreflang="en">Browse the code →</a></div>
 <div class="library-rows">
-<div><strong>Original project</strong><a href="https://github.com/Tihulu/400-Project-METU/tree/main/2022/">2022 archive</a><a href="reference.html#guide">From basis to circuit</a><a href="reference.html#presentation">Updated presentation · 50 slides</a></div>
 <div><strong>Particle and shell</strong><a href="https://github.com/Tihulu/400-Project-METU/blob/main/study/Ground-State-Energy.ipynb">Particle notebook</a><a href="https://github.com/Tihulu/400-Project-METU/tree/main/study/">Particle data</a><a href="lab/index.html#reproduce">Shell data</a></div>
 <div><strong>Fields and rotation</strong><a href="https://github.com/Tihulu/400-Project-METU/blob/main/2026/PHYS400-2026.ipynb">Cavity notebook</a><a href="https://github.com/Tihulu/400-Project-METU/tree/main/2026/kerr/">Kerr calculation</a><a href="https://github.com/Tihulu/400-Project-METU/tree/main/further/">Hawking models</a></div>
 <div><strong>Kerr ringdown</strong><a href="https://github.com/Tihulu/400-Project-METU/blob/main/2026/ringdown/Ringdown.ipynb">Notebook</a><a href="https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/2026/ringdown/Kerr-Ringdown.zip">Study and counts (ZIP)</a><a href="https://github.com/Tihulu/400-Project-METU/tree/main/2026/ringdown/">GitHub</a></div>
 <div><strong>Circuit crossover</strong><a href="2026/crossover/Crossover.ipynb" download>Notebook</a><a href="2026/crossover/Kerr-Crossover.zip" download>Source and counts (ZIP)</a><a href="2026/crossover/Crossover.pdf">PDF</a><a href="https://github.com/Tihulu/400-Project-METU/tree/main/2026/crossover/">GitHub</a></div>
 <div><strong>Kerr–Newman</strong><a href="2026/spectral-barriers/Spectral-Barriers.ipynb" download>Notebook</a><a href="2026/spectral-barriers/Spectral-Barriers.zip" download>Code and data (ZIP)</a><a href="2026/spectral-barriers/Spectral-Barriers.pdf">PDF</a><a href="https://github.com/Tihulu/400-Project-METU/tree/main/2026/spectral-barriers/">GitHub</a></div>
+<div><strong>Teaching materials</strong><a href="reference.html">Technical guide</a><a href="reference.html#guide">From basis to circuit</a><a href="reference.html#presentation">Updated presentation · 50 slides</a></div>
 </div>
 </div></section>
+
+<div class="wrap history-wrap">
+<details id="origins">
+<summary>2022 archive · Original poster, slides and corrections</summary>
+<div class="history-body">
+
+<div class="two-col">
+<div>
+<h2>Why did the energy change at the same radius?</h2>
+<p>In my undergraduate project I used four qubits to estimate the lowest energy of a test particle. The curve rose to a peak at <i>r</i> = 0.2 and then fell. In 2026 I tried a simple check. What happens if I calculate the same point twice, with a different radius in between?</p>
+<p>The original loop multiplied each new scale factor into the previous Hamiltonian. The order of the visits changed the answer. I also found that the Pauli coefficients were twice as large as intended. Halving them and starting each calculation from the same kinetic matrix restores the same energy on both visits.</p>
+<div class="story-links"><a href="reference.html#runs">Inspect the original curve →</a><a href="reference.html#normalization">Check both corrections →</a></div>
+</div>
+<figure class="inset">
+<figcaption>Return to the starting radius</figcaption>
+<div class="curves"><span>Original loop</span><span>Corrected</span></div>
+<svg id="repeat-graph" viewBox="0 0 450 222" role="img"></svg>
+<label for="middle-r">Middle radius <output id="middle-out" for="middle-r"></output></label>
+<input id="middle-r" type="range" min="1" max="39" value="1" step="1">
+<p id="repeat-text" aria-live="polite"></p>
+<p class="fine">Exact operator minima in model units, M = 5. The graph connects three evaluations in visit order. No hardware measurements enter this check.</p>
+</figure>
+</div>
+<div class="shelf"><strong>2022 archive</strong><a href="https://github.com/Tihulu/400-Project-METU/blob/main/Project%20poster%20400.pdf">Original poster (PDF)</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf">Original slides (PDF)</a><a href="https://github.com/Tihulu/400-Project-METU/tree/main/2022/">Implementation notes</a><a href="reference.html#ar-oscillator">Oscillator calibration</a></div>
+</div></details></div>
 
 </main>
 <footer><div class="wrap">Çağıl Benibol · University of Cologne <a href="#top">Back to top ↑</a><a href="https://github.com/Tihulu/400-Project-METU">GitHub</a> <a href="licenses.txt">Credits</a></div></footer>
