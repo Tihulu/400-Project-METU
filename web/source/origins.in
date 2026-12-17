@@ -1,5 +1,8 @@
-<section id="origins" class="chapter"><div class="wrap">
-<div class="eyebrow"><span></span>«01 / The 2022 project|01 / 2022 projesi»</div>
+<div class="wrap history-wrap">
+<details id="origins">
+<summary>«2022 archive · Original poster, slides and corrections|2022 arşivi · İlk poster, sunum ve düzeltmeler»</summary>
+<div class="history-body">
+
 <div class="two-col">
 <div>
 <h2>«Why did the energy change at the same radius?|Aynı yarıçapa dönünce enerji neden değişti?»</h2>
@@ -18,4 +21,4 @@
 </figure>
 </div>
 <div class="shelf"><strong>«2022 archive|2022 arşivi»</strong><a href="@repo/blob/main/Project%20poster%20400.pdf">«Original poster|İlk poster» (PDF)</a><a href="@repo/blob/main/Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf">«Original slides|İlk sunum» (PDF)</a><a href="@repo/tree/main/2022/">«Implementation notes|Uygulama notları»</a><a href="reference«|.tr».html#ar-oscillator">«Oscillator calibration|Osilatör kalibrasyonu»</a></div>
-</div></section>
+</div></details></div>

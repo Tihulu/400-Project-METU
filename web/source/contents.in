@@ -1,34 +1,31 @@
+<div id="studies">
 <section id="contents" aria-labelledby="topics-heading"><div class="wrap">
 <div class="index-head">
-<h2 id="topics-heading">«Explore by topic|Konulara göz at»</h2>
+<h2 id="topics-heading">«Interactive studies|Etkileşimli çalışmalar»</h2>
 <a class="find-link" href="#all-studies"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>«Search all @count studies|@count çalışmada ara»</a>
 </div>
-<ol class="topic-grid">
-<li><a href="#origins">
-<svg viewBox="0 0 66 64" aria-hidden="true"><path opacity=".5" d="M8 5v48h53M8 40h52M8 27h52M8 14h52" stroke-width="1"/><path d="M9 29 18 13 27 16 36 26 45 39 55 48" stroke-dasharray="3 4"/><path d="M9 9Q14 21 24 28T58 38"/><circle cx="18" cy="13" r="3" fill="currentColor"/></svg>
-<span><b>«The 2022 project|2022 projesi»</b><small>«Why did the first energy curve peak?|İlk enerji eğrisinde neden bir tepe vardı?»</small></span></a></li>
-<li><a href="#study">
-<svg viewBox="0 0 66 64" aria-hidden="true"><path d="M3 11h10m14 0h36M3 25h60M3 39h60M3 53h38m14 0h8M34 11v28M20 25v28"/><rect x="13" y="5" width="14" height="12" rx="2"/><rect x="41" y="47" width="14" height="12" rx="2"/><circle cx="34" cy="39" r="5"/><circle cx="20" cy="53" r="5"/><g fill="currentColor"><circle cx="34" cy="11" r="2"/><circle cx="20" cy="25" r="2"/></g></svg>
-<span><b>«Four-qubit VQE|Dört kübitli VQE»</b><small>«Build the Hamiltonian and find its lowest energy.|Hamiltonyeni kur, en düşük enerjiyi bul.»</small></span></a></li>
-<li><a href="#studies">
-<svg viewBox="0 0 66 64" aria-hidden="true"><circle cx="32" cy="32" r="23"/><circle cx="32" cy="32" r="13"/><circle cx="32" cy="32" r="3" fill="currentColor"/><ellipse cx="32" cy="32" rx="31" ry="9" transform="rotate(-32 32 32)" opacity=".7"/><path d="M52 11l7 1-3 6"/></svg>
-<span><b>«Geometry and waves|Geometri ve dalgalar»</b><small>«Move the walls, compare waves and reverse the motion.|Duvarları taşı, modları karşılaştır, yönü değiştir.»</small></span></a></li>
-<li><a href="#thermal-story">
-<svg viewBox="0 0 66 64" aria-hidden="true"><path d="M7 6v47h54" opacity=".55"/><path d="M7 53C15 53 16 10 24 10S34 53 60 53"/><path d="M7 53C20 53 24 23 33 23S43 53 61 53" opacity=".7"/><path d="M7 53C30 53 33 34 44 34S53 53 61 53" opacity=".5"/></svg>
-<span><b>«Hawking radiation|Hawking ışınımı»</b><small>«How does mass change what a telescope could see?|Kütle, teleskobun görebileceklerini nasıl değiştirir?»</small></span></a></li>
-<li><a href="#study-ringdown">
-<svg viewBox="0 0 66 64" aria-hidden="true"><path d="M2 32H64" opacity=".35"/><path d="M2 32C5 0 9 0 13 32S20 51 24 32S31 17 35 32S42 43 46 32S53 26 57 32T64 32"/><path d="M4 5Q27 26 64 29M4 59Q27 38 64 35" opacity=".5" stroke-dasharray="2 4"/></svg>
-<span><b>«Kerr ringdown|Kerr titreşimleri»</b><small>«Follow two fading modes after the GW250114 merger.|GW250114 birleşmesinden sonra sönümlenen iki modu izle.»</small></span></a></li>
-<li><a href="#new-studies">
-<svg viewBox="0 0 66 64" aria-hidden="true"><g opacity=".55"><path d="M7 6v47h54M11 45 58 11" stroke-dasharray="2 4"/></g><path d="M8 44Q36 44 56 6M8 48 57 26"/><circle cx="36" cy="35.5" r="3.1" fill="currentColor"/></svg>
-<span><b>«Quantum advantage|Kuantum avantajı»</b><small>«Do smaller circuits make the search faster?|Daha küçük devreler aramayı hızlandırır mı?»</small></span></a></li>
-</ol>
+<div class="topic-grid">
+<div><h3>«Particles and gravity|Parçacıklar ve kütleçekimi»</h3>
+<a href="@site(energy)"><svg viewBox="0 0 66 64" aria-hidden="true"><path d="M3 11h10m14 0h36M3 25h60M3 39h60M3 53h38m14 0h8M34 11v28M20 25v28"/><rect x="13" y="5" width="14" height="12" rx="2"/><rect x="41" y="47" width="14" height="12" rx="2"/><circle cx="34" cy="39" r="5"/><circle cx="20" cy="53" r="5"/><g fill="currentColor"><circle cx="34" cy="11" r="2"/><circle cx="20" cy="25" r="2"/></g></svg><span><b>«Four-qubit VQE|Dört kübitli VQE»</b><small>«Corrected energy at 39 radii|39 yarıçapta düzeltilmiş enerji»</small></span></a>
+<a href="@site(shell)"><svg viewBox="0 0 66 64" aria-hidden="true"><circle cx="33" cy="32" r="26"/><circle cx="33" cy="32" r="14"/><circle cx="33" cy="32" r="3" fill="currentColor"/><path d="M33 18V6M30 9l3-3 3 3m-6 6 3 3 3-3"/><path d="M33 32h27M33 32L13 14" stroke-dasharray="3 4" opacity=".65"/></svg><span><b>«Spherical shell|Küresel kabuk»</b><small>«Move two walls at fixed width|Genişliği sabit tutup duvarları taşı»</small></span></a>
+<a href="@site(kerr)"><svg viewBox="0 0 66 64" aria-hidden="true"><circle cx="32" cy="32" r="23"/><circle cx="32" cy="32" r="13"/><circle cx="32" cy="32" r="3" fill="currentColor"/><ellipse cx="32" cy="32" rx="31" ry="9" transform="rotate(-32 32 32)" opacity=".7"/><path d="M52 11l7 1-3 6"/></svg><span><b>«Kerr rotation|Kerr geometrisi»</b><small>«Reverse the particle’s motion|Parçacığın yönünü tersine çevir»</small></span></a>
+</div>
+<div><h3>«Waves and radiation|Dalgalar ve ışınım»</h3>
+<a href="@site(cavities)"><svg viewBox="0 0 66 64" aria-hidden="true"><path d="M6 8v48M60 8v48M6 32h54" opacity=".6"/><path d="M6 32Q19 -4 33 32T60 32"/><path d="M6 32Q15 63 24 32T42 32T60 32" stroke-dasharray="3 4"/></svg><span><b>«Wave cavities|Küresel kovuklar»</b><small>«Compare standing wave frequencies|Duran dalga frekanslarını karşılaştır»</small></span></a>
+<a href="@site(hawking)"><svg viewBox="0 0 66 64" aria-hidden="true"><path d="M7 6v47h54" opacity=".55"/><path d="M7 53C15 53 16 10 24 10S34 53 60 53"/><path d="M7 53C20 53 24 23 33 23S43 53 61 53" opacity=".7"/><path d="M7 53C30 53 33 34 44 34S53 53 61 53" opacity=".5"/></svg><span><b>«Hawking radiation|Hawking ışınımı»</b><small>«Follow particle pairs from the horizon|Ufuktan parçacık çiftlerine»</small></span></a>
+<a href="@site(observatory)"><svg viewBox="0 0 66 64" aria-hidden="true"><g transform="rotate(-26 32 25)"><path d="M12 19h13v13H12zM25 14h30v23H25zM55 11v29M5 22h7v7H5z"/><path d="M30 14v23" opacity=".55"/></g><path d="M34 34 19 58M34 34 49 58M34 34v25"/><circle cx="34" cy="34" r="3" fill="currentColor"/></svg><span><b>«Observatory|Gözlemevi»</b><small>«Compare predictions with sky data|Öngörüleri gözlemlerle karşılaştır»</small></span></a>
+</div>
+<div><h3>«Ringdown and quantum cost|Titreşimler ve kuantum maliyeti»</h3>
+<a href="@site(ringdown)"><svg viewBox="0 0 66 64" aria-hidden="true"><path d="M2 32H64" opacity=".35"/><path d="M2 32C5 0 9 0 13 32S20 51 24 32S31 17 35 32S42 43 46 32S53 26 57 32T64 32"/><path d="M4 5Q27 26 64 29M4 59Q27 38 64 35" opacity=".5" stroke-dasharray="2 4"/></svg><span><b>«Kerr ringdown|Kerr titreşimleri»</b><small>«Track two modes in GW250114|GW250114’te iki modu izle»</small></span></a>
+<a href="@site(crossover)" hreflang="en"><svg viewBox="0 0 66 64" aria-hidden="true"><g opacity=".55"><path d="M7 6v47h54M11 45 58 11" stroke-dasharray="2 4"/></g><path d="M8 44Q36 44 56 6M8 48 57 26"/><circle cx="36" cy="35.5" r="3.1" fill="currentColor"/></svg><span><b>«Circuit crossover|Devre maliyeti eşiği»«| <i>EN</i>»</b><small>«Compare gate counts as circuits grow|Devre büyüdükçe kapı sayılarını karşılaştır»</small></span></a>
+<a href="@site(spectral-barriers)" hreflang="en"><svg viewBox="0 0 66 64" aria-hidden="true"><path d="M5 52h56M5 40h56M5 28h56M5 16h56" opacity=".3" stroke-dasharray="3 4"/><path d="M5 52q5 0 8-8t7-22q5-17 10 0t8 22q3 8 8 8h15"/><path d="M10 52h20q6 0 10-19t8 0 10 19" stroke-dasharray="3 3"/><path d="M25 7v48M44 21v34" opacity=".5"/></svg><span><b>Kerr–Newman«| <i>EN</i>»<em>«Latest|Yeni»</em></b><small>«Test the limits of quantum filters|Kuantum filtrelerinin sınırlarını sına»</small></span></a>
+</div>
+</div>
 <div class="quick-paths">
 <a href="reference«|.tr».html">«Technical guide|Teknik rehber»</a>
-<a href="lab/«index|tr».html">«Laboratory|Laboratuvar»</a>
-<a href="observatory/«index|tr».html">«Observatory|Gözlemevi»</a>
+<a href="lab/«index|tr».html">«Full laboratory|Tüm laboratuvar»</a>
 <a href="reference«|.tr».html#presentation">«Slides|Sunum»</a>
-<a href="source-code/index.html" hreflang="en">«Python &amp; Jupyter|Python ve Jupyter»</a>
+<a href="source-code/index.html" hreflang="en">Python &amp; Jupyter</a>
 </div>
 <details id="all-studies">
 <summary>«All @count studies|@count çalışmanın tamamı»</summary>
@@ -44,3 +41,4 @@
 </div>
 </details>
 </div></section>
+</div>

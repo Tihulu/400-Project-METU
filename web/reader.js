@@ -22,6 +22,7 @@
       key: card.id.slice(4), hash: '#' + card.id, file, total,
       title: card.querySelector('h3').textContent,
       url: card.querySelector('.pr-cover').getAttribute('href'),
+      site: card.querySelector('.pr-site'),
       card
     };
     papers.set(paper.key, paper);
@@ -71,6 +72,12 @@
     active = paper;
     byId('pr-title').textContent = paper.title;
     byId('pr-save').href = paper.url;
+    // Use the shelf link, including the language actually available.
+    const site = byId('pr-site');
+    site.href = paper.site.getAttribute('href');
+    site.textContent = paper.site.textContent;
+    site.hreflang = paper.site.hreflang || document.documentElement.lang;
+    site.setAttribute('aria-label',paper.site.getAttribute('aria-label'));
     if (!dialog.open) {
       dialog.showModal();
       document.documentElement.classList.add('pr-reading');
@@ -92,6 +99,15 @@
       ownedEntry = true;
     }
     openPaper(paper);
+  });
+  byId('pr-site').addEventListener('click', event => {
+    // Following an in-page experiment must release the modal's focus and scroll lock.
+    if (!active || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const dest = active.site.getAttribute('href');
+    if (!dest.startsWith('#')) return;
+    event.preventDefault();
+    location.hash = dest;
+    dialog.close();
   });
   byId('pr-close').onclick = () => dialog.close();
   byId('pr-back').onclick = () => showPage(current - 1);

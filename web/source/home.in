@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>«Particles and waves in curved space · Çağıl Benibol|Eğri uzayda parçacıklar ve dalgalar · Çağıl Benibol»</title>
-<meta name="description" content="«Explore black hole physics from the 2022 particle experiment to Hawking radiation, Kerr ringdown and quantum algorithms. Find all @count studies, papers and notebooks.|2022’deki parçacık deneyinden Hawking ışınımına, Kerr titreşimlerine ve kuantum algoritmalarına uzanan @count çalışmayı, makaleleri ve kodları keşfet.»">
+<meta name="description" content="«Explore nine interactive experiments in black hole physics, from a corrected four-qubit energy calculation to Kerr–Newman modes. Read the papers and run the code.|Düzeltilmiş dört kübitli enerji hesabından Kerr–Newman modlarına kadar dokuz etkileşimli çalışmayı keşfet. Makaleleri oku ve kodları çalıştır.»">
 <meta name="author" content="Çağıl Benibol">
 <link rel="alternate" hreflang="en" href="index.html">
 <link rel="alternate" hreflang="tr" href="tr.html">
@@ -19,7 +19,7 @@
 <a class="skip" href="#contents">«Skip to topics|Konulara geç»</a>
 <header><div class="wrap bar">
 <a class="brand" href="#top"><img src="orbit.svg" width="38" height="38" alt="">«Curved Space|Eğri Uzay»</a>
-<nav id="menu" aria-label="«Navigation|Gezinme»"><a href="#contents">«Studies|Çalışmalar»</a><a href="#study">«Experiment|Deney»</a><a href="#new-studies">«Latest research|Son araştırmalar»</a><a href="#papers">«Papers|Makaleler»</a><a class="source-link" href="#resources">«Code &amp; data|Kod ve veri»</a></nav>
+<nav id="menu" aria-label="«Navigation|Gezinme»"><a href="#contents">«Experiments|Deneyler»</a><a href="#papers">«Papers|Makaleler»</a><a href="#physics">«Physics guide|Fizik rehberi»</a><a href="#resources">«Code &amp; data|Kod ve veri»</a><a class="source-link" href="#all-studies">«All @count studies|@count çalışma»</a></nav>
 <div class="tools"><div class="langs"><a hreflang="en" lang="en" href="index.html" aria-label="English">EN</a><a hreflang="tr" lang="tr" href="tr.html" aria-label="Türkçe">TR</a></div>
 <button id="burger" aria-controls="menu" aria-expanded="false" aria-label="«Menu|Menü»"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 6H22M2 12H22M2 18H22"/></svg></button></div>
 </div></header>
@@ -27,18 +27,30 @@
 <section class="hero">
 <div class="sky"><img src="schwarzschild.webp" fetchpriority="high" alt=""></div>
 <div class="wrap"><div class="lead">
-<div class="eyebrow"><span></span>«Black hole physics|Kara delik fiziği» · 2022–2026</div>
+<div class="eyebrow"><span></span>«Black hole physics|Kara delik fiziği» · «Quantum algorithms|Kuantum algoritmaları»</div>
 <h1>«Particles &amp; waves|Eğri uzayda»<br><em>«in curved space|parçacıklar ve dalgalar»</em></h1>
-<p>«How does gravity change a particle’s energy? Follow the experiments from four qubits to Hawking radiation and the vibrations of a black hole.|Kütleçekimi bir parçacığın enerjisini nasıl değiştirir? Dört kübitten Hawking ışınımına ve kara delik titreşimlerine uzanan deneyleri keşfet.»</p>
-<div class="actions"><a class="btn primary" href="#origins">«Start in 2022|2022’den başla»</a><a class="btn" href="#contents">«Browse all studies|Tüm çalışmaları gör»</a></div>
+<p>«How does gravity change a particle’s energy? How fast does a black hole stop ringing? Explore the models and compare them with measurements.|Kütleçekimi bir parçacığın enerjisini nasıl değiştirir? Bir kara deliğin titreşimleri ne kadar sürer? Modelleri incele, sonuçları ölçümlerle karşılaştır.»</p>
+<div class="actions"><a class="btn primary" href="#contents">«Explore experiments|Deneyleri keşfet»</a><a class="btn" href="#papers">«Read the papers|Makaleleri oku»</a></div>
 <p class="author">Çağıl Benibol <span>·</span> <bdi lang="en">University of Cologne</bdi></p>
 </div></div></section>
 @contents
-@origins
+@reader
+<div id="physics" class="guide-block">
+<div class="wrap guide-heading">
+<h2>«Physics guide|Fizik rehberi»</h2>
+<div class="guide-links" role="navigation" aria-label="«Choose a chapter|Bölüm seç»">
+<a href="#study">«Corrected VQE|Düzeltilmiş VQE»</a>
+<a href="#geometry-guide">«Geometry|Geometri»</a>
+<a href="#thermal-story">«Hawking radiation|Hawking ışınımı»</a>
+<a href="#study-ringdown">«Ringdown|Kerr titreşimleri»</a>
+<a href="#new-studies">«Quantum advantage|Kuantum avantajı»</a>
+</div>
+</div>
+<div class="guide-parts">
 <section id="study" class="chapter"><div class="wrap">
-<div class="eyebrow"><span></span>«02 / Four-qubit experiment|02 / Dört kübitli deney»</div>
+<div class="eyebrow"><span></span>«Four-qubit VQE · Corrected model|Dört kübitli VQE · Düzeltilmiş model»</div>
 <h2>«What changes with radius?|Yarıçapla ne değişir?»</h2>
-<p class="intro">«Start each calculation from the same matrix. Use the variational quantum eigensolver (VQE) to estimate the ground energy, then compare the result with a direct calculation at 39 radii.|Her hesaba aynı matrisle başla. Varyasyonel kuantum özdeğer çözücüsüyle (VQE) taban enerjisini bul, ardından 39 yarıçapta doğrudan hesapla karşılaştır.»</p>
+<p class="intro">«At each radius we rebuild the Hamiltonian from the same kinetic matrix, using the corrected Pauli coefficients. Find the ground energy with a variational quantum eigensolver (VQE) and compare it with direct diagonalization at 39 radii.|Her yarıçapta Hamiltonyeni aynı kinetik enerji matrisinden, düzeltilmiş Pauli katsayılarıyla kuruyoruz. Taban enerjisini varyasyonel kuantum özdeğer çözücüsüyle (VQE) bul ve 39 yarıçapta doğrudan köşegenleştirme sonuçlarıyla karşılaştır.»</p>
 <div id="steps" role="tablist" aria-label="«Experiment steps|Deneyin adımları»">
 <button role="tab" id="t1" aria-controls="p1" aria-selected="true"><b>01</b>«Radius|Yarıçap»</button>
 <button role="tab" id="t2" aria-controls="p2" aria-selected="false"><b>02</b>«Hamiltonian|Hamiltonyen»</button>
@@ -120,8 +132,8 @@
 <a href="lab/«index|tr».html#measurement-plan">«Plan the shots|Ölçümleri planla»</a>
 <a href="papers/Ground-State-Energy.pdf" data-read-paper="energy">«Read the paper|Makaleyi oku»</a></div>
 </div></section>
-<section class="chapter" id="studies"><div class="wrap">
-<div class="eyebrow"><span></span>«03 / Geometry and waves|03 / Geometri ve dalgalar»</div>
+<section class="chapter" id="geometry-guide"><div class="wrap">
+<div class="eyebrow"><span></span>«Geometry and waves|Geometri ve dalgalar»</div>
 <h2>«What can reveal the geometry?|Geometriyi nasıl ayırt edebiliriz?»</h2>
 <p class="intro">«In the first model, every energy level is multiplied by the same number. Ratios between levels never change. To see the influence of geometry, let the particle explore a region of space and test what changes when we move that region.|İlk modelde her enerji düzeyi aynı sayıyla çarpılıyor. İki düzeyin enerjilerinin oranı hiç değişmiyor. Geometrinin etkisini görmek için parçacığın bir bölgeye yayılmasına izin verelim. Sonra bu bölgeyi taşıyıp nelerin değiştiğini sınayalım.»</p>
 <article class="follow" id="study-shell"><div>
@@ -158,7 +170,7 @@
 </div></section>
 @radiation
 <section class="chapter" id="study-ringdown"><div class="wrap">
-<div class="eyebrow"><span></span>«05 / Kerr ringdown|05 / Kerr titreşimleri» · GW250114</div>
+<div class="eyebrow"><span></span>«Kerr ringdown|Kerr titreşimleri» · GW250114</div>
 <h2>«What happens without the walls?|Duvarları kaldırırsak ne olur?»</h2>
 <article class="rd-story"><div>
 <h3>«Two tones in the remnant’s signal|Birleşme sonrası sinyalde iki ton»</h3>
@@ -184,7 +196,7 @@
 <div class="shelf"><strong>«Quantum search|Kuantum araması»</strong><a href="2026/ringdown/index.html#optimizer">«Compare optimizers|Optimizasyonları karşılaştır (EN)»</a><a href="2026/ringdown/index.html#adaptive-search">«Allocate shots|Ölçüm bütçesini dağıt (EN)»</a><a href="2026/ringdown/index.html#gate-search">«Gate noise|Kapı gürültüsü (EN)»</a><a href="2026/ringdown/index.html#replication">«Compare readouts|Okumaları karşılaştır (EN)»</a><a href="2026/ringdown/Ringdown.pdf" data-read-paper="ringdown">«Read the paper|Makaleyi oku»</a></div>
 </div></section>
 <section id="new-studies" class="chapter" aria-labelledby="latest"><div class="wrap">
-<div class="eyebrow"><span></span>«06 / Latest research|06 / Son araştırmalar»</div>
+<div class="eyebrow"><span></span>«Circuit cost and accuracy|Devre maliyeti ve doğruluk»</div>
 <h2 id="latest">«Can a quantum search cost less?|Kuantum araması daha az kaynakla yapılabilir mi?»</h2>
 <p class="intro">«First compare two circuits for the same Kerr problem. Then add electric charge and test how well a filter can distinguish nearby modes. Neither study demonstrates an overall speedup over a classical solver.|Önce aynı Kerr problemini çözen iki devreyi karşılaştır. Sonra elektrik yükü ekle ve filtrenin birbirine yakın modları ne kadar iyi ayırabildiğini sına. Bu çalışmaların ikisinde de klasik çözücüye göre toplam hesaplama süresinde avantaj gösteremedik.»</p>
 <article class="crossover-feature" id="latest-crossover">
@@ -246,10 +258,12 @@
     <p class="kn-method">«6 qubits · QSP · Five-point search · NumPy simulation · 100 × 64 shots per search|6 kübit · QSP · Beş noktalı arama · NumPy simülasyonu · Arama başına 100 × 64 ölçüm»</p>
   </div>
 </article>
-<div class="shelf"><strong>«Pilot studies|Pilot çalışmalar»</strong><a href="@repo/tree/main/2026/research-notes/2026-12-17/">«Read the lab notes|Deney notlarını oku (EN)»</a><a href="@repo/tree/main/walkthroughs/pilots/">«Five worked examples|Beş çözümlü örnek (EN)»</a><a href="#contents">«Back to topics|Konulara dön» ↑</a></div>
+<div class="shelf"><strong>«Pilot studies|Pilot çalışmalar»</strong><a href="@repo/tree/main/2026/research-notes/2026-12-17/">«Read the lab notes|Deney notlarını oku (EN)»</a><a href="@repo/tree/main/walkthroughs/pilots/">«Five worked examples|Beş çözümlü örnek (EN)»</a><a href="#contents">«All experiments|Tüm deneyler» ↑</a></div>
 </div></section>
-@reader
+</div>
+</div>
 @library-links
+@origins
 </main>
 <footer><div class="wrap">Çağıl Benibol · University of Cologne <a href="#top">«Back to top|Başa dön» ↑</a><a href="@repo">GitHub</a> <a href="licenses.txt">«Credits|Katkılar»</a></div></footer>
 <script id="fit-data" type="application/json">@fits</script>

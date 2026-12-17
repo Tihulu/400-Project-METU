@@ -2,17 +2,23 @@
 
 **Çağıl Benibol** · [University of Cologne](https://physik.uni-koeln.de/en/)
 
-[Explore the six topics](https://tihulu.github.io/400-Project-METU/#contents) · [Search all 41 studies](https://tihulu.github.io/400-Project-METU/#all-studies) · [Türkçe](https://tihulu.github.io/400-Project-METU/tr.html#contents) · [Python and Jupyter](../walkthroughs/)
+[Nine interactive experiments](https://tihulu.github.io/400-Project-METU/#contents) · [Search all 41 studies](https://tihulu.github.io/400-Project-METU/#all-studies) · [Türkçe](https://tihulu.github.io/400-Project-METU/tr.html#contents) · [Python and Jupyter](../walkthroughs/)
 
 ## Reading the project
 
-Start with the [2022 experiment](https://tihulu.github.io/400-Project-METU/#origins). Visit the same radius twice, inspect the original loop, then test the corrected operator in the [four-qubit experiment](https://tihulu.github.io/400-Project-METU/#study). The [geometry studies](https://tihulu.github.io/400-Project-METU/#studies) let a wave occupy a finite region.
+Pick an experiment in the [directory](https://tihulu.github.io/400-Project-METU/#contents) or open one of the [seven papers](https://tihulu.github.io/400-Project-METU/#papers). The **Interactive site** link below each paper also appears inside the reader.
 
-The [radiation chapter](https://tihulu.github.io/400-Project-METU/#thermal-story) follows the Hawking temperature to the observatory. The [ringdown chapter](https://tihulu.github.io/400-Project-METU/#study-ringdown) follows two decaying modes of a merger remnant. The [circuit comparisons](https://tihulu.github.io/400-Project-METU/#new-studies) test the cost of finding those modes. [Seven papers](https://tihulu.github.io/400-Project-METU/#papers) follow the same reading order.
+The physics guide starts with the [corrected four-qubit calculation](https://tihulu.github.io/400-Project-METU/#study). Change the radius, inspect the Hamiltonian and compare the energy with 39 independent fits. The [geometry studies](https://tihulu.github.io/400-Project-METU/#geometry-guide) let a wave occupy a finite region.
+
+The [radiation chapter](https://tihulu.github.io/400-Project-METU/#thermal-story) follows the Hawking temperature to the observatory. The [ringdown chapter](https://tihulu.github.io/400-Project-METU/#study-ringdown) follows two decaying modes of a merger remnant. The [circuit comparisons](https://tihulu.github.io/400-Project-METU/#new-studies) test the cost of finding those modes.
+
+The [2022 archive](https://tihulu.github.io/400-Project-METU/#origins) preserves the original loop, its correction, the poster and the presentation.
 
 ### Adding a study
 
 The home pages use the same [code catalogue](../walkthroughs/catalog.json) as the [source index](https://tihulu.github.io/400-Project-METU/source-code/). Add the matching Python path to [routes.json](source/routes.json) with its chapter number, Turkish title, English destination, Turkish destination and bilingual search terms. Entries appear in file order within each chapter. Run `python web/source/build-code-index.py` and `python web/source/build-home.py`. The latter checks that every catalogue entry has one destination in each language.
+
+The `sites` mapping in [build-home.py](source/build-home.py) supplies the links for both the experiment directory and the [paper cards](source/reader.in). The reader reuses each card’s destination. Existing links to `#studies` open the directory. Use `#geometry-guide` for the geometry chapter.
 
 The illustrated [topic list](source/contents.in), [original radius check](source/origins.in), [mass calculator](source/radiation.in) and [resource links](source/library-links.in) are included by the bilingual [home template](source/home.in). Keep older fragment identifiers available through the reference guide. Verify links on the deployed site as well as in a local checkout.
 

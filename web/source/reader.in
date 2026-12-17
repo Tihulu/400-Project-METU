@@ -1,15 +1,19 @@
 <section id="papers" aria-labelledby="paper-title">
   <div class="wrap">
-    <div class="eyebrow"><span></span>«Papers and reports|Makaleler ve raporlar»</div>
-    <h2 id="paper-title">«Read the studies|Çalışmaları oku»</h2>
-    <p class="pr-intro">«Select a cover to read every page here. Open the PDF for searchable text and full-resolution figures.|Kapaklardan birini seçerek tüm sayfaları burada okuyabilirsin. Metinde arama yapmak veya şekilleri tam çözünürlükte görmek için PDF’i aç.»</p>
+    <div class="eyebrow"><span></span>«Research library|Araştırma arşivi»</div>
+    <h2 id="paper-title">«Papers and interactive sites|Makaleler ve etkileşimli siteler»</h2>
+    <p class="pr-intro">«Read a paper here, open the PDF or try the experiment on its companion site.|Makaleyi burada okuyabilir, PDF’ini açabilir veya ilgili sitede deneyi yapabilirsin.»</p>
     <div class="pr-list">
       <article id="pdf-energy" data-paper-file="energy">
         <a class="pr-cover" data-read-paper="energy" href="papers/Ground-State-Energy.pdf" aria-label="«Read the particle study here|Parçacık çalışmasını burada oku»"><img src="papers/energy-1.webp" width="1200" height="1697" alt="" loading="lazy" decoding="async"></a>
         <div class="pr-copy">
-          <div class="pr-meta">«01 · Particle|01 · Parçacık» <span>EN</span></div>
-          <h3>«A particle at fixed radius|Sabit yarıçapta bir parçacık»</h3>
-          <div class="pr-links"><a data-read-paper="energy" href="papers/Ground-State-Energy.pdf">«Read here|Burada oku»</a><a href="papers/Ground-State-Energy.pdf" target="_blank" rel="noopener" aria-label="«Open the particle paper as a PDF|Parçacık makalesini PDF olarak aç»">PDF<svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5 M6 5h13v13"/></svg></a></div>
+          <div class="pr-meta">«01 · Corrected model|01 · Düzeltilmiş model» <span>EN</span></div>
+          <h3>«Ground-state energy at fixed radius|Sabit yarıçapta taban enerjisi»</h3>
+          <div class="pr-links">
+            <a data-read-paper="energy" href="papers/Ground-State-Energy.pdf" aria-label="«Read here|Burada oku» · «Ground-state energy at fixed radius|Sabit yarıçapta taban enerjisi»">«Read here|Burada oku»</a>
+            <a href="papers/Ground-State-Energy.pdf" target="_blank" rel="noopener" aria-label="PDF · «Ground-state energy at fixed radius|Sabit yarıçapta taban enerjisi»">PDF ↗</a>
+          </div>
+          <a class="pr-site" href="@site(energy)" aria-label="«Interactive site|Etkileşimli site» · «Ground-state energy at fixed radius|Sabit yarıçapta taban enerjisi»">«Interactive site|Etkileşimli site»<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
         </div>
       </article>
       <article id="pdf-shell" data-paper-file="«shell|shell-tr»">
@@ -17,7 +21,11 @@
         <div class="pr-copy">
           <div class="pr-meta">«02 · Shell|02 · Kabuk» <span>«EN|TR»</span></div>
           <h3>«A particle in a curved shell|Eğri bir kabukta parçacık»</h3>
-          <div class="pr-links"><a data-read-paper="shell" href="lab/«report.pdf|report.tr.pdf»">«Read here|Burada oku»</a><a href="lab/«report.pdf|report.tr.pdf»" target="_blank" rel="noopener" aria-label="«Open the shell report as a PDF|Kabuk raporunu PDF olarak aç»">PDF<svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5 M6 5h13v13"/></svg></a></div>
+          <div class="pr-links">
+            <a data-read-paper="shell" href="lab/«report.pdf|report.tr.pdf»" aria-label="«Read here|Burada oku» · «A particle in a curved shell|Eğri bir kabukta parçacık»">«Read here|Burada oku»</a>
+            <a href="lab/«report.pdf|report.tr.pdf»" target="_blank" rel="noopener" aria-label="PDF · «A particle in a curved shell|Eğri bir kabukta parçacık»">PDF ↗</a>
+          </div>
+          <a class="pr-site" href="@site(shell)" aria-label="«Interactive site|Etkileşimli site» · «A particle in a curved shell|Eğri bir kabukta parçacık»">«Interactive site|Etkileşimli site»<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
         </div>
       </article>
       <article id="pdf-cavities" data-paper-file="cavities">
@@ -25,7 +33,11 @@
         <div class="pr-copy">
           <div class="pr-meta">«03 · Field|03 · Alan» <span>EN</span></div>
           <h3>«Waves in curved space|Eğri uzayda dalgalar»</h3>
-          <div class="pr-links"><a data-read-paper="cavities" href="2026/cavities/Matched-Cavities.pdf">«Read here|Burada oku»</a><a href="2026/cavities/Matched-Cavities.pdf" target="_blank" rel="noopener" aria-label="«Open the cavity paper as a PDF|Küresel boşluklar makalesini PDF olarak aç»">PDF<svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5 M6 5h13v13"/></svg></a></div>
+          <div class="pr-links">
+            <a data-read-paper="cavities" href="2026/cavities/Matched-Cavities.pdf" aria-label="«Read here|Burada oku» · «Waves in curved space|Eğri uzayda dalgalar»">«Read here|Burada oku»</a>
+            <a href="2026/cavities/Matched-Cavities.pdf" target="_blank" rel="noopener" aria-label="PDF · «Waves in curved space|Eğri uzayda dalgalar»">PDF ↗</a>
+          </div>
+          <a class="pr-site" href="@site(cavities)" aria-label="«Interactive site|Etkileşimli site» · «Waves in curved space|Eğri uzayda dalgalar»">«Interactive site|Etkileşimli site»<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
         </div>
       </article>
       <article id="pdf-kerr" data-paper-file="kerr">
@@ -33,23 +45,35 @@
         <div class="pr-copy">
           <div class="pr-meta">«04 · Rotation|04 · Dönme» <span>EN</span></div>
           <h3>«A particle in Kerr spacetime|Kerr uzayzamanında bir parçacık»</h3>
-          <div class="pr-links"><a data-read-paper="kerr" href="2026/Kerr-VQE.pdf">«Read here|Burada oku»</a><a href="2026/Kerr-VQE.pdf" target="_blank" rel="noopener" aria-label="«Open the Kerr paper as a PDF|Kerr makalesini PDF olarak aç»">PDF<svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5 M6 5h13v13"/></svg></a></div>
+          <div class="pr-links">
+            <a data-read-paper="kerr" href="2026/Kerr-VQE.pdf" aria-label="«Read here|Burada oku» · «A particle in Kerr spacetime|Kerr uzayzamanında bir parçacık»">«Read here|Burada oku»</a>
+            <a href="2026/Kerr-VQE.pdf" target="_blank" rel="noopener" aria-label="PDF · «A particle in Kerr spacetime|Kerr uzayzamanında bir parçacık»">PDF ↗</a>
+          </div>
+          <a class="pr-site" href="@site(kerr)" aria-label="«Interactive site|Etkileşimli site» · «A particle in Kerr spacetime|Kerr uzayzamanında bir parçacık»">«Interactive site|Etkileşimli site»<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
         </div>
       </article>
       <article id="pdf-ringdown" data-paper-file="ringdown">
         «<a class="pr-cover" data-read-paper="ringdown" href="2026/ringdown/Ringdown.pdf" aria-label="Read the ringdown paper here">|<a class="pr-cover" data-read-paper="ringdown" href="2026/ringdown/Ringdown.pdf" aria-label="Sönümlü titreşim makalesini burada oku">»<img src="papers/ringdown-1.webp" width="1200" height="1697" alt="" loading="lazy" decoding="async"></a>
         <div class="pr-copy">
           <div class="pr-meta">«05 · Ringdown |05 · Kerr titreşimleri »<span>EN</span></div>
-          <h3>«A Two-Qubit Search for Kerr Ringdown Modes|İki kübitle Kerr titreşim modlarını aramak»</h3>
-          <div class="pr-links"><a data-read-paper="ringdown" href="2026/ringdown/Ringdown.pdf">«Read here|Burada oku»</a>«<a href="2026/ringdown/Ringdown.pdf" target="_blank" rel="noopener" aria-label="Open the ringdown paper as a PDF">|<a href="2026/ringdown/Ringdown.pdf" target="_blank" rel="noopener" aria-label="Sönümlü titreşim makalesini PDF olarak aç">»PDF<svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5 M6 5h13v13"/></svg></a></div>
+          <h3>«A two-qubit search for Kerr ringdown modes|İki kübitle Kerr titreşim modlarını aramak»</h3>
+          <div class="pr-links">
+            <a data-read-paper="ringdown" href="2026/ringdown/Ringdown.pdf" aria-label="«Read here|Burada oku» · «A two-qubit search for Kerr ringdown modes|İki kübitle Kerr titreşim modlarını aramak»">«Read here|Burada oku»</a>
+            <a href="2026/ringdown/Ringdown.pdf" target="_blank" rel="noopener" aria-label="PDF · «A two-qubit search for Kerr ringdown modes|İki kübitle Kerr titreşim modlarını aramak»">PDF ↗</a>
+          </div>
+          <a class="pr-site" href="@site(ringdown)" aria-label="«Interactive site|Etkileşimli site» · «A two-qubit search for Kerr ringdown modes|İki kübitle Kerr titreşim modlarını aramak»">«Interactive site|Etkileşimli site»<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
         </div>
       </article>
       <article id="pdf-crossover" data-paper-file="crossover">
         <a class="pr-cover" data-read-paper="crossover" href="2026/crossover/Crossover.pdf" aria-label="«Read the crossover paper here|Crossover makalesini burada oku»"><img src="papers/crossover-1.webp" width="1200" height="1697" alt="" loading="lazy" decoding="async"></a>
         <div class="pr-copy">
           <div class="pr-meta">«06 · Circuit scaling|06 · Devre ölçeklendirme» <span>EN</span></div>
-          <h3>«Circuit Costs in Kerr Ringdown Searches|Kerr titreşim aramalarında devre maliyeti»</h3>
-          <div class="pr-links"><a data-read-paper="crossover" href="2026/crossover/Crossover.pdf">«Read here|Burada oku»</a><a href="2026/crossover/Crossover.pdf" target="_blank" rel="noopener">PDF</a></div>
+          <h3>«Circuit costs in Kerr ringdown searches|Kerr titreşim aramalarında devre maliyeti»</h3>
+          <div class="pr-links">
+            <a data-read-paper="crossover" href="2026/crossover/Crossover.pdf" aria-label="«Read here|Burada oku» · «Circuit costs in Kerr ringdown searches|Kerr titreşim aramalarında devre maliyeti»">«Read here|Burada oku»</a>
+            <a href="2026/crossover/Crossover.pdf" target="_blank" rel="noopener" aria-label="PDF · «Circuit costs in Kerr ringdown searches|Kerr titreşim aramalarında devre maliyeti»">PDF ↗</a>
+          </div>
+          <a class="pr-site" href="@site(crossover)" hreflang="en" aria-label="«Interactive site|Etkileşimli site (EN)» · «Circuit costs in Kerr ringdown searches|Kerr titreşim aramalarında devre maliyeti»">«Interactive site|Etkileşimli site (EN)»<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
         </div>
       </article>
       <article id="pdf-spectral-barriers" data-paper-file="spectral-barriers">
@@ -58,10 +82,10 @@
           <div class="pr-meta">«07 · Kerr–Newman · Latest|07 · Kerr–Newman · Yeni» <span>EN</span></div>
           <h3>«Spectral barriers in Kerr–Newman searches|Kerr–Newman aramalarında spektral engeller»</h3>
           <div class="pr-links">
-            <a data-read-paper="spectral-barriers" href="2026/spectral-barriers/Spectral-Barriers.pdf">«Read here|Burada oku»</a>
-            <a href="2026/spectral-barriers/Spectral-Barriers.pdf" target="_blank" rel="noopener" aria-label="«Open the Kerr–Newman paper as a PDF|Kerr–Newman makalesini PDF olarak aç»">PDF<svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5 M6 5h13v13"/></svg></a>
-            <a href="2026/spectral-barriers/index.html" hreflang="en">«Interactive study|Etkileşimli çalışma (EN)» →</a>
+            <a data-read-paper="spectral-barriers" href="2026/spectral-barriers/Spectral-Barriers.pdf" aria-label="«Read here|Burada oku» · «Spectral barriers in Kerr–Newman searches|Kerr–Newman aramalarında spektral engeller»">«Read here|Burada oku»</a>
+            <a href="2026/spectral-barriers/Spectral-Barriers.pdf" target="_blank" rel="noopener" aria-label="PDF · «Spectral barriers in Kerr–Newman searches|Kerr–Newman aramalarında spektral engeller»">PDF ↗</a>
           </div>
+          <a class="pr-site" href="@site(spectral-barriers)" hreflang="en" aria-label="«Interactive site|Etkileşimli site (EN)» · «Spectral barriers in Kerr–Newman searches|Kerr–Newman aramalarında spektral engeller»">«Interactive site|Etkileşimli site (EN)»<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
         </div>
       </article>
     </div>
@@ -69,6 +93,7 @@
   <dialog id="paper-reader" aria-labelledby="pr-title">
     <div class="pr-toolbar">
       <h3 id="pr-title"></h3>
+      <a id="pr-site" href="#study">«Interactive site|Etkileşimli site»</a>
       <a id="pr-pdf" href="papers/Ground-State-Energy.pdf" target="_blank" rel="noopener" aria-label="«Open full PDF in another tab|PDF’in tamamını yeni sekmede aç»">PDF<svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5 M6 5h13v13"/></svg></a>
       <a id="pr-save" href="papers/Ground-State-Energy.pdf" download aria-label="«Download PDF|PDF’i indir»" title="«Download PDF|PDF’i indir»"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="19" height="19" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
       <button id="pr-close" type="button" aria-label="«Close reader|Okuyucuyu kapat»" title="«Close reader|Okuyucuyu kapat»" autofocus>×</button>

@@ -4,22 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Eğri uzayda parçacıklar ve dalgalar · Çağıl Benibol</title>
-<meta name="description" content="2022’deki parçacık deneyinden Hawking ışınımına, Kerr titreşimlerine ve kuantum algoritmalarına uzanan 41 çalışmayı, makaleleri ve kodları keşfet.">
+<meta name="description" content="Düzeltilmiş dört kübitli enerji hesabından Kerr–Newman modlarına kadar dokuz etkileşimli çalışmayı keşfet. Makaleleri oku ve kodları çalıştır.">
 <meta name="author" content="Çağıl Benibol">
 <link rel="alternate" hreflang="en" href="index.html">
 <link rel="alternate" hreflang="tr" href="tr.html">
 <link rel="icon" href="orbit.svg">
 <link rel="stylesheet" href="type.css?v=78976a05f248b20d">
-<link rel="stylesheet" href="home.css?v=a446cba4d51792cd">
-<link rel="stylesheet" href="reader.css?v=936639410bc554dc">
-<script defer src="home.js?v=c7a1267af56d365c"></script>
-<script defer src="reader.js?v=0bd3537bdd37b241"></script>
+<link rel="stylesheet" href="home.css?v=28cdf32a743a68c5">
+<link rel="stylesheet" href="reader.css?v=cb251dae134d246b">
+<script defer src="home.js?v=ace2918a388f956d"></script>
+<script defer src="reader.js?v=db9b43f0c9683a44"></script>
 </head>
 <body id="top">
 <a class="skip" href="#contents">Konulara geç</a>
 <header><div class="wrap bar">
 <a class="brand" href="#top"><img src="orbit.svg" width="38" height="38" alt="">Eğri Uzay</a>
-<nav id="menu" aria-label="Gezinme"><a href="#contents">Çalışmalar</a><a href="#study">Deney</a><a href="#new-studies">Son araştırmalar</a><a href="#papers">Makaleler</a><a class="source-link" href="#resources">Kod ve veri</a></nav>
+<nav id="menu" aria-label="Gezinme"><a href="#contents">Deneyler</a><a href="#papers">Makaleler</a><a href="#physics">Fizik rehberi</a><a href="#resources">Kod ve veri</a><a class="source-link" href="#all-studies">41 çalışma</a></nav>
 <div class="tools"><div class="langs"><a hreflang="en" lang="en" href="index.html" aria-label="English">EN</a><a hreflang="tr" lang="tr" href="tr.html" aria-label="Türkçe">TR</a></div>
 <button id="burger" aria-controls="menu" aria-expanded="false" aria-label="Menü"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 6H22M2 12H22M2 18H22"/></svg></button></div>
 </div></header>
@@ -27,61 +27,51 @@
 <section class="hero">
 <div class="sky"><img src="schwarzschild.webp" fetchpriority="high" alt=""></div>
 <div class="wrap"><div class="lead">
-<div class="eyebrow"><span></span>Kara delik fiziği · 2022–2026</div>
+<div class="eyebrow"><span></span>Kara delik fiziği · Kuantum algoritmaları</div>
 <h1>Eğri uzayda<br><em>parçacıklar ve dalgalar</em></h1>
-<p>Kütleçekimi bir parçacığın enerjisini nasıl değiştirir? Dört kübitten Hawking ışınımına ve kara delik titreşimlerine uzanan deneyleri keşfet.</p>
-<div class="actions"><a class="btn primary" href="#origins">2022’den başla</a><a class="btn" href="#contents">Tüm çalışmaları gör</a></div>
+<p>Kütleçekimi bir parçacığın enerjisini nasıl değiştirir? Bir kara deliğin titreşimleri ne kadar sürer? Modelleri incele, sonuçları ölçümlerle karşılaştır.</p>
+<div class="actions"><a class="btn primary" href="#contents">Deneyleri keşfet</a><a class="btn" href="#papers">Makaleleri oku</a></div>
 <p class="author">Çağıl Benibol <span>·</span> <bdi lang="en">University of Cologne</bdi></p>
 </div></div></section>
+<div id="studies">
 <section id="contents" aria-labelledby="topics-heading"><div class="wrap">
 <div class="index-head">
-<h2 id="topics-heading">Konulara göz at</h2>
+<h2 id="topics-heading">Etkileşimli çalışmalar</h2>
 <a class="find-link" href="#all-studies"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>41 çalışmada ara</a>
 </div>
-<ol class="topic-grid">
-<li><a href="#origins">
-<svg viewBox="0 0 66 64" aria-hidden="true"><path opacity=".5" d="M8 5v48h53M8 40h52M8 27h52M8 14h52" stroke-width="1"/><path d="M9 29 18 13 27 16 36 26 45 39 55 48" stroke-dasharray="3 4"/><path d="M9 9Q14 21 24 28T58 38"/><circle cx="18" cy="13" r="3" fill="currentColor"/></svg>
-<span><b>2022 projesi</b><small>İlk enerji eğrisinde neden bir tepe vardı?</small></span></a></li>
-<li><a href="#study">
-<svg viewBox="0 0 66 64" aria-hidden="true"><path d="M3 11h10m14 0h36M3 25h60M3 39h60M3 53h38m14 0h8M34 11v28M20 25v28"/><rect x="13" y="5" width="14" height="12" rx="2"/><rect x="41" y="47" width="14" height="12" rx="2"/><circle cx="34" cy="39" r="5"/><circle cx="20" cy="53" r="5"/><g fill="currentColor"><circle cx="34" cy="11" r="2"/><circle cx="20" cy="25" r="2"/></g></svg>
-<span><b>Dört kübitli VQE</b><small>Hamiltonyeni kur, en düşük enerjiyi bul.</small></span></a></li>
-<li><a href="#studies">
-<svg viewBox="0 0 66 64" aria-hidden="true"><circle cx="32" cy="32" r="23"/><circle cx="32" cy="32" r="13"/><circle cx="32" cy="32" r="3" fill="currentColor"/><ellipse cx="32" cy="32" rx="31" ry="9" transform="rotate(-32 32 32)" opacity=".7"/><path d="M52 11l7 1-3 6"/></svg>
-<span><b>Geometri ve dalgalar</b><small>Duvarları taşı, modları karşılaştır, yönü değiştir.</small></span></a></li>
-<li><a href="#thermal-story">
-<svg viewBox="0 0 66 64" aria-hidden="true"><path d="M7 6v47h54" opacity=".55"/><path d="M7 53C15 53 16 10 24 10S34 53 60 53"/><path d="M7 53C20 53 24 23 33 23S43 53 61 53" opacity=".7"/><path d="M7 53C30 53 33 34 44 34S53 53 61 53" opacity=".5"/></svg>
-<span><b>Hawking ışınımı</b><small>Kütle, teleskobun görebileceklerini nasıl değiştirir?</small></span></a></li>
-<li><a href="#study-ringdown">
-<svg viewBox="0 0 66 64" aria-hidden="true"><path d="M2 32H64" opacity=".35"/><path d="M2 32C5 0 9 0 13 32S20 51 24 32S31 17 35 32S42 43 46 32S53 26 57 32T64 32"/><path d="M4 5Q27 26 64 29M4 59Q27 38 64 35" opacity=".5" stroke-dasharray="2 4"/></svg>
-<span><b>Kerr titreşimleri</b><small>GW250114 birleşmesinden sonra sönümlenen iki modu izle.</small></span></a></li>
-<li><a href="#new-studies">
-<svg viewBox="0 0 66 64" aria-hidden="true"><g opacity=".55"><path d="M7 6v47h54M11 45 58 11" stroke-dasharray="2 4"/></g><path d="M8 44Q36 44 56 6M8 48 57 26"/><circle cx="36" cy="35.5" r="3.1" fill="currentColor"/></svg>
-<span><b>Kuantum avantajı</b><small>Daha küçük devreler aramayı hızlandırır mı?</small></span></a></li>
-</ol>
+<div class="topic-grid">
+<div><h3>Parçacıklar ve kütleçekimi</h3>
+<a href="#study"><svg viewBox="0 0 66 64" aria-hidden="true"><path d="M3 11h10m14 0h36M3 25h60M3 39h60M3 53h38m14 0h8M34 11v28M20 25v28"/><rect x="13" y="5" width="14" height="12" rx="2"/><rect x="41" y="47" width="14" height="12" rx="2"/><circle cx="34" cy="39" r="5"/><circle cx="20" cy="53" r="5"/><g fill="currentColor"><circle cx="34" cy="11" r="2"/><circle cx="20" cy="25" r="2"/></g></svg><span><b>Dört kübitli VQE</b><small>39 yarıçapta düzeltilmiş enerji</small></span></a>
+<a href="lab/tr.html#geometry"><svg viewBox="0 0 66 64" aria-hidden="true"><circle cx="33" cy="32" r="26"/><circle cx="33" cy="32" r="14"/><circle cx="33" cy="32" r="3" fill="currentColor"/><path d="M33 18V6M30 9l3-3 3 3m-6 6 3 3 3-3"/><path d="M33 32h27M33 32L13 14" stroke-dasharray="3 4" opacity=".65"/></svg><span><b>Küresel kabuk</b><small>Genişliği sabit tutup duvarları taşı</small></span></a>
+<a href="2026/tr.html"><svg viewBox="0 0 66 64" aria-hidden="true"><circle cx="32" cy="32" r="23"/><circle cx="32" cy="32" r="13"/><circle cx="32" cy="32" r="3" fill="currentColor"/><ellipse cx="32" cy="32" rx="31" ry="9" transform="rotate(-32 32 32)" opacity=".7"/><path d="M52 11l7 1-3 6"/></svg><span><b>Kerr geometrisi</b><small>Parçacığın yönünü tersine çevir</small></span></a>
+</div>
+<div><h3>Dalgalar ve ışınım</h3>
+<a href="2026/cavities/index.html?lang=tr"><svg viewBox="0 0 66 64" aria-hidden="true"><path d="M6 8v48M60 8v48M6 32h54" opacity=".6"/><path d="M6 32Q19 -4 33 32T60 32"/><path d="M6 32Q15 63 24 32T42 32T60 32" stroke-dasharray="3 4"/></svg><span><b>Küresel kovuklar</b><small>Duran dalga frekanslarını karşılaştır</small></span></a>
+<a href="reference.tr.html#hawking-lab"><svg viewBox="0 0 66 64" aria-hidden="true"><path d="M7 6v47h54" opacity=".55"/><path d="M7 53C15 53 16 10 24 10S34 53 60 53"/><path d="M7 53C20 53 24 23 33 23S43 53 61 53" opacity=".7"/><path d="M7 53C30 53 33 34 44 34S53 53 61 53" opacity=".5"/></svg><span><b>Hawking ışınımı</b><small>Ufuktan parçacık çiftlerine</small></span></a>
+<a href="observatory/tr.html"><svg viewBox="0 0 66 64" aria-hidden="true"><g transform="rotate(-26 32 25)"><path d="M12 19h13v13H12zM25 14h30v23H25zM55 11v29M5 22h7v7H5z"/><path d="M30 14v23" opacity=".55"/></g><path d="M34 34 19 58M34 34 49 58M34 34v25"/><circle cx="34" cy="34" r="3" fill="currentColor"/></svg><span><b>Gözlemevi</b><small>Öngörüleri gözlemlerle karşılaştır</small></span></a>
+</div>
+<div><h3>Titreşimler ve kuantum maliyeti</h3>
+<a href="2026/ringdown/tr.html"><svg viewBox="0 0 66 64" aria-hidden="true"><path d="M2 32H64" opacity=".35"/><path d="M2 32C5 0 9 0 13 32S20 51 24 32S31 17 35 32S42 43 46 32S53 26 57 32T64 32"/><path d="M4 5Q27 26 64 29M4 59Q27 38 64 35" opacity=".5" stroke-dasharray="2 4"/></svg><span><b>Kerr titreşimleri</b><small>GW250114’te iki modu izle</small></span></a>
+<a href="2026/crossover/index.html" hreflang="en"><svg viewBox="0 0 66 64" aria-hidden="true"><g opacity=".55"><path d="M7 6v47h54M11 45 58 11" stroke-dasharray="2 4"/></g><path d="M8 44Q36 44 56 6M8 48 57 26"/><circle cx="36" cy="35.5" r="3.1" fill="currentColor"/></svg><span><b>Devre maliyeti eşiği <i>EN</i></b><small>Devre büyüdükçe kapı sayılarını karşılaştır</small></span></a>
+<a href="2026/spectral-barriers/index.html" hreflang="en"><svg viewBox="0 0 66 64" aria-hidden="true"><path d="M5 52h56M5 40h56M5 28h56M5 16h56" opacity=".3" stroke-dasharray="3 4"/><path d="M5 52q5 0 8-8t7-22q5-17 10 0t8 22q3 8 8 8h15"/><path d="M10 52h20q6 0 10-19t8 0 10 19" stroke-dasharray="3 3"/><path d="M25 7v48M44 21v34" opacity=".5"/></svg><span><b>Kerr–Newman <i>EN</i><em>Yeni</em></b><small>Kuantum filtrelerinin sınırlarını sına</small></span></a>
+</div>
+</div>
 <div class="quick-paths">
 <a href="reference.tr.html">Teknik rehber</a>
-<a href="lab/tr.html">Laboratuvar</a>
-<a href="observatory/tr.html">Gözlemevi</a>
+<a href="lab/tr.html">Tüm laboratuvar</a>
 <a href="reference.tr.html#presentation">Sunum</a>
-<a href="source-code/index.html" hreflang="en">Python ve Jupyter</a>
+<a href="source-code/index.html" hreflang="en">Python &amp; Jupyter</a>
 </div>
 <details id="all-studies">
 <summary>41 çalışmanın tamamı</summary>
 <div class="finder">
 <div class="filter-row">
 <input type="search" id="find-study" aria-label="Çalışma ara" placeholder="Başlık veya konu ara…" autocomplete="off">
-<select id="choose-topic" aria-label="Konuya göre filtrele"><option value="">Tüm konular</option><option value="1">2022 projesi (7)</option><option value="2">Dört kübitli VQE (7)</option><option value="3">Geometri ve dalgalar (7)</option><option value="4">Hawking ışınımı (12)</option><option value="5">Kerr titreşimleri (1)</option><option value="6">Kuantum avantajı (7)</option></select>
+<select id="choose-topic" aria-label="Konuya göre filtrele"><option value="">Tüm konular</option><option value="2">Dört kübitli VQE (7)</option><option value="3">Geometri ve dalgalar (7)</option><option value="4">Hawking ışınımı (12)</option><option value="5">Kerr titreşimleri (1)</option><option value="6">Kuantum avantajı (7)</option><option value="1">Arşiv ve düzeltmeler (7)</option></select>
 <button type="button" class="reset-find" hidden>Temizle</button>
 </div>
 <p class="find-help"><span id="find-count" role="status">41 / 41</span> Başlıklar deneye veya araştırma notlarına gider. Kodlar İngilizcedir.</p>
-<div class="find-list"><div data-topic="1"><h3>2022 projesi</h3><ul><li data-terms="history/workingcopyofharmonicosc.py 2022 METU ODTÜ oscillator ground state taban enerjisi Harmonic oscillator calibration Harmonik osilatörle kalibrasyon Reconstruct the calibration in a finite basis and inspect the truncation error."><a href="reference.tr.html#ar-oscillator">Harmonik osilatörle kalibrasyon</a><span><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/history/workingcopyofharmonicosc.ipynb" aria-label="Harmonik osilatörle kalibrasyon · Jupyter">.ipynb</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/history/workingcopyofharmonicosc.py" aria-label="Harmonik osilatörle kalibrasyon · Python">.py</a></span></li>
-<li data-terms="history/Qiskit-Pauli_decomposing.py 2022 Qiskit decomposition matrix trace matris izi ayrıştırma Reconstructing Pauli coefficients Pauli katsayılarının yeniden hesaplanması Derive the operator expansion from traces and check the reconstructed matrix."><a href="reference.tr.html#equations">Pauli katsayılarının yeniden hesaplanması</a><span><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/history/Qiskit-Pauli_decomposing.ipynb" aria-label="Pauli katsayılarının yeniden hesaplanması · Jupyter">.ipynb</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/history/Qiskit-Pauli_decomposing.py" aria-label="Pauli katsayılarının yeniden hesaplanması · Python">.py</a></span></li>
-<li data-terms="history/hawkingradipytsim.py 2022 Schwarzschild source mass radius kütle yarıçap The original simulation revisited İlk simülasyona dönüş Revisit the legacy calculation offline and compare the old update with its corrected form."><a href="reference.tr.html#model">İlk simülasyona dönüş</a><span><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/history/hawkingradipytsim.ipynb" aria-label="İlk simülasyona dönüş · Jupyter">.ipynb</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/history/hawkingradipytsim.py" aria-label="İlk simülasyona dönüş · Python">.py</a></span></li>
-<li data-terms="notebooks/radius-study.py 2022 poster peak SLSQP Aer arşiv tepe grafiği Auditing the original radius scan İlk yarıçap taramasının incelenmesi Trace the historical plots through the optimizer, the grid and the scattering extension."><a href="reference.tr.html#runs">İlk yarıçap taramasının incelenmesi</a><span><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/radius-study.ipynb" aria-label="İlk yarıçap taramasının incelenmesi · Jupyter">.ipynb</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/radius-study.py" aria-label="İlk yarıçap taramasının incelenmesi · Python">.py</a></span></li>
-<li data-terms="notebooks/normalization.py 2022 correction Pauli 1/2 normalization düzeltme çarpan tarama sırası The missing factor of two Eksik ½ çarpanı Test coefficient normalization and the accumulated radius update independently."><a href="reference.tr.html#normalization">Eksik ½ çarpanı</a><span><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/normalization.ipynb" aria-label="Eksik ½ çarpanı · Jupyter">.ipynb</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/normalization.py" aria-label="Eksik ½ çarpanı · Python">.py</a></span></li>
-<li data-terms="notebooks/hamiltonian-check.py Eq 5 11 12 Fourier Pauli Hamiltonian denklem sıfır kütle Which Hamiltonian is being measured? Hangi Hamiltonyen ölçülüyor? Check the Fourier transform, the original coefficients and the zero-mass control."><a href="reference.tr.html#simulation-map">Hangi Hamiltonyen ölçülüyor?</a><span><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/hamiltonian-check.ipynb" aria-label="Hangi Hamiltonyen ölçülüyor? · Jupyter">.ipynb</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/hamiltonian-check.py" aria-label="Hangi Hamiltonyen ölçülüyor? · Python">.py</a></span></li>
-<li data-terms="examples/phys400/two-scripts.py 2022 graduation thesis METU ODTÜ lisans projesi poster osilatör The two 2022 programs revisited 2022’deki iki programın yeniden incelenmesi Rebuild the original particle and oscillator calculations with explicit controls."><a href="#origins">2022’deki iki programın yeniden incelenmesi</a><span><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/examples/phys400/two-scripts.ipynb" aria-label="2022’deki iki programın yeniden incelenmesi · Jupyter">.ipynb</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/examples/phys400/two-scripts.py" aria-label="2022’deki iki programın yeniden incelenmesi · Python">.py</a></span></li></ul></div>
-<div data-topic="2"><h3>Dört kübitli VQE</h3><ul><li data-terms="study/Ground-State-Energy.py Schwarzschild VQE 39 radii four qubits dört kübit temel durum Ground-state energy at fixed radius Sabit yarıçapta taban durum enerjisi Derive the kinetic matrix and verify the corrected four-qubit energy at 39 radii."><a href="#study">Sabit yarıçapta taban durum enerjisi</a><span><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/study/Ground-State-Energy.ipynb" aria-label="Sabit yarıçapta taban durum enerjisi · Jupyter">.ipynb</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/study/Ground-State-Energy.py" aria-label="Sabit yarıçapta taban durum enerjisi · Python">.py</a></span></li>
+<div class="find-list"><div data-topic="2"><h3>Dört kübitli VQE</h3><ul><li data-terms="study/Ground-State-Energy.py Schwarzschild VQE 39 radii four qubits dört kübit temel durum Ground-state energy at fixed radius Sabit yarıçapta taban durum enerjisi Derive the kinetic matrix and verify the corrected four-qubit energy at 39 radii."><a href="#study">Sabit yarıçapta taban durum enerjisi</a><span><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/study/Ground-State-Energy.ipynb" aria-label="Sabit yarıçapta taban durum enerjisi · Jupyter">.ipynb</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/study/Ground-State-Energy.py" aria-label="Sabit yarıçapta taban durum enerjisi · Python">.py</a></span></li>
 <li data-terms="notebooks/bases-to-device.py Fourier Pauli Qiskit bit order hardware donanım ölçüm From a change of basis to a circuit Baz değişiminden kuantum devresine Transform states, project Pauli terms and check bit order on a simulated processor."><a href="reference.tr.html#guide">Baz değişiminden kuantum devresine</a><span><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/bases-to-device.ipynb" aria-label="Baz değişiminden kuantum devresine · Jupyter">.ipynb</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/bases-to-device.py" aria-label="Baz değişiminden kuantum devresine · Python">.py</a></span></li>
 <li data-terms="notebooks/VQE.py variational SLSQP SPSA qubits optimizer varyasyonel optimizasyon The four-qubit VQE calculation Dört kübitli VQE hesabı Derive the commuting energy scores and compare SLSQP with SPSA."><a href="reference.tr.html#optimizers">Dört kübitli VQE hesabı</a><span><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/VQE.ipynb" aria-label="Dört kübitli VQE hesabı · Jupyter">.ipynb</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/VQE.py" aria-label="Dört kübitli VQE hesabı · Python">.py</a></span></li>
 <li data-terms="notebooks/radial-targets.py VQE five fits Hamiltonian flat space düz uzay karşılaştırma Five radial energy targets Yarıçapa bağlı beş enerji hedefi Reset the optimizer, compare shot estimates and switch off the source."><a href="reference.tr.html#check">Yarıçapa bağlı beş enerji hedefi</a><span><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/radial-targets.ipynb" aria-label="Yarıçapa bağlı beş enerji hedefi · Jupyter">.ipynb</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/radial-targets.py" aria-label="Yarıçapa bağlı beş enerji hedefi · Python">.py</a></span></li>
@@ -114,38 +104,153 @@
 <li data-terms="pilots/Phase-and-Kerr-Newman.py phase residual amplification dCS QNM pilot faz genlik yükseltme Complex residuals and Kerr–Newman modes Karmaşık artıklar ve Kerr–Newman modları Measure residual quadratures and check the separated equations."><a href="https://github.com/Tihulu/400-Project-METU/blob/main/2026/research-notes/2026-12-17/LAB-NOTES.md#first-checkpoint">Karmaşık artıklar ve Kerr–Newman modları <small>(EN)</small></a><span><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/pilots/Phase-and-Kerr-Newman.ipynb" aria-label="Karmaşık artıklar ve Kerr–Newman modları · Jupyter">.ipynb</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/pilots/Phase-and-Kerr-Newman.py" aria-label="Karmaşık artıklar ve Kerr–Newman modları · Python">.py</a></span></li>
 <li data-terms="pilots/Kerr-Newman-Schur-Free.py Kerr Newman QNM probability filter pilot süzgeç olasılık Searching without the Schur step Schur adımı olmadan mod araması Use measured filter probabilities to update the frequency and angular parameter."><a href="https://github.com/Tihulu/400-Project-METU/blob/main/2026/research-notes/2026-12-17/SCHUR-FREE.md">Schur adımı olmadan mod araması <small>(EN)</small></a><span><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/pilots/Kerr-Newman-Schur-Free.ipynb" aria-label="Schur adımı olmadan mod araması · Jupyter">.ipynb</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/pilots/Kerr-Newman-Schur-Free.py" aria-label="Schur adımı olmadan mod araması · Python">.py</a></span></li>
 <li data-terms="pilots/Kerr-Newman-Filters.py Kerr Newman QNM QSP rational clock pilot rasyonel filtre Filter choices and gate costs Filtre seçimi ve kapı maliyeti Compare signal processing, clock and rational filters under explicit cost assumptions."><a href="https://github.com/Tihulu/400-Project-METU/blob/main/2026/research-notes/2026-12-17/FILTERS.md">Filtre seçimi ve kapı maliyeti <small>(EN)</small></a><span><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/pilots/Kerr-Newman-Filters.ipynb" aria-label="Filtre seçimi ve kapı maliyeti · Jupyter">.ipynb</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/pilots/Kerr-Newman-Filters.py" aria-label="Filtre seçimi ve kapı maliyeti · Python">.py</a></span></li>
-<li data-terms="2026/spectral-barriers/Spectral-Barriers.py QNM QSP CNOT spectral overlap quantum advantage yüklü kara delik kuantum avantajı örtüşme Kerr–Newman spectral barriers Kerr–Newman modlarında spektral engeller Build both operators, replay a QSP search and check the bounds on weighted contrast."><a href="2026/spectral-barriers/index.html">Kerr–Newman modlarında spektral engeller <small>(EN)</small></a><span><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/2026/spectral-barriers/Spectral-Barriers.ipynb" aria-label="Kerr–Newman modlarında spektral engeller · Jupyter">.ipynb</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/2026/spectral-barriers/Spectral-Barriers.py" aria-label="Kerr–Newman modlarında spektral engeller · Python">.py</a></span></li></ul></div></div>
+<li data-terms="2026/spectral-barriers/Spectral-Barriers.py QNM QSP CNOT spectral overlap quantum advantage yüklü kara delik kuantum avantajı örtüşme Kerr–Newman spectral barriers Kerr–Newman modlarında spektral engeller Build both operators, replay a QSP search and check the bounds on weighted contrast."><a href="2026/spectral-barriers/index.html">Kerr–Newman modlarında spektral engeller <small>(EN)</small></a><span><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/2026/spectral-barriers/Spectral-Barriers.ipynb" aria-label="Kerr–Newman modlarında spektral engeller · Jupyter">.ipynb</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/2026/spectral-barriers/Spectral-Barriers.py" aria-label="Kerr–Newman modlarında spektral engeller · Python">.py</a></span></li></ul></div>
+<div data-topic="1"><h3>Arşiv ve düzeltmeler</h3><ul><li data-terms="history/workingcopyofharmonicosc.py 2022 METU ODTÜ oscillator ground state taban enerjisi Harmonic oscillator calibration Harmonik osilatörle kalibrasyon Reconstruct the calibration in a finite basis and inspect the truncation error."><a href="reference.tr.html#ar-oscillator">Harmonik osilatörle kalibrasyon</a><span><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/history/workingcopyofharmonicosc.ipynb" aria-label="Harmonik osilatörle kalibrasyon · Jupyter">.ipynb</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/history/workingcopyofharmonicosc.py" aria-label="Harmonik osilatörle kalibrasyon · Python">.py</a></span></li>
+<li data-terms="history/Qiskit-Pauli_decomposing.py 2022 Qiskit decomposition matrix trace matris izi ayrıştırma Reconstructing Pauli coefficients Pauli katsayılarının yeniden hesaplanması Derive the operator expansion from traces and check the reconstructed matrix."><a href="reference.tr.html#equations">Pauli katsayılarının yeniden hesaplanması</a><span><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/history/Qiskit-Pauli_decomposing.ipynb" aria-label="Pauli katsayılarının yeniden hesaplanması · Jupyter">.ipynb</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/history/Qiskit-Pauli_decomposing.py" aria-label="Pauli katsayılarının yeniden hesaplanması · Python">.py</a></span></li>
+<li data-terms="history/hawkingradipytsim.py 2022 Schwarzschild source mass radius kütle yarıçap The original simulation revisited İlk simülasyona dönüş Revisit the legacy calculation offline and compare the old update with its corrected form."><a href="reference.tr.html#model">İlk simülasyona dönüş</a><span><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/history/hawkingradipytsim.ipynb" aria-label="İlk simülasyona dönüş · Jupyter">.ipynb</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/history/hawkingradipytsim.py" aria-label="İlk simülasyona dönüş · Python">.py</a></span></li>
+<li data-terms="notebooks/radius-study.py 2022 poster peak SLSQP Aer arşiv tepe grafiği Auditing the original radius scan İlk yarıçap taramasının incelenmesi Trace the historical plots through the optimizer, the grid and the scattering extension."><a href="reference.tr.html#runs">İlk yarıçap taramasının incelenmesi</a><span><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/radius-study.ipynb" aria-label="İlk yarıçap taramasının incelenmesi · Jupyter">.ipynb</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/radius-study.py" aria-label="İlk yarıçap taramasının incelenmesi · Python">.py</a></span></li>
+<li data-terms="notebooks/normalization.py 2022 correction Pauli 1/2 normalization düzeltme çarpan tarama sırası The missing factor of two Eksik ½ çarpanı Test coefficient normalization and the accumulated radius update independently."><a href="reference.tr.html#normalization">Eksik ½ çarpanı</a><span><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/normalization.ipynb" aria-label="Eksik ½ çarpanı · Jupyter">.ipynb</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/normalization.py" aria-label="Eksik ½ çarpanı · Python">.py</a></span></li>
+<li data-terms="notebooks/hamiltonian-check.py Eq 5 11 12 Fourier Pauli Hamiltonian denklem sıfır kütle Which Hamiltonian is being measured? Hangi Hamiltonyen ölçülüyor? Check the Fourier transform, the original coefficients and the zero-mass control."><a href="reference.tr.html#simulation-map">Hangi Hamiltonyen ölçülüyor?</a><span><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/hamiltonian-check.ipynb" aria-label="Hangi Hamiltonyen ölçülüyor? · Jupyter">.ipynb</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/hamiltonian-check.py" aria-label="Hangi Hamiltonyen ölçülüyor? · Python">.py</a></span></li>
+<li data-terms="examples/phys400/two-scripts.py 2022 graduation thesis METU ODTÜ lisans projesi poster osilatör The two 2022 programs revisited 2022’deki iki programın yeniden incelenmesi Rebuild the original particle and oscillator calculations with explicit controls."><a href="#origins">2022’deki iki programın yeniden incelenmesi</a><span><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/examples/phys400/two-scripts.ipynb" aria-label="2022’deki iki programın yeniden incelenmesi · Jupyter">.ipynb</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/examples/phys400/two-scripts.py" aria-label="2022’deki iki programın yeniden incelenmesi · Python">.py</a></span></li></ul></div></div>
 <button type="button" class="fold-list">Listeyi kapat ↑</button>
 </div>
 </details>
 </div></section>
-
-<section id="origins" class="chapter"><div class="wrap">
-<div class="eyebrow"><span></span>01 / 2022 projesi</div>
-<div class="two-col">
-<div>
-<h2>Aynı yarıçapa dönünce enerji neden değişti?</h2>
-<p>Lisans projemde bir test parçacığının en düşük enerjisini dört kübitle hesapladım. Eğri <i>r</i> = 0,2’de bir tepe yapıyor, sonra düşüyordu. 2026’da basit bir kontrol yaptım. Aynı noktayı iki kez hesaplayıp arada başka bir yarıçap denersem ne olur?</p>
-<p>İlk kod, her yeni ölçek çarpanını bir önceki Hamiltonyene uyguluyordu. Sonuç, yarıçapları hangi sırayla seçtiğime bağlıydı. Ayrıca Pauli katsayıları olması gerekenin iki katıydı. Katsayıları yarıya indirip her defasında aynı kinetik enerji matrisinden başlayınca iki ziyarette de aynı enerji çıkıyor.</p>
-<div class="story-links"><a href="reference.tr.html#runs">İlk eğriyi incele →</a><a href="reference.tr.html#normalization">İki düzeltmeyi sınayalım →</a></div>
 </div>
-<figure class="inset">
-<figcaption>Başlangıç yarıçapına geri dön</figcaption>
-<div class="curves"><span>İlk döngü</span><span>Düzeltilmiş</span></div>
-<svg id="repeat-graph" viewBox="0 0 450 222" role="img"></svg>
-<label for="middle-r">Ara yarıçap <output id="middle-out" for="middle-r"></output></label>
-<input id="middle-r" type="range" min="1" max="39" value="1" step="1">
-<p id="repeat-text" aria-live="polite"></p>
-<p class="fine">Model birimlerinde operatörlerin tam minimumları, M = 5. Çizgiler üç hesabı yapıldıkları sırayla birleştiriyor. Bu kontrolde donanım ölçümü kullanılmadı.</p>
-</figure>
-</div>
-<div class="shelf"><strong>2022 arşivi</strong><a href="https://github.com/Tihulu/400-Project-METU/blob/main/Project%20poster%20400.pdf">İlk poster (PDF)</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf">İlk sunum (PDF)</a><a href="https://github.com/Tihulu/400-Project-METU/tree/main/2022/">Uygulama notları</a><a href="reference.tr.html#ar-oscillator">Osilatör kalibrasyonu</a></div>
-</div></section>
 
+<section id="papers" aria-labelledby="paper-title">
+  <div class="wrap">
+    <div class="eyebrow"><span></span>Araştırma arşivi</div>
+    <h2 id="paper-title">Makaleler ve etkileşimli siteler</h2>
+    <p class="pr-intro">Makaleyi burada okuyabilir, PDF’ini açabilir veya ilgili sitede deneyi yapabilirsin.</p>
+    <div class="pr-list">
+      <article id="pdf-energy" data-paper-file="energy">
+        <a class="pr-cover" data-read-paper="energy" href="papers/Ground-State-Energy.pdf" aria-label="Parçacık çalışmasını burada oku"><img src="papers/energy-1.webp" width="1200" height="1697" alt="" loading="lazy" decoding="async"></a>
+        <div class="pr-copy">
+          <div class="pr-meta">01 · Düzeltilmiş model <span>EN</span></div>
+          <h3>Sabit yarıçapta taban enerjisi</h3>
+          <div class="pr-links">
+            <a data-read-paper="energy" href="papers/Ground-State-Energy.pdf" aria-label="Burada oku · Sabit yarıçapta taban enerjisi">Burada oku</a>
+            <a href="papers/Ground-State-Energy.pdf" target="_blank" rel="noopener" aria-label="PDF · Sabit yarıçapta taban enerjisi">PDF ↗</a>
+          </div>
+          <a class="pr-site" href="#study" aria-label="Etkileşimli site · Sabit yarıçapta taban enerjisi">Etkileşimli site<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        </div>
+      </article>
+      <article id="pdf-shell" data-paper-file="shell-tr">
+        <a class="pr-cover" data-read-paper="shell" href="lab/report.tr.pdf" aria-label="Kabuk raporunu burada oku"><img src="papers/shell-tr-1.webp" width="1200" height="1697" alt="" loading="lazy" decoding="async"></a>
+        <div class="pr-copy">
+          <div class="pr-meta">02 · Kabuk <span>TR</span></div>
+          <h3>Eğri bir kabukta parçacık</h3>
+          <div class="pr-links">
+            <a data-read-paper="shell" href="lab/report.tr.pdf" aria-label="Burada oku · Eğri bir kabukta parçacık">Burada oku</a>
+            <a href="lab/report.tr.pdf" target="_blank" rel="noopener" aria-label="PDF · Eğri bir kabukta parçacık">PDF ↗</a>
+          </div>
+          <a class="pr-site" href="lab/tr.html#geometry" aria-label="Etkileşimli site · Eğri bir kabukta parçacık">Etkileşimli site<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        </div>
+      </article>
+      <article id="pdf-cavities" data-paper-file="cavities">
+        <a class="pr-cover" data-read-paper="cavities" href="2026/cavities/Matched-Cavities.pdf" aria-label="Küresel boşluklar makalesini burada oku"><img src="papers/cavities-1.webp" width="1200" height="1697" alt="" loading="lazy" decoding="async"></a>
+        <div class="pr-copy">
+          <div class="pr-meta">03 · Alan <span>EN</span></div>
+          <h3>Eğri uzayda dalgalar</h3>
+          <div class="pr-links">
+            <a data-read-paper="cavities" href="2026/cavities/Matched-Cavities.pdf" aria-label="Burada oku · Eğri uzayda dalgalar">Burada oku</a>
+            <a href="2026/cavities/Matched-Cavities.pdf" target="_blank" rel="noopener" aria-label="PDF · Eğri uzayda dalgalar">PDF ↗</a>
+          </div>
+          <a class="pr-site" href="2026/cavities/index.html?lang=tr" aria-label="Etkileşimli site · Eğri uzayda dalgalar">Etkileşimli site<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        </div>
+      </article>
+      <article id="pdf-kerr" data-paper-file="kerr">
+        <a class="pr-cover" data-read-paper="kerr" href="2026/Kerr-VQE.pdf" aria-label="Kerr makalesini burada oku"><img src="papers/kerr-1.webp" width="1200" height="1697" alt="" loading="lazy" decoding="async"></a>
+        <div class="pr-copy">
+          <div class="pr-meta">04 · Dönme <span>EN</span></div>
+          <h3>Kerr uzayzamanında bir parçacık</h3>
+          <div class="pr-links">
+            <a data-read-paper="kerr" href="2026/Kerr-VQE.pdf" aria-label="Burada oku · Kerr uzayzamanında bir parçacık">Burada oku</a>
+            <a href="2026/Kerr-VQE.pdf" target="_blank" rel="noopener" aria-label="PDF · Kerr uzayzamanında bir parçacık">PDF ↗</a>
+          </div>
+          <a class="pr-site" href="2026/tr.html" aria-label="Etkileşimli site · Kerr uzayzamanında bir parçacık">Etkileşimli site<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        </div>
+      </article>
+      <article id="pdf-ringdown" data-paper-file="ringdown">
+        <a class="pr-cover" data-read-paper="ringdown" href="2026/ringdown/Ringdown.pdf" aria-label="Sönümlü titreşim makalesini burada oku"><img src="papers/ringdown-1.webp" width="1200" height="1697" alt="" loading="lazy" decoding="async"></a>
+        <div class="pr-copy">
+          <div class="pr-meta">05 · Kerr titreşimleri <span>EN</span></div>
+          <h3>İki kübitle Kerr titreşim modlarını aramak</h3>
+          <div class="pr-links">
+            <a data-read-paper="ringdown" href="2026/ringdown/Ringdown.pdf" aria-label="Burada oku · İki kübitle Kerr titreşim modlarını aramak">Burada oku</a>
+            <a href="2026/ringdown/Ringdown.pdf" target="_blank" rel="noopener" aria-label="PDF · İki kübitle Kerr titreşim modlarını aramak">PDF ↗</a>
+          </div>
+          <a class="pr-site" href="2026/ringdown/tr.html" aria-label="Etkileşimli site · İki kübitle Kerr titreşim modlarını aramak">Etkileşimli site<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        </div>
+      </article>
+      <article id="pdf-crossover" data-paper-file="crossover">
+        <a class="pr-cover" data-read-paper="crossover" href="2026/crossover/Crossover.pdf" aria-label="Crossover makalesini burada oku"><img src="papers/crossover-1.webp" width="1200" height="1697" alt="" loading="lazy" decoding="async"></a>
+        <div class="pr-copy">
+          <div class="pr-meta">06 · Devre ölçeklendirme <span>EN</span></div>
+          <h3>Kerr titreşim aramalarında devre maliyeti</h3>
+          <div class="pr-links">
+            <a data-read-paper="crossover" href="2026/crossover/Crossover.pdf" aria-label="Burada oku · Kerr titreşim aramalarında devre maliyeti">Burada oku</a>
+            <a href="2026/crossover/Crossover.pdf" target="_blank" rel="noopener" aria-label="PDF · Kerr titreşim aramalarında devre maliyeti">PDF ↗</a>
+          </div>
+          <a class="pr-site" href="2026/crossover/index.html" hreflang="en" aria-label="Etkileşimli site (EN) · Kerr titreşim aramalarında devre maliyeti">Etkileşimli site (EN)<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        </div>
+      </article>
+      <article id="pdf-spectral-barriers" data-paper-file="spectral-barriers">
+        <a class="pr-cover" data-read-paper="spectral-barriers" href="2026/spectral-barriers/Spectral-Barriers.pdf" aria-label="Kerr–Newman makalesini burada oku"><img src="papers/spectral-barriers-1.webp" width="1200" height="1697" alt="" loading="lazy" decoding="async"></a>
+        <div class="pr-copy">
+          <div class="pr-meta">07 · Kerr–Newman · Yeni <span>EN</span></div>
+          <h3>Kerr–Newman aramalarında spektral engeller</h3>
+          <div class="pr-links">
+            <a data-read-paper="spectral-barriers" href="2026/spectral-barriers/Spectral-Barriers.pdf" aria-label="Burada oku · Kerr–Newman aramalarında spektral engeller">Burada oku</a>
+            <a href="2026/spectral-barriers/Spectral-Barriers.pdf" target="_blank" rel="noopener" aria-label="PDF · Kerr–Newman aramalarında spektral engeller">PDF ↗</a>
+          </div>
+          <a class="pr-site" href="2026/spectral-barriers/index.html" hreflang="en" aria-label="Etkileşimli site (EN) · Kerr–Newman aramalarında spektral engeller">Etkileşimli site (EN)<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        </div>
+      </article>
+    </div>
+  </div>
+  <dialog id="paper-reader" aria-labelledby="pr-title">
+    <div class="pr-toolbar">
+      <h3 id="pr-title"></h3>
+      <a id="pr-site" href="#study">Etkileşimli site</a>
+      <a id="pr-pdf" href="papers/Ground-State-Energy.pdf" target="_blank" rel="noopener" aria-label="PDF’in tamamını yeni sekmede aç">PDF<svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5 M6 5h13v13"/></svg></a>
+      <a id="pr-save" href="papers/Ground-State-Energy.pdf" download aria-label="PDF’i indir" title="PDF’i indir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="19" height="19" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
+      <button id="pr-close" type="button" aria-label="Okuyucuyu kapat" title="Okuyucuyu kapat" autofocus>×</button>
+    </div>
+    <div id="pr-window" role="region" aria-label="Belge sayfası. Okumak için kaydır, sayfa değiştirmek için sağ ve sol ok tuşlarını kullan." tabindex="0">
+      <img id="pr-page" alt="" width="1200" height="1697">
+      <p id="pr-error" role="alert" hidden>Önizleme yüklenemedi. Çalışmayı okumak için yukarıdaki PDF bağlantısını kullan.</p>
+    </div>
+    <div class="pr-toolbar pr-controls">
+      <button id="pr-back" type="button" aria-label="Önceki sayfa">←</button>
+      <output id="pr-index" aria-live="polite" aria-atomic="true"></output>
+      <button id="pr-next" type="button" aria-label="Sonraki sayfa">→</button>
+      <div class="pr-zoom">
+        <button id="pr-less" type="button" aria-label="Uzaklaştır">−</button>
+        <button id="pr-fit" type="button" aria-label="Sayfayı genişliğe sığdır" title="Sayfayı genişliğe sığdır">100%</button>
+        <button id="pr-more" type="button" aria-label="Yakınlaştır">+</button>
+      </div>
+    </div>
+  </dialog>
+</section>
+
+<div id="physics" class="guide-block">
+<div class="wrap guide-heading">
+<h2>Fizik rehberi</h2>
+<div class="guide-links" role="navigation" aria-label="Bölüm seç">
+<a href="#study">Düzeltilmiş VQE</a>
+<a href="#geometry-guide">Geometri</a>
+<a href="#thermal-story">Hawking ışınımı</a>
+<a href="#study-ringdown">Kerr titreşimleri</a>
+<a href="#new-studies">Kuantum avantajı</a>
+</div>
+</div>
+<div class="guide-parts">
 <section id="study" class="chapter"><div class="wrap">
-<div class="eyebrow"><span></span>02 / Dört kübitli deney</div>
+<div class="eyebrow"><span></span>Dört kübitli VQE · Düzeltilmiş model</div>
 <h2>Yarıçapla ne değişir?</h2>
-<p class="intro">Her hesaba aynı matrisle başla. Varyasyonel kuantum özdeğer çözücüsüyle (VQE) taban enerjisini bul, ardından 39 yarıçapta doğrudan hesapla karşılaştır.</p>
+<p class="intro">Her yarıçapta Hamiltonyeni aynı kinetik enerji matrisinden, düzeltilmiş Pauli katsayılarıyla kuruyoruz. Taban enerjisini varyasyonel kuantum özdeğer çözücüsüyle (VQE) bul ve 39 yarıçapta doğrudan köşegenleştirme sonuçlarıyla karşılaştır.</p>
 <div id="steps" role="tablist" aria-label="Deneyin adımları">
 <button role="tab" id="t1" aria-controls="p1" aria-selected="true"><b>01</b>Yarıçap</button>
 <button role="tab" id="t2" aria-controls="p2" aria-selected="false"><b>02</b>Hamiltonyen</button>
@@ -227,8 +332,8 @@
 <a href="lab/tr.html#measurement-plan">Ölçümleri planla</a>
 <a href="papers/Ground-State-Energy.pdf" data-read-paper="energy">Makaleyi oku</a></div>
 </div></section>
-<section class="chapter" id="studies"><div class="wrap">
-<div class="eyebrow"><span></span>03 / Geometri ve dalgalar</div>
+<section class="chapter" id="geometry-guide"><div class="wrap">
+<div class="eyebrow"><span></span>Geometri ve dalgalar</div>
 <h2>Geometriyi nasıl ayırt edebiliriz?</h2>
 <p class="intro">İlk modelde her enerji düzeyi aynı sayıyla çarpılıyor. İki düzeyin enerjilerinin oranı hiç değişmiyor. Geometrinin etkisini görmek için parçacığın bir bölgeye yayılmasına izin verelim. Sonra bu bölgeyi taşıyıp nelerin değiştiğini sınayalım.</p>
 <article class="follow" id="study-shell"><div>
@@ -264,7 +369,7 @@
 <div class="shelf"><strong>Diğer deneyler</strong><a href="lab/tr.html#particle-lab">Yerel ve korunan enerji</a><a href="lab/tr.html#packet-lab">Dalga paketinin saçılması</a><a href="lab/tr.html#resolution">Kübit sayısını değiştir</a></div>
 </div></section>
 <section id="thermal-story" class="chapter"><div class="wrap">
-<div class="eyebrow"><span></span>04 / Hawking ışınımı ve gözlemler</div>
+<div class="eyebrow"><span></span>Hawking ışınımı ve gözlemler</div>
 <div class="two-col">
 <div>
 <h2>Bir teleskop ne görebilir?</h2>
@@ -296,7 +401,7 @@
 </div></section>
 
 <section class="chapter" id="study-ringdown"><div class="wrap">
-<div class="eyebrow"><span></span>05 / Kerr titreşimleri · GW250114</div>
+<div class="eyebrow"><span></span>Kerr titreşimleri · GW250114</div>
 <h2>Duvarları kaldırırsak ne olur?</h2>
 <article class="rd-story"><div>
 <h3>Birleşme sonrası sinyalde iki ton</h3>
@@ -322,7 +427,7 @@
 <div class="shelf"><strong>Kuantum araması</strong><a href="2026/ringdown/index.html#optimizer">Optimizasyonları karşılaştır (EN)</a><a href="2026/ringdown/index.html#adaptive-search">Ölçüm bütçesini dağıt (EN)</a><a href="2026/ringdown/index.html#gate-search">Kapı gürültüsü (EN)</a><a href="2026/ringdown/index.html#replication">Okumaları karşılaştır (EN)</a><a href="2026/ringdown/Ringdown.pdf" data-read-paper="ringdown">Makaleyi oku</a></div>
 </div></section>
 <section id="new-studies" class="chapter" aria-labelledby="latest"><div class="wrap">
-<div class="eyebrow"><span></span>06 / Son araştırmalar</div>
+<div class="eyebrow"><span></span>Devre maliyeti ve doğruluk</div>
 <h2 id="latest">Kuantum araması daha az kaynakla yapılabilir mi?</h2>
 <p class="intro">Önce aynı Kerr problemini çözen iki devreyi karşılaştır. Sonra elektrik yükü ekle ve filtrenin birbirine yakın modları ne kadar iyi ayırabildiğini sına. Bu çalışmaların ikisinde de klasik çözücüye göre toplam hesaplama süresinde avantaj gösteremedik.</p>
 <article class="crossover-feature" id="latest-crossover">
@@ -384,100 +489,10 @@
     <p class="kn-method">6 kübit · QSP · Beş noktalı arama · NumPy simülasyonu · Arama başına 100 × 64 ölçüm</p>
   </div>
 </article>
-<div class="shelf"><strong>Pilot çalışmalar</strong><a href="https://github.com/Tihulu/400-Project-METU/tree/main/2026/research-notes/2026-12-17/">Deney notlarını oku (EN)</a><a href="https://github.com/Tihulu/400-Project-METU/tree/main/walkthroughs/pilots/">Beş çözümlü örnek (EN)</a><a href="#contents">Konulara dön ↑</a></div>
+<div class="shelf"><strong>Pilot çalışmalar</strong><a href="https://github.com/Tihulu/400-Project-METU/tree/main/2026/research-notes/2026-12-17/">Deney notlarını oku (EN)</a><a href="https://github.com/Tihulu/400-Project-METU/tree/main/walkthroughs/pilots/">Beş çözümlü örnek (EN)</a><a href="#contents">Tüm deneyler ↑</a></div>
 </div></section>
-<section id="papers" aria-labelledby="paper-title">
-  <div class="wrap">
-    <div class="eyebrow"><span></span>Makaleler ve raporlar</div>
-    <h2 id="paper-title">Çalışmaları oku</h2>
-    <p class="pr-intro">Kapaklardan birini seçerek tüm sayfaları burada okuyabilirsin. Metinde arama yapmak veya şekilleri tam çözünürlükte görmek için PDF’i aç.</p>
-    <div class="pr-list">
-      <article id="pdf-energy" data-paper-file="energy">
-        <a class="pr-cover" data-read-paper="energy" href="papers/Ground-State-Energy.pdf" aria-label="Parçacık çalışmasını burada oku"><img src="papers/energy-1.webp" width="1200" height="1697" alt="" loading="lazy" decoding="async"></a>
-        <div class="pr-copy">
-          <div class="pr-meta">01 · Parçacık <span>EN</span></div>
-          <h3>Sabit yarıçapta bir parçacık</h3>
-          <div class="pr-links"><a data-read-paper="energy" href="papers/Ground-State-Energy.pdf">Burada oku</a><a href="papers/Ground-State-Energy.pdf" target="_blank" rel="noopener" aria-label="Parçacık makalesini PDF olarak aç">PDF<svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5 M6 5h13v13"/></svg></a></div>
-        </div>
-      </article>
-      <article id="pdf-shell" data-paper-file="shell-tr">
-        <a class="pr-cover" data-read-paper="shell" href="lab/report.tr.pdf" aria-label="Kabuk raporunu burada oku"><img src="papers/shell-tr-1.webp" width="1200" height="1697" alt="" loading="lazy" decoding="async"></a>
-        <div class="pr-copy">
-          <div class="pr-meta">02 · Kabuk <span>TR</span></div>
-          <h3>Eğri bir kabukta parçacık</h3>
-          <div class="pr-links"><a data-read-paper="shell" href="lab/report.tr.pdf">Burada oku</a><a href="lab/report.tr.pdf" target="_blank" rel="noopener" aria-label="Kabuk raporunu PDF olarak aç">PDF<svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5 M6 5h13v13"/></svg></a></div>
-        </div>
-      </article>
-      <article id="pdf-cavities" data-paper-file="cavities">
-        <a class="pr-cover" data-read-paper="cavities" href="2026/cavities/Matched-Cavities.pdf" aria-label="Küresel boşluklar makalesini burada oku"><img src="papers/cavities-1.webp" width="1200" height="1697" alt="" loading="lazy" decoding="async"></a>
-        <div class="pr-copy">
-          <div class="pr-meta">03 · Alan <span>EN</span></div>
-          <h3>Eğri uzayda dalgalar</h3>
-          <div class="pr-links"><a data-read-paper="cavities" href="2026/cavities/Matched-Cavities.pdf">Burada oku</a><a href="2026/cavities/Matched-Cavities.pdf" target="_blank" rel="noopener" aria-label="Küresel boşluklar makalesini PDF olarak aç">PDF<svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5 M6 5h13v13"/></svg></a></div>
-        </div>
-      </article>
-      <article id="pdf-kerr" data-paper-file="kerr">
-        <a class="pr-cover" data-read-paper="kerr" href="2026/Kerr-VQE.pdf" aria-label="Kerr makalesini burada oku"><img src="papers/kerr-1.webp" width="1200" height="1697" alt="" loading="lazy" decoding="async"></a>
-        <div class="pr-copy">
-          <div class="pr-meta">04 · Dönme <span>EN</span></div>
-          <h3>Kerr uzayzamanında bir parçacık</h3>
-          <div class="pr-links"><a data-read-paper="kerr" href="2026/Kerr-VQE.pdf">Burada oku</a><a href="2026/Kerr-VQE.pdf" target="_blank" rel="noopener" aria-label="Kerr makalesini PDF olarak aç">PDF<svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5 M6 5h13v13"/></svg></a></div>
-        </div>
-      </article>
-      <article id="pdf-ringdown" data-paper-file="ringdown">
-        <a class="pr-cover" data-read-paper="ringdown" href="2026/ringdown/Ringdown.pdf" aria-label="Sönümlü titreşim makalesini burada oku"><img src="papers/ringdown-1.webp" width="1200" height="1697" alt="" loading="lazy" decoding="async"></a>
-        <div class="pr-copy">
-          <div class="pr-meta">05 · Kerr titreşimleri <span>EN</span></div>
-          <h3>İki kübitle Kerr titreşim modlarını aramak</h3>
-          <div class="pr-links"><a data-read-paper="ringdown" href="2026/ringdown/Ringdown.pdf">Burada oku</a><a href="2026/ringdown/Ringdown.pdf" target="_blank" rel="noopener" aria-label="Sönümlü titreşim makalesini PDF olarak aç">PDF<svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5 M6 5h13v13"/></svg></a></div>
-        </div>
-      </article>
-      <article id="pdf-crossover" data-paper-file="crossover">
-        <a class="pr-cover" data-read-paper="crossover" href="2026/crossover/Crossover.pdf" aria-label="Crossover makalesini burada oku"><img src="papers/crossover-1.webp" width="1200" height="1697" alt="" loading="lazy" decoding="async"></a>
-        <div class="pr-copy">
-          <div class="pr-meta">06 · Devre ölçeklendirme <span>EN</span></div>
-          <h3>Kerr titreşim aramalarında devre maliyeti</h3>
-          <div class="pr-links"><a data-read-paper="crossover" href="2026/crossover/Crossover.pdf">Burada oku</a><a href="2026/crossover/Crossover.pdf" target="_blank" rel="noopener">PDF</a></div>
-        </div>
-      </article>
-      <article id="pdf-spectral-barriers" data-paper-file="spectral-barriers">
-        <a class="pr-cover" data-read-paper="spectral-barriers" href="2026/spectral-barriers/Spectral-Barriers.pdf" aria-label="Kerr–Newman makalesini burada oku"><img src="papers/spectral-barriers-1.webp" width="1200" height="1697" alt="" loading="lazy" decoding="async"></a>
-        <div class="pr-copy">
-          <div class="pr-meta">07 · Kerr–Newman · Yeni <span>EN</span></div>
-          <h3>Kerr–Newman aramalarında spektral engeller</h3>
-          <div class="pr-links">
-            <a data-read-paper="spectral-barriers" href="2026/spectral-barriers/Spectral-Barriers.pdf">Burada oku</a>
-            <a href="2026/spectral-barriers/Spectral-Barriers.pdf" target="_blank" rel="noopener" aria-label="Kerr–Newman makalesini PDF olarak aç">PDF<svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5 M6 5h13v13"/></svg></a>
-            <a href="2026/spectral-barriers/index.html" hreflang="en">Etkileşimli çalışma (EN) →</a>
-          </div>
-        </div>
-      </article>
-    </div>
-  </div>
-  <dialog id="paper-reader" aria-labelledby="pr-title">
-    <div class="pr-toolbar">
-      <h3 id="pr-title"></h3>
-      <a id="pr-pdf" href="papers/Ground-State-Energy.pdf" target="_blank" rel="noopener" aria-label="PDF’in tamamını yeni sekmede aç">PDF<svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5 M6 5h13v13"/></svg></a>
-      <a id="pr-save" href="papers/Ground-State-Energy.pdf" download aria-label="PDF’i indir" title="PDF’i indir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="19" height="19" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
-      <button id="pr-close" type="button" aria-label="Okuyucuyu kapat" title="Okuyucuyu kapat" autofocus>×</button>
-    </div>
-    <div id="pr-window" role="region" aria-label="Belge sayfası. Okumak için kaydır, sayfa değiştirmek için sağ ve sol ok tuşlarını kullan." tabindex="0">
-      <img id="pr-page" alt="" width="1200" height="1697">
-      <p id="pr-error" role="alert" hidden>Önizleme yüklenemedi. Çalışmayı okumak için yukarıdaki PDF bağlantısını kullan.</p>
-    </div>
-    <div class="pr-toolbar pr-controls">
-      <button id="pr-back" type="button" aria-label="Önceki sayfa">←</button>
-      <output id="pr-index" aria-live="polite" aria-atomic="true"></output>
-      <button id="pr-next" type="button" aria-label="Sonraki sayfa">→</button>
-      <div class="pr-zoom">
-        <button id="pr-less" type="button" aria-label="Uzaklaştır">−</button>
-        <button id="pr-fit" type="button" aria-label="Sayfayı genişliğe sığdır" title="Sayfayı genişliğe sığdır">100%</button>
-        <button id="pr-more" type="button" aria-label="Yakınlaştır">+</button>
-      </div>
-    </div>
-  </dialog>
-</section>
-
+</div>
+</div>
 <section class="chapter" id="resources"><div class="wrap">
 <div class="eyebrow"><span></span>Kod ve kaynaklar</div>
 <h2>Sonuçları yeniden üret</h2>
@@ -485,14 +500,39 @@
 <p>41 çalışmanın her birinde çıktıları kayıtlı bir Jupyter defteri ve aynı hesapların açıklamalı Python betiği var.</p></div>
 <a class="btn" href="source-code/index.html" hreflang="en">Kod dizinini aç (EN) →</a></div>
 <div class="library-rows">
-<div><strong>İlk proje</strong><a href="https://github.com/Tihulu/400-Project-METU/tree/main/2022/">2022 arşivi</a><a href="reference.tr.html#guide">Bazdan devreye</a><a href="reference.tr.html#presentation">Güncel sunum · 50 slayt</a></div>
 <div><strong>Parçacık ve kabuk</strong><a href="https://github.com/Tihulu/400-Project-METU/blob/main/study/Ground-State-Energy.tr.ipynb">Parçacık defteri</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/study/README.tr.md">Parçacık verileri</a><a href="lab/tr.html#reproduce">Kabuk verileri</a></div>
 <div><strong>Alanlar ve dönme</strong><a href="https://github.com/Tihulu/400-Project-METU/blob/main/2026/PHYS400-2026.tr.ipynb">Kovuk defteri</a><a href="https://github.com/Tihulu/400-Project-METU/tree/main/2026/kerr/">Kerr hesabı</a><a href="https://github.com/Tihulu/400-Project-METU/tree/main/further/">Hawking modelleri</a></div>
 <div><strong>Kerr titreşimleri</strong><a href="https://github.com/Tihulu/400-Project-METU/blob/main/2026/ringdown/Ringdown.tr.ipynb">Defter</a><a href="https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/2026/ringdown/Kerr-Ringdown.zip">Çalışma ve sayımlar (ZIP)</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/2026/ringdown/README.tr.md">GitHub</a></div>
 <div><strong>Devre maliyeti eşiği</strong><a href="2026/crossover/Crossover.ipynb" download>Defter</a><a href="2026/crossover/Kerr-Crossover.zip" download>Kod ve sayımlar (ZIP)</a><a href="2026/crossover/Crossover.pdf">PDF</a><a href="https://github.com/Tihulu/400-Project-METU/tree/main/2026/crossover/">GitHub</a></div>
 <div><strong>Kerr–Newman</strong><a href="2026/spectral-barriers/Spectral-Barriers.ipynb" download>Defter</a><a href="2026/spectral-barriers/Spectral-Barriers.zip" download>Kod ve veri (ZIP)</a><a href="2026/spectral-barriers/Spectral-Barriers.pdf">PDF</a><a href="https://github.com/Tihulu/400-Project-METU/tree/main/2026/spectral-barriers/">GitHub</a></div>
+<div><strong>Ders materyalleri</strong><a href="reference.tr.html">Teknik rehber</a><a href="reference.tr.html#guide">Bazdan devreye</a><a href="reference.tr.html#presentation">Güncel sunum · 50 slayt</a></div>
 </div>
 </div></section>
+
+<div class="wrap history-wrap">
+<details id="origins">
+<summary>2022 arşivi · İlk poster, sunum ve düzeltmeler</summary>
+<div class="history-body">
+
+<div class="two-col">
+<div>
+<h2>Aynı yarıçapa dönünce enerji neden değişti?</h2>
+<p>Lisans projemde bir test parçacığının en düşük enerjisini dört kübitle hesapladım. Eğri <i>r</i> = 0,2’de bir tepe yapıyor, sonra düşüyordu. 2026’da basit bir kontrol yaptım. Aynı noktayı iki kez hesaplayıp arada başka bir yarıçap denersem ne olur?</p>
+<p>İlk kod, her yeni ölçek çarpanını bir önceki Hamiltonyene uyguluyordu. Sonuç, yarıçapları hangi sırayla seçtiğime bağlıydı. Ayrıca Pauli katsayıları olması gerekenin iki katıydı. Katsayıları yarıya indirip her defasında aynı kinetik enerji matrisinden başlayınca iki ziyarette de aynı enerji çıkıyor.</p>
+<div class="story-links"><a href="reference.tr.html#runs">İlk eğriyi incele →</a><a href="reference.tr.html#normalization">İki düzeltmeyi sınayalım →</a></div>
+</div>
+<figure class="inset">
+<figcaption>Başlangıç yarıçapına geri dön</figcaption>
+<div class="curves"><span>İlk döngü</span><span>Düzeltilmiş</span></div>
+<svg id="repeat-graph" viewBox="0 0 450 222" role="img"></svg>
+<label for="middle-r">Ara yarıçap <output id="middle-out" for="middle-r"></output></label>
+<input id="middle-r" type="range" min="1" max="39" value="1" step="1">
+<p id="repeat-text" aria-live="polite"></p>
+<p class="fine">Model birimlerinde operatörlerin tam minimumları, M = 5. Çizgiler üç hesabı yapıldıkları sırayla birleştiriyor. Bu kontrolde donanım ölçümü kullanılmadı.</p>
+</figure>
+</div>
+<div class="shelf"><strong>2022 arşivi</strong><a href="https://github.com/Tihulu/400-Project-METU/blob/main/Project%20poster%20400.pdf">İlk poster (PDF)</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf">İlk sunum (PDF)</a><a href="https://github.com/Tihulu/400-Project-METU/tree/main/2022/">Uygulama notları</a><a href="reference.tr.html#ar-oscillator">Osilatör kalibrasyonu</a></div>
+</div></details></div>
 
 </main>
 <footer><div class="wrap">Çağıl Benibol · University of Cologne <a href="#top">Başa dön ↑</a><a href="https://github.com/Tihulu/400-Project-METU">GitHub</a> <a href="licenses.txt">Katkılar</a></div></footer>

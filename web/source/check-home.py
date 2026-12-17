@@ -19,7 +19,14 @@ def exercise(browser, page_name, width):
     page.evaluate("document.fonts.ready")
     assert page.locator("html").get_attribute("lang") == ("tr" if tr else "en")
     assert "2022" in page.locator("#origins").inner_text()
-    assert page.locator("#contents .topic-grid a").count() == 6
+    assert "2022" not in page.locator(".hero").inner_text()
+    assert not page.locator("#origins").evaluate("el=>el.open")
+    assert page.locator(".guide-parts>section:visible").count() == 1
+    assert page.locator("#study").is_visible()
+    sites = page.locator("#contents .topic-grid a").evaluate_all("els=>els.map(a=>a.href)")
+    assert len(set(sites)) == 9
+    paired = page.locator("#papers .pr-site").evaluate_all("els=>els.map(a=>a.href)")
+    assert len(set(paired)) == 7 and set(paired) <= set(sites)
     assert page.locator(".find-list li").count() == 41
     assert page.locator(".find-list li span a").count() == 82
     assert page.locator(".pr-list article").evaluate_all("els=>els.map(x=>x.id)") == [
@@ -34,18 +41,24 @@ def exercise(browser, page_name, width):
     assert page.locator(".find-list li:visible").count() == 41
     page.locator(".fold-list").click()
     page.locator(".hero .primary").click()
-    assert page.url.endswith("#origins")
+    assert page.url.endswith("#contents")
+    page.goto(root + "#origins")
+    page.locator("#middle-r").wait_for(state="visible")
     assert "0.2074" in page.locator("#repeat-text").text_content().replace(",",".")
     page.locator("#middle-r").press("End")
     assert "0.1343" in page.locator("#repeat-text").text_content().replace(",",".")
+    page.locator(".guide-links [href='#thermal-story']").click()
+    page.locator("#mass-scale").wait_for(state="visible")
     assert "6.17" in page.locator("#temp-est").text_content().replace(",",".")
     page.locator("[data-kg]").click()
     assert "?mass=1000000000000" in page.locator("#open-observatory").get_attribute("href")
     assert "University of Cologne" in page.locator("main").text_content()
-    assert page.locator('role=tab').count() == 5
+    assert page.locator('#steps [role=tab]').count() == 5
     assert len(page.evaluate("JSON.parse(document.getElementById('fit-data').textContent)")) == 39
     page.locator(".topic-grid [href='#study']").click()
-    assert page.url.endswith("#study")
+    page.wait_for_url("**#study")
+    # The URL changes before hashchange reveals the selected chapter.
+    page.locator("#study").wait_for(state="visible")
     assert page.locator("#prev").is_disabled()
     for i in range(1, 6):
         assert page.locator("#p" + str(i)).is_visible()
@@ -86,10 +99,13 @@ def exercise(browser, page_name, width):
             page.locator("#views button").nth(1).click()
             assert "10⁻¹⁵" in page.locator("#result").text_content()
         page.locator("#next").click()
-    assert page.url.endswith("#studies")
+    page.wait_for_url("**#geometry-guide")
+    page.locator("#study-shell").wait_for(state="visible")
     assert page.locator("#study-shell a").get_attribute("href").endswith("#geometry")
-    assert page.locator("#studies a.go").count() == 3
+    assert page.locator("#geometry-guide a.go").count() == 3
     assert page.locator("#study-ringdown .go").count() == 1
+    page.locator(".guide-links [href='#new-studies']").click()
+    page.locator("#kn-primary").wait_for(state="visible")
     assert page.locator("#latest-crossover a[href='2026/crossover/index.html']").is_visible()
     assert page.locator("#pdf-crossover").count() == 1
     assert page.locator("#new-studies a[href='2026/spectral-barriers/index.html']").is_visible()
@@ -105,6 +121,8 @@ def exercise(browser, page_name, width):
     assert page.locator("#study-ringdown a[href$='#tracking']").count() == 1
     assert page.locator("#study-ringdown a[href$='#gate-search']").count() == 1
     assert page.locator("#study-ringdown a[href$='#adaptive-search']").count() == 1
+    page.locator(".guide-links [href='#study']").click()
+    page.locator("#p5").wait_for(state="visible")
     page.locator(".langs a:not([aria-current])").click()
     page.wait_for_load_state()
     assert page.locator("#p5").is_visible()
@@ -116,6 +134,8 @@ def exercise(browser, page_name, width):
     for key, count in (("spectral-barriers", spectral_pages), ("energy", 3), ("shell", 8), ("cavities", 6), ("kerr", 4), ("ringdown", 15), ("crossover", 6)):
         page.locator(f"#pdf-{key} .pr-cover").click()
         assert page.locator("#paper-reader").is_visible()
+        assert page.locator("#pr-site").is_visible()
+        assert page.locator("#pr-site").get_attribute("href") == page.locator(f"#pdf-{key} .pr-site").get_attribute("href")
         for j in range(1, count+1):
             page.locator("#pr-page").evaluate("img=>img.decode()")
             assert page.locator("#pr-page").get_attribute("src").endswith(f"-{j}.webp")
@@ -124,6 +144,11 @@ def exercise(browser, page_name, width):
         assert page.locator("#pr-next").is_disabled()
         page.keyboard.press("Escape")
         page.wait_for_url("**#papers")
+    page.locator("#pdf-energy .pr-cover").click()
+    page.locator("#pr-site").click()
+    page.wait_for_url("**#study")
+    assert not page.locator("#paper-reader").is_visible()
+    assert page.locator("#study").is_visible()
     page.goto(root + "#pdf-corrected")
     page.locator("#paper-reader[open]").wait_for()
     assert "Ground-State-Energy.pdf" in page.locator("#pr-pdf").get_attribute("href")

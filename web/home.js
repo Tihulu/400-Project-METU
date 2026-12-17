@@ -11,12 +11,37 @@
   };
   const names = {corrected: 'study', 'pdf-corrected': 'pdf-energy', explore: 'resources',
     'ph-test': 'study', 'ph-steps': 'study', 'ph-start': 'study', hole: 'top'};
+  // Show a single explanation at a time. Existing chapter and figure URLs
+  // select the correct explanation before the browser scrolls to the target.
+  const chapters = [...document.querySelectorAll('.guide-parts > section')];
+  const links = [...document.querySelectorAll('.guide-links a')];
+  function selectChapter(current) {
+    for (const section of chapters) section.hidden = section !== current;
+    for (const link of links) {
+      if (link.hash === '#' + current.id) link.setAttribute('aria-current','location');
+      else link.removeAttribute('aria-current');
+    }
+  }
+  selectChapter($('study'));
   function route() {
     const id = location.hash.slice(1);
     if (!id) return;
+    const target = $(names[id] || id);
+    if (target) {
+      const chapter = target.closest('.guide-parts > section');
+      if (chapter) {
+        selectChapter(chapter);
+        if (chapter === target) $('physics').scrollIntoView();
+        else target.scrollIntoView();
+      }
+      if (id === 'origins') {
+        target.open = true;
+        target.scrollIntoView();
+      }
+    }
     if (Object.hasOwn(names, id)) {
       history.replaceState(null, '', '#' + names[id]);
-      $(names[id]).scrollIntoView();
+      if (!target.closest('.guide-parts')) target.scrollIntoView();
     } else if (!$(id)) {
       // The former long-form guide now has its own page. Keep all calculator parameters.
       location.replace(t('reference.html', 'reference.tr.html') + location.search + location.hash);
@@ -168,7 +193,7 @@
     });
     $('prev').disabled = n === 1;
     $('count').textContent = n + ' / 5';
-    $('next').textContent = (n === 5 ? t('Next studies','Devam çalışmaları') : tabs[n].lastChild.textContent) + ' →';
+    $('next').textContent = (n === 5 ? t('Explore geometry','Geometriyi incele') : tabs[n].lastChild.textContent) + ' →';
     if (focus) {
       const active = tabs[n-1];
       active.focus({preventScroll:true});
@@ -184,7 +209,7 @@
   };
   $('prev').onclick = () => open(step-1);
   $('next').onclick = () => {
-    if (step === 5) { location.hash = 'studies'; $('studies').scrollIntoView(); }
+    if (step === 5) { location.hash = 'geometry-guide'; }
     else open(step+1);
   };
   render(); matrix(); open(step, false);
@@ -246,7 +271,7 @@
     opener.focus({preventScroll:true});
     byId('contents').scrollIntoView();
   }
-  opener.addEventListener('click', () => {
+  for (const link of document.querySelectorAll('a[href="#all-studies"]')) link.addEventListener('click', () => {
     directory.open = true;
     field.focus({preventScroll:true});
     directory.scrollIntoView();
@@ -255,7 +280,7 @@
     if (!directory.open) {
       field.value=''; select.value=''; filter();
     }
-    if (!directory.open || location.hash !== '#all-studies') updateAddress();
+    if (!directory.open || (location.hash !== '#all-studies' && directory.matches(':focus-within'))) updateAddress();
   });
   directory.addEventListener('keydown', e => {
     if (e.key === 'Escape' && directory.open && !field.value) closeList();

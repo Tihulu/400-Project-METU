@@ -27,7 +27,7 @@ for i, row in enumerate(data, 1):
 # Keep both code links and the interactive destination in the HTML itself.
 # Verify the catalogue every time so a new study cannot silently disappear.
 
-subjects = ["«The 2022 project|2022 projesi»", "«Four-qubit VQE|Dört kübitli VQE»",
+subjects = ["«Archive and corrections|Arşiv ve düzeltmeler»", "«Four-qubit VQE|Dört kübitli VQE»",
             "«Geometry and waves|Geometri ve dalgalar»", "«Hawking radiation|Hawking ışınımı»",
             "«Kerr ringdown|Kerr titreşimleri»", "«Quantum advantage|Kuantum avantajı»"]
 catalog = json.loads((REPO / "walkthroughs/catalog.json").read_text(encoding="utf-8"))
@@ -48,7 +48,9 @@ for path, (chapter, title_tr, en, tr, keywords) in routes.items():
         f'<span><a href="{base}.ipynb" aria-label="{title} · Jupyter">.ipynb</a>'
         f'<a href="{base}.py" aria-label="{title} · Python">.py</a></span></li>')
 options, directory = [], []
-for n, (subject, items) in enumerate(zip(subjects, groups), 1):
+# Keep the records of the original project available at the end of the list.
+for n in (2, 3, 4, 5, 6, 1):
+    subject, items = subjects[n-1], groups[n-1]
     assert items
     options.append(f'<option value="{n}">{subject} ({len(items)})</option>')
     directory.append(f'<div data-topic="{n}"><h3>{subject}</h3><ul>' + "\n".join(items) + '</ul></div>')
@@ -56,6 +58,23 @@ for n, (subject, items) in enumerate(zip(subjects, groups), 1):
 template = (SRC / "home.in").read_text(encoding="utf-8")
 for part in ("contents", "origins", "radiation", "reader", "library-links"):
     template = template.replace("@" + part, (SRC / (part + ".in")).read_text(encoding="utf-8"))
+# A study and its paper always point to the same interactive destination.
+sites = {
+    "energy": "#study",
+    "shell": "lab/«index|tr».html#geometry",
+    "cavities": "2026/cavities/index.html«|?lang=tr»",
+    "kerr": "2026/«index|tr».html",
+    "hawking": "reference«|.tr».html#hawking-lab",
+    "observatory": "observatory/«index|tr».html",
+    "ringdown": "2026/ringdown/«index|tr».html",
+    "crossover": "2026/crossover/index.html",
+    "spectral-barriers": "2026/spectral-barriers/index.html",
+}
+for key, destination in sites.items():
+    token = f"@site({key})"
+    assert template.count(token) == (1 if key in {"hawking", "observatory"} else 2), key
+    template = template.replace(token, destination)
+assert "@site(" not in template
 template = template.replace("@directory", "\n".join(directory)).replace("@options", "".join(options))
 template = template.replace("@count", str(len(records)))
 template = template.replace("@fits", json.dumps(data, separators=(",", ":"), allow_nan=False))
