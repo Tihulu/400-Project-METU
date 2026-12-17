@@ -4,22 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Particles and waves in curved space · Çağıl Benibol</title>
-<meta name="description" content="Explore seven studies of particles and waves near black holes. Compare Kerr ringdown with GW250114 and test the cost of quantum searches for Kerr–Newman modes.">
+<meta name="description" content="Explore black hole physics from the 2022 particle experiment to Hawking radiation, Kerr ringdown and quantum algorithms. Find all 41 studies, papers and notebooks.">
 <meta name="author" content="Çağıl Benibol">
 <link rel="alternate" hreflang="en" href="index.html">
 <link rel="alternate" hreflang="tr" href="tr.html">
 <link rel="icon" href="orbit.svg">
 <link rel="stylesheet" href="type.css?v=78976a05f248b20d">
-<link rel="stylesheet" href="home.css?v=bba8f19a393220f1">
-<link rel="stylesheet" href="reader.css?v=0a78f171e822d7e7">
-<script defer src="home.js?v=1ab005ff68b8fcca"></script>
+<link rel="stylesheet" href="home.css?v=a446cba4d51792cd">
+<link rel="stylesheet" href="reader.css?v=936639410bc554dc">
+<script defer src="home.js?v=c7a1267af56d365c"></script>
 <script defer src="reader.js?v=0bd3537bdd37b241"></script>
 </head>
 <body id="top">
-<a class="skip" href="#study">Skip to the experiment</a>
+<a class="skip" href="#contents">Skip to topics</a>
 <header><div class="wrap bar">
 <a class="brand" href="#top"><img src="orbit.svg" width="38" height="38" alt="">Curved Space</a>
-<nav id="menu" aria-label="Navigation"><a href="#new-studies">New studies</a><a href="#study">Experiment</a><a href="#papers">Papers</a><a class="source-link" href="source-code/index.html" hreflang="en">Step-by-step code</a><a href="#resources">Resources</a></nav>
+<nav id="menu" aria-label="Navigation"><a href="#contents">Studies</a><a href="#study">Experiment</a><a href="#new-studies">Latest research</a><a href="#papers">Papers</a><a class="source-link" href="#resources">Code &amp; data</a></nav>
 <div class="tools"><div class="langs"><a hreflang="en" lang="en" href="index.html" aria-label="English">EN</a><a hreflang="tr" lang="tr" href="tr.html" aria-label="Türkçe">TR</a></div>
 <button id="burger" aria-controls="menu" aria-expanded="false" aria-label="Menu"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 6H22M2 12H22M2 18H22"/></svg></button></div>
 </div></header>
@@ -27,86 +27,125 @@
 <section class="hero">
 <div class="sky"><img src="schwarzschild.webp" fetchpriority="high" alt=""></div>
 <div class="wrap"><div class="lead">
-<div class="eyebrow"><span></span><bdi lang="en">University of Cologne</bdi> · Physics</div>
+<div class="eyebrow"><span></span>Black hole physics · 2022–2026</div>
 <h1>Particles &amp; waves<br><em>in curved space</em></h1>
-<p>How does a black hole ring after a merger? Explore seven studies from a particle in curved space to quantum searches for the modes of a charged black hole.</p>
-<div class="actions"><a class="btn primary" href="#study">Start with the particle</a><a class="btn kn-action" href="2026/spectral-barriers/index.html" hreflang="en">New · Kerr–Newman</a></div>
-<p class="author">Çağıl Benibol <span>·</span> <a href="papers/Ground-State-Energy.pdf" data-read-paper="energy">Read the first paper</a> <span>·</span><a class="source-link" href="source-code/index.html" hreflang="en">Python &amp; Jupyter</a></p>
+<p>How does gravity change a particle’s energy? Follow the experiments from four qubits to Hawking radiation and the vibrations of a black hole.</p>
+<div class="actions"><a class="btn primary" href="#origins">Start in 2022</a><a class="btn" href="#contents">Browse all studies</a></div>
+<p class="author">Çağıl Benibol <span>·</span> <bdi lang="en">University of Cologne</bdi></p>
 </div></div></section>
-<section id="new-studies" aria-labelledby="latest"><div class="wrap">
-<div class="new-head"><h2 id="latest" class="eyebrow"><span></span>New studies</h2><a href="#studies">How they connect</a></div>
-<article id="latest-spectral" aria-labelledby="kn-title">
-  <div class="kn-copy">
-    <p class="kn-kicker">Latest research · Kerr–Newman</p>
-    <h3 id="kn-title">Can a shorter circuit still find the right mode?</h3>
-    <p>We studied two families of vibrations in a rotating, charged black hole. At six new spins, we tested a separate quantum filter setup for each family.</p>
-    <p>The average search needed <strong>31.8% fewer logical CNOT gates</strong> in our model. At 1% tolerance the success rate fell for gravity-led modes and rose for electromagnetic-led modes. The simulations show no quantum advantage.</p>
-    <div class="rd-links cross-actions">
-      <a class="btn primary" href="2026/spectral-barriers/index.html" hreflang="en">Explore Kerr–Newman</a>
-      <a href="2026/spectral-barriers/Spectral-Barriers.pdf" data-read-paper="spectral-barriers">Read the paper</a>
-      <a href="2026/spectral-barriers/Spectral-Barriers.zip" download>Code &amp; data (ZIP)</a>
-    </div>
-  </div>
-  <div class="kn-results" role="group" aria-labelledby="kn-limit">
-    <strong id="kn-limit">Error limit</strong>
-    <input id="kn-main" type="radio" name="kn-limit" checked aria-controls="kn-primary"><label for="kn-main">1%</label>
-    <input id="kn-tight" type="radio" name="kn-limit" aria-controls="kn-strict"><label for="kn-tight">0.1%</label>
-    <div class="kn-legend"><span>Baseline</span><span>By mode family</span></div>
-    <div class="kn-data" aria-live="polite" aria-atomic="true">
-      <div id="kn-primary">
-        <div class="kn-row">
-          <div>Gravity-led<strong class="loss">−15</strong></div>
-          <div class="kn-bar"><span class="kn-sr">Baseline </span><i style="--hits:269"></i>269</div>
-          <div class="kn-bar kn-second"><span class="kn-sr">By mode family </span><i style="--hits:254"></i>254</div>
-        </div>
-        <div class="kn-row">
-          <div>Electromagnetic-led<strong class="gain">+27</strong></div>
-          <div class="kn-bar"><span class="kn-sr">Baseline </span><i style="--hits:255"></i>255</div>
-          <div class="kn-bar kn-second"><span class="kn-sr">By mode family </span><i style="--hits:282"></i>282</div>
-        </div>
-      </div>
-      <div id="kn-strict">
-        <div class="kn-row">
-          <div>Gravity-led<strong class="gain">+16</strong></div>
-          <div class="kn-bar"><span class="kn-sr">Baseline </span><i style="--hits:32"></i>32</div>
-          <div class="kn-bar kn-second"><span class="kn-sr">By mode family </span><i style="--hits:48"></i>48</div>
-        </div>
-        <div class="kn-row">
-          <div>Electromagnetic-led<strong class="gain">+52</strong></div>
-          <div class="kn-bar"><span class="kn-sr">Baseline </span><i style="--hits:42"></i>42</div>
-          <div class="kn-bar kn-second"><span class="kn-sr">By mode family </span><i style="--hits:94"></i>94</div>
-        </div>
-      </div>
-    </div>
-    <p class="kn-note">Hits require the intended family and both frequency and separation constant within tolerance. Each row shows hits out of 288 searches per method.</p>
-    <p class="kn-method">6 qubits · QSP · Five-point search · NumPy simulation · 100 × 64 shots per search</p>
-  </div>
-</article>
-<article class="crossover-feature" id="latest-crossover">
-<div><p class="cross-kicker">Previous study · Kerr ringdown</p>
-<h3>Where does the circuit crossover occur?</h3>
-<p>Scaling from four to 64 radial amplitudes, we tested a three-band block encoding that avoids SVD. At 32 rows its CNOT count first beats the dense circuit. Larger quantum searches still struggle to reach the intended Kerr mode.</p>
-<div class="rd-links cross-actions"><a class="btn primary" href="2026/crossover/index.html">Explore the crossover</a><a href="#pdf-crossover" data-read-paper="crossover">Read the paper</a><a href="2026/crossover/Kerr-Crossover.zip" download>Code &amp; data (ZIP)</a></div>
+<section id="contents" aria-labelledby="topics-heading"><div class="wrap">
+<div class="index-head">
+<h2 id="topics-heading">Explore by topic</h2>
+<a class="find-link" href="#all-studies"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>Search all 41 studies</a>
 </div>
-<div class="cross-result"><p class="cross-kicker">64 retained amplitudes · Encoder only</p>
-<div class="cross-number">1,847 <span>→</span> 464<small>CNOT</small></div>
-<div class="cross-bars" role="img" aria-label="Dense encoding 1,847 CNOTs, sparse encoding 464 CNOTs"><div></div><div></div></div>
-<p class="cross-kicker">74.9% fewer CNOT gates</p>
-<p>1,440 ideal count-driven searches and 20 compiled Aer checks; no end-to-end quantum speedup demonstrated.</p></div>
-</article>
-<div class="new-links">
-<a href="lab/index.html#geometry" class="shell-link"><svg viewBox="0 0 56 52" aria-hidden="true"><circle cx="27" cy="26" r="20"/><circle cx="27" cy="26" r="11"/><circle cx="27" cy="26" r="3" fill="currentColor"/><path d="M37 20l7-5m-8 2 1 4 4 1m-1-8 5 1-1 5"/></svg>
-<span><strong>Spherical shell</strong><small>Move two walls at fixed width.</small></span></a>
-<a href="2026/cavities/index.html" class="waves-link"><svg viewBox="0 0 56 52" aria-hidden="true"><path d="M5 8v36M51 8v36M5 26Q16 -3 28 26T51 26"/><path opacity=".6" d="M5 26Q12 48 20 26T36 26T51 26M5 26h46" stroke-dasharray="3 3"/></svg>
-<span><strong>Wave modes</strong><small>Tell geometries apart by frequency.</small></span></a>
-<a href="2026/index.html" class="spin-link"><svg viewBox="0 0 56 52" aria-hidden="true"><circle cx="28" cy="26" r="14"/><g transform="rotate(-22 28 26)"><ellipse cx="28" cy="26" rx="26" ry="7"/><path d="M26 15l6 4-6 4M30 29l-6 4 6 4M28 1v10m0 30v10"/></g></svg>
-<span><strong>Kerr rotation</strong><small>Reverse the particle’s motion.</small></span></a>
-<a href="2026/ringdown/index.html" class="ring-link"><svg viewBox="0 0 56 52" aria-hidden="true"><path d="M1 26H55" opacity=".35"/><path d="M1 26C4 0 6 0 9 26S14 43 17 26S22 15 25 26S30 33 33 26S38 21 41 26S46 29 49 26S52 25 55 26"/></svg>
-<span><strong>Kerr ringdown</strong><small>Compare 26 and 15 CNOT gates.</small></span></a>
-</div></div></section>
+<ol class="topic-grid">
+<li><a href="#origins">
+<svg viewBox="0 0 66 64" aria-hidden="true"><path opacity=".5" d="M8 5v48h53M8 40h52M8 27h52M8 14h52" stroke-width="1"/><path d="M9 29 18 13 27 16 36 26 45 39 55 48" stroke-dasharray="3 4"/><path d="M9 9Q14 21 24 28T58 38"/><circle cx="18" cy="13" r="3" fill="currentColor"/></svg>
+<span><b>The 2022 project</b><small>Why did the first energy curve peak?</small></span></a></li>
+<li><a href="#study">
+<svg viewBox="0 0 66 64" aria-hidden="true"><path d="M3 11h10m14 0h36M3 25h60M3 39h60M3 53h38m14 0h8M34 11v28M20 25v28"/><rect x="13" y="5" width="14" height="12" rx="2"/><rect x="41" y="47" width="14" height="12" rx="2"/><circle cx="34" cy="39" r="5"/><circle cx="20" cy="53" r="5"/><g fill="currentColor"><circle cx="34" cy="11" r="2"/><circle cx="20" cy="25" r="2"/></g></svg>
+<span><b>Four-qubit VQE</b><small>Build the Hamiltonian and find its lowest energy.</small></span></a></li>
+<li><a href="#studies">
+<svg viewBox="0 0 66 64" aria-hidden="true"><circle cx="32" cy="32" r="23"/><circle cx="32" cy="32" r="13"/><circle cx="32" cy="32" r="3" fill="currentColor"/><ellipse cx="32" cy="32" rx="31" ry="9" transform="rotate(-32 32 32)" opacity=".7"/><path d="M52 11l7 1-3 6"/></svg>
+<span><b>Geometry and waves</b><small>Move the walls, compare waves and reverse the motion.</small></span></a></li>
+<li><a href="#thermal-story">
+<svg viewBox="0 0 66 64" aria-hidden="true"><path d="M7 6v47h54" opacity=".55"/><path d="M7 53C15 53 16 10 24 10S34 53 60 53"/><path d="M7 53C20 53 24 23 33 23S43 53 61 53" opacity=".7"/><path d="M7 53C30 53 33 34 44 34S53 53 61 53" opacity=".5"/></svg>
+<span><b>Hawking radiation</b><small>How does mass change what a telescope could see?</small></span></a></li>
+<li><a href="#study-ringdown">
+<svg viewBox="0 0 66 64" aria-hidden="true"><path d="M2 32H64" opacity=".35"/><path d="M2 32C5 0 9 0 13 32S20 51 24 32S31 17 35 32S42 43 46 32S53 26 57 32T64 32"/><path d="M4 5Q27 26 64 29M4 59Q27 38 64 35" opacity=".5" stroke-dasharray="2 4"/></svg>
+<span><b>Kerr ringdown</b><small>Follow two fading modes after the GW250114 merger.</small></span></a></li>
+<li><a href="#new-studies">
+<svg viewBox="0 0 66 64" aria-hidden="true"><g opacity=".55"><path d="M7 6v47h54M11 45 58 11" stroke-dasharray="2 4"/></g><path d="M8 44Q36 44 56 6M8 48 57 26"/><circle cx="36" cy="35.5" r="3.1" fill="currentColor"/></svg>
+<span><b>Quantum advantage</b><small>Do smaller circuits make the search faster?</small></span></a></li>
+</ol>
+<div class="quick-paths">
+<a href="reference.html">Technical guide</a>
+<a href="lab/index.html">Laboratory</a>
+<a href="observatory/index.html">Observatory</a>
+<a href="reference.html#presentation">Slides</a>
+<a href="source-code/index.html" hreflang="en">Python &amp; Jupyter</a>
+</div>
+<details id="all-studies">
+<summary>All 41 studies</summary>
+<div class="finder">
+<div class="filter-row">
+<input type="search" id="find-study" aria-label="Find a study" placeholder="Search by title or topic…" autocomplete="off">
+<select id="choose-topic" aria-label="Filter by topic"><option value="">All topics</option><option value="1">The 2022 project (7)</option><option value="2">Four-qubit VQE (7)</option><option value="3">Geometry and waves (7)</option><option value="4">Hawking radiation (12)</option><option value="5">Kerr ringdown (1)</option><option value="6">Quantum advantage (7)</option></select>
+<button type="button" class="reset-find" hidden>Clear</button>
+</div>
+<p class="find-help"><span id="find-count" role="status">41 / 41</span> Select a title to open its experiment or research notes. Code is in English.</p>
+<div class="find-list"><div data-topic="1"><h3>The 2022 project</h3><ul><li data-terms="history/workingcopyofharmonicosc.py 2022 METU ODTÜ oscillator ground state taban enerjisi Harmonic oscillator calibration Harmonik osilatörle kalibrasyon Reconstruct the calibration in a finite basis and inspect the truncation error."><a href="reference.html#ar-oscillator">Harmonic oscillator calibration</a><span><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/history/workingcopyofharmonicosc.ipynb" aria-label="Harmonic oscillator calibration · Jupyter">.ipynb</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/history/workingcopyofharmonicosc.py" aria-label="Harmonic oscillator calibration · Python">.py</a></span></li>
+<li data-terms="history/Qiskit-Pauli_decomposing.py 2022 Qiskit decomposition matrix trace matris izi ayrıştırma Reconstructing Pauli coefficients Pauli katsayılarının yeniden hesaplanması Derive the operator expansion from traces and check the reconstructed matrix."><a href="reference.html#equations">Reconstructing Pauli coefficients</a><span><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/history/Qiskit-Pauli_decomposing.ipynb" aria-label="Reconstructing Pauli coefficients · Jupyter">.ipynb</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/history/Qiskit-Pauli_decomposing.py" aria-label="Reconstructing Pauli coefficients · Python">.py</a></span></li>
+<li data-terms="history/hawkingradipytsim.py 2022 Schwarzschild source mass radius kütle yarıçap The original simulation revisited İlk simülasyona dönüş Revisit the legacy calculation offline and compare the old update with its corrected form."><a href="reference.html#model">The original simulation revisited</a><span><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/history/hawkingradipytsim.ipynb" aria-label="The original simulation revisited · Jupyter">.ipynb</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/history/hawkingradipytsim.py" aria-label="The original simulation revisited · Python">.py</a></span></li>
+<li data-terms="notebooks/radius-study.py 2022 poster peak SLSQP Aer arşiv tepe grafiği Auditing the original radius scan İlk yarıçap taramasının incelenmesi Trace the historical plots through the optimizer, the grid and the scattering extension."><a href="reference.html#runs">Auditing the original radius scan</a><span><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/radius-study.ipynb" aria-label="Auditing the original radius scan · Jupyter">.ipynb</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/radius-study.py" aria-label="Auditing the original radius scan · Python">.py</a></span></li>
+<li data-terms="notebooks/normalization.py 2022 correction Pauli 1/2 normalization düzeltme çarpan tarama sırası The missing factor of two Eksik ½ çarpanı Test coefficient normalization and the accumulated radius update independently."><a href="reference.html#normalization">The missing factor of two</a><span><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/normalization.ipynb" aria-label="The missing factor of two · Jupyter">.ipynb</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/normalization.py" aria-label="The missing factor of two · Python">.py</a></span></li>
+<li data-terms="notebooks/hamiltonian-check.py Eq 5 11 12 Fourier Pauli Hamiltonian denklem sıfır kütle Which Hamiltonian is being measured? Hangi Hamiltonyen ölçülüyor? Check the Fourier transform, the original coefficients and the zero-mass control."><a href="reference.html#simulation-map">Which Hamiltonian is being measured?</a><span><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/hamiltonian-check.ipynb" aria-label="Which Hamiltonian is being measured? · Jupyter">.ipynb</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/hamiltonian-check.py" aria-label="Which Hamiltonian is being measured? · Python">.py</a></span></li>
+<li data-terms="examples/phys400/two-scripts.py 2022 graduation thesis METU ODTÜ lisans projesi poster osilatör The two 2022 programs revisited 2022’deki iki programın yeniden incelenmesi Rebuild the original particle and oscillator calculations with explicit controls."><a href="#origins">The two 2022 programs revisited</a><span><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/examples/phys400/two-scripts.ipynb" aria-label="The two 2022 programs revisited · Jupyter">.ipynb</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/examples/phys400/two-scripts.py" aria-label="The two 2022 programs revisited · Python">.py</a></span></li></ul></div>
+<div data-topic="2"><h3>Four-qubit VQE</h3><ul><li data-terms="study/Ground-State-Energy.py Schwarzschild VQE 39 radii four qubits dört kübit temel durum Ground-state energy at fixed radius Sabit yarıçapta taban durum enerjisi Derive the kinetic matrix and verify the corrected four-qubit energy at 39 radii."><a href="#study">Ground-state energy at fixed radius</a><span><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/study/Ground-State-Energy.ipynb" aria-label="Ground-state energy at fixed radius · Jupyter">.ipynb</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/study/Ground-State-Energy.py" aria-label="Ground-state energy at fixed radius · Python">.py</a></span></li>
+<li data-terms="notebooks/bases-to-device.py Fourier Pauli Qiskit bit order hardware donanım ölçüm From a change of basis to a circuit Baz değişiminden kuantum devresine Transform states, project Pauli terms and check bit order on a simulated processor."><a href="reference.html#guide">From a change of basis to a circuit</a><span><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/bases-to-device.ipynb" aria-label="From a change of basis to a circuit · Jupyter">.ipynb</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/bases-to-device.py" aria-label="From a change of basis to a circuit · Python">.py</a></span></li>
+<li data-terms="notebooks/VQE.py variational SLSQP SPSA qubits optimizer varyasyonel optimizasyon The four-qubit VQE calculation Dört kübitli VQE hesabı Derive the commuting energy scores and compare SLSQP with SPSA."><a href="reference.html#optimizers">The four-qubit VQE calculation</a><span><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/VQE.ipynb" aria-label="The four-qubit VQE calculation · Jupyter">.ipynb</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/VQE.py" aria-label="The four-qubit VQE calculation · Python">.py</a></span></li>
+<li data-terms="notebooks/radial-targets.py VQE five fits Hamiltonian flat space düz uzay karşılaştırma Five radial energy targets Yarıçapa bağlı beş enerji hedefi Reset the optimizer, compare shot estimates and switch off the source."><a href="reference.html#check">Five radial energy targets</a><span><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/radial-targets.ipynb" aria-label="Five radial energy targets · Jupyter">.ipynb</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/radial-targets.py" aria-label="Five radial energy targets · Python">.py</a></span></li>
+<li data-terms="notebooks/variable-width.py 4 8 qubits Lanczos encoding dört sekiz kodlama Growing the quantum register Kübit sayısını artırmak Compare four to eight qubits and examine how the encoding changes the Hamiltonian."><a href="reference.html#lanczos">Growing the quantum register</a><span><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/variable-width.ipynb" aria-label="Growing the quantum register · Jupyter">.ipynb</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/variable-width.py" aria-label="Growing the quantum register · Python">.py</a></span></li>
+<li data-terms="lab/budget.py shots optimizer planning training errors ölçüm optimizasyon hata Where to spend the next shots Ölçüm bütçesi nasıl dağıtılmalı? Separate discretization, training and measurement errors in a fixed budget."><a href="lab/index.html#optimizer-lab">Where to spend the next shots</a><span><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/lab/budget.ipynb" aria-label="Where to spend the next shots · Jupyter">.ipynb</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/lab/budget.py" aria-label="Where to spend the next shots · Python">.py</a></span></li>
+<li data-terms="notebooks/quantum-bridge.py circuit counts simulator Aer hardware devre sayım donanım From a web experiment to Qiskit Tarayıcıdaki deneyden Qiskit’e Decode two experiment settings and verify energies, occupations and shot errors."><a href="reference.html#quantum-bridge">From a web experiment to Qiskit</a><span><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/quantum-bridge.ipynb" aria-label="From a web experiment to Qiskit · Jupyter">.ipynb</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/quantum-bridge.py" aria-label="From a web experiment to Qiskit · Python">.py</a></span></li></ul></div>
+<div data-topic="3"><h3>Geometry and waves</h3><ul><li data-terms="notebooks/hamiltonian.py metric Schwarzschild geometry lapse metrik geometri dördüncü kök From the action to the Hamiltonian Eylemden Hamiltonyene Use the spatial metric and lapse, then solve a shell problem in two coordinates."><a href="reference.html#hamiltonian">From the action to the Hamiltonian</a><span><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/hamiltonian.ipynb" aria-label="From the action to the Hamiltonian · Jupyter">.ipynb</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/hamiltonian.py" aria-label="From the action to the Hamiltonian · Python">.py</a></span></li>
+<li data-terms="notebooks/particle.py electron proton free fall redshift elektron serbest düşüş kırmızıya kayma Local and conserved particle energy Parçacığın yerel ve korunan enerjisi Compare free fall and static preparations, then simulate a redshift measurement."><a href="lab/index.html#particle-lab">Local and conserved particle energy</a><span><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/particle.ipynb" aria-label="Local and conserved particle energy · Jupyter">.ipynb</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/particle.py" aria-label="Local and conserved particle energy · Python">.py</a></span></li>
+<li data-terms="lab/walkthrough.py spherical shell VQE proper width küresel kabuk öz genişlik A particle between two walls İki duvar arasında bir parçacık Construct the radial operator, change the wall position and compare with a flat shell."><a href="lab/index.html#geometry">A particle between two walls</a><span><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/lab/walkthrough.ipynb" aria-label="A particle between two walls · Jupyter">.ipynb</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/lab/walkthrough.py" aria-label="A particle between two walls · Python">.py</a></span></li>
+<li data-terms="notebooks/modes.py sampling shell sine projection kabuk örnekleme izdüşüm Four modes or sixteen positions? Dört mod mu, on altı konum mu? Project a shell Hamiltonian and diagnose a missing site in sampled subspaces."><a href="reference.html#sampling">Four modes or sixteen positions?</a><span><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/modes.ipynb" aria-label="Four modes or sixteen positions? · Jupyter">.ipynb</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/modes.py" aria-label="Four modes or sixteen positions? · Python">.py</a></span></li>
+<li data-terms="lab/extended.py resolution shell qubits grid Hawking radiation çözünürlük örgü Shell geometry and radiation Kabuk geometrisi ve ışıma Trace grid convergence, measured energies and the separate radiation model."><a href="lab/index.html#resolution">Shell geometry and radiation</a><span><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/lab/extended.ipynb" aria-label="Shell geometry and radiation · Jupyter">.ipynb</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/lab/extended.py" aria-label="Shell geometry and radiation · Python">.py</a></span></li>
+<li data-terms="2026/PHYS400-2026.py standing waves VQE VQD SSVQE cavity duran dalga rezonans Waves in spherical cavities Küresel boşluklarda dalgalar Solve for standing waves and compare geometry recovery, VQE, VQD and SSVQE."><a href="2026/cavities/index.html">Waves in spherical cavities</a><span><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/2026/PHYS400-2026.ipynb" aria-label="Waves in spherical cavities · Jupyter">.ipynb</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/2026/PHYS400-2026.py" aria-label="Waves in spherical cavities · Python">.py</a></span></li>
+<li data-terms="2026/kerr/Kerr-VQE.py rotation angular momentum VQE spin dönme açısal momentum A particle in Kerr spacetime Kerr uzayzamanında bir parçacık Resolve rotation and angular momentum effects with a finite box and a four-mode projection."><a href="2026/index.html">A particle in Kerr spacetime</a><span><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/2026/kerr/Kerr-VQE.ipynb" aria-label="A particle in Kerr spacetime · Jupyter">.ipynb</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/2026/kerr/Kerr-VQE.py" aria-label="A particle in Kerr spacetime · Python">.py</a></span></li></ul></div>
+<div data-topic="4"><h3>Hawking radiation</h3><ul><li data-terms="notebooks/horizon-qft.py Hawking QFT horizon temperature Fourier kuantum alan sıcaklık Thermal ratios from the horizon Olay ufkundan ısıl oranlara Relate the near-horizon calculation to the outgoing occupation and flux."><a href="reference.html#hl-ray">Thermal ratios from the horizon</a><span><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/horizon-qft.ipynb" aria-label="Thermal ratios from the horizon · Jupyter">.ipynb</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/horizon-qft.py" aria-label="Thermal ratios from the horizon · Python">.py</a></span></li>
+<li data-terms="notebooks/squeezing.py Hawking squeezing entanglement vakum sıkıştırma dolanıklık Pair creation from the vacuum Vakumdan parçacık çifti üretimi Simulate a truncated two-mode squeezed state and check the reduced distribution."><a href="reference.html#hl-pair">Pair creation from the vacuum</a><span><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/squeezing.ipynb" aria-label="Pair creation from the vacuum · Jupyter">.ipynb</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/squeezing.py" aria-label="Pair creation from the vacuum · Python">.py</a></span></li>
+<li data-terms="notebooks/hawking-vqe.py Hawking thermal bosons occupation VQE bozon doluluk Thermal mode preparation Isıl modun hazırlanması Construct a finite bosonic mode and compare the six-qubit preparation with its thermal target."><a href="reference.html#thermal-vqe">Thermal mode preparation</a><span><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/hawking-vqe.ipynb" aria-label="Thermal mode preparation · Jupyter">.ipynb</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/hawking-vqe.py" aria-label="Thermal mode preparation · Python">.py</a></span></li>
+<li data-terms="notebooks/thermal-optimizers.py Hawking thermal SPSA Rotosolve optimizer shots ısıl ölçüm Optimizers at fixed shot budget Sabit ölçüm bütçesinde optimizasyon Separate the shots used to train the state from the independent final readout."><a href="reference.html#hl-fit">Optimizers at fixed shot budget</a><span><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/thermal-optimizers.ipynb" aria-label="Optimizers at fixed shot budget · Jupyter">.ipynb</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/thermal-optimizers.py" aria-label="Optimizers at fixed shot budget · Python">.py</a></span></li>
+<li data-terms="notebooks/wave-packet.py Hawking transmission greybody barrier gri cisim geçirgenlik potansiyel Scattering a wave packet Dalga paketinin saçılması Propagate a localized packet and track how much crosses the potential barrier."><a href="reference.html#packet-lab">Scattering a wave packet</a><span><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/wave-packet.ipynb" aria-label="Scattering a wave packet · Jupyter">.ipynb</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/wave-packet.py" aria-label="Scattering a wave packet · Python">.py</a></span></li>
+<li data-terms="notebooks/measurements.py Hawking shot noise counts readout spectrum ölçüm gürültü sayım spektrum How sampling affects the spectrum Örnekleme tayfı nasıl etkiler? Track measurement noise, readout bias and the resulting change in band power."><a href="reference.html#measurements">How sampling affects the spectrum</a><span><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/measurements.ipynb" aria-label="How sampling affects the spectrum · Jupyter">.ipynb</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/measurements.py" aria-label="How sampling affects the spectrum · Python">.py</a></span></li>
+<li data-terms="further/peak_vqe.py Hawking photon number VQE Aer shots foton sayısı doluluk Photon peak training and readout Foton tayfının tepesinde eğitim ve ölçüm Fit the circuit at the photon peak and compare with a direct preparation."><a href="observatory/index.html?mass=1.98840987069805e31#st-budget">Photon peak training and readout</a><span><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/further/peak_vqe.ipynb" aria-label="Photon peak training and readout · Jupyter">.ipynb</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/further/peak_vqe.py" aria-label="Photon peak training and readout · Python">.py</a></span></li>
+<li data-terms="lab/modes.py Hawking source photon counts distance flux kaynak uzaklık akı Modes and photon spectra Modlar ve foton tayfları Follow how field modes and source parameters affect predicted photon counts."><a href="lab/index.html#diagnostics">Modes and photon spectra</a><span><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/lab/modes.ipynb" aria-label="Modes and photon spectra · Jupyter">.ipynb</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/lab/modes.py" aria-label="Modes and photon spectra · Python">.py</a></span></li>
+<li data-terms="notebooks/sky.py Hawking primordial black holes PBH gamma EGRET akı gama ışını Gamma rays from primordial black holes İlksel kara deliklerden gama ışınları Compare the predicted flux and published telescope bands under explicit source assumptions."><a href="reference.html#sky-lab">Gamma rays from primordial black holes</a><span><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/sky.ipynb" aria-label="Gamma rays from primordial black holes · Jupyter">.ipynb</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/sky.py" aria-label="Gamma rays from primordial black holes · Python">.py</a></span></li>
+<li data-terms="notebooks/stellar.py Hawking stellar mass Gaia BH3 Sgr A* sıcaklık gözlem Stellar black holes Yıldız kütleli kara delikler Translate a stellar mass into a temperature, characteristic energy and observing scale."><a href="lab/index.html#observations">Stellar black holes</a><span><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/stellar.ipynb" aria-label="Stellar black holes · Jupyter">.ipynb</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/stellar.py" aria-label="Stellar black holes · Python">.py</a></span></li>
+<li data-terms="notebooks/observatory.py Hawking observatory OGLE EGRET microlensing teleskop mikro merceklenme A multiwavelength observatory Farklı dalga boylarında gözlemevi Locate the photon peak, choose an observing band and compare population constraints."><a href="observatory/index.html">A multiwavelength observatory</a><span><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/observatory.ipynb" aria-label="A multiwavelength observatory · Jupyter">.ipynb</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/observatory.py" aria-label="A multiwavelength observatory · Python">.py</a></span></li>
+<li data-terms="notebooks/source-bands.py Hawking Sgr A* M87 Gaia BH3 telescope spectrum teleskop tayf Source and instrument bands Kaynaklar ve gözlem bantları Compare the Hawking scale with measured source bands and their physical origins."><a href="observatory/index.html?mass=8.54419721439e36#source-bands">Source and instrument bands</a><span><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/source-bands.ipynb" aria-label="Source and instrument bands · Jupyter">.ipynb</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/notebooks/source-bands.py" aria-label="Source and instrument bands · Python">.py</a></span></li></ul></div>
+<div data-topic="5"><h3>Kerr ringdown</h3><ul><li data-terms="2026/ringdown/Ringdown.py GW250114 QNM 220 221 222 Leaver VQE ancilla gravitational waves yardımcı kübit kütleçekim dalgaları sönüm Kerr ringdown with two and three qubits İki ve üç kübit ile Kerr titreşimleri Follow the 220 and 221 branches, compare readouts and replay noisy and adaptive searches."><a href="2026/ringdown/index.html">Kerr ringdown with two and three qubits</a><span><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/2026/ringdown/Ringdown.ipynb" aria-label="Kerr ringdown with two and three qubits · Jupyter">.ipynb</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/2026/ringdown/Ringdown.py" aria-label="Kerr ringdown with two and three qubits · Python">.py</a></span></li></ul></div>
+<div data-topic="6"><h3>Quantum advantage</h3><ul><li data-terms="2026/crossover/Crossover.py Kerr QNM CNOT SVD quantum advantage kuantum avantajı kapı sayısı Circuit crossover Devre maliyetlerinin kesiştiği eşik Count gates in dense and sparse encoders and test whether a smaller circuit improves recovery."><a href="2026/crossover/index.html">Circuit crossover</a><span><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/2026/crossover/Crossover.ipynb" aria-label="Circuit crossover · Jupyter">.ipynb</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/2026/crossover/Crossover.py" aria-label="Circuit crossover · Python">.py</a></span></li>
+<li data-terms="pilots/Kerr-Advantage.py QNM preprocessing classical pilot quantum advantage klasik ön işleme kuantum avantajı Reducing a Kerr search Kerr mod aramasının sadeleştirilmesi Separate the cost of classical preprocessing from the remaining measurement problem."><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/pilots/Kerr-Advantage.ipynb">Reducing a Kerr search</a><span><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/pilots/Kerr-Advantage.ipynb" aria-label="Reducing a Kerr search · Jupyter">.ipynb</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/pilots/Kerr-Advantage.py" aria-label="Reducing a Kerr search · Python">.py</a></span></li>
+<li data-terms="pilots/Coupled-QNM.py dCS QNM Schur complement pilot bağlı alanlar tümleyen Coupled perturbations Birbirine bağlı pertürbasyonlar Test a two-field recurrence with a classical Schur complement and sampled readout."><a href="https://github.com/Tihulu/400-Project-METU/blob/main/2026/research-notes/2026-12-17/LAB-NOTES.md#before-the-new-experiments">Coupled perturbations</a><span><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/pilots/Coupled-QNM.ipynb" aria-label="Coupled perturbations · Jupyter">.ipynb</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/pilots/Coupled-QNM.py" aria-label="Coupled perturbations · Python">.py</a></span></li>
+<li data-terms="pilots/Phase-and-Kerr-Newman.py phase residual amplification dCS QNM pilot faz genlik yükseltme Complex residuals and Kerr–Newman modes Karmaşık artıklar ve Kerr–Newman modları Measure residual quadratures and check the separated equations."><a href="https://github.com/Tihulu/400-Project-METU/blob/main/2026/research-notes/2026-12-17/LAB-NOTES.md#first-checkpoint">Complex residuals and Kerr–Newman modes</a><span><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/pilots/Phase-and-Kerr-Newman.ipynb" aria-label="Complex residuals and Kerr–Newman modes · Jupyter">.ipynb</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/pilots/Phase-and-Kerr-Newman.py" aria-label="Complex residuals and Kerr–Newman modes · Python">.py</a></span></li>
+<li data-terms="pilots/Kerr-Newman-Schur-Free.py Kerr Newman QNM probability filter pilot süzgeç olasılık Searching without the Schur step Schur adımı olmadan mod araması Use measured filter probabilities to update the frequency and angular parameter."><a href="https://github.com/Tihulu/400-Project-METU/blob/main/2026/research-notes/2026-12-17/SCHUR-FREE.md">Searching without the Schur step</a><span><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/pilots/Kerr-Newman-Schur-Free.ipynb" aria-label="Searching without the Schur step · Jupyter">.ipynb</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/pilots/Kerr-Newman-Schur-Free.py" aria-label="Searching without the Schur step · Python">.py</a></span></li>
+<li data-terms="pilots/Kerr-Newman-Filters.py Kerr Newman QNM QSP rational clock pilot rasyonel filtre Filter choices and gate costs Filtre seçimi ve kapı maliyeti Compare signal processing, clock and rational filters under explicit cost assumptions."><a href="https://github.com/Tihulu/400-Project-METU/blob/main/2026/research-notes/2026-12-17/FILTERS.md">Filter choices and gate costs</a><span><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/pilots/Kerr-Newman-Filters.ipynb" aria-label="Filter choices and gate costs · Jupyter">.ipynb</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/pilots/Kerr-Newman-Filters.py" aria-label="Filter choices and gate costs · Python">.py</a></span></li>
+<li data-terms="2026/spectral-barriers/Spectral-Barriers.py QNM QSP CNOT spectral overlap quantum advantage yüklü kara delik kuantum avantajı örtüşme Kerr–Newman spectral barriers Kerr–Newman modlarında spektral engeller Build both operators, replay a QSP search and check the bounds on weighted contrast."><a href="2026/spectral-barriers/index.html">Kerr–Newman spectral barriers</a><span><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/2026/spectral-barriers/Spectral-Barriers.ipynb" aria-label="Kerr–Newman spectral barriers · Jupyter">.ipynb</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/2026/spectral-barriers/Spectral-Barriers.py" aria-label="Kerr–Newman spectral barriers · Python">.py</a></span></li></ul></div></div>
+<button type="button" class="fold-list">Close list ↑</button>
+</div>
+</details>
+</div></section>
+
+<section id="origins" class="chapter"><div class="wrap">
+<div class="eyebrow"><span></span>01 / The 2022 project</div>
+<div class="two-col">
+<div>
+<h2>Why did the energy change at the same radius?</h2>
+<p>In my undergraduate project I used four qubits to estimate the lowest energy of a test particle. The curve rose to a peak at <i>r</i> = 0.2 and then fell. In 2026 I tried a simple check. What happens if I calculate the same point twice, with a different radius in between?</p>
+<p>The original loop multiplied each new scale factor into the previous Hamiltonian. The order of the visits changed the answer. I also found that the Pauli coefficients were twice as large as intended. Halving them and starting each calculation from the same kinetic matrix restores the same energy on both visits.</p>
+<div class="story-links"><a href="reference.html#runs">Inspect the original curve →</a><a href="reference.html#normalization">Check both corrections →</a></div>
+</div>
+<figure class="inset">
+<figcaption>Return to the starting radius</figcaption>
+<div class="curves"><span>Original loop</span><span>Corrected</span></div>
+<svg id="repeat-graph" viewBox="0 0 450 222" role="img"></svg>
+<label for="middle-r">Middle radius <output id="middle-out" for="middle-r"></output></label>
+<input id="middle-r" type="range" min="1" max="39" value="1" step="1">
+<p id="repeat-text" aria-live="polite"></p>
+<p class="fine">Exact operator minima in model units, M = 5. The graph connects three evaluations in visit order. No hardware measurements enter this check.</p>
+</figure>
+</div>
+<div class="shelf"><strong>2022 archive</strong><a href="https://github.com/Tihulu/400-Project-METU/blob/main/Project%20poster%20400.pdf">Original poster (PDF)</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf">Original slides (PDF)</a><a href="https://github.com/Tihulu/400-Project-METU/tree/main/2022/">Implementation notes</a><a href="reference.html#ar-oscillator">Oscillator calibration</a></div>
+</div></section>
+
 <section id="study" class="chapter"><div class="wrap">
-<div class="eyebrow"><span></span>01 / The experiment</div>
+<div class="eyebrow"><span></span>02 / Four-qubit experiment</div>
 <h2>What changes with radius?</h2>
+<p class="intro">Start each calculation from the same matrix. Use the variational quantum eigensolver (VQE) to estimate the ground energy, then compare the result with a direct calculation at 39 radii.</p>
 <div id="steps" role="tablist" aria-label="Experiment steps">
 <button role="tab" id="t1" aria-controls="p1" aria-selected="true"><b>01</b>Radius</button>
 <button role="tab" id="t2" aria-controls="p2" aria-selected="false"><b>02</b>Hamiltonian</button>
@@ -181,9 +220,15 @@
 <div class="legend"><span>Direct <b id="direct"></b></span><span>VQE <b id="fit"></b></span><span>|ΔE| <b id="error"></b></span></div></div></section>
 <div class="move"><button class="btn" id="prev">← Back</button><span id="count"></span><button class="btn primary" id="next">Next →</button></div>
 <div class="result"><div class="eyebrow"><span></span>Finding</div><p>The energy falls as the radius grows. The ground state stays the same. Multiplying the whole Hamiltonian by one positive number changes every energy by the same proportion.</p></div>
+<div class="shelf"><strong>Inside the experiment</strong>
+<a href="reference.html#guide">Basis and gates</a>
+<a href="reference.html#measurements">From bits to energy</a>
+<a id="study-optimizers" href="lab/index.html#optimizer-lab">Compare optimizers</a>
+<a href="lab/index.html#measurement-plan">Plan the shots</a>
+<a href="papers/Ground-State-Energy.pdf" data-read-paper="energy">Read the paper</a></div>
 </div></section>
 <section class="chapter" id="studies"><div class="wrap">
-<div class="eyebrow"><span></span>02 / Next studies</div>
+<div class="eyebrow"><span></span>03 / Geometry and waves</div>
 <h2>What can reveal the geometry?</h2>
 <p class="intro">In the first model, every energy level is multiplied by the same number. Ratios between levels never change. To see the influence of geometry, let the particle explore a region of space and test what changes when we move that region.</p>
 <article class="follow" id="study-shell"><div>
@@ -216,13 +261,51 @@
 <p class="evidence">At zero spin the two energies coincide. Rotation splits them. The two-qubit circuit finds the minimum for four selected modes. Comparing it with the full grid shows what the reduction leaves out.</p>
 <a class="go" href="2026/index.html">Reverse the motion</a></article>
 </div>
-<article class="rd-story" id="study-ringdown">
+<div class="shelf"><strong>Further experiments</strong><a href="lab/index.html#particle-lab">Local and conserved energy</a><a href="lab/index.html#packet-lab">Scatter a wave packet</a><a href="lab/index.html#resolution">Change the register size</a></div>
+</div></section>
+<section id="thermal-story" class="chapter"><div class="wrap">
+<div class="eyebrow"><span></span>04 / Hawking radiation and observations</div>
+<div class="two-col">
 <div>
-<div class="eyebrow">Shorter circuits for Kerr modes</div>
-<h3>What happens without the walls?</h3>
-<p>After two black holes merge, the remnant vibrates. Waves fall through the horizon or escape to infinity. We now search for a complex frequency. Its real part sets the oscillation rate and the negative of its imaginary part gives the decay rate.</p>
-<p class="evidence">We cut the circuit from 26 to 15 CNOT gates. With 1% readout errors and a mixing weight of 0.001 per CNOT, the shorter circuit found the fundamental in 5 of 20 searches with adaptive measurements and 1 of 20 with an equal allocation.</p>
-<div class="rd-links"><a href="2026/crossover/index.html">Circuit crossover</a><a class="go" href="2026/ringdown/index.html">Explore GW250114</a><a href="2026/ringdown/index.html#adaptive-search" lang="en">Compare shot schedules</a><a href="2026/ringdown/index.html#gate-search" lang="en">Explore gate noise</a><a href="2026/ringdown/index.html#replication" lang="en">Compare readouts</a><a href="2026/ringdown/index.html#profile-view" lang="en">Fit the strain</a><a href="2026/ringdown/Ringdown.pdf" data-read-paper="ringdown">Read paper</a><a href="2026/ringdown/index.html#tracking">Try the mode switch</a></div>
+<h2>What could a telescope see?</h2>
+<p>The energy we minimized belongs to a particle. A telescope counts photons. To connect the two questions we need a field, a temperature and the probability that a wave escapes the gravitational barrier.</p>
+<p>For an uncharged, nonrotating black hole, doubling its mass halves its Hawking temperature. Compare a hypothetical small black hole with one formed by a star. Which part of the spectrum would you look at?</p>
+<div class="story-links"><a href="reference.html#hawking-lab">Trace a wave to the horizon →</a><a href="reference.html#hl-pair">Simulate pair creation →</a><a id="study-thermal" href="reference.html#thermal-vqe">Prepare a thermal mode →</a></div>
+</div>
+<figure class="inset">
+<figcaption>Mass and temperature</figcaption>
+<div class="eq">T<sub>H</sub> = ℏc³ / (8πG M k<sub>B</sub>)</div>
+<div class="scale-presets">
+<button data-kg="1e12" aria-pressed="false">10¹² kg</button>
+<button data-solar="10" aria-pressed="true">10 M☉</button>
+<button data-solar="4000000" aria-pressed="false">4 × 10⁶ M☉</button>
+</div>
+<div class="values"><div>T<sub>H</sub><strong id="temp-est"></strong></div><div>k<sub>B</sub>T<sub>H</sub><strong id="energy-est"></strong></div></div>
+<label for="mass-scale">Mass · log scale <output id="mass-out" for="mass-scale"></output></label>
+<input id="mass-scale" type="range" min="11" max="38" step="0.01" value="31.30">
+<p class="fine">These are theoretical scales. A flux prediction also depends on transmission and distance. No Hawking radiation detection is claimed.</p>
+<a id="open-observatory" href="observatory/index.html">Open this mass in the observatory →</a>
+</figure>
+</div>
+<div class="shelf"><strong>Observational data</strong>
+
+<a id="study-mass" href="lab/index.html#observations">Stellar masses</a>
+<a id="study-observatory" href="observatory/index.html?mass=1.98840987069805e31#source-bands">Telescope bands</a>
+<a href="reference.html#sky-lab">EGRET gamma rays</a>
+<a href="observatory/index.html#ogle">OGLE microlensing</a></div>
+</div></section>
+
+<section class="chapter" id="study-ringdown"><div class="wrap">
+<div class="eyebrow"><span></span>05 / Kerr ringdown · GW250114</div>
+<h2>What happens without the walls?</h2>
+<article class="rd-story"><div>
+<h3>Two tones in the remnant’s signal</h3>
+<p>Remove the reflecting walls of the cavity. After two black holes merge, the remnant vibrates freely. Waves fall through the horizon or escape to infinity. We now search for a complex frequency. Its real part sets the oscillation rate and the negative of its imaginary part gives the decay rate.</p>
+<div class="eq">h(t) = A e<sup>−γt</sup> cos(2πft + φ)</div>
+<p>For the chosen mass and spin, the two modes oscillate at 247.53 and 241.84 Hz. The overtone fades about three times faster. Compare the model with the published GW250114 estimates, then inspect the detector strain separately.</p>
+<div class="story-links"><a class="go" href="2026/ringdown/index.html">Explore GW250114 →</a>
+<a href="2026/ringdown/index.html#tracking">Try the mode switch →</a>
+<a href="2026/ringdown/index.html#profile-view" hreflang="en">Fit the strain →</a></div>
 </div>
 <figure>
 <figcaption>Similar frequencies, different lifetimes</figcaption>
@@ -236,26 +319,79 @@
 <p>At 4 ms the amplitude envelopes retain about <strong>38%</strong> and <strong>5%</strong> of their initial values. The curves show a Kerr model at 68.4 solar masses in the detector frame and spin 0.68.</p>
 </figure>
 </article>
-<p class="kn-follow">What changes when the black hole also carries charge? <a href="2026/spectral-barriers/index.html" hreflang="en">Compare the two Kerr–Newman mode families →</a></p>
+<div class="shelf"><strong>Quantum search</strong><a href="2026/ringdown/index.html#optimizer">Compare optimizers</a><a href="2026/ringdown/index.html#adaptive-search">Allocate shots</a><a href="2026/ringdown/index.html#gate-search">Gate noise</a><a href="2026/ringdown/index.html#replication">Compare readouts</a><a href="2026/ringdown/Ringdown.pdf" data-read-paper="ringdown">Read the paper</a></div>
+</div></section>
+<section id="new-studies" class="chapter" aria-labelledby="latest"><div class="wrap">
+<div class="eyebrow"><span></span>06 / Latest research</div>
+<h2 id="latest">Can a quantum search cost less?</h2>
+<p class="intro">First compare two circuits for the same Kerr problem. Then add electric charge and test how well a filter can distinguish nearby modes. Neither study demonstrates an overall speedup over a classical solver.</p>
+<article class="crossover-feature" id="latest-crossover">
+<div><p class="cross-kicker">Kerr · Circuit scaling</p>
+<h3>When does the sparse circuit use fewer gates?</h3>
+<p>Scaling from four to 64 radial amplitudes, we tested a three-band block encoding that avoids SVD. At 32 rows its CNOT count first beats the dense circuit. Larger quantum searches still struggle to reach the intended Kerr mode.</p>
+<div class="rd-links cross-actions"><a class="btn primary" href="2026/crossover/index.html">Explore the crossover</a><a href="#pdf-crossover" data-read-paper="crossover">Read the paper</a><a href="2026/crossover/Kerr-Crossover.zip" download>Code &amp; data (ZIP)</a></div>
+</div>
+<div class="cross-result"><p class="cross-kicker">64 retained amplitudes · Encoder only</p>
+<div class="cross-number">1,847 <span>→</span> 464<small>CNOT</small></div>
+<div class="cross-bars" role="img" aria-label="Dense encoding 1,847 CNOTs, sparse encoding 464 CNOTs"><div></div><div></div></div>
+<p class="cross-kicker">74.9% fewer CNOT gates</p>
+<p>1,440 ideal count-driven searches and 20 compiled Aer checks.</p></div>
+</article>
+<article id="latest-spectral" aria-labelledby="kn-title">
+  <div class="kn-copy">
+    <p class="kn-kicker">Latest research · Kerr–Newman</p>
+    <h3 id="kn-title">Can a shorter circuit still find the right mode?</h3>
+    <p>We studied two families of vibrations in a rotating, charged black hole. At six new spins, we tested a separate quantum filter setup for each family.</p>
+    <p>The average search needed <strong>31.8% fewer logical CNOT gates</strong> in our model. At 1% tolerance the success rate fell for gravity-led modes and rose for electromagnetic-led modes. The simulations show no quantum advantage.</p>
+    <div class="rd-links cross-actions">
+      <a class="btn primary" href="2026/spectral-barriers/index.html" hreflang="en">Explore Kerr–Newman</a>
+      <a href="2026/spectral-barriers/Spectral-Barriers.pdf" data-read-paper="spectral-barriers">Read the paper</a>
+      <a href="2026/spectral-barriers/Spectral-Barriers.zip" download>Code &amp; data (ZIP)</a>
+    </div>
+  </div>
+  <div class="kn-results" role="group" aria-labelledby="kn-limit">
+    <strong id="kn-limit">Error limit</strong>
+    <input id="kn-main" type="radio" name="kn-limit" checked aria-controls="kn-primary"><label for="kn-main">1%</label>
+    <input id="kn-tight" type="radio" name="kn-limit" aria-controls="kn-strict"><label for="kn-tight">0.1%</label>
+    <div class="kn-legend"><span>Baseline</span><span>By mode family</span></div>
+    <div class="kn-data" aria-live="polite" aria-atomic="true">
+      <div id="kn-primary">
+        <div class="kn-row">
+          <div>Gravity-led<strong class="loss">−15</strong></div>
+          <div class="kn-bar"><span class="kn-sr">Baseline </span><i style="--hits:269"></i>269</div>
+          <div class="kn-bar kn-second"><span class="kn-sr">By mode family </span><i style="--hits:254"></i>254</div>
+        </div>
+        <div class="kn-row">
+          <div>Electromagnetic-led<strong class="gain">+27</strong></div>
+          <div class="kn-bar"><span class="kn-sr">Baseline </span><i style="--hits:255"></i>255</div>
+          <div class="kn-bar kn-second"><span class="kn-sr">By mode family </span><i style="--hits:282"></i>282</div>
+        </div>
+      </div>
+      <div id="kn-strict">
+        <div class="kn-row">
+          <div>Gravity-led<strong class="gain">+16</strong></div>
+          <div class="kn-bar"><span class="kn-sr">Baseline </span><i style="--hits:32"></i>32</div>
+          <div class="kn-bar kn-second"><span class="kn-sr">By mode family </span><i style="--hits:48"></i>48</div>
+        </div>
+        <div class="kn-row">
+          <div>Electromagnetic-led<strong class="gain">+52</strong></div>
+          <div class="kn-bar"><span class="kn-sr">Baseline </span><i style="--hits:42"></i>42</div>
+          <div class="kn-bar kn-second"><span class="kn-sr">By mode family </span><i style="--hits:94"></i>94</div>
+        </div>
+      </div>
+    </div>
+    <p class="kn-note">Hits require the intended family and both frequency and separation constant within tolerance. Each row shows hits out of 288 searches per method.</p>
+    <p class="kn-method">6 qubits · QSP · Five-point search · NumPy simulation · 100 × 64 shots per search</p>
+  </div>
+</article>
+<div class="shelf"><strong>Pilot studies</strong><a href="https://github.com/Tihulu/400-Project-METU/tree/main/2026/research-notes/2026-12-17/">Read the lab notes</a><a href="https://github.com/Tihulu/400-Project-METU/tree/main/walkthroughs/pilots/">Five worked examples</a><a href="#contents">Back to topics ↑</a></div>
 </div></section>
 <section id="papers" aria-labelledby="paper-title">
   <div class="wrap">
-    <div class="eyebrow"><span></span>03 / Papers and reports</div>
+    <div class="eyebrow"><span></span>Papers and reports</div>
     <h2 id="paper-title">Read the studies</h2>
     <p class="pr-intro">Select a cover to read every page here. Open the PDF for searchable text and full-resolution figures.</p>
     <div class="pr-list">
-      <article id="pdf-spectral-barriers" data-paper-file="spectral-barriers">
-        <a class="pr-cover" data-read-paper="spectral-barriers" href="2026/spectral-barriers/Spectral-Barriers.pdf" aria-label="Read the Kerr–Newman paper here"><img src="papers/spectral-barriers-1.webp" width="1200" height="1697" alt="" loading="lazy" decoding="async"></a>
-        <div class="pr-copy">
-          <div class="pr-meta">07 · Kerr–Newman · Latest <span>EN</span></div>
-          <h3 lang="en">Spectral Resolution and State Overlap as Barriers to Quantum Advantage in Black Hole Quasinormal Mode Computations</h3>
-          <div class="pr-links">
-            <a data-read-paper="spectral-barriers" href="2026/spectral-barriers/Spectral-Barriers.pdf">Read here</a>
-            <a href="2026/spectral-barriers/Spectral-Barriers.pdf" target="_blank" rel="noopener" aria-label="Open the Kerr–Newman paper as a PDF">PDF<svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5 M6 5h13v13"/></svg></a>
-            <a href="2026/spectral-barriers/index.html" hreflang="en">Interactive study →</a>
-          </div>
-        </div>
-      </article>
       <article id="pdf-energy" data-paper-file="energy">
         <a class="pr-cover" data-read-paper="energy" href="papers/Ground-State-Energy.pdf" aria-label="Read the particle study here"><img src="papers/energy-1.webp" width="1200" height="1697" alt="" loading="lazy" decoding="async"></a>
         <div class="pr-copy">
@@ -304,6 +440,18 @@
           <div class="pr-links"><a data-read-paper="crossover" href="2026/crossover/Crossover.pdf">Read here</a><a href="2026/crossover/Crossover.pdf" target="_blank" rel="noopener">PDF</a></div>
         </div>
       </article>
+      <article id="pdf-spectral-barriers" data-paper-file="spectral-barriers">
+        <a class="pr-cover" data-read-paper="spectral-barriers" href="2026/spectral-barriers/Spectral-Barriers.pdf" aria-label="Read the Kerr–Newman paper here"><img src="papers/spectral-barriers-1.webp" width="1200" height="1697" alt="" loading="lazy" decoding="async"></a>
+        <div class="pr-copy">
+          <div class="pr-meta">07 · Kerr–Newman · Latest <span>EN</span></div>
+          <h3>Spectral barriers in Kerr–Newman searches</h3>
+          <div class="pr-links">
+            <a data-read-paper="spectral-barriers" href="2026/spectral-barriers/Spectral-Barriers.pdf">Read here</a>
+            <a href="2026/spectral-barriers/Spectral-Barriers.pdf" target="_blank" rel="noopener" aria-label="Open the Kerr–Newman paper as a PDF">PDF<svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5 M6 5h13v13"/></svg></a>
+            <a href="2026/spectral-barriers/index.html" hreflang="en">Interactive study →</a>
+          </div>
+        </div>
+      </article>
     </div>
   </div>
   <dialog id="paper-reader" aria-labelledby="pr-title">
@@ -331,29 +479,22 @@
 </section>
 
 <section class="chapter" id="resources"><div class="wrap">
-<div class="eyebrow"><span></span>04 / Resources</div>
+<div class="eyebrow"><span></span>Code and resources</div>
 <h2>Reproduce the results</h2>
 <div class="code-guide"><div><h3>Step-by-step code</h3>
-<p>Read the equations beside each calculation in Jupyter or run the same steps as a Python script.</p></div>
-<a class="btn" href="source-code/index.html" hreflang="en">Browse the code</a></div>
-<p class="intro">Check how spectral resolution and the initial quantum state affect a Kerr–Newman mode search. The archive includes the data for all 2,880 simulated searches, the executed notebook and the proofs.</p>
-<div class="actions kn-downloads">
-  <a class="btn primary" href="2026/spectral-barriers/Spectral-Barriers.zip" download>Kerr–Newman archive (ZIP)</a>
-  <a class="btn" href="2026/spectral-barriers/Spectral-Barriers.ipynb" download>Kerr–Newman notebook</a>
-  <a class="btn" href="2026/spectral-barriers/Spectral-Barriers.pdf">Kerr–Newman paper</a>
-  <a class="btn" href="https://github.com/Tihulu/400-Project-METU/tree/main/2026/spectral-barriers/">Kerr–Newman on GitHub</a>
+<p>All 41 studies include a Jupyter notebook with saved outputs and a Python script with the same calculations and comments.</p></div>
+<a class="btn" href="source-code/index.html" hreflang="en">Browse the code →</a></div>
+<div class="library-rows">
+<div><strong>Original project</strong><a href="https://github.com/Tihulu/400-Project-METU/tree/main/2022/">2022 archive</a><a href="reference.html#guide">From basis to circuit</a><a href="reference.html#presentation">Updated presentation · 50 slides</a></div>
+<div><strong>Particle and shell</strong><a href="https://github.com/Tihulu/400-Project-METU/blob/main/study/Ground-State-Energy.ipynb">Particle notebook</a><a href="https://github.com/Tihulu/400-Project-METU/tree/main/study/">Particle data</a><a href="lab/index.html#reproduce">Shell data</a></div>
+<div><strong>Fields and rotation</strong><a href="https://github.com/Tihulu/400-Project-METU/blob/main/2026/PHYS400-2026.ipynb">Cavity notebook</a><a href="https://github.com/Tihulu/400-Project-METU/tree/main/2026/kerr/">Kerr calculation</a><a href="https://github.com/Tihulu/400-Project-METU/tree/main/further/">Hawking models</a></div>
+<div><strong>Kerr ringdown</strong><a href="https://github.com/Tihulu/400-Project-METU/blob/main/2026/ringdown/Ringdown.ipynb">Notebook</a><a href="https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/2026/ringdown/Kerr-Ringdown.zip">Study and counts (ZIP)</a><a href="https://github.com/Tihulu/400-Project-METU/tree/main/2026/ringdown/">GitHub</a></div>
+<div><strong>Circuit crossover</strong><a href="2026/crossover/Crossover.ipynb" download>Notebook</a><a href="2026/crossover/Kerr-Crossover.zip" download>Source and counts (ZIP)</a><a href="2026/crossover/Crossover.pdf">PDF</a><a href="https://github.com/Tihulu/400-Project-METU/tree/main/2026/crossover/">GitHub</a></div>
+<div><strong>Kerr–Newman</strong><a href="2026/spectral-barriers/Spectral-Barriers.ipynb" download>Notebook</a><a href="2026/spectral-barriers/Spectral-Barriers.zip" download>Code and data (ZIP)</a><a href="2026/spectral-barriers/Spectral-Barriers.pdf">PDF</a><a href="https://github.com/Tihulu/400-Project-METU/tree/main/2026/spectral-barriers/">GitHub</a></div>
 </div>
-<p class="intro">Run the two-mode search or revisit the 39-radius scan. The Ringdown archive includes the executed notebook, four experiments and 40 additional controls, public strain excerpts, OpenQASM tools, tests and the offline guide.</p>
-<div class="actions"><a class="btn primary" href="https://github.com/Tihulu/400-Project-METU/blob/main/2026/ringdown/Ringdown.ipynb">Ringdown notebook</a><a class="btn" href="https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/2026/ringdown/Kerr-Ringdown.zip">Study and counts (ZIP)</a><a class="btn" href="https://github.com/Tihulu/400-Project-METU/blob/main/study/Ground-State-Energy.ipynb">Particle notebook</a></div>
-<div class="actions crossover-downloads"><a class="btn primary" href="2026/crossover/Crossover.ipynb" download>Crossover notebook</a><a class="btn" href="2026/crossover/Crossover.pdf">Crossover paper</a><a class="btn" href="2026/crossover/Kerr-Crossover.zip" download>Crossover source and counts</a><a class="btn" href="https://github.com/Tihulu/400-Project-METU/tree/main/2026/crossover/">Source on GitHub</a></div>
-<div class="extra"><div><h3>Methods and checks</h3><a href="https://github.com/Tihulu/400-Project-METU/tree/main/2026/ringdown/">Ringdown code and data</a><a href="https://github.com/Tihulu/400-Project-METU/tree/main/study/">Particle code and data</a><a id="study-optimizers" href="lab/index.html#optimizer-lab">Optimizers and measurement budgets</a>
-<a href="reference.html">Calculators and slides</a>
-<a href="https://github.com/Tihulu/400-Project-METU/tree/main/2022/">Implementation history and archive</a></div>
-<div><h3>A separate question</h3>
-<p>What photons could a telescope see? This needs a radiation model. The particle’s ground energy gives no photon flux.</p>
-<a id="study-thermal" href="reference.html#thermal-vqe">Thermal field modes</a><a id="study-mass" href="lab/index.html#observations">Stellar masses</a>
-<a id="study-observatory" href="observatory/index.html#source-bands">Telescope bands</a></div></div>
-</div></section></main>
-<footer><div class="wrap">Çağıl Benibol · University of Cologne <a href="https://github.com/Tihulu/400-Project-METU">GitHub</a> <a href="licenses.txt">Credits</a></div></footer>
+</div></section>
+
+</main>
+<footer><div class="wrap">Çağıl Benibol · University of Cologne <a href="#top">Back to top ↑</a><a href="https://github.com/Tihulu/400-Project-METU">GitHub</a> <a href="licenses.txt">Credits</a></div></footer>
 <script id="fit-data" type="application/json">[{"r":0.1,"s":1.129050432176613,"dense":0.2216885339536522,"vqe":0.2216885339536888,"abs_error":3.660960423701454e-14,"evaluations":544},{"r":0.2,"s":0.9584146563694087,"dense":0.1881842777214329,"vqe":0.1881842777214409,"abs_error":7.993605777301127e-15,"evaluations":578},{"r":0.3,"s":0.8739351325046805,"dense":0.1715967619994203,"vqe":0.1715967619994395,"abs_error":1.915134717478395e-14,"evaluations":595},{"r":0.4,"s":0.8204545087278228,"dense":0.161095866076497,"vqe":0.1610958660764996,"abs_error":2.525757381022231e-15,"evaluations":596},{"r":0.5,"s":0.7825422900366437,"dense":0.1536518193439033,"vqe":0.153651819343971,"abs_error":6.772360450213455e-14,"evaluations":612},{"r":0.6,"s":0.7538286083107645,"dense":0.1480139011209321,"vqe":0.148013901120942,"abs_error":9.880984919163893e-15,"evaluations":629},{"r":0.7,"s":0.7311104457090247,"dense":0.1435532003251397,"vqe":0.1435532003252037,"abs_error":6.40321129452559e-14,"evaluations":629},{"r":0.8,"s":0.7125674706929496,"dense":0.1399122956947519,"vqe":0.1399122956952104,"abs_error":4.585776203214209e-13,"evaluations":629},{"r":0.9,"s":0.69707435607959,"dense":0.1368702297540917,"vqe":0.1368702297541174,"abs_error":2.5729418595688e-14,"evaluations":646},{"r":1.0,"s":0.6838911999336902,"dense":0.1342817230978994,"vqe":0.1342817230979733,"abs_error":7.382983113757291e-14,"evaluations":646},{"r":1.1,"s":0.6725080050576687,"dense":0.1320466380105935,"vqe":0.1320466380108146,"abs_error":2.211286709297156e-13,"evaluations":646},{"r":1.2,"s":0.6625598637372556,"dense":0.1300933250300263,"vqe":0.1300933250300404,"abs_error":1.412758798835512e-14,"evaluations":647},{"r":1.3,"s":0.6537776434939904,"dense":0.1283689401176228,"vqe":0.1283689401176554,"abs_error":3.261280134836397e-14,"evaluations":663},{"r":1.4,"s":0.6459578006326265,"dense":0.1268335175622798,"vqe":0.1268335175623303,"abs_error":5.045963646921336e-14,"evaluations":663},{"r":1.5,"s":0.6389431042462725,"dense":0.1254561851476214,"vqe":0.1254561851477075,"abs_error":8.609779555968089e-14,"evaluations":663},{"r":1.6,"s":0.6326098836088108,"dense":0.1242126601833585,"vqe":0.1242126601835173,"abs_error":1.587757703092052e-13,"evaluations":663},{"r":1.7,"s":0.6268593335004975,"dense":0.1230835423099603,"vqe":0.1230835423102568,"abs_error":2.965266920895715e-13,"evaluations":663},{"r":1.8,"s":0.6216114305944304,"dense":0.1220531189839312,"vqe":0.1220531189839668,"abs_error":3.56104035148519e-14,"evaluations":664},{"r":1.9,"s":0.616800579706554,"dense":0.1211085106210023,"vqe":0.1211085106210593,"abs_error":5.70238301023096e-14,"evaluations":664},{"r":2.0,"s":0.6123724356957945,"dense":0.1202390465776748,"vqe":0.1202390465777569,"abs_error":8.208711488322251e-14,"evaluations":680},{"r":2.1,"s":0.6082815425035331,"dense":0.1194358015777104,"vqe":0.1194358015778011,"abs_error":9.069134332406747e-14,"evaluations":680},{"r":2.2,"s":0.6044895515830151,"dense":0.1186912459015618,"vqe":0.1186912459016584,"abs_error":9.65755253545808e-14,"evaluations":680},{"r":2.3,"s":0.6009638585283708,"dense":0.1179989776891068,"vqe":0.1179989776891918,"abs_error":8.501532811067136e-14,"evaluations":680},{"r":2.4,"s":0.5976765464328345,"dense":0.1173535154685195,"vqe":0.1173535154685953,"abs_error":7.581435479409038e-14,"evaluations":680},{"r":2.5,"s":0.5946035575013605,"dense":0.1167501355027895,"vqe":0.1167501355028774,"abs_error":8.787415239908114e-14,"evaluations":680},{"r":2.6,"s":0.5917240367713185,"dense":0.1161847429295796,"vqe":0.1161847429296961,"abs_error":1.164901508587946e-13,"evaluations":680},{"r":2.7,"s":0.5890198071748992,"dense":0.1156537686899715,"vqe":0.115653768690127,"abs_error":1.555422457499844e-13,"evaluations":680},{"r":2.8,"s":0.5864749459430444,"dense":0.1151540863555715,"vqe":0.1151540863558117,"abs_error":2.401828735898448e-13,"evaluations":680},{"r":2.9,"s":0.5840754399994118,"dense":0.1146829444652737,"vqe":0.1146829444655806,"abs_error":3.068933995820089e-13,"evaluations":680},{"r":3.0,"s":0.5818089035011109,"dense":0.114237911064514,"vqe":0.114237911064967,"abs_error":4.530681385617186e-13,"evaluations":680},{"r":3.1,"s":0.5796643446996922,"dense":0.1138168279285309,"vqe":0.1138168279285375,"abs_error":6.619704784327496e-15,"evaluations":681},{"r":3.2,"s":0.5776319722591353,"dense":0.1134177725329928,"vqe":0.1134177725330006,"abs_error":7.799316747991725e-15,"evaluations":681},{"r":3.3,"s":0.575703033377286,"dense":0.1130390262692153,"vqe":0.1130390262692218,"abs_error":6.564193633096238e-15,"evaluations":697},{"r":3.4,"s":0.573869677721533,"dense":0.1126790477279942,"vqe":0.1126790477280033,"abs_error":9.145462165349727e-15,"evaluations":697},{"r":3.5,"s":0.5721248424548514,"dense":0.1123364501245238,"vqe":0.1123364501245343,"abs_error":1.051936315832336e-14,"evaluations":697},{"r":3.6,"s":0.5704621545987463,"dense":0.112009982127402,"vqe":0.112009982127417,"abs_error":1.505739977147869e-14,"evaluations":697},{"r":3.7,"s":0.5688758477299662,"dense":0.1116985115020703,"vqe":0.1116985115020901,"abs_error":1.978972541394342e-14,"evaluations":697},{"r":3.8,"s":0.5673606905925075,"dense":0.1114010110938159,"vqe":0.1114010110938387,"abs_error":2.28428387316626e-14,"evaluations":697},{"r":3.9,"s":0.5659119256652702,"dense":0.1111165467655542,"vqe":0.1111165467655781,"abs_error":2.392530618067212e-14,"evaluations":697}]</script>
 </body></html>

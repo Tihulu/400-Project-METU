@@ -18,11 +18,33 @@ def exercise(browser, page_name, width):
     page.goto(root)
     page.evaluate("document.fonts.ready")
     assert page.locator("html").get_attribute("lang") == ("tr" if tr else "en")
-    assert "2022" not in page.locator("main").inner_text()
+    assert "2022" in page.locator("#origins").inner_text()
+    assert page.locator("#contents .topic-grid a").count() == 6
+    assert page.locator(".find-list li").count() == 41
+    assert page.locator(".find-list li span a").count() == 82
+    assert page.locator(".pr-list article").evaluate_all("els=>els.map(x=>x.id)") == [
+        "pdf-energy","pdf-shell","pdf-cavities","pdf-kerr","pdf-ringdown",
+        "pdf-crossover","pdf-spectral-barriers"]
+    page.locator(".find-link").click()
+    page.locator("#find-study").fill("GW250114")
+    assert page.locator(".find-list li:visible").count() == 1
+    page.locator("#choose-topic").select_option("4")
+    assert page.locator(".find-list li:visible").count() == 0
+    page.locator(".reset-find").click()
+    assert page.locator(".find-list li:visible").count() == 41
+    page.locator(".fold-list").click()
+    page.locator(".hero .primary").click()
+    assert page.url.endswith("#origins")
+    assert "0.2074" in page.locator("#repeat-text").text_content().replace(",",".")
+    page.locator("#middle-r").press("End")
+    assert "0.1343" in page.locator("#repeat-text").text_content().replace(",",".")
+    assert "6.17" in page.locator("#temp-est").text_content().replace(",",".")
+    page.locator("[data-kg]").click()
+    assert "?mass=1000000000000" in page.locator("#open-observatory").get_attribute("href")
     assert "University of Cologne" in page.locator("main").text_content()
     assert page.locator('role=tab').count() == 5
     assert len(page.evaluate("JSON.parse(document.getElementById('fit-data').textContent)")) == 39
-    page.locator(".hero .primary").click()
+    page.locator(".topic-grid [href='#study']").click()
     assert page.url.endswith("#study")
     assert page.locator("#prev").is_disabled()
     for i in range(1, 6):
@@ -66,11 +88,11 @@ def exercise(browser, page_name, width):
         page.locator("#next").click()
     assert page.url.endswith("#studies")
     assert page.locator("#study-shell a").get_attribute("href").endswith("#geometry")
-    assert page.locator("#studies a.go").count() == 4
-    assert page.locator("#new-studies .new-links a").count() == 4
+    assert page.locator("#studies a.go").count() == 3
+    assert page.locator("#study-ringdown .go").count() == 1
     assert page.locator("#latest-crossover a[href='2026/crossover/index.html']").is_visible()
     assert page.locator("#pdf-crossover").count() == 1
-    assert page.locator(".hero a[href='2026/spectral-barriers/index.html']").is_visible()
+    assert page.locator("#new-studies a[href='2026/spectral-barriers/index.html']").is_visible()
     assert page.locator("#latest-spectral a[data-read-paper='spectral-barriers']").is_visible()
     assert page.locator("#resources a[href='2026/spectral-barriers/Spectral-Barriers.ipynb']").count() == 1
     assert page.locator("#kn-primary").is_visible()
@@ -112,6 +134,10 @@ def exercise(browser, page_name, width):
     page.goto(root + "?skyMass=star#sky-lab")
     page.wait_for_url("**/reference" + (".tr" if tr else "") + ".html?skyMass=star#sky-lab")
     page.locator("#sky-lab").wait_for(state="attached")
+    for target in ("hl-pair", "hl-fit", "hl-ray", "hl-wave", "archive-links"):
+        page.goto(root + "#" + target)
+        page.wait_for_url("**/reference" + (".tr" if tr else "") + ".html#" + target)
+        page.locator("#" + target).wait_for(state="visible")
     assert not errors, errors
     page.close()
     print(page_name, width, "OK", flush=True)

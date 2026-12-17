@@ -2,11 +2,19 @@
 
 **Çağıl Benibol** · [University of Cologne](https://physik.uni-koeln.de/en/)
 
-**[Step-by-step source code](https://tihulu.github.io/400-Project-METU/source-code/)** · [All 41 notebook and Python pairs](../walkthroughs/) · [Environment](../walkthroughs/requirements.txt)
+[Explore the six topics](https://tihulu.github.io/400-Project-METU/#contents) · [Search all 41 studies](https://tihulu.github.io/400-Project-METU/#all-studies) · [Türkçe](https://tihulu.github.io/400-Project-METU/tr.html#contents) · [Python and Jupyter](../walkthroughs/)
 
-Each study includes an executed notebook and a Python script with the same calculations and explanatory comments. For *Kerr–Newman spectral barriers*, open the [notebook](../walkthroughs/2026/spectral-barriers/Spectral-Barriers.ipynb) or the [Python source](../walkthroughs/2026/spectral-barriers/Spectral-Barriers.py).
+## Reading the project
 
-Run `python web/source/build-code-index.py` after updating [the study catalogue](../walkthroughs/catalog.json). The landing pages use the same source-code index.
+Start with the [2022 experiment](https://tihulu.github.io/400-Project-METU/#origins). Visit the same radius twice, inspect the original loop, then test the corrected operator in the [four-qubit experiment](https://tihulu.github.io/400-Project-METU/#study). The [geometry studies](https://tihulu.github.io/400-Project-METU/#studies) let a wave occupy a finite region.
+
+The [radiation chapter](https://tihulu.github.io/400-Project-METU/#thermal-story) follows the Hawking temperature to the observatory. The [ringdown chapter](https://tihulu.github.io/400-Project-METU/#study-ringdown) follows two decaying modes of a merger remnant. The [circuit comparisons](https://tihulu.github.io/400-Project-METU/#new-studies) test the cost of finding those modes. [Seven papers](https://tihulu.github.io/400-Project-METU/#papers) follow the same reading order.
+
+### Adding a study
+
+The home pages use the same [code catalogue](../walkthroughs/catalog.json) as the [source index](https://tihulu.github.io/400-Project-METU/source-code/). Add the matching Python path to [routes.json](source/routes.json) with its chapter number, Turkish title, English destination, Turkish destination and bilingual search terms. Entries appear in file order within each chapter. Run `python web/source/build-code-index.py` and `python web/source/build-home.py`. The latter checks that every catalogue entry has one destination in each language.
+
+The illustrated [topic list](source/contents.in), [original radius check](source/origins.in), [mass calculator](source/radiation.in) and [resource links](source/library-links.in) are included by the bilingual [home template](source/home.in). Keep older fragment identifiers available through the reference guide. Verify links on the deployed site as well as in a local checkout.
 
 ## Latest study · What limits a quantum search for Kerr–Newman modes?
 
@@ -67,7 +75,7 @@ python web/source/build-home.py
 python web/source/check-home.py
 ```
 
-The browser check covers both languages, mobile and desktop layouts, the 16 sign patterns, all 39 energies, each paper page and links from the previous release. [Maintenance](Maintenance.md#github-pages) lists the release files, build dependencies and separate laboratory tests.
+The browser check covers both languages, the search and filters, the repeated-radius and temperature calculations, the 16 sign patterns, all 39 energies, each paper page and the archived Hawking experiments. [Maintenance](Maintenance.md#github-pages) lists the release files, build dependencies and separate laboratory tests.
 
 [License scope](../Reference.md#license) · [Third-party credits](licenses.txt)
 

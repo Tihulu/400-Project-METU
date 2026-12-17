@@ -240,5 +240,16 @@
       get(other.dataset.study).hidden = other !== tab;
     }
   });
+  // Expose the selected demonstration when arriving from the research guide.
+  function openStudy() {
+    const tab = tabs.find(el => el.getAttribute('aria-controls') === location.hash.slice(1));
+    if (tab) {
+      tab.click();
+      root.scrollIntoView();
+    }
+  }
+  window.addEventListener('hashchange', openStudy);
+  window.addEventListener('load', openStudy, {once:true});
+  openStudy();
   refresh();
 })();

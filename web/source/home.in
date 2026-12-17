@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>«Particles and waves in curved space · Çağıl Benibol|Eğri uzayda parçacıklar ve dalgalar · Çağıl Benibol»</title>
-<meta name="description" content="«Explore seven studies of particles and waves near black holes. Compare Kerr ringdown with GW250114 and test the cost of quantum searches for Kerr–Newman modes.|Kara delik çevresindeki parçacıklar ve dalgalar üzerine yedi çalışmayı keşfet. Kerr modlarını GW250114 ile karşılaştır, Kerr–Newman modlarını aramanın maliyetini incele.»">
+<meta name="description" content="«Explore black hole physics from the 2022 particle experiment to Hawking radiation, Kerr ringdown and quantum algorithms. Find all @count studies, papers and notebooks.|2022’deki parçacık deneyinden Hawking ışınımına, Kerr titreşimlerine ve kuantum algoritmalarına uzanan @count çalışmayı, makaleleri ve kodları keşfet.»">
 <meta name="author" content="Çağıl Benibol">
 <link rel="alternate" hreflang="en" href="index.html">
 <link rel="alternate" hreflang="tr" href="tr.html">
@@ -16,10 +16,10 @@
 <script defer src="reader.js"></script>
 </head>
 <body id="top">
-<a class="skip" href="#study">«Skip to the experiment|Deneye geç»</a>
+<a class="skip" href="#contents">«Skip to topics|Konulara geç»</a>
 <header><div class="wrap bar">
 <a class="brand" href="#top"><img src="orbit.svg" width="38" height="38" alt="">«Curved Space|Eğri Uzay»</a>
-«<nav id="menu" aria-label="Navigation">|<nav id="menu" aria-label="Gezinme">»<a href="#new-studies">«New studies|Yeni çalışmalar»</a><a href="#study">«Experiment|Deney»</a><a href="#papers">«Papers|Makaleler»</a><a class="source-link" href="source-code/index.html" hreflang="en">«Step-by-step code|Adım adım kod»</a><a href="#resources">«Resources|Kaynaklar»</a></nav>
+<nav id="menu" aria-label="«Navigation|Gezinme»"><a href="#contents">«Studies|Çalışmalar»</a><a href="#study">«Experiment|Deney»</a><a href="#new-studies">«Latest research|Son araştırmalar»</a><a href="#papers">«Papers|Makaleler»</a><a class="source-link" href="#resources">«Code &amp; data|Kod ve veri»</a></nav>
 <div class="tools"><div class="langs"><a hreflang="en" lang="en" href="index.html" aria-label="English">EN</a><a hreflang="tr" lang="tr" href="tr.html" aria-label="Türkçe">TR</a></div>
 <button id="burger" aria-controls="menu" aria-expanded="false" aria-label="«Menu|Menü»"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 6H22M2 12H22M2 18H22"/></svg></button></div>
 </div></header>
@@ -27,86 +27,18 @@
 <section class="hero">
 <div class="sky"><img src="schwarzschild.webp" fetchpriority="high" alt=""></div>
 <div class="wrap"><div class="lead">
-<div class="eyebrow"><span></span><bdi lang="en">University of Cologne</bdi> · «Physics|Fizik»</div>
+<div class="eyebrow"><span></span>«Black hole physics|Kara delik fiziği» · 2022–2026</div>
 <h1>«Particles &amp; waves|Eğri uzayda»<br><em>«in curved space|parçacıklar ve dalgalar»</em></h1>
-<p>«How does a black hole ring after a merger? Explore seven studies from a particle in curved space to quantum searches for the modes of a charged black hole.|Birleşmeden sonra bir kara delik nasıl titreşir? Eğri uzayda tek bir parçacıktan yüklü kara deliklerin titreşim modlarına uzanan yedi çalışmayı keşfet.»</p>
-<div class="actions"><a class="btn primary" href="#study">«Start with the particle|Parçacıkla başla»</a><a class="btn kn-action" href="2026/spectral-barriers/index.html" hreflang="en">«New · Kerr–Newman|Yeni · Kerr–Newman (EN)»</a></div>
-<p class="author">Çağıl Benibol <span>·</span> <a href="papers/Ground-State-Energy.pdf" data-read-paper="energy">«Read the first paper|İlk makaleyi oku»</a> <span>·</span><a class="source-link" href="source-code/index.html" hreflang="en">«Python &amp; Jupyter|Python ve Jupyter (EN)»</a></p>
+<p>«How does gravity change a particle’s energy? Follow the experiments from four qubits to Hawking radiation and the vibrations of a black hole.|Kütleçekimi bir parçacığın enerjisini nasıl değiştirir? Dört kübitten Hawking ışınımına ve kara delik titreşimlerine uzanan deneyleri keşfet.»</p>
+<div class="actions"><a class="btn primary" href="#origins">«Start in 2022|2022’den başla»</a><a class="btn" href="#contents">«Browse all studies|Tüm çalışmaları gör»</a></div>
+<p class="author">Çağıl Benibol <span>·</span> <bdi lang="en">University of Cologne</bdi></p>
 </div></div></section>
-<section id="new-studies" aria-labelledby="latest"><div class="wrap">
-<div class="new-head"><h2 id="latest" class="eyebrow"><span></span>«New studies|Yeni çalışmalar»</h2><a href="#studies">«How they connect|Aralarında nasıl bir bağ var?»</a></div>
-<article id="latest-spectral" aria-labelledby="kn-title">
-  <div class="kn-copy">
-    <p class="kn-kicker">«Latest research · Kerr–Newman|Son araştırma · Kerr–Newman»</p>
-    <h3 id="kn-title">«Can a shorter circuit still find the right mode?|Daha kısa bir devre doğru modu bulabilir mi?»</h3>
-    <p>«We studied two families of vibrations in a rotating, charged black hole. At six new spins, we tested a separate quantum filter setup for each family.|Dönen, elektrik yüklü bir kara delikte iki titreşim ailesini inceledik. Her aileye özgü kuantum filtre ayarlarını altı yeni spin değerinde sınadık.»</p>
-    <p>«The average search needed <strong>31.8% fewer logical CNOT gates</strong> in our model. At 1% tolerance the success rate fell for gravity-led modes and rose for electromagnetic-led modes. The simulations show no quantum advantage.|Hesabımıza göre arama başına ortalama <strong>%31,8 daha az mantıksal CNOT kapısı</strong> gerekti. %1 hata sınırında kütleçekim ağırlıklı modlarda başarı düştü, elektromanyetik ağırlıklı modlarda arttı. Simülasyonlarda kuantum avantajı görmedik.»</p>
-    <div class="rd-links cross-actions">
-      <a class="btn primary" href="2026/spectral-barriers/index.html" hreflang="en">«Explore Kerr–Newman|Kerr–Newman’ı incele (EN)»</a>
-      <a href="2026/spectral-barriers/Spectral-Barriers.pdf" data-read-paper="spectral-barriers">«Read the paper|Makaleyi oku»</a>
-      <a href="2026/spectral-barriers/Spectral-Barriers.zip" download>«Code &amp; data (ZIP)|Kod ve veri (ZIP)»</a>
-    </div>
-  </div>
-  <div class="kn-results" role="group" aria-labelledby="kn-limit">
-    <strong id="kn-limit">«Error limit|Hata sınırı»</strong>
-    <input id="kn-main" type="radio" name="kn-limit" checked aria-controls="kn-primary"><label for="kn-main">«1%|%1»</label>
-    <input id="kn-tight" type="radio" name="kn-limit" aria-controls="kn-strict"><label for="kn-tight">«0.1%|%0,1»</label>
-    <div class="kn-legend"><span>«Baseline|İlk yöntem»</span><span>«By mode family|Aileye özel»</span></div>
-    <div class="kn-data" aria-live="polite" aria-atomic="true">
-      <div id="kn-primary">
-        <div class="kn-row">
-          <div>«Gravity-led|Kütleçekim ağırlıklı»<strong class="loss">−15</strong></div>
-          <div class="kn-bar"><span class="kn-sr">«Baseline|İlk yöntem» </span><i style="--hits:269"></i>269</div>
-          <div class="kn-bar kn-second"><span class="kn-sr">«By mode family|Aileye özel» </span><i style="--hits:254"></i>254</div>
-        </div>
-        <div class="kn-row">
-          <div>«Electromagnetic-led|Elektromanyetik ağırlıklı»<strong class="gain">+27</strong></div>
-          <div class="kn-bar"><span class="kn-sr">«Baseline|İlk yöntem» </span><i style="--hits:255"></i>255</div>
-          <div class="kn-bar kn-second"><span class="kn-sr">«By mode family|Aileye özel» </span><i style="--hits:282"></i>282</div>
-        </div>
-      </div>
-      <div id="kn-strict">
-        <div class="kn-row">
-          <div>«Gravity-led|Kütleçekim ağırlıklı»<strong class="gain">+16</strong></div>
-          <div class="kn-bar"><span class="kn-sr">«Baseline|İlk yöntem» </span><i style="--hits:32"></i>32</div>
-          <div class="kn-bar kn-second"><span class="kn-sr">«By mode family|Aileye özel» </span><i style="--hits:48"></i>48</div>
-        </div>
-        <div class="kn-row">
-          <div>«Electromagnetic-led|Elektromanyetik ağırlıklı»<strong class="gain">+52</strong></div>
-          <div class="kn-bar"><span class="kn-sr">«Baseline|İlk yöntem» </span><i style="--hits:42"></i>42</div>
-          <div class="kn-bar kn-second"><span class="kn-sr">«By mode family|Aileye özel» </span><i style="--hits:94"></i>94</div>
-        </div>
-      </div>
-    </div>
-    <p class="kn-note">«Hits require the intended family and both frequency and separation constant within tolerance. Each row shows hits out of 288 searches per method.|Başarı için mod ailesi doğru olmalı, frekans ve ayrılma sabiti hata sınırını aşmamalı. Her satırda yöntem başına 288 arama var.»</p>
-    <p class="kn-method">«6 qubits · QSP · Five-point search · NumPy simulation · 100 × 64 shots per search|6 kübit · QSP · Beş noktalı arama · NumPy simülasyonu · Arama başına 100 × 64 ölçüm»</p>
-  </div>
-</article>
-<article class="crossover-feature" id="latest-crossover">
-<div><p class="cross-kicker">«Previous study · Kerr ringdown|Önceki çalışma · Kerr titreşimleri»</p>
-<h3>«Where does the circuit crossover occur?|Devre maliyeti hangi boyutta avantajlı?»</h3>
-<p>«Scaling from four to 64 radial amplitudes, we tested a three-band block encoding that avoids SVD. At 32 rows its CNOT count first beats the dense circuit. Larger quantum searches still struggle to reach the intended Kerr mode.|Dörtten 64 radyal genliğe çıkarak SVD gerektirmeyen üç köşegenli bir kodlamayı sınadık. 32 satırda CNOT sayısı yoğun devrenin altına düştü. Daha büyük kuantum aramalarında hedef Kerr modunu bulmak hâlâ zor.»</p>
-<div class="rd-links cross-actions"><a class="btn primary" href="2026/crossover/index.html">«Explore the crossover|Eşiği incele»</a><a href="#pdf-crossover" data-read-paper="crossover">«Read the paper|Makaleyi oku»</a><a href="2026/crossover/Kerr-Crossover.zip" download>«Code &amp; data (ZIP)|Kod ve veri (ZIP)»</a></div>
-</div>
-<div class="cross-result"><p class="cross-kicker">«64 retained amplitudes · Encoder only|64 genlik · Yalnızca kodlama devresi»</p>
-<div class="cross-number">1,847 <span>→</span> 464<small>CNOT</small></div>
-<div class="cross-bars" role="img" aria-label="«Dense encoding 1,847 CNOTs, sparse encoding 464 CNOTs|Yoğun kodlama 1847 CNOT, üç köşegenli kodlama 464 CNOT»"><div></div><div></div></div>
-<p class="cross-kicker">«74.9% fewer CNOT gates|%74,9 daha az CNOT»</p>
-<p>«1,440 ideal count-driven searches and 20 compiled Aer checks; no end-to-end quantum speedup demonstrated.|1.440 ideal sayım güdümlü arama ve 20 Aer devre kontrolü. Toplam hesaplamada kuantum avantajı gösterilmedi.»</p></div>
-</article>
-<div class="new-links">
-«<a href="lab/index.html#geometry" class="shell-link">|<a href="lab/tr.html#geometry" class="shell-link">»<svg viewBox="0 0 56 52" aria-hidden="true"><circle cx="27" cy="26" r="20"/><circle cx="27" cy="26" r="11"/><circle cx="27" cy="26" r="3" fill="currentColor"/><path d="M37 20l7-5m-8 2 1 4 4 1m-1-8 5 1-1 5"/></svg>
-<span><strong>«Spherical shell|Küresel kabuk»</strong><small>«Move two walls at fixed width.|Genişliği koru, duvarları taşı.»</small></span></a>
-«<a href="2026/cavities/index.html" class="waves-link">|<a href="2026/cavities/index.html?lang=tr" class="waves-link">»<svg viewBox="0 0 56 52" aria-hidden="true"><path d="M5 8v36M51 8v36M5 26Q16 -3 28 26T51 26"/><path opacity=".6" d="M5 26Q12 48 20 26T36 26T51 26M5 26h46" stroke-dasharray="3 3"/></svg>
-<span><strong>«Wave modes|Dalga modları»</strong><small>«Tell geometries apart by frequency.|Frekanslarla geometriyi ayırt et.»</small></span></a>
-«<a href="2026/index.html" class="spin-link">|<a href="2026/tr.html" class="spin-link">»<svg viewBox="0 0 56 52" aria-hidden="true"><circle cx="28" cy="26" r="14"/><g transform="rotate(-22 28 26)"><ellipse cx="28" cy="26" rx="26" ry="7"/><path d="M26 15l6 4-6 4M30 29l-6 4 6 4M28 1v10m0 30v10"/></g></svg>
-<span><strong>«Kerr rotation|Kerr geometrisi»</strong><small>«Reverse the particle’s motion.|Parçacığın yönünü ters çevir.»</small></span></a>
-«<a href="2026/ringdown/index.html" class="ring-link">|<a href="2026/ringdown/tr.html" class="ring-link">»<svg viewBox="0 0 56 52" aria-hidden="true"><path d="M1 26H55" opacity=".35"/><path d="M1 26C4 0 6 0 9 26S14 43 17 26S22 15 25 26S30 33 33 26S38 21 41 26S46 29 49 26S52 25 55 26"/></svg>
-<span><strong>«Kerr ringdown|Kerr titreşimleri»</strong><small>«Compare 26 and 15 CNOT gates.|GW250114’ün iki modunu izle.»</small></span></a>
-</div></div></section>
+@contents
+@origins
 <section id="study" class="chapter"><div class="wrap">
-<div class="eyebrow"><span></span>«01 / The experiment|01 / Deney»</div>
+<div class="eyebrow"><span></span>«02 / Four-qubit experiment|02 / Dört kübitli deney»</div>
 <h2>«What changes with radius?|Yarıçapla ne değişir?»</h2>
+<p class="intro">«Start each calculation from the same matrix. Use the variational quantum eigensolver (VQE) to estimate the ground energy, then compare the result with a direct calculation at 39 radii.|Her hesaba aynı matrisle başla. Varyasyonel kuantum özdeğer çözücüsüyle (VQE) taban enerjisini bul, ardından 39 yarıçapta doğrudan hesapla karşılaştır.»</p>
 <div id="steps" role="tablist" aria-label="«Experiment steps|Deneyin adımları»">
 <button role="tab" id="t1" aria-controls="p1" aria-selected="true"><b>01</b>«Radius|Yarıçap»</button>
 <button role="tab" id="t2" aria-controls="p2" aria-selected="false"><b>02</b>«Hamiltonian|Hamiltonyen»</button>
@@ -181,9 +113,15 @@
 <div class="legend"><span>«Direct|Doğrudan» <b id="direct"></b></span><span>VQE <b id="fit"></b></span><span>|ΔE| <b id="error"></b></span></div></div></section>
 <div class="move"><button class="btn" id="prev">← «Back|Geri»</button><span id="count"></span><button class="btn primary" id="next">«Next|İleri» →</button></div>
 <div class="result"><div class="eyebrow"><span></span>«Finding|Sonuç»</div><p>«The energy falls as the radius grows. The ground state stays the same. Multiplying the whole Hamiltonian by one positive number changes every energy by the same proportion.|Yarıçap büyüdükçe enerji düşüyor. Taban durumu aynı kalıyor. Hamiltonyenin tamamını pozitif bir sayıyla çarptığımız için bütün enerjiler aynı oranda değişiyor.»</p></div>
+<div class="shelf"><strong>«Inside the experiment|Deneyin ayrıntıları»</strong>
+<a href="reference«|.tr».html#guide">«Basis and gates|Baz ve kapılar»</a>
+<a href="reference«|.tr».html#measurements">«From bits to energy|Bitlerden enerjiye»</a>
+<a id="study-optimizers" href="lab/«index|tr».html#optimizer-lab">«Compare optimizers|Optimizasyonları karşılaştır»</a>
+<a href="lab/«index|tr».html#measurement-plan">«Plan the shots|Ölçümleri planla»</a>
+<a href="papers/Ground-State-Energy.pdf" data-read-paper="energy">«Read the paper|Makaleyi oku»</a></div>
 </div></section>
 <section class="chapter" id="studies"><div class="wrap">
-<div class="eyebrow"><span></span>«02 / Next studies|02 / Devam çalışmaları»</div>
+<div class="eyebrow"><span></span>«03 / Geometry and waves|03 / Geometri ve dalgalar»</div>
 <h2>«What can reveal the geometry?|Geometriyi nasıl ayırt edebiliriz?»</h2>
 <p class="intro">«In the first model, every energy level is multiplied by the same number. Ratios between levels never change. To see the influence of geometry, let the particle explore a region of space and test what changes when we move that region.|İlk modelde her enerji düzeyi aynı sayıyla çarpılıyor. İki düzeyin enerjilerinin oranı hiç değişmiyor. Geometrinin etkisini görmek için parçacığın bir bölgeye yayılmasına izin verelim. Sonra bu bölgeyi taşıyıp nelerin değiştiğini sınayalım.»</p>
 <article class="follow" id="study-shell"><div>
@@ -216,13 +154,20 @@
 <p class="evidence">«At zero spin the two energies coincide. Rotation splits them. The two-qubit circuit finds the minimum for four selected modes. Comparing it with the full grid shows what the reduction leaves out.|Kaynak dönmüyorsa iki enerji eşit. Dönme bu eşitliği bozuyor. İki kübitli devre seçilen dört modun en düşük enerjisini buluyor. Tam ızgarayla karşılaştırınca bu seçimin etkisini de görüyoruz.»</p>
 «<a class="go" href="2026/index.html">|<a class="go" href="2026/tr.html">»«Reverse the motion|Yönü ters çevir»</a></article>
 </div>
-<article class="rd-story" id="study-ringdown">
-<div>
-<div class="eyebrow">«Shorter circuits for Kerr modes|Kerr modları için daha kısa devreler»</div>
-<h3>«What happens without the walls?|Duvarları kaldırırsak ne olur?»</h3>
-<p>«After two black holes merge, the remnant vibrates. Waves fall through the horizon or escape to infinity. We now search for a complex frequency. Its real part sets the oscillation rate and the negative of its imaginary part gives the decay rate.|İki kara delik birleşince geriye kalan kara delik titreşir. Dalgalar ufku geçer ya da sonsuza kaçar. Bu kez karmaşık bir frekans arıyoruz. Gerçek kısmı titreşim hızını, sanal kısmının eksi işaretlisi sönüm hızını veriyor.»</p>
-<p class="evidence">«We cut the circuit from 26 to 15 CNOT gates. With 1% readout errors and a mixing weight of 0.001 per CNOT, the shorter circuit found the fundamental in 5 of 20 searches with adaptive measurements and 1 of 20 with an equal allocation.|İki kübitli simülasyonda temel modun frekansı 247,53 Hz, ilk üsttonunki 241,84 Hz çıktı. İkisi de GW250114 için yayımlanan aralıklarda.»</p>
-<div class="rd-links"><a href="2026/crossover/index.html">«Circuit crossover|Devre maliyeti eşiği»</a>«<a class="go" href="2026/ringdown/index.html">|<a class="go" href="2026/ringdown/tr.html">»«Explore GW250114|GW250114’ü incele»</a><a href="2026/ringdown/index.html#adaptive-search" lang="en">Compare shot schedules</a><a href="2026/ringdown/index.html#gate-search" lang="en">Explore gate noise</a><a href="2026/ringdown/index.html#replication" lang="en">Compare readouts</a><a href="2026/ringdown/index.html#profile-view" lang="en">Fit the strain</a><a href="2026/ringdown/Ringdown.pdf" data-read-paper="ringdown">«Read paper|Makaleyi oku»</a>«<a href="2026/ringdown/index.html#tracking">|<a href="2026/ringdown/tr.html#tracking">»«Try the mode switch|Mod geçişini dene»</a></div>
+<div class="shelf"><strong>«Further experiments|Diğer deneyler»</strong><a href="lab/«index|tr».html#particle-lab">«Local and conserved energy|Yerel ve korunan enerji»</a><a href="lab/«index|tr».html#packet-lab">«Scatter a wave packet|Dalga paketinin saçılması»</a><a href="lab/«index|tr».html#resolution">«Change the register size|Kübit sayısını değiştir»</a></div>
+</div></section>
+@radiation
+<section class="chapter" id="study-ringdown"><div class="wrap">
+<div class="eyebrow"><span></span>«05 / Kerr ringdown|05 / Kerr titreşimleri» · GW250114</div>
+<h2>«What happens without the walls?|Duvarları kaldırırsak ne olur?»</h2>
+<article class="rd-story"><div>
+<h3>«Two tones in the remnant’s signal|Birleşme sonrası sinyalde iki ton»</h3>
+<p>«Remove the reflecting walls of the cavity. After two black holes merge, the remnant vibrates freely. Waves fall through the horizon or escape to infinity. We now search for a complex frequency. Its real part sets the oscillation rate and the negative of its imaginary part gives the decay rate.|Kovuktaki yansıtıcı duvarları kaldıralım. İki kara delik birleşince geriye kalan kara delik serbestçe titreşir. Dalgalar ufku geçer ya da sonsuza kaçar. Bu kez karmaşık bir frekans arıyoruz. Gerçek kısmı titreşim hızını, sanal kısmının eksi işaretlisi sönüm hızını veriyor.»</p>
+<div class="eq">h(t) = A e<sup>−γt</sup> cos(2πft + φ)</div>
+<p>«For the chosen mass and spin, the two modes oscillate at 247.53 and 241.84 Hz. The overtone fades about three times faster. Compare the model with the published GW250114 estimates, then inspect the detector strain separately.|Seçilen kütle ve spin için iki modun frekansı 247,53 ve 241,84 Hz. İlk üstton yaklaşık üç kat daha hızlı sönüyor. Modeli GW250114 için yayımlanan kestirimlerle karşılaştır, ardından dedektör kayıtlarını ayrı olarak incele.»</p>
+<div class="story-links"><a class="go" href="2026/ringdown/«index|tr».html">«Explore GW250114|GW250114’ü incele» →</a>
+<a href="2026/ringdown/«index|tr».html#tracking">«Try the mode switch|Mod geçişini dene» →</a>
+<a href="2026/ringdown/index.html#profile-view" hreflang="en">«Fit the strain|Dedektör verisine eğri uydur (EN)» →</a></div>
 </div>
 <figure>
 <figcaption>«Similar frequencies, different lifetimes|Frekanslar yakın, sönüm süreleri farklı»</figcaption>
@@ -236,33 +181,76 @@
 <p>«At 4 ms the amplitude envelopes retain about |4 ms sonra genlik zarfları ilk değerlerinin yaklaşık »<strong>«38%|%38»</strong>« and | ve »<strong>«5%|%5»</strong>« of their initial values. The curves show a Kerr model at 68.4 solar masses in the detector frame and spin 0.68.|’ine düşüyor. Eğriler, dedektör çerçevesinde 68,4 Güneş kütlesi ve 0,68 spin için Kerr modelini gösteriyor.»</p>
 </figure>
 </article>
-<p class="kn-follow">«What changes when the black hole also carries charge?|Kara deliğin elektrik yükü de varsa ne değişir?» <a href="2026/spectral-barriers/index.html" hreflang="en">«Compare the two Kerr–Newman mode families|Kerr–Newman mod ailelerini karşılaştır (EN)» →</a></p>
+<div class="shelf"><strong>«Quantum search|Kuantum araması»</strong><a href="2026/ringdown/index.html#optimizer">«Compare optimizers|Optimizasyonları karşılaştır (EN)»</a><a href="2026/ringdown/index.html#adaptive-search">«Allocate shots|Ölçüm bütçesini dağıt (EN)»</a><a href="2026/ringdown/index.html#gate-search">«Gate noise|Kapı gürültüsü (EN)»</a><a href="2026/ringdown/index.html#replication">«Compare readouts|Okumaları karşılaştır (EN)»</a><a href="2026/ringdown/Ringdown.pdf" data-read-paper="ringdown">«Read the paper|Makaleyi oku»</a></div>
+</div></section>
+<section id="new-studies" class="chapter" aria-labelledby="latest"><div class="wrap">
+<div class="eyebrow"><span></span>«06 / Latest research|06 / Son araştırmalar»</div>
+<h2 id="latest">«Can a quantum search cost less?|Kuantum araması daha az kaynakla yapılabilir mi?»</h2>
+<p class="intro">«First compare two circuits for the same Kerr problem. Then add electric charge and test how well a filter can distinguish nearby modes. Neither study demonstrates an overall speedup over a classical solver.|Önce aynı Kerr problemini çözen iki devreyi karşılaştır. Sonra elektrik yükü ekle ve filtrenin birbirine yakın modları ne kadar iyi ayırabildiğini sına. Bu çalışmaların ikisinde de klasik çözücüye göre toplam hesaplama süresinde avantaj gösteremedik.»</p>
+<article class="crossover-feature" id="latest-crossover">
+<div><p class="cross-kicker">«Kerr · Circuit scaling|Kerr · Devre ölçeklendirme»</p>
+<h3>«When does the sparse circuit use fewer gates?|Seyrek devre ne zaman daha az kapı kullanıyor?»</h3>
+<p>«Scaling from four to 64 radial amplitudes, we tested a three-band block encoding that avoids SVD. At 32 rows its CNOT count first beats the dense circuit. Larger quantum searches still struggle to reach the intended Kerr mode.|Dörtten 64 radyal genliğe çıkarak SVD gerektirmeyen üç köşegenli bir kodlamayı sınadık. 32 satırda CNOT sayısı yoğun devrenin altına düştü. Daha büyük kuantum aramalarında hedef Kerr modunu bulmak hâlâ zor.»</p>
+<div class="rd-links cross-actions"><a class="btn primary" href="2026/crossover/index.html">«Explore the crossover|Eşiği incele (EN)»</a><a href="#pdf-crossover" data-read-paper="crossover">«Read the paper|Makaleyi oku»</a><a href="2026/crossover/Kerr-Crossover.zip" download>«Code &amp; data (ZIP)|Kod ve veri (ZIP)»</a></div>
+</div>
+<div class="cross-result"><p class="cross-kicker">«64 retained amplitudes · Encoder only|64 genlik · Yalnızca kodlama devresi»</p>
+<div class="cross-number">1,847 <span>→</span> 464<small>CNOT</small></div>
+<div class="cross-bars" role="img" aria-label="«Dense encoding 1,847 CNOTs, sparse encoding 464 CNOTs|Yoğun kodlama 1847 CNOT, üç köşegenli kodlama 464 CNOT»"><div></div><div></div></div>
+<p class="cross-kicker">«74.9% fewer CNOT gates|%74,9 daha az CNOT»</p>
+<p>«1,440 ideal count-driven searches and 20 compiled Aer checks.|1.440 ideal sayım güdümlü arama ve 20 Aer devre kontrolü. Toplam hesaplamada kuantum avantajı gösterilmedi.»</p></div>
+</article>
+<article id="latest-spectral" aria-labelledby="kn-title">
+  <div class="kn-copy">
+    <p class="kn-kicker">«Latest research · Kerr–Newman|Son araştırma · Kerr–Newman»</p>
+    <h3 id="kn-title">«Can a shorter circuit still find the right mode?|Daha kısa bir devre doğru modu bulabilir mi?»</h3>
+    <p>«We studied two families of vibrations in a rotating, charged black hole. At six new spins, we tested a separate quantum filter setup for each family.|Dönen, elektrik yüklü bir kara delikte iki titreşim ailesini inceledik. Her aileye özgü kuantum filtre ayarlarını altı yeni spin değerinde sınadık.»</p>
+    <p>«The average search needed <strong>31.8% fewer logical CNOT gates</strong> in our model. At 1% tolerance the success rate fell for gravity-led modes and rose for electromagnetic-led modes. The simulations show no quantum advantage.|Hesabımıza göre arama başına ortalama <strong>%31,8 daha az mantıksal CNOT kapısı</strong> gerekti. %1 hata sınırında kütleçekim ağırlıklı modlarda başarı düştü, elektromanyetik ağırlıklı modlarda arttı. Simülasyonlarda kuantum avantajı görmedik.»</p>
+    <div class="rd-links cross-actions">
+      <a class="btn primary" href="2026/spectral-barriers/index.html" hreflang="en">«Explore Kerr–Newman|Kerr–Newman’ı incele (EN)»</a>
+      <a href="2026/spectral-barriers/Spectral-Barriers.pdf" data-read-paper="spectral-barriers">«Read the paper|Makaleyi oku»</a>
+      <a href="2026/spectral-barriers/Spectral-Barriers.zip" download>«Code &amp; data (ZIP)|Kod ve veri (ZIP)»</a>
+    </div>
+  </div>
+  <div class="kn-results" role="group" aria-labelledby="kn-limit">
+    <strong id="kn-limit">«Error limit|Hata sınırı»</strong>
+    <input id="kn-main" type="radio" name="kn-limit" checked aria-controls="kn-primary"><label for="kn-main">«1%|%1»</label>
+    <input id="kn-tight" type="radio" name="kn-limit" aria-controls="kn-strict"><label for="kn-tight">«0.1%|%0,1»</label>
+    <div class="kn-legend"><span>«Baseline|İlk yöntem»</span><span>«By mode family|Aileye özel»</span></div>
+    <div class="kn-data" aria-live="polite" aria-atomic="true">
+      <div id="kn-primary">
+        <div class="kn-row">
+          <div>«Gravity-led|Kütleçekim ağırlıklı»<strong class="loss">−15</strong></div>
+          <div class="kn-bar"><span class="kn-sr">«Baseline|İlk yöntem» </span><i style="--hits:269"></i>269</div>
+          <div class="kn-bar kn-second"><span class="kn-sr">«By mode family|Aileye özel» </span><i style="--hits:254"></i>254</div>
+        </div>
+        <div class="kn-row">
+          <div>«Electromagnetic-led|Elektromanyetik ağırlıklı»<strong class="gain">+27</strong></div>
+          <div class="kn-bar"><span class="kn-sr">«Baseline|İlk yöntem» </span><i style="--hits:255"></i>255</div>
+          <div class="kn-bar kn-second"><span class="kn-sr">«By mode family|Aileye özel» </span><i style="--hits:282"></i>282</div>
+        </div>
+      </div>
+      <div id="kn-strict">
+        <div class="kn-row">
+          <div>«Gravity-led|Kütleçekim ağırlıklı»<strong class="gain">+16</strong></div>
+          <div class="kn-bar"><span class="kn-sr">«Baseline|İlk yöntem» </span><i style="--hits:32"></i>32</div>
+          <div class="kn-bar kn-second"><span class="kn-sr">«By mode family|Aileye özel» </span><i style="--hits:48"></i>48</div>
+        </div>
+        <div class="kn-row">
+          <div>«Electromagnetic-led|Elektromanyetik ağırlıklı»<strong class="gain">+52</strong></div>
+          <div class="kn-bar"><span class="kn-sr">«Baseline|İlk yöntem» </span><i style="--hits:42"></i>42</div>
+          <div class="kn-bar kn-second"><span class="kn-sr">«By mode family|Aileye özel» </span><i style="--hits:94"></i>94</div>
+        </div>
+      </div>
+    </div>
+    <p class="kn-note">«Hits require the intended family and both frequency and separation constant within tolerance. Each row shows hits out of 288 searches per method.|Başarı için mod ailesi doğru olmalı, frekans ve ayrılma sabiti hata sınırını aşmamalı. Her satırda yöntem başına 288 arama var.»</p>
+    <p class="kn-method">«6 qubits · QSP · Five-point search · NumPy simulation · 100 × 64 shots per search|6 kübit · QSP · Beş noktalı arama · NumPy simülasyonu · Arama başına 100 × 64 ölçüm»</p>
+  </div>
+</article>
+<div class="shelf"><strong>«Pilot studies|Pilot çalışmalar»</strong><a href="@repo/tree/main/2026/research-notes/2026-12-17/">«Read the lab notes|Deney notlarını oku (EN)»</a><a href="@repo/tree/main/walkthroughs/pilots/">«Five worked examples|Beş çözümlü örnek (EN)»</a><a href="#contents">«Back to topics|Konulara dön» ↑</a></div>
 </div></section>
 @reader
-<section class="chapter" id="resources"><div class="wrap">
-<div class="eyebrow"><span></span>«04 / Resources|04 / Kaynaklar»</div>
-<h2>«Reproduce the results|Sonuçları yeniden üret»</h2>
-<div class="code-guide"><div><h3>«Step-by-step code|Adım adım kod»</h3>
-<p>«Read the equations beside each calculation in Jupyter or run the same steps as a Python script.|Jupyter defterinde denklemleri hesaplarla birlikte incele veya aynı adımları bir Python betiği olarak çalıştır.»</p></div>
-<a class="btn" href="source-code/index.html" hreflang="en">«Browse the code|Kod dizinini aç (EN)»</a></div>
-<p class="intro">«Check how spectral resolution and the initial quantum state affect a Kerr–Newman mode search. The archive includes the data for all 2,880 simulated searches, the executed notebook and the proofs.|Spektral çözünürlüğün ve başlangıçtaki kuantum durumunun Kerr–Newman modu aramasını nasıl etkilediğini incele. Arşivde 2.880 simülasyonun verileri, çalıştırılmış defter ve ispatlar var.»</p>
-<div class="actions kn-downloads">
-  <a class="btn primary" href="2026/spectral-barriers/Spectral-Barriers.zip" download>«Kerr–Newman archive (ZIP)|Kerr–Newman arşivi (ZIP)»</a>
-  <a class="btn" href="2026/spectral-barriers/Spectral-Barriers.ipynb" download>«Kerr–Newman notebook|Kerr–Newman defteri»</a>
-  <a class="btn" href="2026/spectral-barriers/Spectral-Barriers.pdf">«Kerr–Newman paper|Kerr–Newman makalesi»</a>
-  <a class="btn" href="@repo/tree/main/2026/spectral-barriers/">«Kerr–Newman on GitHub|GitHub’da Kerr–Newman»</a>
-</div>
-<p class="intro">«Run the two-mode search or revisit the 39-radius scan. The Ringdown archive includes the executed notebook, four experiments and 40 additional controls, public strain excerpts, OpenQASM tools, tests and the offline guide.|İki modlu aramayı çalıştır veya 39 yarıçap için hesabı tekrarla. Ringdown paketinde defterler, simüle sayımlar, doğrulama kodu ve çevrimdışı rehber var.»</p>
-<div class="actions">«<a class="btn primary" href="@repo/blob/main/2026/ringdown/Ringdown.ipynb">|<a class="btn primary" href="@repo/blob/main/2026/ringdown/Ringdown.tr.ipynb">»«Ringdown notebook|Kerr titreşimleri defteri»</a><a class="btn" href="2026/ringdown/Kerr-Ringdown.zip" download>«Study and counts (ZIP)|Tüm çalışma (ZIP)»</a>«<a class="btn" href="@repo/blob/main/study/Ground-State-Energy.ipynb">|<a class="btn" href="@repo/blob/main/study/Ground-State-Energy.tr.ipynb">»«Particle notebook|Parçacık defteri»</a></div>
-<div class="actions crossover-downloads"><a class="btn primary" href="2026/crossover/Crossover.ipynb" download>«Crossover notebook|Crossover defteri»</a><a class="btn" href="2026/crossover/Crossover.pdf">«Crossover paper|Crossover makalesi»</a><a class="btn" href="2026/crossover/Kerr-Crossover.zip" download>«Crossover source and counts|Crossover kod ve sayımlar»</a><a class="btn" href="@repo/tree/main/2026/crossover/">«Source on GitHub|GitHub kaynakları»</a></div>
-<div class="extra"><div><h3>«Methods and checks|Yöntem ve kontroller»</h3>«<a href="@repo/tree/main/2026/ringdown/">|<a href="@repo/blob/main/2026/ringdown/README.tr.md">»«Ringdown code and data|Kerr titreşimleri için kod ve veriler»</a>«<a href="@repo/tree/main/study/">|<a href="@repo/blob/main/study/README.tr.md">»«Particle code and data|Parçacık kodu ve verileri»</a>«<a id="study-optimizers" href="lab/index.html#optimizer-lab">|<a id="study-optimizers" href="lab/tr.html#optimizer-lab">»«Optimizers and measurement budgets|Eniyileyiciler ve ölçüm bütçesi»</a>
-«<a href="reference.html">|<a href="reference.tr.html">»«Calculators and slides|Hesaplayıcılar ve sunum»</a>
-«<a href="@repo/tree/main/2022/">|<a href="@repo/blob/main/2022/README.tr.md">»«Implementation history and archive|Uygulama geçmişi ve arşiv»</a></div>
-<div><h3>«A separate question|Ayrı bir soru»</h3>
-<p>«What photons could a telescope see? This needs a radiation model. The particle’s ground energy gives no photon flux.|Bir teleskop hangi fotonları görebilir? Bunun için bir ışınım modeli gerekir. Parçacığın taban enerjisi bize foton akısını vermez.»</p>
-«<a id="study-thermal" href="reference.html#thermal-vqe">|<a id="study-thermal" href="reference.tr.html#thermal-vqe">»«Thermal field modes|Isıl alan modları»</a>«<a id="study-mass" href="lab/index.html#observations">|<a id="study-mass" href="lab/tr.html#observations">»«Stellar masses|Yıldız kütleleri»</a>
-«<a id="study-observatory" href="observatory/index.html#source-bands">|<a id="study-observatory" href="observatory/tr.html#source-bands">»«Telescope bands|Teleskop bantları»</a></div></div>
-</div></section></main>
-<footer><div class="wrap">Çağıl Benibol · University of Cologne <a href="@repo">GitHub</a> <a href="licenses.txt">«Credits|Katkılar»</a></div></footer>
+@library-links
+</main>
+<footer><div class="wrap">Çağıl Benibol · University of Cologne <a href="#top">«Back to top|Başa dön» ↑</a><a href="@repo">GitHub</a> <a href="licenses.txt">«Credits|Katkılar»</a></div></footer>
 <script id="fit-data" type="application/json">@fits</script>
 </body></html>

@@ -1,0 +1,31 @@
+<section id="thermal-story" class="chapter"><div class="wrap">
+<div class="eyebrow"><span></span>«04 / Hawking radiation and observations|04 / Hawking ışınımı ve gözlemler»</div>
+<div class="two-col">
+<div>
+<h2>«What could a telescope see?|Bir teleskop ne görebilir?»</h2>
+<p>«The energy we minimized belongs to a particle. A telescope counts photons. To connect the two questions we need a field, a temperature and the probability that a wave escapes the gravitational barrier.|En aza indirdiğimiz enerji bir parçacığa ait. Teleskop ise fotonları sayıyor. Bu iki soruyu ilişkilendirmek için bir alana, sıcaklığa ve dalganın kütleçekim engelini aşma olasılığına ihtiyacımız var.»</p>
+<p>«For an uncharged, nonrotating black hole, doubling its mass halves its Hawking temperature. Compare a hypothetical small black hole with one formed by a star. Which part of the spectrum would you look at?|Yüksüz ve dönmeyen bir kara deliğin kütlesini iki katına çıkarırsak Hawking sıcaklığı yarıya iner. Varsayımsal küçük bir kara deliği yıldız kökenli bir kara delikle karşılaştır. Tayfın hangi bölgesine bakardın?»</p>
+<div class="story-links"><a href="reference«|.tr».html#hawking-lab">«Trace a wave to the horizon|Dalgayı ufka kadar izle» →</a><a href="reference«|.tr».html#hl-pair">«Simulate pair creation|Çift üretimini simüle et» →</a><a id="study-thermal" href="reference«|.tr».html#thermal-vqe">«Prepare a thermal mode|Isıl mod hazırla» →</a></div>
+</div>
+<figure class="inset">
+<figcaption>«Mass and temperature|Kütle ve sıcaklık»</figcaption>
+<div class="eq">T<sub>H</sub> = ℏc³ / (8πG M k<sub>B</sub>)</div>
+<div class="scale-presets">
+<button data-kg="1e12" aria-pressed="false">10¹² kg</button>
+<button data-solar="10" aria-pressed="true">10 M☉</button>
+<button data-solar="4000000" aria-pressed="false">4 × 10⁶ M☉</button>
+</div>
+<div class="values"><div>T<sub>H</sub><strong id="temp-est"></strong></div><div>k<sub>B</sub>T<sub>H</sub><strong id="energy-est"></strong></div></div>
+<label for="mass-scale">«Mass · log scale|Kütle · logaritmik ölçek» <output id="mass-out" for="mass-scale"></output></label>
+<input id="mass-scale" type="range" min="11" max="38" step="0.01" value="31.30">
+<p class="fine">«These are theoretical scales. A flux prediction also depends on transmission and distance. No Hawking radiation detection is claimed.|Bunlar kuramsal ölçekler. Akı hesabı ayrıca geçiş olasılığına ve uzaklığa bağlı. Burada Hawking ışınımı tespiti iddiası yok.»</p>
+<a id="open-observatory" href="observatory/«index|tr».html">«Open this mass in the observatory|Bu kütleyi gözlemevinde aç» →</a>
+</figure>
+</div>
+<div class="shelf"><strong>«Observational data|Gözlem verileri»</strong>
+
+<a id="study-mass" href="lab/«index|tr».html#observations">«Stellar masses|Yıldız kütleleri»</a>
+<a id="study-observatory" href="observatory/«index|tr».html?mass=1.98840987069805e31#source-bands">«Telescope bands|Teleskop bantları»</a>
+<a href="reference«|.tr».html#sky-lab">«EGRET gamma rays|EGRET gama ışınları»</a>
+<a href="observatory/«index|tr».html#ogle">«OGLE microlensing|OGLE mikro merceklenmesi»</a></div>
+</div></section>

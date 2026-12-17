@@ -254,6 +254,7 @@
     }else if(location.hash==='#presentation')openDeck();
     else if(dialog.open)dialog.close();
     if(location.hash==='#hardware')$('#hardware').open=true;
+    if(location.hash==='#archive-links')$('#archive-links').open=true;
     if(location.hash==='#ar-oscillator')$('#ar-oscillator').open=true;
     shareState();
   }

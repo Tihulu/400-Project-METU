@@ -1,0 +1,21 @@
+<section id="origins" class="chapter"><div class="wrap">
+<div class="eyebrow"><span></span>«01 / The 2022 project|01 / 2022 projesi»</div>
+<div class="two-col">
+<div>
+<h2>«Why did the energy change at the same radius?|Aynı yarıçapa dönünce enerji neden değişti?»</h2>
+<p>«In my undergraduate project I used four qubits to estimate the lowest energy of a test particle. The curve rose to a peak at <i>r</i> = 0.2 and then fell. In 2026 I tried a simple check. What happens if I calculate the same point twice, with a different radius in between?|Lisans projemde bir test parçacığının en düşük enerjisini dört kübitle hesapladım. Eğri <i>r</i> = 0,2’de bir tepe yapıyor, sonra düşüyordu. 2026’da basit bir kontrol yaptım. Aynı noktayı iki kez hesaplayıp arada başka bir yarıçap denersem ne olur?»</p>
+<p>«The original loop multiplied each new scale factor into the previous Hamiltonian. The order of the visits changed the answer. I also found that the Pauli coefficients were twice as large as intended. Halving them and starting each calculation from the same kinetic matrix restores the same energy on both visits.|İlk kod, her yeni ölçek çarpanını bir önceki Hamiltonyene uyguluyordu. Sonuç, yarıçapları hangi sırayla seçtiğime bağlıydı. Ayrıca Pauli katsayıları olması gerekenin iki katıydı. Katsayıları yarıya indirip her defasında aynı kinetik enerji matrisinden başlayınca iki ziyarette de aynı enerji çıkıyor.»</p>
+<div class="story-links"><a href="reference«|.tr».html#runs">«Inspect the original curve|İlk eğriyi incele» →</a><a href="reference«|.tr».html#normalization">«Check both corrections|İki düzeltmeyi sınayalım» →</a></div>
+</div>
+<figure class="inset">
+<figcaption>«Return to the starting radius|Başlangıç yarıçapına geri dön»</figcaption>
+<div class="curves"><span>«Original loop|İlk döngü»</span><span>«Corrected|Düzeltilmiş»</span></div>
+<svg id="repeat-graph" viewBox="0 0 450 222" role="img"></svg>
+<label for="middle-r">«Middle radius|Ara yarıçap» <output id="middle-out" for="middle-r"></output></label>
+<input id="middle-r" type="range" min="1" max="39" value="1" step="1">
+<p id="repeat-text" aria-live="polite"></p>
+<p class="fine">«Exact operator minima in model units, M = 5. The graph connects three evaluations in visit order. No hardware measurements enter this check.|Model birimlerinde operatörlerin tam minimumları, M = 5. Çizgiler üç hesabı yapıldıkları sırayla birleştiriyor. Bu kontrolde donanım ölçümü kullanılmadı.»</p>
+</figure>
+</div>
+<div class="shelf"><strong>«2022 archive|2022 arşivi»</strong><a href="@repo/blob/main/Project%20poster%20400.pdf">«Original poster|İlk poster» (PDF)</a><a href="@repo/blob/main/Estimat%C4%B1ng%20Hamiltonian%20in%20a%203%2B0%20Schwarzchild%20Metric%20with.pdf">«Original slides|İlk sunum» (PDF)</a><a href="@repo/tree/main/2022/">«Implementation notes|Uygulama notları»</a><a href="reference«|.tr».html#ar-oscillator">«Oscillator calibration|Osilatör kalibrasyonu»</a></div>
+</div></section>
