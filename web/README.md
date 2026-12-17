@@ -2,6 +2,16 @@
 
 **Çağıl Benibol** · MSc student in Physics, [University of Cologne](https://physik.uni-koeln.de/en/)
 
+## Latest study · What limits a quantum search for Kerr–Newman modes?
+
+**[Explore the two mode families](https://tihulu.github.io/400-Project-METU/2026/spectral-barriers/)** · [Read the paper](../2026/spectral-barriers/Spectral-Barriers.pdf) · [Replay a search](https://tihulu.github.io/400-Project-METU/2026/spectral-barriers/#replay) · [Executed notebook](../2026/spectral-barriers/Spectral-Barriers.ipynb) · [Code and data](../2026/spectral-barriers/) · [Download ZIP](https://tihulu.github.io/400-Project-METU/2026/spectral-barriers/Spectral-Barriers.zip)
+
+Changing radial coordinates can make a small singular value easier to resolve while moving the prepared quantum state away from its singular vector. We tested this trade-off in **2,880 simulated searches** for the frequency and angular separation constant of a charged, rotating black hole.
+
+On six held-out spins, choosing the radial method by mode family reduced mean logical CNOTs by **31.82%**. The gravity-led branch lost 15 hits at 1% tolerance. The electromagnetic-led branch gained 27. The pooled change from 524/576 to 536/576 remains uncertain. At 0.1% tolerance, hits rose from 74 to 142. A classical banded solver reached both targets in all 12 configurations. **No quantum advantage was established.**
+
+[Conditional bounds and assumptions](../2026/spectral-barriers/PROOFS.md) · [Comparison with earlier work](../2026/spectral-barriers/RELATED-WORK.md) · [Statistical checks](../2026/spectral-barriers/VALIDATION.md) · [Research log](../2026/research-notes/2026-12-17/)
+
 The interactive guide traces the [corrected 2022 radius scan](https://tihulu.github.io/400-Project-METU/#corrected) and the [later experiments](https://tihulu.github.io/400-Project-METU/#studies). [Read the papers online](https://tihulu.github.io/400-Project-METU/#papers).
 
 **[Compare measured source bands](https://tihulu.github.io/400-Project-METU/observatory/?mass=8.54419721439e36#source-bands) · [Kaynakların gözlem bantlarını karşılaştır](https://tihulu.github.io/400-Project-METU/observatory/tr.html?mass=8.54419721439e36#source-bands)**

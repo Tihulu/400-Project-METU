@@ -2,7 +2,17 @@
 
 **Çağıl Benibol** · University of Cologne · 2026
 
-## Yeni araştırma · Kerr devre maliyeti ve ölçeklenebilirlik
+## Yeni çalışma · Kerr–Newman modlarını kuantum algoritmalarıyla bulmak neden zor?
+
+**[İki mod ailesini karşılaştır](https://tihulu.github.io/400-Project-METU/2026/spectral-barriers/)** · [Makale](spectral-barriers/Spectral-Barriers.pdf) · [Bir aramayı adım adım izle](https://tihulu.github.io/400-Project-METU/2026/spectral-barriers/#replay) · [Çalıştırılmış notebook](spectral-barriers/Spectral-Barriers.ipynb) · [Kod ve veriler](spectral-barriers/) · [ZIP](https://tihulu.github.io/400-Project-METU/2026/spectral-barriers/Spectral-Barriers.zip)
+
+Radyal koordinatları değiştirmek, küçük bir tekil değeri ayırt etmeyi kolaylaştırırken hazırlanan kuantum durumunun ilgili tekil vektörle örtüşmesini azaltabiliyor. Bu etkiyi elektrik yüklü ve dönen bir kara delik için **2.880 simüle edilmiş aramada** inceledik.
+
+Altı yeni spin değerinde mod ailesine göre yöntem seçmek ortalama mantıksal CNOT sayısını **%31,82** azalttı. %1 toleransta kütleçekim ağırlıklı dalda 15 başarı kaybettik, elektromanyetik ağırlıklı dalda 27 başarı kazandık. Toplamdaki 524/576 → 536/576 değişimi belirsizlik içinde kaldı. %0,1 toleransta başarı sayısı 74’ten 142’ye yükseldi. Klasik çözücü 12 koşulun tamamında iki hedefe de ulaştı. **Kuantum avantajı gösterilmedi.**
+
+[İspatlar ve varsayımlar](spectral-barriers/PROOFS.md) · [Literatür karşılaştırması](spectral-barriers/RELATED-WORK.md) · [İstatistiksel kontroller](spectral-barriers/VALIDATION.md) · [Araştırma kaydı](research-notes/2026-12-17/)
+
+## Kerr devre maliyeti ve ölçeklenebilirlik
 
 **[Etkileşimli crossover araştırması](https://tihulu.github.io/400-Project-METU/2026/crossover/)** — SVD kullanmayan üç köşegenli kodlama, 32 satırda 455 yerine 248 CNOT ve 64 satırda 1.847 yerine 464 CNOT kullanıyor. Karşılaştırılan devreler sırasıyla bir ve iki yardımcı kübit kullanıyor. 864 ana arama, 96 ek ölçüm aralığı denemesi ve 480 tam sonlu matris araması ideal binom örneklemesiyle gerçekleştirildi. Ayrı 20 devre Qiskit Aer'de çalıştırıldı. Klasik Leaver çözümü yaklaşık 1 ms sürdü. Devre maliyetinde crossover gözlendi, toplam hesaplama süresinde kuantum avantajı gösterilmedi.
 

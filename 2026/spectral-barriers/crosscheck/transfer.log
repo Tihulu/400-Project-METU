@@ -1,0 +1,19 @@
+baseline finished
+hybrid finished
+           ok         delta        l_diff
+method n                                 
+modal  32  12  1.216944e-13  1.939036e-14
+nodal  48  18  4.837404e-12  1.846924e-12
+       64  18  0.000000e+00  0.000000e+00
+            n  hits  strict  bad           cx       radial      fmed      lmed
+policy                                                                        
+baseline  576   524      74    0  535473920.0  292092160.0  0.002447  0.000378
+hybrid    576   536     142    0  365100800.0  121719040.0  0.001714  0.000319
+                 n  hits  strict  bad           cx       radial      fmed      lmed
+policy   sign                                                                      
+baseline -1    288   255      42    0  584184320.0  194746880.0  0.002341  0.000236
+          1    288   269      32    0  486763520.0  389437440.0  0.002535  0.000658
+hybrid   -1    288   282      94    0  584184320.0  194746880.0  0.001415  0.000199
+          1    288   254      48    0  146017280.0   48691200.0  0.002068  0.000612
+hit stratified difference and descriptive normal intervals 0.02083333333333326 -0.010036045582287906 0.051702712248954424
+strict stratified difference and descriptive normal intervals 0.11805555555555555 0.07377213159384585 0.16233897951726525

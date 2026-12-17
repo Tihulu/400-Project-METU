@@ -1,0 +1,15 @@
+test_all_counts (__main__.Audit.test_all_counts) ... ok
+test_assembly (__main__.Audit.test_assembly) ... ok
+test_classical (__main__.Audit.test_classical) ... ok
+test_contrast (__main__.Audit.test_contrast) ... ok
+test_coordinates (__main__.Audit.test_coordinates) ... ok
+test_gates (__main__.Audit.test_gates) ... ok
+test_no_root_or_svd_in_trials (__main__.Audit.test_no_root_or_svd_in_trials) ... ok
+test_spectra (__main__.Audit.test_spectra) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 7.481s
+
+OK
+main 1728 searches 11059200 ideal shots 813135421440 logical CNOTs
+transfer 1152 searches 7372800 ideal shots 518731038720 logical CNOTs
