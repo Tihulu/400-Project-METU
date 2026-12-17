@@ -4,22 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Eğri uzayda parçacıklar ve dalgalar · Çağıl Benibol</title>
-<meta name="description" content="Sabit yarıçaptaki bir parçacıktan Kerr kara deliğinin sönümlü titreşimlerine beş kuantum simülasyonunu keşfet. İki modu yayımlanmış GW250114 ölçümleriyle karşılaştır.">
+<meta name="description" content="Kara delik çevresindeki parçacıklar ve dalgalar üzerine yedi çalışmayı keşfet. Kerr modlarını GW250114 ile karşılaştır, Kerr–Newman modlarını aramanın maliyetini incele.">
 <meta name="author" content="Çağıl Benibol">
 <link rel="alternate" hreflang="en" href="index.html">
 <link rel="alternate" hreflang="tr" href="tr.html">
 <link rel="icon" href="orbit.svg">
 <link rel="stylesheet" href="type.css?v=78976a05f248b20d">
-<link rel="stylesheet" href="home.css?v=5fb3a184f70f0346">
-<link rel="stylesheet" href="reader.css?v=884c6fbbe40bfb07">
+<link rel="stylesheet" href="home.css?v=af14022fc703de49">
+<link rel="stylesheet" href="reader.css?v=0a78f171e822d7e7">
 <script defer src="home.js?v=1ab005ff68b8fcca"></script>
-<script defer src="reader.js?v=957f6375e8ad9bd3"></script>
+<script defer src="reader.js?v=0bd3537bdd37b241"></script>
 </head>
 <body id="top">
 <a class="skip" href="#study">Deneye geç</a>
 <header><div class="wrap bar">
 <a class="brand" href="#top"><img src="orbit.svg" width="38" height="38" alt="">Eğri Uzay</a>
-<nav id="menu" aria-label="Gezinme"><a href="#study">Deney</a><a href="#new-studies">Yeni çalışmalar</a><a href="#papers">Makaleler</a><a href="#resources">Kaynaklar</a></nav>
+<nav id="menu" aria-label="Gezinme"><a href="#new-studies">Yeni çalışmalar</a><a href="#study">Deney</a><a href="#papers">Makaleler</a><a href="#resources">Kaynaklar</a></nav>
 <div class="tools"><div class="langs"><a hreflang="en" lang="en" href="index.html" aria-label="English">EN</a><a hreflang="tr" lang="tr" href="tr.html" aria-label="Türkçe">TR</a></div>
 <button id="burger" aria-controls="menu" aria-expanded="false" aria-label="Menü"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 6H22M2 12H22M2 18H22"/></svg></button></div>
 </div></header>
@@ -29,14 +29,61 @@
 <div class="wrap"><div class="lead">
 <div class="eyebrow"><span></span><bdi lang="en">University of Cologne</bdi> · Fizik</div>
 <h1>Eğri uzayda<br><em>parçacıklar ve dalgalar</em></h1>
-<p>Bir kara delik parçacığın enerjisini nasıl etkiler? Birleşmeden sonra sönümlenen titreşimleri bize ne söyler? Tek parçacıktan GW250114’e uzanan beş simülasyonu keşfet.</p>
-<div class="actions"><a class="btn primary" href="#study">Parçacıkla başla</a><a class="btn rd-action" href="2026/crossover/index.html">Yeni · Devre maliyeti eşiği</a></div>
+<p>Birleşmeden sonra bir kara delik nasıl titreşir? Eğri uzayda tek bir parçacıktan yüklü kara deliklerin titreşim modlarına uzanan yedi çalışmayı keşfet.</p>
+<div class="actions"><a class="btn primary" href="#study">Parçacıkla başla</a><a class="btn kn-action" href="2026/spectral-barriers/index.html" hreflang="en">Yeni · Kerr–Newman (EN)</a></div>
 <p class="author">Çağıl Benibol <span>·</span> <a href="papers/Ground-State-Energy.pdf" data-read-paper="energy">İlk makaleyi oku</a></p>
 </div></div></section>
 <section id="new-studies" aria-labelledby="latest"><div class="wrap">
 <div class="new-head"><h2 id="latest" class="eyebrow"><span></span>Yeni çalışmalar</h2><a href="#studies">Aralarında nasıl bir bağ var?</a></div>
+<article id="latest-spectral" aria-labelledby="kn-title">
+  <div class="kn-copy">
+    <p class="kn-kicker">Son araştırma · Kerr–Newman</p>
+    <h3 id="kn-title">Daha kısa bir devre doğru modu bulabilir mi?</h3>
+    <p>Dönen, elektrik yüklü bir kara delikte iki titreşim ailesini inceledik. Her aileye özgü kuantum filtre ayarlarını altı yeni spin değerinde sınadık.</p>
+    <p>Hesabımıza göre arama başına ortalama <strong>%31,8 daha az mantıksal CNOT kapısı</strong> gerekti. %1 hata sınırında kütleçekim ağırlıklı modlarda başarı düştü, elektromanyetik ağırlıklı modlarda arttı. Simülasyonlarda kuantum avantajı görmedik.</p>
+    <div class="rd-links cross-actions">
+      <a class="btn primary" href="2026/spectral-barriers/index.html" hreflang="en">Kerr–Newman’ı incele (EN)</a>
+      <a href="2026/spectral-barriers/Spectral-Barriers.pdf" data-read-paper="spectral-barriers">Makaleyi oku</a>
+      <a href="2026/spectral-barriers/Spectral-Barriers.zip" download>Kod ve veri (ZIP)</a>
+    </div>
+  </div>
+  <div class="kn-results" role="group" aria-labelledby="kn-limit">
+    <strong id="kn-limit">Hata sınırı</strong>
+    <input id="kn-main" type="radio" name="kn-limit" checked aria-controls="kn-primary"><label for="kn-main">%1</label>
+    <input id="kn-tight" type="radio" name="kn-limit" aria-controls="kn-strict"><label for="kn-tight">%0,1</label>
+    <div class="kn-legend"><span>İlk yöntem</span><span>Aileye özel</span></div>
+    <div class="kn-data" aria-live="polite" aria-atomic="true">
+      <div id="kn-primary">
+        <div class="kn-row">
+          <div>Kütleçekim ağırlıklı<strong class="loss">−15</strong></div>
+          <div class="kn-bar"><span class="kn-sr">İlk yöntem </span><i style="--hits:269"></i>269</div>
+          <div class="kn-bar kn-second"><span class="kn-sr">Aileye özel </span><i style="--hits:254"></i>254</div>
+        </div>
+        <div class="kn-row">
+          <div>Elektromanyetik ağırlıklı<strong class="gain">+27</strong></div>
+          <div class="kn-bar"><span class="kn-sr">İlk yöntem </span><i style="--hits:255"></i>255</div>
+          <div class="kn-bar kn-second"><span class="kn-sr">Aileye özel </span><i style="--hits:282"></i>282</div>
+        </div>
+      </div>
+      <div id="kn-strict">
+        <div class="kn-row">
+          <div>Kütleçekim ağırlıklı<strong class="gain">+16</strong></div>
+          <div class="kn-bar"><span class="kn-sr">İlk yöntem </span><i style="--hits:32"></i>32</div>
+          <div class="kn-bar kn-second"><span class="kn-sr">Aileye özel </span><i style="--hits:48"></i>48</div>
+        </div>
+        <div class="kn-row">
+          <div>Elektromanyetik ağırlıklı<strong class="gain">+52</strong></div>
+          <div class="kn-bar"><span class="kn-sr">İlk yöntem </span><i style="--hits:42"></i>42</div>
+          <div class="kn-bar kn-second"><span class="kn-sr">Aileye özel </span><i style="--hits:94"></i>94</div>
+        </div>
+      </div>
+    </div>
+    <p class="kn-note">Başarı için mod ailesi doğru olmalı, frekans ve ayrılma sabiti hata sınırını aşmamalı. Her satırda yöntem başına 288 arama var.</p>
+    <p class="kn-method">6 kübit · QSP · Beş noktalı arama · NumPy simülasyonu · Arama başına 100 × 64 ölçüm</p>
+  </div>
+</article>
 <article class="crossover-feature" id="latest-crossover">
-<div><p class="cross-kicker">Son araştırma · Kerr titreşimleri</p>
+<div><p class="cross-kicker">Önceki çalışma · Kerr titreşimleri</p>
 <h3>Devre maliyeti hangi boyutta avantajlı?</h3>
 <p>Dörtten 64 radyal genliğe çıkarak SVD gerektirmeyen üç köşegenli bir kodlamayı sınadık. 32 satırda CNOT sayısı yoğun devrenin altına düştü. Daha büyük kuantum aramalarında hedef Kerr modunu bulmak hâlâ zor.</p>
 <div class="rd-links cross-actions"><a class="btn primary" href="2026/crossover/index.html">Eşiği incele</a><a href="#pdf-crossover" data-read-paper="crossover">Makaleyi oku</a><a href="2026/crossover/Kerr-Crossover.zip" download>Kod ve veri (ZIP)</a></div>
@@ -171,11 +218,11 @@
 </div>
 <article class="rd-story" id="study-ringdown">
 <div>
-<div class="eyebrow">Yeni · Kerr titreşimleri</div>
+<div class="eyebrow">Kerr modları için daha kısa devreler</div>
 <h3>Duvarları kaldırırsak ne olur?</h3>
 <p>İki kara delik birleşince geriye kalan kara delik titreşir. Dalgalar ufku geçer ya da sonsuza kaçar. Bu kez karmaşık bir frekans arıyoruz. Gerçek kısmı titreşim hızını, sanal kısmının eksi işaretlisi sönüm hızını veriyor.</p>
 <p class="evidence">İki kübitli simülasyonda temel modun frekansı 247,53 Hz, ilk üsttonunki 241,84 Hz çıktı. İkisi de GW250114 için yayımlanan aralıklarda.</p>
-<div class="rd-links"><a href="2026/crossover/index.html">Yeni devre eşiği</a><a class="go" href="2026/ringdown/tr.html">GW250114’ü incele</a><a href="2026/ringdown/index.html#adaptive-search" lang="en">Compare shot schedules</a><a href="2026/ringdown/index.html#gate-search" lang="en">Explore gate noise</a><a href="2026/ringdown/index.html#replication" lang="en">Compare readouts</a><a href="2026/ringdown/index.html#profile-view" lang="en">Fit the strain</a><a href="2026/ringdown/Ringdown.pdf" data-read-paper="ringdown">Makaleyi oku</a><a href="2026/ringdown/tr.html#tracking">Mod geçişini dene</a></div>
+<div class="rd-links"><a href="2026/crossover/index.html">Devre maliyeti eşiği</a><a class="go" href="2026/ringdown/tr.html">GW250114’ü incele</a><a href="2026/ringdown/index.html#adaptive-search" lang="en">Compare shot schedules</a><a href="2026/ringdown/index.html#gate-search" lang="en">Explore gate noise</a><a href="2026/ringdown/index.html#replication" lang="en">Compare readouts</a><a href="2026/ringdown/index.html#profile-view" lang="en">Fit the strain</a><a href="2026/ringdown/Ringdown.pdf" data-read-paper="ringdown">Makaleyi oku</a><a href="2026/ringdown/tr.html#tracking">Mod geçişini dene</a></div>
 </div>
 <figure>
 <figcaption>Frekanslar yakın, sönüm süreleri farklı</figcaption>
@@ -189,6 +236,7 @@
 <p>4 ms sonra genlik zarfları ilk değerlerinin yaklaşık <strong>%38</strong> ve <strong>%5</strong>’ine düşüyor. Eğriler, dedektör çerçevesinde 68,4 Güneş kütlesi ve 0,68 spin için Kerr modelini gösteriyor.</p>
 </figure>
 </article>
+<p class="kn-follow">Kara deliğin elektrik yükü de varsa ne değişir? <a href="2026/spectral-barriers/index.html" hreflang="en">Kerr–Newman mod ailelerini karşılaştır (EN) →</a></p>
 </div></section>
 <section id="papers" aria-labelledby="paper-title">
   <div class="wrap">
@@ -196,6 +244,18 @@
     <h2 id="paper-title">Çalışmaları oku</h2>
     <p class="pr-intro">Kapaklardan birini seçerek tüm sayfaları burada okuyabilirsin. Metinde arama yapmak veya şekilleri tam çözünürlükte görmek için PDF’i aç.</p>
     <div class="pr-list">
+      <article id="pdf-spectral-barriers" data-paper-file="spectral-barriers">
+        <a class="pr-cover" data-read-paper="spectral-barriers" href="2026/spectral-barriers/Spectral-Barriers.pdf" aria-label="Kerr–Newman makalesini burada oku"><img src="papers/spectral-barriers-1.webp" width="1200" height="1697" alt="" loading="lazy" decoding="async"></a>
+        <div class="pr-copy">
+          <div class="pr-meta">07 · Kerr–Newman · Yeni <span>EN</span></div>
+          <h3 lang="en">Spectral Resolution and State Overlap as Barriers to Quantum Advantage in Black Hole Quasinormal Mode Computations</h3>
+          <div class="pr-links">
+            <a data-read-paper="spectral-barriers" href="2026/spectral-barriers/Spectral-Barriers.pdf">Burada oku</a>
+            <a href="2026/spectral-barriers/Spectral-Barriers.pdf" target="_blank" rel="noopener" aria-label="Kerr–Newman makalesini PDF olarak aç">PDF<svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5 M6 5h13v13"/></svg></a>
+            <a href="2026/spectral-barriers/index.html" hreflang="en">Etkileşimli çalışma (EN) →</a>
+          </div>
+        </div>
+      </article>
       <article id="pdf-energy" data-paper-file="energy">
         <a class="pr-cover" data-read-paper="energy" href="papers/Ground-State-Energy.pdf" aria-label="Parçacık çalışmasını burada oku"><img src="papers/energy-1.webp" width="1200" height="1697" alt="" loading="lazy" decoding="async"></a>
         <div class="pr-copy">
@@ -239,7 +299,7 @@
       <article id="pdf-crossover" data-paper-file="crossover">
         <a class="pr-cover" data-read-paper="crossover" href="2026/crossover/Crossover.pdf" aria-label="Crossover makalesini burada oku"><img src="papers/crossover-1.webp" width="1200" height="1697" alt="" loading="lazy" decoding="async"></a>
         <div class="pr-copy">
-          <div class="pr-meta">Devre ölçeklendirme <span>EN</span></div>
+          <div class="pr-meta">06 · Devre ölçeklendirme <span>EN</span></div>
           <h3>Kerr titreşim aramalarında devre maliyeti</h3>
           <div class="pr-links"><a data-read-paper="crossover" href="2026/crossover/Crossover.pdf">Burada oku</a><a href="2026/crossover/Crossover.pdf" target="_blank" rel="noopener">PDF</a></div>
         </div>
@@ -273,6 +333,13 @@
 <section class="chapter" id="resources"><div class="wrap">
 <div class="eyebrow"><span></span>04 / Kaynaklar</div>
 <h2>Sonuçları yeniden üret</h2>
+<p class="intro">Spektral çözünürlüğün ve başlangıçtaki kuantum durumunun Kerr–Newman modu aramasını nasıl etkilediğini incele. Arşivde 2.880 simülasyonun verileri, çalıştırılmış defter ve ispatlar var.</p>
+<div class="actions kn-downloads">
+  <a class="btn primary" href="2026/spectral-barriers/Spectral-Barriers.zip" download>Kerr–Newman arşivi (ZIP)</a>
+  <a class="btn" href="2026/spectral-barriers/Spectral-Barriers.ipynb" download>Kerr–Newman defteri</a>
+  <a class="btn" href="2026/spectral-barriers/Spectral-Barriers.pdf">Kerr–Newman makalesi</a>
+  <a class="btn" href="https://github.com/Tihulu/400-Project-METU/tree/main/2026/spectral-barriers/">GitHub’da Kerr–Newman</a>
+</div>
 <p class="intro">İki modlu aramayı çalıştır veya 39 yarıçap için hesabı tekrarla. Ringdown paketinde defterler, simüle sayımlar, doğrulama kodu ve çevrimdışı rehber var.</p>
 <div class="actions"><a class="btn primary" href="https://github.com/Tihulu/400-Project-METU/blob/main/2026/ringdown/Ringdown.tr.ipynb">Kerr titreşimleri defteri</a><a class="btn" href="https://metu-vqe-cagil-benibol.steelycookie8.chatgpt.site/2026/ringdown/Kerr-Ringdown.zip">Tüm çalışma (ZIP)</a><a class="btn" href="https://github.com/Tihulu/400-Project-METU/blob/main/study/Ground-State-Energy.tr.ipynb">Parçacık defteri</a></div>
 <div class="actions crossover-downloads"><a class="btn primary" href="2026/crossover/Crossover.ipynb" download>Crossover defteri</a><a class="btn" href="2026/crossover/Crossover.pdf">Crossover makalesi</a><a class="btn" href="2026/crossover/Kerr-Crossover.zip" download>Crossover kod ve sayımlar</a><a class="btn" href="https://github.com/Tihulu/400-Project-METU/tree/main/2026/crossover/">GitHub kaynakları</a></div>

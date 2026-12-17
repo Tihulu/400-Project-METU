@@ -22,6 +22,7 @@ PAPERS = {
     "kerr": "2026/Kerr-VQE.pdf",
     "ringdown": "2026/ringdown/Ringdown.pdf",
     "crossover": "2026/crossover/Crossover.pdf",
+    "spectral-barriers": "2026/spectral-barriers/Spectral-Barriers.pdf",
 }
 
 

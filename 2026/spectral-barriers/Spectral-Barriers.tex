@@ -1,0 +1,359 @@
+% Compile twice with pdflatex. All plots use values from the companion data.
+\documentclass[10pt,twocolumn,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathpazo,amsmath,amssymb}
+\usepackage[top=21mm,bottom=21mm,left=18mm,right=18mm,headheight=21pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{microtype,booktabs,graphicx,fancyhdr,titlesec,caption,pgfplots}
+\usepackage[colorlinks=true]{hyperref}
+\pgfplotsset{compat=1.18}
+\definecolor{ink}{HTML}{14314A}
+\definecolor{teal}{HTML}{007571}
+\definecolor{rust}{HTML}{B7451F}
+\definecolor{grey}{HTML}{536677}
+\definecolor{rulegray}{HTML}{BCD0D4}
+\hypersetup{linkcolor=teal,urlcolor=teal,citecolor=teal,
+ pdftitle={Spectral Resolution and State Overlap as Barriers to Quantum Advantage in Black Hole Quasinormal Mode Computations},
+ pdfauthor={Çağıl Benibol}}
+\setlength\columnsep{7mm}
+\setlength\parindent{1em}
+\setlength{\emergencystretch}{1.8em}
+\setlength\abovedisplayskip{5pt}
+\setlength\belowdisplayskip{5pt}
+\renewcommand{\arraystretch}{1.12}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}\bfseries Kerr--Newman quasinormal modes}
+\fancyhead[R]{\small\sffamily\color{grey}Computational physics\enspace/\enspace 17 December 2026}
+\fancyfoot[L]{\small\sffamily\color{grey}Çağıl Benibol\quad\textcolor{rulegray}{/}\quad University of Cologne}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height .55pt\hfill}}
+\titleformat{\section}{\normalfont\large\bfseries\color{ink}}{\textcolor{teal}{\thesection}}{.55em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries\color{teal}}{}{0em}{}
+\titlespacing*{\section}{0pt}{9pt}{5pt}
+\titlespacing*{\subsection}{0pt}{7pt}{3pt}
+\captionsetup{hypcap=false,format=plain,labelfont={bf,color=teal},font={small},labelsep=period,skip=4pt}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\N}{\mathcal N}
+\newcommand{\co}{\mathcal C}
+\newcommand{\g}{\mathrm{G}}
+\newcommand{\e}{\mathrm{E}}
+\newcommand{\fn}[1]{\texttt{\small #1}}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\newcommand{\linkrepo}{\href{https://github.com/Tihulu/400-Project-METU/tree/main/2026/spectral-barriers}{research archive}}
+\newcommand{\linksite}{\href{https://tihulu.github.io/400-Project-METU/2026/spectral-barriers/}{interactive companion}}
+\raggedbottom
+\linespread{1.035}
+\begin{document}
+\twocolumn[%
+\begin{minipage}{\textwidth}
+\vspace*{1mm}
+{\fontsize{20.8}{24.8}\selectfont\bfseries\color{ink}
+Spectral Resolution and State Overlap as\\
+Barriers to Quantum Advantage in Black Hole\\
+Quasinormal Mode Computations\par}
+\vspace{2.8mm}
+{\large\bfseries Çağıl Benibol}\enspace\textcolor{rulegray}{\rule[-1pt]{.7pt}{10pt}}\enspace
+{\sffamily\color{grey}Department of Physics, University of Cologne, Germany}\par
+\vspace{3mm}
+{\noindent\textcolor{teal}{\bfseries Abstract.}
+Quantum filters can search for quasinormal modes by testing a trial operator for singularity. We study this signal in Kerr--Newman geometry. For first-kind collocation with unit row norms we prove an $\Omega(n^{5/2})$ signal-call requirement for fixed probability contrast between two trials, given uniform input and unit acceptance at zero signal. An explicit dense circuit then requires $\Omega(n^{9/2})$ logical CNOTs for this task. Rescaling the radial coordinates increases the smallest encoded singular value at a displaced frequency but can nearly eliminate the input weight on its right singular vector. Across 1,152 ideal searches at six additional spins, a branch-specific policy reduces mean logical CNOTs by 31.82\%. Joint success at 1\% rises from 524 to 536 out of 576, with uncertainty spanning zero change. The gravity-led branch loses 15 hits. A classical banded solver reaches both target tolerances in all 12 configurations. These results establish a limitation of the tested filters and provide no evidence for a quantum speedup.\par}
+\vspace{2.5mm}\textcolor{rulegray}{\hrule height .55pt}\vspace{2.0mm}
+\end{minipage}]
+\section{Introduction}
+A perturbed black hole rings at complex frequencies that encode the oscillation and decay of its gravitational and electromagnetic fields. For time dependence $e^{-i\omega t}$ a damped mode has $\operatorname{Im}\omega<0$. A useful computation must find the real and imaginary parts on the intended branch.
+
+Rotation and charge couple the perturbations. Earlier approaches solved coupled partial differential equations~\cite{dias}. Recent preprints derive a separation and compute frequencies from a joint angular and radial problem~\cite{hintz,dch}. This changes the classical benchmark. After separation, the radial work can exploit a narrow band of matrix entries.
+
+Quantum algorithms exist for non-Hermitian eigenproblems with specified access and spectral assumptions~\cite{zhang}. The \emph{qnmlab} software also documents variational searches and phase readout for black hole modes, including a banded Schwarzschild formulation~\cite{qnmlab}. Our question concerns a particular nonlinear two-parameter problem. Can a change of radial coordinates reduce the cost of a detectable quantum signal while retaining the correct mode?
+
+We study the resolution of individual singular values, the probability measured on a specified input and the success of the outer search separately. Singular values alone omit the weight carried by each right singular vector.
+
+This distinction also matters for pseudospectra. Their sensitivity to the chosen norm is well documented in black hole perturbation theory~\cite{energy}. Quantum pseudospectral estimation likewise depends on state preparation~\cite{yang}. Our singular values describe a row-normalized numerical operator. Their size is neither a damping rate nor a measure of the energy in a physical perturbation.
+\newpage
+\section{The physical problem}
+Set $G=c=M=1$, $z=M\omega$, $q=Q/M=0.4$ and let $a$ denote spin in units of $M$. We take $\ell=m=2$ and the negative spin label $s=-1$ of Ref.~\cite{dch}. Both the gravity-led (G) and electromagnetic-led (E) families occur at this label. With $b=+1$ and $-1$ respectively, the spherical seed is $\lambda_0=b\sqrt{4+9/(4q^2)}$. We seek a common pair $(z,\lambda)$ satisfying
+\begin{equation}
+ [A(z)-\lambda I]u=0,\qquad R(z,\lambda)y=0
+\end{equation}
+for nonzero angular and radial vectors. The two angular components are regular at the poles after factoring out their known endpoint behavior. In the radial problem we impose ingoing behavior at the outer horizon and outgoing behavior at infinity.
+
+Let $r_\pm=1\pm\sqrt{1-a^2-q^2}$, $t=(1+x)/2$ and $c_r=r_+(1+0.85i)$. The contour
+\begin{equation}
+ r=r_++c_r(1-t)/t,\qquad -1<x<1
+\end{equation}
+runs from infinity to the horizon. In the horizon-regular variable we extract the infinity factor $e^{i(2z+\xi)r}(r-r_-)^{4iz}$ with $\xi=2zq^2/(1-q^2)$. We approximate the remainder by a polynomial. For all 144,000 radial probes, $\operatorname{Im}z+0.85\operatorname{Re}z>0.169$, so the competing exponential $e^{-2izr}$ grows at infinity on this contour. This supports the boundary prescription without excluding all spurious roots.
+
+Write $w=\cos\vartheta$, $D=\partial_w$, $f=az(1+q^2)/(1-q^2)$ and $J=-3/(2q)+2azqw/(1-q^2)$. In the regularized angular basis the matrix differential expression is
+{\small\[
+ A(z)=\begin{pmatrix}
+ J&i[(1+w)(f-D)-4]\\
+ i[(w-1)(D+f)+1]&-J
+ \end{pmatrix}.
+\]}
+\newpage
+\section{Discretization and readout}
+\subsection{Trial and residual spaces}
+Multiplying the compactified radial equation by $tY$, where $Y=t(r-r_-)$, gives
+\begin{equation}
+ \mathcal L y=a_2y''+a_1y'+a_0y.
+\end{equation}
+The polynomial degrees of $a_2,a_1,a_0$ are at most 6, 5 and 2, respectively. The multiplier is nonzero at interior nodes. The zeroth-order numerator loses its two lowest powers of $t$ after the exponential factor is removed. The supplement derives this cancellation and the factor $(1+x)^2$ of $a_2$.
+
+Let $M_n$ apply $\mathcal L$ to the interpolant at the first-kind nodes $x_i=\cos\theta_i$, $\theta_i=\pi(i+1/2)/n$, $0\le i<n$. Divide each nonzero row by its Euclidean norm to get $T_n$. This normalization removes the magnitude of the multiplier, leaving only row phases.
+
+Replacing nodal values by coordinates in any invertible polynomial basis preserves exact finite roots after renormalization. An orthonormal cosine transform also preserves singular values. We compare two nonunitary choices. One divides Chebyshev polynomial $T_k^{\rm Ch}$ by $\max(1,k)^2$. The other keeps $1,x$ and integrates each lower mode twice, removing its constant and linear Chebyshev terms. Projecting residuals onto ultraspherical polynomials changes the finite root problem itself.
+
+\subsection{An input-weighted singular-value filter}
+For either unit-row operator $T$, a row preparation circuit encodes $T/\sqrt n$ up to left phases. Write $\sigma_1\le\cdots\le\sigma_n$ for singular values of $T$, $v_j$ for right singular vectors and $u_j=\sigma_j/\sqrt n$. The Frobenius norm is $\sqrt n$, so $0\le u_j\le1$. Fixed-point quantum signal processing (QSP)~\cite{yoder,qsvt} gives the response
+\begin{align}
+ F_d(u)&=\frac{T_d^{\rm Ch}\big(\cosh(C/d)\sqrt{1-u^2}\big)}
+                  {\cosh C},\qquad C=2.5,\\
+ P_d(v)&=\sum_{j=1}^n |\langle v_j,v\rangle|^2 F_d(u_j)^2 .
+ \label{eq:weight}
+\end{align}
+Here $d$ is odd, $\norm v=1$ and $F_d(0)=1$. Acceptance is a nonzero output on the measured register. The radial input represents a constant function, uniform for nodal values and $e_0$ in coefficient coordinates. A change of basis therefore affects both factors in Eq.~\eqref{eq:weight}.
+
+The ideal simulator evaluates a Chebyshev recurrence on $I-T^\dagger T/n$ and samples binomial counts. It requires no singular decomposition during the search. Full decompositions are confined to offline diagnostics. The outer loop receives only the counts.
+
+For the 12 radial example circuits the largest absolute discrepancy between the recurrence and elementary-gate simulation was $7.76\times10^{-14}$. These probes use the initial $z,\lambda_0$ at $a=0.4$. The actual search updates $\lambda$ first.
+\newpage
+\section{A conditional resolution bound}
+\subsection{Small singular values in nodal coordinates}
+\textbf{Proposition 1.} For a fixed polynomial operator with $a_2\not\equiv0$ and no zero rows, each fixed index $j$ counted from the bottom satisfies $\sigma_j(T_n)=O(n^{-2})$.
+
+\textit{Proof.} To isolate the highest derivative, take $m_*=\lfloor(n-1)/2\rfloor$ and let
+\begin{align*}
+ G(h)&=\left[\frac{\sin(m_*h/2)}{m_*\sin(h/2)}\right]^4,\quad G(0)=1,\\
+ y_i(\cos\theta)&=m_*^2(\cos\theta-x_i)^2\\[-1mm]
+ &\quad{}\times[G(\theta-\theta_i)+G(\theta+\theta_i)].
+\end{align*}
+Evenness and trigonometric degree give a polynomial in $x$ of degree at most $2m_*<n$. Both $y_i(x_i)$ and $y_i'(x_i)$ vanish, while $y_i''(x_i)\ge 2m_*^2$. At node $k\ne i$, the distance $h_*$ of either angle to $2\pi\mathbb Z$ is at least $\pi |k-i|/n$. Since $|x_k-x_i|\le h_*$ and $G\le[\pi/(m_*h_*)]^4$, the samples are $O(|k-i|^{-2})$. Their norm is uniformly bounded. Applying the row to this test gives
+\begin{equation}
+ \norm{(M_n)_{i,:}}_2\ge c_0 n^2|a_2(x_i)|. \label{eq:row}
+\end{equation}
+Now take $y=a_2^2p$ with $\deg p<j$. The polynomial $\mathcal Ly$ is divisible by $a_2$. For a unit coefficient vector of $p$, its quotient is uniformly bounded. Each normalized residual is $O(n^{-2})$, including at zeros of $a_2$ where the residual vanishes. The sampled input norm is at least $c_j\sqrt n$ by convergence of the normalized Gram matrix to the positive definite Chebyshev inner product on this fixed space. The min--max principle proves the claim. \hfill$\square$
+
+\subsection{One singular plane}
+Use the same input, projector, phases and plane coordinates for each argument $\theta=\arcsin u$. Each signal or inverse is a rotation with derivative of norm one up to fixed unitaries. The product rule bounds the speed of the output state by $d$ for $d$ calls. If acceptance is one at zero and at most $1/2$ at $\theta$, the output overlap is at most $1/\sqrt2$. The path on the real unit sphere of complex vectors has length at least $\pi/4$. Thus
+\begin{equation}
+ d\ge\frac{\pi}{4\arcsin u},\qquad 0<u\le1. \label{eq:floor}
+\end{equation}
+At $u=0$ the two requirements conflict. For a fixed bottom index Proposition 1 gives $\Omega(n^{5/2})$ calls whenever this contrast is attained. This argument alone gives no bound on a sum of responses.
+
+For $n=2^k$, a dense unpruned implementation uses two registers of $k$ qubits. Cyclic Gray-code multiplexors for magnitudes and phases each cost $\sum_{j=0}^{k-1}n2^j=n(n-1)$ CNOTs per call. Executing these calls separately therefore costs $\Omega(n^{9/2})$ logical CNOTs for this particular task.
+\newpage
+\subsection{The full probability on a uniform input}
+\textbf{Proposition 2.} Fix two nodal trial operators as in Proposition 1. In each singular plane suppose that the zero signal is accepted with certainty and the controls are signal-independent. For uniform input $v=\mathbf 1/\sqrt n$, the requirement $|P_0-P_1|\ge\delta>0$ with $\delta$ independent of $n$ forces at least one of the filters to use $\Omega(n^{5/2})$ calls. The dense CNOT exponent is again $9/2$.
+
+\textit{Proof.} Consider one trial. Write $p(\theta)$ for acceptance in a plane. The state-path estimate bounds the norm lost from the accepting subspace by $d\theta$. Define $B$ diagonal in the right singular basis with entries $\sqrt{1-p(\arcsin u_j)}$. Since $\arcsin u\le\pi u/2$ on $[0,1]$,
+\begin{equation}
+ \norm B\le 1,\qquad
+ \norm{Bw}\le \frac{\pi d}{2\sqrt n}\norm{T_n w}. \label{eq:loss}
+\end{equation}
+We approximate $v$ within the polynomial class of Proposition 1. Fix $A_*>\max |a_2|$ on the real interval. For a positive integer $L_*$ let
+\[
+ q_{L_*}(x)=1-\big(1-|a_2(x)|^4/A_*^4\big)^{L_*}.
+\]
+This polynomial is divisible by $a_2^2$, since on real $x$ we have $|a_2|^4=a_2^2\overline{a_2}^{\,2}$. It lies in $[0,1]$ and tends to one except at finitely many zeros. By dominated convergence for the Chebyshev probability measure, choose $L_*$ large enough that the limiting root mean square error is below $\epsilon/2$. Keep $L_*$ fixed. Midpoint quadrature in $\theta$ then gives $\norm{w-v}\le\epsilon$ for large $n$, with $w_i=q_{L_*}(x_i)/\sqrt n$.
+
+The residual bound from Eq.~\eqref{eq:row} gives $\norm{T_n w}\le C_\epsilon n^{-2}$. Applying Eq.~\eqref{eq:loss} yields
+\begin{equation}
+ \sqrt{1-P}=\norm{Bv}\le \epsilon+C'_\epsilon d n^{-5/2}.
+\end{equation}
+At least one trial loses probability $\ge\delta$. Taking $\epsilon=\sqrt{\delta}/2$ and the larger of the two constants proves the claim. \hfill$\square$
+
+\subsection{A computable finite-size bound}
+For a common filter, couple the weighted angles of the two trials by equal quantiles. Let $X$ be the reference angle, $Y$ the displaced angle and $s_d(x)=\sin(\min\{d|x|,\pi/2\})$. Then
+\begin{equation}
+ P_0-P_1\le\mathbb E\min\{s_d(Y)^2,s_d(X-Y)\}.
+ \label{eq:couple}
+\end{equation}
+Indeed, loss at $Y$ gives the first term. Pure-state trace distance bounds the difference in acceptance by the second. Averaging uses only the marginal weights. The first integer $d$ for which the upper bound reaches the required contrast is a necessary call count.
+
+The finite-size bound uses the whole weighted spectrum, including any exchange of singular-vector labels between nearby trials. It requires the same response function at both frequencies. The asymptotic proof above permits distinct filters with unit acceptance at zero.
+\newpage
+\section{Spectral diagnostics}
+For both branches at $a=0.20,0.30,0.35,0.40,0.45,0.50$, compare a reference $z_*$ to $1.01z_*$, recomputing $\lambda$ at each point. We use 13 angular nodes per component. The experiment is an offline comparison at two known frequencies. It does not locate a root.
+
+\noindent\begin{minipage}{\columnwidth}
+\centering
+\pgfplotsset{
+ common/.style={width=.975\linewidth,height=4.17cm,xmin=-.12,xmax=5.12,
+  xtick={0,1,2,3,4,5},xticklabels={8,16,32,64,128,256},minor y tick num=0,
+  tick label style={font=\footnotesize\sffamily},tick align=outside,axis line style={grey!65},
+  ymajorgrids=true,grid style={rulegray!60},axis x line*=bottom,axis y line*=left,
+  every axis plot/.append style={line width=1.1pt,mark size=1.7pt},
+  title style={font=\small\sffamily\bfseries,at={(0,1)},anchor=south west,xshift=-1pt,yshift=0pt,text=ink},
+  legend style={draw=none,fill=none,font=\footnotesize\sffamily,legend columns=3}}}
+\begin{tikzpicture}
+\begin{axis}[ymode=log,common,ymin=6e-8,ymax=2e-2,ytick={1e-2,1e-4,1e-6},
+title={A\quad Smallest encoded value $\sigma_1/\sqrt n$},legend style={at={(.5,-.21)},anchor=north}]
+\addplot[ink,mark=*] coordinates{(0,.001049133)(1,.0001836294)(2,3.464573e-5)(3,6.285379e-6)(4,1.11903e-6)(5,1.981822e-7)};
+\addplot[rust,mark=square*] coordinates{(0,.009276331)(1,.005932783)(2,.004838073)(3,.003740823)(4,.002444309)(5,.001337374)};
+\addplot[teal,dashed,mark=triangle*] coordinates{(0,.001865584)(1,4.242003e-4)(2,1.423364e-4)(3,7.189465e-5)(4,3.008984e-5)(5,9.058439e-6)};
+\legend{Nodal,Scaled,Modal}
+\end{axis}
+\end{tikzpicture}\par
+\begin{tikzpicture}
+\begin{axis}[ymode=log,common,ymin=1e-13,ymax=4,ytick={1,1e-4,1e-8,1e-12},title={B\quad Input weight $|\langle v_1,v\rangle|^2$}]
+\addplot[ink,mark=*] coordinates{(0,.7368819)(1,.7369919)(2,.7372368)(3,.7373337)(4,.7373609)(5,.7373680)};
+\addplot[rust,mark=square*] coordinates{(0,.4873893)(1,.4573605)(2,.4163721)(3,.3775860)(4,3.521766e-6)(5,4.209388e-13)};
+\addplot[teal,dashed,mark=triangle*] coordinates{(0,.6449683)(1,.6422819)(2,.6434015)(3,.6348777)(4,.5103079)(5,.3312707)};
+\end{axis}
+\end{tikzpicture}\par
+{\footnotesize\sffamily Radial dimension $n$}\par
+\captionof{figure}{Medians across 12 displaced trials. Markers are classical singular-value decompositions, with lines to guide the eye. Both vertical axes are logarithmic. Singular vectors can exchange labels. The modal weight reaches 0.331 at the last point.}
+\end{minipage}
+
+At $n=256$ scaling raises the median encoded minimum from $1.98\times10^{-7}$ to $1.34\times10^{-3}$. Its weight drops from 0.737 to $4.21\times10^{-13}$ (Fig.~1). The median nodal floor from Eq.~\eqref{eq:floor} is $5.89\times10^{11}$ CNOTs for a single plane. For a weighted probability difference of $+0.10$, Eq.~\eqref{eq:couple} instead gives a median lower bound of $2.22\times10^{11}$ encoder CNOTs. Both floors use floating-point spectra.
+
+We checked Eq.~\eqref{eq:couple} against 6,912 contrasts on degrees $2^k-1$ for $k=2,\ldots,25$. At $n=256$ the first passing nodal degree was 4,194,303 in eight cases and 8,388,607 in four. With degree scaling it was 127 for all six G cases and 1,023 for all six E cases. The response need not be monotone. These first crossings measure neither optimal degrees nor search costs.
+
+\medskip\noindent\begin{minipage}{\columnwidth}
+\small\centering
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Basis & Median floor & First pass range & Cases\\
+\midrule
+Nodal & 1,702,168.5 & 4,194,303--8,388,607 & 12\\
+Scaled & 51 & 127--1,023 & 12\\
+Integrated & 34 & 63--127 & 6\\
+Modal & 3,512.5 & 16,383--131,071 & 12\\
+\bottomrule
+\end{tabular*}
+\captionof{table}{Signal calls at $n=256$ for $P_0-P_1\ge0.10$. Floors use all 12 pairs. Ranges include only pairs passing on the scan. The modal basis uses ultraspherical projection.}
+\end{minipage}
+\newpage
+\section{Finite-shot experiments}
+\subsection{What enters the search}
+We use two $8\times8$ matrices, four angular nodes per component and eight radial degrees of freedom. The filter uses six logical qubits. The angular input is uniform on the last four entries for G and the first four for E. The starting frequencies are $0.44-0.09i$ for G and $0.54-0.09i$ for E. Both policies start at $\lambda_0=\pm4.25$ with the same branch prior. No target root or exact filter value enters a decision.
+
+Each of ten rounds updates $\lambda$ and then $z$. For a variable $w$, evaluate $w+h\{0,1,-1,i,-i\}$ in that order. Draw 64 ideal shots per probe with NumPy. Move to the first point with maximal count. When the center wins, use the parabolic displacement on each axis,
+\[
+ \Delta x=\frac{h(k_+-k_-)}{2(2k_0-k_+-k_-)},
+\]
+taking zero if the denominator vanishes. Initial radii $h_\lambda=0.16$, $h_z=0.04$ shrink by 0.68 after each update. This uses 100 probes and 6,400 shots per trajectory.
+
+For G and E the baseline angular length parameters $L$ start at 128 and 512, the radial ones at 512 and 256. All double every two rounds. Choose the nearest positive odd degree to
+\[
+ \sqrt{(L^2-1)C/(24\tanh C)}.
+\]
+At $n=8$ a degree-$d$ probe costs $112d+6(d-1)$ logical CNOTs per shot, including intermediate phases.
+
+\subsection{Selection on the initial grid}
+A hit requires $|z-z_*|/|z_*|$ and $|\lambda-\lambda_*|/|\lambda_*|$ each at most the stated tolerance, with $z$ at least as close to the intended reference as to the other family. On the six spins of Sec.~5 we used 24 streams per cell and retained all failures.
+
+\medskip\noindent\begin{minipage}{\columnwidth}
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Radial policy & 1\% & 0.1\% & Other family\\
+\midrule
+Nodal &266&34&1\\
+Scaled &43&16&20\\
+Integrated &34&9&20\\
+Modal &259&49&0\\
+Scaled, shorter &213&27&5\\
+Modal, shorter &197&25&0\\
+\bottomrule
+\end{tabular*}
+\captionof{table}{Exploratory results, 288 searches per row. Shorter filters divide radial $L$ by eight (G) or four (E) for scaling and by two for the modal method.}
+\end{minipage}
+
+\medskip
+Shorter scaling reached 123/144 on G and full-length modal projection reached 140/144 on E. We froze this branch-specific choice before testing six additional spins. Scaling at the original degree performed poorly despite the favorable spectral diagnostic.
+\newpage
+\section{Transfer results}
+The transfer grid uses $a=0.22,0.25,0.32,0.38,0.42,0.48$. Each of its 12 spin--branch cells has 48 independent streams per policy. The arm is part of the seed, so matching seed labels do not imply paired shots. Among the 1,152 searches, none finished nearer the competing reference. Other modes remain possible.
+
+\medskip\noindent\begin{minipage}{\columnwidth}
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrr@{}}
+\toprule
+Branch & Policy & 1\% & 0.1\% & CNOTs ($10^6$)\\
+\midrule
+G & Nodal &269&32&486.76\\
+  & Scaled, shorter &254&48&146.02\\
+E & Nodal &255&42&584.18\\
+  & Modal &282&94&584.18\\
+\midrule
+Both & Nodal &524&74&535.47\\
+     & Branch-specific &536&142&365.10\\
+\bottomrule
+\end{tabular*}
+\captionof{table}{Transfer hits out of 288 per branch or 576 pooled. CNOT counts are per trajectory under the logical circuit model. Both policies use equal shots.}
+\end{minipage}
+
+\medskip
+The 31.82\% reduction in mean logical CNOTs comes entirely from G, which loses 15 primary hits. E gains 27 at unchanged gate cost. This asymmetry also affects the tails. The 95th percentile of relative frequency error rises from 1.58\% to 2.44\% for G and falls from 3.99\% to 0.34\% for E. Pooled median frequency error falls from 0.245\% to 0.171\%.
+
+\medskip\noindent\begin{minipage}{\columnwidth}
+\centering
+\begin{tikzpicture}[x=.145cm,y=.415cm,font=\footnotesize\sffamily]
+\foreach \x in {-10,0,10,20,30}{
+ \draw[rulegray] (\x,0.4)--(\x,6.6);
+ \node[anchor=north] at (\x,.3){$\x$};}
+\draw[grey,line width=.7pt] (0,.4)--(0,6.6);
+\foreach \name/\yy/\cc/\a/\b/\c/\l/\r in {G/6/ink/-5.21/-9.91/-.51/-19/8.59,E/5/ink/9.38/5.37/13.38/-4.42/23.17,All/4/ink/2.08/-1/5.17/-7.67/11.84,G/3/teal/5.56/-.07/11.19/-8.24/19.35,E/2/teal/18.06/11.22/24.89/4.26/31.85,All/1/teal/11.81/7.38/16.23/2.05/21.56}{
+\node[anchor=east,text=\cc] at (-20,\yy){\name};
+\draw[\cc!60,line width=.58pt,|-|] (\l,\yy)--(\r,\yy);
+\draw[\cc,line width=1.6pt] (\b,\yy)--(\c,\yy);
+\filldraw[fill=white,draw=\cc,line width=1pt] (\a,\yy) circle (2pt);}
+\end{tikzpicture}\par
+{\footnotesize\sffamily Change in hit rate (percentage points)}
+\captionof{figure}{Branch-specific minus nodal at 1\% (upper three rows) and 0.1\% (lower three). Heavy segments give approximate 95\% intervals. Thin segments give simultaneous conservative intervals on the fixed grid.}
+\end{minipage}
+
+\subsection{Uncertainty}
+With $J$ equally weighted cells, let $s_{pc}^2$ be the sample variance of a binary hit in policy $p$, cell $c$. The normal half-width is $(1.96/J)\sqrt{\sum_{p,c}s^2_{pc}/48}$. In percentage points the pooled changes are $+2.08$ [$-1.00,+5.17$] at 1\% and $+11.81$ [$+7.38,+16.23$] at 0.1\%.
+
+A perfect cell contributes zero sample variance. As a sensitivity check, Hoeffding's inequality~\cite{hoeffding} and a union bound over the six differences give simultaneous half-width $\sqrt{\log(240)/(48J)}$ in probability units. The strict pooled interval remains positive [$+2.05,+21.56$] points. The primary result establishes neither superiority nor equivalence. Both analyses quantify seed variation at these spins only.
+\newpage
+\section{Classical comparison}
+\subsection{Banded radial solve}
+Following the ultraspherical method~\cite{olver}, expand the trial in Chebyshev polynomials and keep the first $n$ residual coefficients in $C_j^{(2)}$. If $D_k$ differentiates into order $k$, $S_k$ raises the order and $X$ multiplies by $x$ in order two, the matrix is the finite section of
+\[
+ a_2(X)D_2+a_1(X)S_1D_1+a_0(X)S_1S_0.
+\]
+The three degree bounds leave at most four diagonals below and eight above the main diagonal. We retain eight extra modes during assembly. We replace row zero by the normalization $y_0=1$, solve the band system, and find a zero of the omitted residual. The pivot requires a nonzero constant coefficient. At each trial the angular eigenvalue closest to $\lambda_0$ selects the family.
+
+At fixed precision, storage, assembly and each radial solve are $O(n)$. Angular work and nonlinear iterations are additional costs. For $n=8$ and four angular nodes per component the classical solver met even the 0.1\% joint criterion for all 12 transfer configurations. Worst relative errors were $4.20\times10^{-5}$ in $z$ and $2.65\times10^{-6}$ in $\lambda$. The median elapsed time was 5.42 ms across five timed repetitions per cell after one warm-up, with assembly tables cached. CPU times are machine-specific.
+
+\subsection{Reference and precision checks}
+For transfer scoring we used continuation with 64 radial nodes and 13 nodes per angular component. Across the new grid the largest absolute frequency difference from a 32-mode projected solve at fixed starts was $1.22\times10^{-13}$. Both solvers share the angular equations. On the initial grid the classical nodal solve at $n=16$ met its 1\% frequency criterion in 10 of 12 cases.
+
+At $a=0.20,0.60$ on both branches the continuation results differed from Table 5 of Ref.~\cite{dch} by less than $3.85\times10^{-10}$ in $z$ and $4.80\times10^{-10}$ in $\lambda$ in absolute value. This compares classical solutions with rounded entries from the same separated model. The higher spin lies outside the sampled grid.
+
+A separate 55-digit implementation at $a=0.40$ reproduced 16 spectral probes at $n=8,16,32,64$ within $1.97\times10^{-11}$ relative. We tested $\sigma_2$ at the reference and $\sigma_1$ at the offset because the near-null reference $\sigma_1$ can be dominated by rounding. The check uses the archived frequency inputs and cannot recover their missing digits.
+\subsection{Data and code}
+The \linkrepo{} records 2,880 trajectories and 18,432,000 simulated shots. Replay reproduced all 288,000 aggregate counts with the same simulator. The \linksite{} visualizes the results.
+
+\newpage
+\section{Discussion and limitations}
+The nodal proof constrains a fixed contrast for a specified class of filters. It allows no inference about the cost of a search that exploits a shrinking contrast, different input states or phase information. A change of basis may alter the response substantially even if the physical root is unchanged. The initial failures with unshortened scaling illustrate this effect.
+
+Projection makes the classical matrix banded. The supplement also constructs alternating high-mode test vectors giving $\sigma_2=O(n^{-2})$ for this row-normalized modal projection. An encoding as at most 13 weighted shifts could have bounded normalization. Resolving this one value at fixed contrast would still take $\Omega(n^2)$ calls. We did not compile a sparse oracle. Quantum ultraspherical methods for well-posed boundary problems~\cite{duong} require separate analysis here because $a_2$ vanishes at the endpoints and the desired operator is singular.
+
+All searches used ideal simulations at $n=8$. Routing, rotation synthesis, coefficient generation, noise and fault tolerance are absent from the logical costs. No quantum processor or detector strain was used. This analysis tests numerical algorithms and makes no observational claim.
+
+\section{Conclusion}
+The branch-specific schedule saves gates and loses gravity-led hits at 1\%. A classical band solver already meets both targets at this resolution. We find no practical or asymptotic quantum advantage for the stated comparison. A broader test would need an explicit alternative encoding and matched total cost at fixed physical accuracy.
+
+\begingroup\footnotesize
+\begin{thebibliography}{99}
+\setlength\itemsep{1pt}\setlength\parskip{0pt}
+\bibitem{dias} O. J. C. Dias, M. Godazgar and J. E. Santos, \doi{10.1103/PhysRevLett.114.151101}{Phys. Rev. Lett. \textbf{114}, 151101 (2015)}.
+\bibitem{hintz} P. Hintz, \href{https://arxiv.org/abs/2609.33661}{Perturbations of Kerr--Newman black holes}, preprint 2609.33661 (2026).
+\bibitem{dch} K. Destounis, V. Cardoso and P. Hintz, \href{https://arxiv.org/abs/2610.07142}{The quasinormal modes of Kerr--Newman black holes}, preprint 2610.07142 (2026).
+\bibitem{zhang} X.-M. Zhang, Y. Zhang, W. He and X. Yuan, \doi{10.1103/3n8f-k8pl}{Phys. Rev. Lett. \textbf{135}, 140601 (2025)}.
+\bibitem{qnmlab} \href{https://pypi.org/project/qnmlab/0.1.0/}{\emph{qnmlab}, software and documentation, v0.1.0 (2026)}.
+\bibitem{energy} E. Gasperín and J. L. Jaramillo, \doi{10.1088/1361-6382/ac5054}{Class. Quantum Grav. \textbf{39}, 115010 (2022)}.
+\bibitem{yang} G. Yang, J. Leng, X. Wu and L. Lin, \doi{10.1103/k7m2-vyqq}{Phys. Rev. A \textbf{114}, 032219 (2026)}.
+\bibitem{yoder} T. J. Yoder, G. H. Low and I. L. Chuang, \doi{10.1103/PhysRevLett.113.210501}{Phys. Rev. Lett. \textbf{113}, 210501 (2014)}.
+\bibitem{qsvt} A. Gilyén, Y. Su, G. H. Low and N. Wiebe, \doi{10.1145/3313276.3316366}{Proc. STOC, 193--204 (2019)}.
+\bibitem{hoeffding} W. Hoeffding, \doi{10.1080/01621459.1963.10500830}{J. Am. Stat. Assoc. \textbf{58}, 13--30 (1963)}.
+\bibitem{olver} S. Olver and A. Townsend, \doi{10.1137/120865458}{SIAM Rev. \textbf{55}, 462--489 (2013)}.
+\bibitem{duong} T. Duong and N. Hosters, \href{https://arxiv.org/abs/2611.06651}{Efficient quantum ultraspherical transform and a well-conditioned quantum spectral method}, preprint 2611.06651 (2026).
+\end{thebibliography}
+\endgroup
+\end{document}

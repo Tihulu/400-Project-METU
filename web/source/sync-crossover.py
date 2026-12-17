@@ -27,16 +27,18 @@ def verify_manifest():
 def hosted_html():
     text=(STUDY/'Crossover.html').read_text()
     text=text.replace('https://tihulu.github.io/400-Project-METU/2026/ringdown/','../ringdown/index.html')
-    links='''<div class="wrap release-links" aria-label="Research files"><a href="../../index.html">Project home</a><a href="Crossover.pdf">Paper (PDF)</a><a href="Crossover.ipynb" download>Executed notebook</a><a href="Kerr-Crossover.zip" download>Source and counts (ZIP)</a><a href="https://github.com/Tihulu/400-Project-METU/tree/main/2026/crossover/">GitHub source</a></div>'''
+    links='''<div class="wrap release-links" aria-label="Research files"><a href="../../index.html">Project home</a><a href="Crossover.pdf">Paper (PDF)</a><a href="Crossover.ipynb" download>Executed notebook</a><a href="Kerr-Crossover.zip" download>Source and counts (ZIP)</a><a href="https://github.com/Tihulu/400-Project-METU/tree/main/2026/crossover/">GitHub source</a><a href="../spectral-barriers/index.html">Next study · Kerr–Newman filters →</a></div>'''
     style='''.release-links{display:flex;flex-wrap:wrap;gap:12px 24px;padding-top:18px;padding-bottom:18px;color:#14313a;background:#e4efea;font-size:15px}.release-links a{text-decoration:underline;text-underline-offset:4px}'''
     assert text.count('</header>')==1
     return text.replace('</header>','</header>'+links,1).replace('</style>',style+'</style>',1)
 
 def ringdown_link(text,tr=False):
-    if 'id="crossover-followup"' in text:return text
-    label=('Yeni araştırma · Devre maliyeti eşiği (İngilizce)' if tr else 'Latest research · Where does the circuit crossover occur?')
-    desc=(' — 32 satırda CNOT avantajı, 64 satırda %74,9 tasarruf.' if tr else ' — CNOT savings begin at 32 retained rows. No end-to-end speedup demonstrated.')
-    banner=f'<aside id="crossover-followup" style="background:#dcefe8;color:#14312e;text-align:center;padding:11px 20px;font-size:15px;line-height:1.55"><a style="color:inherit;font-weight:650;text-decoration:underline" href="../crossover/index.html">{label}</a>{desc}</aside>'
+    import re
+    text = re.sub(r'<aside id="crossover-followup".*?</aside>', '', text, count=1, flags=re.S)
+    label = 'Kerr devre maliyeti' if tr else 'Kerr circuit crossover'
+    next_title = 'Kerr–Newman modları ve kuantum avantajının sınırları' if tr else 'Kerr–Newman modes and the limits of quantum advantage'
+    caption = 'Sonraki çalışmalar (İngilizce)' if tr else 'Follow-up studies'
+    banner = f'''<aside id="crossover-followup" style="background:#dcefe8;color:#14312e;text-align:center;padding:11px 20px;font-size:15px;line-height:1.55">{caption} · <a style="color:inherit;font-weight:650;text-decoration:underline" href="../crossover/index.html">{label}</a> · <a style="color:inherit;font-weight:650;text-decoration:underline" href="../spectral-barriers/index.html">{next_title}</a></aside>'''
     # Keep all research data and existing navigation intact.
     assert text.count('<body>')==1
     return text.replace('<body>','<body>'+banner,1)

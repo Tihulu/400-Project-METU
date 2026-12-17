@@ -70,6 +70,15 @@ def exercise(browser, page_name, width):
     assert page.locator("#new-studies .new-links a").count() == 4
     assert page.locator("#latest-crossover a[href='2026/crossover/index.html']").is_visible()
     assert page.locator("#pdf-crossover").count() == 1
+    assert page.locator(".hero a[href='2026/spectral-barriers/index.html']").is_visible()
+    assert page.locator("#latest-spectral a[data-read-paper='spectral-barriers']").is_visible()
+    assert page.locator("#resources a[href='2026/spectral-barriers/Spectral-Barriers.ipynb']").count() == 1
+    assert page.locator("#kn-primary").is_visible()
+    page.locator("label[for=kn-tight]").click()
+    assert [x.split()[-1] for x in page.locator("#kn-strict .kn-bar").all_text_contents()] == ["32", "48", "42", "94"]
+    assert page.locator("#kn-strict").is_visible() and page.locator("#kn-primary").is_hidden()
+    page.locator("label[for=kn-main]").click()
+    assert [x.split()[-1] for x in page.locator("#kn-primary .kn-bar").all_text_contents()] == ["269", "254", "255", "282"]
     assert page.locator("#resources a[href='2026/crossover/Crossover.ipynb']").count() == 1
     assert page.locator("#study-ringdown a[href$='#tracking']").count() == 1
     assert page.locator("#study-ringdown a[href$='#gate-search']").count() == 1
@@ -80,7 +89,9 @@ def exercise(browser, page_name, width):
     assert page.locator("#scan").input_value() == "39"
     assert page.locator("#views button").nth(1).get_attribute("aria-pressed") == "true"
     page.goto(root + "#papers")
-    for key, count in (("energy", 3), ("shell", 8), ("cavities", 6), ("kerr", 4), ("ringdown", 15), ("crossover", 6)):
+    spectral_pages = len(list((WEB / "papers").glob("spectral-barriers-*.webp")))
+    assert spectral_pages > 0
+    for key, count in (("spectral-barriers", spectral_pages), ("energy", 3), ("shell", 8), ("cavities", 6), ("kerr", 4), ("ringdown", 15), ("crossover", 6)):
         page.locator(f"#pdf-{key} .pr-cover").click()
         assert page.locator("#paper-reader").is_visible()
         for j in range(1, count+1):

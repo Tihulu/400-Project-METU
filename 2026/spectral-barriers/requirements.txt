@@ -1,0 +1,5 @@
+-r crosscheck/requirements.txt
+ipykernel>=6
+nbformat>=5
+nbconvert>=7
+playwright>=1.48

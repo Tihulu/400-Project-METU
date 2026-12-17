@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What limits a quantum search for black hole modes? · Kerr–Newman</title>
+<meta name="description" content="Replay 1,152 Kerr–Newman searches and inspect how a change of basis trades spectral resolution for state overlap. A study by Çağıl Benibol.">
+<meta name="author" content="Çağıl Benibol"><meta name="theme-color" content="#0b242c">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#132e35;--dim:#445c60;--paper:#f8f6f0;--card:#fffefa;--line:#c8d6d3;--a:#00675e;--b:#ae421d;--gold:#ffbf83;--serif:'Newsreader Variable',Georgia,'Times New Roman',serif;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace;font:17px/1.53 'DM Sans Variable','Helvetica Neue',Arial,sans-serif;background:var(--paper);color:var(--ink);scroll-padding-top:18px}
+body,h1,h2,h3,p,figure,dl,dd{margin:0}a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid #e48242;outline-offset:4px}button,select,input{font:inherit;cursor:pointer;accent-color:var(--a)}input[type=range]{width:100%;margin:0;min-height:32px}
+button,select{min-height:42px;padding:7px 13px;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:var(--card);max-width:100%;font-size:.92rem}button[aria-pressed=true],button:hover{background:var(--ink);color:var(--paper)}
+h1,h2,h3{font:400 1em/1.04 var(--serif);letter-spacing:-.04em;text-wrap:balance}h1{font-size:clamp(3.1rem,5.25vw,4.55rem);margin:.33em 0}h1 em{color:var(--gold)}h2{font-size:clamp(2.2rem,4.1vw,3.55rem);margin:14px 0 20px}h3{font-size:1.75rem;letter-spacing:-.022em;margin:8px 0 12px}
+.wrap{width:min(1140px,91vw);margin-inline:auto}.row,nav,.legend,.controls,.brand,.links{display:flex;gap:14px;flex-wrap:wrap;align-items:center}.row,nav{justify-content:space-between}.links{gap:22px;font-size:.88rem}
+.dark{color:#faf7ed;background:radial-gradient(ellipse at 75% 15%,#193e46,transparent 65%),#0b242c;--a:#87e2cf;--b:#ffb47c;--dim:#c7dadb;--line:#3a575d;--ink:#f7f5eb;--card:#102e36;--paper:#122a31}
+nav{padding:21px 0;border-bottom:1px solid var(--line)}nav a,.button{text-decoration:none}nav a:hover,.button:hover{text-decoration:underline}.brand{font:1.4rem var(--serif);gap:10px}
+.grid,.hero,.split{display:grid;align-items:start;gap:clamp(26px,4vw,70px);grid-template-columns: .9fr 1.1fr}.grid>*,.hero>*,.split>*{min-width:0}.hero{padding-block:63px 60px;align-items:center;grid-template-columns:.95fr 1.05fr}.split{grid-template-columns:1fr 1fr;gap:25px}
+.kicker,.sub,dt{font:600 .74rem/1.55 var(--mono);letter-spacing:.085em;text-transform:uppercase;color:var(--a)}.kicker{display:flex;gap:12px;align-items:center}.kicker:before{content:'';width:24px;height:2px;background:currentColor}.hero .kicker{color:var(--gold)}
+p,figcaption,.note,details,small{color:var(--dim)}p+p{margin-top:14px}.intro{font-size:1.15rem;line-height:1.52;max-width:58ch}.by{font-size:.89rem;margin-top:27px}.by b,strong{color:var(--ink)}
+.button{background:var(--gold);color:#152f33;border-radius:8px;padding:12px 18px;font-weight:650}.hero .links{margin-top:26px}
+.panel{padding:clamp(15px,2.1vw,28px);border:1px solid var(--line);border-radius:17px;background:var(--card)}header .panel{background:linear-gradient(115deg,#0b222bc9,#18434b91)}.panel+.panel{margin-top:18px}
+.legend,figcaption,.note,details{font-size:.875rem;line-height:1.5}.legend{gap:18px;margin-block:8px;color:var(--dim)}.dot{color:var(--a);font-size:1.09em}.alt,.accent{color:var(--b)}
+svg.plot{display:block;width:100%;overflow:visible;margin-block:7px;color:var(--dim);font:13px var(--mono)}.nums,output,td,dd{font-variant-numeric:tabular-nums}output{color:var(--ink);font-weight:600}.data{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:15px 0}.data>div{border-top:1px solid var(--line);padding-top:12px;min-width:0}dd{font:400 clamp(1.5rem,2.5vw,2.3rem)/1.22 var(--serif);letter-spacing:-.035em;margin-top:5px}
+.ribbon{background:#dcece6;font-size:.915rem}.ribbon .wrap{padding:17px 0}.ribbon a{font-weight:600}.ribbon .links{gap:12px 22px}
+section{padding:clamp(46px,6.1vw,85px) 0;border-bottom:1px solid var(--line)}.equation{background:#deede7;color:#103f3b;padding:13px 15px;border-radius:6px;margin:18px 0;font:1.15rem/1.63 var(--serif);overflow-wrap:anywhere}.dark .equation{background:#1b3d43;color:#c5f6e8}
+details{margin-top:17px;border-top:1px solid var(--line);padding-top:15px}summary{cursor:pointer;font-weight:650;color:var(--ink);margin-bottom:6px}
+.controls{margin:18px 0;gap:12px 17px}.controls label{display:grid;gap:4px;font-size:.84rem;color:var(--dim);font-weight:600}.controls .grow{flex:1;min-width:145px}.controls select{font-weight:400}.seg{display:flex;flex-wrap:wrap;gap:5px}
+table{width:100%;border-collapse:collapse;font-size:.86rem;font-variant-numeric:tabular-nums;text-align:right}th,td{border-bottom:1px solid var(--line);padding:10px 4px}th{font-weight:600;color:var(--dim)}th:first-child,td:first-child{text-align:left}td:first-child{color:var(--ink)}.scroll{overflow-x:auto}td.high{color:#073a36;font-weight:700;background:#a5ecde;box-shadow:inset 0 -3px #23ae93}.metric{font:1.15rem var(--mono)}.mt{margin-top:24px}.wide{max-width:760px}.spread{padding:14px 0 4px;border-top:1px solid var(--line)}.chip{padding:4px 10px;background:#dceee9;font-size:.85rem;border-radius:6px;color:#0b554c}.miss{color:#943c21;background:#fae3d8}.mono{font:.87rem/1.7 var(--mono);overflow-wrap:anywhere}.links.big{font-size:1rem;margin:20px 0}footer{padding:36px 0;font-size:.9rem}.route{display:flex;flex-wrap:wrap;gap:9px 24px;font-size:.93rem}
+@media(max-width:940px){.hero,.grid,.split{grid-template-columns:1fr}.hero{padding:40px 0}.hero h1{max-width:17ch}.hero figure{max-width:655px;width:100%}.panel{padding:22px}.navlinks{gap:13px}.grid p{max-width:68ch}.split{gap:16px}.data{gap:10px}dd{font-size:1.8rem}}
+@media(max-width:570px){:root{font-size:16px}.wrap{width:92vw}nav{gap:12px;padding:14px 0}.navlinks{justify-content:space-between;width:100%;font-size:.84rem;gap:9px}.hero h1{font-size:clamp(2.6rem,10vw,3.25rem)}.hero{padding-top:30px}.hero .links{gap:15px}.hero .panel,.panel{padding:15px}.sub,dt,.kicker{font-size:.69rem}.legend{gap:8px 15px}.ribbon .wrap{gap:9px}.ribbon .links{gap:8px 18px}button,select{padding:7px 9px}.controls{gap:10px}.controls label{flex:auto}.metric{font-size:1rem}.data dd{font-size:1.55rem}.data{gap:8px}.equation{font-size:1.06rem}table{font-size:.8rem}td,th{padding:9px 3px}.seg{gap:4px}.seg button{font-size:.86rem}}
+@media print{.dark,.panel{background:white!important;color:black;--ink:black;--a:#00584f;--b:#9e4300;--dim:#222;--line:#bbb}.hero,.split,.grid{display:block}h1 em{color:black}figure,table,.panel{break-inside:avoid}section{padding:18px 0}.panel{margin-top:15px}nav,.ribbon{display:none}}
+</style></head>
+<body id="top">
+<header class="dark"><div class="wrap"><nav><a class="brand" href="https://tihulu.github.io/400-Project-METU/"><svg aria-hidden="true" width="38" height="38" viewBox="0 0 50 50"><g transform="rotate(-27 25 25)" fill="none" stroke="#ffbf83" stroke-width="2"><circle cx="25" cy="25" r="15"/><ellipse cx="25" cy="25" rx="24" ry="7"/><path d="M10 25a15 15 0 0 0 30 0"/><circle cx="25" cy="25" r="4" fill="#ffbf83"/></g></svg>Curved Space</a>
+<div class="links navlinks"><a href="#filters">Filters</a><a href="#transfer">Search results</a><a href="#replay">Replay</a><a href="#proof">Theory</a><a href="#files">Files <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2 10L10 2M2 2H10V10"/></svg></a></div></nav>
+<div class="hero"><div>
+<div class="kicker">Kerr–Newman · Ringdown</div>
+<h1>What limits a <em>quantum search</em> for black hole modes?</h1>
+<p class="intro">Changing coordinates can make two frequencies easier to tell apart while leaving almost none of the input state in the direction we want to measure.</p>
+<div class="links"><a class="button" href="#transfer">Compare searches ↓</a><a href="Spectral-Barriers.pdf">Read the paper <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2 10L10 2M2 2H10V10"/></svg></a></div>
+<p class="by"><b>Çağıl Benibol</b><br>Department of Physics, University of Cologne, Germany</p></div>
+<figure class="panel">
+<div class="row"><label for="nodes" class="sub">Radial size</label><output id="nLabel" for="nodes"></output></div>
+<input type="range" min="0" max="5" value="5" id="nodes" aria-label="Radial size">
+<div class="legend"><span><span class="dot">●</span> Nodal</span><span><span class="dot alt">◆</span> Degree-scaled</span><span>Log scales</span></div>
+<svg class="plot" id="spectra" role="img" aria-label="Median normalized singular value and squared input overlap for six matrix sizes"></svg>
+<figcaption id="sText" aria-live="polite"></figcaption>
+</figure></div></div></header>
+<div class="ribbon"><div class="wrap row"><strong>2,880 simulated searches · 18,432,000 shots</strong><div class="links"><a href="Spectral-Barriers.ipynb" download>Notebook</a><a href="https://tihulu.github.io/400-Project-METU/2026/spectral-barriers/Spectral-Barriers.zip" download>Complete ZIP</a><a href="https://github.com/Tihulu/400-Project-METU/tree/main/2026/spectral-barriers/">Research code <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2 10L10 2M2 2H10V10"/></svg></a></div></div></div>
+<noscript>Enable JavaScript for the plots and recorded trajectories. The linked paper includes the methods and findings.</noscript>
+<main><section id="filters"><div class="wrap grid"><div>
+<div class="kicker">01 / Spectral resolution</div>
+<h2>Which part of the signal survives?</h2>
+<p>A charged, rotating black hole has damped oscillations called quasinormal modes. We use separated perturbation equations to seek a complex frequency <i>z</i> = Mω and an angular separation constant λ that make both angular and radial matrices singular. Here Q/M = 0.4, ℓ = m = 2 and the spin description is negative.</p>
+<div class="equation">T = UΣV<sup>†</sup> &nbsp; · &nbsp; x<sub>j</sub> = σ<sub>j</sub> / √n<br>w<sub>j</sub> = |⟨v<sub>j</sub> | ψ⟩|² &nbsp; · &nbsp; P = Σ<sub>j</sub> w<sub>j</sub> p<sub>d</sub>(x<sub>j</sub>)</div>
+<p>The top plots show medians over 12 cases at 1.01<i>z</i> with λ recomputed. The smallest encoded singular value x₁ measures how far the weakest direction lies from zero. Its weight w₁ determines how much it contributes to the measured probability.</p>
+<p>The filter compares two <strong>known</strong> frequencies in this diagnostic. Change the basis or resolution to see the lower bound on signal calls for a probability difference of 0.10.</p>
+<details><summary>How the filter works</summary><p>Quantum signal processing (QSP) uses a polynomial in the encoded singular values. With c = 2.5 the response is</p>
+<div class="equation">p<sub>d</sub>(x) = [T<sub>d</sub>(√(1 − x²) cosh(c/d)) / cosh(c)]²</div>
+<p>T<sub>d</sub> is a Chebyshev polynomial. Rows have unit norm. The constant radial input is uniform on the nodes or the first coefficient in the other bases. Degree scaling divides mode k by max(1,k)². Integration also changes the trial coordinates. Modal projection changes the discretization itself.</p></details>
+</div>
+<figure class="panel"><div class="sub">Fixed frequencies · Offline SVD</div><h3>Contrast across filter degrees</h3>
+<div class="controls"><label class="grow">Representation<select id="basis"><option value="nodal">Nodal</option><option value="scaled">Degree-scaled</option><option value="integral">Integrated</option><option value="modal">Ultraspherical</option></select></label>
+<label>Size n<select id="size"></select></label><label>Spin a/M<select id="spin"></select></label><label>Family<select id="family"><option value="1">Gravity</option><option value="-1">Electromagnetic</option></select></label></div>
+<div class="equation">ΔP = P(z) − P(1.01z)</div>
+<svg class="plot" id="contrast" role="img" aria-label="Signed contrast at 24 tested odd degrees with a threshold at 0.10"></svg>
+<label for="degree" class="row note">Tested degree d <output id="dLabel"></output></label>
+<input id="degree" type="range" min="2" max="25" value="22">
+<dl class="data"><div><dt>Call lower bound</dt><dd id="floor"></dd></div><div><dt>First passing test</dt><dd id="pass"></dd></div></dl>
+<figcaption id="cText"></figcaption>
+<details><summary>How to read the two counts</summary><p>We pair the two singular-angle distributions by quantile. For each pair, the probability difference cannot exceed either the loss at the offset or the change allowed by the angular distance. Write θ = asin(x), S(t) = sin(min(t, π/2)) and let π denote the pairing.</p><div class="equation">ΔP ≤ E<sub>π</sub> min{S(dθ<sub>off</sub>)², S(d|θ<sub>off</sub> − θ<sub>ref</sub>|)}</div><p>The displayed lower bound is the first integer for which this cap reaches 0.10. The first successful degree in the discrete scan can be higher. “None” means none of the 24 degrees passed. The sweeps use NumPy singular value decomposition with no sampling or circuit execution.</p></details>
+</figure></div></section>
+<section id="transfer"><div class="wrap"><div class="kicker">02 / Held-out spins</div>
+<h2>Fewer gates. Which modes do we lose?</h2>
+<p class="intro wide">We chose a radial representation for each family on six exploratory spins. Then we froze those choices and ran both policies at six new spins, with 48 independent streams per cell. Every search used 6,400 simulated shots.</p>
+<div class="controls"><div class="seg" role="group" aria-label="Branch" id="branches"><button data-v="0" aria-pressed="true">Both families</button><button data-v="1" aria-pressed="false">Gravity</button><button data-v="-1" aria-pressed="false">Electromagnetic</button></div>
+<div class="seg" role="group" aria-label="Joint relative tolerance" id="targets"><button data-v="0" aria-pressed="true">≤ 1%</button><button data-v="1" aria-pressed="false">≤ 0.1%</button></div></div>
+<div class="split">
+<figure class="panel"><div class="sub">Joint success · 8 × 8 operators</div><div class="legend"><span><span class="dot">●</span> Nodal baseline</span><span><span class="dot alt">◆</span> Branch-specific</span></div>
+<svg id="results" class="plot" role="img" aria-label="Successful runs by spin for each of the two policies"></svg>
+<figcaption id="rText"></figcaption><div class="equation">ε = max(|z − z<sub>★</sub>| / |z<sub>★</sub>|, |λ − λ<sub>★</sub>| / |λ<sub>★</sub>|)</div>
+<details><summary>Exact hit counts by spin</summary><table><thead><tr><th>Spin</th><th>Nodal</th><th>New policy</th></tr></thead><tbody id="counts"></tbody></table></details><p class="note">A hit requires ε within tolerance and a frequency closer to the intended family. Both filters use six logical qubits, a count-based coordinate search and NumPy binomial sampling. Each probe receives 64 shots.</p></figure>
+<div>
+<div class="panel" aria-live="polite"><div class="sub">Change in success rate</div>
+<h3 id="diff"></h3><p class="note" id="ci"></p>
+<dl class="data"><div><dt>Baseline hits</dt><dd id="ha"></dd></div><div><dt>New policy hits</dt><dd id="hb"></dd></div></dl>
+<div class="scroll"><table><thead><tr><th>Per search</th><th>Nodal</th><th>New policy</th></tr></thead><tbody><tr><td>Mean CNOTs</td><td id="ga"></td><td id="gb"></td></tr></tbody></table></div><p class="note mt" id="savings"></p></div>
+<p class="mt" id="interpret"></p>
+<details><summary>Uncertainty and the choice of policy</summary><p>The interval estimates seed variation at the specified spins using independent within-cell sample variances. It does not cover new spins or adjustments for multiple comparisons. A conservative simultaneous check across the six displayed contrasts gives [−7.67, +11.84] percentage points for the pooled 1% result and [+2.05, +21.56] for the pooled 0.1% result.</p><p>We shortened the radial length parameter eightfold on the gravity branch after degree scaling. The electromagnetic branch uses full-length ultraspherical projection. All angular schedules stay fixed.</p></details>
+</div></div>
+<details><summary>All exploratory runs, including missed modes</summary>
+<p>The initial grid used a/M = 0.20, 0.30, 0.35, 0.40, 0.45 and 0.50. We ran 24 seeds per family and spin for each candidate. “Other” counts endings closer to the other reference frequency. These failures are included in each denominator.</p>
+<div class="scroll"><table><thead><tr><th>Radial representation</th><th>≤ 1%</th><th>≤ 0.1%</th><th>Other</th></tr></thead><tbody>
+<tr><td>Nodal</td><td>266/288</td><td>34</td><td>1</td></tr><tr><td>Scaled</td><td>43/288</td><td>16</td><td>20</td></tr><tr><td>Integrated</td><td>34/288</td><td>9</td><td>20</td></tr><tr><td>Modal</td><td>259/288</td><td>49</td><td>0</td></tr><tr><td>Scaled, shorter</td><td>213/288</td><td>27</td><td>5</td></tr><tr><td>Modal, shorter</td><td>197/288</td><td>25</td><td>0</td></tr></tbody></table></div></details>
+</div></section>
+<section id="replay" class="dark"><div class="wrap">
+<div class="kicker">03 / Trajectory replay</div>
+<h2>What did the optimizer actually see?</h2>
+<p class="intro wide">Select any of the 1,152 held-out searches. Each round tests five positions for λ, then five for z. Only the integer counts guide the move. We use reference roots afterwards to score the path.</p>
+<div class="controls"><label>Policy<select id="policy"><option value="0">Nodal baseline</option><option value="1" selected>Branch-specific</option></select></label><label>Family<select id="rFamily"><option value="0">Gravity</option><option value="1">Electromagnetic</option></select></label><label>Spin a/M<select id="rSpin"></select></label><label>Seed<select id="seed"></select></label><button id="failure">Find a 1% miss</button></div>
+<div class="split">
+<figure class="panel"><div class="row"><span class="sub">Relative error · log scale</span><span id="status" class="chip"></span></div>
+<div class="legend"><span><span class="dot">●</span> Frequency z</span><span><span class="dot alt">◆</span> Separation λ</span></div>
+<svg class="plot" id="trace" role="img" aria-label="Errors at the start and after each of ten rounds"></svg>
+<label for="round" class="row note">Round <output id="roundLabel"></output></label><input id="round" type="range" min="1" max="10" value="10">
+<figcaption id="traceText" class="mono"></figcaption>
+</figure>
+<div class="panel"><div class="row"><span class="sub">Recorded clicks / 64</span><output id="runID"></output></div><div class="scroll"><table id="probes"><thead><tr><th>Step</th><th>Centre</th><th>+Re</th><th>−Re</th><th>+Im</th><th>−Im</th></tr></thead><tbody></tbody></table></div>
+<p id="which" class="note mt"></p>
+<div class="equation">P̂ = k / 64 &nbsp; · &nbsp; h<sub>r+1</sub> = 0.68 h<sub>r</sub></div>
+<p id="schedule" class="note"></p>
+<details><summary>Replay rule and gate model</summary><p>Count ties go to the first column with the maximum. An off-centre win moves by one radius. A central win fits each axis separately using δ = h(k₊ − k₋) / [2(2k₀ − k₊ − k₋)], with zero displacement for a flat axis. The first radii are 0.16 for λ and 0.04 for z. The seed label is one part of a stream identifier that includes policy arm, spin and family.</p><p>A degree-d probe costs 112d + 6(d − 1) logical CNOTs per shot. NumPy evaluates the filter by polynomial recurrence and draws binomial counts. Twelve separate example circuits were simulated gate by gate.</p></details>
+</div></div></div></section>
+<section id="proof"><div class="wrap grid"><div><div class="kicker">04 / Theoretical limit</div>
+<h2>Where does the cost come from?</h2>
+<p>In one singular plane, a single signal call rotates the state through θ = asin(σ/√n). To lower acceptance from one at zero signal to at most one half, the state must travel at least π/4.</p>
+<div class="equation">d ≥ π / (4θ)<br>G<sub>encoder</sub> = 2n(n − 1)d</div>
+<p>For row-normalized first-kind nodal collocation, each fixed low singular value is O(n<sup>−2</sup>). A test with this fixed contrast therefore needs Ω(n<sup>5/2</sup>) signal calls and Ω(n<sup>9/2</sup>) logical CNOTs with the specified dense encoder.</p>
+<details><summary>From one direction to a weighted input</summary><p>A fixed polynomial divisible by the square of the leading differential coefficient has a small normalized residual. Such polynomials can approximate the constant input in the limiting Chebyshev norm. A fixed probability difference on that input still requires Ω(n<sup>5/2</sup>) signal calls for the nodal filter. The approximation is held fixed as n grows.</p><p>This argument assumes a response equal to one at zero signal, signal-independent control operations and fixed contrast. A size-dependent input, a different observable or a different encoder can change the conclusion. <a href="https://github.com/Tihulu/400-Project-METU/blob/main/2026/spectral-barriers/PROOFS.md">Full proof and finite-size bound <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2 10L10 2M2 2H10V10"/></svg></a></p></details></div>
+<div class="panel"><div class="sub">Classical control · 12 configurations</div><h3>How fast is the classical solve?</h3>
+<dl class="data"><div><dt>Median time</dt><dd>5.42 ms</dd></div><div><dt>Worst error in z</dt><dd>4.20 × 10⁻⁵</dd></div></dl>
+<p>The banded classical solver reached both error tolerances in all 12 held-out configurations using eight radial modes and four angular modes per component. The median covers five timed repetitions per case after warm-up on one CPU environment.</p>
+<p>The radial step takes O(n) operations at fixed bandwidth and precision. This excludes angular work and the number of root iterations. The quantum resource model excludes coefficient generation, routing, noise and fault tolerance.</p>
+<p><strong>No quantum advantage was established.</strong> The logical counts are estimates. We did not time a quantum processor, solve the full coupled PDE system or analyze detector strain.</p>
+<details><summary>External numerical comparison</summary><p>Classical continuation at a/M = 0.20 and 0.60 for both families agrees with four rounded entries in Table 5 of <a href="https://arxiv.org/abs/2610.07142">Destounis, Cardoso and Hintz</a> to within 5 × 10⁻¹⁰ in each complex quantity. This checks our implementation of the same separated system. The spin 0.60 lies outside the sampled searches.</p></details>
+</div></div></section>
+<section id="files"><div class="wrap"><div class="kicker">05 / Research materials</div>
+<h2>Spectral Resolution and State Overlap as Barriers to Quantum Advantage in Black Hole Quasinormal Mode Computations</h2>
+<p>Çağıl Benibol · University of Cologne · December 2026</p>
+<div class="links big"><a class="button" href="Spectral-Barriers.pdf">Paper (PDF)</a><a href="Spectral-Barriers.ipynb" download>Executed notebook</a><a href="https://tihulu.github.io/400-Project-METU/2026/spectral-barriers/Spectral-Barriers.zip" download>Code &amp; raw counts (ZIP)</a><a href="Spectral-Barriers.html" download>Offline page</a></div>
+<p class="note">Unpack the ZIP before running the notebook. The plots and replay work offline in a single HTML file. The paper, notebook and external references have separate links.</p>
+<div class="links mt"><a href="https://github.com/Tihulu/400-Project-METU/tree/main/2026/spectral-barriers/">Sources &amp; LaTeX</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/2026/spectral-barriers/RELATED-WORK.md">Related work</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/2026/spectral-barriers/VALIDATION.md">Checks &amp; uncertainty</a><a href="https://github.com/Tihulu/400-Project-METU/tree/main/2026/research-notes/2026-12-17/">Lab notes</a></div></div></section></main>
+<footer class="dark"><div class="wrap row"><div class="route"><a href="https://tihulu.github.io/400-Project-METU/">Project home</a><a href="https://tihulu.github.io/400-Project-METU/2026/ringdown/">Kerr ringdown</a><a href="https://tihulu.github.io/400-Project-METU/2026/crossover/">Circuit crossover</a></div><a href="#top">Back to top ↑</a></div></footer>
+<script>
+'use strict';
+const data=DATA_PLACEHOLDER;
+const $=id=>document.getElementById(id), txt=(id,v)=>$(id).textContent=v, fmt=x=>x.toLocaleString('en-US'), sign=x=>(x>=0?'+':'−')+Math.abs(x).toFixed(2), opts=(id,a,k=0)=>{$(id).innerHTML=a.map((v,i)=>'<option '+(i===k?'selected':'')+'>'+v+'</option>').join('')};
+const sci=x=>x>=.01?x.toPrecision(3):x.toExponential(2).replace('e-','e−');
+const sizes=[8,16,32,64,128,256], spins=['0.22','0.25','0.32','0.38','0.42','0.48'];
+opts('size',sizes,5); opts('spin',['0.20','0.30','0.35','0.40','0.45','0.50'],3); opts('rSpin',spins); opts('seed',Array.from({length:48},(_,i)=>13001+i));
+const A='var(--a)',B='var(--b)',stroke='var(--line)';
+function chart(id,h){
+ const svg=$(id), w=Math.max(300,Math.round(svg.getBoundingClientRect().width)), fs=w<375?11:13;
+ svg.setAttribute('viewBox','0 0 '+w+' '+h);svg.style.fontSize=fs+'px';let s='';
+ function line(x,y,r,t,c=stroke,dash='',width=1){s+='<line x1="'+x+'" y1="'+y+'" x2="'+r+'" y2="'+t+'" stroke="'+c+'" stroke-width="'+width+'" stroke-dasharray="'+dash+'"/>'}
+ function label(x,y,t,align='start',c='currentColor',bold=false){s+='<text x="'+x+'" y="'+y+'" fill="'+c+'" font-weight="'+(bold?650:400)+'" text-anchor="'+align+'">'+t+'</text>'}
+ function mark(x,y,j=0,sel=false){let c=j?B:A;s+='<g transform="translate('+x+' '+y+')">';if(sel)s+='<circle r="8" fill="none" stroke="'+c+'" stroke-width="1.5"/>';s+=j?'<rect x="-3.6" y="-3.6" width="7.2" height="7.2" fill="'+c+'" transform="rotate(45)"/>':'<circle r="4" fill="'+c+'"/>';s+='</g>'}
+ function series(points,j,sel,join=true){if(join)s+='<polyline stroke="'+(j?B:A)+'" stroke-width="2.1" fill="none" points="'+points.map(t=>t.join(',')).join(' ')+'"/>';points.forEach(([x,y],i)=>mark(x,y,j,sel===i))}
+ return {w,line,label,mark,series,end:()=>svg.innerHTML=s};
+}
+function spectrum(){
+ const i=+$('nodes').value,n=sizes[i],c=chart('spectra',325),X=k=>50+(c.w-68)*k/5;
+ txt('nLabel','n = '+n);$('nodes').setAttribute('aria-valuetext',n+' nodes');
+ [0,1].forEach(j=>{
+ const t=j*153,values=['nodal','scaled'].map(key=>data.spectrum[key].map(v=>v[j])),Y=v=>t+31+102*(j?-Math.log10(v)/13:(-Math.log10(v)-2)/5);
+ c.label(0,t+15,j?'Squared overlap  w₁':'Encoded signal  x₁','start','var(--ink)',true);
+ (j?[0,4,8,12]:[2,4,6]).forEach(k=>{const y=Y(10**(-k));c.line(50,y,c.w-18,y);c.label(41,y+4,k?'1e−'+k:'1','end')});
+ c.line(X(i),t+24,X(i),t+141,'var(--dim)','3 3');
+ values.forEach((v,a)=>c.series(v.map((x,k)=>[X(k),Y(x)]),a,i));
+ });
+ sizes.forEach((n,j)=>c.label(X(j),309,n,'middle'));c.end();
+ const [u,v]=['nodal','scaled'].map(k=>data.spectrum[k][i]);
+ $('sText').innerHTML='At <strong>n = '+n+'</strong>, scaling raises x₁ from '+sci(u[0])+' to '+sci(v[0])+' and lowers w₁ from '+sci(u[1])+' to '+sci(v[1])+'. Medians at a 1% complex frequency offset. Lines connect sampled sizes.';
+}
+function contrast(){
+ const n=+$('size').value,k=+$('degree').value,d=2**k-1, key=[$('spin').value,$('family').value,$('basis').value,n].join('/'), [lower,...p]=data.pairs[key],pass=p.findIndex(v=>v>=.10);
+ const c=chart('contrast',235),X=i=>41+(c.w-58)*i/23,Y=v=>184-168*v;
+ [0,.1,.5,1].forEach(v=>{c.line(41,Y(v),c.w-17,Y(v),v===.1?B:stroke,v===.1?'5 3':'');c.label(33,Y(v)+4,v,'end',v===.1?B:'currentColor')});
+ c.line(X(k-2),9,X(k-2),191,'var(--dim)','3 3');
+ c.series(p.map((v,j)=>[X(j),Y(v)]),0,k-2,false);
+ [2,6,11,16,21,25].forEach(j=>c.label(X(j-2),208,j,'middle'));c.label(c.w/2,232,'k for degree d = 2ᵏ − 1','middle');c.end();
+ txt('dLabel',fmt(d)+' · ΔP = '+p[k-2].toFixed(5)); $('degree').setAttribute('aria-valuetext','Degree '+d);
+ txt('floor',fmt(lower));txt('pass',pass===-1?'None':fmt(2**(pass+2)-1));
+ txt('cText','The dashed line marks ΔP = 0.10. At n = '+n+', the necessary call count implies at least '+fmt(2*n*(n-1)*lower)+' encoder CNOTs for this fixed test. A different encoding changes this cost.');
+}
+let branch=0,strict=0;
+function results(){
+ const J=branch===0?2:1, N=48*6*J, sum=a=>a.reduce((x,y)=>x+y,0);
+ const sets=[0,1].map(q=>data.cells.slice(12*q,12*q+12).filter((_,j)=>!branch||branch===(j%2?-1:1)));
+ const hits=sets.map(s=>sum(s.map(v=>v[strict]))), gates=sets.map(s=>sum(s.map(v=>v[2]))/s.length);
+ const diff=(hits[1]-hits[0])*100/N;
+ const e=196*Math.sqrt(sum(sets.flat().map(v=>v[strict]/48*(1-v[strict]/48)/47)))/(6*J);
+ txt('ha',hits[0]+' / '+N);txt('hb',hits[1]+' / '+N);txt('ga',fmt(gates[0]));txt('gb',fmt(gates[1]));txt('diff',sign(diff)+' percentage points');
+ txt('ci','Approximate 95% interval ['+sign(diff-e)+', '+sign(diff+e)+'] on these spins. Independent streams, unadjusted.');
+ txt('savings',gates[0]===gates[1]?'No change in logical gate cost.':((1-gates[1]/gates[0])*100).toFixed(2)+'% fewer logical CNOTs.'+(branch?'':' All savings come from the gravity branch.'));
+ txt('interpret',branch===0?(strict?'The branch-specific policy reached the stricter target more often on this grid. Most of the gain came from the electromagnetic family.':'At 1% tolerance we cannot establish a pooled improvement or equivalence. Gravity lost 15 hits while the electromagnetic family gained 27.'):branch===1?(strict?'The strict gravity estimate increased, but its interval includes zero.':'The shorter filter saved gates at the cost of fewer successful gravity searches.'):(strict?'The electromagnetic family gained 52 strict hits with the same gate budget.':'The full-length modal projection produced 27 additional hits with unchanged logical gate counts.'));
+ const c=chart('results',267),X=v=>48+(c.w-66)*v/100;c.label(0,14,'a/M');c.label(c.w-15,14,'Success rate','end');
+ [0,25,50,75,100].forEach(v=>{c.line(X(v),23,X(v),231);c.label(X(v),254,v+'%','middle')});
+ spins.forEach((a,i)=>{const y=42+35*i;c.label(0,y+4,a);const pts=sets.map(s=>X(100*sum(s.slice(i*J,i*J+J).map(v=>v[strict]))/(J*48)));c.line(pts[0],y-4,pts[1],y+4,'#899fa3','',2);c.mark(pts[0],y-4,0);c.mark(pts[1],y+4,1)});c.end();
+ $('counts').innerHTML=spins.map((a,i)=>'<tr><td>'+a+'</td>'+sets.map(s=>'<td>'+sum(s.slice(i*J,i*J+J).map(v=>v[strict]))+' / '+(48*J)+'</td>').join('')+'</tr>').join('');
+ txt('rText',(48*J)+' streams per spin and policy. Tolerance '+(strict?'0.1%':'1%')+' on both complex quantities. No held-out run ended closer to the opposite family.');
+}
+function control(id,key){
+ const g=$(id);g.querySelectorAll('button').forEach(b=>b.onclick=()=>{g.querySelectorAll('button').forEach(j=>j.setAttribute('aria-pressed',j===b));key(+b.dataset.v);results()})
+}
+control('branches',v=>branch=v);control('targets',v=>strict=v);
+const raw=Uint8Array.from(atob(data.clicks),v=>v.charCodeAt(0));
+function path(id){
+ const ix=Math.floor(id/48)%12,em=ix%2,target=data.refs[ix],w=[em ? .54 : .44,-.09,em?-4.25:4.25,0],series=[],moves=[];
+ function log(){const errors=[0,2].map(j=>Math.hypot(w[j]-target[j],w[j+1]-target[j+1])/Math.hypot(target[j],target[j+1]));series.push({w:[...w],errors})}
+ log();
+ for(let r=0;r<10;r++)for(let j of [2,0]){
+ const off=id*100+r*10+(j?0:5),counts=Array.from(raw.slice(off,off+5)),winner=counts.indexOf(Math.max(...counts)),h=(j ? .16 : .04)*(.68**r);
+ const delta=(p,m)=>2*counts[0]===p+m?0:h*(p-m)/(2*(2*counts[0]-p-m));
+ if(winner)w[j+(winner>2?1:0)]+=winner%2?h:-h;
+ else{w[j]+=delta(counts[1],counts[2]);w[j+1]+=delta(counts[3],counts[4])}
+ moves.push({counts,winner,h});if(j===0)log();
+ }
+ return {series,moves};
+}
+function runId(){return +$('policy').value*576+$('rSpin').selectedIndex*96+(+$('rFamily').value)*48+$('seed').selectedIndex}
+function replay(){
+ const id=runId(),r=+$('round').value,{series,moves}=path(id),c=chart('trace',240),low=Math.min(-3,...series.flatMap(o=>o.errors).map(v=>Math.floor(Math.log10(Math.max(v,1e-10))))),X=k=>53+(c.w-67)*k/10,Y=v=>17+168*Math.log10(Math.max(1e-10,v))/low;
+ for(let j=0;j>=low;j--){c.line(53,Y(10**j),c.w-14,Y(10**j),j===-2?'var(--dim)':stroke,j===-2?'5 3':'');c.label(46,Y(10**j)+4,Number((10**(j+2)).toPrecision(2))+'%','end')}
+ c.line(X(r),9,X(r),190,'var(--dim)','3 3');
+ [0,1].forEach(a=>c.series(series.map((o,k)=>[X(k),Y(o.errors[a])]),a,r));series.forEach((_,k)=>c.label(X(k),207,k,'middle'));c.label(c.w/2,233,'Completed round','middle');c.end();
+ const hit=Math.max(...series[10].errors)<=.01;txt('status',hit?'Final · 1% hit':'Final · 1% miss');$('status').className=hit?'chip':'chip miss';
+ txt('runID','Run '+id);txt('roundLabel',r+' / 10 · '+fmt(640*r)+' shots');
+ const o=series[r],num=j=>o.w[j].toFixed(6)+(o.w[j+1]<0?' − ':' + ')+Math.abs(o.w[j+1]).toFixed(6)+'i';
+ $('traceText').innerHTML=['z','λ'].map((l,i)=>l+' = '+num(i*2)+' · '+(100*o.errors[i]).toPrecision(3)+'% error').join('<br>');
+ const pair=moves.slice(2*r-2,2*r);
+ $('probes').tBodies[0].innerHTML=pair.map(({counts,winner},j)=>'<tr><td>'+(j?'z':'λ')+'</td>'+counts.map((v,k)=>'<td class="'+(k===winner?'high':'')+'">'+v+'</td>').join('')+'</tr>').join('');
+ const names=['centre fit','+Re step','−Re step','+Im step','−Im step'];txt('which',pair.map((v,j)=>(j?'z':'λ')+' · '+names[v.winner]+' (h = '+v.h.toPrecision(3)+')').join('. ')+'.');
+ const code=2*(id>=576)+(Math.floor(id/48)%2),d=data.degrees[code].slice(2*r-2,2*r);
+ txt('schedule','Six logical qubits · NumPy QSP recurrence · '+['nodal','nodal','scaled, shorter','modal'][code]+' radial basis. Filter degree '+fmt(d[0])+' for λ and '+fmt(d[1])+' for z. Lines join recorded updates. The dashed line marks 1%.');
+}
+$('failure').onclick=()=>{let start=runId(),base=start-start%576;for(let i=1;i<=576;i++){let id=base+(start+i)%576;if(Math.max(...path(id).series[10].errors)>.01){$('rFamily').selectedIndex=Math.floor(id/48)%2;$('rSpin').selectedIndex=Math.floor(id/96)%6;$('seed').selectedIndex=id%48;$('round').value=10;replay();return}}};
+$('nodes').oninput=spectrum;
+['size','spin','family','basis','degree'].forEach(k=>$(k).oninput=contrast);
+['policy','rFamily','rSpin','seed','round'].forEach(k=>$(k).oninput=replay);
+function render(){spectrum();contrast();results();replay()}
+render();window.addEventListener('resize',render);
+</script></body></html>

@@ -262,3 +262,94 @@ footer a:first-child{margin-left:auto}
 .cross-result p:last-child{font-size:14px;margin:0}.cross-actions{margin-top:19px;align-items:center}.crossover-downloads{margin-top:12px}
 @media(max-width:760px){.crossover-feature{grid-template-columns:1fr}.cross-number{font-size:36px}}
 @media(max-width:370px){.cross-number{font-size:30px}.crossover-feature{padding:18px}.cross-result{padding:14px}}
+
+/* The newest study uses actual counts at two fixed tolerances. */
+.kn-action {border-color:#78abda; color:#b6dcff}
+.kn-action:hover {border-color:#b6dcff}
+#latest-spectral {
+  display:grid;
+  grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
+  align-items:center;
+  gap:clamp(22px,4vw,48px);
+  padding:clamp(22px,3vw,38px);
+  margin:18px 0 24px;
+  border:1px solid #3c5977;
+  border-radius:16px;
+  background:radial-gradient(ellipse at 87% 90%,#26365975,transparent 58%),linear-gradient(125deg,#16283b,#111e2e);
+}
+.kn-copy .kn-kicker {font-size:14px;font-weight:650;color:#a8d7ff;margin:0 0 15px}
+.kn-copy h3 {font-size:clamp(29px,3.35vw,48px);line-height:1.07;letter-spacing:-.03em}
+.kn-copy p {font-size:16px;margin-top:12px;color:#d0dbe7}
+.kn-copy p strong {color:#b4dfff;font-weight:630}
+.kn-copy .primary {background:#a9d8ff;color:#0d2034}
+.kn-copy .primary:hover {background:#d4ecff}
+.kn-follow {border-top:1px solid #324154;margin-top:36px;padding-top:24px}
+.kn-follow a {color:#a9d8ff}
+.kn-downloads {margin:20px 0 32px}
+.kn-results {
+  --baseline:#ffcc97;
+  --alternative:#a8d9ff;
+  display:grid;
+  grid-template-columns:1fr auto auto;
+  gap:0 4px;
+  align-items:center;
+  position:relative;
+  min-width:0;
+  border:1px solid #435877;
+  padding:clamp(17px,2.1vw,28px);
+  border-radius:12px;
+  background:#0b1524cc;
+  font-variant-numeric:tabular-nums;
+}
+.kn-results strong {font-size:16px;font-weight:610}
+.kn-results input {position:absolute;width:1px;height:1px;left:50%;top:24px;opacity:0}
+.kn-results label {
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+  font-size:14px;
+  font-weight:650;
+  min-height:42px;
+  min-width:56px;
+  border:1px solid #475972;
+  border-radius:8px;
+  color:#cee4f8;
+}
+.kn-results input:checked + label {color:#0d2034;background:var(--alternative);border-color:transparent}
+.kn-results label:hover {border-color:var(--alternative)}
+.kn-results input:focus-visible + label {outline:2px solid #fff4bb;outline-offset:3px}
+.kn-results p,.kn-data,.kn-legend {grid-column:1/-1}
+.kn-legend {display:flex;flex-wrap:wrap;gap:6px 21px;color:#e0e7f2;font-size:14px;margin-top:16px}
+.kn-legend span:before {content:'';display:inline-block;width:14px;vertical-align:middle;border-top:4px solid var(--baseline);margin-right:7px}
+.kn-legend span+span:before {border-color:var(--alternative)}
+#kn-primary,#kn-strict {display:none}
+#kn-main:checked ~ .kn-data #kn-primary,#kn-tight:checked ~ .kn-data #kn-strict {display:block}
+.kn-row {margin-top:15px;font-size:14px}
+.kn-row div:first-child {display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;font-weight:550}
+.kn-row .gain {color:#8fe6d5}
+.kn-row .loss {color:#ffb6a9}
+.kn-bar {display:grid;align-items:center;grid-template-columns:1fr 32px;gap:9px;font-size:14px;text-align:right;color:var(--baseline);line-height:1.35}
+.kn-second {color:var(--alternative)}
+.kn-bar i {background:#283749;border-radius:4px;overflow:hidden}
+.kn-bar i:after {content:"";display:block;width:calc(var(--hits) * 100% / 288);height:7px;background:currentColor;border-radius:4px}
+.kn-results p {font-size:13px;color:#bfcede;line-height:1.43}
+.kn-results .kn-method {padding-top:12px;margin-top:12px;border-top:1px solid #2d405b;color:#b1c6df}
+@media (max-width:825px) {
+  #latest-spectral {grid-template-columns:1fr}
+  .kn-copy h3 {font-size:clamp(27px,6.1vw,39px)}
+}
+@media (max-width:480px) {
+  #latest-spectral {padding:19px 16px}
+  .kn-copy .cross-actions {gap:11px 16px}
+  .kn-copy .primary {width:100%}
+  .kn-results {padding:14px}
+  .kn-results label {min-width:49px}
+  .kn-legend {gap:4px 14px;font-size:13px}
+  .kn-copy p {font-size:15px}
+  .kn-row {font-size:13px}
+  .kn-row strong {font-size:15px}
+}
+.kn-sr {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(min-width:681px) and (max-width:1130px) {
+  .sky:after {background:linear-gradient(to right,#070a10 9%,#070a10cb 34%,#070a1099 50%,transparent 65%),linear-gradient(to bottom,#070a10b3,transparent 16%,transparent 75%,#070a10 100%)}
+}

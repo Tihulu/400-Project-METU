@@ -2,7 +2,17 @@
 
 **Çağıl Benibol** · [University of Cologne](https://physik.uni-koeln.de/en/)
 
-## Latest study · Circuit costs in Kerr ringdown searches
+## Latest study · What limits a quantum search for Kerr–Newman modes?
+
+**[Explore the two mode families](https://tihulu.github.io/400-Project-METU/2026/spectral-barriers/)** · [Read the paper](../2026/spectral-barriers/Spectral-Barriers.pdf) · [Replay a search](https://tihulu.github.io/400-Project-METU/2026/spectral-barriers/#replay) · [Executed notebook](../2026/spectral-barriers/Spectral-Barriers.ipynb) · [Code and data](../2026/spectral-barriers/) · [Download ZIP](https://tihulu.github.io/400-Project-METU/2026/spectral-barriers/Spectral-Barriers.zip)
+
+Changing radial coordinates can make a small singular value easier to resolve while moving the prepared quantum state away from its singular vector. We tested this trade-off in **2,880 simulated searches** for the frequency and angular separation constant of a charged, rotating black hole.
+
+On six held-out spins, choosing the radial method by mode family reduced mean logical CNOTs by **31.82%**. The gravity-led branch lost 15 hits at 1% tolerance. The electromagnetic-led branch gained 27. The pooled change from 524/576 to 536/576 remains uncertain. At 0.1% tolerance, hits rose from 74 to 142. A classical banded solver reached both targets in all 12 configurations. **No quantum advantage was established.**
+
+[Conditional bounds and assumptions](../2026/spectral-barriers/PROOFS.md) · [Comparison with earlier work](../2026/spectral-barriers/RELATED-WORK.md) · [Statistical checks](../2026/spectral-barriers/VALIDATION.md) · [Research log](../2026/research-notes/2026-12-17/)
+
+## Circuit costs in Kerr ringdown searches
 
 Can a larger register beat the classical continued fraction? We compare dense SVD readout with a tridiagonal block encoding across 4–64 retained radial amplitudes. The sparse circuit first uses fewer CNOTs at 32 rows (248 versus 455), and at 64 rows uses **464 versus 1,847**, a 74.9% reduction. These counts exclude state preparation and routing. The two encoders use one and two flag qubits respectively.
 
@@ -10,7 +20,7 @@ At fixed radial cutoff N = 192 and a common budget of 1,566,720 simulated shots 
 
 [Interactive study](https://tihulu.github.io/400-Project-METU/2026/crossover/) · [Paper](../2026/crossover/paper/Crossover.pdf) · [Executed notebook](../2026/crossover/Crossover.ipynb) · [Code and all results](../2026/crossover/) · [Complete ZIP](https://tihulu.github.io/400-Project-METU/2026/crossover/Kerr-Crossover.zip)
 
-**[Start the experiment](https://tihulu.github.io/400-Project-METU/#study)** · [Türkçe](https://tihulu.github.io/400-Project-METU/tr.html#study) · [Read all six papers](https://tihulu.github.io/400-Project-METU/#papers)
+**[Start the experiment](https://tihulu.github.io/400-Project-METU/#study)** · [Türkçe](https://tihulu.github.io/400-Project-METU/tr.html#study) · [Read all seven papers](https://tihulu.github.io/400-Project-METU/#papers)
 
 **[Kerr ringdown · GW250114](https://tihulu.github.io/400-Project-METU/2026/ringdown/)** · [Türkçe](https://tihulu.github.io/400-Project-METU/2026/ringdown/tr.html) · [Code, notebooks and data](../2026/ringdown/)
 
@@ -25,6 +35,19 @@ Choose a radius, build the Hamiltonian and highlight its Pauli terms. Flip four 
 At fixed radius a single factor scales the energy. Give the particle room to move in a [spherical shell](https://tihulu.github.io/400-Project-METU/lab/#geometry). From there, compare [field modes](https://tihulu.github.io/400-Project-METU/2026/cavities/) or reverse the angular momentum in [Kerr spacetime](https://tihulu.github.io/400-Project-METU/2026/).
 
 The [technical reference](https://tihulu.github.io/400-Project-METU/reference.html) keeps the calculators, slides and historical material together. Earlier links to individual panels still work. Radiation and telescope data have their own [observatory](https://tihulu.github.io/400-Project-METU/observatory/).
+
+## Refresh the Kerr–Newman study
+
+The [study directory](../2026/spectral-barriers/) contains the verified snapshot. Build scripts preserve the earlier studies. After updating and verifying the research manifest, run these commands from the repository root.
+
+```sh
+python web/source/sync-spectral-barriers.py
+python web/source/paper-pages.py spectral-barriers
+python web/source/build-home.py
+python web/source/check-home.py
+```
+
+The existing Pages-specific Ringdown archive step still applies after rebuilding the home page. The Kerr–Newman archive is identical on both hosts.
 
 ## Build and check
 

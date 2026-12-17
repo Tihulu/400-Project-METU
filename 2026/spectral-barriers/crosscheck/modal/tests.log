@@ -1,0 +1,10 @@
+test_banded (__main__.Checks.test_banded) ... ok
+test_denominators (__main__.Checks.test_denominators) ... ok
+test_projection (__main__.Checks.test_projection) ... ok
+test_root_check (__main__.Checks.test_root_check) ... ok
+test_witness (__main__.Checks.test_witness) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.154s
+
+OK
