@@ -16,3 +16,7 @@ Rows have unit norm. Without padding the row oracle encodes T/√8 up to irrelev
 On 288 searches per arm the clock/dense baseline reached 256 joint hits. Row QSP reached 261, dense QSP 273, clock/row 258. The rational variants reached 157 (dense) and 175 (row). Under curvature matching their ideal response is identical as a function of the original singular value. The difference in the two rational hit counts is sampling variation from separate streams. All 24 initial-point block and filter checks agreed within 1.5 × 10⁻¹¹.
 
 Before replication we select the row QSP candidate for an equal-shot check against the clock/dense baseline. We also give the rational row policy 144 shots per point to approximately match the expected gate budget of row QSP at 64 shots. Run 48 streams per cell (10001–10048) and keep all other parameters fixed. The two comparisons address different questions. We will not infer equal accuracy from a nonsignificant difference.
+
+## Replication checkpoint
+
+The baseline delivered 537/576 joint hits, versus 523/576 for row QSP at 64 shots. At comparable logical CNOT cost, rational row filtering at 144 shots delivered 455/576 hits, with more strict hits (87 versus 77 for row QSP). The lower 1% score prevents a simple equal-accuracy claim. A separate follow-up doubles row QSP shots to 128 per point, using 48 fresh streams per configuration (11001–11048), without changing the filter. This is a cost–accuracy tradeoff evaluated after the replication.
