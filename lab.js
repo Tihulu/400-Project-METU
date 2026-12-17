@@ -255,6 +255,7 @@ const study={"targets":[[0,1,0,0.09817477042468095,0.0992293822163524],[0,1,1,0.
     }else if(location.hash==='#presentation')openDeck();
     else if(dialog.open)dialog.close();
     if(location.hash==='#hardware')$('#hardware').open=true;
+    if(location.hash==='#archive-links')$('#archive-links').open=true;
     if(location.hash==='#ar-oscillator')$('#ar-oscillator').open=true;
     shareState();
   }
@@ -1021,6 +1022,17 @@ const study={"targets":[[0,1,0,0.09817477042468095,0.0992293822163524],[0,1,1,0.
       get(other.dataset.study).hidden = other !== tab;
     }
   });
+  // Expose the selected demonstration when arriving from the research guide.
+  function openStudy() {
+    const tab = tabs.find(el => el.getAttribute('aria-controls') === location.hash.slice(1));
+    if (tab) {
+      tab.click();
+      root.scrollIntoView();
+    }
+  }
+  window.addEventListener('hashchange', openStudy);
+  window.addEventListener('load', openStudy, {once:true});
+  openStudy();
   refresh();
 })();
 

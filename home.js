@@ -55,6 +55,7 @@
     }
   }
   addEventListener('hashchange', languageLinks);
+  addEventListener('studyfilter', languageLinks);
 
   // The graph uses the eigenvalues and fit records. The logarithmic view magnifies the residuals.
   function graph(id, field) {
@@ -189,3 +190,141 @@
   render(); matrix(); open(step, false);
 })();
 
+
+// The directory is built into both pages. No network request is needed to search.
+(() => {
+  const byId = id => document.getElementById(id);
+  const tr = document.documentElement.lang === 'tr';
+  const directory = byId('all-studies');
+  const field = byId('find-study');
+  const select = byId('choose-topic');
+  const clear = directory.querySelector('.reset-find');
+  const fold = directory.querySelector('.fold-list');
+  const opener = document.querySelector('.find-link');
+  const groups = [...directory.querySelectorAll('[data-topic]')];
+  const items = [...directory.querySelectorAll('li')];
+  const normalize = value => value.toLowerCase().normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i').replace(/[^a-z0-9]+/g, ' ').trim();
+  const labels = items.map(el => normalize(el.dataset.terms + ' ' + el.closest('[data-topic]').querySelector('h3').textContent));
+  const terms = new URLSearchParams(location.search);
+  field.value = terms.get('find') || '';
+  if ([...select.options].some(opt => opt.value === terms.get('topic'))) select.value = terms.get('topic');
+  function filter() {
+    const words = normalize(field.value).split(/ +/);
+    let total = 0;
+    items.forEach((item, i) => {
+      const match = !select.value || select.value === item.closest('[data-topic]').dataset.topic;
+      item.hidden = !match || !words.every(word => labels[i].includes(word));
+      if (!item.hidden) total++;
+    });
+    groups.forEach(group => group.hidden = !group.querySelector('li:not([hidden])'));
+    byId('find-count').textContent = total ? total + ' / ' + items.length :
+      (tr ? 'Sonuç bulunamadı. Filtreyi temizlemeyi dene.' : 'No matches. Try clearing the filters.');
+    clear.hidden = !field.value && !select.value;
+  }
+  function updateAddress() {
+    const url = new URL(location.href);
+    for (const [k,v] of [['find',field.value.trim()],['topic',select.value]]) {
+      if (v) url.searchParams.set(k,v);
+      else url.searchParams.delete(k);
+    }
+    if (directory.open) url.hash = 'all-studies';
+    else if (url.hash === '#all-studies') url.hash = 'contents';
+    history.replaceState(history.state,'',url);
+    // Keep the experiment's language links in sync with the search.
+    window.dispatchEvent(new Event('studyfilter'));
+  }
+  function change() {filter(); updateAddress();}
+  field.addEventListener('input', change);
+  select.addEventListener('change', change);
+  clear.onclick = () => {field.value=''; select.value=''; change(); field.focus();};
+  const goToList = () => {
+    if (location.hash === '#all-studies') directory.open = true;
+  };
+  function closeList() {
+    directory.open=false;
+    opener.focus({preventScroll:true});
+    byId('contents').scrollIntoView();
+  }
+  opener.addEventListener('click', () => {
+    directory.open = true;
+    field.focus({preventScroll:true});
+    directory.scrollIntoView();
+  });
+  directory.addEventListener('toggle', () => {
+    if (!directory.open) {
+      field.value=''; select.value=''; filter();
+    }
+    if (!directory.open || location.hash !== '#all-studies') updateAddress();
+  });
+  directory.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && directory.open && !field.value) closeList();
+  });
+  fold.onclick=closeList;
+  window.addEventListener('hashchange',goToList);
+  goToList();
+  filter();
+
+  // Audit the old matrix product against independent evaluations of H(r)=s(r)K.
+  const fmt = (n,k=4) => n.toFixed(k).replace('.',tr?',':'.');
+  const r = byId('middle-r');
+  const graph = byId('repeat-graph');
+  function repeat() {
+    const radii = [1,+r.value/10,1];
+    let running = 2 * Math.PI / 16;  // the archived Pauli sum was twice K
+    const scale = radii.map(x => 0.5 * (1 + 5/(2*x)) ** 0.25);
+    const archived = scale.map(s => running *= s);
+    const fixed = scale.map(s => s * Math.PI / 16);
+    const X = [61,225,389];
+    const y = n => 180 - 470*n;
+    const marks = [0,.1,.2,.3].map(n => '<path d="M37 '+y(n)+'H431" stroke="#394857"/><text x="15" y="'+(y(n)+5)+'">'+fmt(n,1)+'</text>');
+    for (let i=0;i<3;i++) {
+      marks.push('<text x="'+X[i]+'" y="208">r = '+fmt(radii[i],1)+'</text>');
+    }
+    for (const [values,col,offset] of [[archived,'#ffbf7e',-13],[fixed,'#76e5d7',22]]) {
+      marks.push('<polyline fill="none" stroke="'+col+'" stroke-width="2.4" points="'+values.map((n,i)=>X[i]+','+y(n)).join(' ')+'"/>');
+      values.forEach((v,i) => {
+        marks.push('<circle cx="'+X[i]+'" cy="'+y(v)+'" r="5" fill="'+col+'"/>');
+        // If the last two values swap order, put each label outside the interval.
+        const side = i===2 && archived[i] < fixed[i] ? -offset+9 : offset;
+        marks.push('<text x="'+X[i]+'" fill="'+col+'" y="'+(y(v)+side)+'">'+fmt(v)+'</text>');
+      });
+    }
+    graph.innerHTML = marks.join('');
+    const describe = (arr) => arr.map(n=>fmt(n)).join(' → ');
+    graph.setAttribute('aria-label',(tr?'İlk döngü ':'Original loop ')+describe(archived)+(tr?'. Düzeltilmiş ':'. Corrected ')+describe(fixed));
+    byId('middle-out').textContent = 'r = '+fmt(radii[1],1);
+    byId('repeat-text').textContent = tr
+      ? 'r = 1 için ilk döngüde enerji '+fmt(archived[0])+' → '+fmt(archived[2])+'. Düzeltmeden sonra her iki değer de '+fmt(fixed[0])+'.'
+      : 'At r = 1, the original loop gives '+fmt(archived[0])+' → '+fmt(archived[2])+'. Both corrected visits give '+fmt(fixed[0])+'.';
+  }
+  r.oninput = repeat;
+  repeat();
+
+  // Use the observatory's constants, including the nominal solar mass parameter.
+  const kg = byId('mass-scale'), solar = 1.3271244e20/6.67430e-11;
+  const presets = [...document.querySelectorAll('.scale-presets button')];
+  function sci(n) {
+    const [base, power] = n.toExponential(2).split('e');
+    return fmt(+base,2)+' × 10'+String(+power).replace(/./g,c => c==='-'?'⁻':'⁰¹²³⁴⁵⁶⁷⁸⁹'[+c]);
+  }
+  function thermal(mass, choice) {
+    const boltzmann = 1.380649e-23;
+    const temp = 6.62607015e-34 * 299792458**3 / (16*Math.PI**2 * 6.67430e-11 * mass * boltzmann);
+    byId('mass-out').textContent = sci(mass)+' kg';
+    kg.setAttribute('aria-valuetext',byId('mass-out').textContent);
+    byId('temp-est').textContent = sci(temp)+' K';
+    byId('energy-est').textContent = sci(temp*boltzmann/1.602176634e-13)+' MeV';
+    const target = new URL(byId('open-observatory').href);
+    target.searchParams.set('mass',String(mass));
+    byId('open-observatory').href = target;
+    for (const btn of presets) btn.setAttribute('aria-pressed',String(btn===choice));
+  }
+  kg.oninput = () => thermal(10**+kg.value);
+  for (const btn of presets) btn.onclick = () => {
+    const mass = +btn.dataset.kg || +btn.dataset.solar*solar;
+    kg.value = Math.log10(mass);
+    thermal(mass,btn);
+  };
+  presets[1].click();
+})();
