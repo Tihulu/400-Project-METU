@@ -2,6 +2,10 @@
 
 **Çağıl Benibol** · Department of Physics, University of Cologne, Germany · 17 December 2026
 
+**[Step-by-step source code](https://tihulu.github.io/400-Project-METU/source-code/)** · [All 41 notebook and Python pairs](https://github.com/Tihulu/400-Project-METU/tree/main/walkthroughs/) · [Environment](https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/requirements.txt)
+
+Each study includes an executed notebook and a Python script with the same calculations and explanatory comments. For *Filter choices and gate costs*, open the [notebook](https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/pilots/Kerr-Newman-Filters.ipynb) or the [Python source](https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/pilots/Kerr-Newman-Filters.py).
+
 [Interactive study](https://tihulu.github.io/400-Project-METU/2026/spectral-barriers/) · [Five-page paper](../../spectral-barriers/Spectral-Barriers.pdf) · [Full study and reproducibility instructions](../../spectral-barriers/)
 
 These dated notes record the sequence of experiments. Statements about publication status or planned experiments in the individual logs refer to the time each entry was written. We retain the original text to distinguish prospective decisions from later interpretation.

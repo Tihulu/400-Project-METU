@@ -2,6 +2,10 @@
 
 **Çağıl Benibol** · University of Cologne · 2026
 
+**[Adım adım kaynak kodları](https://tihulu.github.io/400-Project-METU/source-code/)** · [41 çalışmanın tamamı](https://github.com/Tihulu/400-Project-METU/tree/main/walkthroughs/) · [Kurulum](https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/requirements.txt)
+
+Her çalışma aynı hesapları içeren bir Jupyter notebook’u ve açıklamalı bir Python betiğiyle sunuluyor. 493 kod hücresinin çıktıları kayıtlı. Kerr–Newman spectral barriers için [notebook’u aç](https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/2026/spectral-barriers/Spectral-Barriers.ipynb) veya [Python kodunu incele](https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/2026/spectral-barriers/Spectral-Barriers.py).
+
 ## Yeni çalışma · Kerr–Newman modlarını kuantum algoritmalarıyla bulmak neden zor?
 
 **[İki mod ailesini karşılaştır](https://tihulu.github.io/400-Project-METU/2026/spectral-barriers/)** · [Makale](spectral-barriers/Spectral-Barriers.pdf) · [Bir aramayı adım adım izle](https://tihulu.github.io/400-Project-METU/2026/spectral-barriers/#replay) · [Çalıştırılmış notebook](spectral-barriers/Spectral-Barriers.ipynb) · [Kod ve veriler](spectral-barriers/) · [ZIP](https://tihulu.github.io/400-Project-METU/2026/spectral-barriers/Spectral-Barriers.zip)
