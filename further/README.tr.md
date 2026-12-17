@@ -2,6 +2,10 @@
 
 **Çağıl Benibol** · [University of Cologne](https://physik.uni-koeln.de/en/) · Fizik yüksek lisans öğrencisi
 
+**[Adım adım kaynak kodları](https://tihulu.github.io/400-Project-METU/source-code/)** · [41 çalışmanın tamamı](../walkthroughs/) · [Kurulum](../walkthroughs/requirements.txt)
+
+Her çalışma aynı hesapları içeren bir Jupyter notebook’u ve açıklamalı bir Python betiğiyle sunuluyor. 493 kod hücresinin çıktıları kayıtlı. Photon peak training and readout için [notebook’u aç](../walkthroughs/further/peak_vqe.ipynb) veya [Python kodunu incele](../walkthroughs/further/peak_vqe.py).
+
 [Ana çalışmada](../study/README.tr.md) her yarıçap için temel durum enerjisini hesaplıyoruz. Burada hesap sırasının sonucu etkileyip etkilemediğini, devre ölçümlerinin hassasiyetini ve bir alanın ışımasını ayrı ayrı inceliyoruz.
 
 [English](README.md) · [Proje](../README.tr.md) · [Arşiv grafikleri ve operatörler](../notebooks/radius-study.tr.ipynb) · [Kaynaklarım ve slaytlara ilişkin düzeltmelerim](sources.tr.md)

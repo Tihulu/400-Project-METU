@@ -2,6 +2,10 @@
 
 **Çağıl Benibol** · [University of Cologne](https://physik.uni-koeln.de/en/) · Fizik yüksek lisans öğrencisi · [English](README.md) · [Ana sayfa](../README.tr.md)
 
+**[Adım adım kaynak kodları](https://tihulu.github.io/400-Project-METU/source-code/)** · [41 çalışmanın tamamı](../walkthroughs/) · [Kurulum](../walkthroughs/requirements.txt)
+
+Her çalışma aynı hesapları içeren bir Jupyter notebook’u ve açıklamalı bir Python betiğiyle sunuluyor. 493 kod hücresinin çıktıları kayıtlı. From a change of basis to a circuit için [notebook’u aç](../walkthroughs/notebooks/bases-to-device.ipynb) veya [Python kodunu incele](../walkthroughs/notebooks/bases-to-device.py).
+
 **[Temel durum enerjisi hesabıyla başla](../study/Ground-State-Energy.tr.ipynb)** · [Kurulum](../study/README.tr.md#run) · [Makale (İngilizce PDF)](../study/paper/Ground-State-Energy.pdf)
 
 ## Kayıtlı sonuçlarıyla deneyler

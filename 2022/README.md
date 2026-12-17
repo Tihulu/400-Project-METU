@@ -2,6 +2,10 @@
 
 **English** · [Türkçe](README.tr.md) · [Main study](../study/README.md) · [Paper (PDF)](../study/paper/Ground-State-Energy.pdf) · [LaTeX source](../study/paper/Ground-State-Energy.tex)
 
+**[Step-by-step source code](https://tihulu.github.io/400-Project-METU/source-code/)** · [All 41 notebook and Python pairs](../walkthroughs/) · [Environment](../walkthroughs/requirements.txt)
+
+Each study includes an executed notebook and a Python script with the same calculations and explanatory comments. For *The two 2022 programs revisited*, open the [notebook](../walkthroughs/examples/phys400/two-scripts.ipynb) or the [Python source](../walkthroughs/examples/phys400/two-scripts.py).
+
 The [main notebook](../study/Ground-State-Energy.ipynb) builds the model from first principles. This optional note explains how to check the [archived 2022 script](../hawkingrad.py) against that model.
 
 ## Why repeat a radius?

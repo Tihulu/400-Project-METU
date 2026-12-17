@@ -2,6 +2,10 @@
 
 **Çağıl Benibol** · MSc student in Physics, [University of Cologne](https://physik.uni-koeln.de/en/)
 
+**[Step-by-step source code](https://tihulu.github.io/400-Project-METU/source-code/)** · [All 41 notebook and Python pairs](../walkthroughs/) · [Environment](../walkthroughs/requirements.txt)
+
+Each study includes an executed notebook and a Python script with the same calculations and explanatory comments. For *Photon peak training and readout*, open the [notebook](../walkthroughs/further/peak_vqe.ipynb) or the [Python source](../walkthroughs/further/peak_vqe.py).
+
 The [main study](../study/README.md) computes the ground energy at each radius. Here we test whether the order of the calculation matters, examine the precision of circuit measurements and calculate radiation in a separate field model.
 
 [Türkçe](README.tr.md) · [Project](../README.md) · [Archived plots and operators](../notebooks/radius-study.ipynb) · [My sources and slide corrections](sources.md)

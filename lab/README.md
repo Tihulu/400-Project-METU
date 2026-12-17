@@ -2,6 +2,10 @@
 
 **Çağıl Benibol** · MSc student in Physics, [University of Cologne](https://physik.uni-koeln.de/en/) · [Türkçe](README.tr.md)
 
+**[Step-by-step source code](https://tihulu.github.io/400-Project-METU/source-code/)** · [All 41 notebook and Python pairs](../walkthroughs/) · [Environment](../walkthroughs/requirements.txt)
+
+Each study includes an executed notebook and a Python script with the same calculations and explanatory comments. For *A particle between two walls*, open the [notebook](../walkthroughs/lab/walkthrough.ipynb) or the [Python source](../walkthroughs/lab/walkthrough.py).
+
 In the [four-qubit model](../study/README.md), the radius sets the energy scale. Here the particle can move between two spherical walls. What happens to its ground energy if we move both walls while keeping their proper separation fixed?
 
 | | Interactive lab | Eight-page report | Executed notebook |

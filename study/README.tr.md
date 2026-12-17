@@ -2,6 +2,10 @@
 
 **Çağıl Benibol** · [University of Cologne](https://physik.uni-koeln.de/en/) · [English](README.md) · **Türkçe** · [Ana sayfa](../README.tr.md)
 
+**[Adım adım kaynak kodları](https://tihulu.github.io/400-Project-METU/source-code/)** · [41 çalışmanın tamamı](../walkthroughs/) · [Kurulum](../walkthroughs/requirements.txt)
+
+Her çalışma aynı hesapları içeren bir Jupyter notebook’u ve açıklamalı bir Python betiğiyle sunuluyor. 493 kod hücresinin çıktıları kayıtlı. Ground-state energy at fixed radius için [notebook’u aç](../walkthroughs/study/Ground-State-Energy.ipynb) veya [Python kodunu incele](../walkthroughs/study/Ground-State-Energy.py).
+
 [Etkileşimli çalışma](https://tihulu.github.io/400-Project-METU/tr.html#study) · [Makale (İngilizce PDF)](paper/Ground-State-Energy.pdf) · [LaTeX kaynağı](paper/Ground-State-Energy.tex) · [Çalıştırılmış Türkçe defter](Ground-State-Energy.tr.ipynb)
 
 ## Temel durum enerjisi neden sıfırdan büyük?

@@ -2,6 +2,10 @@
 
 Çağıl Benibol · University of Cologne · 2026
 
+**[Adım adım kaynak kodları](https://tihulu.github.io/400-Project-METU/source-code/)** · [41 çalışmanın tamamı](../../walkthroughs/) · [Kurulum](../../walkthroughs/requirements.txt)
+
+Her çalışma aynı hesapları içeren bir Jupyter notebook’u ve açıklamalı bir Python betiğiyle sunuluyor. 493 kod hücresinin çıktıları kayıtlı. A particle in Kerr spacetime için [notebook’u aç](../../walkthroughs/2026/kerr/Kerr-VQE.ipynb) veya [Python kodunu incele](../../walkthroughs/2026/kerr/Kerr-VQE.py).
+
 **[Etkileşimli deney](https://tihulu.github.io/400-Project-METU/2026/tr.html)** · [English](README.md)
 
 [Çalıştırılmış Türkçe defter](Kerr-VQE.tr.ipynb) · [İngilizce makale](paper/Kerr-VQE.pdf) · [LaTeX kaynağı](paper/Kerr-VQE.tex)

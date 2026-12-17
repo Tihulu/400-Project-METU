@@ -2,6 +2,12 @@
 
 **Çağıl Benibol** · [University of Cologne](https://physik.uni-koeln.de/en/)
 
+**[Step-by-step source code](https://tihulu.github.io/400-Project-METU/source-code/)** · [All 41 notebook and Python pairs](../walkthroughs/) · [Environment](../walkthroughs/requirements.txt)
+
+Each study includes an executed notebook and a Python script with the same calculations and explanatory comments. For *Kerr–Newman spectral barriers*, open the [notebook](../walkthroughs/2026/spectral-barriers/Spectral-Barriers.ipynb) or the [Python source](../walkthroughs/2026/spectral-barriers/Spectral-Barriers.py).
+
+Run `python web/source/build-code-index.py` after updating [the study catalogue](../walkthroughs/catalog.json). The landing pages use the same source-code index.
+
 ## Latest study · What limits a quantum search for Kerr–Newman modes?
 
 **[Explore the two mode families](https://tihulu.github.io/400-Project-METU/2026/spectral-barriers/)** · [Read the paper](../2026/spectral-barriers/Spectral-Barriers.pdf) · [Replay a search](https://tihulu.github.io/400-Project-METU/2026/spectral-barriers/#replay) · [Executed notebook](../2026/spectral-barriers/Spectral-Barriers.ipynb) · [Code and data](../2026/spectral-barriers/) · [Download ZIP](https://tihulu.github.io/400-Project-METU/2026/spectral-barriers/Spectral-Barriers.zip)

@@ -2,6 +2,10 @@
 
 **Çağıl Benibol** · [University of Cologne](https://physik.uni-koeln.de/en/) · Fizik yüksek lisans öğrencisi · [English](README.md)
 
+**[Adım adım kaynak kodları](https://tihulu.github.io/400-Project-METU/source-code/)** · [41 çalışmanın tamamı](../walkthroughs/) · [Kurulum](../walkthroughs/requirements.txt)
+
+Her çalışma aynı hesapları içeren bir Jupyter notebook’u ve açıklamalı bir Python betiğiyle sunuluyor. 493 kod hücresinin çıktıları kayıtlı. A particle between two walls için [notebook’u aç](../walkthroughs/lab/walkthrough.ipynb) veya [Python kodunu incele](../walkthroughs/lab/walkthrough.py).
+
 [İlk modelde](../study/README.tr.md) yarıçap yalnızca enerji ölçeğini belirler. Bu deneyde parçacık iki küresel duvar arasında hareket edebiliyor. Duvarları aralarındaki öz uzaklığı sabit tutarak birlikte kaydırdığımızda temel durum enerjisi nasıl değişir?
 
 | | Etkileşimli laboratuvar | Sekiz sayfalık rapor | Çalıştırılmış defter |

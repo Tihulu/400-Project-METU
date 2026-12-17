@@ -2,6 +2,10 @@
 
 Çağıl Benibol · University of Cologne · 2026
 
+**[Step-by-step source code](https://tihulu.github.io/400-Project-METU/source-code/)** · [All 41 notebook and Python pairs](../../walkthroughs/) · [Environment](../../walkthroughs/requirements.txt)
+
+Each study includes an executed notebook and a Python script with the same calculations and explanatory comments. For *A particle in Kerr spacetime*, open the [notebook](../../walkthroughs/2026/kerr/Kerr-VQE.ipynb) or the [Python source](../../walkthroughs/2026/kerr/Kerr-VQE.py).
+
 **[Interactive experiment](https://tihulu.github.io/400-Project-METU/2026/)** · [Notebook](Kerr-VQE.ipynb) · [Paper](paper/Kerr-VQE.pdf) · [Türkçe](README.tr.md)
 
 If a quantum circuit finds the minimum of a four-mode Hamiltonian, how close is it to the original spatial energy? I place a unit-mass particle between two walls at radii 4 and 16 in equatorial Kerr coordinates. At spin 0.9 and angular momentum +3 the 16-site minimum is 0.95896832. Projecting onto four sine modes raises it to 0.95900625. The two-qubit circuit reproduces the latter.

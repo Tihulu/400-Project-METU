@@ -1,5 +1,9 @@
 # Yarıçap taramasının kodunu doğrulama
 
+**[Adım adım kaynak kodları](https://tihulu.github.io/400-Project-METU/source-code/)** · [41 çalışmanın tamamı](../walkthroughs/) · [Kurulum](../walkthroughs/requirements.txt)
+
+Her çalışma aynı hesapları içeren bir Jupyter notebook’u ve açıklamalı bir Python betiğiyle sunuluyor. 493 kod hücresinin çıktıları kayıtlı. The two 2022 programs revisited için [notebook’u aç](../walkthroughs/examples/phys400/two-scripts.ipynb) veya [Python kodunu incele](../walkthroughs/examples/phys400/two-scripts.py).
+
 [English](README.md) · **Türkçe** · [Ana çalışma](../study/README.tr.md) · [Makale (İngilizce PDF)](../study/paper/Ground-State-Energy.pdf) · [LaTeX kaynağı](../study/paper/Ground-State-Energy.tex)
 
 [Ana defterde](../study/Ground-State-Energy.tr.ipynb) modeli en baştan kuruyoruz. Bu teknik notta [2022’deki betiğin](../hawkingrad.py) hangi adımlarda modelden ayrıldığını denetleyebilirsin.

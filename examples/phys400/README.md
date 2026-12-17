@@ -1,5 +1,9 @@
 # Variational Quantum Estimation of the Ground-State Energy of a Test Particle in a Schwarzschild-Inspired Geometry
 
+**[Step-by-step source code](https://tihulu.github.io/400-Project-METU/source-code/)** · [All 41 notebook and Python pairs](../../walkthroughs/) · [Environment](../../walkthroughs/requirements.txt)
+
+Each study includes an executed notebook and a Python script with the same calculations and explanatory comments. For *The two 2022 programs revisited*, open the [notebook](../../walkthroughs/examples/phys400/two-scripts.ipynb) or the [Python source](../../walkthroughs/examples/phys400/two-scripts.py).
+
 ### Running the two corrected scripts
 
 [Read the executed notebook](two-scripts.ipynb) · [Project website](https://tihulu.github.io/400-Project-METU/) · [Licence and source record](NOTICE.md) · [2022 poster](../../Project%20poster%20400.pdf) · [Project home](../../README.md)

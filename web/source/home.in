@@ -19,7 +19,7 @@
 <a class="skip" href="#study">«Skip to the experiment|Deneye geç»</a>
 <header><div class="wrap bar">
 <a class="brand" href="#top"><img src="orbit.svg" width="38" height="38" alt="">«Curved Space|Eğri Uzay»</a>
-«<nav id="menu" aria-label="Navigation">|<nav id="menu" aria-label="Gezinme">»<a href="#new-studies">«New studies|Yeni çalışmalar»</a><a href="#study">«Experiment|Deney»</a><a href="#papers">«Papers|Makaleler»</a><a href="#resources">«Resources|Kaynaklar»</a></nav>
+«<nav id="menu" aria-label="Navigation">|<nav id="menu" aria-label="Gezinme">»<a href="#new-studies">«New studies|Yeni çalışmalar»</a><a href="#study">«Experiment|Deney»</a><a href="#papers">«Papers|Makaleler»</a><a class="source-link" href="source-code/index.html" hreflang="en">«Step-by-step code|Adım adım kod»</a><a href="#resources">«Resources|Kaynaklar»</a></nav>
 <div class="tools"><div class="langs"><a hreflang="en" lang="en" href="index.html" aria-label="English">EN</a><a hreflang="tr" lang="tr" href="tr.html" aria-label="Türkçe">TR</a></div>
 <button id="burger" aria-controls="menu" aria-expanded="false" aria-label="«Menu|Menü»"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 6H22M2 12H22M2 18H22"/></svg></button></div>
 </div></header>
@@ -31,7 +31,7 @@
 <h1>«Particles &amp; waves|Eğri uzayda»<br><em>«in curved space|parçacıklar ve dalgalar»</em></h1>
 <p>«How does a black hole ring after a merger? Explore seven studies from a particle in curved space to quantum searches for the modes of a charged black hole.|Birleşmeden sonra bir kara delik nasıl titreşir? Eğri uzayda tek bir parçacıktan yüklü kara deliklerin titreşim modlarına uzanan yedi çalışmayı keşfet.»</p>
 <div class="actions"><a class="btn primary" href="#study">«Start with the particle|Parçacıkla başla»</a><a class="btn kn-action" href="2026/spectral-barriers/index.html" hreflang="en">«New · Kerr–Newman|Yeni · Kerr–Newman (EN)»</a></div>
-<p class="author">Çağıl Benibol <span>·</span> <a href="papers/Ground-State-Energy.pdf" data-read-paper="energy">«Read the first paper|İlk makaleyi oku»</a></p>
+<p class="author">Çağıl Benibol <span>·</span> <a href="papers/Ground-State-Energy.pdf" data-read-paper="energy">«Read the first paper|İlk makaleyi oku»</a> <span>·</span><a class="source-link" href="source-code/index.html" hreflang="en">«Python &amp; Jupyter|Python ve Jupyter (EN)»</a></p>
 </div></div></section>
 <section id="new-studies" aria-labelledby="latest"><div class="wrap">
 <div class="new-head"><h2 id="latest" class="eyebrow"><span></span>«New studies|Yeni çalışmalar»</h2><a href="#studies">«How they connect|Aralarında nasıl bir bağ var?»</a></div>
@@ -242,6 +242,9 @@
 <section class="chapter" id="resources"><div class="wrap">
 <div class="eyebrow"><span></span>«04 / Resources|04 / Kaynaklar»</div>
 <h2>«Reproduce the results|Sonuçları yeniden üret»</h2>
+<div class="code-guide"><div><h3>«Step-by-step code|Adım adım kod»</h3>
+<p>«Read the equations beside each calculation in Jupyter or run the same steps as a Python script.|Jupyter defterinde denklemleri hesaplarla birlikte incele veya aynı adımları bir Python betiği olarak çalıştır.»</p></div>
+<a class="btn" href="source-code/index.html" hreflang="en">«Browse the code|Kod dizinini aç (EN)»</a></div>
 <p class="intro">«Check how spectral resolution and the initial quantum state affect a Kerr–Newman mode search. The archive includes the data for all 2,880 simulated searches, the executed notebook and the proofs.|Spektral çözünürlüğün ve başlangıçtaki kuantum durumunun Kerr–Newman modu aramasını nasıl etkilediğini incele. Arşivde 2.880 simülasyonun verileri, çalıştırılmış defter ve ispatlar var.»</p>
 <div class="actions kn-downloads">
   <a class="btn primary" href="2026/spectral-barriers/Spectral-Barriers.zip" download>«Kerr–Newman archive (ZIP)|Kerr–Newman arşivi (ZIP)»</a>

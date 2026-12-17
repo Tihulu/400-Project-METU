@@ -2,6 +2,10 @@
 
 **Çağıl Benibol** · MSc student in Physics, [University of Cologne](https://physik.uni-koeln.de/en/) · [Türkçe](README.tr.md) · [Home](../README.md)
 
+**[Step-by-step source code](https://tihulu.github.io/400-Project-METU/source-code/)** · [All 41 notebook and Python pairs](../walkthroughs/) · [Environment](../walkthroughs/requirements.txt)
+
+Each study includes an executed notebook and a Python script with the same calculations and explanatory comments. For *From a change of basis to a circuit*, open the [notebook](../walkthroughs/notebooks/bases-to-device.ipynb) or the [Python source](../walkthroughs/notebooks/bases-to-device.py).
+
 **[Start with the ground-state calculation](../study/Ground-State-Energy.ipynb)** · [Installation](../study/README.md#run) · [Paper (PDF)](../study/paper/Ground-State-Energy.pdf)
 
 ## Experiments with saved results

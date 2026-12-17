@@ -1,0 +1,289 @@
+[
+  {
+    "path": "2026/spectral-barriers/Spectral-Barriers.py",
+    "group": "Black hole ringdown",
+    "title": "Kerr–Newman spectral barriers",
+    "detail": "Build both operators, replay a QSP search and check the bounds on weighted contrast.",
+    "steps": 20
+  },
+  {
+    "path": "2026/ringdown/Ringdown.py",
+    "group": "Black hole ringdown",
+    "title": "Kerr ringdown with two and three qubits",
+    "detail": "Follow the 220 and 221 branches, compare readouts and replay noisy and adaptive searches.",
+    "steps": 42
+  },
+  {
+    "path": "2026/crossover/Crossover.py",
+    "group": "Black hole ringdown",
+    "title": "Circuit crossover",
+    "detail": "Count gates in dense and sparse encoders and test whether a smaller circuit improves recovery.",
+    "steps": 15
+  },
+  {
+    "path": "study/Ground-State-Energy.py",
+    "group": "Black hole geometry",
+    "title": "Ground-state energy at fixed radius",
+    "detail": "Derive the kinetic matrix and verify the corrected four-qubit energy at 39 radii.",
+    "steps": 12
+  },
+  {
+    "path": "lab/walkthrough.py",
+    "group": "Black hole geometry",
+    "title": "A particle between two walls",
+    "detail": "Construct the radial operator, change the wall position and compare with a flat shell.",
+    "steps": 19
+  },
+  {
+    "path": "lab/extended.py",
+    "group": "Black hole geometry",
+    "title": "Shell geometry and radiation",
+    "detail": "Trace grid convergence, measured energies and the separate radiation model.",
+    "steps": 14
+  },
+  {
+    "path": "lab/modes.py",
+    "group": "Black hole geometry",
+    "title": "Modes and photon spectra",
+    "detail": "Follow how field modes and source parameters affect predicted photon counts.",
+    "steps": 9
+  },
+  {
+    "path": "lab/budget.py",
+    "group": "Black hole geometry",
+    "title": "Where to spend the next shots",
+    "detail": "Separate discretization, training and measurement errors in a fixed budget.",
+    "steps": 7
+  },
+  {
+    "path": "2026/PHYS400-2026.py",
+    "group": "Black hole geometry",
+    "title": "Waves in spherical cavities",
+    "detail": "Solve for standing waves and compare geometry recovery, VQE, VQD and SSVQE.",
+    "steps": 35
+  },
+  {
+    "path": "2026/kerr/Kerr-VQE.py",
+    "group": "Black hole geometry",
+    "title": "A particle in Kerr spacetime",
+    "detail": "Resolve rotation and angular momentum effects with a finite box and a four-mode projection.",
+    "steps": 25
+  },
+  {
+    "path": "examples/phys400/two-scripts.py",
+    "group": "Foundations and controls",
+    "title": "The two 2022 programs revisited",
+    "detail": "Rebuild the original particle and oscillator calculations with explicit controls.",
+    "steps": 12
+  },
+  {
+    "path": "notebooks/bases-to-device.py",
+    "group": "Foundations and controls",
+    "title": "From a change of basis to a circuit",
+    "detail": "Transform states, project Pauli terms and check bit order on a simulated processor.",
+    "steps": 21
+  },
+  {
+    "path": "notebooks/VQE.py",
+    "group": "Foundations and controls",
+    "title": "The four-qubit VQE calculation",
+    "detail": "Derive the commuting energy scores and compare SLSQP with SPSA.",
+    "steps": 20
+  },
+  {
+    "path": "notebooks/normalization.py",
+    "group": "Foundations and controls",
+    "title": "The missing factor of two",
+    "detail": "Test coefficient normalization and the accumulated radius update independently.",
+    "steps": 6
+  },
+  {
+    "path": "notebooks/hamiltonian-check.py",
+    "group": "Foundations and controls",
+    "title": "Which Hamiltonian is being measured?",
+    "detail": "Check the Fourier transform, the original coefficients and the zero-mass control.",
+    "steps": 11
+  },
+  {
+    "path": "notebooks/hamiltonian.py",
+    "group": "Foundations and controls",
+    "title": "From the action to the Hamiltonian",
+    "detail": "Use the spatial metric and lapse, then solve a shell problem in two coordinates.",
+    "steps": 9
+  },
+  {
+    "path": "notebooks/radial-targets.py",
+    "group": "Foundations and controls",
+    "title": "Five radial energy targets",
+    "detail": "Reset the optimizer, compare shot estimates and switch off the source.",
+    "steps": 6
+  },
+  {
+    "path": "notebooks/radius-study.py",
+    "group": "Foundations and controls",
+    "title": "Auditing the original radius scan",
+    "detail": "Trace the historical plots through the optimizer, the grid and the scattering extension.",
+    "steps": 12
+  },
+  {
+    "path": "notebooks/variable-width.py",
+    "group": "Foundations and controls",
+    "title": "Growing the quantum register",
+    "detail": "Compare four to eight qubits and examine how the encoding changes the Hamiltonian.",
+    "steps": 11
+  },
+  {
+    "path": "notebooks/modes.py",
+    "group": "Foundations and controls",
+    "title": "Four modes or sixteen positions?",
+    "detail": "Project a shell Hamiltonian and diagnose a missing site in sampled subspaces.",
+    "steps": 6
+  },
+  {
+    "path": "notebooks/particle.py",
+    "group": "Foundations and controls",
+    "title": "Local and conserved particle energy",
+    "detail": "Compare free fall and static preparations, then simulate a redshift measurement.",
+    "steps": 8
+  },
+  {
+    "path": "notebooks/quantum-bridge.py",
+    "group": "Foundations and controls",
+    "title": "From a web experiment to Qiskit",
+    "detail": "Decode two experiment settings and verify energies, occupations and shot errors.",
+    "steps": 5
+  },
+  {
+    "path": "notebooks/wave-packet.py",
+    "group": "Hawking radiation and observations",
+    "title": "Scattering a wave packet",
+    "detail": "Propagate a localized packet and track how much crosses the potential barrier.",
+    "steps": 9
+  },
+  {
+    "path": "notebooks/horizon-qft.py",
+    "group": "Hawking radiation and observations",
+    "title": "Thermal ratios from the horizon",
+    "detail": "Relate the near-horizon calculation to the outgoing occupation and flux.",
+    "steps": 7
+  },
+  {
+    "path": "notebooks/hawking-vqe.py",
+    "group": "Hawking radiation and observations",
+    "title": "Thermal mode preparation",
+    "detail": "Construct a finite bosonic mode and compare the six-qubit preparation with its thermal target.",
+    "steps": 11
+  },
+  {
+    "path": "notebooks/thermal-optimizers.py",
+    "group": "Hawking radiation and observations",
+    "title": "Optimizers at fixed shot budget",
+    "detail": "Separate the shots used to train the state from the independent final readout.",
+    "steps": 9
+  },
+  {
+    "path": "notebooks/squeezing.py",
+    "group": "Hawking radiation and observations",
+    "title": "Pair creation from the vacuum",
+    "detail": "Simulate a truncated two-mode squeezed state and check the reduced distribution.",
+    "steps": 9
+  },
+  {
+    "path": "notebooks/measurements.py",
+    "group": "Hawking radiation and observations",
+    "title": "How sampling affects the spectrum",
+    "detail": "Track measurement noise, readout bias and the resulting change in band power.",
+    "steps": 9
+  },
+  {
+    "path": "further/peak_vqe.py",
+    "group": "Hawking radiation and observations",
+    "title": "Photon peak training and readout",
+    "detail": "Fit the circuit at the photon peak and compare with a direct preparation.",
+    "steps": 11
+  },
+  {
+    "path": "notebooks/sky.py",
+    "group": "Hawking radiation and observations",
+    "title": "Gamma rays from primordial black holes",
+    "detail": "Compare the predicted flux and published telescope bands under explicit source assumptions.",
+    "steps": 9
+  },
+  {
+    "path": "notebooks/observatory.py",
+    "group": "Hawking radiation and observations",
+    "title": "A multiwavelength observatory",
+    "detail": "Locate the photon peak, choose an observing band and compare population constraints.",
+    "steps": 11
+  },
+  {
+    "path": "notebooks/stellar.py",
+    "group": "Hawking radiation and observations",
+    "title": "Stellar black holes",
+    "detail": "Translate a stellar mass into a temperature, characteristic energy and observing scale.",
+    "steps": 13
+  },
+  {
+    "path": "notebooks/source-bands.py",
+    "group": "Hawking radiation and observations",
+    "title": "Source and instrument bands",
+    "detail": "Compare the Hawking scale with measured source bands and their physical origins.",
+    "steps": 6
+  },
+  {
+    "path": "pilots/Kerr-Advantage.py",
+    "group": "Numerical pilots",
+    "title": "Reducing a Kerr search",
+    "detail": "Separate the cost of classical preprocessing from the remaining measurement problem.",
+    "steps": 9
+  },
+  {
+    "path": "pilots/Coupled-QNM.py",
+    "group": "Numerical pilots",
+    "title": "Coupled perturbations",
+    "detail": "Test a two-field recurrence with a classical Schur complement and sampled readout.",
+    "steps": 8
+  },
+  {
+    "path": "pilots/Phase-and-Kerr-Newman.py",
+    "group": "Numerical pilots",
+    "title": "Complex residuals and Kerr–Newman modes",
+    "detail": "Measure residual quadratures and check the separated equations.",
+    "steps": 10
+  },
+  {
+    "path": "pilots/Kerr-Newman-Schur-Free.py",
+    "group": "Numerical pilots",
+    "title": "Searching without the Schur step",
+    "detail": "Use measured filter probabilities to update the frequency and angular parameter.",
+    "steps": 8
+  },
+  {
+    "path": "pilots/Kerr-Newman-Filters.py",
+    "group": "Numerical pilots",
+    "title": "Filter choices and gate costs",
+    "detail": "Compare signal processing, clock and rational filters under explicit cost assumptions.",
+    "steps": 9
+  },
+  {
+    "path": "history/workingcopyofharmonicosc.py",
+    "group": "Historical reconstructions",
+    "title": "Harmonic oscillator calibration",
+    "detail": "Reconstruct the calibration in a finite basis and inspect the truncation error.",
+    "steps": 7
+  },
+  {
+    "path": "history/Qiskit-Pauli_decomposing.py",
+    "group": "Historical reconstructions",
+    "title": "Reconstructing Pauli coefficients",
+    "detail": "Derive the operator expansion from traces and check the reconstructed matrix.",
+    "steps": 6
+  },
+  {
+    "path": "history/hawkingradipytsim.py",
+    "group": "Historical reconstructions",
+    "title": "The original simulation revisited",
+    "detail": "Revisit the legacy calculation offline and compare the old update with its corrected form.",
+    "steps": 7
+  }
+]

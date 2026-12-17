@@ -2,6 +2,10 @@
 
 **Çağıl Benibol** · [University of Cologne](https://physik.uni-koeln.de/en/) · **English** · [Türkçe](README.tr.md) · [Home](../README.md)
 
+**[Step-by-step source code](https://tihulu.github.io/400-Project-METU/source-code/)** · [All 41 notebook and Python pairs](../walkthroughs/) · [Environment](../walkthroughs/requirements.txt)
+
+Each study includes an executed notebook and a Python script with the same calculations and explanatory comments. For *Ground-state energy at fixed radius*, open the [notebook](../walkthroughs/study/Ground-State-Energy.ipynb) or the [Python source](../walkthroughs/study/Ground-State-Energy.py).
+
 [Interactive study](https://tihulu.github.io/400-Project-METU/#study) · [Paper (PDF)](paper/Ground-State-Energy.pdf) · [LaTeX source](paper/Ground-State-Energy.tex) · [Executed notebook](Ground-State-Energy.ipynb)
 
 ## Why does the ground energy stay above zero?

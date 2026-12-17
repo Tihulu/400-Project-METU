@@ -1,0 +1,21 @@
+# Python 3.12. Install in a fresh virtual environment. The two Qiskit
+# versions below matter for exact replay of the archived noisy counts.
+numpy==2.3.5
+scipy==1.17.0
+matplotlib==3.10.8
+pandas==2.2.3
+mpmath==1.3.0
+Pillow==13.0.0
+qiskit==2.2.3
+qiskit-aer==0.17.2
+qiskit-algorithms==0.4.0
+qnm==0.4.4
+numba==0.63.1
+llvmlite==0.46.0
+tqdm==4.70.2
+pylatexenc==2.10
+ipykernel==7.4.0
+ipython==9.19.1
+nbformat==5.11.1
+matplotlib-inline==0.2.2
+jupyterlab>=4.2,<5
