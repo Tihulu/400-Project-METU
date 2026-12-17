@@ -10,3 +10,9 @@ Retain the angular component preparation and the fixed ten-round search from SCH
 4. A randomized rational response on both encodings, with the expected cost of random walk lengths included.
 
 Rows have unit norm. Without padding the row oracle encodes T/√8 up to irrelevant left diagonal phases. Set the response curvature near singular value zero to match that of the original filter, with odd-degree rounding for QSP. Use fixed-point parameter c = 2.5. Retain the original gate implementation and also price a common improved phase decomposition. Report both complex errors, near-opposite-branch outcomes, logical CNOTs and limitations. A joint hit requires relative errors ≤1% in both Mω and λ and the intended nearer frequency. Repeat at 0.1%. We do not prespecify statistical equivalence or a quantum speedup.
+
+## First results and replication protocol
+
+On 288 searches per arm the clock/dense baseline reached 256 joint hits. Row QSP reached 261, dense QSP 273, clock/row 258. The rational variants reached 157 (dense) and 175 (row). Under curvature matching their ideal response is identical as a function of the original singular value. The difference in the two rational hit counts is sampling variation from separate streams. All 24 initial-point block and filter checks agreed within 1.5 × 10⁻¹¹.
+
+Before replication we select the row QSP candidate for an equal-shot check against the clock/dense baseline. We also give the rational row policy 144 shots per point to approximately match the expected gate budget of row QSP at 64 shots. Run 48 streams per cell (10001–10048) and keep all other parameters fixed. The two comparisons address different questions. We will not infer equal accuracy from a nonsignificant difference.
