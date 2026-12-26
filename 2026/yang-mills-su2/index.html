@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The SU(2) lattice gap · Çağıl Benibol</title>
+<meta name="description" content="Explore a strong-coupling bound on open SU(2) lattices, a one-plaquette certificate and a cube cutoff test.">
+<meta name="theme-color" content="#0d191d">
+<script>
+const tr=new URLSearchParams(location.search).get('lang')==='tr';
+if(tr)document.documentElement.lang='tr';
+if(location.hostname==='tihulu.github.io'){
+ const font=document.createElement('link');font.rel='stylesheet';font.href='../../type.css';document.head.appendChild(font);
+}
+</script>
+<link rel="stylesheet" href="site.css">
+<script defer src="site-data.js"></script><script defer src="site.js"></script>
+</head>
+<body>
+<header>
+<a class="back" id="home" href="https://tihulu.github.io/400-Project-METU/">← <span data-tr="Tüm çalışmalar">All studies</span></a>
+<nav aria-label="Links"><a href="#bound" data-tr="Alt sınır">Bound</a><a href="#square" data-tr="Kare">Square</a><a href="#cube" data-tr="Küp">Cube</a><a class="lang" id="lang" href="?lang=tr" hreflang="tr">TR</a></nav>
+</header>
+<main>
+<div class="hero">
+<div>
+<div class="eyebrow"><span class="dot"></span> Yang–Mills &nbsp; / &nbsp; <span data-tr="Araştırma taslağı 02">Research draft 02</span></div>
+<h1 data-tr="SU(2) kafesinde kütle aralığı">The SU(2) lattice gap</h1>
+<p class="lead" data-tr="Kafes büyürken ve aralık küçülürken aynı pozitif alt sınır korunabilir mi? Vakumu iki parçaya ayırarak güçlü bağlaşımda hacimden bağımsız bir sınır elde ediyoruz. Sürekli limitteki soru açık.">Can a positive lower bound survive both a growing box and a shrinking spacing? Splitting the vacuum gives a volume-independent estimate at strong coupling. The continuum question stays open.</p>
+<p class="by">Çağıl Benibol &nbsp;·&nbsp; <span data-tr="Köln Üniversitesi">University of Cologne</span> &nbsp;·&nbsp; <span data-tr="26 Aralık 2026">26 December 2026</span></p>
+<div class="actions"><a class="primary" href="SU2-Gap-Note.pdf"><span data-tr="Makaleyi oku">Read the note</span> &nbsp;↗︎</a><a href="SU2-Walkthrough.ipynb" download>Notebook ↓</a><a href="https://github.com/Tihulu/400-Project-METU/tree/main/2026/yang-mills-su2">GitHub ↗︎</a></div>
+</div>
+<figure class="sketch">
+<svg id="lattice" viewBox="0 0 400 330" role="img" aria-labelledby="lattice-title"><title id="lattice-title" data-tr="Bir bağ paylaşan iki kareyle açık kübik kafes">Two plaquettes sharing a link in an open cubic lattice</title></svg>
+<figcaption><i></i><span data-tr="İki karenin paylaştığı bağ">A link shared by two plaquettes</span></figcaption>
+</figure>
+</div>
+<section id="bound">
+<div class="intro"><div class="eyebrow" data-tr="01 / Sonlu açık kutular">01 / Finite open boxes</div>
+<h2 data-tr="Hacimden bağımsız alt sınır">A bound independent of box size</h2>
+<p data-tr="Üç uzaysal boyutta, sınır dahil tüm köşelerde Gauss yasasını uyguluyoruz. Her kareyi bir kez sayıyor ve tüm spinleri tutuyoruz. x = g₀², η ise manyetik terimin katsayısını belirliyor.">In three spatial dimensions we impose Gauss’s law at every vertex, including the boundary. We count each plaquette once and keep all spins. Here x = g₀² and η sets the magnetic normalization.</p>
+</div>
+<div class="panel">
+<div class="controls">
+<div class="formula">x ≥ 23√η / 4 &nbsp; ⇒ &nbsp; aΔ ≥ 13x / 18</div>
+<div class="row"><label for="coupling" data-tr="Bağlaşım  x">Coupling  x</label><output id="value" for="coupling"></output></div>
+<input type="range" id="coupling" min="0.25" max="12" step="0.05" value="6">
+<div class="row"><label for="eta" data-tr="Normalizasyon">Normalization</label><select id="eta"><option value="1">η = 1</option><option value="2">η = 2</option></select></div>
+<div class="stats" aria-live="polite">
+<div><span data-tr="İki terim · Denklem 8">Two terms · Eq. 8</span><strong id="new"></strong></div>
+<div><span data-tr="Bir terim · Denklem 6">One term · Eq. 6</span><strong id="old"></strong></div>
+</div>
+<p class="small" id="status"></p>
+</div>
+<figure class="plot">
+<figcaption data-tr="aΔ için alt sınır / elektrik aralığı (3x/2)">Lower bound on aΔ / electric gap (3x/2)</figcaption>
+<svg id="chart" viewBox="0 0 480 252" role="img" aria-labelledby="charttitle"><title id="charttitle" data-tr="Her eğri kendi yeterli eşiğinde başlar.">Each curve starts at its sufficient threshold.</title><g id="lines"></g></svg>
+<div class="key"><span><i></i> <span data-tr="İki terim">Two terms</span></span><span><i class="old"></i> <span data-tr="Bir terim">One term</span></span></div>
+</figure>
+</div>
+<details><summary data-tr="Vakum ayrımı neyi değiştirdi?">What changed in the vacuum split?</summary>
+<p data-tr="Ψ = exp(v + w) yazıp v = u₀ + F(u₀,u₀) seçtik. İkinci terim, ortak bir bağ üzerindeki kare çiftlerini hesaba katıyor. w düzeltmesi için spinlere göre ağırlıklandırılmış tahminle yeterli eşik 6√η’dan 5,75√η’ya indi. Daha küçük x için bu yöntem alt sınır vermiyor.">Write Ψ = exp(v + w) and choose v = u₀ + F(u₀,u₀). The second term includes pairs of plaquettes sharing a link. Weighting the estimate for the correction w by spin reduces the sufficient threshold from 6√η to 5.75√η. The method gives no estimate below this range.</p>
+<a href="SU2-Gap-Note.pdf#page=7" data-tr="Türetim · s. 7–8 ↗︎">Derivation · pp. 7–8 ↗︎</a></details>
+</section>
+<section id="square">
+<div class="intro"><div class="eyebrow" data-tr="02 / Tek bir izole kare">02 / One isolated square</div>
+<h2 data-tr="Tek karede her x > 0 için aΔ ≥ 2">One square gives aΔ ≥ 2 for every x > 0</h2>
+<p data-tr="η = 1 için iki uç bölgeyi analitik olarak kontrol ediyoruz. Ortadaki bölgeyi b = 1/x değişkeninde 112 bitişik aralığa böldük. Her aralığın tamamı için sınır, rasyonel aritmetik ve min–maks ilkesiyle hesaplandı.">For η = 1, analytic comparisons cover the two tails. We divide the middle region into 112 contiguous intervals in b = 1/x. Rational arithmetic and the min–max principle give a bound on each entire interval.</p>
+</div>
+<div class="bands"><div><b>0 &lt; x ≤ 1/8</b><span data-tr="Yarı doğru üzerinde osilatör">Half-line oscillator</span></div><div><b>1/8 ≤ x ≤ 5/2</b><span data-tr="112 rasyonel aralık">112 rational intervals</span></div><div><b>x ≥ 5/2</b><span data-tr="Elektrik terimiyle karşılaştırma">Electric comparison</span></div></div>
+<div class="panel interval"><div class="controls">
+<div class="row"><label for="cell" data-tr="Aralık numarası">Interval number</label><output for="cell" id="position"></output></div>
+<input type="range" id="cell" min="1" max="112" value="1">
+<div id="cellrange"></div>
+<button id="mincell" data-tr="En düşük sınırı göster">Show the smallest bound</button>
+</div><div class="cert" aria-live="polite"><span data-tr="Tüm aralıkta doğrulanan alt sınır">Certified over the whole interval</span><strong id="certificate"></strong><div class="small" id="midpoint"></div></div></div>
+<p class="note" data-tr="Bu sonuç tek bağımsız holonomiye dayanıyor. Komşu kareler bağ paylaştığından sınırları toplayarak üç boyutlu sonucu elde edemeyiz.">This result uses one independent holonomy. Adjacent plaquettes share links, so adding single-square bounds does not give the three-dimensional result.</p>
+</section>
+<section id="cube">
+<div class="intro"><div class="eyebrow" data-tr="03 / Küp üzerinde sayısal deney">03 / Numerical cube experiment</div>
+<h2 data-tr="Yüksek örtüşme neyi gizliyor?">What can a high overlap hide?</h2>
+<p data-tr="Altı yüzlü açık bir küpte, önce manyetik operatörü j ≤ J altuzayına yansıtıp üstelini alıyoruz. Enerjiyi en aza indiren α’yı buluyoruz. Sonra bu durumun hem kesilen uzaydaki hem de dışarıda kalan spinlerdeki hatasını ölçüyoruz.">On a six-face open cube we project the magnetic operator onto j ≤ J before exponentiating. We fit α by minimizing the energy, then measure the residual both inside the cutoff and in the omitted spin states.</p>
+</div>
+<div class="panel bench">
+<div><div class="choices"><label>J <select id="spin"><option value="0.5">1/2</option><option value="1">1</option><option value="1.5" selected>3/2</option></select></label>
+<label>x <select id="cx"><option>0.5</option><option>1</option><option>2</option><option>4</option><option>6</option><option>10</option></select></label></div>
+<div class="highlight"><span data-tr="Kesimdeki temel durumla örtüşmenin karesi">Squared overlap with cutoff ground state</span><strong id="fidelity"></strong><span id="alpha"></span></div>
+</div>
+<div class="bars" id="bars" aria-live="polite"></div>
+</div>
+<p class="note" data-tr="r² = rⱼ² + r_dış². Dış bileşen bir enerji artığıdır. J + ½’ye kadar genişletmek bu deneme durumundan çıkan tüm bileşenleri yakalar. Küp hesabı tek başına bir kütle aralığı alt sınırı vermiyor.">The squared full residual is the sum of the squared projected and outgoing residuals. One extra half-spin shell captures the entire outgoing component of this trial state. The cube calculation by itself does not bound the mass gap from below.</p>
+<details><summary data-tr="İlk terim ile enerjiye göre ayarlanan durumu karşılaştır">Compare the leading term with the fitted state</summary><div id="comparison"></div></details>
+</section>
+<section class="end"><div class="eyebrow" data-tr="04 / Açık soru">04 / Open question</div>
+<h2 data-tr="Kafes aralığı sıfıra giderken">As the lattice spacing tends to zero</h2>
+<p data-tr="Hedef, fiziksel kutu büyürken aΔ ≥ a C eşitsizliğini sabit bir C > 0 ile korumak. Bu yolda x(a) → 0 olduğundan güçlü bağlaşım tahminimizin geçerlilik bölgesinden çıkıyoruz. Makale hakem incelemesinden geçmemiş bir araştırma taslağıdır.">The target is aΔ ≥ a C with fixed C > 0 as the physical box grows. Along that trajectory x(a) → 0, outside our strong-coupling range. This research draft has not undergone peer review.</p>
+<div class="actions"><a class="primary" href="yang-mills-su2.zip" download data-tr="Kod ve veriler ↓">Code and data ↓</a><a href="SU2-Walkthrough.py" download>Python ↓</a><a href="SU2-Gap-Note.pdf">PDF ↗︎</a><a href="#top" data-tr="Başa dön ↑">Back to top ↑</a></div>
+</section>
+</main>
+</body>
+</html>

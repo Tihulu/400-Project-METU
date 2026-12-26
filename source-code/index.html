@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Step-by-step code · Curved Space</title>
 <meta name="author" content="Çağıl Benibol">
-<meta name="description" content="Search the Python scripts and Jupyter notebooks for curved-space particle models, black hole ringdown, Hawking radiation and quantum measurement experiments.">
+<meta name="description" content="Search the Python scripts and Jupyter notebooks for curved-space particle models, black hole ringdown, SU(2) lattice gauge theory, Hawking radiation and quantum measurement experiments.">
 <meta name="theme-color" content="#090e16">
 <link rel="icon" href="../orbit.svg">
 <link rel="stylesheet" href="../type.css">
@@ -109,7 +109,8 @@ article p{color:var(--soft);margin-top:6px;max-width:65ch;line-height:1.48}
 <input type="search" aria-label="Search by topic, title or filename" placeholder="Search by topic, title or filename" id="query" autocomplete="off" spellcheck="false">
 <kbd aria-hidden="true">/</kbd>
 </label>
-<label class="pick"><select id="topic" aria-label="Filter by topic"><option value="">All topics (41)</option>
+<label class="pick"><select id="topic" aria-label="Filter by topic"><option value="">All topics (42)</option>
+<option value="Lattice gauge theory">Lattice gauge theory (1)</option>
 <option value="Black hole ringdown">Black hole ringdown (3)</option>
 <option value="Black hole geometry">Black hole geometry (7)</option>
 <option value="Foundations and controls">Foundations and controls (12)</option>
@@ -118,11 +119,12 @@ article p{color:var(--soft);margin-top:6px;max-width:65ch;line-height:1.48}
 <option value="Historical reconstructions">Historical reconstructions (3)</option></select>
 <svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m4 7 6 6 6-6"/></svg></label>
 </div>
-<div class="heading"><span id="status" role="status" aria-live="polite">41 notebook and script pairs</span><button id="reset" type="button" hidden>Clear filters</button></div>
+<div class="heading"><span id="status" role="status" aria-live="polite">42 pairs · 505 code steps</span><button id="reset" type="button" hidden>Clear filters</button></div>
 <div class="layout">
 <aside hidden>
 <h2>Topics</h2>
-<div id="topics" role="group" aria-label="Filter by topic"><button type="button" value=""><span>All topics</span><small>41</small></button>
+<div id="topics" role="group" aria-label="Filter by topic"><button type="button" value=""><span>All topics</span><small>42</small></button>
+<button type="button" value="Lattice gauge theory"><span>Lattice gauge theory</span><small>1</small></button>
 <button type="button" value="Black hole ringdown"><span>Black hole ringdown</span><small>3</small></button>
 <button type="button" value="Black hole geometry"><span>Black hole geometry</span><small>7</small></button>
 <button type="button" value="Foundations and controls"><span>Foundations and controls</span><small>12</small></button>
@@ -132,6 +134,9 @@ article p{color:var(--soft);margin-top:6px;max-width:65ch;line-height:1.48}
 <p class="hint">Each pair lives in <a href="https://github.com/Tihulu/400-Project-METU/tree/main/walkthroughs/">walkthroughs</a>. A step corresponds to one notebook code cell.</p>
 </aside>
 <div id="entries">
+<section data-group="Lattice gauge theory"><h2>Lattice gauge theory</h2>
+<article data-source="2026/yang-mills-su2/SU2-Walkthrough.py" data-steps="12"><div><div class="item-head"><h3>The SU(2) lattice gap</h3><span>12 steps</span></div><p>Test the Yang–Mills mass gap at strong coupling, split the vacuum and compare a single square with larger lattices.</p></div><div class="files"><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/2026/yang-mills-su2/SU2-Walkthrough.ipynb" aria-label="Jupyter notebook for The SU(2) lattice gap">Notebook</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/2026/yang-mills-su2/SU2-Walkthrough.py" aria-label="Python script for The SU(2) lattice gap">Python</a></div></article>
+</section>
 <section data-group="Black hole ringdown"><h2>Black hole ringdown</h2>
 <article data-source="2026/spectral-barriers/Spectral-Barriers.py" data-steps="20"><div><div class="item-head"><h3>Kerr–Newman spectral barriers</h3><span>20 steps</span></div><p>Build both operators, replay a QSP search and check the bounds on weighted contrast.</p></div><div class="files"><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/2026/spectral-barriers/Spectral-Barriers.ipynb" aria-label="Jupyter notebook for Kerr–Newman spectral barriers">Notebook</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/2026/spectral-barriers/Spectral-Barriers.py" aria-label="Python script for Kerr–Newman spectral barriers">Python</a></div></article>
 <article data-source="2026/ringdown/Ringdown.py" data-steps="42"><div><div class="item-head"><h3>Kerr ringdown with two and three qubits</h3><span>42 steps</span></div><p>Follow the 220 and 221 branches, compare readouts and replay noisy and adaptive searches.</p></div><div class="files"><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/2026/ringdown/Ringdown.ipynb" aria-label="Jupyter notebook for Kerr ringdown with two and three qubits">Notebook</a><a href="https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/2026/ringdown/Ringdown.py" aria-label="Python script for Kerr ringdown with two and three qubits">Python</a></div></article>
