@@ -4,15 +4,15 @@
 
 **[Adım adım kaynak kodları](https://tihulu.github.io/400-Project-METU/source-code/)** · [42 çalışmanın tamamı](https://github.com/Tihulu/400-Project-METU/tree/main/walkthroughs/) · [Kurulum](https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/requirements.txt)
 
-Her çalışma aynı hesapları içeren bir Jupyter notebook’u ve açıklamalı bir Python betiğiyle sunuluyor. 505 kod hücresinin çıktıları kayıtlı. Kerr–Newman spectral barriers için [notebook’u aç](https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/2026/spectral-barriers/Spectral-Barriers.ipynb) veya [Python kodunu incele](https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/2026/spectral-barriers/Spectral-Barriers.py).
+Her çalışma aynı hesapları içeren bir Jupyter notebook’u ve açıklamalı bir Python betiğiyle sunuluyor. 508 kod hücresinin çıktıları kayıtlı. Kerr–Newman spectral barriers için [notebook’u aç](https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/2026/spectral-barriers/Spectral-Barriers.ipynb) veya [Python kodunu incele](https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/2026/spectral-barriers/Spectral-Barriers.py).
 
-## Yeni çalışma · SU(2) kafesinde enerji aralığı · Vakumun ayrıştırılması
+## Yeni çalışma · SU(2) kafesinde kütle aralığı · Bir kenarı ortak iki kare
 
-**[Kafesi incele](https://tihulu.github.io/400-Project-METU/2026/yang-mills-su2/index.html?lang=tr)** · [Taslak (PDF)](2026/yang-mills-su2/SU2-Gap-Note.pdf) · [Çalıştırılmış defter](2026/yang-mills-su2/SU2-Walkthrough.ipynb) · [Python](2026/yang-mills-su2/SU2-Walkthrough.py) · [Kod ve veri](2026/yang-mills-su2/) · [ZIP](https://tihulu.github.io/400-Project-METU/2026/yang-mills-su2/yang-mills-su2.zip)
+**[İki kareyi incele](https://tihulu.github.io/400-Project-METU/2026/yang-mills-su2/index.html?lang=tr)** · [Taslak (PDF, 15 sayfa)](2026/yang-mills-su2/SU2-Gap-Note.pdf) · [Çalıştırılmış defter (15 adım)](2026/yang-mills-su2/SU2-Walkthrough.ipynb) · [Python](2026/yang-mills-su2/SU2-Walkthrough.py) · [Kod ve veri](2026/yang-mills-su2/) · [ZIP](https://tihulu.github.io/400-Project-METU/2026/yang-mills-su2/yang-mills-su2.zip)
 
-**Çalışma taslağı.** Kafes büyüdükçe vakumu uyarmak için ne kadar enerji gerekir? Açık sınırlı, sonlu üç boyutlu kutular için kullandığımız normalizasyonda $x=g_0^2\ge 5{,}75$ olduğunda, kutu boyutundan bağımsız $a\Delta \ge 13x/18$ alt sınırını türetiyoruz. Ayrıca vakumu bir referans durum ve bir düzeltme ile ifade ettiğimizde sayısal artığın nasıl değiştiğini inceliyoruz.
+**Çalışma taslağı.** Bir kenarı ortak iki karede tüm bağ spinlerini hesaba katıp her köşede Gauss yasasını uyguluyoruz. $\eta=1$ için tüm $x=g_0^2>0$ değerlerinde $a\Delta_2\ge 27/16=1{,}6875$ alt sınırını elde ediyoruz. Basit bir hesap $9/7$ sınırını veriyor. Daha güçlü sınır için 470 aralıkta tam rasyonel aritmetik kullanıyor, zayıf ve güçlü bağlaşım uçlarını analitik olarak ele alıyoruz.
 
-Tüm $x>0$ değerleri için elde edilen $a\Delta\ge 2$ sınırı yalnızca tek bir yalıtılmış karede geçerli. Sürekli limitte pozitif bir kütle aralığı sorusu açık kalıyor.
+$27/16$ sınırı yalnızca bu iki kare için geçerli. Açık sınır koşullarına sahip sonlu üç boyutlu kutularda ayrı bir hesap $x\ge 5{,}75$ için $a\Delta\ge 13x/18$ sonucunu veriyor. Süreklilik limitinde kütle aralığı sorusu hâlâ açık.
 
 ## Kerr–Newman modlarını kuantum algoritmalarıyla bulmak neden zor?
 
