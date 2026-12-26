@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Two coupled SU(2) plaquettes · Çağıl Benibol</title>
-<meta name="description" content="Two open SU(2) plaquettes sharing one edge. Explore an all-coupling lower bound and compare it with a spin-network calculation.">
+<title>The SU(2) lattice gap · Open plaquette chains · Çağıl Benibol</title>
+<meta name="description" content="Can a single positive gap bound hold for every open SU(2) chain and every coupling? Explore the proven regions and projected spectra up to 18 squares.">
 <meta name="theme-color" content="#0d191d">
 <script>
 const tr=new URLSearchParams(location.search).get('lang')==='tr';
@@ -12,31 +12,111 @@ if(location.hostname==='tihulu.github.io'){
  const font=document.createElement('link');font.rel='stylesheet';font.href='../../type.css';document.head.appendChild(font);
 }
 </script>
-<link rel="stylesheet" href="site.css">
-<script defer src="site-data.js"></script><script defer src="site.js"></script>
+<link rel="stylesheet" href="site.css?v=04">
+<script defer src="site-data.js?v=04"></script><script defer src="site.js?v=04"></script>
 </head>
-<body>
+<body id="top">
 <header>
 <a class="back" id="home" href="https://tihulu.github.io/400-Project-METU/">← <span data-tr="Tüm çalışmalar">All studies</span></a>
-<nav aria-label="Links"><a href="#pair" data-tr="İki kare">Pair</a><a href="#bound" data-tr="Kutular">Boxes</a><a href="#square" data-tr="Kare">Square</a><a href="#cube" data-tr="Küp">Cube</a><a class="lang" id="lang" href="?lang=tr" hreflang="tr">TR</a></nav>
+<nav aria-label="Links"><a href="#chain" data-tr="Zincir">Chain</a><a href="#pair" data-tr="İki kare">Pair</a><a href="#bound" data-tr="Kutular">Boxes</a><a href="#square" data-tr="Kare">Square</a><a href="#cube" data-tr="Küp">Cube</a><a class="lang" id="lang" href="?lang=tr" hreflang="tr">TR</a></nav>
 </header>
 <main>
 <div class="hero">
 <div>
-<div class="eyebrow"><span class="dot"></span> Yang–Mills &nbsp; / &nbsp; <span data-tr="Araştırma taslağı 03">Research draft 03</span></div>
-<h1 data-tr="Bir kenarı ortak iki kare">Two coupled plaquettes</h1>
-<p class="lead" data-tr="SU(2) kafesinde iki kare bir bağı paylaştığında kütle aralığı pozitif kalıyor mu? Açık sınır koşullarında, spin kesimi yapmadan her x = g₀² &gt; 0 için aΔ₂ ≥ 27/16 elde ediyoruz. Sonuç bu iki kareyle sınırlı.">Does the SU(2) gap stay positive when two plaquettes share a link? With open boundaries and no spin cutoff, we obtain aΔ₂ ≥ 27/16 for every x = g₀² &gt; 0. This result applies to the pair.</p>
+<div class="eyebrow"><span class="dot"></span> Yang–Mills &nbsp; / &nbsp; <span data-tr="Araştırma taslağı 04">Research draft 04</span></div>
+<h1 data-tr="Açık plaket zincirleri">Open plaquette chains</h1>
+<p class="lead" data-tr="SU(2) kafesinde her uzunluk ve bağlaşım için aynı pozitif alt sınır geçerli olabilir mi? Her sabit N için tüm bağlaşımları kapsayan bir sınır buluyoruz. Bu sınır zincir uzadıkça sıfıra yaklaşıyor. Hem N’den hem de bağlaşımdan bağımsız bir sınır hâlâ açık bir soru.">Can one positive lower bound on the SU(2) gap hold for every chain length and coupling? For each fixed N we find a bound covering all couplings. This bound tends to zero as the chain grows. A common positive bound for all N and all couplings remains open.</p>
 <p class="by">Çağıl Benibol &nbsp;·&nbsp; <span data-tr="Köln Üniversitesi">University of Cologne</span> &nbsp;·&nbsp; <span data-tr="26 Aralık 2026">26 December 2026</span></p>
-<div class="actions"><a class="primary" href="SU2-Gap-Note.pdf"><span data-tr="Makaleyi oku">Read the note</span> &nbsp;↗︎</a><a href="SU2-Walkthrough.ipynb" download>Notebook ↓</a><a href="https://github.com/Tihulu/400-Project-METU/tree/main/2026/yang-mills-su2">GitHub ↗︎</a></div>
+<div class="actions"><a class="primary" href="SU2-Gap-Note.pdf"><span data-tr="Taslağı oku · 21 sayfa">Read the note · 21 pages</span> &nbsp;↗︎</a><a href="SU2-Walkthrough.ipynb" download data-tr="Defter · 19 adım ↓">Notebook · 19 steps ↓</a><a href="https://github.com/Tihulu/400-Project-METU/tree/main/2026/yang-mills-su2">GitHub ↗︎</a></div>
 </div>
 <figure class="sketch">
-<svg id="lattice" viewBox="0 0 400 274" role="img" aria-labelledby="lattice-title"><title id="lattice-title" data-tr="Altı köşe ve yedi bağdan oluşan iki kare">Two plaquettes with six vertices and seven links</title></svg>
-<figcaption><i></i><span data-tr="Ortak bağ · 6 köşe, 7 bağ">Shared link · 6 vertices, 7 links</span></figcaption>
+<svg id="lattice" viewBox="0 0 400 216" role="img" aria-labelledby="lattice-title"><title id="lattice-title" data-tr="Beş kareden oluşan açık zincir. Dört ortak bağ altın renginde.">Open chain of five squares with four shared links in gold.</title></svg>
+<figcaption><i></i><span data-tr="4 ortak bağ · 12 köşe · 16 bağ">4 shared links · 12 vertices · 16 links</span></figcaption>
 </figure>
 </div>
+<section id="chain">
+<div class="intro">
+<div class="eyebrow" data-tr="01 / Uçları açık 1×N şerit">01 / Open 1×N strip</div>
+<h2 data-tr="Zincir uzarken hangi sınırlar korunuyor?">Which bounds survive a longer chain?</h2>
+<p data-tr="Yan yana N karede her komşu çift bir bağı paylaşır. Her köşede Gauss yasasını uyguluyor, bağ spinlerine üst sınır koymuyoruz. Kafes birimindeki kütle aralığı aΔ, vakum ile ilk fiziksel uyarılma arasındaki enerji farkıdır. Burada x = g₀² ve η = 1.">Each neighboring pair of squares shares one link. We impose Gauss’s law at every vertex and include all link spins. The gap aΔ in lattice units is the energy difference between the vacuum and the first physical excitation. Here x = g₀² and η = 1.</p>
+</div>
+<div class="chainFloors" role="group" aria-labelledby="allX">
+<p id="allX" data-tr="Tüm x &gt; 0 değerlerinde">For every x &gt; 0</p>
+<button data-n="1">N = 1 <b>aΔ₁ ≥ 2</b></button>
+<button data-n="2">N = 2 <b>aΔ₂ ≥ 27/16</b></button>
+<button data-n="3">N = 3 <b>aΔ₃ ≥ 3/4</b></button>
+<button data-n="4">N = 4 <b>aΔ₄ ≥ 1/8</b></button>
+</div>
+<div class="panel chainCalc">
+<div class="controls">
+<div class="row"><label for="chainN" data-tr="Kare sayısı">Number of squares</label><output id="chainCount" for="chainN"></output></div>
+<input type="range" id="chainN" min="1" max="128" step="1" value="5">
+<div class="row"><label for="chainX" data-tr="Bağlaşım x">Coupling x</label><select id="chainX"></select></div>
+<div class="chainShortcuts">
+<button data-x="weak" data-tr="Zayıf bağlaşım">Weak coupling</button>
+<button data-x="1">x = 1</button>
+<button data-x="10/3">x = 10/3</button>
+</div>
+</div>
+<div class="chainReadout" aria-live="polite">
+<div class="eyebrow" id="chainScope"></div>
+<strong id="chainBound"></strong>
+<p id="chainDetail"></p>
+</div>
+</div>
+<div class="chainSteps" role="group" aria-labelledby="stepsHead">
+<p id="stepsHead" data-tr="1/8 sınırının geçerli olduğu daha uzun zincirlerden birini seç.">Select a longer chain where the 1/8 bound applies.</p>
+<div id="stepButtons"></div>
+</div>
+<div class="chainFacts">
+<div><h3 data-tr="Her uzunlukta">Every length</h3>
+<p data-tr="x ≥ 10/3 için aΔ ≥ 291x/400 sınırı her N için geçerli. Zayıf bağlaşımda aΔ ≥ 1 elde ediyoruz. Ancak bu ikinci sonuç yalnızca 0 &lt; x ≤ w aralığında geçerli ve zincir uzadıkça bu aralık daralıyor.">At x ≥ 10/3 we have aΔ ≥ 291x/400 for every N. At weak coupling we obtain aΔ ≥ 1 throughout 0 &lt; x ≤ w. This interval shrinks as the chain grows.</p>
+<div class="chainValue">w = 10⁻⁶/N⁴ <span id="chainWeak"></span></div>
+</div>
+<div><h3 data-tr="N sabitken">Fixed length</h3>
+<p data-tr="Önce N’yi sabit tutup x’i sıfıra götürdüğümüzde aralık bir osilatörün uyarılma enerjisine yaklaşır. Bu limitin N büyürken 2’ye yaklaşması, her x ve N için ortak bir alt sınır vermiyor.">At fixed N, the gap approaches an oscillator excitation energy as x tends to zero. This limiting value approaches 2 as N grows. The order of limits leaves the joint question open.</p>
+<div class="chainValue">2√(2 − cos(π/(N + 1))) <span id="chainLimit"></span></div>
+</div>
+</div>
+<details id="chainProof">
+<summary data-tr="Her sabit N için tüm bağlaşımları nasıl kapsıyoruz?">How do we cover all couplings at fixed N?</summary>
+<p data-tr="Isı çekirdeği karşılaştırması aşağıdaki pozitif b(x) alt sınırını veriyor. Bu fonksiyon x ile artıyor. x ≥ w için b(w) kullanabiliriz. Daha küçük x değerlerinde 1 alt sınırı zaten yeterli.">A heat kernel comparison gives the positive lower bound b(x) below. It increases with x, so b(w) works whenever x ≥ w. For smaller x the weak bound of 1 already suffices.</p>
+<div class="formula">b(x) = (3x/2) exp(−64N/x²) (3/5)<sup>6N+2</sup></div>
+<p data-tr="Böylece her sabit N için tüm x &gt; 0 değerlerinde aΔ ≥ b(w) &gt; 0. Sayı çok küçük olduğu için onluk logaritmasını gösteriyoruz. Sıfıra yaklaşan bu alt sınır, gerçek aralığın kapandığını göstermiyor.">Thus aΔ ≥ b(w) &gt; 0 at every x &gt; 0 for each fixed N. We show its base-10 logarithm because the value is tiny. The decay of this bound does not establish that the gap closes.</p>
+<div class="chainValue" id="chainFloor"></div>
+<p data-tr="Güçlü bağlaşımda hesaplayıcı daha keskin olan (x/2)[3 − 12/x² − (93/200)(100/(9x²))²] ifadesini kullanır. Ondalık değerler yuvarlanmıştır.">At strong coupling the calculator uses the sharper expression (x/2)[3 − 12/x² − (93/200)(100/(9x²))²]. Decimal values are rounded.</p>
+<a href="SU2-Gap-Note.pdf#page=16" data-tr="Zincir hesabı · s. 16–21 ↗">Chain derivation · pp. 16–21 ↗</a> &nbsp;·&nbsp; <a href="https://github.com/Tihulu/400-Project-METU/tree/main/2026/yang-mills-su2/chain" data-tr="Kanıtlar ve doğrulama kodu ↗">Proofs and verification code ↗</a>
+</details>
+<details id="fiveProof">
+<summary data-tr="Beşinci karede karşılaştırma neden yetersiz kalıyor?">Why does the comparison fail at five squares?</summary>
+<p data-tr="Ortak dikey bağların elektrik enerjisini çıkarırsak ilk uyarılmış enerjiyi aşağıdan tahmin edebiliriz. Ancak çok fazla enerji çıkarmış olabiliriz. Bunu x sıfıra giderken iki enerji düzeyini karşılaştırarak sınayabiliriz.">Dropping the electric energy of the shared vertical links gives a lower estimate on the first excited energy. We can test how much energy this discards by comparing two levels as x tends to zero.</p>
+<p data-tr="N = 5 için basitleştirilmiş modelin ilk uyarılmış düzeyinin limit üst sınırı 10,175’in altında. Tam modelde vakum enerjisinin limiti ise 10,245’in üzerinde. İki modelde de aynı 2N/x sabitini ekledik. Vakum enerjisini tam bilsek bile bu çıkarma işlemi negatif sonuç verir. N büyüdükçe kayıp artar.">At N = 5, the limiting upper estimate on the simplified model’s first excited energy is below 10.175. The full vacuum energy tends to a value above 10.245. Both include the same 2N/x shift. Even subtracting the exact vacuum would give a negative estimate. The loss grows with N.</p>
+<p data-tr="Bu sonuç yalnızca yöntemin sınırını gösteriyor. Beş karenin gerçek kütle aralığı aynı limitte yaklaşık 2,130’a yaklaşıyor.">This identifies a limitation of the comparison. The actual five-square gap approaches about 2.130 in the same limit.</p>
+<a href="SU2-Gap-Note.pdf#page=19" data-tr="Hesabı incele · s. 19 ↗">See the calculation · p. 19 ↗</a>
+</details>
+<div class="intro chainScan">
+<div class="eyebrow" data-tr="Sayısal deney / Spin kesimi J = 1/2">Numerical experiment / Spin cutoff J = 1/2</div>
+<h3 data-tr="On sekiz kareye kadar ne görüyoruz?">What do we see up to 18 squares?</h3>
+<p data-tr="Bu deneyde yalnızca 0 ve 1/2 spinlerini tutuyoruz. Sonlu matrisin en düşük iki özdeğerinin farkını yedi bağlaşımda hesapladık. Bir bağlaşım seçip grafikteki 18 zinciri karşılaştırabilirsin.">Here we keep only spins 0 and 1/2. We computed the difference between the two lowest matrix eigenvalues at seven couplings. Choose a coupling and select a point to compare 18 chain lengths.</p>
+</div>
+<div class="panel lengthPlot">
+<div class="controls">
+<div class="choices"><label for="lengthX">x <select id="lengthX"></select></label><label for="lengthN">N <select id="lengthN"></select></label></div>
+<div class="highlight" aria-live="polite"><span data-tr="Sonlu matriste aΔ">Projected aΔ</span><strong id="lengthGap"></strong><span id="lengthStates"></span></div>
+<div class="row energy"><span data-tr="Aynı x için N = 1">N = 1 at this x</span><b id="lengthFirst"></b></div>
+<div class="row energy"><span data-tr="Aynı x için N = 18">N = 18 at this x</span><b id="lengthLast"></b></div>
+</div>
+<figure class="plot">
+<figcaption data-tr="Kare sayısına göre aralık · Düşey ölçek x ile değişir">Gap by length · vertical scale adjusts to x</figcaption>
+<svg id="lengthChart" viewBox="0 0 480 254" role="img" aria-labelledby="lengthTitle"><title id="lengthTitle" data-tr="Seçilen bağlaşımda 1 ile 18 kare arasındaki sonlu matris sonuçları">Projected gaps at the selected coupling for 1 to 18 squares</title><g id="lengthLines"></g></svg>
+<div class="key"><span><i class="point"></i> J = 1/2</span><span><i class="selectedPoint"></i> <span data-tr="Seçilen uzunluk">Selected length</span></span></div>
+</figure>
+</div>
+<p class="note" data-tr="126 noktanın en küçüğü N = 18 ve x = 1 için yaklaşık 2,2867074. Sonlu bir matrisin iki özdeğerinin farkı, tüm spinler hesaba katıldığında aralık için bir alt sınır vermez. Ayrı bir kontrolde x = 1 için zinciri 4 kareden 20 kareye uzatınca değer 2,336’dan 2,286’ya indi. Dört karede kesimi J = 5/2’ye yükseltince 2,035’e indi.">The smallest of the 126 sampled gaps is about 2.2867074 at N = 18 and x = 1. A difference of two projected eigenvalues gives no lower bound on the full gap. In a separate check at x = 1, increasing the length from 4 to 20 took the gap from 2.336 to 2.286. Raising the cutoff to J = 5/2 at length 4 took it to 2.035.</p>
+</section>
 <section id="pair">
 <div class="intro">
-<div class="eyebrow" data-tr="01 / Bir kenarı ortak iki kare">01 / Two coupled plaquettes</div>
+<div class="eyebrow" data-tr="02 / Bir kenarı ortak iki kare">02 / Two coupled plaquettes</div>
 <h2 data-tr="Tüm bağlaşımlar için bir alt sınır">One bound for every coupling</h2>
 <p data-tr="x = g₀² ve η = 1 alıyoruz. Ortak bağın elektrik enerjisi negatif olamaz. Bu terimi çıkararak ilk uyarılmış enerjiye alttan, iki radyal durumun çarpımını kullanarak vakum enerjisine üstten sınır koyuyoruz. Farkları, kütle aralığı için alt sınır veriyor.">Set x = g₀² and η = 1. The common link contributes nonnegative electric energy. Dropping that term bounds the first excited energy from below. A product of radial states bounds the vacuum energy from above. Subtracting gives a lower bound on the gap.</p>
 </div>
@@ -77,7 +157,7 @@ if(location.hostname==='tihulu.github.io'){
 <p class="note" data-tr="J = 16 için ayrı bir yerel aramada x ≈ 0,940143 yakınında aΔ₂ ≈ 2,099676 bulduk. Bu değer sayısal bir tahmin. 27/16 sınırını hesaplarken bu verileri kullanmadık.">A separate local search at J = 16 gives aΔ₂ ≈ 2.099676 near x ≈ 0.940143. This numerical estimate and the plotted data play no part in the proof of the 27/16 bound.</p>
 </section>
 <section id="bound">
-<div class="intro"><div class="eyebrow" data-tr="02 / Sonlu açık kutular">02 / Finite open boxes</div>
+<div class="intro"><div class="eyebrow" data-tr="03 / Sonlu açık kutular">03 / Finite open boxes</div>
 <h2 data-tr="Hacimden bağımsız alt sınır">A bound independent of box size</h2>
 <p data-tr="Üç uzaysal boyutta, sınır dahil tüm köşelerde Gauss yasasını uyguluyoruz. Her kareyi bir kez sayıyor ve tüm spinleri tutuyoruz. x = g₀², η ise manyetik terimin katsayısını belirliyor.">In three spatial dimensions we impose Gauss’s law at every vertex, including the boundary. We count each plaquette once and keep all spins. Here x = g₀² and η sets the magnetic normalization.</p>
 </div>
@@ -104,7 +184,7 @@ if(location.hostname==='tihulu.github.io'){
 <a href="SU2-Gap-Note.pdf#page=7" data-tr="Türetim · s. 7–8 ↗︎">Derivation · pp. 7–8 ↗︎</a></details>
 </section>
 <section id="square">
-<div class="intro"><div class="eyebrow" data-tr="03 / Tek bir izole kare">03 / One isolated square</div>
+<div class="intro"><div class="eyebrow" data-tr="04 / Tek bir izole kare">04 / One isolated square</div>
 <h2 data-tr="Tek karede her x > 0 için aΔ ≥ 2">One square gives aΔ ≥ 2 for every x > 0</h2>
 <p data-tr="η = 1 için iki uç bölgeyi analitik olarak kontrol ediyoruz. Ortadaki bölgeyi b = 1/x değişkeninde 112 bitişik aralığa böldük. Her aralığın tamamı için sınır, rasyonel aritmetik ve min–maks ilkesiyle hesaplandı.">For η = 1, analytic comparisons cover the two tails. We divide the middle region into 112 contiguous intervals in b = 1/x. Rational arithmetic and the min–max principle give a bound on each entire interval.</p>
 </div>
@@ -118,7 +198,7 @@ if(location.hostname==='tihulu.github.io'){
 <p class="note" data-tr="Bu sonuç tek bağımsız holonomiye dayanıyor. Komşu kareler bağ paylaştığından sınırları toplayarak üç boyutlu sonucu elde edemeyiz.">This result uses one independent holonomy. Adjacent plaquettes share links, so adding single-square bounds does not give the three-dimensional result.</p>
 </section>
 <section id="cube">
-<div class="intro"><div class="eyebrow" data-tr="04 / Küp üzerinde sayısal deney">04 / Numerical cube experiment</div>
+<div class="intro"><div class="eyebrow" data-tr="05 / Küp üzerinde sayısal deney">05 / Numerical cube experiment</div>
 <h2 data-tr="Yüksek örtüşme neyi gizliyor?">What can a high overlap hide?</h2>
 <p data-tr="Altı yüzlü açık bir küpte, önce manyetik operatörü j ≤ J altuzayına yansıtıp üstelini alıyoruz. Enerjiyi en aza indiren α’yı buluyoruz. Sonra bu durumun hem kesilen uzaydaki hem de dışarıda kalan spinlerdeki hatasını ölçüyoruz.">On a six-face open cube we project the magnetic operator onto j ≤ J before exponentiating. We fit α by minimizing the energy, then measure the residual both inside the cutoff and in the omitted spin states.</p>
 </div>
@@ -132,10 +212,10 @@ if(location.hostname==='tihulu.github.io'){
 <p class="note" data-tr="r² = rⱼ² + r_dış². Dış bileşen bir enerji artığıdır. J + ½’ye kadar genişletmek bu deneme durumundan çıkan tüm bileşenleri yakalar. Küp hesabı tek başına bir kütle aralığı alt sınırı vermiyor.">The squared full residual is the sum of the squared projected and outgoing residuals. One extra half-spin shell captures the entire outgoing component of this trial state. The cube calculation by itself does not bound the mass gap from below.</p>
 <details><summary data-tr="İlk terim ile enerjiye göre ayarlanan durumu karşılaştır">Compare the leading term with the fitted state</summary><div id="comparison"></div></details>
 </section>
-<section class="end"><div class="eyebrow" data-tr="05 / Açık soru">05 / Open question</div>
+<section class="end"><div class="eyebrow" data-tr="06 / Açık soru">06 / Open question</div>
 <h2 data-tr="Kafes aralığı sıfıra giderken">As the lattice spacing tends to zero</h2>
-<p data-tr="İki kareyi sabit tutup a değerini küçültmek fiziksel alanı da küçültür. Hedef, fiziksel kutu büyürken aΔ ≥ a C eşitsizliğini sabit bir C > 0 ile korumak. Bu yolda x(a) → 0 olduğundan güçlü bağlaşım tahminimizin geçerlilik bölgesinden çıkıyoruz. Makale hakem incelemesinden geçmemiş bir araştırma taslağıdır.">At fixed plaquette count the physical area shrinks with a. The target is aΔ ≥ a C with fixed C > 0 as the physical box grows. Along that trajectory x(a) → 0, outside our strong-coupling range. This research draft has not undergone peer review.</p>
-<div class="actions"><a class="primary" href="yang-mills-su2.zip" download data-tr="Kod ve veriler ↓">Code and data ↓</a><a href="SU2-Walkthrough.py" download>Python ↓</a><a href="SU2-Gap-Note.pdf">PDF ↗︎</a><a href="#top" data-tr="Başa dön ↑">Back to top ↑</a></div>
+<p data-tr="N büyüse bile şerit yalnızca bir kare genişliğinde kalır. Kafes aralığı a sıfıra giderken şeridin fiziksel genişliği de sıfıra iner. Hedef, fiziksel kutu büyürken aΔ ≥ a C eşitsizliğini sabit bir C > 0 ile korumak. Bu yolda x(a) → 0 olduğundan güçlü bağlaşım tahminimizin geçerlilik bölgesinden çıkıyoruz. Makale hakem incelemesinden geçmemiş bir araştırma taslağıdır.">Even as N increases, the strip stays one square wide. Its physical width vanishes as the lattice spacing a tends to zero. The target is aΔ ≥ a C with fixed C > 0 as the physical box grows. Along that trajectory x(a) → 0, outside our strong-coupling range. This research draft has not undergone peer review.</p>
+<div class="actions"><a class="primary" href="yang-mills-su2.zip" download data-tr="Kod ve veriler ↓">Code and data ↓</a><a href="SU2-Walkthrough.py" download>Python ↓</a><a href="SU2-Gap-Note.pdf" data-tr="PDF · 21 sayfa ↗︎">PDF · 21 pages ↗︎</a><a href="#top" data-tr="Başa dön ↑">Back to top ↑</a></div>
 </section>
 </main>
 </body>

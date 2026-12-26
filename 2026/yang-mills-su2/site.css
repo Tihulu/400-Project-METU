@@ -126,3 +126,82 @@ h3{font:500 clamp(28px,3.3vw,39px)/1.2 var(--serif);margin:0 0 10px;letter-spaci
 .wformula{font-size:18px}
 }
 @media(max-width:560px){nav{gap:9px}.back,nav a{font-size:12px}}
+
+/* Open strips. The proof controls and the projected spectrum are independent. */
+.hero>div{min-width:0}
+.sketch figcaption{flex-wrap:wrap;text-align:center}
+.chainFloors,.chainSteps>div,.chainFacts{display:grid;gap:10px}
+.chainFloors{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:28px}
+.chainFloors p{grid-column:1/-1}
+.chainFloors p,.chainSteps p{font-size:15px}
+.chainFloors button,.chainSteps button{
+  padding:14px 18px;border:1px solid #385057;border-radius:10px;color:var(--muted);
+  text-align:left;text-decoration:none;margin:0;font-size:14px;font-weight:500;
+  background:linear-gradient(120deg,#12272d,#102027)
+}
+.chainFloors b{display:block;font:500 clamp(23px,2.45vw,31px)/1.25 var(--serif);color:var(--fg);margin-top:7px}
+.chainFloors button:hover,.chainSteps button:hover,.chainFloors button.isSelected,.chainSteps button.isSelected{
+  background:#14332f;border-color:#5d9f88;color:var(--mint)
+}
+.chainFloors button:hover b,.chainFloors button.isSelected b{color:var(--mint)}
+.chainCalc{margin-top:16px;align-items:stretch}
+.chainCalc .controls{align-self:center}
+.chainShortcuts{display:flex;column-gap:18px;row-gap:2px;flex-wrap:wrap;margin-top:9px}
+.chainShortcuts button{font-size:14px;line-height:1.35}
+.chainReadout{border-left:1px solid #355258;padding-left:clamp(20px,3.4vw,44px);display:flex;flex-direction:column;justify-content:center;min-height:198px}
+.chainReadout strong{font:500 clamp(29px,3.6vw,45px)/1.23 var(--serif);color:var(--mint);margin:14px 0}
+.chainReadout strong[data-method=heat]{color:var(--gold)}
+.chainReadout p{font-size:15px;line-height:1.5}
+.chainSteps>div{grid-template-columns:repeat(6,1fr);margin-top:10px}
+.chainSteps button{padding:10px 4px;text-align:center;background:transparent;color:var(--fg);font-size:14px}
+.chainFacts{grid-template-columns:1fr 1fr;gap:32px;margin:36px 0 16px}
+.chainFacts>div{display:flex;flex-direction:column;gap:12px}
+.chainFacts h3{font-size:clamp(26px,2.8vw,34px);margin:0}
+.chainFacts p{flex:1}
+.chainValue{font-size:17px;color:var(--fg);margin:4px 0;overflow-wrap:anywhere}
+.chainValue span{display:inline-block;color:var(--mint)}
+#chainProof{border-block:1px solid var(--line);padding:17px 0}
+#chainProof .formula{margin:10px 0;line-height:1.6}
+#chainFloor{color:var(--mint)}
+.chainScan{margin-top:42px}
+.chainScan h3{margin-top:12px}
+.lengthPlot{margin-top:20px}
+.lengthPlot .highlight strong{font-size:clamp(36px,4vw,50px)}
+.selectedPoint{width:10px;height:10px;border:0;border-radius:50%;background:var(--gold)}
+@media(max-width:1000px){
+  .chainSteps>div{grid-template-columns:repeat(3,1fr)}
+  .chainFloors button{padding:14px 12px}
+}
+@media(max-width:850px){
+  .chainReadout{border:0;border-top:1px solid #355258;padding:20px 0 0;min-height:162px;justify-content:flex-start}
+  .chainReadout strong{margin:8px 0}
+  .chainFacts{gap:20px}
+  .sketch figcaption{font-size:12px;gap:6px}
+  .actions{gap:8px}
+  .actions a{padding:9px 10px}
+}
+@media(max-width:680px){
+  .sketch{width:min(100%,360px)}
+  .hero{gap:22px}
+  .chainFloors{grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
+  .chainFloors button{padding:12px}
+  .chainFacts{grid-template-columns:1fr;gap:24px;margin-top:28px}
+  .chainFacts>div{gap:6px}
+  .chainValue{font-size:16px}
+  .chainSteps>div{grid-template-columns:1fr 1fr;gap:7px}
+  .chainSteps button,.chainShortcuts button{font-size:13px}
+  .chainShortcuts{column-gap:14px}
+  .chainReadout p{font-size:14px}
+  .chainScan{margin-top:30px}
+  .lengthPlot .choices{gap:15px}
+  .lengthPlot .key{gap:14px}
+  #lengthN,#lengthX{padding:5px 7px}
+  .chainSteps p,.chainFloors p{font-size:14px}
+}
+@media(max-width:465px){
+  nav a[href="#chain"]{display:block}
+  .chainSteps button{font-size:12px}
+  .chainFloors b{font-size:clamp(20px,5.8vw,24px)}
+  .chainShortcuts{column-gap:12px}
+  #lengthChart text{font-size:17px}
+}
