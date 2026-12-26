@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The SU(2) lattice gap · Çağıl Benibol</title>
-<meta name="description" content="Explore a strong-coupling bound on open SU(2) lattices, a one-plaquette certificate and a cube cutoff test.">
+<title>Two coupled SU(2) plaquettes · Çağıl Benibol</title>
+<meta name="description" content="Two open SU(2) plaquettes sharing one edge. Explore an all-coupling lower bound and compare it with a spin-network calculation.">
 <meta name="theme-color" content="#0d191d">
 <script>
 const tr=new URLSearchParams(location.search).get('lang')==='tr';
@@ -18,24 +18,66 @@ if(location.hostname==='tihulu.github.io'){
 <body>
 <header>
 <a class="back" id="home" href="https://tihulu.github.io/400-Project-METU/">← <span data-tr="Tüm çalışmalar">All studies</span></a>
-<nav aria-label="Links"><a href="#bound" data-tr="Alt sınır">Bound</a><a href="#square" data-tr="Kare">Square</a><a href="#cube" data-tr="Küp">Cube</a><a class="lang" id="lang" href="?lang=tr" hreflang="tr">TR</a></nav>
+<nav aria-label="Links"><a href="#pair" data-tr="İki kare">Pair</a><a href="#bound" data-tr="Kutular">Boxes</a><a href="#square" data-tr="Kare">Square</a><a href="#cube" data-tr="Küp">Cube</a><a class="lang" id="lang" href="?lang=tr" hreflang="tr">TR</a></nav>
 </header>
 <main>
 <div class="hero">
 <div>
-<div class="eyebrow"><span class="dot"></span> Yang–Mills &nbsp; / &nbsp; <span data-tr="Araştırma taslağı 02">Research draft 02</span></div>
-<h1 data-tr="SU(2) kafesinde kütle aralığı">The SU(2) lattice gap</h1>
-<p class="lead" data-tr="Kafes büyürken ve aralık küçülürken aynı pozitif alt sınır korunabilir mi? Vakumu iki parçaya ayırarak güçlü bağlaşımda hacimden bağımsız bir sınır elde ediyoruz. Sürekli limitteki soru açık.">Can a positive lower bound survive both a growing box and a shrinking spacing? Splitting the vacuum gives a volume-independent estimate at strong coupling. The continuum question stays open.</p>
+<div class="eyebrow"><span class="dot"></span> Yang–Mills &nbsp; / &nbsp; <span data-tr="Araştırma taslağı 03">Research draft 03</span></div>
+<h1 data-tr="Bir kenarı ortak iki kare">Two coupled plaquettes</h1>
+<p class="lead" data-tr="SU(2) kafesinde iki kare bir bağı paylaştığında kütle aralığı pozitif kalıyor mu? Açık sınır koşullarında, spin kesimi yapmadan her x = g₀² &gt; 0 için aΔ₂ ≥ 27/16 elde ediyoruz. Sonuç bu iki kareyle sınırlı.">Does the SU(2) gap stay positive when two plaquettes share a link? With open boundaries and no spin cutoff, we obtain aΔ₂ ≥ 27/16 for every x = g₀² &gt; 0. This result applies to the pair.</p>
 <p class="by">Çağıl Benibol &nbsp;·&nbsp; <span data-tr="Köln Üniversitesi">University of Cologne</span> &nbsp;·&nbsp; <span data-tr="26 Aralık 2026">26 December 2026</span></p>
 <div class="actions"><a class="primary" href="SU2-Gap-Note.pdf"><span data-tr="Makaleyi oku">Read the note</span> &nbsp;↗︎</a><a href="SU2-Walkthrough.ipynb" download>Notebook ↓</a><a href="https://github.com/Tihulu/400-Project-METU/tree/main/2026/yang-mills-su2">GitHub ↗︎</a></div>
 </div>
 <figure class="sketch">
-<svg id="lattice" viewBox="0 0 400 330" role="img" aria-labelledby="lattice-title"><title id="lattice-title" data-tr="Bir bağ paylaşan iki kareyle açık kübik kafes">Two plaquettes sharing a link in an open cubic lattice</title></svg>
-<figcaption><i></i><span data-tr="İki karenin paylaştığı bağ">A link shared by two plaquettes</span></figcaption>
+<svg id="lattice" viewBox="0 0 400 274" role="img" aria-labelledby="lattice-title"><title id="lattice-title" data-tr="Altı köşe ve yedi bağdan oluşan iki kare">Two plaquettes with six vertices and seven links</title></svg>
+<figcaption><i></i><span data-tr="Ortak bağ · 6 köşe, 7 bağ">Shared link · 6 vertices, 7 links</span></figcaption>
 </figure>
 </div>
+<section id="pair">
+<div class="intro">
+<div class="eyebrow" data-tr="01 / Bir kenarı ortak iki kare">01 / Two coupled plaquettes</div>
+<h2 data-tr="Tüm bağlaşımlar için bir alt sınır">One bound for every coupling</h2>
+<p data-tr="x = g₀² ve η = 1 alıyoruz. Ortak bağın elektrik enerjisi negatif olamaz. Bu terimi çıkararak ilk uyarılmış enerjiye alttan, iki radyal durumun çarpımını kullanarak vakum enerjisine üstten sınır koyuyoruz. Farkları, kütle aralığı için alt sınır veriyor.">Set x = g₀² and η = 1. The common link contributes nonnegative electric energy. Dropping that term bounds the first excited energy from below. A product of radial states bounds the vacuum energy from above. Subtracting gives a lower bound on the gap.</p>
+</div>
+<div class="pairsummary">
+<div><span data-tr="Yalnızca analitik hesap">Analytic argument alone</span><b>aΔ₂ ≥ 9/7</b></div>
+<div><span data-tr="Analitik hesap ve tam kesirlerle doğrulama">Analytic argument and exact checks</span><b data-tr="aΔ₂ ≥ 27/16 = 1,6875">aΔ₂ ≥ 27/16 = 1.6875</b></div>
+</div>
+<div class="bands pairbands"><div><b>0 &lt; x ≤ 1/8</b><span data-tr="Analitik sınır &gt; 1,728">Analytic bound &gt; 1.728</span></div><div><b>1/8 ≤ x ≤ 2</b><span data-tr="470 bitişik aralık">470 contiguous intervals</span></div><div><b>x ≥ 2</b><span data-tr="Analitik sınır ≥ 643/300">Analytic bound ≥ 643/300</span></div></div>
+<div class="panel witness">
+<div class="controls">
+<div class="row"><label for="witness" data-tr="Doğrulanan aralık">Verified interval</label><output for="witness" id="windex"></output></div>
+<input type="range" id="witness" min="1" max="470" value="311">
+<div id="wlimits"></div>
+<button id="wmin" data-tr="En düşük sınıra git">Go to the smallest bound</button>
+</div><div class="cert" aria-live="polite"><span data-tr="Seçilen aralığın tamamı için">Across the entire selected interval</span>
+<strong id="wresult"></strong><div id="wdecimal" class="small"></div></div>
+</div>
+<details id="wdetails"><summary data-tr="Bu aralığın hesabını incele">Inspect this interval calculation</summary>
+<p data-tr="Her iki kareyi birlikte döndürdüğümüzde fiziksel durum değişmez. Bu koşul, radyal bir uyarılmaya veya birlikte açısal momentumu sıfır olan iki uyarılmaya izin verir. İki olasılıktan daha küçük olanı kullanıyoruz.">Simultaneous conjugation leaves the physical state unchanged. The first excitation can be radial, or it can come from two angular excitations coupled to a singlet. We take the lower of the two estimates.</p>
+<div class="wgrid" id="wtable"></div>
+<p class="wformula">aΔ₂ ≥ [min(A + B, 2C) − 2U] / u</p>
+<p data-tr="x ile çarpılan Hamiltoniyende alt sınırları sol uçtan, vakumun üst sınırını sağ uçtan (u) alıyoruz. İlk 32 bileşenden sonra kalan sonsuz kuyruğu bir eşitsizlikle kontrol ediyoruz. Python kodu kesirleri yeniden doğruluyor.">For the Hamiltonian multiplied by x we take lower bounds at the left endpoint and a vacuum upper bound at the right endpoint u. An inequality controls the infinite tail after the first 32 components. The Python verifier rechecks these fractions.</p>
+<a href="SU2-Gap-Note.pdf#page=11" data-tr="Türetim · s. 11–14 ↗">Derivation · pp. 11–14 ↗</a> &nbsp;·&nbsp; <a href="https://github.com/Tihulu/400-Project-METU/blob/main/2026/yang-mills-su2/two_loop/certify_pair.py" data-tr="Doğrulama kodu ↗">Verifier ↗</a>
+</details>
+<div class="intro projected"><h3 data-tr="Spin kesimini değiştirince ne oluyor?">What changes with the spin cutoff?</h3>
+<p data-tr="Noktalar, ortak bağı içeren Hamiltoniyenin sonlu matrislerinden elde edildi. Grafikteki bir noktayı seçerek farklı kesimlerde iki enerji düzeyinin farkını inceleyebilirsin.">The dots come from finite matrices of the interacting Hamiltonian. Select a sampled coupling and change the cutoff to compare the first two energy levels.</p></div>
+<div class="panel pairplot">
+<div class="controls">
+<div class="choices"><label for="pairx">x <select id="pairx"></select></label><label for="pairj">J <select id="pairj"></select></label></div>
+<div class="highlight" aria-live="polite"><span data-tr="Sonlu matriste aΔ₂">Projected aΔ₂</span><strong id="pairgap"></strong><span id="pairstates"></span></div>
+<div class="row energy"><span>aE₀ + 4/x</span><b id="pe0"></b></div>
+<div class="row energy"><span>aE₁ + 4/x</span><b id="pe1"></b></div>
+</div>
+<figure class="plot"><figcaption data-tr="Kafes biriminde aralık · x ekseni logaritmik">Gap in lattice units · logarithmic x axis</figcaption>
+<svg id="pairchart" viewBox="0 0 480 258" role="img" aria-labelledby="ptitle"><title id="ptitle" data-tr="On iki bağlaşımda hesaplanan aralık ve tüm bağlaşımlardaki alt sınır">Twelve projected gaps and the all-coupling lower bound</title><g id="plines"></g></svg>
+<div class="key"><span><i class="point"></i> <span data-tr="Sonlu matris">Finite matrix</span></span><span><i class="old"></i> 27 / 16</span></div></figure>
+</div>
+<p class="note" data-tr="J = 16 için ayrı bir yerel aramada x ≈ 0,940143 yakınında aΔ₂ ≈ 2,099676 bulduk. Bu değer sayısal bir tahmin. 27/16 sınırını hesaplarken bu verileri kullanmadık.">A separate local search at J = 16 gives aΔ₂ ≈ 2.099676 near x ≈ 0.940143. This numerical estimate and the plotted data play no part in the proof of the 27/16 bound.</p>
+</section>
 <section id="bound">
-<div class="intro"><div class="eyebrow" data-tr="01 / Sonlu açık kutular">01 / Finite open boxes</div>
+<div class="intro"><div class="eyebrow" data-tr="02 / Sonlu açık kutular">02 / Finite open boxes</div>
 <h2 data-tr="Hacimden bağımsız alt sınır">A bound independent of box size</h2>
 <p data-tr="Üç uzaysal boyutta, sınır dahil tüm köşelerde Gauss yasasını uyguluyoruz. Her kareyi bir kez sayıyor ve tüm spinleri tutuyoruz. x = g₀², η ise manyetik terimin katsayısını belirliyor.">In three spatial dimensions we impose Gauss’s law at every vertex, including the boundary. We count each plaquette once and keep all spins. Here x = g₀² and η sets the magnetic normalization.</p>
 </div>
@@ -62,7 +104,7 @@ if(location.hostname==='tihulu.github.io'){
 <a href="SU2-Gap-Note.pdf#page=7" data-tr="Türetim · s. 7–8 ↗︎">Derivation · pp. 7–8 ↗︎</a></details>
 </section>
 <section id="square">
-<div class="intro"><div class="eyebrow" data-tr="02 / Tek bir izole kare">02 / One isolated square</div>
+<div class="intro"><div class="eyebrow" data-tr="03 / Tek bir izole kare">03 / One isolated square</div>
 <h2 data-tr="Tek karede her x > 0 için aΔ ≥ 2">One square gives aΔ ≥ 2 for every x > 0</h2>
 <p data-tr="η = 1 için iki uç bölgeyi analitik olarak kontrol ediyoruz. Ortadaki bölgeyi b = 1/x değişkeninde 112 bitişik aralığa böldük. Her aralığın tamamı için sınır, rasyonel aritmetik ve min–maks ilkesiyle hesaplandı.">For η = 1, analytic comparisons cover the two tails. We divide the middle region into 112 contiguous intervals in b = 1/x. Rational arithmetic and the min–max principle give a bound on each entire interval.</p>
 </div>
@@ -76,7 +118,7 @@ if(location.hostname==='tihulu.github.io'){
 <p class="note" data-tr="Bu sonuç tek bağımsız holonomiye dayanıyor. Komşu kareler bağ paylaştığından sınırları toplayarak üç boyutlu sonucu elde edemeyiz.">This result uses one independent holonomy. Adjacent plaquettes share links, so adding single-square bounds does not give the three-dimensional result.</p>
 </section>
 <section id="cube">
-<div class="intro"><div class="eyebrow" data-tr="03 / Küp üzerinde sayısal deney">03 / Numerical cube experiment</div>
+<div class="intro"><div class="eyebrow" data-tr="04 / Küp üzerinde sayısal deney">04 / Numerical cube experiment</div>
 <h2 data-tr="Yüksek örtüşme neyi gizliyor?">What can a high overlap hide?</h2>
 <p data-tr="Altı yüzlü açık bir küpte, önce manyetik operatörü j ≤ J altuzayına yansıtıp üstelini alıyoruz. Enerjiyi en aza indiren α’yı buluyoruz. Sonra bu durumun hem kesilen uzaydaki hem de dışarıda kalan spinlerdeki hatasını ölçüyoruz.">On a six-face open cube we project the magnetic operator onto j ≤ J before exponentiating. We fit α by minimizing the energy, then measure the residual both inside the cutoff and in the omitted spin states.</p>
 </div>
@@ -90,9 +132,9 @@ if(location.hostname==='tihulu.github.io'){
 <p class="note" data-tr="r² = rⱼ² + r_dış². Dış bileşen bir enerji artığıdır. J + ½’ye kadar genişletmek bu deneme durumundan çıkan tüm bileşenleri yakalar. Küp hesabı tek başına bir kütle aralığı alt sınırı vermiyor.">The squared full residual is the sum of the squared projected and outgoing residuals. One extra half-spin shell captures the entire outgoing component of this trial state. The cube calculation by itself does not bound the mass gap from below.</p>
 <details><summary data-tr="İlk terim ile enerjiye göre ayarlanan durumu karşılaştır">Compare the leading term with the fitted state</summary><div id="comparison"></div></details>
 </section>
-<section class="end"><div class="eyebrow" data-tr="04 / Açık soru">04 / Open question</div>
+<section class="end"><div class="eyebrow" data-tr="05 / Açık soru">05 / Open question</div>
 <h2 data-tr="Kafes aralığı sıfıra giderken">As the lattice spacing tends to zero</h2>
-<p data-tr="Hedef, fiziksel kutu büyürken aΔ ≥ a C eşitsizliğini sabit bir C > 0 ile korumak. Bu yolda x(a) → 0 olduğundan güçlü bağlaşım tahminimizin geçerlilik bölgesinden çıkıyoruz. Makale hakem incelemesinden geçmemiş bir araştırma taslağıdır.">The target is aΔ ≥ a C with fixed C > 0 as the physical box grows. Along that trajectory x(a) → 0, outside our strong-coupling range. This research draft has not undergone peer review.</p>
+<p data-tr="İki kareyi sabit tutup a değerini küçültmek fiziksel alanı da küçültür. Hedef, fiziksel kutu büyürken aΔ ≥ a C eşitsizliğini sabit bir C > 0 ile korumak. Bu yolda x(a) → 0 olduğundan güçlü bağlaşım tahminimizin geçerlilik bölgesinden çıkıyoruz. Makale hakem incelemesinden geçmemiş bir araştırma taslağıdır.">At fixed plaquette count the physical area shrinks with a. The target is aΔ ≥ a C with fixed C > 0 as the physical box grows. Along that trajectory x(a) → 0, outside our strong-coupling range. This research draft has not undergone peer review.</p>
 <div class="actions"><a class="primary" href="yang-mills-su2.zip" download data-tr="Kod ve veriler ↓">Code and data ↓</a><a href="SU2-Walkthrough.py" download>Python ↓</a><a href="SU2-Gap-Note.pdf">PDF ↗︎</a><a href="#top" data-tr="Başa dön ↑">Back to top ↑</a></div>
 </section>
 </main>
