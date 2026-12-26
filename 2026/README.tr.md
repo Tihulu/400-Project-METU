@@ -4,15 +4,15 @@
 
 **[Adım adım kaynak kodları](https://tihulu.github.io/400-Project-METU/source-code/)** · [42 çalışmanın tamamı](../walkthroughs/) · [Kurulum](../walkthroughs/requirements.txt)
 
-Her çalışma aynı hesapları içeren bir Jupyter notebook’u ve açıklamalı bir Python betiğiyle sunuluyor. 508 kod hücresinin çıktıları kayıtlı. Kerr–Newman spectral barriers için [notebook’u aç](../walkthroughs/2026/spectral-barriers/Spectral-Barriers.ipynb) veya [Python kodunu incele](../walkthroughs/2026/spectral-barriers/Spectral-Barriers.py).
+Her çalışma aynı hesapları içeren bir Jupyter notebook’u ve açıklamalı bir Python betiğiyle sunuluyor. 512 kod hücresinin çıktıları kayıtlı. Kerr–Newman spectral barriers için [notebook’u aç](../walkthroughs/2026/spectral-barriers/Spectral-Barriers.ipynb) veya [Python kodunu incele](../walkthroughs/2026/spectral-barriers/Spectral-Barriers.py).
 
-## Yeni çalışma · SU(2) kafesinde kütle aralığı · Bir kenarı ortak iki kare
+## Yeni çalışma · SU(2) kafesinde kütle aralığı · Açık plaket zincirleri
 
-**[İki kareyi incele](https://tihulu.github.io/400-Project-METU/2026/yang-mills-su2/index.html?lang=tr)** · [Taslak (PDF, 15 sayfa)](yang-mills-su2/SU2-Gap-Note.pdf) · [Çalıştırılmış defter (15 adım)](yang-mills-su2/SU2-Walkthrough.ipynb) · [Python](yang-mills-su2/SU2-Walkthrough.py) · [Kod ve veri](yang-mills-su2/) · [ZIP](https://tihulu.github.io/400-Project-METU/2026/yang-mills-su2/yang-mills-su2.zip)
+**[Zinciri incele](https://tihulu.github.io/400-Project-METU/2026/yang-mills-su2/index.html?lang=tr)** · [Taslak (PDF, 21 sayfa)](yang-mills-su2/SU2-Gap-Note.pdf) · [Çalıştırılmış defter (19 adım)](yang-mills-su2/SU2-Walkthrough.ipynb) · [Python](yang-mills-su2/SU2-Walkthrough.py) · [Kod ve veri](yang-mills-su2/) · [ZIP](https://tihulu.github.io/400-Project-METU/2026/yang-mills-su2/yang-mills-su2.zip)
 
-**Çalışma taslağı.** Bir kenarı ortak iki karede tüm bağ spinlerini hesaba katıp her köşede Gauss yasasını uyguluyoruz. $\eta=1$ için tüm $x=g_0^2>0$ değerlerinde $a\Delta_2\ge 27/16=1{,}6875$ alt sınırını elde ediyoruz. Basit bir hesap $9/7$ sınırını veriyor. Daha güçlü sınır için 470 aralıkta tam rasyonel aritmetik kullanıyor, zayıf ve güçlü bağlaşım uçlarını analitik olarak ele alıyoruz.
+**Tüm zincir uzunlukları ve bağlaşımlar için ortak bir pozitif alt sınır var mı?** Yan yana $N$ karenin oluşturduğu, uçları açık $1\times N$ şeridi $\eta=1$ için inceliyoruz. Bağ spinlerine üst sınır koymuyoruz. Her sabit $N$ için tüm $x=g_0^2>0$ değerlerinde $a\Delta_N\ge b_N>0$ elde ediyoruz. Zincir uzadıkça $b_N$ sıfıra yaklaşıyor. Tüm bağlaşımlarda üç kare için $a\Delta_3\ge 3/4$, dört kare için $a\Delta_4\ge 1/8$ elde ediyoruz.
 
-$27/16$ sınırı yalnızca bu iki kare için geçerli. Açık sınır koşullarına sahip sonlu üç boyutlu kutularda ayrı bir hesap $x\ge 5{,}75$ için $a\Delta\ge 13x/18$ sonucunu veriyor. Süreklilik limitinde kütle aralığı sorusu hâlâ açık.
+$x\ge 10/3$ olduğunda $a\Delta_N\ge 291x/400$ sınırı her $N$ için geçerli. Zayıf bağlaşımda $a\Delta_N\ge 1$ sonucunu zincir uzadıkça daralan $0<x\le 10^{-6}/N^4$ aralığında elde ediyoruz. Hem $N$’den hem de $x$’ten bağımsız pozitif bir alt sınır henüz kanıtlanmadı. Süreklilik limitinde kütle aralığı sorusu da açık.
 
 ## Kerr–Newman modlarını kuantum algoritmalarıyla bulmak neden zor?
 

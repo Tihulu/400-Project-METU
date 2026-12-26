@@ -2,9 +2,9 @@
   {
     "path": "2026/yang-mills-su2/SU2-Walkthrough.py",
     "group": "Lattice gauge theory",
-    "title": "The SU(2) lattice gap · Two coupled plaquettes",
-    "detail": "Check the 27/16 gap bound for two squares sharing a link at every positive coupling. Compare it with the strong-coupling bound for larger boxes.",
-    "steps": 15
+    "title": "The SU(2) lattice gap · Open plaquette chains",
+    "detail": "Check the all-coupling gap bounds for three and four plaquettes. Explore which bounds hold for every chain length and where the question remains open.",
+    "steps": 19
   },
   {
     "path": "2026/spectral-barriers/Spectral-Barriers.py",

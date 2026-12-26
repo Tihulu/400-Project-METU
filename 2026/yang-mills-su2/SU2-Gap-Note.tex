@@ -7,12 +7,12 @@
 \definecolor{cool}{HTML}{546779}
 \definecolor{fog}{HTML}{ECF6F4}
 \definecolor{warm}{HTML}{A14621}
-\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={The SU(2) lattice gap: two coupled plaquettes}}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={The SU(2) lattice gap: open plaquette chains}}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\sffamily\bfseries\color{teal}SU(2) \quad / \quad HAMILTONIAN LATTICE GAUGE THEORY}
-\fancyhead[R]{\small\sffamily\color{cool}RESEARCH NOTE \quad 03}
+\fancyhead[R]{\small\sffamily\color{cool}RESEARCH NOTE \quad 04}
 \fancyfoot[L]{\small\sffamily\color{cool}Working draft \enspace / \enspace 26 December 2026}
-\fancyfoot[R]{\small\sffamily\color{cool}Two coupled plaquettes \qquad \thepage}
+\fancyfoot[R]{\small\sffamily\color{cool}Open plaquette chains \qquad \thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
 \setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
@@ -29,10 +29,10 @@
 \newcommand{\smtext}[1]{{\small\color{cool}#1\par}}
 \raggedbottom
 \begin{document}\color{ink}
-\heading{01 \quad FINDING}{The SU(2) lattice gap on two coupled plaquettes}
+\heading{01 \quad FINDING}{The SU(2) lattice gap on open plaquette chains}
 \textbf{Çağıl Benibol} \enspace$\cdot$\enspace Department of Physics, University of Cologne
 
-Can an all-coupling estimate survive a shared link? For two open squares sharing an edge, yes. At $\eta=1$, pp.~11--14 give $\mathbf{a\Delta_2\ge 27/16}$ for every $x>0$ by an analytic comparison and 470 rational intervals. The analytic argument alone gives $9/7$. This geometry has fixed size.
+Does one positive bound hold for all couplings and all open chain lengths? This remains open. For each fixed length $N$ we obtain a positive all-coupling estimate. At $\eta=1$, pp.~16--21 give $a\Delta_N\ge291x/400$ for every $N$ at $x\ge10/3$, and $a\Delta_N>1$ when $0<x\le10^{-6}N^{-4}$.
 
 \panel{\textbf{Separate volume estimate.} In every finite open rectangular box of the three-dimensional cubic lattice containing a square, impose Gauss's law at every vertex, including the boundary. With no representation cutoff, pp.~2--5 and 7--8 give
 \[
@@ -54,7 +54,7 @@ $h_\eta(x)=\sqrt\eta\,h_1(x/\sqrt\eta)$. The threshold then becomes $23\sqrt2/4$
 \begin{center}\includegraphics[width=.94\linewidth]{figures/regimes.pdf}\end{center}
 \smtext{Figure 1. Lower estimates relative to the electric gap $3x/2$ for $\eta=1$. The two curves compare Eqs.~\eqref{sharp} and \eqref{improved}. Their starting points are sufficient conditions for the estimates, with no inference about a phase transition.}
 
-\textbf{Scope.} For \textbf{one isolated square} only, pp.~9--10 give $a\Delta\ge 2$ for every $x>0$ at $\eta=1$. The continuum question [1] stays open. Strong-coupling stability has precedents [3,4]. This draft has no external peer review or priority claim.
+\textbf{Short chains.} At $\eta=1$ the bounds at all couplings for $N=1,2,3,4$ are $2,\ 27/16,\ 3/4,\ 1/8$. The continuum question [1] stays open. See [3,4] for background. This working draft has no external peer review or priority claim.
 
 \newpage
 \heading{02 \quad FOURIER REPRESENTATION}{A Fourier norm anchored at one link}
@@ -536,4 +536,211 @@ A meaningful numerical follow-up should determine a reference length $r_0$ indep
 
 [7] NIST, \href{https://dlmf.nist.gov/18.9}{\emph{Digital Library of Mathematical Functions}, \S18.9}. Three-term recurrence for Gegenbauer polynomials.
 }
+\newpage
+\heading{16 \quad OPEN CHAINS}{What survives at arbitrary length?}
+Join $N$ squares in a straight row, with $3N+1$ links and $2N+2$ vertices. Keep all spins and enforce Gauss's law at every vertex. Throughout pp.~16--21 use $\eta=1$, $H_x=h_{\eta=1}(x)+2N/x$, and $\delta_N(x)=E_1(H_x)-E_0(H_x)$. The shift makes the potential nonnegative.
+
+\panel{For every fixed $N$ we find $\inf_{x>0}\delta_N(x)>0$. We also obtain
+$\lim_{x\downarrow0}\delta_N(x)=2\sqrt{2-\cos(\pi/(N+1))}$. The infimum of these limits is 2. A joint lower bound over \emph{both} $x$ and $N$ remains open.}
+
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(230,61)
+\linethickness{1.1pt}\color{teal}
+\multiput(15,11)(40,0){5}{\vector(1,0){40}}
+\multiput(15,51)(40,0){5}{\vector(1,0){40}}
+\put(15,11){\vector(0,1){40}}\put(215,11){\vector(0,1){40}}
+\color{warm}\linethickness{1.6pt}
+\multiput(55,11)(40,0){4}{\vector(0,1){40}}
+\color{ink}\small
+\multiput(15,11)(40,0){6}{\circle*{4}}\multiput(15,51)(40,0){6}{\circle*{4}}
+\put(28,28){$g_1$}\put(68,28){$g_2$}\put(108,28){$g_3$}
+\put(148,28){$g_4$}\put(188,28){$g_5$}
+\put(27,55){$U_1$}\put(27,-1){$D_1$}\put(-4,28){$W_0$}\put(218,28){$W_5$}
+\end{picture}
+\end{center}
+\smtext{Figure 4. At $N=5$ the four shared rungs (orange) join the two rails. Discarding their electric energy loses too much for a weak-coupling lower bound by subtraction (p.~19).}
+\topic{Which coordinates keep the gauge constraint?}
+Orient top and bottom rails $U_i,D_i$ to the right and rungs $W_j$ upward. Let $B_0=I$, $B_i=D_1\cdots D_i$. Transport each face back to the left end using
+\[
+ g_i=B_{i-1}W_{i-1}U_i W_i^{-1}D_i^{-1}B_{i-1}^{-1}.
+\]
+The bottom rails and rungs form a spanning tree. Setting them to the identity leaves $U_i=g_i$ with one simultaneous conjugation. Conditional on the tree, the $g_i$ have product Haar measure. Their relative axes are physical variables.
+
+Locally put $g_i=\exp(iq_i\cdot\sigma)$, $r_i=|q_i|$, $Q^2=\sum r_i^2$. For a covector $p_i$ the derivatives under left and right multiplication by $\exp(it\sigma_a)$ are $L_i p_i$ and $R_i p_i$, where $L_i,R_i=P_i+r_i\cot r_i(I-P_i)\mp[q_i]_\times$, respectively. Here $P_i$ is radial projection and $[q]_\times v=q\times v$. This follows by differentiating the Pauli exponential. At the tree frame the three groups of link derivatives give the rows of $F(q)p$,
+\[
+  L_i p_i,\qquad -R_i p_i+\sum_{j>i}(L_j-R_j)p_j,\qquad
+  L_{i+1}p_{i+1}-R_i p_i ,
+\]
+with zero exterior terms. The sum comes from the prefixes $B_{j-1}$. The exact kinetic form is $(x/8)\int|F\nabla f|^2d\mu$ because the Pauli matrices are twice the spin generators. 
+
+\topic{The limiting singlet oscillator}
+At $q=0$, $F_0^t F_0=M\otimes I_3$ with diagonal 4 and nearest off-diagonals $-1$ in $M$. Rescale $z=q/\sqrt{x}$. The limiting quadratic operator and mode spacings are
+\[
+ K=-\tfrac18\sum_{i,j}M_{ij}\nabla_{z_i}\cdot\nabla_{z_j}+|z|^2,
+ \qquad \omega_k=\sqrt{2-\cos(k\pi/(N+1))}.
+\]
+The sine transform gives $N$ three-vector modes. One quantum transforms as a vector. Two quanta of the slowest mode can contract to a scalar. The first two invariant levels are $\Lambda_0=\tfrac32\sum_k\omega_k$ and $\Lambda_1=\Lambda_0+2\omega_1$. The next page justifies this limit and quantifies the error.
+
+\newpage
+\heading{17 \quad LOCALIZATION}{How small must the coupling be?}
+\begingroup
+On $Q\le\rho\le1/2$, each $L_i,R_i$ differs from $I$ by at most $2r_i$. The three groups of errors in $F$ have norms at most $2\rho$, $(2+2\sqrt N)\rho$ and $4\rho$ by Cauchy--Schwarz on each prefix. Thus $\|F-F_0\|\le6\sqrt N\rho$. Since $2I\le M\le6I$, take relative error $d=5\sqrt N\rho<1$. The Haar density, up to a constant, satisfies $1-\rho^2/3\le\prod_i(\sin r_i/r_i)^2\le1$. The potential lies between $(1-\rho^2/12)Q^2/x$ and $Q^2/x$ locally, and above $4Q^2/(\pi^2x)$ globally. For functions supported in this ball the Rayleigh quotient is bounded below and above by that of the flat rescaled function times, respectively,
+\[
+ c_-=(1-\rho^2/3)(1-d)^2,\qquad c_+=(1+d)^2/(1-\rho^2/3).
+\]
+\topic{A lower excitation and an upper vacuum}
+Use the partition $\chi=\cos\alpha$, $\psi=\sin\alpha$, with $\alpha=0$ up to $\rho/2$ in $Q$, linear to $\pi/2$ at $\rho$, then constant. With $\tau=x/\rho^2$ the localization error is at most $C(1+d)^2\tau$, $C=3\pi^2/4$, by expanding the two kinetic forms. Require the rescaled $\chi f$ to be flat-orthogonal to the oscillator vacuum $\Phi_0$. This imposes one linear condition. The outer piece costs at least $1/(\pi^2\tau)$. For the vacuum trial use $\chi\Phi_0(q/\sqrt x)$. Its rescaled squared flat norm is at least $1-4\tau\langle |z|^2\rangle=1-2\tau\Lambda_0$ by oscillator dilation. The flat ground-state identity charges only the cutoff gradient. Thus for $5.2N\tau<1$,
+\[
+ E_1\ge\min\{c_-\Lambda_1,1/(\pi^2\tau)\}-C(1+d)^2\tau,\qquad
+ E_0\le c_+\left(\Lambda_0+\frac{C\tau}{1-5.2N\tau}\right).
+\]
+Take $\rho=1/(100N^{3/2})$ and $x\le w_N=10^{-6}N^{-4}$. Then $d=1/(20N)$, $\tau\le1/(100N)$, $\Lambda_0\le2.6N$ and $\Lambda_1<6.1N$. We have $c_-\ge1-.101/N$, $c_+\le1+.103/N$. The two additive errors are at most $.083/N$ and $.088/N$. Hence
+\[
+ \delta_N\ge 2(1-.101)-.204\cdot2.6-.083-.088=5483/5000 .
+\]
+For fixed $N$ take $\rho=x^{1/4}$. The lower estimates converge to $\Lambda_j$ for $j=0,1$ (omit the constraint for $j=0$). For the upper estimates cut off the first two invariant oscillator eigenfunctions. The rescaled inner radius diverges and the gradient is at most $\pi\sqrt\tau$. The Gram and form matrices converge by Gaussian decay, proving $E_j\to\Lambda_j$.
+
+\topic{A positive but length-dependent bound at every coupling}
+At time $8/x$ the free one-link heat kernel differs from 1 by at most $\sum_{n\ge1}(n+1)^2e^{-n(n+2)}\le4/(e^3-4)<1/4$. The potential lies in $[0,4N/x]$. Apply Feynman--Kac to the positive vacuum over the original links to bound its maximum/minimum ratio by $e^{32N/x^2}(5/3)^{3N+1}$. In the vacuum transform the numerator is bounded below by the squared minimum times the free energy form. Minimize over constants in the variance and bound it above by the squared maximum times the free variance. This costs the square of the ratio. The free physical gap is $3x/2$. Thus
+\[
+ \delta_N(x)\ge b_N(x)=\tfrac{3x}2 e^{-64N/x^2}(3/5)^{6N+2}.
+\]
+As $b_N$ increases, the small-$x$ result gives $\delta_N(x)\ge b_N(w_N)>0$ for every $x$. This constant contains $\exp(-64\cdot10^{12}N^9)$. Full details are in \texttt{chain/WEAK.md}.
+\endgroup
+
+\newpage
+\heading{18 \quad THREE AND FOUR SQUARES}{How far can the rotor comparison go?}
+\panel{For $N=3$ and $4$ we obtain $\delta_3\ge3/4$ and $\delta_4\ge1/8$ for every $x>0$. The argument uses a comparison of quadratic forms, analytic tails and 215 exact rational intervals. No spin cutoff is imposed on the physical Hamiltonian.}
+
+\topic{Dropping the interior rungs}
+For $N\ge3$ delete the positive Casimirs on the $N-1$ interior rungs. At each end the bivalent vertices force the rung and both neighboring rails to have equal Casimir. With $V$ the shifted potential and $C_e$ the link Casimir this gives
+\[
+ H_x\ge H_{\rm drop}=\tfrac12(H_U+H_D),\qquad
+ H_U=\tfrac{x}{2}\sum_i(2+\mathbf 1_{\{1,N\}}(i))C_{U_i}+V .
+\]
+Use $D_i$ in place of $U_i$ for $H_D$. In the tree frame of p.~16 the first operator is a sum of rotors restricted to simultaneous singlets. For the second use the opposite tree. With $y=\tr(g)/2$ and $C=-\Delta_{S^3}/4$, each rotor has the form
+\[
+ h_q=-\tfrac{qx}{2}\Delta_{S^3}+\tfrac2x(1-y),\qquad
+ q=\begin{cases}3/4&\text{end},\\1/2&\text{interior}.\end{cases}
+\]
+Both sums have the same product vacuum because the positive radial factors depend only on the face traces. On its orthogonal complement both are bounded below by the same first excited singlet energy. By min--max that energy bounds $E_1(H_x)$ from below. As on p.~11, one radial promotion or at least two nonzero angular momenta are required. The centrifugal term increases with angular momentum.
+
+For $E_0(H_x)$ use the product of $q=1$ radial vacua. Mixed rung terms integrate to zero since $\int\phi X_{\rm rung}\phi\,dU_i$ differentiates half a constant norm. The diagonal terms give $E_0(H_x)\le N e^1_{0,0}$, where $e^q_{\ell,n}$ denotes an individual rotor level.
+
+\topic{The range $0<x\le1/16$}
+Factor $(1-y^2)^{\ell/2}$ as on p.~12, leaving $w=(1-y^2)^{\ell+1/2}$ and free cost $\ell(\ell+2)$. Since $[(1-y^2)w]'=-(2\ell+3)yw$, the remaining kinetic cost is at least $(2\ell+3)^2 m^2/[4(1-m^2)]$ for mean $m$ of $y$. Use the last inequality of p.~13 for $1/(1-m^2)$ and arithmetic--geometric mean. For $\ell=0,1$ this gives
+\[
+ e^q_{\ell,0}\ge (2\ell+3)\sqrt{q/2}-27qx/32 .
+\]
+The determinant estimate on pp.~12--13, scaled by $h_q(x)=\sqrt q\,h_1(\sqrt q x)$ in rotor notation, gives $e^q_{0,0}+e^q_{0,1}\ge5\sqrt{2q}-51qx/16$. Subtract the upper trial $3\sqrt{q/2}-7qx/12$ for $e^q_{0,0}$. Relative to the ground \emph{lower estimate} the radial increment is $2\sqrt{2q}-169qx/96$. Thus either allowed promotion pattern adds at least $2-169x/192$ to the base estimate.
+
+\newpage
+\heading{19 \quad THE LENGTH THRESHOLD}{Why the fifth square matters}
+Adding the estimates on p.~18 and subtracting the full vacuum trial gives, for $0<x\le1/16$,
+\[
+ \delta_N\ge 3\sqrt{3/2}+\tfrac32(N-2)+2-\tfrac{3N}{\sqrt2}
+ +\left(\tfrac{7N}{12}-\tfrac{27(N+1)}{64}-\tfrac{169}{192}\right)x .
+\]
+For $N=3,4$ the minimum of this expression occurs at the right endpoint. Using $1.224744<\sqrt{3/2}$ and $\sqrt2<1.414214$ gives respective lower bounds exceeding $0.759$ and $0.147$.
+
+\topic{Between $1/16$ and $10/3$}
+Use the scaled Jacobi matrices of p.~14 for $xh_q$. For a cell $[l,u]$ take the corrected 32-dimensional heads at $l$ with the infinite tail above $ql^2(32+\ell)(34+\ell)/2$. Write $(a,b,c)$ for the lower thresholds of the end modes $(0,0),(0,1),(1,0)$ and $(i,j,k)$ for their interior counterparts. The uncorrected radial head at $u$ gives the $q=1$ trial upper threshold $v$. Monotonicity of the scaled energies gives
+\[
+\begin{aligned}
+ x\delta_N&\ge2a+(N-2)i-Nv\\
+ &\quad+\min\{b-a,\ j-i,\ 2(c-a),\ c-a+k-i,\ 2(k-i)\}.
+\end{aligned}
+\]
+Omit the last option at $N=3$, which has only one interior site. Each difference replaces a base term in a sum of lower thresholds. Divide the positive right side by $u$. The result is affine in $N$ for $N\ge4$. Using both length endpoints suffices.
+
+\texttt{chain/rails.csv} covers the interval with 215 cells. Forward determinant counts and independent reverse rational elimination give minima $539063/717824$ for $N=3$ and $199907/1435648$ for $N=4$. The minimum at the largest allowed lengths is $725681/5734400$. Together with p.~20 this extends the $1/8$ bound as follows.
+\begin{center}
+\begin{tabular}{lrrrrrrr}\toprule
+Length up to & 5 & 6 & 10 & 20 & 40 & 80 & arbitrary\\
+Sufficient $x$ from & $5/8$ & $1$ & $3/2$ & $2$ & $5/2$ & $3$ & $10/3$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\topic{An obstruction even with exact energies}
+An interior radial promotion of the comparison product is the same vector in either frame. Use this and the common vacuum as a trial plane. The $N=1$ limit with rotor energy scaled by $\sqrt q$ bounds the dropped excitation. The chord of the square root on $[1,3]$ bounds the full vacuum since the mode cosines sum to zero. Thus
+\[
+\begin{aligned}
+ \limsup_{x\downarrow0} E_1(H_{\rm drop})&\le3\sqrt{3/2}+\tfrac32(N-2)+2,\\
+ \lim_{x\downarrow0} E_0(H_x)&\ge 3N(1+\sqrt3)/4 .
+\end{aligned}
+\]
+The second right side exceeds the first by more than $0.07$ at $N=5$ and the difference grows. At each fixed $N\ge5$ this subtraction fails near zero even with the exact vacuum. The actual gap has the positive limit on p.~16. See \texttt{chain/RAILS.md}.
+
+\newpage
+\heading{20 \quad ANY FINITE LENGTH}{A stronger estimate for one row}
+\begingroup
+Use the Fourier conventions and channel estimates of pp.~2--4 and 7. Maximize $M_i,N_i$ separately on vertical rungs $V$ and horizontal rails $H$. For $u_0=t\sum_p\chi_p$, $t=2/(3x^2)$, both rung norms are at most $A=24t=16/x^2$ and both rail norms at most $A/2$. In the equation $w=F(u_0+w,u_0+w)$ bound the components $(M_V,M_H,N_V,N_H)$ of $w$ by $zR$, where
+\[
+ R=(r,d,b,c)=(17/25,87/200,57/100,9/25),\quad m=(b+c)/2=93/200 .
+\]
+
+\topic{Counting where a gradient can act}
+A spin-$1/2$ rung needs at least $3/4$ of rail energy at each endpoint. Each rail meets at most two such endpoints. The total half-spin rung energy is therefore bounded by the rail energy. For a first input block with gradient spin $j$ and a second input with spin $k$, divide the cost by $c_j/6$. By p.~7 the remaining weight is at most $\theta_k$. For $j\ge1$ the second moment improves this by $1/\sqrt2$ since $c_j\ge2$ and $\theta_k^2\ge12c_k$. If $k=1/2$ the exact factor is $2/(2j+1)$.
+\begin{center}
+\begin{tabular}{lcccc}\toprule
+Second input & Half-spin rung & Other rung & Rail & Weighted mean at most\\\midrule
+$u_0$ & $A$ & $2A/3$ & $A/2$ & $3A/4$\\
+Correction at $z=1$ & $b$ & $b/\sqrt2$ & $c$ & $m$\\\bottomrule
+\end{tabular}
+\end{center}
+The mean weights are first-block Casimirs. Pair the half-spin rung energy with an equal rail energy. For $N_i$ outputs multiply the mean bound by $\beta=71/78$, using p.~7 on half-spin rungs and rails. On other rungs $2/3\le3\beta/4$ and $b/\sqrt2\le\beta m$ already suffice.
+
+Charge the first block if it contains the output anchor. Otherwise charge the second, excluding the anchor as gradient link. An anchored square then has one rung and two rails left for a rung anchor, or two rungs and one rail for a rail anchor. The linear and quadratic $M$ coefficients, with the two orders included, are
+\[
+ L=\tfrac A3\left(\tfrac{3r}4+\tfrac{b+2c}4,\ \tfrac{3d}4+\tfrac{2b+c}8\right),\qquad
+ Q=\tfrac m3(r,d).
+\]
+For $F(u_0,u_0)$ the ordered costs in units of $t^2$ are $(18,6,12,12)$ on rungs and $(9,0,12,12)$ on rails. These count equal squares, distinct squares sharing the anchor, then distinct squares sharing another link of output spin 0 or 1. Their $N_i/M_i$ factors are $2/3,32/39,2/3,6/13$. Put $B=A^2/12$, $S=B(1,11/16)$, $T=B(33/52,127/312)$.
+
+\topic{Contraction and excitation}
+The majorant is $q(z)=(S+Lz+Qz^2,T+\beta Lz+\beta Qz^2)$. At $A_*=36/25$ one checks $q(1)<R$ and $\max_i q_i'(1)/R_i=54173/55575$. For $A\le A_*$, $z=(A/A_*)^2$ gives $q(z)\le zR$ by scaling. As on p.~5 the positive vacuum exists, and the unanchored gradient costs at most $(3A/4+mz)\nf{Df}/6$. For a nonconstant excitation quotient $f$, projecting $(D-\lambda)f=2\Gamma(f,u_0+w)$ off the Haar constant gives $(1-\lambda/3)\nf{Df}\le(3A/4+mz)\nf{Df}/3$. Here $\lambda=2\delta_N/x$. Hence
+\[
+ \boxed{x\ge10/3\quad\Longrightarrow\quad\delta_N(x)\ge
+ \tfrac x2\left[3-\tfrac{12}{x^2}-\tfrac{93}{200}\left(\tfrac{100}{9x^2}\right)^2\right]
+ \ge\tfrac{291}{400}x.}
+\]
+The estimate cannot simply be continued down to zero. For the true vacuum logarithm $u$, integrating its equation and applying Plancherel gives
+\[
+ N(4/x^2-3\sqrt2/x+7/6)\le\int\Gamma(u,u)\le N[N_V(u)+N_H(u)]^2/96
+\]
+for $x\le\sqrt2$ by the product trial and $\theta_j^2\ge12c_j$. Thus even the mean of these two norms exceeds 3 for $x\le6/5$. See \texttt{chain/STRONG.md} for details.
+\endgroup
+
+\newpage
+\heading{21 \quad SPECTRAL CHECK}{Length and spin resolution}
+\begin{center}
+\begin{tabular}{rrrrrr}\toprule
+$N$ & $2^N$ states & Projected gap & $N$ & $2^N$ states & Projected gap\\\midrule
+1 & 2 & 2.50000000 & 12 & 4,096 & 2.29228124\\
+2 & 4 & 2.39461092 & 16 & 65,536 & 2.28798799\\
+4 & 16 & 2.33562920 & 18 & 262,144 & 2.28670744\\
+8 & 256 & 2.30223737 & 20 & 1,048,576 & 2.28574859\\\bottomrule
+\end{tabular}
+\end{center}
+\smtext{At $x=1$, with a cutoff $J=1/2$ on every link. The grid in \texttt{chain/length.csv} has 126 rows up to $N=18$. The $N=20$ run is a separate check at this coupling. At $N=4$ raising $J$ to $5/2$ changes the gap to $2.03535581$, a larger effect than going from four to twenty faces at $J=1/2$.}
+
+\topic{Why a small cutoff is misleading at weak coupling}
+With $s_i=2j_{U_i}\in\{0,1\}$ and $s_0=s_{N+1}=0$, Gauss's law fixes the lower rails to the same bits and the rungs to $s_i\oplus s_{i+1}$. The projected trace sum $W$ flips bit $i$ with amplitude $2^{-s_{i-1}-s_{i+1}}$ by the corner contractions. Its graph is a connected hypercube, so its two largest eigenvalues have positive difference $\gamma_N$ by Perron--Frobenius. Min--max applied to $xh=x^2D/2-W$ gives
+\[
+ |x\delta_{N,1/2}(x)-\gamma_N|\le3(3N+1)x^2/8 .
+\]
+At fixed $N$ this projected gap diverges as $x\downarrow0$ while the full gap tends to the finite oscillator value. The spectral grid cannot certify a lower bound.
+
+\topic{A uniform upper check with all spins}
+For $0<x\le\sqrt2$ the product trial gives $E_0\le NC(x)$, $C(x)=3/\sqrt2-7x/12$. In the vacuum choose a link of least mean Casimir $c_e\le 2NC(x)/[(3N+1)x]$ and an incident face angle $\theta$. At fixed other links the face variable is an isometric change of that link. Take the vacuum norm over all remaining variables and axes, absorbing normalization into $F(\theta)$. Then $u=\sin\theta\,F$ has unit norm in $d\theta$ and vanishes at both ends. Differentiating the norm and integrating by parts gives
+\[
+ \int|u'|^2=1+\int\sin^2\theta\,|F'|^2\le1+4c_e,\qquad
+ {\rm Var}(\theta)\int|u'|^2\ge1/4 .
+\]
+The centered angle times the vacuum is a singlet trial. Its angle gradient costs $1/4$ on each of four links. The vacuum transform gives $\delta_N\le x/[2\,{\rm Var}(\theta)]\le 2x+16NC(x)/(3N+1)\le8\sqrt2-10x/9$. See \texttt{chain/LENGTH.md}.
+
+\panel{\textbf{Remaining question.} A sequence with $\delta_N\to0$ would require unbounded length and, eventually, $10^{-6}N^{-4}<x<10/3$. Can one control the excitation relative to the interacting vacuum throughout this region? The strip always stays one square wide. No continuum mass in four dimensions follows from these estimates.}
+
+\smtext{Related work on finite-cutoff chains and spin resolution includes \href{https://doi.org/10.1038/s42005-025-02298-5}{\emph{Entanglement properties of SU(2) gauge theory}}, Commun. Phys. (2025). The comparisons and numerical values above come from the present calculation.}
 \end{document}

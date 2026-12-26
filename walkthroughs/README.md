@@ -4,11 +4,11 @@
 
 [Search all studies](https://tihulu.github.io/400-Project-METU/source-code/) · [Project home](https://tihulu.github.io/400-Project-METU/) · [Source archive](https://github.com/Tihulu/400-Project-METU/archive/refs/heads/main.zip)
 
-This collection contains **42 paired studies and 508 executed code cells**. Each pair has the same Python operations, comments, equations and explanations. The notebook keeps the outputs. The Python file uses `# %%` cell markers and `# %% [markdown]` sections so it works as a script or as a sequence of cells in an editor.
+This collection contains **42 paired studies and 512 executed code cells**. Each pair has the same Python operations, comments, equations and explanations. The notebook keeps the outputs. The Python file uses `# %%` cell markers and `# %% [markdown]` sections so it works as a script or as a sequence of cells in an editor.
 
 Start with [the four-qubit ground state](study/Ground-State-Energy.ipynb) for the original question. For the Kerr–Newman search, open [Spectral Barriers](2026/spectral-barriers/Spectral-Barriers.ipynb). The latter builds the radial and angular matrices, evaluates the filter, follows the count-based update and checks the conditional cost bound.
 
-[The SU(2) lattice gap · Two coupled plaquettes](2026/yang-mills-su2/SU2-Walkthrough.ipynb) checks 470 intervals with exact rational arithmetic and examines the weak and strong coupling limits. The [15-page draft](../2026/yang-mills-su2/SU2-Gap-Note.pdf) derives $a\Delta_2\ge 27/16$ for two squares at every $x=g_0^2>0$ with $\eta=1$. Its separate estimate for finite open three-dimensional boxes requires $x\ge5.75$. The continuum mass gap remains open.
+[The SU(2) lattice gap · Open plaquette chains](2026/yang-mills-su2/SU2-Walkthrough.ipynb) follows an open $1\times N$ strip at $\eta=1$. The [21-page draft](../2026/yang-mills-su2/SU2-Gap-Note.pdf) gives a positive lower bound $b_N$ for every $x=g_0^2>0$ at each fixed $N$. The 19 steps examine the all-spin estimates $a\Delta_3\ge 3/4$ and $a\Delta_4\ge 1/8$, then compare bounds for longer chains. For every $N$, $a\Delta_N\ge 291x/400$ when $x\ge 10/3$, and $a\Delta_N\ge 1$ when $0<x\le 10^{-6}/N^4$. The bound $b_N$ tends to zero with length. A positive bound independent of both $N$ and $x$ remains unproved. The continuum mass gap is also open.
 
 ## Run locally
 
@@ -47,7 +47,7 @@ The tested stack uses Qiskit 2.2.3 and Aer 0.17.2. The exact archived noisy hist
 
 | Study and calculation | Steps | Notebook | Script |
 |---|---:|---|---|
-| **The SU(2) lattice gap · Two coupled plaquettes** · Check the 27/16 gap bound for two squares sharing a link at every positive coupling. Compare it with the strong-coupling bound for larger boxes. | 15 | [Open](2026/yang-mills-su2/SU2-Walkthrough.ipynb) | [Python](2026/yang-mills-su2/SU2-Walkthrough.py) |
+| **The SU(2) lattice gap · Open plaquette chains** · Check the all-coupling gap bounds for three and four plaquettes. Explore which bounds hold for every chain length and where the question remains open. | 19 | [Open](2026/yang-mills-su2/SU2-Walkthrough.ipynb) | [Python](2026/yang-mills-su2/SU2-Walkthrough.py) |
 
 ## Black hole ringdown
 

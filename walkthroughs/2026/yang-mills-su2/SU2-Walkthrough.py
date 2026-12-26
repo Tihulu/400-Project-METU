@@ -1,9 +1,11 @@
 # %% [markdown]
-# # The SU(2) lattice gap · Two coupled plaquettes
+# # The SU(2) lattice gap · Open plaquette chains
 #
-# How much energy is required to excite the vacuum as an open lattice grows? How does the answer change when we reduce the spacing? This walkthrough compares small-matrix simulations with the analytic arguments in the [15-page working draft](https://github.com/Tihulu/400-Project-METU/blob/main/2026/yang-mills-su2/SU2-Gap-Note.pdf). Start inside the extracted project or repository. We recompute the small examples and all rational interval checks, and read the larger spectral scans from the bundled tables.
+# Can one positive number bound the excitation gap of every open $1\times N$ strip at every coupling? The [21-page working draft](https://github.com/Tihulu/400-Project-METU/blob/main/2026/yang-mills-su2/SU2-Gap-Note.pdf) gives partial answers. Start inside the extracted project or repository. We recompute small examples, check rational certificates and read larger spectral scans from the bundled tables.
 #
-# **Three scopes.** For $x=g_0^2\ge 23/4=5.75$ and the coefficient $\eta=1$, the draft derives $a\Delta_\Lambda\ge13x/18$ on all finite rectangular open boxes of the three-dimensional cubic lattice containing a square. Two fixed geometries admit separate comparisons for **every** $x>0$. The bounds are $a\Delta_\square\ge2$ for one isolated square and $a\Delta_2\ge27/16$ for two squares sharing a link. These estimates use the full tower of link spins. A positive mass gap in the continuum remains open.
+# **Fixed lengths.** Write $x=g_0^2$ and $\delta_N=a\Delta_N$ with $\eta=1$. For $N=1,2,3,4$ the respective lower bounds are $2,27/16,3/4,1/8$ for every $x>0$. Every fixed finite length also admits an explicit positive bound that deteriorates as $N$ grows.
+#
+# **Growing strips.** Pages 16–21 give bounds without a spin cutoff for all lengths at $x\ge10/3$ and for $0<x\le10^{-6}N^{-4}$, with additional estimates for lengths through 80. The joint infimum over $N$ and $x$ remains open. For general rectangular open boxes containing a square in the three-dimensional cubic lattice, the draft obtains $a\Delta_\Lambda\ge13x/18$ at $x\ge23/4$. The continuum question requires a separate scaling argument.
 
 # %%
 # Locate the full study from a notebook, the standalone script or the paired catalogue.
@@ -18,7 +20,8 @@ candidates = (p / sub for p in (start, *start.parents)
               for sub in (".", "2026/yang-mills-su2", "yang-mills-su2"))
 source = next((p for p in candidates if (p / "refined.py").is_file()
                and (p / "one_loop" / "certificate.py").is_file()
-               and (p / "two_loop" / "certify_pair.py").is_file()), None)
+               and (p / "two_loop" / "certify_pair.py").is_file()
+               and (p / "chain" / "rails.py").is_file()), None)
 if source is None:
     raise FileNotFoundError("Extract the entire SU(2) project or open the complete repository.")
 os.chdir(source)
@@ -355,8 +358,100 @@ for step in [0,1,2,4,8,16]:
     print(f'{ratio:10.6g} {z:14.6f} {bound.minimum_norm(z,2):18.5f}          {refined.refined_bound(z,2) is not None}')
 
 # %% [markdown]
-# ## 15 · Interpretation
+# ## 15 · How far can we go by keeping the two rails?
 #
-# A finite positive mass in physical units would have $a\Delta\to0$ as $a\to0$. The relevant lower bound is $a\Delta\ge a C_{\rm phys}$ for a fixed $C_{\rm phys}>0$ along a renormalized sequence of growing physical boxes. The strong-coupling threshold excludes that trajectory. The one- and two-square systems both shrink with the spacing. Their all-coupling estimates cannot be added to obtain a lower bound on a larger lattice.
+# An open strip has two horizontal rails and $N+1$ vertical rungs. Drop the nonnegative electric terms of the interior rungs. Gauss's law at the ends gives rotor coefficients $q=3/4$ for the end squares and $q=1/2$ for interior squares. The two rail comparisons share a radial product vacuum. An excitation can change one radial level or carry angular momentum on at least two squares to form a singlet.
 #
-# The cube example shows why a high overlap inside a spin cutoff is insufficient. A useful next test would control the reference operator and the effect of its residual on coupled squares as their number increases. A physical extrapolation also needs an independent scale measurement. This walkthrough assigns no mass in GeV.
+# Subtract a product trial upper bound on the full vacuum energy from the lower bound on the first excited energy. For $0<x\le1/16$ an analytic estimate works for $N=3,4$. On $[1/16,10/3]$ the script verifies each rational interval, including the infinite spin tail. For $N\ge4$ the resulting expression is affine in $N$ on each interval, so checking both length endpoints suffices. Section 17 handles $x\ge10/3$ and completes the all-coupling bounds $\delta_3\ge3/4$ and $\delta_4\ge1/8$.
+
+# %%
+# Verify the exact interval witnesses and the analytic small-x estimates.
+from chain import rails
+
+n_cells, (floor3, floor4, floor_last) = rails.verify(rails.read())
+assert n_cells == 215
+assert min(rails.short_tail(3), floor3) >= Q(3, 4)
+assert min(rails.short_tail(4), floor4, floor_last) >= Q(1, 8)
+print("Rational intervals checked", n_cells)
+print("N   x <= 1/16    minimum on [1/16, 10/3]   (rounded bounds)")
+for n, value in [(3, floor3), (4, floor4)]:
+    print(f"{n}   {float(rails.short_tail(n)):9.6f}    {float(value):9.6f}")
+print("Additional lengths with gap >= 1/8, through x =", rails.STOP)
+for (_, previous_max), (start_x, largest) in zip(rails.STEPS, rails.STEPS[1:]):
+    print(f"N = {previous_max+1:2} to {largest:2}    from x = {start_x}")
+
+# %% [markdown]
+# ## 16 · What survives at very weak coupling?
+#
+# Shift the Hamiltonian by $2N/x$ and expand near the identity. The normal frequencies are $\omega_k=\sqrt{2-\cos(k\pi/(N+1))}$. One quantum transforms as a vector. Two quanta in the lowest mode can form a singlet, giving $\lim_{x\downarrow0}\delta_N(x)=2\omega_1$ at fixed $N$. Localization errors give the explicit estimate $\delta_N\ge5483/5000$ for $x\le w_N=10^{-6}N^{-4}$.
+#
+# Above $w_N$ the heat-kernel estimate $b_N(x)=(3x/2)e^{-64N/x^2}(3/5)^{6N+2}$ increases with $x$. Together the two arguments give a positive all-coupling bound $b_N(w_N)$ for each $N$. Its natural logarithm shows why it cannot give a positive constant independent of length. The logarithms and oscillator values below are rounded.
+
+# %%
+# Check the rational losses and display the fixed-N limits beside the all-x bounds.
+from chain import weak
+
+assert weak.margins()["gap"] == Q(5483, 5000) > 1
+print(" N    weak endpoint    fixed-N gap limit     log(all-x lower bound)")
+for n in (1, 2, 3, 4, 5, 10, 18, 80):
+    lo, hi = weak.oscillator_levels(n)
+    assert np.isclose(hi - lo, weak.limiting_gap(n))
+    assert weak.threshold(n) == Q(1, 10**6 * n**4)
+    print(f"{n:2}    {float(weak.threshold(n)):13.6e}    {hi-lo:17.9f}    {weak.log_floor(n):22.8e}")
+
+# %% [markdown]
+# ## 17 · A strong-coupling bound independent of length
+#
+# Each rung touches at most two plaquettes and each rail link touches one. Tracking their contributions separately gives $A=16/x^2$ and a four-component bound on the vacuum correction. Positive radius margins keep the map inside the chosen region. Positive derivative margins give contraction. The analytic comparison extends the endpoint check to every $x\ge10/3$.
+#
+# This gives $\delta_N(x)\ge291x/400$ for every finite open strip in this range. The full expression retains the decrease of the correction terms with increasing $x$ and gives a stronger estimate at $x=4$.
+
+# %%
+# Verify the endpoint and evaluate the stronger rational expression at x = 4.
+from chain import strong
+
+image, derivative = strong.endpoint_checks()
+assert min(image + derivative) > 0
+assert strong.X_MIN == rails.STOP == Q(10, 3)
+assert strong.exact_bound(strong.X_MIN) == strong.SLOPE * strong.X_MIN == Q(97, 40)
+assert strong.exact_bound(4) == Q(7001, 1728) > 4 * strong.SLOPE
+print("Smallest radius and derivative margins", min(image), min(derivative))
+for z in (strong.X_MIN, 4):
+    print(f"x = {str(z):>4}    linear bound {strong.SLOPE*z}    full bound {strong.exact_bound(z)}")
+
+# %% [markdown]
+# ## 18 · What breaks at five squares?
+#
+# Compare the shifted energies as $x\downarrow0$. One radial excitation on an interior square gives an upper estimate $U_N=3\sqrt{3/2}+3(N-2)/2+2$ for the limiting first excited energy after dropping the interior rungs. The full vacuum energy tends to $\frac32\sum_k\omega_k\ge L_N=3N(1+\sqrt3)/4$ by the chord bound for the square root. Already $L_5>U_5$ and the difference grows with $N$. Even knowing the full vacuum exactly would leave the dropped operator's first excited energy too low to certify a positive gap by this subtraction.
+#
+# The length scan keeps those rungs but projects the links to $J=1/2$. Each plaquette contributes a binary label, giving $2^N$ states. We check the stored energies, dimensions and residuals at seven couplings through $N=18$. The residuals measure accuracy inside that projection. They give no bound on the omitted spin sectors.
+
+# %%
+# Prove the sign by rational bounds, then inspect an independent projected scan.
+sqrt3_low, sqrt_three_halves_high = Q(1732, 1000), Q(1225, 1000)
+assert sqrt3_low**2 < 3 and sqrt_three_halves_high**2 > Q(3, 2)
+slope_low = 3 * (1 + sqrt3_low) / 4 - Q(3, 2)
+at_five = 5 * slope_low + 1 - 3 * sqrt_three_halves_high
+assert at_five > 0 and slope_low > 0
+print("Lower bounds on L5 - U5 and its increase per square", at_five, slope_low)
+
+length_rows = table("chain/length.csv")
+samples = {(int(row["plaquettes"]), float(row["x"])): row for row in length_rows}
+couplings = (0.5, 0.75, 1, 1.125, 1.25, 1.5, 2)
+assert len(samples) == len(length_rows) == 18 * len(couplings)
+assert set(samples) == {(n, z) for n in range(1, 19) for z in couplings}
+for (n, z), row in samples.items():
+    assert float(row["jmax"]) == 0.5 and int(row["states"]) == 2**n
+    assert all(0 <= float(row[key]) < 1e-9 for key in ("residual0", "residual1"))
+    assert abs(float(row["aE1"]) - float(row["aE0"]) - float(row["aGap"])) < 1e-12
+print(" N     states     J = 1/2 projected gap at x = 1")
+for n in (1, 2, 3, 4, 5, 8, 12, 16, 18):
+    row = samples[n, 1]
+    print(f"{n:2}   {int(row['states']):8}     {float(row['aGap']):.10f}")
+
+# %% [markdown]
+# ## 19 · Interpretation
+#
+# **Every fixed $N$ has $\inf_{x>0}\delta_N(x)>0$.** Taking weak coupling first also gives $\inf_N\lim_{x\downarrow0}\delta_N(x)=2$. Neither result settles $\inf_{N,x>0}\delta_N(x)>0$. For unbounded lengths the remaining region is $10^{-6}N^{-4}<x<10/3$. A proof there must control the gap while retaining enough of the shared-link energy. The failed subtraction at $N=5$ diagnoses a limitation of the comparison. It gives no evidence that the physical gap closes.
+#
+# A finite positive mass in physical units would have $a\Delta\to0$ as $a\to0$. The relevant lower bound is $a\Delta\ge a C_{\rm phys}$ for a fixed $C_{\rm phys}>0$ along a renormalized sequence of growing physical boxes. A strip stays one square wide, and the strong-coupling threshold excludes the weak-coupling trajectory. The cube residuals on page 15 also show why a large overlap at finite spin cutoff is insufficient. No continuum mass or scale in GeV follows from these calculations.
