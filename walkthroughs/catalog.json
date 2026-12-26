@@ -1,5 +1,12 @@
 [
   {
+    "path": "2026/yang-mills-su2/SU2-Walkthrough.py",
+    "group": "Lattice gauge theory",
+    "title": "The SU(2) lattice gap",
+    "detail": "Test the Yang–Mills mass gap at strong coupling, split the vacuum and compare a single square with larger lattices.",
+    "steps": 12
+  },
+  {
     "path": "2026/spectral-barriers/Spectral-Barriers.py",
     "group": "Black hole ringdown",
     "title": "Kerr–Newman spectral barriers",

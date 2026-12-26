@@ -1,12 +1,14 @@
-# Black hole physics and quantum algorithms
+# Black holes, lattice gauge theory and quantum algorithms
 
-**Çağıl Benibol** · Department of Physics, University of Cologne, Germany · 17 December 2026
+**Çağıl Benibol** · Department of Physics, University of Cologne, Germany · 2026
 
 [Search all studies](https://tihulu.github.io/400-Project-METU/source-code/) · [Project home](https://tihulu.github.io/400-Project-METU/) · [Source archive](https://github.com/Tihulu/400-Project-METU/archive/refs/heads/main.zip)
 
-This collection contains **41 paired studies and 493 executed code cells**. Each pair has the same Python operations, comments, equations and explanations. The notebook keeps the outputs. The Python file uses `# %%` cell markers and `# %% [markdown]` sections so it works as a script or as a sequence of cells in an editor.
+This collection contains **42 paired studies and 505 executed code cells**. Each pair has the same Python operations, comments, equations and explanations. The notebook keeps the outputs. The Python file uses `# %%` cell markers and `# %% [markdown]` sections so it works as a script or as a sequence of cells in an editor.
 
-Start with [the four-qubit ground state](study/Ground-State-Energy.ipynb) for the original question. For the latest result, open [Spectral Barriers](2026/spectral-barriers/Spectral-Barriers.ipynb). The latter builds the radial and angular matrices, evaluates the filter, follows the count-based update and checks the conditional cost bound.
+Start with [the four-qubit ground state](study/Ground-State-Energy.ipynb) for the original question. For the Kerr–Newman search, open [Spectral Barriers](2026/spectral-barriers/Spectral-Barriers.ipynb). The latter builds the radial and angular matrices, evaluates the filter, follows the count-based update and checks the conditional cost bound.
+
+[The SU(2) lattice gap](2026/yang-mills-su2/SU2-Walkthrough.ipynb) explores a separate question in pure Yang–Mills theory. The [working draft](../2026/yang-mills-su2/SU2-Gap-Note.pdf) gives a strong-coupling bound in lattice units. The physical continuum gap remains open.
 
 ## Run locally
 
@@ -28,6 +30,7 @@ To run the same calculation in a terminal, choose the Python file in the same ro
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
 export QISKIT_PARALLEL=FALSE
 python walkthroughs/2026/spectral-barriers/Spectral-Barriers.py
+python walkthroughs/2026/yang-mills-su2/SU2-Walkthrough.py
 ```
 
 The tested stack uses Qiskit 2.2.3 and Aer 0.17.2. The exact archived noisy histograms in the ringdown study can change with newer versions. The default paths use local calculations and simulators. No account is needed. The optional hardware example in the basis tutorial is disabled. None of these reruns submitted a hardware job.
@@ -39,6 +42,12 @@ The tested stack uses Qiskit 2.2.3 and Aer 0.17.2. The exact archived noisy hist
 - Five pilots rerun representative trajectories. Their original production code, data, seeds and logs are included in [the pilot archives](pilots/archives/). The three historical reconstructions use modern offline calculations to explain the earlier experiments and corrections. The historical research snapshots and third-party reference packages in the repository remain unchanged.
 - The 2022 and 2026 studies use different physical models. The particle energy, Hawking spectrum and quasinormal-mode frequencies answer different questions. The charged black hole examples use separated equations and simulations. They establish no end-to-end quantum advantage.
 
+
+## Lattice gauge theory
+
+| Study and calculation | Steps | Notebook | Script |
+|---|---:|---|---|
+| **The SU(2) lattice gap** · Test the Yang–Mills mass gap at strong coupling, split the vacuum and compare a single square with larger lattices. | 12 | [Open](2026/yang-mills-su2/SU2-Walkthrough.ipynb) | [Python](2026/yang-mills-su2/SU2-Walkthrough.py) |
 
 ## Black hole ringdown
 

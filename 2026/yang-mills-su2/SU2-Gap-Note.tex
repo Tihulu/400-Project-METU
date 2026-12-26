@@ -1,0 +1,382 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,graphicx,fancyhdr,microtype,hyperref}
+\definecolor{ink}{HTML}{172F46}
+\definecolor{teal}{HTML}{006F63}
+\definecolor{cool}{HTML}{546779}
+\definecolor{fog}{HTML}{ECF6F4}
+\definecolor{warm}{HTML}{A14621}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={A strong-coupling bound for the SU(2) lattice gap}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{teal}SU(2) \quad / \quad HAMILTONIAN LATTICE GAUGE THEORY}
+\fancyhead[R]{\small\sffamily\color{cool}RESEARCH NOTE \quad 02}
+\fancyfoot[L]{\small\sffamily\color{cool}Working draft \enspace / \enspace 26 December 2026}
+\fancyfoot[R]{\small\sffamily\color{cool}Vacuum splitting \qquad \thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\newcommand{\heading}[2]{\par{\color{teal}\sffamily\small\bfseries #1}\par
+{\color{ink}\sffamily\bfseries\LARGE #2\par}\vspace{4pt}}
+\newcommand{\topic}[1]{\par\vspace{3pt}{\sffamily\bfseries\large\color{teal}#1}\par\nopagebreak}
+\newcommand{\panel}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\endgroup\par}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\nf}[1]{\left\lVert #1\right\rVert_{\cA}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\su}{\mathrm{SU}(2)}
+\newcommand{\smtext}[1]{{\small\color{cool}#1\par}}
+\raggedbottom
+\begin{document}\color{ink}
+\heading{01 \quad FINDING}{A volume-uniform bound for the SU(2) lattice gap}
+\textbf{Çağıl Benibol} \enspace$\cdot$\enspace Department of Physics, University of Cologne
+
+Can the gap stay positive as the box grows and the spacing shrinks? Splitting the vacuum into a reference and a correction improves the strong-coupling estimate. The physical continuum question remains open.
+
+\panel{\textbf{Proposition for review.} In every finite open rectangular box of the three-dimensional cubic lattice containing a square, impose Gauss's law at every vertex, including the boundary. With no representation cutoff, pp.~2--5 and 7--8 give
+\[
+  \boxed{\quad x\ge \tfrac{23}{4}\sqrt{\eta}\quad\Longrightarrow\quad
+  \delta_\Lambda(x,\eta):=a\Delta_\Lambda \ \ge\ {13x\over18}.\quad}
+\]
+The bound does not depend on the numbers of cells in the three directions. Here $x=g_0^2>0$ and $\eta>0$ fixes the plaquette normalization.}
+
+\topic{Hamiltonian and scale}
+In units $\hbar=c=1$, take normalized Haar measure on one $\su$ per spatial link. Time is continuous. The physical Hilbert space is the gauge-invariant part of the resulting $L^2$ space. With one term per unoriented square $p$ and a constant energy shift omitted, set
+\begin{equation}
+ h_\eta=aH_\eta={x\over2}D-{\eta\over x}\sum_p\chi_p,\qquad
+ D=\sum_{\ell}\mathbf J_\ell^2,\qquad \chi_p=\tr_{1/2} U_p,\quad \tr_{1/2}I=2 .
+ \label{def}
+\end{equation}
+The spectral scans use $\eta=1$. The common alternative $\eta=2$ [2] follows exactly from
+$h_\eta(x)=\sqrt\eta\,h_1(x/\sqrt\eta)$. The threshold then becomes $23\sqrt2/4$. Bare $x$ values must be compared in the same normalization.
+
+\begin{center}\includegraphics[width=.94\linewidth]{figures/regimes.pdf}\end{center}
+\smtext{Figure 1. Lower estimates relative to the electric gap $3x/2$ for $\eta=1$. The two curves compare Eqs.~\eqref{sharp} and \eqref{improved}. Their starting points are sufficient conditions for the estimates, with no inference about a phase transition.}
+
+\textbf{Scope.} For \textbf{one isolated square} only, pp.~9--10 give $a\Delta\ge 2$ for every $x>0$ at $\eta=1$. Neither result solves [1]. Strong-coupling stability has precedents [3,4]. This draft has no external peer review or priority claim.
+
+\newpage
+\heading{02 \quad FOURIER REPRESENTATION}{A Fourier norm anchored at one link}
+Orient every link from the even to the odd sublattice. Inverting selected link variables is unitary and preserves each Casimir. This choice matters for the matrix norm below. Write the Peter--Weyl expansion in the convention
+\[
+ f=\sum_{\mathbf j} f_{\mathbf j},\qquad f_{\mathbf j}(U)=\tr(B_{\mathbf j}R_{\mathbf j}(U)),
+ \qquad R_{\mathbf j}(U)=\bigotimes_{\ell}D^{j_\ell}(U_\ell).
+\]
+The matrix $B_{\mathbf j}$ includes the Fourier dimension factor. Put $b_{\mathbf j}(f)=\|B_{\mathbf j}\|_1$ (sum of singular values), $c_s=s(s+1)$, $E_{\mathbf j}=\sum_\ell c_{j_\ell}$ and $S_{\mathbf j}=\{\ell:j_\ell>0\}$. Then $Df_{\mathbf j}=E_{\mathbf j}f_{\mathbf j}$. Use
+\begin{equation}
+ \nf{f}=\sum_{\mathbf j} b_{\mathbf j}(f),\qquad
+ M(f)=\max_m \sum_{\mathbf j:\,m\in S_{\mathbf j}} E_{\mathbf j}\,b_{\mathbf j}(f).
+ \label{norms}
+\end{equation}
+Let $P$ remove the constant Haar component. On a fixed finite graph with $n$ links,
+$M(f)\le\nf{Df}\le nM(f)$. Hence the real, invariant, Haar-mean-zero space of finite $M$ is complete. These two inequalities are used only for regularity, never in the uniform estimate. Absolute summability with weight $E_{\mathbf j}$ gives uniform convergence through two group derivatives, since generator norms are at most $j_\ell$.
+
+\topic{Two geometric consequences of Gauss's law}
+The coefficient of an invariant block obeys $B_{\mathbf j}=P_{\rm odd}B_{\mathbf j}P_{\rm even}$, with the two singlet projectors obtained by averaging independent gauge transformations. Every nonzero singular vector on each side is a singlet at the vertices of that side. The one-link reduced density of a unit singular vector is therefore $I/(2j_\ell+1)$ by Schur's lemma.
+
+There are no degree-one vertices in a nonempty occupied support. In this simple bipartite graph a cycle uses at least four edges, so $E_{\mathbf j}\ge3$. At any occupied link of spin $s$, we also have
+\begin{equation}
+ E_{\mathbf j}\ge c_s+\tfrac94,\qquad E_{\mathbf j}\ge c_s+3s+\tfrac34 .
+ \label{geo}
+\end{equation}
+For the second inequality the remaining incident spins at each end must sum to at least $s$ to couple to a singlet. Each costs $c_r\ge3r/2$. These two sets of edges are disjoint. At least one extra occupied edge touches neither endpoint, since a neighbor of one endpoint needs another edge and there are no triangles.
+
+\topic{Cost of one square}
+Write $\chi_p=\tr(U_1 U_2^\dagger U_3 U_4^\dagger)$. In the tensor product of $U_1,\bar U_2,U_3,\bar U_4$ its coefficient is
+\[
+ B_p=\left(\sum_{b,d}|b,b,d,d\rangle\right)
+     \left(\sum_{a,c}\langle a,c,c,a|\right),\qquad \|B_p\|_1=2\cdot2=4 .
+\]
+Each conjugate representation is unitarily equivalent to its original. The same calculation gives $(2j+1)^2$ for a spin-$j$ character around a square. Partial inversion in an arbitrary orientation would not preserve this trace norm.
+
+\newpage
+\heading{03 \quad LOCAL ESTIMATE}{Controlling a product of two gradients}
+Take orthonormal group derivatives $X_\ell^a$ with $D=-\sum_{\ell,a}(X_\ell^a)^2$ and put $\Gamma(f,g)=\sum_{\ell,a}(X_\ell^a f)(X_\ell^a g)$. For mean-zero output define
+$F(f,g)=D^{-1}P\Gamma(f,g)$. We will use the two bounds
+\begin{equation}
+ \nf{\Gamma(f,g)}\le \tfrac16\nf{Df} M(g),\qquad
+ M(F(f,g))\le\tfrac13 M(f)M(g).
+ \label{bilinear}
+\end{equation}
+Both inputs must be gauge invariant. The first can have a constant part.
+
+\topic{Compression at one shared link}
+For a pair of Fourier blocks $\mathbf j,\mathbf k$, products use $B_{\mathbf j}\otimes B_{\mathbf k}$. Decomposing each link by Clebsch--Gordan gives a direct sum of inequivalent tensor-product representations, each with multiplicity one. Only the diagonal blocks contribute to the trace. Their trace norms sum to at most the initial trace norm by pinching.
+
+At a shared link of spins $r=j_\ell$ and $s=k_\ell$, the derivatives insert, up to sign, $\sum_a J_r^a\otimes J_s^a$. On the block of spin $t=|r-s|,\ldots,r+s$ its eigenvalue is $z_t=(c_t-c_r-c_s)/2$. For a pair of unit singular vectors, the two-link density on either side is the product of the maximally mixed densities from p.~2. The squared projection onto spin $t$ is thus
+\[
+ p_t={2t+1\over(2r+1)(2s+1)} .
+\]
+For a rank-one term $|v\rangle\langle w|$, the sum of compressed norms over the remaining spins $\alpha$ at fixed $t$ is bounded by
+$\sum_\alpha\|P_{t,\alpha}v\|\|P_{t,\alpha}w\|\le p_t$ by Cauchy--Schwarz. Summing the singular values of both inputs bounds the cost of this link by
+$b_{\mathbf j}(f)b_{\mathbf k}(g)\sum_t p_t|z_t|$.
+
+\topic{Where the factor one sixth comes from}
+For $r\ge1$ the normalized trace of the squared dot product is $c_rc_s/3$, using $\tr(J^a J^b)/(2r+1)=c_r\delta_{ab}/3$. Hence
+\[
+ \sum_t p_t|z_t|\le\sqrt{c_rc_s/3}\le c_r E_{\mathbf k}/6 ,
+\]
+where $E_{\mathbf k}\ge c_s+9/4\ge3\sqrt{c_s}$ and $c_r\ge2$. For $r=1/2$ the two channels give $c_s/(2s+1)\le E_{\mathbf k}/8=c_r E_{\mathbf k}/6$, since by \eqref{geo}
+\[
+ (2s+1)(s^2+4s+3/4)-8s(s+1)=(s-1/2)^2(2s+3)\ge0 .
+\]
+
+\topic{Summing without a volume factor}
+First sum over the $\mathbf k$ blocks touching each shared link. This gives
+\[
+\nf{\Gamma(f,g)}\le{1\over6}\sum_{\mathbf j} b_{\mathbf j}(f)
+\sum_{\ell\in S_{\mathbf j}} c_{j_\ell}
+\underbrace{\sum_{\mathbf k:\,\ell\in S_{\mathbf k}}E_{\mathbf k}b_{\mathbf k}(g)}_{\le M(g)}
+\le {1\over6}\nf{Df}M(g).
+\] For the second, fix the output link $m$. It must lie in at least one input support. Charge it to the first input or to the second, using symmetry. Each costs $M(f)M(g)/6$. The $D^{-1}P$ cancels the output energy weight. Absolute convergence extends both estimates from finite sums.
+
+\newpage
+\heading{04 \quad VACUUM}{A contraction around the leading plaquette term}
+Rescale \eqref{def} to $(2/x)h_\eta=D-W$, with $W=(2\eta/x^2)\sum_p\chi_p$. Seek the ground-state wavefunction as $e^u$ with real, invariant $u$ of zero Haar mean. Since $e^{-u}D e^u=Du-\Gamma(u,u)$ when applied to the constant function, the eigenvalue equation modulo a constant is
+\[
+ u=u_0+F(u,u),\qquad u_0=D^{-1}PW=t\sum_p\chi_p,\qquad
+ t={2\eta\over 3x^2}.
+\]
+Each square has electric energy 3 and Fourier cost 4. A link belongs to at most four squares. Thus $M(u_0)\le A=48t=32\eta/x^2$. Distinct squares label distinct Fourier blocks, so equality holds if any link touches four faces.
+
+\topic{First correction}
+For $u=u_0+w$ we need two estimates sharper than applying \eqref{bilinear} directly,
+\begin{equation}
+ M(F(u_0,u_0))\le {7A^2\over32},\qquad
+ M(F(u_0,w))\le {7A\over24}M(w).
+ \label{split}
+\end{equation}
+Fix the output link $m$. Two distinct elementary squares share at most one edge. The table counts ordered pairs contributing to the first bound, before the common $t^2$.
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Pair type & Count at most & Cost per pair & Total\\
+\midrule
+Same square & $4$ & $9$ & $36$\\
+Distinct, shared edge $m$ & $4\cdot3$ & $3$ & $36$\\
+Distinct, shared edge elsewhere & $2\cdot4\cdot3\cdot3$ & $6$ & $432$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+For a single square, $\chi_p^2=1+\chi_{1,p}$ and $D\chi_{1,p}=8\chi_{1,p}$. Thus $\Gamma(\chi_p,\chi_p)=3-\chi_{1,p}$ and the projected cost is $3^2=9$. For two distinct squares with a shared edge, the spin-$1/2$ pair costs $4^2(3/8)=6$ by p.~3. When that edge is $m$, only the spin-one channel survives at $m$, costing $4^2(3/4)(1/4)=3$. The sum is $504t^2=7A^2/32$.
+
+For the mixed term, charge all blocks of $w$ containing $m$ first. This costs $AM(w)/6$. If the block of $w$ omits $m$, the square must contain it, and only its other three edges can be shared. The sum of the available Casimirs is at most $3/4$ of the square's energy. This adds at most $(3/4)AM(w)/6$, proving \eqref{split}.
+
+\topic{Exact endpoint check}
+The fixed-point map $w\mapsto F(u_0+w,u_0+w)$ on $M(w)\le r$ has radius bound $q(r)=7A^2/32+7Ar/12+r^2/3$ and Lipschitz bound $q'(r)$. At $x\ge6\sqrt\eta$, $A\le8/9$. Taking $r=2/3$ gives $q(r)\le2/3$ and $q'(r)\le26/27$. The contraction mapping theorem gives a unique fixed point in this ball. Consequently,
+\[
+ M(u)\le M(u_0)+M(w)\le\tfrac89+\tfrac23=\tfrac{14}{9}.
+\]
+All counts above refer to a single link, so these constants apply with the same values as the number of cells increases in each direction.
+
+\newpage
+\heading{05 \quad SPECTRUM}{From a positive ground state to a gap}
+The fixed point makes $e^u$ a strictly positive $C^2$ eigenfunction of $D-W$. Elliptic regularity on the finite compact group product makes it smooth. The ground-state transform has quadratic form $\int e^{2u}|\nabla f|^2\,dU$ after subtracting its eigenvalue. This proves minimality and uniqueness by connectedness. The resolvent is compact.
+
+Let $e^u f$ be a physical excited eigenfunction, and $\lambda>0$ its excitation energy in $D-W$ units. The quotient $f$ is smooth and gauge invariant. Smoothness implies summability of the weighted Fourier norms on this fixed finite product, for instance by repeated application of $D$ and polynomial dimension growth. The transformed equation reads
+\[
+ (D-\lambda)f=2\Gamma(u,f).
+\]
+For $\lambda<3$, first remove the possibly nonzero Haar mean of $f$. Every remaining electric block has $E_{\mathbf j}\ge3$. Using \eqref{bilinear},
+\[
+ (1-\lambda/3)\nf{Df}
+ \ \le\ \nf{P(D-\lambda)f}
+ \ \le\ {M(u)\over3}\nf{Df}.
+\]
+Since $f$ is nonconstant, $\lambda\ge3-M(u)$, also true for $\lambda\ge3$. Multiplying by $x/2$ and inserting $M(u)\le14/9$ gives $\delta_\Lambda\ge13x/18$.
+
+\topic{First-step estimate at larger coupling}
+The smaller solution of $r=q(r)$ also defines an invariant ball of radius at most $2/3$. With $d=1-7A/12$ and $C=7A^2/32$, for $x\ge6\sqrt\eta$ we have
+\begin{equation}
+ r_*={2C\over d+\sqrt{d^2-4C/3}},\qquad
+ \delta_\Lambda\ge{x\over2}(3-A-r_*).
+ \label{sharp}
+\end{equation}
+At $\eta=1$ the right side is $13/3$ at $x=6$, about $7.635$ at $x=7$ and $13.261$ at $x=10$. These are rounded analytic estimates for the untruncated problem.
+
+\topic{A limitation even with the exact ground state}
+For any $x>0$ the finite-box ground state is smooth and strictly positive by ellipticity and positivity improvement. Its logarithm, after subtracting a constant, obeys the same equation. On a box with a four-face link, the triangle inequality gives
+\[
+ A=M(u_0)\le M(u)+M(u)^2/3 .
+\]
+\panel{\textbf{Obstruction.} If $x\le4\sqrt{\eta/3}$ then $A\ge6$ and necessarily $M(u)\ge3$. Even exact knowledge of the vacuum cannot make the estimate $3-M(u)$ positive there. This is a restriction on the estimate. It says nothing about whether the true gap closes.}
+
+A continuum bound would require $\delta_{\Lambda(a)}(x(a),\eta)\ge a\,C_{\rm phys}$ for a fixed positive physical scale, with all physical extents growing and $x(a)\to0$. A finite physical mass corresponds to a vanishing gap in lattice units. Holding $x$ fixed while varying $a$ only rescales the same dimensionless Hamiltonian.
+
+\newpage
+\heading{06 \quad NUMERICAL CHECKS}{How sensitive is the gap to the spin cutoff?}
+\textbf{Single cube.} For one cell in each spatial direction, a trivalent spin network enforces Gauss's law exactly at all eight corners. We diagonalize the projected operator $P_J h_1 P_J$ for $J=1/2,1,3/2,2$ with 32, 1,013, 14,879 and 148,678 physical states. Each low Ritz energy decreases with increasing $J$. Their difference need not decrease.
+
+\begin{center}\includegraphics[width=.98\linewidth]{figures/cutoff.pdf}\end{center}
+\smtext{Figure 2. At $x=0.5$, the gap initially rises from 3.556 to 4.011 before falling to 2.868. At $x=4$, the last two values differ by under $3\times10^{-8}$. This difference is a sensitivity check, not an error bound on omitted spins.}
+
+\topic{Changing the box at fixed $J=1/2$}
+The independent implementation uses all even occupied subgraphs and both singlets at four occupied half-links. The table gives $a\Delta_J$ for open boxes, specified by cell counts. Every box here is thin in at least one direction.
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Cells & States & $x=0.5$ & $x=1$ & $x=2$ & $x=10$\\
+\midrule
+$1\times1\times1$ & 32 & 3.55590 & 2.31307 & 3.23059 & 15.00200\\
+$2\times1\times1$ & 868 & 3.38410 & 2.36427 & 3.22259 & 15.00200\\
+$3\times1\times1$ & 25,676 & 3.23315 & 2.38134 & 3.21955 & 15.00200\\
+$2\times2\times1$ & 360,264 & 3.27001 & 2.43508 & 3.23256 & 15.00215\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\textbf{Strip cross-check.} In a supplementary one-by-three strip at $x=0.25$, the gap changes from 6.024775 at $J=1/2$ to 2.225356 at $J=5$. The width remains one cell. A finite-grid minimum has no status as a rigorous lower bound.
+
+\textbf{Five-qubit simulation.} The single cube at $J=1/2$ has five binary cycle labels and 61 nonzero Pauli terms. A noiseless CPU state-vector VQE and deflated excited-state search (VQD) match the diagonalized gaps to $10^{-12}$ or better at $x=1,2,4,10$. The 31-angle ansatz covers all real states with exponential cost. No hardware run or speedup is claimed. This checks only the small matrix.
+
+\textbf{Reproduction.} The archive includes raw energies, residuals, Pauli terms, optimized angles, sparse operators as code, and tests. The subdirectory \texttt{cube\_reference} also gives an independent single-box bound $a\Delta\ge0.44139788$ at $x=2$. Its proof loses control with increasing volume.
+
+\newpage
+\heading{07 \quad SECOND REFERENCE TERM}{Separating the vacuum into $e^v e^w$}
+The initial estimate on p.~4 uses a linear combination of single squares. This revision puts the first interaction between squares into the reference state itself. Write
+\[
+ y=F(u_0,u_0),\qquad v=u_0+y,\qquad u=v+w .
+\]
+To benefit from this split we must distinguish which output spins carry the cost. Merely replacing $u$ by $v+w$ in the original triangle inequality would leave that cost unchanged.
+
+\topic{Separate the spin of the chosen link}
+For each anchor $m$ and $\theta_s=8c_s/(2s+1)$, use the same Fourier blocks as in \eqref{norms},
+\[
+ (M_m,N_m,R_m)(f)=\sum_{\mathbf j:j_m>0}
+ (E_{\mathbf j},\theta_{j_m},E_{\mathbf j}-c_{j_m})b_{\mathbf j}(f).
+\]
+Take the maximum over $m$ separately for each of $M,N,R$. If the anchor has spin $s$ and endpoints $a,b$, the other incident edges at $a$ and $b$ each carry total spin at least $s$. At each neighbor of $a$ except $b$, its remaining edges must carry at least the spin of its link to $a$. These further edges are distinct and avoid both endpoint stars by simplicity and bipartiteness. Hence $E_{\mathbf j}\ge c_s+9s/2$. It follows that
+\[
+ {\theta_s\over E_{\mathbf j}}\le {8(s+1)\over(2s+1)(s+11/2)} .
+\]
+The right side decreases from 1 at $s=1/2$ to $32/39$ at $s=1$. A block at $s=1/2$ other than a single fundamental square costs at least $15/4$, since a four-edge support without leaves must be a square with equal spins. Thus $N,R\le M$. The $N_m/M_m$ weight for every block except a fundamental square is at most $32/39$.
+
+\topic{Bound the exceptional channel}
+Use the shared-link notation from p.~3. Set $U=c_r\theta_s/6$. For $r=1/2$, the sum $\sum p_t |z_t|$ equals $U$. For $r\ge1$, it is at most $\sqrt{c_rc_s/3}\le U$ by $c_r\ge2$ and $\theta_s^2\ge12c_s$.
+
+A fundamental square output requires $t=0$ or $1/2$ at the shared gradient link, even when the anchor is elsewhere. These two channels together cost at most $U/2$. For $r=1/2$ they occur only for $s=1/2,1$, giving $U/2$ by substitution. For $r\ge1$, parity allows at most one such channel. Its probability is at most $1/3$, so its cost is bounded by $\sqrt{p_t c_rc_s/3}\le U/2$. The weighted cost is at most $\beta U$ with $\beta=(1+32/39)/2=71/78$.
+
+For $\|w\|_*=\max(M(w),N(w)/\beta)$ the two estimates become
+\begin{equation}
+ 6\|F(f,g)\|_*\le M(f)N(g)+R(g)N(f),\qquad
+ 6\nf{\Gamma(f,g)}\le\nf{Df}N(g).
+ \label{weighted}
+\end{equation}
+Charge pairs touching $m$ through $f$ first. For the remaining pairs, exchange the inputs and exclude $c_{k_m}$ from the Casimirs available in the block of $g$. This produces $R(g)$.
+
+\newpage
+\heading{08 \quad THREE SPATIAL DIMENSIONS}{The new sufficient threshold is $23/4$}
+Keep $A=48t_0$ with $t_0=2\eta/(3x^2)$, and put $B=504t_0^2=7A^2/32$. The leading term has $M,N\le A$ and $R\le3A/4$. The table resolves the correction $y$ from p.~7. Distinct squares overlap along a single edge $e$. The two channels at $e$ each cost at most $4^2(3/16)=3$, and only spin one contributes when $e=m$.
+\begin{center}\renewcommand{\arraystretch}{1.25}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Pair & $M_m/t_0^2$ cost & $E$ & $j_m$ & $N$ weight & $R$ weight\\
+\midrule
+Equal & $4\cdot9$ & $8$ & $1$ & $2/3$ & $3/4$\\
+Distinct, $e=m$ & $12\cdot3$ & $13/2$ & $1$ & $32/39$ & $9/13$\\
+$e\ne m$, spin zero at $e$ & $72\cdot3$ & $9/2$ & $1/2$ & $2/3$ & $5/6$\\
+$e\ne m$, spin one at $e$ & $72\cdot3$ & $13/2$ & $1/2$ & $6/13$ & $23/26$\\
+\bottomrule
+\end{tabular*}\end{center}
+Multiplying each cost by its respective weight and summing gives $M(y)\le B$, $N(y)\le kB$ and $R(y)\le hB$, with $k=23/39$ and $h=47/56$. The residual equation is
+\[
+ w=2F(u_0,y)+F(y,y)+2F(w,v)+F(w,w).
+\]
+For $\|w\|_*\le r$ use $M(w),R(w)\le r$, $N(w)\le\beta r$. The ordered estimate \eqref{weighted} gives a radius bound $q(r)=C+Lr+\beta r^2/3$ and Lipschitz bound $q'(r)$, with
+\[
+ C={(k+h)AB\over3}+{(1+h)kB^2\over6},\qquad
+ L={A+kB+\beta(3A/4+hB)\over3}.
+\]
+At $x/\sqrt\eta=23/4$ take $r=1/2$. Substituting $A=512/529$ gives exact margins
+\[
+ r-q(r)={14058505147\over3186916618392},\qquad
+ 1-q'(r)={4010371\over65482794},\qquad
+ {3-A-kB-\beta r\over2}-{13\over18}={66709\over11388312}.
+\]
+All three stay positive as $x/\sqrt\eta$ increases. The norm is equivalent to $M$, so the contraction constructs the log vacuum. Applying \eqref{weighted} on p.~5 gives $\lambda\ge3-N(u)$, hence the proposition on p.~1. A smaller radius improves the numerical estimate,
+\begin{equation}
+ r_*={2C\over1-L+\sqrt{(1-L)^2-4\beta C/3}},\qquad
+ \delta_\Lambda\ge{x\over2}(3-A-kB-\beta r_*).
+ \label{improved}
+\end{equation}
+\panel{At $\eta=1$ the refined lower estimate is about 4.334 at $x=5.75$ and 5.426 at $x=6$. The old estimate at $x=6$ was 4.333. The reasoning is volume-uniform within the stated coupling range. The obstruction on p.~5 concerns the original $M$ estimate only.}
+
+\newpage
+\heading{09 \quad AN ISOLATED SQUARE}{A reference operator with a controlled gap}
+\textbf{Change of geometry.} On one isolated plaquette, Gauss invariance reduces the problem to conjugacy classes of its holonomy. This calculation does not transfer to adjacent squares by addition. Use $\eta=1$, $y=\cos\vartheta$ and Haar weight $\rho=\sqrt{1-y^2}$ up to normalization. Spin $j=n/2$ has electric eigenvalue $4c_j=n(n+2)$, hence
+\[
+ h=-{x\over2}[(1-y^2)\partial_y^2-3y\partial_y]-2y/x .
+\]
+Choose a strictly positive polynomial $\phi$ and set $v=\log\phi$, $R=h\phi/\phi$, $K=h-R$. Now $K\phi=0$ and the ground transform $G=\phi^{-1}K\phi$ acts on the remaining factor $e^w$. Write $p=1-y^2$ and $\mu=\rho\phi^2$. Its divergence form is
+\[
+ Gf=-{x\over 2\mu}(p\mu f')'=-{x\over2}(p f''+b f'),\qquad b=-3y+2p v'.
+\]
+The first derivative intertwines $G$ with the operator
+\[
+ (Gf)'=\mathcal B f',\qquad
+ \mathcal B z=-{x\over2}\{p z''+(p'+b)z'+b'z\},
+\]
+symmetric in $p\mu\,dy$. Surface terms vanish since $p^2\mu$ vanishes at the endpoints for smooth test functions. The regular eigenfunctions are smooth class functions, equivalently the regular branch in $y$.
+\topic{Why a pointwise enclosure works}
+The first nonconstant eigenfunction $f_1$ has one interior node by the Sturm oscillation theorem. This also follows by the Dirichlet reduction on p.~10. Choose its sign negative on the left. Integrating the divergence equation and using its zero mean shows $f_1'>0$ in the interior. Thus for any smooth $z>0$, integration against $f_1' p\mu$ bounds the reference gap between the extrema of $\mathcal B z/z$. Adding $R$ moves each level by a value between $\min R$ and $\max R$ by min--max. Consequently,
+\[
+ \min{\mathcal B z\over z}-\operatorname{osc}R
+ \ \le\ \delta_\square\ \le\
+ \max{\mathcal B z\over z}+\operatorname{osc}R .
+\]
+This is a one-dimensional derivative comparison [5] with the endpoint conditions verified above.
+\topic{Rational verification}
+Choose integer polynomials $\phi,\psi$ from a finite character recurrence and set $z=(\psi/\phi)'$. The program checks the quotients $R$ and $\mathcal Bz/z$ over the entire interval. For each numerator and denominator, expand at a common Bernstein degree after $y=2t-1$. Positive denominator coefficients place the quotient inside the range of the coefficient ratios by convexity. The verified denominators are $\phi$ and $\phi(\psi'\phi-\psi\phi')$, giving both required signs. Integer arithmetic checks the polynomial identities. The trial degree does not truncate the operator in the resulting inequality.
+
+\newpage
+\heading{10 \quad ALL COUPLINGS ON ONE SQUARE}{Covering the positive coupling axis}
+\panel{\textbf{Isolated plaquette only.} For $x>0$, $\eta=1$, the working argument gives $\delta_\square=a\Delta_\square\ge2$. The interval verification below is computer assisted. The two tails use direct comparisons.}
+\topic{1 \quad Small $x$, up to $1/8$}
+Multiplication by $\sin\vartheta$ in the angle variable turns $h+x/2+2/x$ into a Dirichlet problem on $(0,\pi)$ with kinetic term $-(x/2)\partial_\vartheta^2$ and potential $V=2(1-\cos\vartheta)/x$. The shift cancels in the gap. Use the partition $\cos\alpha,\sin\alpha$ for $\alpha=\min(\pi/2,\max(0,2\vartheta-\pi/2))$. Expanding the two localized kinetic energies shows a total localization penalty at most $2x$.
+
+On the first support $\vartheta\le\pi/2$, concavity of sine on $[0,\pi/4]$ gives $V\ge8\vartheta^2/(\pi^2 x)$. Extend the localized function by zero to the half-line. Impose one orthogonality constraint to the ground state of the comparison Dirichlet oscillator. Its next level is $14/\pi$ (odd levels of frequency $4/\pi$). On the second support $\vartheta\ge\pi/4$ one has $V\ge8(2-\sqrt2)>14/\pi$. By min--max $E_1\ge14/\pi-1/4$.
+
+For $t=\vartheta/\sqrt x$ the compact trial $t(1-t^2/8)_+^4$ fits in the interval. Using $V\le t^2$, its kinetic and potential bounds are $57/56$ and $8/7$ by polynomial integration. Therefore $E_0\le121/56$ and $E_1-E_0>2$.
+
+\topic{2 \quad Intermediate $x$, from $1/8$ to $5/2$}
+Let $b=1/x$. The gap of $h(x)/x=D/2-b^2\chi$ is $b\delta_\square(x)$. Since $\|\chi\|_\infty=2$, changing $b^2$ shifts this gap by at most four times the absolute change. On $[\ell,r]$ in inverse coupling, take $s=(\ell+r)/2$ and the certified lower value $d_s$ at $x=1/s$. If the numerator is positive, then
+\[
+ \delta_\square(x)\ge {s d_s-4(r^2-s^2)\over r}.
+\]
+The script \texttt{one\_loop/cover.py} checks 112 abutting rational intervals covering $[2/5,8]$, split into 48, 8, 24 and 32 equal cells on ranges separated at $8/5,2,4$. The smallest downward-rounded bound was $2.070074305934$. No interpolation of observed eigenvalues is used.
+
+\topic{3 \quad Large $x$, starting at $5/2$}
+The electric gap is $3x/2$. The multiplication potential has norm $2/x$. Thus $\delta_\square\ge3x/2-4/x\ge2.15$ throughout this last range. This completes the three cases.
+
+\newpage
+\heading{11 \quad CHECKS AND LIMITS}{Can a fitted reference hide a large error?}
+\topic{1 \quad Open cube with six coupled faces}
+For a link cutoff $J$, let $T_J=P_J(\sum_p\chi_p)P_J$. Compare the normalized state $e^{\alpha T_J}|0\rangle$ at $\alpha=0$, at the leading value $2/(3x^2)$ and at a variational minimum. The exponential of the projected operator differs from projecting the full exponential. We fit the Rayleigh quotient before obtaining the exact eigenvectors of this small matrix.
+
+At $J=3/2$, $x=0.5$, the fitted $\alpha=1.265866$ gives squared overlap 0.984929 with the truncated ground state, up from 0.916982 for the leading term. The residual inside the cutoff falls from 1.270 to 0.574. Yet the component outside has norm 2.356, giving a total residual of 2.425. One additional half-spin shell captures the full image under $h$ because each plaquette changes its four spins by $\pm1/2$. Across 18 parameter pairs the fitted energy improved over the leading choice. Its fidelity did not always improve. See \texttt{split/reference.csv}.
+
+\topic{2 \quad Keep the physical scale fixed}
+A meaningful numerical follow-up should determine a reference length $r_0$ independently of the gap, for example from the static force using external sources. Record $r_0/a$, $\Delta r_0$ and all $L_i/r_0$ while varying $x$ and $J$. First check cutoff stability and finite-volume effects. Then refine at fixed large physical size and increase that size. The present code has no external-charge sector or scale measurement. No values of $a$ in fm or masses in GeV are inferred.
+
+\topic{3 \quad Distinguish the three logical steps}
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item A uniform finite-box estimate controls the lowest nonzero energy at each fixed bare coupling in its domain.
+\item An infinite-volume construction needs a limiting state and a prescription for physical observables. The estimate alone does not construct that theory.
+\item A four-dimensional continuum construction also needs renormalized limits with the required quantum-field-theory properties. The Clay problem asks for every compact simple gauge group [1].
+\end{itemize}
+
+\topic{Sources and scope of attribution}
+{\small
+[1] A. Jaffe and E. Witten, \href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{\emph{Quantum Yang--Mills Theory}}, Clay Mathematics Institute, especially pp.~5--7 and 11--12. Problem statement and limiting procedures.
+
+[2] \href{https://doi.org/10.1140/epjc/s10052-025-15120-x}{\emph{Dynamics in Hamiltonian lattice gauge theory: approaching the continuum limit with partitionings of SU(2)}}, Eur. Phys. J. C (2025), Eq.~(10). The plaquette coefficient there corresponds to $\eta=2$ in Eq.~\eqref{def}.
+
+[3] D. A. Yarotsky, \href{https://arxiv.org/abs/math-ph/0411042}{\emph{Quasi-particles in weak perturbations of non-interacting quantum lattice systems}}, Theorem 1 and Eq.~(5). General volume-uniform perturbative stability with unspecified constants.
+
+[4] K. Osterwalder and E. Seiler, \href{https://doi.org/10.1016/0003-4916(78)90039-8}{\emph{Gauge field theories on a lattice}}, Ann. Phys. \textbf{110} (1978). Euclidean strong-coupling context. The constants in this draft are derived separately.
+
+[5] M. Bonnefont and A. Joulin, \href{https://arxiv.org/abs/1906.02496}{\emph{A note on eigenvalues estimates for one-dimensional diffusion operators}}. Background on derivative intertwining. Pages 9--10 supply the specific interval argument.
+}
+\end{document}
