@@ -1,9 +1,9 @@
 # %% [markdown]
-# # The SU(2) lattice gap · Vacuum splitting
+# # The SU(2) lattice gap · Two coupled plaquettes
 #
-# How much energy is required to excite the vacuum as an open lattice grows? How does the answer change when we reduce the spacing? This walkthrough compares small-matrix simulations with the analytic arguments in the [11-page working draft](https://github.com/Tihulu/400-Project-METU/blob/main/2026/yang-mills-su2/SU2-Gap-Note.pdf). Start inside the extracted project or repository. We recompute the small examples and all rational interval checks, and read the larger spectral scans from the bundled tables.
+# How much energy is required to excite the vacuum as an open lattice grows? How does the answer change when we reduce the spacing? This walkthrough compares small-matrix simulations with the analytic arguments in the [15-page working draft](https://github.com/Tihulu/400-Project-METU/blob/main/2026/yang-mills-su2/SU2-Gap-Note.pdf). Start inside the extracted project or repository. We recompute the small examples and all rational interval checks, and read the larger spectral scans from the bundled tables.
 #
-# **Two different scopes.** For $x=g_0^2\ge 23/4=5.75$ and the coefficient $\eta=1$, the draft derives $a\Delta_\Lambda\ge13x/18$ on all finite rectangular open boxes of the three-dimensional cubic lattice containing a square. This estimate does not truncate link spins. For **one isolated square only**, a separate comparison gives $a\Delta_\square\ge2$ for all $x>0$. Neither argument establishes a physical mass gap in the continuum.
+# **Three scopes.** For $x=g_0^2\ge 23/4=5.75$ and the coefficient $\eta=1$, the draft derives $a\Delta_\Lambda\ge13x/18$ on all finite rectangular open boxes of the three-dimensional cubic lattice containing a square. Two fixed geometries admit separate comparisons for **every** $x>0$. The bounds are $a\Delta_\square\ge2$ for one isolated square and $a\Delta_2\ge27/16$ for two squares sharing a link. These estimates use the full tower of link spins. A positive mass gap in the continuum remains open.
 
 # %%
 # Locate the full study from a notebook, the standalone script or the paired catalogue.
@@ -17,7 +17,8 @@ if start.is_file():
 candidates = (p / sub for p in (start, *start.parents)
               for sub in (".", "2026/yang-mills-su2", "yang-mills-su2"))
 source = next((p for p in candidates if (p / "refined.py").is_file()
-               and (p / "one_loop" / "certificate.py").is_file()), None)
+               and (p / "one_loop" / "certificate.py").is_file()
+               and (p / "two_loop" / "certify_pair.py").is_file()), None)
 if source is None:
     raise FileNotFoundError("Extract the entire SU(2) project or open the complete repository.")
 os.chdir(source)
@@ -237,9 +238,79 @@ print("Rational tail checks", weak_tail, "and", strong_tail)
 print("One isolated square only, every x > 0 gives aΔ ≥ 2 in the draft.")
 
 # %% [markdown]
-# ## 10 · What does a high fidelity miss on a cube?
+# ## 10 · Two adjacent squares and the first angular excitation
 #
-# A cube has six interacting plaquettes. With the link cutoff $J$, write $T_J=P_J(\sum_p\chi_p)P_J$. We compare the electric vacuum, the leading coefficient $2/(3x^2)$ and an energy fit of the normalized state $e^{\alpha T_J}|0\rangle$. Exponentiating the projected operator differs from projecting the full exponential.
+# The two squares share one link. After gauge fixing, the two holonomies transform by **simultaneous conjugation**. Their relative orientation is physical. Restricting each loop to class functions would discard possible excitations. Pages 11–14 compare the shifted Hamiltonian $h+4/x$ with a pair of rotors on the unit three-sphere,
+#
+# $$h_c(x)=-\frac{cx}{2}\Delta_{S^3}+\frac{2(1-\cos\theta)}{x}.$$
+#
+# Dropping the nonnegative Casimir of the shared link gives a lower comparison with $c=3/4$. Write $r=\sqrt{3}/2$ and $s=rx$, so $h_{3/4}(x)=r h_1(s)$. Denote the $n$th radial level in angular sector $\ell$ of $h_c(x)$ by $e_{\ell,n}^{(c)}$, counting from zero. A simultaneous singlet allows equal angular momenta on the two loops. The first excitation in the comparison problem is the cheaper of one radial excitation and a pair of $\ell=1$ ground levels. Higher $\ell$ increase the centrifugal energy. A product of radial ground states gives a vacuum upper bound with $c=1$. Subtracting gives
+#
+# $$a\Delta_2 \ge \min\!\left(e_{0,0}^{(3/4)}+e_{0,1}^{(3/4)},\;2 e_{1,0}^{(3/4)}\right)-2e_{0,0}^{(1)}.$$
+#
+# The draft's elementary lower estimates are $\sqrt{10\sqrt{115}-230/3}-3\sqrt2$ for $x\le\sqrt2$ and $9x/8-64/(75x^3)$ for $x\ge\sqrt2$. The second expression increases with $x$. Both imply $a\Delta_2\ge9/7$. A sharper weak-coupling estimate, $(5r-3)\sqrt2-235x/192$ for $0<x\le1/8$, will let us improve the global constant.
+
+# %%
+# Check the radical inequalities and both analytic tails with rational arithmetic.
+from two_loop import certify_pair
+
+weak_pair, strong_pair = certify_pair.analytic_checks()
+assert weak_pair > Q(27, 16) and strong_pair > Q(27, 16)
+print("Elementary bound for the pair at all x > 0", Q(9, 7))
+print("Rational lower bounds on the tails")
+print("0 < x ≤ 1/8 ", weak_pair, "≈", f"{float(weak_pair):.7f}")
+print("x ≥ 2       ", strong_pair, "≈", f"{float(strong_pair):.7f}")
+
+# %% [markdown]
+# ## 11 · Certify the entire middle interval for the pair
+#
+# Multiply the rotor by $x$. Its kinetic coefficient now grows as $cx^2/2$ while its potential is fixed. By min–max, a left endpoint gives lower bounds on the scaled excitation levels throughout a cell. A right endpoint gives an upper bound on the scaled trial energy. For a cell $[l,b]$, let $A_0,A_1$ bound the radial levels below, $C_0$ bound the angular ground level below, and $U$ bound the trial level above. A positive numerator gives
+#
+# $$a\Delta_2 \ge \frac{\min(A_0+A_1,2C_0)-2U}{b}.$$
+#
+# Each witness uses integer Sturm counts for a finite Jacobi block. The lower comparison subtracts a boundary correction and bounds the entire omitted tail analytically. The trial upper bound uses a variational compression. This controls all spins for the pair. Coverage and inequalities are checked in exact arithmetic. The two analytic tails then extend the bound beyond $[1/8,2]$.
+
+# %%
+# Recheck all 470 witnesses, both excitation channels and the absence of coverage gaps.
+pair_rows = certify_pair.read()
+pair_count, pair_min = certify_pair.verify(pair_rows)
+assert (pair_rows[0][0], pair_rows[-1][1]) == (Q(1, 8), Q(2))
+assert pair_count == len(pair_rows) == 470
+assert min(pair_min, weak_pair, strong_pair) >= certify_pair.TARGET == Q(27, 16)
+print("Verified adjacent x intervals on [1/8, 2]", pair_count)
+print("Lowest cell bound", pair_min, "≈", f"{float(pair_min):.10f}")
+print("Two squares sharing one link, η = 1, all x > 0")
+print("aΔ₂ ≥", certify_pair.TARGET, "=", float(certify_pair.TARGET))
+
+# %% [markdown]
+# ## 12 · Compare the certificate with a projected spectrum
+#
+# Independently diagonalize the seven-link Hamiltonian with a maximum spin $J$ on every link. The outer left path, shared link and outer right path carry spins $j_L,j_S,j_R$, giving $D=3C_{j_L}+C_{j_S}+3C_{j_R}$ with $C_j=j(j+1)$. Gauss's law enforces the triangle conditions at both common vertices. Adding the constant $4/x$ shifts both energies equally.
+#
+# Recompute the four-state case at $x=1$ and compare the larger projected gaps in the saved scan. At $x=1/16$, moving from $J=8$ to $12$ and then $16$ illustrates that a difference of Ritz energies need not converge monotonically. The grid supplies a numerical check only. The certificate in section 11 uses no fitted or sampled gaps.
+
+# %%
+# Rebuild one small spin-network matrix and compare its gap with the stored data.
+from two_loop import spectrum as pair_spectrum
+
+pair_scan = table("two_loop/spectra.csv")
+pair_grid = {(float(row["x"]), float(row["jmax"])): row for row in pair_scan}
+assert len(pair_grid) == len(pair_scan) == 84
+pair_D, pair_left, pair_right = pair_spectrum.operators(0.5)
+sample = pair_spectrum.levels(1.0, 0.5, pair_D, pair_left + pair_right)
+assert sample.states == 4
+np.testing.assert_allclose(sample.aGap, float(pair_grid[1.0, 0.5]["aGap"]), atol=1e-12, rtol=0)
+np.testing.assert_allclose(sample.aGap, sample.aE1_shifted - sample.aE0_shifted, atol=1e-12, rtol=0)
+print("Fresh four-state gap at x = 1", f"{sample.aGap:.10f}")
+print("      x         J=1/2            J=8           J=12           J=16")
+for z in (1/16, 1/8, 1.0):
+    values = [float(pair_grid[z, cap]["aGap"]) for cap in (0.5, 8, 12, 16)]
+    print(f"{z:7g}", *(f"{value:14.9f}" for value in values))
+
+# %% [markdown]
+# ## 13 · What does a high fidelity miss on a cube?
+#
+# A cube has six interacting plaquettes. Page 15 examines a fitted reference for this geometry. With the link cutoff $J$, write $T_J=P_J(\sum_p\chi_p)P_J$. We compare the electric vacuum, the leading coefficient $2/(3x^2)$ and an energy fit of the normalized state $e^{\alpha T_J}|0\rangle$. Exponentiating the projected operator differs from projecting the full exponential.
 #
 # The saved scan reports the squared overlap with the ground state **at the same cutoff**. Each plaquette changes a touched link spin by $\pm1/2$, so one additional half-spin shell captures the entire component of $hz$ outside the cutoff for this finite-support vector $z$. Check $r_{\rm full}^2=r_J^2+\text{leakage}^2$ for every row. These residuals do not certify a mass gap.
 
@@ -268,7 +339,7 @@ for name, row in groups[(1.5, .5)].items():
     print(f"{name:20}", *(f"{float(row[k]):11.6f}" for k in fields))
 
 # %% [markdown]
-# ## 11 · What happens when the spacing decreases?
+# ## 14 · What happens when the spacing decreases?
 #
 # Take a box with a link touching four faces. The exact vacuum must obey $32\eta/x^2\le M+M^2/3$. Thus $M<3$ becomes impossible once $x\le4\sqrt{\eta/3}$. This obstruction concerns only the original estimate using $M<3$. It does not establish that the true gap vanishes or that every other estimate fails.
 #
@@ -284,8 +355,8 @@ for step in [0,1,2,4,8,16]:
     print(f'{ratio:10.6g} {z:14.6f} {bound.minimum_norm(z,2):18.5f}          {refined.refined_bound(z,2) is not None}')
 
 # %% [markdown]
-# ## 12 · Interpretation
+# ## 15 · Interpretation
 #
-# A finite positive mass in physical units would have $a\Delta\to0$ as $a\to0$. The relevant lower bound is $a\Delta\ge a C_{\rm phys}$ for a fixed $C_{\rm phys}>0$ along a renormalized sequence of growing physical boxes. The strong-coupling threshold excludes that trajectory. A single square shrinks with the spacing. Its all-coupling estimate cannot be added across shared links.
+# A finite positive mass in physical units would have $a\Delta\to0$ as $a\to0$. The relevant lower bound is $a\Delta\ge a C_{\rm phys}$ for a fixed $C_{\rm phys}>0$ along a renormalized sequence of growing physical boxes. The strong-coupling threshold excludes that trajectory. The one- and two-square systems both shrink with the spacing. Their all-coupling estimates cannot be added to obtain a lower bound on a larger lattice.
 #
 # The cube example shows why a high overlap inside a spin cutoff is insufficient. A useful next test would control the reference operator and the effect of its residual on coupled squares as their number increases. A physical extrapolation also needs an independent scale measurement. This walkthrough assigns no mass in GeV.

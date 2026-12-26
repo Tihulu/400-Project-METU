@@ -4,15 +4,15 @@
 
 **[Step-by-step source code](https://tihulu.github.io/400-Project-METU/source-code/)** · [All 42 notebook and Python pairs](../walkthroughs/) · [Environment](../walkthroughs/requirements.txt)
 
-Each study includes an executed notebook and a Python script with the same calculations and explanatory comments. For *Kerr–Newman spectral barriers*, open the [notebook](../walkthroughs/2026/spectral-barriers/Spectral-Barriers.ipynb) or the [Python source](../walkthroughs/2026/spectral-barriers/Spectral-Barriers.py).
+Each study includes an executed notebook and a Python script with the same calculations and explanatory comments. The 42 notebooks contain 508 executed code cells. For *Kerr–Newman spectral barriers*, open the [notebook](../walkthroughs/2026/spectral-barriers/Spectral-Barriers.ipynb) or the [Python source](../walkthroughs/2026/spectral-barriers/Spectral-Barriers.py).
 
-## Latest study · The SU(2) lattice gap · Vacuum splitting
+## Latest study · The SU(2) lattice gap · Two coupled plaquettes
 
-**[Explore the lattice](https://tihulu.github.io/400-Project-METU/2026/yang-mills-su2/index.html)** · [Working draft (PDF)](yang-mills-su2/SU2-Gap-Note.pdf) · [Executed notebook](yang-mills-su2/SU2-Walkthrough.ipynb) · [Python](yang-mills-su2/SU2-Walkthrough.py) · [Code and data](yang-mills-su2/) · [ZIP](https://tihulu.github.io/400-Project-METU/2026/yang-mills-su2/yang-mills-su2.zip)
+**[Explore the two squares](https://tihulu.github.io/400-Project-METU/2026/yang-mills-su2/index.html)** · [Working draft (15-page PDF)](yang-mills-su2/SU2-Gap-Note.pdf) · [Executed notebook (15 steps)](yang-mills-su2/SU2-Walkthrough.ipynb) · [Python](yang-mills-su2/SU2-Walkthrough.py) · [Code and data](yang-mills-su2/) · [ZIP](https://tihulu.github.io/400-Project-METU/2026/yang-mills-su2/yang-mills-su2.zip)
 
-**Working draft.** How much energy does it take to excite the vacuum as the lattice grows? For finite three-dimensional boxes of any size with open boundaries, we derive a dimensionless lower bound $a\Delta \ge 13x/18$ at strong coupling $x=g_0^2\ge 5.75$ in our normalization. We also test how splitting the vacuum into a reference state and a correction changes the numerical residual.
+**Working draft.** Two adjacent squares share one link. With all link spins included and Gauss’s law enforced at every vertex, we derive $a\Delta_2\ge 27/16=1.6875$ for every $x=g_0^2>0$ at $\eta=1$. An elementary argument gives $9/7$. The stronger estimate combines exact rational arithmetic on 470 intervals with analytic bounds at weak and strong coupling.
 
-The separate estimate $a\Delta\ge 2$ for every $x>0$ applies only to one isolated square. Neither argument establishes a positive mass gap in the continuum.
+The $27/16$ bound applies only to this pair. For finite three-dimensional boxes with open boundaries, a separate argument gives $a\Delta\ge 13x/18$ for $x\ge 5.75$. The continuum mass gap remains open.
 
 ## What limits a quantum search for Kerr–Newman modes?
 

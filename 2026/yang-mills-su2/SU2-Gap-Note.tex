@@ -7,12 +7,12 @@
 \definecolor{cool}{HTML}{546779}
 \definecolor{fog}{HTML}{ECF6F4}
 \definecolor{warm}{HTML}{A14621}
-\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={A strong-coupling bound for the SU(2) lattice gap}}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={The SU(2) lattice gap: two coupled plaquettes}}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\sffamily\bfseries\color{teal}SU(2) \quad / \quad HAMILTONIAN LATTICE GAUGE THEORY}
-\fancyhead[R]{\small\sffamily\color{cool}RESEARCH NOTE \quad 02}
+\fancyhead[R]{\small\sffamily\color{cool}RESEARCH NOTE \quad 03}
 \fancyfoot[L]{\small\sffamily\color{cool}Working draft \enspace / \enspace 26 December 2026}
-\fancyfoot[R]{\small\sffamily\color{cool}Vacuum splitting \qquad \thepage}
+\fancyfoot[R]{\small\sffamily\color{cool}Two coupled plaquettes \qquad \thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
 \setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
@@ -29,12 +29,12 @@
 \newcommand{\smtext}[1]{{\small\color{cool}#1\par}}
 \raggedbottom
 \begin{document}\color{ink}
-\heading{01 \quad FINDING}{A volume-uniform bound for the SU(2) lattice gap}
+\heading{01 \quad FINDING}{The SU(2) lattice gap on two coupled plaquettes}
 \textbf{Çağıl Benibol} \enspace$\cdot$\enspace Department of Physics, University of Cologne
 
-Can the gap stay positive as the box grows and the spacing shrinks? Splitting the vacuum into a reference and a correction improves the strong-coupling estimate. The physical continuum question remains open.
+Can an all-coupling estimate survive a shared link? For two open squares sharing an edge, yes. At $\eta=1$, pp.~11--14 give $\mathbf{a\Delta_2\ge 27/16}$ for every $x>0$ by an analytic comparison and 470 rational intervals. The analytic argument alone gives $9/7$. This geometry has fixed size.
 
-\panel{\textbf{Proposition for review.} In every finite open rectangular box of the three-dimensional cubic lattice containing a square, impose Gauss's law at every vertex, including the boundary. With no representation cutoff, pp.~2--5 and 7--8 give
+\panel{\textbf{Separate volume estimate.} In every finite open rectangular box of the three-dimensional cubic lattice containing a square, impose Gauss's law at every vertex, including the boundary. With no representation cutoff, pp.~2--5 and 7--8 give
 \[
   \boxed{\quad x\ge \tfrac{23}{4}\sqrt{\eta}\quad\Longrightarrow\quad
   \delta_\Lambda(x,\eta):=a\Delta_\Lambda \ \ge\ {13x\over18}.\quad}
@@ -54,7 +54,7 @@ $h_\eta(x)=\sqrt\eta\,h_1(x/\sqrt\eta)$. The threshold then becomes $23\sqrt2/4$
 \begin{center}\includegraphics[width=.94\linewidth]{figures/regimes.pdf}\end{center}
 \smtext{Figure 1. Lower estimates relative to the electric gap $3x/2$ for $\eta=1$. The two curves compare Eqs.~\eqref{sharp} and \eqref{improved}. Their starting points are sufficient conditions for the estimates, with no inference about a phase transition.}
 
-\textbf{Scope.} For \textbf{one isolated square} only, pp.~9--10 give $a\Delta\ge 2$ for every $x>0$ at $\eta=1$. Neither result solves [1]. Strong-coupling stability has precedents [3,4]. This draft has no external peer review or priority claim.
+\textbf{Scope.} For \textbf{one isolated square} only, pp.~9--10 give $a\Delta\ge 2$ for every $x>0$ at $\eta=1$. The continuum question [1] stays open. Strong-coupling stability has precedents [3,4]. This draft has no external peer review or priority claim.
 
 \newpage
 \heading{02 \quad FOURIER REPRESENTATION}{A Fourier norm anchored at one link}
@@ -351,7 +351,160 @@ The script \texttt{one\_loop/cover.py} checks 112 abutting rational intervals co
 The electric gap is $3x/2$. The multiplication potential has norm $2/x$. Thus $\delta_\square\ge3x/2-4/x\ge2.15$ throughout this last range. This completes the three cases.
 
 \newpage
-\heading{11 \quad CHECKS AND LIMITS}{Can a fitted reference hide a large error?}
+\heading{11 \quad TWO COUPLED PLAQUETTES}{One common link, two excitation channels}
+
+\panel{\textbf{Two-square proposition for review.} Take precisely two squares sharing one edge, with open boundary, all six Gauss constraints and no spin cutoff. At $\eta=1$, for every $x>0$,
+\[
+ \boxed{\quad\delta_2(x)=a(E_1-E_0)\ge 27/16=1.6875.\quad}
+\]
+Pages 11--13 give $9/7$ by hand and stronger bounds near both ends. Page 14 completes the $27/16$ estimate by exact arithmetic. The geometry stays fixed.}
+
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(270,74)
+\linethickness{1.1pt}\color{teal}
+\put(85,9){\line(1,0){100}}\put(85,59){\line(1,0){100}}
+\put(85,9){\line(0,1){50}}\put(185,9){\line(0,1){50}}
+\color{warm}\linethickness{1.8pt}\put(135,9){\vector(0,1){50}}
+\color{ink}
+\multiput(85,9)(50,0){3}{\circle*{5}}\multiput(85,59)(50,0){3}{\circle*{5}}
+\put(100,31){$g_1$}\put(154,31){$g_2$}
+\put(44,31){$P_1$}\put(209,31){$P_2$}
+\put(140,64){\small$B$}\put(140,0){\small$A$}\put(138,40){\color{warm}\small$U$}
+\end{picture}
+\end{center}
+\smtext{Figure 3. Each outer path $P_i$ runs from $A$ to $B$ along three edges. Both loops return along $U^{-1}$. Reversing a loop leaves its fundamental SU(2) trace unchanged.}
+
+\topic{Reduction of the seven links}
+Let $g_i=P_iU^{-1}$. Gauge transformations remove the four internal path vertices, then set $U=I$. The remaining action conjugates both $g_i$ by the same element. By Haar invariance the reduced measure is product Haar. The invariant functions can depend on the relative orientation of the two axes. See [6] for the gauge-fixing context.
+
+Write $C_i=-\Delta_{S^3,i}/4$ on the unit three-sphere, and choose right generators $\mathbf R_i$ with $\mathbf R_i^2=C_i$. A derivative at an outer link acts on one group variable up to an orthogonal adjoint rotation. Changing $U$ by left multiplication acts by simultaneous right multiplication on $g_1,g_2$. Thus the electric sum is
+\[
+ D=3(C_1+C_2)+(\mathbf R_1+\mathbf R_2)^2 .
+\]
+Shift $h$ by $4/x$ and denote its dimensionless energies by $\mathcal E_i$. Put $y_i=\tr(g_i)/2$,
+$r=\sqrt3/2$, $s=rx$, and $h(z)=-z\Delta_{S^3}/2+2(1-y)/z$. Dropping the last square gives $h+4/x\ge r[h_1(s)+h_2(s)]$ in form sense.
+
+\topic{Which levels can combine to a singlet?}
+For conjugation angular momentum $\ell$ let $e_{\ell,n}(z)$ be the rotor levels, indexed from zero. The radial ground is unique by positivity. An angular singlet requires equal $\ell$ on both factors. The centrifugal term $z\ell(\ell+1)/(2\sin^2\theta)$ increases with $\ell$. By min--max,
+\begin{equation}
+ \mathcal E_1\ge r\min\{e_{0,0}(s)+e_{0,1}(s),\,2e_{1,0}(s)\},\qquad
+ \mathcal E_0\le 2e_{0,0}(x).
+ \label{paircompare}
+\end{equation}
+For the second inequality use the product of real radial ground states at $x$. Each generator has mean zero by integration by parts, so the mixed term has zero expectation. This separate upper estimate is essential when subtracting the vacuum energy.
+
+\newpage
+\heading{12 \quad ANALYTIC COMPARISON}{One inequality for both channels}
+Write $A_i=1-y_i^2$, $Y=y_1+y_2$. For fixed $\ell$ the radial kinetic operator before the factor $s/2$ is
+\[
+ -A\partial_y^2+3y\partial_y+\ell(\ell+1)/A,\qquad A=1-y^2,
+\]
+in density $\sqrt A$. The two energy sums in Eq.~\eqref{paircompare} can be estimated using different weights and the same integration by parts.
+
+\topic{Radial pair}
+Let $f_0,f_1$ be the first two orthonormal radial eigenfunctions at $s$. Use their normalized antisymmetric determinant
+\[
+ \Psi=(f_0(y_1)f_1(y_2)-f_1(y_1)f_0(y_2))/\sqrt2=(y_1-y_2)F .
+\]
+Its energy is the sum of the two radial levels. Antisymmetry here is a way to compute that sum. No exchange restriction is placed on the physical states. The smooth quotient extends through the diagonal by the divided-difference formula. The free kinetic operator sends $y_1-y_2$ to $3(y_1-y_2)$. Expanding the quadratic form and integrating the mixed derivative term gives kinetic expectation $3+T$, with
+\[
+ w=(A_1 A_2)^{1/2}(y_1-y_2)^2,\quad
+ \int |F|^2 w=1,\qquad T=\int\sum_i A_i|\partial_i F|^2 w .
+\]
+The integral is over $[-1,1]^2$ and normalization constants are absorbed in $F$. In detail, for a free eigenfactor $D_0 b=\lambda b$ and its original measure $\mu$ the product rule gives
+\[
+ \langle bF,D_0(bF)\rangle_\mu=\lambda\|bF\|_\mu^2+
+ \int b^2\sum_i A_i|\partial_i F|^2\,d\mu .
+\]
+It suffices to expand on the entire square, so no boundary condition is introduced on the nodal diagonal.
+
+\topic{Angular pair}
+For $\ell=1$ factor $\sqrt A$ out of each radial function. This factor has free eigenvalue 3 in that sector. The normalized product now has $w=(A_1A_2)^{3/2}$ and kinetic cost $6+T$. Coupling the angular harmonics to a singlet does not change the energy sum. The smooth radial factors follow from regularity at the poles, or from the radial equation after factoring $\sin^\ell\theta$.
+
+\topic{The common estimate}
+Both densities satisfy $\sum_i\partial_i(A_iw)=-5Yw$. For the determinant, the extra term is $2(A_1-A_2)/(y_1-y_2)=-2Y$. Endpoint fluxes vanish. Put $m=\int Y|F|^2w/2\in(-1,1)$. By integration by parts and Cauchy--Schwarz,
+\[
+ 5|m|\le\sqrt{T}\left(\int(A_1+A_2)|F|^2w\right)^{1/2}
+ \le\sqrt{2T(1-m^2)} .
+\]
+Thus for the minimizing channel, with its own value of $m$,
+\begin{equation}
+ \mathcal E_1\ge r\left[\frac{s}{2}\left(3+\frac{25m^2}{2(1-m^2)}\right)
+ +\frac{4(1-m)}s\right].
+ \label{pairm}
+\end{equation}
+Only the smaller of the two free costs was used. This keeps the relative angular excitation in the comparison even when the radial branch controls the final estimate.
+
+\newpage
+\heading{13 \quad ALL COUPLINGS BY HAND}{How much does the vacuum cost?}
+For a single rotor choose $\phi=\exp(\sqrt2\,y/x)$. In the probability measure proportional to $\phi^2\sqrt{1-y^2}\,dy$, put $u=1-y$, $d=\langle u\rangle$ and $t=2\sqrt2/x$. The density in $u$ is proportional to $p=u^{1/2}(2-u)^{1/2}e^{-tu}$. Integrating $(up)'$ gives
+\[
+ \tfrac32=td+\left\langle \frac{u}{2(2-u)}\right\rangle
+ \ge(t+\tfrac14)d .
+\]
+Integrating the derivative of $(1-y^2)^{3/2}e^{ty}$ gives $t\langle1-y^2\rangle=3(1-d)$. The trial energy is $3\sqrt2/4+(2/x-3\sqrt2/4)d$. The coefficient of $d$ is positive for $x\le\sqrt2$, so
+\[
+ e_{0,0}(x)\le\frac3{\sqrt2}-\frac{21x}{4(8+x/\sqrt2)}
+ \le\frac3{\sqrt2}-\frac{7x}{12}\qquad (0<x\le\sqrt2).
+\]
+For larger $x$ the constant trial gives $e_{0,0}(x)\le2/x$.
+
+\topic{An elementary bound independent of the certificate}
+For $x\le\sqrt2$ combine Eq.~\eqref{pairm} with the product trial. The resulting expression for $\delta_2+3\sqrt2$ is bounded below by $a(m)x+4(1-m)/x$ with
+$a(m)=\tfrac38[3+25m^2/(2(1-m^2))]+7/6$. Applying arithmetic--geometric mean twice yields
+\[
+ \delta_2+3\sqrt2\ \ge\ \sqrt{\frac{110+115m^2}{3(1+m)}}
+ =\sqrt{\frac{115(1+m)+225/(1+m)-230}{3}}
+ \ \ge\ \sqrt{10\sqrt{115}-230/3}.
+\]
+For $x\ge\sqrt2$, subtract $4/x$, use $m^2/(1-m^2)\ge m^2$ and minimize the remaining quadratic in $m$. This gives the increasing function
+\begin{equation}
+ \delta_2\ge r\left(\frac{3s}{2}-\frac{16}{25s^3}\right)
+ =\frac{9x}{8}-\frac{64}{75x^3}\ge\frac{547\sqrt2}{600}.
+ \label{pairstrong}
+\end{equation}
+The two lower estimates for the gap start at $1.28649\ldots$ and $1.28929\ldots$. Both exceed $9/7$.
+
+\topic{Sharper tails for the computer-assisted estimate}
+For small $x$ use $1/(1-m^2)\ge 1/[2(1-m)]+1/4$ in Eq.~\eqref{pairm}. The resulting terms $25s/[8(1-m)]$ and $4(1-m)/s$ sum to at least $5\sqrt2$. The remaining term inside the brackets is $-51s/16$. Hence
+\[
+ 0<x\le1/8\quad\Longrightarrow\quad
+ \delta_2\ge(5r-3)\sqrt2-\frac{235x}{192}>1.728 .
+\]
+For $x\ge2$, Eq.~\eqref{pairstrong} gives at least $643/300$. Both tails exceed $27/16$. The remaining closed interval is treated next.
+
+\newpage
+\heading{14 \quad EXACT FINITE CHECK}{Covering the middle without a spin cutoff}
+Use the scaled rotor $K_q(x)=-qx^2\Delta_{S^3}/2+2(1-y)$, with $q=3/4$ for the lower comparison and $q=1$ for the trial. These are $xr\,h(rx)$ and $x h(x)$ respectively. Each level is nondecreasing in $x$ by form ordering. In the normalized basis proportional to $(1-y^2)^{\ell/2}C_n^{\ell+1}(y)$ times an angular harmonic, the Gegenbauer recurrence [7] gives the Jacobi data
+\[
+ d_n=2+\frac{qx^2}{2}(n+\ell)(n+\ell+2),\qquad
+ b_n^2=\frac{(n+1)(n+2\ell+2)}{(n+\ell+1)(n+\ell+2)}\le1 .
+\]
+Indeed the product of the forward and reverse coefficients for $2y$ is $b_n^2$.
+
+\topic{A lower head and a controlled infinite tail}
+Split before $M=32$. Bound the omitted cross term below by $-|v_{M-1}|^2-|v_M|^2$. This subtracts 1 on the last head diagonal and the first tail diagonal. Applying the same inequality inside the tail leaves a lower bound $qx^2(M+\ell)(M+\ell+2)/2$ on the whole tail. The upper trial uses a plain head compression at $q=1$.
+
+For a cell $[l,u]$, certify lower thresholds $A,B$ for the first two radial levels and $C$ for the lowest $\ell=1$ level at $l$, all with $q=3/4$. Each lies below its tail floor. At $u$ certify an upper value $U$ for the radial ground at $q=1$. The signs of the leading minors $P_0=1$, $P_1=d_0-\lambda$, $P_{n+1}=(d_n-\lambda)P_n-b_{n-1}^2P_{n-1}$ count levels below $\lambda$ by Sturm oscillation. Use the appropriate last diagonal and skip zero minors. Require counts $0,\le1,0$ for $A,B,C$ and at least 1 for $U$. By Eq.~\eqref{paircompare} and monotonicity, for every $x$ in the cell,
+\[
+ \delta_2(x)\ \ge\ \frac{\min(A+B,2C)-2U}{u}\ \ge\ \frac{27}{16}.
+\]
+The numerator is checked positive before division. The 470 contiguous rational cells cover $[1/8,2]$. The smallest verified fraction is $6939653/4112384$ on $[2007/2048,251/256]$. Both channels are tested in every cell. The thresholds are dyadic multiples of $2^{-24}$ obtained by bisection. The verifier reads the saved fractions independently of this search. To check the tail inequalities, Sturm counts, coverage and final bound, run
+\begin{center}\texttt{python two\_loop/certify\_pair.py}\end{center}
+
+\topic{Separate numerical check of the interacting Hamiltonian}
+A spin-network scan with 12 couplings and 7 cutoffs gives the following projected gaps.
+\begin{center}\small
+\begin{tabular}{rrrrr}\toprule
+$x$ & $J=1/2$ & $J=8$ & $J=12$ & $J=16$\\\midrule
+$1/16$ &25.331118 &2.433195 &2.430023 &2.430024\\
+$1$ &2.394611 &2.104714 &2.104714 &2.104714\\\bottomrule
+\end{tabular}\end{center}
+At $J=16$ there are 9,401 states. A separate local search gives a projected gap near $2.099676$ at $x\simeq0.940143$. The difference of two Ritz levels need not be monotone in $J$. These values play no part in the proof. The two-square argument does not establish a common bound for larger geometries.
+
+\newpage
+\heading{15 \quad CHECKS AND LIMITS}{Can a fitted reference hide a large error?}
 \topic{1 \quad Open cube with six coupled faces}
 For a link cutoff $J$, let $T_J=P_J(\sum_p\chi_p)P_J$. Compare the normalized state $e^{\alpha T_J}|0\rangle$ at $\alpha=0$, at the leading value $2/(3x^2)$ and at a variational minimum. The exponential of the projected operator differs from projecting the full exponential. We fit the Rayleigh quotient before obtaining the exact eigenvectors of this small matrix.
 
@@ -368,7 +521,7 @@ A meaningful numerical follow-up should determine a reference length $r_0$ indep
 \end{itemize}
 
 \topic{Sources and scope of attribution}
-{\small
+{\footnotesize
 [1] A. Jaffe and E. Witten, \href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{\emph{Quantum Yang--Mills Theory}}, Clay Mathematics Institute, especially pp.~5--7 and 11--12. Problem statement and limiting procedures.
 
 [2] \href{https://doi.org/10.1140/epjc/s10052-025-15120-x}{\emph{Dynamics in Hamiltonian lattice gauge theory: approaching the continuum limit with partitionings of SU(2)}}, Eur. Phys. J. C (2025), Eq.~(10). The plaquette coefficient there corresponds to $\eta=2$ in Eq.~\eqref{def}.
@@ -378,5 +531,9 @@ A meaningful numerical follow-up should determine a reference length $r_0$ indep
 [4] K. Osterwalder and E. Seiler, \href{https://doi.org/10.1016/0003-4916(78)90039-8}{\emph{Gauge field theories on a lattice}}, Ann. Phys. \textbf{110} (1978). Euclidean strong-coupling context. The constants in this draft are derived separately.
 
 [5] M. Bonnefont and A. Joulin, \href{https://arxiv.org/abs/1906.02496}{\emph{A note on eigenvalues estimates for one-dimensional diffusion operators}}. Background on derivative intertwining. Pages 9--10 supply the specific interval argument.
+
+[6] D. M. Grabowska, C. F. Kane and C. W. Bauer, \href{https://arxiv.org/abs/2409.10610}{arXiv:2409.10610}, and H. Froland, D. M. Grabowska and Z. Li, \href{https://arxiv.org/abs/2512.22782}{arXiv:2512.22782}. Related work on gauge fixing and simulation of an open pair. The bounds here are derived separately.
+
+[7] NIST, \href{https://dlmf.nist.gov/18.9}{\emph{Digital Library of Mathematical Functions}, \S18.9}. Three-term recurrence for Gegenbauer polynomials.
 }
 \end{document}

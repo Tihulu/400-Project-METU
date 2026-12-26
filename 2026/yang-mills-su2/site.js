@@ -5,7 +5,7 @@ const localize = s => tr ? String(s).replace('.',',') : String(s);
 const fmt = (v,n=2) => localize(Number(v).toFixed(n));
 if(tr){
   document.querySelectorAll('[data-tr]').forEach(node => node.textContent = node.dataset.tr);
-  document.title = 'SU(2) kafesinde kütle aralığı · Çağıl Benibol';
+  document.title = 'Bir kenarı ortak iki kare · SU(2) · Çağıl Benibol';
   el('home').href += 'tr.html';
   el('lang').textContent='EN';
   el('lang').href='?lang=en';
@@ -20,25 +20,22 @@ function dot([x,y],r,fill){
   return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'"/>';
 }
 function lattice(){
-  const pos=([i,j,k])=>[200+57*(i-j),167+25*(i+j)-50*k];
-  let base='', points='', focus='';
-  for(let i=0;i<4;i++)for(let j=0;j<4;j++)for(let k=0;k<4;k++){
-    const p=[i,j,k],a=pos(p),face=i===3||j===3||k===3;
-    for(let axis=0;axis<3;axis++){
-      if(p[axis]===3)continue;
-      const q=p.slice();q[axis]++;
-      base+=line(a,pos(q),face?'#648584':'#365456',face?1.25:0.85);
-    }
-    points+=dot(a,face?2.35:1.55,face?'#a8c4bd':'#558281');
+  let g='';
+  for(let i=0;i<=16;i++)for(let j=0;j<=10;j++)
+    g+=dot([16+i*23,22+j*23],1.05,'#2c4c51');
+  for(const [x,color,name] of [[40,mint,'g₁'],[200,'#a7c4ff','g₂']]){
+    g+='<rect x="'+x+'" y="57" width="160" height="160" fill="'+color+'" fill-opacity=".072" stroke="'+color+'" stroke-width="2.5"/>';
+    const cx=x+80;
+    g+='<text x="'+cx+'" y="145" font-size="30" fill="'+color+'" text-anchor="middle" font-family="Georgia,serif" font-style="italic">'+name+'</text>';
+    for(const y of [57,217])g+='<path d="M'+(cx-5)+' '+(y-5)+'l'+((x===40)===(y===57)?'10 5 -10 5':'-10 5 10 5')+'" fill="none" stroke="'+color+'" stroke-width="2.5"/>';
   }
-  // Two perpendicular faces share the front vertical link.
-  const a=pos([3,3,1]),b=pos([3,3,2]);
-  for(const [i,j,c] of [[2,3,mint],[3,2,'#a2caff']]){
-    const vertices=[a,b,pos([i,j,2]),pos([i,j,1])];
-    focus+='<polygon points="'+vertices.map(p=>p.join(',')).join(' ')+'" fill="'+c+'" fill-opacity=".26" stroke="'+c+'" stroke-width="2.5"/>';
-    focus+=dot(vertices[2],3.8,c)+dot(vertices[3],3.8,c);
+  g+=line([200,57],[200,217],gold,5);
+  for(const [x,color] of [[40,mint],[200,gold],[360,'#a7c4ff']]){
+    for(const y of [57,217])g+=dot([x,y],7,'#0c171c')+dot([x,y],4.5,color);
   }
-  el('lattice').insertAdjacentHTML('beforeend',base+points+focus+line(a,b,gold,4.5)+dot(a,5,gold)+dot(b,5,gold));
+  g+='<path d="M193 129l7 10 7-10" fill="none" stroke="'+gold+'" stroke-width="3"/>';
+  for(const [name,y] of [['B',39],['A',249]])g+='<text x="200" y="'+y+'" text-anchor="middle" font-size="16" fill="'+gold+'">'+name+'</text>';
+  el('lattice').insertAdjacentHTML('beforeend',g);
 }
 function lower(x,eta,second){
   if(x<(second?5.75:6)*Math.sqrt(eta))return null;
@@ -121,3 +118,66 @@ lattice();plot();interval();cube();
 if(location.protocol==='file:'){
   document.querySelector('a[href="yang-mills-su2.zip"]').href='https://tihulu.github.io/400-Project-METU/2026/yang-mills-su2/yang-mills-su2.zip';
 }
+
+// Rational values are displayed verbatim. Decimal previews never certify a bound.
+function rat(s){
+  const [a,b=1]=s.split('/');
+  return +a/(+b);
+}
+function witness(){
+  const index=Number(el('witness').value)-1;
+  const w=tables.pair[index];
+  el('windex').textContent=(index+1)+' / '+tables.pair.length;
+  el('wlimits').textContent=w.left+' ≤ x ≤ '+w.right;
+  el('wresult').textContent='aΔ₂ ≥ '+w.aGap_lo;
+  el('wdecimal').textContent=msg('Bound','Alt sınır')+' ≈ '+fmt(rat(w.aGap_lo),9);
+  const fields=[['A',msg('Radial ground','Radyal temel düzey'),w.radial0_lo],
+    ['B',msg('First radial excitation','İlk radyal uyarılma'),w.radial1_lo],
+    ['C',msg('Angular ground, ℓ = 1','Açısal temel düzey, ℓ = 1'),w.angular0_lo],
+    ['U',msg('Vacuum trial per rotor','Rotor başına vakum tahmini'),w.trial0_hi]];
+  el('wtable').innerHTML=fields.map(([sym,desc,v])=>'<div><b>'+sym+' · '+desc+'</b><div>'+v+'</div></div>').join('');
+}
+el('witness').addEventListener('input',witness);
+el('wmin').addEventListener('click',()=>{
+  el('witness').value=1+tables.pair.reduce((best,w,i)=>rat(w.aGap_lo)<rat(tables.pair[best].aGap_lo)?i:best,0);
+  witness();
+});
+const pairXs=[...new Set(tables.scan.map(r=>Number(r.x)))].sort((a,b)=>a-b);
+const pairJs=[...new Set(tables.scan.map(r=>Number(r.jmax)))].sort((a,b)=>a-b);
+for(const [id,items,selected] of [['pairx',pairXs,1],['pairj',pairJs,16]]){
+  for(const value of items)el(id).add(new Option(id==='pairj'&&value===0.5?'1/2':localize(value),value));
+  el(id).value=selected;
+  el(id).addEventListener('change',pairSpectrum);
+}
+function pairSpectrum(){
+  const x=+el('pairx').value,spin=+el('pairj').value;
+  const rows=tables.scan.filter(r=>Number(r.jmax)===spin);
+  const row=rows.find(r=>Number(r.x)===x);
+  el('pairgap').textContent=fmt(row.aGap,7);
+  el('pe0').textContent=fmt(row.aE0_shifted,7);
+  el('pe1').textContent=fmt(row.aE1_shifted,7);
+  el('pairstates').textContent=row.states+msg(' states',' durum');
+  const max=Math.max(...rows.map(r=>Number(r.aGap)));
+  const top=Math.ceil((max+0.1)/4)*4;
+  const X=v=>38+414*Math.log(16*v)/Math.log(96),Y=v=>216-194*v/top;
+  const label=(x0,y0,text,anchor='middle')=>'<text x="'+x0+'" y="'+y0+'" text-anchor="'+anchor+'">'+text+'</text>';
+  let g='';
+  for(let i=0;i<=4;i++)g+=line([38,Y(i*top/4)],[452,Y(i*top/4)],'#32494f')+label(29,Y(i*top/4)+5,i*top/4,'end');
+  for(const v of [.0625,.125,.25,.5,1,2,4,6])g+=label(X(v),239,v<1?'1/'+(1/v):v);
+  g+=label(473,239,'x','end')+line([38,Y(27/16)],[452,Y(27/16)],gold,1.8,'stroke-dasharray="6 4"');
+  g+=line([X(x),20],[X(x),216],'#c5d6d3',1.2,'stroke-dasharray="3 4"');
+  for(const item of rows){
+    const px=X(+item.x),py=Y(+item.aGap);
+    if(Number(item.x)===x)g+=dot([px,py],9,'#84e2c13d')+dot([px,py],6,'#d9fff0');
+    g+='<circle class="sample" data-value="'+item.x+'" cx="'+px+'" cy="'+py+'" r="4.4" fill="'+mint+'" stroke="#0c171c" stroke-width="1"><title>x = '+localize(+item.x)+' · aΔ₂ ≈ '+fmt(item.aGap,6)+'</title></circle>';
+  }
+  el('plines').innerHTML=g;
+}
+el('plines').addEventListener('click',e=>{
+  if(e.target.matches('.sample')){
+    el('pairx').value=Number(e.target.dataset.value);
+    pairSpectrum();
+  }
+});
+witness();
+pairSpectrum();

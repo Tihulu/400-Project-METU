@@ -4,11 +4,11 @@
 
 [Search all studies](https://tihulu.github.io/400-Project-METU/source-code/) · [Project home](https://tihulu.github.io/400-Project-METU/) · [Source archive](https://github.com/Tihulu/400-Project-METU/archive/refs/heads/main.zip)
 
-This collection contains **42 paired studies and 505 executed code cells**. Each pair has the same Python operations, comments, equations and explanations. The notebook keeps the outputs. The Python file uses `# %%` cell markers and `# %% [markdown]` sections so it works as a script or as a sequence of cells in an editor.
+This collection contains **42 paired studies and 508 executed code cells**. Each pair has the same Python operations, comments, equations and explanations. The notebook keeps the outputs. The Python file uses `# %%` cell markers and `# %% [markdown]` sections so it works as a script or as a sequence of cells in an editor.
 
 Start with [the four-qubit ground state](study/Ground-State-Energy.ipynb) for the original question. For the Kerr–Newman search, open [Spectral Barriers](2026/spectral-barriers/Spectral-Barriers.ipynb). The latter builds the radial and angular matrices, evaluates the filter, follows the count-based update and checks the conditional cost bound.
 
-[The SU(2) lattice gap](2026/yang-mills-su2/SU2-Walkthrough.ipynb) explores a separate question in pure Yang–Mills theory. The [working draft](../2026/yang-mills-su2/SU2-Gap-Note.pdf) gives a strong-coupling bound in lattice units. The physical continuum gap remains open.
+[The SU(2) lattice gap · Two coupled plaquettes](2026/yang-mills-su2/SU2-Walkthrough.ipynb) checks 470 intervals with exact rational arithmetic and examines the weak and strong coupling limits. The [15-page draft](../2026/yang-mills-su2/SU2-Gap-Note.pdf) derives $a\Delta_2\ge 27/16$ for two squares at every $x=g_0^2>0$ with $\eta=1$. Its separate estimate for finite open three-dimensional boxes requires $x\ge5.75$. The continuum mass gap remains open.
 
 ## Run locally
 
@@ -47,7 +47,7 @@ The tested stack uses Qiskit 2.2.3 and Aer 0.17.2. The exact archived noisy hist
 
 | Study and calculation | Steps | Notebook | Script |
 |---|---:|---|---|
-| **The SU(2) lattice gap** · Test the Yang–Mills mass gap at strong coupling, split the vacuum and compare a single square with larger lattices. | 12 | [Open](2026/yang-mills-su2/SU2-Walkthrough.ipynb) | [Python](2026/yang-mills-su2/SU2-Walkthrough.py) |
+| **The SU(2) lattice gap · Two coupled plaquettes** · Check the 27/16 gap bound for two squares sharing a link at every positive coupling. Compare it with the strong-coupling bound for larger boxes. | 15 | [Open](2026/yang-mills-su2/SU2-Walkthrough.ipynb) | [Python](2026/yang-mills-su2/SU2-Walkthrough.py) |
 
 ## Black hole ringdown
 
