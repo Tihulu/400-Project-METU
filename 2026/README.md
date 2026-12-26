@@ -4,15 +4,15 @@
 
 **[Step-by-step source code](https://tihulu.github.io/400-Project-METU/source-code/)** · [All 42 notebook and Python pairs](https://github.com/Tihulu/400-Project-METU/tree/main/walkthroughs/) · [Environment](https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/requirements.txt)
 
-Each study includes an executed notebook and a Python script with the same calculations and explanatory comments. The 42 notebooks contain 508 executed code cells. For *Kerr–Newman spectral barriers*, open the [notebook](https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/2026/spectral-barriers/Spectral-Barriers.ipynb) or the [Python source](https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/2026/spectral-barriers/Spectral-Barriers.py).
+Each study includes an executed notebook and a Python script with the same calculations and explanatory comments. The 42 notebooks contain 512 executed code cells. For *Kerr–Newman spectral barriers*, open the [notebook](https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/2026/spectral-barriers/Spectral-Barriers.ipynb) or the [Python source](https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/2026/spectral-barriers/Spectral-Barriers.py).
 
-## Latest study · The SU(2) lattice gap · Two coupled plaquettes
+## Latest study · The SU(2) lattice gap · Open plaquette chains
 
-**[Explore the two squares](https://tihulu.github.io/400-Project-METU/2026/yang-mills-su2/index.html)** · [Working draft (15-page PDF)](yang-mills-su2/SU2-Gap-Note.pdf) · [Executed notebook (15 steps)](yang-mills-su2/SU2-Walkthrough.ipynb) · [Python](yang-mills-su2/SU2-Walkthrough.py) · [Code and data](yang-mills-su2/) · [ZIP](https://tihulu.github.io/400-Project-METU/2026/yang-mills-su2/yang-mills-su2.zip)
+**[Explore the chain](https://tihulu.github.io/400-Project-METU/2026/yang-mills-su2/index.html)** · [Working draft (21-page PDF)](yang-mills-su2/SU2-Gap-Note.pdf) · [Executed notebook (19 steps)](yang-mills-su2/SU2-Walkthrough.ipynb) · [Python](yang-mills-su2/SU2-Walkthrough.py) · [Code and data](yang-mills-su2/) · [ZIP](https://tihulu.github.io/400-Project-METU/2026/yang-mills-su2/yang-mills-su2.zip)
 
-**Working draft.** Two adjacent squares share one link. With all link spins included and Gauss’s law enforced at every vertex, we derive $a\Delta_2\ge 27/16=1.6875$ for every $x=g_0^2>0$ at $\eta=1$. An elementary argument gives $9/7$. The stronger estimate combines exact rational arithmetic on 470 intervals with analytic bounds at weak and strong coupling.
+**Can one positive lower bound hold for every chain length and coupling?** We study an open $1\times N$ strip at $\eta=1$ with all link spins included. For each fixed $N$ we obtain $a\Delta_N\ge b_N>0$ for every $x=g_0^2>0$. The bound $b_N$ tends to zero as the chain grows. For three and four plaquettes we obtain stronger bounds of $a\Delta_3\ge 3/4$ and $a\Delta_4\ge 1/8$ at every coupling.
 
-The $27/16$ bound applies only to this pair. For finite three-dimensional boxes with open boundaries, a separate argument gives $a\Delta\ge 13x/18$ for $x\ge 5.75$. The continuum mass gap remains open.
+For every $N$ we obtain $a\Delta_N\ge 291x/400$ when $x\ge 10/3$. At weak coupling, $a\Delta_N\ge 1$ on the shrinking interval $0<x\le 10^{-6}/N^4$. A positive lower bound independent of both $N$ and $x$ remains unproved. The continuum mass gap also remains open.
 
 ## What limits a quantum search for Kerr–Newman modes?
 

@@ -5,7 +5,7 @@ const localize = s => tr ? String(s).replace('.',',') : String(s);
 const fmt = (v,n=2) => localize(Number(v).toFixed(n));
 if(tr){
   document.querySelectorAll('[data-tr]').forEach(node => node.textContent = node.dataset.tr);
-  document.title = 'Bir kenarı ortak iki kare · SU(2) · Çağıl Benibol';
+  document.title = 'SU(2) kafesinde kütle aralığı · Açık plaket zincirleri · Çağıl Benibol';
   el('home').href += 'tr.html';
   el('lang').textContent='EN';
   el('lang').href='?lang=en';
@@ -21,20 +21,29 @@ function dot([x,y],r,fill){
 }
 function lattice(){
   let g='';
-  for(let i=0;i<=16;i++)for(let j=0;j<=10;j++)
-    g+=dot([16+i*23,22+j*23],1.05,'#2c4c51');
-  for(const [x,color,name] of [[40,mint,'g₁'],[200,'#a7c4ff','g₂']]){
-    g+='<rect x="'+x+'" y="57" width="160" height="160" fill="'+color+'" fill-opacity=".072" stroke="'+color+'" stroke-width="2.5"/>';
-    const cx=x+80;
-    g+='<text x="'+cx+'" y="145" font-size="30" fill="'+color+'" text-anchor="middle" font-family="Georgia,serif" font-style="italic">'+name+'</text>';
-    for(const y of [57,217])g+='<path d="M'+(cx-5)+' '+(y-5)+'l'+((x===40)===(y===57)?'10 5 -10 5':'-10 5 10 5')+'" fill="none" stroke="'+color+'" stroke-width="2.5"/>';
+  for(let i=0;i<17;i++)for(let j=0;j<9;j++)
+    g+=dot([16+i*23,16+j*23],1.05,'#2c4c51');
+  // A chain of five distinct faces, with one common vertical link per pair.
+  const top=72, bottom=144;
+  for(let i=0;i<5;i++){
+    const x=20+72*i,cx=x+36,color=i%2?'#a7c4ff':mint;
+    g+='<rect x="'+x+'" y="'+top+'" width="72" height="72" fill="'+color+'" fill-opacity=".07"/>';
+    for(const y of [top,bottom]){
+      g+=line([x,y],[x+72,y],color,2.5);
+      const sign=y===top?1:-1;
+      g+='<path d="M'+(cx-sign*4)+' '+(y-5)+'l'+(sign*8)+' 5 '+(-sign*8)+' 5" fill="none" stroke="'+color+'" stroke-width="2.5"/>';
+    }
+    g+='<text x="'+cx+'" y="115" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="23" fill="'+color+'">g'+'₁₂₃₄₅'[i]+'</text>';
   }
-  g+=line([200,57],[200,217],gold,5);
-  for(const [x,color] of [[40,mint],[200,gold],[360,'#a7c4ff']]){
-    for(const y of [57,217])g+=dot([x,y],7,'#0c171c')+dot([x,y],4.5,color);
+  for(let i=0;i<=5;i++){
+    const x=20+72*i,shared=i>0&&i<5,color=shared?gold:mint;
+    g+=line([x,top],[x,bottom],color,shared?4:2.5);
+    for(const y of [top,bottom])g+=dot([x,y],7,'#0c171c')+dot([x,y],4.5,color);
   }
-  g+='<path d="M193 129l7 10 7-10" fill="none" stroke="'+gold+'" stroke-width="3"/>';
-  for(const [name,y] of [['B',39],['A',249]])g+='<text x="200" y="'+y+'" text-anchor="middle" font-size="16" fill="'+gold+'">'+name+'</text>';
+  g+='<path d="M20 44v-8h142m76 0h142v8" fill="none" stroke="#719390" stroke-width="1.4"/>';
+  g+='<text x="200" y="42" text-anchor="middle" font-size="18" fill="#c4d3d0">N = 5</text>';
+  g+='<path d="M20 166v8h72v-8" fill="none" stroke="#719390" stroke-width="1.4"/>';
+  g+='<text x="56" y="196" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="20" fill="#c4d3d0">a</text>';
   el('lattice').insertAdjacentHTML('beforeend',g);
 }
 function lower(x,eta,second){
@@ -181,3 +190,144 @@ el('plines').addEventListener('click',e=>{
 });
 witness();
 pairSpectrum();
+
+// Full-spin estimates. The positive heat bound can underflow even for short
+// chains. Keep its logarithm and display it separately from the exact formula.
+const weakEdge = n => 1/(1e6*n**4);
+const heatLog10 = (n,x) => (Math.log(1.5*x)-64*n/x**2+(6*n+2)*Math.log(0.6))/Math.LN10;
+const chainSteps=tables.steps.map(([start,max])=>({start:rat(start),fraction:start,max}));
+function chainEstimate(n,x){
+  if(x>=10/3){
+    const value=x/2*(3-12/x**2-(93/200)*(100/(9*x*x))**2);
+    return {kind:'strong',value};
+  }
+  if(n<=2)return {kind:'short',value:n===1?2:27/16};
+  if(x<=weakEdge(n))return {kind:'weak',value:1};
+  if(n<=4)return {kind:'short',value:n===3?3/4:1/8};
+  const step=chainSteps.find(item=>n<=item.max && x>=item.start);
+  if(step)return {kind:'extension',value:1/8,step};
+  return {kind:'heat',log10:heatLog10(n,x)};
+}
+function scientific(x){
+  const [mantissa,power]=x.toExponential(4).split('e');
+  const exponent=String(Number(power)).split('').map(c=>c==='-'?'⁻':'⁰¹²³⁴⁵⁶⁷⁸⁹'[+c]).join('');
+  return localize(mantissa).replace('-','−')+' × 10'+exponent;
+}
+function chosenCoupling(n){
+  const choice=el('chainX').value;
+  return choice==='weak'?weakEdge(n):choice==='twice'?2*weakEdge(n):rat(choice);
+}
+function updateChain(){
+  const n=+el('chainN').value,x=chosenCoupling(n),w=weakEdge(n);
+  const answer=chainEstimate(n,x);
+  el('chainCount').textContent='N = '+n;
+  el('chainWeak').textContent='≈ '+scientific(w);
+  el('chainLimit').textContent='≈ '+fmt(2*Math.sqrt(2-Math.cos(Math.PI/(n+1))),6);
+  el('chainFloor').textContent='N = '+n+' · log₁₀ b(w) ≈ '+scientific(heatLog10(n,w));
+  let scope,bound,detail;
+  if(answer.kind==='strong'){
+    scope=msg('Every length · x ≥ 10/3','Her uzunlukta · x ≥ 10/3');
+    bound=x===10/3?'aΔ ≥ 97/40':'aΔ ≥ 291x/400';
+    detail=msg('At this coupling the full strong-coupling expression gives a lower bound of about ',
+               'Bu bağlaşımda güçlü bağlaşım formülünün verdiği alt sınır yaklaşık ')+fmt(answer.value,7)+'.';
+  }else if(answer.kind==='weak'){
+    scope=msg('Weak coupling · x = w','Zayıf bağlaşım · x = w');
+    bound='aΔ ≥ 1';
+    detail=msg('Valid from 0 < x ≤ w. The endpoint depends on N. Here x ≈ ',
+               '0 < x ≤ w aralığında geçerli. Üst uç N’ye bağlı. Burada x ≈ ')+scientific(x)+'.';
+  }else if(answer.kind==='short'){
+    scope=msg('Every coupling','Tüm bağlaşımlarda')+' · N = '+n;
+    bound='aΔ'+'₁₂₃₄'[n-1]+' ≥ '+['2','27/16','3/4','1/8'][n-1];
+    detail=msg('This estimate holds at every positive x for the selected length. It does not extend automatically to longer chains.',
+               'Bu sınır seçilen uzunlukta tüm pozitif x değerlerinde geçerli. Daha uzun zincirler için ayrıca hesap gerekiyor.');
+  }else if(answer.kind==='extension'){
+    scope=msg('Rail comparison','Yatay bağların karşılaştırması');
+    bound='aΔ ≥ 1/8';
+    detail=msg('This bound covers ','Bu sınır ')+'4 ≤ N ≤ '+answer.step.max+msg(' for x ≥ ',' için x ≥ ')+answer.step.fraction+
+      msg('. The comparison uses 215 rational intervals and the strong-coupling estimate.',
+          ' olduğunda geçerli. Hesapta 215 rasyonel aralık ve güçlü bağlaşım sınırı kullanılıyor.');
+  }else{
+    scope=msg('Heat kernel · fixed N','Isı çekirdeği · sabit N');
+    bound='aΔ ≥ b(x) > 0';
+    const log=answer.log10;
+    detail='log₁₀ b(x) ≈ '+(log < -1e5?scientific(log):fmt(log,4))+
+      msg('. Only a very small bound here. This tells us little about the size of the gap.',
+          '. Burada alt sınır çok küçük. Gerçek aralığın büyüklüğü hakkında çok az bilgi veriyor.');
+  }
+  el('chainScope').textContent=scope;
+  el('chainBound').textContent=bound;
+  el('chainDetail').textContent=detail;
+  el('chainBound').dataset.method=answer.kind;
+  document.querySelectorAll('#chain [data-n]').forEach(button=>{
+    const active=+button.dataset.n===n && (!button.dataset.x || button.dataset.x===el('chainX').value);
+    button.classList.toggle('isSelected',active);
+  });
+}
+for(const [value,label] of [['weak','w'],['twice','2w'],...[0.0625,0.125,0.25,0.5,0.625,0.75,1,1.125,1.25,1.5,2,2.5,3,3.25,'10/3',4,6,10].map(v=>[v,localize(v)])]){
+  el('chainX').add(new Option(label,value));
+}
+el('chainX').value='1';
+for(const step of chainSteps){
+  const button=document.createElement('button');
+  button.type='button';
+  button.dataset.n=step.max;
+  button.dataset.x=step.start;
+  button.textContent='N ≤ '+step.max+' · x ≥ '+step.fraction;
+  el('stepButtons').appendChild(button);
+}
+el('chainN').addEventListener('input',updateChain);
+el('chainX').addEventListener('change',updateChain);
+document.querySelectorAll('#chain button').forEach(button=>{
+  button.addEventListener('click',()=>{
+    if(button.dataset.n)el('chainN').value=button.dataset.n;
+    if(button.dataset.x)el('chainX').value=button.dataset.x;
+    updateChain();
+  });
+});
+updateChain();
+
+// A separate experiment. Only the 126 archived J=1/2 points enter this plot.
+function lengthSpectrum(){
+  const n=+el('lengthN').value,x=+el('lengthX').value;
+  const rows=tables.length.filter(r=>+r.x===x).sort((a,b)=>+a.plaquettes-Number(b.plaquettes));
+  const row=rows[n-1],gaps=rows.map(r=>+r.aGap);
+  el('lengthGap').textContent=fmt(row.aGap,7);
+  el('lengthStates').textContent='2ᴺ = '+Number(row.states).toLocaleString(tr?'tr-TR':'en-US')+msg(' states',' durum');
+  el('lengthFirst').textContent=fmt(gaps[0],7);
+  el('lengthLast').textContent=fmt(gaps[gaps.length-1],7);
+  const low=Math.min(...gaps),high=Math.max(...gaps);
+  const step=[0.002,0.005,0.01,0.02,0.05,0.1,0.2,0.25,0.5,1].find(d=>d*4>=high-low);
+  const bottom=Math.floor(low/step)*step;
+  const ticks=Math.ceil((high-bottom)/step);
+  const X=num=>62+(num-1)*23,Y=gap=>214-(gap-bottom)*188/(step*ticks);
+  const label=(u,v,s,anchor='middle')=>'<text x="'+u+'" y="'+v+'" text-anchor="'+anchor+'">'+s+'</text>';
+  let g='';
+  for(let i=0;i<=ticks;i++){
+    const y=Y(bottom+step*i);
+    g+=line([62,y],[453,y],'#32494f')+label(51,y+5,fmt(bottom+step*i,step<0.01?3:2),'end');
+  }
+  for(const i of [1,3,6,9,12,15,18])g+=label(X(i),239,i);
+  g+=label(477,239,'N','end')+line([X(n),16],[X(n),214],gold,1.2,'stroke-dasharray="4 4"');
+  const points=gaps.map((gap,i)=>X(i+1)+','+Y(gap)).join(' ');
+  g+='<polyline fill="none" stroke="'+mint+'" stroke-width="1.6" points="'+points+'"/>';
+  for(const item of rows){
+    const i=+item.plaquettes,px=X(i),py=Y(+item.aGap);
+    if(n===i)g+=dot([px,py],10,'#ffd08e33');
+    g+='<circle class="sample" data-value="'+i+'" cx="'+px+'" cy="'+py+'" r="'+(n===i?6:4.5)+'" fill="'+(n===i?gold:mint)+'"><title>N = '+i+' · aΔ ≈ '+fmt(item.aGap,7)+'</title></circle>';
+  }
+  el('lengthLines').innerHTML=g;
+}
+for(const [id,key,initial] of [['lengthX','x',1],['lengthN','plaquettes',18]]){
+  const choices=[...new Set(tables.length.map(row=>Number(row[key])))].sort((a,b)=>a-b);
+  for(const value of choices)el(id).add(new Option(localize(value),value));
+  el(id).value=initial;
+  el(id).addEventListener('change',lengthSpectrum);
+}
+el('lengthLines').addEventListener('click',event=>{
+  const sample=event.target.closest('circle.sample');
+  if(sample){
+    el('lengthN').value=sample.dataset.value;
+    lengthSpectrum();
+  }
+});
+lengthSpectrum();
