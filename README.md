@@ -2,11 +2,19 @@
 
 **Çağıl Benibol** · [University of Cologne](https://physik.uni-koeln.de/en/) · **English** · [Türkçe](README.tr.md)
 
-**[Step-by-step source code](https://tihulu.github.io/400-Project-METU/source-code/)** · [All 41 notebook and Python pairs](https://github.com/Tihulu/400-Project-METU/tree/main/walkthroughs/) · [Environment](https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/requirements.txt)
+**[Step-by-step source code](https://tihulu.github.io/400-Project-METU/source-code/)** · [All 42 notebook and Python pairs](https://github.com/Tihulu/400-Project-METU/tree/main/walkthroughs/) · [Environment](https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/requirements.txt)
 
 Each study includes an executed notebook and a Python script with the same calculations and explanatory comments. For *Kerr–Newman spectral barriers*, open the [notebook](https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/2026/spectral-barriers/Spectral-Barriers.ipynb) or the [Python source](https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/2026/spectral-barriers/Spectral-Barriers.py).
 
-## Latest study · What limits a quantum search for Kerr–Newman modes?
+## Latest study · The SU(2) lattice gap · Vacuum splitting
+
+**[Explore the lattice](https://tihulu.github.io/400-Project-METU/2026/yang-mills-su2/index.html)** · [Working draft (PDF)](2026/yang-mills-su2/SU2-Gap-Note.pdf) · [Executed notebook](2026/yang-mills-su2/SU2-Walkthrough.ipynb) · [Python](2026/yang-mills-su2/SU2-Walkthrough.py) · [Code and data](2026/yang-mills-su2/) · [ZIP](https://tihulu.github.io/400-Project-METU/2026/yang-mills-su2/yang-mills-su2.zip)
+
+**Working draft.** How much energy does it take to excite the vacuum as the lattice grows? For finite three-dimensional boxes of any size with open boundaries, we derive a dimensionless lower bound $a\Delta \ge 13x/18$ at strong coupling $x=g_0^2\ge 5.75$ in our normalization. We also test how splitting the vacuum into a reference state and a correction changes the numerical residual.
+
+The separate estimate $a\Delta\ge 2$ for every $x>0$ applies only to one isolated square. Neither argument establishes a positive mass gap in the continuum.
+
+## What limits a quantum search for Kerr–Newman modes?
 
 **[Explore the two mode families](https://tihulu.github.io/400-Project-METU/2026/spectral-barriers/)** · [Read the paper](2026/spectral-barriers/Spectral-Barriers.pdf) · [Replay a search](https://tihulu.github.io/400-Project-METU/2026/spectral-barriers/#replay) · [Executed notebook](2026/spectral-barriers/Spectral-Barriers.ipynb) · [Code and data](2026/spectral-barriers/) · [Download ZIP](https://tihulu.github.io/400-Project-METU/2026/spectral-barriers/Spectral-Barriers.zip)
 

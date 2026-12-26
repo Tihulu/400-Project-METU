@@ -2,11 +2,19 @@
 
 **Çağıl Benibol** · University of Cologne · 2026
 
-**[Adım adım kaynak kodları](https://tihulu.github.io/400-Project-METU/source-code/)** · [41 çalışmanın tamamı](https://github.com/Tihulu/400-Project-METU/tree/main/walkthroughs/) · [Kurulum](https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/requirements.txt)
+**[Adım adım kaynak kodları](https://tihulu.github.io/400-Project-METU/source-code/)** · [42 çalışmanın tamamı](https://github.com/Tihulu/400-Project-METU/tree/main/walkthroughs/) · [Kurulum](https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/requirements.txt)
 
-Her çalışma aynı hesapları içeren bir Jupyter notebook’u ve açıklamalı bir Python betiğiyle sunuluyor. 493 kod hücresinin çıktıları kayıtlı. Kerr–Newman spectral barriers için [notebook’u aç](https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/2026/spectral-barriers/Spectral-Barriers.ipynb) veya [Python kodunu incele](https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/2026/spectral-barriers/Spectral-Barriers.py).
+Her çalışma aynı hesapları içeren bir Jupyter notebook’u ve açıklamalı bir Python betiğiyle sunuluyor. 505 kod hücresinin çıktıları kayıtlı. Kerr–Newman spectral barriers için [notebook’u aç](https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/2026/spectral-barriers/Spectral-Barriers.ipynb) veya [Python kodunu incele](https://github.com/Tihulu/400-Project-METU/blob/main/walkthroughs/2026/spectral-barriers/Spectral-Barriers.py).
 
-## Yeni çalışma · Kerr–Newman modlarını kuantum algoritmalarıyla bulmak neden zor?
+## Yeni çalışma · SU(2) kafesinde enerji aralığı · Vakumun ayrıştırılması
+
+**[Kafesi incele](https://tihulu.github.io/400-Project-METU/2026/yang-mills-su2/index.html?lang=tr)** · [Taslak (PDF)](yang-mills-su2/SU2-Gap-Note.pdf) · [Çalıştırılmış defter](yang-mills-su2/SU2-Walkthrough.ipynb) · [Python](yang-mills-su2/SU2-Walkthrough.py) · [Kod ve veri](yang-mills-su2/) · [ZIP](https://tihulu.github.io/400-Project-METU/2026/yang-mills-su2/yang-mills-su2.zip)
+
+**Çalışma taslağı.** Kafes büyüdükçe vakumu uyarmak için ne kadar enerji gerekir? Açık sınırlı, sonlu üç boyutlu kutular için kullandığımız normalizasyonda $x=g_0^2\ge 5{,}75$ olduğunda, kutu boyutundan bağımsız $a\Delta \ge 13x/18$ alt sınırını türetiyoruz. Ayrıca vakumu bir referans durum ve bir düzeltme ile ifade ettiğimizde sayısal artığın nasıl değiştiğini inceliyoruz.
+
+Tüm $x>0$ değerleri için elde edilen $a\Delta\ge 2$ sınırı yalnızca tek bir yalıtılmış karede geçerli. Sürekli limitte pozitif bir kütle aralığı sorusu açık kalıyor.
+
+## Kerr–Newman modlarını kuantum algoritmalarıyla bulmak neden zor?
 
 **[İki mod ailesini karşılaştır](https://tihulu.github.io/400-Project-METU/2026/spectral-barriers/)** · [Makale](spectral-barriers/Spectral-Barriers.pdf) · [Bir aramayı adım adım izle](https://tihulu.github.io/400-Project-METU/2026/spectral-barriers/#replay) · [Çalıştırılmış notebook](spectral-barriers/Spectral-Barriers.ipynb) · [Kod ve veriler](spectral-barriers/) · [ZIP](https://tihulu.github.io/400-Project-METU/2026/spectral-barriers/Spectral-Barriers.zip)
 
